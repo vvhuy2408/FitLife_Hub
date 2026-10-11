@@ -1,0 +1,38 @@
+# File tạm và khóa của Office, LibreOffice
+~$*
+.~lock*
+*.tmp
+
+# File hệ thống
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build và PDF trung gian
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Dữ liệu sinh ra (không commit)
+data-gen/output/
+*.csv
+*.bak
+*.mdf
+*.ldf
+*.ndf
+
+# Cấu hình IDE cá nhân
+.vscode/
+.idea/
+
+# Môi trường Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Ảnh chụp màn hình tạm
+docs/bao-cao/images/tmp/
