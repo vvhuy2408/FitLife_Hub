@@ -138,16 +138,74 @@ flowchart LR
 
 ### 1.4 Tham số cốt lõi của Bảng giả định chung
 
-Mọi con số tần suất trong đặc tả phải tính từ các tham số dưới đây (nguồn đầy đủ là Bảng giả định chung, mục 3 của kế hoạch). Muốn đổi tham số phải tạo task Jira.
+Các tham số dưới đây là giả định của nhóm, dùng để mô phỏng quy mô vận hành của FitLife Hub và làm cơ sở tính tần suất truy vấn. Mọi con số tần suất trong đặc tả đều được tính từ các tham số này.
 
-* 12 chi nhánh; 36.000 hội viên hoạt động (khoảng 3.000 mỗi chi nhánh).  
-* Mỗi hội viên tập 3,5 buổi mỗi tuần; 65% lượt check-in nằm trong khung 17h-20h.  
-* Check-in: 18.000 lượt mỗi ngày; khoảng 11.700 lượt trong 17h-20h (khoảng 1,08 lượt mỗi giây trung bình, 3 đến 5,4 lượt mỗi giây khi tính hệ số đỉnh); khoảng 540.000 dòng log mỗi tháng.  
-* Hóa đơn: 980 đến 1.240 mỗi ngày (giá trị tính toán 1.100), gồm đăng ký và gia hạn gói, gói PT, bán lẻ và vé Spa lẻ.  
-* PT: 12% hội viên có gói PT (4.320 hội viên), 2,5 buổi mỗi tuần, khoảng 1.540 ca mỗi ngày; 384 PT, mỗi PT 4 ca mỗi ngày.  
-* Spa: 180 đến 240 lịch hẹn mỗi ngày; 48 kỹ thuật viên (đề xuất, chờ nhóm xác nhận).  
-* Báo cáo: 24 báo cáo đóng ca mỗi ngày, 1 báo cáo toàn chuỗi mỗi ngày (00:00), 5 đến 10 báo cáo nặng đầu tháng, 40 đến 60 truy vấn ad-hoc mỗi ngày.  
-* Hệ số đỉnh giả định 3 đến 5 lần; sức chứa mỗi chi nhánh khoảng 600 người; một hội viên ở lại khoảng 1,5 giờ.
+Nhóm 1. Quy mô và hành vi hội viên
+
+| Tham số | Giá trị |
+| :---- | :---- |
+| Số chi nhánh | 12 |
+| Số hội viên hoạt động toàn hệ thống | 36.000 (khoảng 3.000 mỗi chi nhánh) |
+| Số buổi tập trung bình mỗi hội viên | 3,5 buổi mỗi tuần |
+| Tỷ lệ lượt check-in trong khung 17h-20h | 65% số lượt trong ngày |
+| Hệ số đỉnh | 3 đến 5 lần so với trung bình |
+| Thời gian ở lại phòng tập | khoảng 1,5 giờ mỗi lượt |
+| Sức chứa tối đa mỗi chi nhánh | khoảng 600 người cùng lúc |
+
+Nhóm 2. Hóa đơn
+
+| Tham số | Giá trị |
+| :---- | :---- |
+| Số hóa đơn mỗi ngày toàn hệ thống | 980 đến 1.240; giá trị dùng để tính toán là 1.100 |
+| Đăng ký mới và gia hạn gói hội viên | 150 đến 200 giao dịch mỗi ngày |
+| Mua gói PT | 30 đến 50 giao dịch mỗi ngày |
+| Bán lẻ F&B và thực phẩm bổ sung | 600 đến 750 giao dịch mỗi ngày |
+| Vé Spa lẻ (mỗi lịch hẹn Spa một hóa đơn riêng) | 180 đến 240 giao dịch mỗi ngày |
+| Hội viên mới đăng ký tại quầy | khoảng 50 mỗi ngày (khoảng 4 mỗi chi nhánh) |
+| Gia hạn trực tuyến | khoảng 30% số giao dịch gia hạn, khoảng 40 giao dịch mỗi ngày |
+
+Nhóm 3. PT
+
+| Tham số | Giá trị |
+| :---- | :---- |
+| Tỷ lệ hội viên có gói PT 1-1 còn hiệu lực | 12% (4.320 hội viên) |
+| Số buổi PT trung bình | 2,5 buổi mỗi tuần mỗi hội viên |
+| Định mức giảng dạy | 4 ca mỗi ngày mỗi PT, mỗi ca 60 phút |
+| Số PT toàn hệ thống | 384 (32 mỗi chi nhánh) |
+| Tỷ lệ lịch hẹn PT bị hủy | 10% |
+| Số lượt điều chuyển PT giữa chi nhánh | 1% đến 2% số PT mỗi tháng (khoảng 4 đến 8 PT) |
+| Hội viên đánh giá PT sau buổi tập | khoảng 40% số ca hoàn thành |
+| Đo chỉ số thể hình (InBody) | mỗi hội viên có gói PT một lần mỗi tuần |
+| PT xem lịch dạy trên ứng dụng | 3 lượt mỗi ngày mỗi PT |
+| PT xem danh sách học viên đang phụ trách | 2 lượt mỗi ngày mỗi PT |
+| PT xem hiệu suất và hoa hồng tạm tính | 1 lượt mỗi tuần mỗi PT |
+
+Nhóm 4. Spa
+
+| Tham số | Giá trị |
+| :---- | :---- |
+| Số lịch hẹn Spa mỗi ngày | 180 đến 240 (khoảng 15 đến 20 mỗi chi nhánh) |
+| Số kỹ thuật viên Spa | 48 (4 mỗi chi nhánh); mỗi người nhận khoảng 4 đến 5 lịch hẹn mỗi ngày, mỗi ca 60 phút |
+| Tỷ lệ lịch hẹn Spa bị hủy | 10% (khoảng 20 đến 24 lượt mỗi ngày) |
+
+Nhóm 5. Hội viên tra cứu, Loyalty, bán lẻ và kho
+
+| Tham số | Giá trị |
+| :---- | :---- |
+| Hội viên mở ứng dụng để tra cứu | 20% số hội viên (7.200 người) mỗi ngày, mỗi người 1 đến 2 lượt |
+| Đổi điểm lấy voucher | khoảng 40 lượt mỗi ngày |
+| Lễ tân tra cứu nhanh tình trạng gói | khoảng 300 lượt mỗi ngày (khoảng 25 mỗi chi nhánh) |
+| Nhân viên bán hàng tra cứu tồn kho | khoảng 1.000 lượt mỗi ngày |
+| Nhập kho và điều chỉnh tồn | 12 phiếu mỗi ngày (mỗi chi nhánh một phiếu), khoảng 10 dòng sản phẩm mỗi phiếu |
+
+Nhóm 6. Báo cáo của Ban quản lý
+
+| Tham số | Giá trị |
+| :---- | :---- |
+| Báo cáo đóng ca và doanh thu chi nhánh | 2 lần mỗi ngày mỗi chi nhánh (24 lượt mỗi ngày) |
+| Báo cáo tổng hợp vận hành toàn chuỗi | 1 lần mỗi ngày, chạy lúc 00:00 |
+| Báo cáo tài chính, KPI, hoa hồng PT theo tháng | 5 đến 10 báo cáo nặng, chạy vào ngày đầu tiên mỗi tháng |
+| Báo cáo tức thời (ad-hoc) từ cấp quản lý | 40 đến 60 lượt mỗi ngày |
 
 ### 1.5 Mô tả quy trình và chính sách nền theo phân hệ
 
