@@ -1,60 +1,43 @@
-# FitLife Hub
-
-# Hệ Thống Quản Lý Chuỗi Phòng Tập
-
-# Đặc Tả Nghiệp Vụ (Use-Case Specifications)
-
-**Version:** 0.1
-
-*Trước khi điền, đọc Phụ lục A và B. KB1 đã được điền sẵn làm bản mẫu (nháp, Huy rà soát). Mục 1.6 cho biết mỗi task Tuần 1 điền vào đâu: kịch bản (mục 2), chức năng mở rộng (mục 3\) hoặc chính sách nền (mục 1.5). KB2 đến KB8 và CN01 đến CN19 đã có sẵn tiêu đề, mô tả, tác nhân, gợi ý và công thức tần suất; các thành viên điền tiếp phần còn lại.*
-
-## Lịch sử thay đổi
-
-| Ngày | Phiên bản | Mô tả | Tác giả |
-| :---- | :---- | :---- | :---- |
-| \[dd/mm/yy\] | 0.1 | Khởi tạo template | \[Tên thành viên\] |
+# **Đặc Tả Quy Trình Nghiệp Vụ Hệ Thống Quản Lý Chuỗi Phòng Tập \- FitLife Hub**
 
 ## Mục lục
 
-- [Lịch sử thay đổi](#lịch-sử-thay-đổi)  
 - [1\. Tổng quan](#1-tổng-quan)  
-  - [1.1 Phạm vi và các quyết định đã chốt](#11-phạm-vi-và-các-quyết-định-đã-chốt)  
+  - [1.1 Phạm vi và các quyết định](#11-phạm-vi-và-các-quyết-định-đã-chốt)  
   - [1.2 Sơ đồ nghiệp vụ tổng quan](#12-sơ-đồ-nghiệp-vụ-tổng-quan)  
-  - [1.3 Bảng phân công 8 kịch bản](#13-bảng-phân-công-8-kịch-bản)  
+  - [1.3 Bảng phân chia kịch bản](#13-bảng-phân-công-8-kịch-bản)  
   - [1.4 Tham số cốt lõi của Bảng giả định chung](#14-tham-số-cốt-lõi-của-bảng-giả-định-chung)  
   - [1.5 Mô tả quy trình và chính sách nền theo phân hệ](#15-mô-tả-quy-trình-và-chính-sách-nền-theo-phân-hệ)  
-  - [1.6 Bảng đối chiếu task Tuần 1 với vị trí trong file](#16-bảng-đối-chiếu-task-tuần-1-với-vị-trí-trong-file)  
-  - [1.7 Độ phủ yêu cầu truy vấn của đề](#17-độ-phủ-yêu-cầu-truy-vấn-của-đề)  
-- [2\. Đặc tả nghiệp vụ trọng điểm (8 kịch bản)](#2-đặc-tả-nghiệp-vụ-trọng-điểm-8-kịch-bản)  
-  - [KB1: Check-in bằng mã QR tại cổng giờ cao điểm](#kb1-check-in-bằng-mã-qr-tại-cổng-giờ-cao-điểm)  
-  - [KB2: Đặt lịch hẹn PT 1-1 và chống xung đột lịch (Overbooking)](#kb2-đặt-lịch-hẹn-pt-1-1-và-chống-xung-đột-lịch-overbooking)  
-  - [KB3: Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên](#kb3-thanh-toán-hóa-đơn-cập-nhật-điểm-loyalty-và-xét-hạng-hội-viên)  
-  - [KB4: Điều chuyển PT giữa chi nhánh và tính hoa hồng theo mốc thời gian](#kb4-điều-chuyển-pt-giữa-chi-nhánh-và-tính-hoa-hồng-theo-mốc-thời-gian)  
-  - [KB5: Báo cáo tỷ lệ lấp đầy theo khung giờ và doanh thu chi nhánh](#kb5-báo-cáo-tỷ-lệ-lấp-đầy-theo-khung-giờ-và-doanh-thu-chi-nhánh)  
-  - [KB6: PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ học viên](#kb6-pt-tra-cứu-lịch-dạy-xác-nhận-hoàn-thành-buổi-tập-và-cập-nhật-tiến-độ-học-viên)  
-  - [KB7: Hội viên tra cứu lịch sử tập luyện, đánh giá PT và kiểm tra số buổi còn lại](#kb7-hội-viên-tra-cứu-lịch-sử-tập-luyện-đánh-giá-pt-và-kiểm-tra-số-buổi-còn-lại)  
-  - [KB8: Báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ doanh thu cao nhất 6 tháng](#kb8-báo-cáo-so-sánh-doanh-thu-12-chi-nhánh-và-gói-dịch-vụ-doanh-thu-cao-nhất-6-tháng)  
-- [3\. Đặc tả chức năng mở rộng (bản rút gọn)](#3-đặc-tả-chức-năng-mở-rộng-bản-rút-gọn)  
-  - [3.0 Bảng phân công chức năng mở rộng](#30-bảng-phân-công-chức-năng-mở-rộng)  
-  - [CN01: Đăng ký hội viên mới và cấp thẻ, mã QR](#cn01-đăng-ký-hội-viên-mới-và-cấp-thẻ-mã-qr)  
-  - [CN02: Bán và gia hạn gói dịch vụ tại quầy, gồm vé Spa lẻ](#cn02-bán-và-gia-hạn-gói-dịch-vụ-tại-quầy-gồm-vé-spa-lẻ)  
-  - [CN03: Hội viên gia hạn gói trực tuyến](#cn03-hội-viên-gia-hạn-gói-trực-tuyến)  
-  - [CN04: Danh sách hội viên check-in trong ngày theo khung giờ](#cn04-danh-sách-hội-viên-check-in-trong-ngày-theo-khung-giờ)  
-  - [CN05: Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại](#cn05-thống-kê-hội-viên-sắp-hết-hạn-hoặc-lâu-ngày-chưa-quay-lại)  
-  - [CN06: Đặt và hủy lịch hẹn Spa](#cn06-đặt-và-hủy-lịch-hẹn-spa)  
-  - [CN07: Lễ tân tra cứu nhanh tình trạng gói của hội viên tại quầy](#cn07-lễ-tân-tra-cứu-nhanh-tình-trạng-gói-của-hội-viên-tại-quầy)  
-  - [CN08: Quản lý xem hiệu suất làm việc của HLV](#cn08-quản-lý-xem-hiệu-suất-làm-việc-của-hlv)  
-  - [CN09: PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng](#cn09-pt-xem-hiệu-suất-cá-nhân-và-hoa-hồng-tạm-tính-theo-tháng)  
-  - [CN10: PT xem danh sách học viên đang phụ trách và số buổi còn lại](#cn10-pt-xem-danh-sách-học-viên-đang-phụ-trách-và-số-buổi-còn-lại)  
-  - [CN11: Lập hóa đơn bán lẻ và tra cứu tồn kho](#cn11-lập-hóa-đơn-bán-lẻ-và-tra-cứu-tồn-kho)  
-  - [CN12: Hội viên tra cứu điểm Loyalty, hạng và lịch sử chi tiêu](#cn12-hội-viên-tra-cứu-điểm-loyalty-hạng-và-lịch-sử-chi-tiêu)  
-  - [CN13: Hội viên đổi điểm lấy voucher](#cn13-hội-viên-đổi-điểm-lấy-voucher)  
-  - [CN14: Thống kê gói và sản phẩm bán chạy nhất tại chi nhánh](#cn14-thống-kê-gói-và-sản-phẩm-bán-chạy-nhất-tại-chi-nhánh)  
-  - [CN15: Báo cáo tồn kho thực phẩm bổ sung và phụ kiện](#cn15-báo-cáo-tồn-kho-thực-phẩm-bổ-sung-và-phụ-kiện)  
-  - [CN16: Thống kê tỷ lệ phân bổ hạng hội viên](#cn16-thống-kê-tỷ-lệ-phân-bổ-hạng-hội-viên)  
-  - [CN17: Nhập kho và điều chỉnh tồn kho](#cn17-nhập-kho-và-điều-chỉnh-tồn-kho)  
-  - [CN18: Danh sách nhân sự chi nhánh và lịch sử điều chuyển](#cn18-danh-sách-nhân-sự-chi-nhánh-và-lịch-sử-điều-chuyển)  
-  - [CN19: Danh sách thiết bị phòng tập và tình trạng](#cn19-danh-sách-thiết-bị-phòng-tập-và-tình-trạng)  
+- [2\. Đặc tả nghiệp vụ trọng điểm](#2-đặc-tả-nghiệp-vụ-trọng-điểm-8-kịch-bản)  
+  - [Kịch Bản 1: Check-in bằng mã QR tại cổng giờ cao điểm](#kb1-check-in-bằng-mã-qr-tại-cổng-giờ-cao-điểm)  
+  - [Kịch Bản 2: Đặt lịch hẹn PT 1-1 và chống xung đột lịch (Overbooking)](#kb2-đặt-lịch-hẹn-pt-1-1-và-chống-xung-đột-lịch-overbooking)  
+  - [Kịch Bản 3: Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên](#kb3-thanh-toán-hóa-đơn-cập-nhật-điểm-loyalty-và-xét-hạng-hội-viên)  
+  - [Kịch Bản 4: Điều chuyển PT giữa chi nhánh và tính hoa hồng theo mốc thời gian](#kb4-điều-chuyển-pt-giữa-chi-nhánh-và-tính-hoa-hồng-theo-mốc-thời-gian)  
+  - [Kịch Bản 5: Báo cáo tỷ lệ lấp đầy theo khung giờ và doanh thu chi nhánh](#kb5-báo-cáo-tỷ-lệ-lấp-đầy-theo-khung-giờ-và-doanh-thu-chi-nhánh)  
+  - [Kịch Bản 6: PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ học viên](#kb6-pt-tra-cứu-lịch-dạy-xác-nhận-hoàn-thành-buổi-tập-và-cập-nhật-tiến-độ-học-viên)  
+  - [Kịch Bản 7: Hội viên tra cứu lịch sử tập luyện, đánh giá PT và kiểm tra số buổi còn lại](#kb7-hội-viên-tra-cứu-lịch-sử-tập-luyện-đánh-giá-pt-và-kiểm-tra-số-buổi-còn-lại)  
+  - [Kịch Bản 8: Báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ doanh thu cao nhất 6 tháng](#kb8-báo-cáo-so-sánh-doanh-thu-12-chi-nhánh-và-gói-dịch-vụ-doanh-thu-cao-nhất-6-tháng)  
+- [3\. Đặc tả chức năng mở rộng](#3-đặc-tả-chức-năng-mở-rộng-bản-rút-gọn)  
+  - [3.0 Bảng chức năng mở rộng](#30-bảng-phân-công-chức-năng-mở-rộng)  
+  - [Chức Năng 01: Đăng ký hội viên mới và cấp thẻ, mã QR](#cn01-đăng-ký-hội-viên-mới-và-cấp-thẻ-mã-qr)  
+  - [Chức Năng 02: Bán và gia hạn gói dịch vụ tại quầy, gồm vé Spa lẻ](#cn02-bán-và-gia-hạn-gói-dịch-vụ-tại-quầy-gồm-vé-spa-lẻ)  
+  - [Chức Năng 03: Hội viên gia hạn gói trực tuyến](#cn03-hội-viên-gia-hạn-gói-trực-tuyến)  
+  - [Chức Năng 04: Danh sách hội viên check-in trong ngày theo khung giờ](#cn04-danh-sách-hội-viên-check-in-trong-ngày-theo-khung-giờ)  
+  - [Chức Năng 05: Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại](#cn05-thống-kê-hội-viên-sắp-hết-hạn-hoặc-lâu-ngày-chưa-quay-lại)  
+  - [Chức Năng 06: Đặt và hủy lịch hẹn Spa](#cn06-đặt-và-hủy-lịch-hẹn-spa)  
+  - [Chức Năng 07: Lễ tân tra cứu nhanh tình trạng gói của hội viên tại quầy](#cn07-lễ-tân-tra-cứu-nhanh-tình-trạng-gói-của-hội-viên-tại-quầy)  
+  - [Chức Năng 08: Quản lý xem hiệu suất làm việc của HLV](#cn08-quản-lý-xem-hiệu-suất-làm-việc-của-hlv)  
+  - [Chức Năng 09: PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng](#cn09-pt-xem-hiệu-suất-cá-nhân-và-hoa-hồng-tạm-tính-theo-tháng)  
+  - [Chức Năng 10: PT xem danh sách học viên đang phụ trách và số buổi còn lại](#cn10-pt-xem-danh-sách-học-viên-đang-phụ-trách-và-số-buổi-còn-lại)  
+  - [Chức Năng 11: Lập hóa đơn bán lẻ và tra cứu tồn kho](#cn11-lập-hóa-đơn-bán-lẻ-và-tra-cứu-tồn-kho)  
+  - [Chức Năng 12: Hội viên tra cứu điểm Loyalty, hạng và lịch sử chi tiêu](#cn12-hội-viên-tra-cứu-điểm-loyalty-hạng-và-lịch-sử-chi-tiêu)  
+  - [Chức Năng 13: Hội viên đổi điểm lấy voucher](#cn13-hội-viên-đổi-điểm-lấy-voucher)  
+  - [Chức Năng 14: Thống kê gói và sản phẩm bán chạy nhất tại chi nhánh](#cn14-thống-kê-gói-và-sản-phẩm-bán-chạy-nhất-tại-chi-nhánh)  
+  - [Chức Năng 15: Báo cáo tồn kho thực phẩm bổ sung và phụ kiện](#cn15-báo-cáo-tồn-kho-thực-phẩm-bổ-sung-và-phụ-kiện)  
+  - [Chức Năng 16: Thống kê tỷ lệ phân bổ hạng hội viên](#cn16-thống-kê-tỷ-lệ-phân-bổ-hạng-hội-viên)  
+  - [Chức Năng 17: Nhập kho và điều chỉnh tồn kho](#cn17-nhập-kho-và-điều-chỉnh-tồn-kho)  
+  - [Chức Năng 18: Danh sách nhân sự chi nhánh và lịch sử điều chuyển](#cn18-danh-sách-nhân-sự-chi-nhánh-và-lịch-sử-điều-chuyển)  
+  - [Chức Năng 19: Danh sách thiết bị phòng tập và tình trạng](#cn19-danh-sách-thiết-bị-phòng-tập-và-tình-trạng)  
 - [Phụ lục A: Quy ước và danh sách chuẩn](#phụ-lục-a-quy-ước-và-danh-sách-chuẩn)  
 - [Phụ lục B: Hướng dẫn điền](#phụ-lục-b-hướng-dẫn-điền)
 
@@ -64,14 +47,13 @@
 
 *Tác giả: Huy | Người review: Vỹ, Quyên, Mỹ*
 
-### 1.1 Phạm vi và các quyết định đã chốt
+### 1.1 Phạm vi và các quyết định
 
 * Hệ thống quản lý chuỗi phòng tập FitLife Hub: 12 chi nhánh, đa dịch vụ (Gym, Yoga, GroupX, PT 1-1, Spa/Sauna, sản phẩm phụ trợ).  
 * Hệ quản trị CSDL cho Giai đoạn 2: Microsoft SQL Server.  
 * Hạng hội viên (Silver, Gold, Platinum) tính theo tổng chi tiêu 12 tháng gần nhất (cuộn theo thời gian). Điểm Loyalty: 1 điểm \= 1.000 VNĐ.  
 * Spa có lịch hẹn riêng, quản lý theo kỹ thuật viên Spa; vé Spa lẻ là một loại gói và tạo hóa đơn riêng. GroupX là một loại gói, không đặt lịch theo buổi.  
-* Vai trò: Hội viên, PT, Lễ tân, Nhân viên bán hàng, Kỹ thuật viên Spa, Quản lý chi nhánh, Giám đốc (Ban giám đốc).  
-* Công cụ quản lý tiến độ: Jira.
+* Vai trò: Hội viên, PT, Lễ tân, Nhân viên bán hàng, Kỹ thuật viên Spa, Quản lý chi nhánh, Giám đốc (Ban giám đốc).
 
 ### 1.2 Sơ đồ nghiệp vụ tổng quan
 
@@ -141,20 +123,18 @@ flowchart LR
 
     director \--\> KB8
 
-### 1.3 Bảng phân công 8 kịch bản
+### 1.3 Bảng phân chia kịch bản
 
-| Kịch bản | Mã nghiệp vụ | Tên | Người phụ trách | Người review | Bài toán |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| KB1 | NV-01 | Check-in bằng mã QR tại cổng giờ cao điểm | Huy | Vỹ | Bài toán 1 |
-| KB2 | NV-01 | Đặt lịch hẹn PT 1-1 và chống xung đột lịch (Overbooking) | Vỹ | Huy | Bài toán 2 |
-| KB3 | NV-01 | Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên | Quyên | Mỹ | Bài toán 4 |
-| KB4 | NV-01 | Điều chuyển PT giữa chi nhánh và tính hoa hồng theo mốc thời gian | Mỹ | Quyên | Bài toán 5 |
-| KB5 | NV-02 | Báo cáo tỷ lệ lấp đầy theo khung giờ và doanh thu chi nhánh | Mỹ | Quyên | Bài toán 3 |
-| KB6 | NV-02 | PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ học viên | Vỹ | Huy | Mở rộng PT |
-| KB7 | NV-02 | Hội viên tra cứu lịch sử tập luyện, đánh giá PT và kiểm tra số buổi còn lại | Huy | Vỹ | Mở rộng Hội viên |
-| KB8 | NV-03 | Báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ doanh thu cao nhất 6 tháng | Mỹ | Quyên | Mở rộng Ban giám đốc |
-
-Cặp review cố định: Huy và Vỹ; Quyên và Mỹ.
+| Kịch bản | Tên |
+| :---- | :---- |
+| Kịch Bản 1 | Check-in bằng mã QR tại cổng giờ cao điểm |
+| Kịch Bản 2 | Đặt lịch hẹn PT 1-1 và chống xung đột lịch (Overbooking) |
+| Kịch Bản 3 | Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên |
+| Kịch Bản 4 | Điều chuyển PT giữa chi nhánh và tính hoa hồng theo mốc thời gian |
+| Kịch Bản 5 | Báo cáo tỷ lệ lấp đầy theo khung giờ và doanh thu chi nhánh |
+| Kịch Bản 6 | PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ học viên |
+| Kịch Bản 7 | Hội viên tra cứu lịch sử tập luyện, đánh giá PT và kiểm tra số buổi còn lại |
+| Kịch Bản 8 | Báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ doanh thu cao nhất 6 tháng |
 
 ### 1.4 Tham số cốt lõi của Bảng giả định chung
 
@@ -173,154 +153,79 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 *Tác giả: Huy, Vỹ, Quyên, Mỹ (mỗi người viết phần của mình) | Người review: theo cặp cố định*
 
-Mục này chứa các nội dung nền không phải kịch bản hay chức năng riêng lẻ: quy trình tổng quát, chính sách và quy định dùng chung. Mỗi chủ đề viết theo mẫu bên dưới; các quy tắc cụ thể sau đó được trích thành quy tắc BR trong các KB và CN liên quan.
-
-Mẫu cho mỗi chủ đề:
-
-* **Mô tả:** \[quy trình hoặc chính sách\]  
-* **Quy tắc / chính sách:** \[các quy định, ngưỡng, số liệu\]  
-* **Thực thể liên quan:** \[...\]  
-* **Được dùng bởi:** \[KB hoặc CN\]
-
 #### 1.5.1.1 \[Huy\] Danh mục dịch vụ và loại gói
 
 * **Mô tả:** \[Gym, Yoga, GroupX (loại gói, không đặt lịch theo buổi), PT 1-1, Spa/Sauna, vé Spa lẻ; thời hạn và giá của từng loại gói.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** GOI\_DICH\_VU, DANG\_KY\_GOI  
-* **Được dùng bởi:** CN02, CN03, KB7
+* **Thực thể liên quan:** GOI\_DICH\_VU, DANG\_KY\_GOI
 
 #### 1.5.1.2 \[Huy\] Quy trình đăng ký hội viên, cấp thẻ và mã QR, theo dõi thời hạn
 
 * **Mô tả:** \[Luồng tổng quát từ đăng ký đến cấp thẻ, quy định về thời hạn và trạng thái gói.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** HOI\_VIEN, THE\_HOI\_VIEN, DANG\_KY\_GOI  
-* **Được dùng bởi:** CN01, CN02, KB1
+* **Thực thể liên quan:** HOI\_VIEN, THE\_HOI\_VIEN, DANG\_KY\_GOI
 
 #### 1.5.1.3 \[Huy\] Quản lý thông tin kỹ thuật viên Spa
 
 * **Mô tả:** \[Thông tin kỹ thuật viên (chuyên môn, chi nhánh làm việc); kỹ thuật viên là thực thể con của NHAN\_SU.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** KY\_THUAT\_VIEN, NHAN\_SU  
-* **Được dùng bởi:** CN06
+* **Thực thể liên quan:** KY\_THUAT\_VIEN, NHAN\_SU
 
 #### 1.5.2.1 \[Vỹ\] Quản lý thông tin HLV
 
 * **Mô tả:** \[Chuyên môn, chứng chỉ, chi nhánh làm việc của HLV; HLV là thực thể con của NHAN\_SU.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** HUAN\_LUYEN\_VIEN, CHUYEN\_MON, NHAN\_SU  
-* **Được dùng bởi:** KB2, KB6, CN08, CN09
+* **Thực thể liên quan:** HUAN\_LUYEN\_VIEN, CHUYEN\_MON, NHAN\_SU
 
 #### 1.5.2.2 \[Vỹ\] Quy định đặt, hủy lịch PT và khung giờ ca
 
 * **Mô tả:** \[Khung giờ ca cố định (CA\_DAY), điều kiện hủy trước tối thiểu 2 giờ, số buổi PT khả dụng trong gói.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** CA\_DAY, LICH\_HEN\_PT, DANG\_KY\_GOI  
-* **Được dùng bởi:** KB2, KB6
+* **Thực thể liên quan:** CA\_DAY, LICH\_HEN\_PT, DANG\_KY\_GOI
 
 #### 1.5.3.1 \[Quyên\] Quản lý kho hàng bán lẻ theo chi nhánh
 
 * **Mô tả:** \[Danh mục sản phẩm, mã SP, danh mục, tồn kho theo từng chi nhánh.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** SAN\_PHAM, DANH\_MUC\_SP, TON\_KHO  
-* **Được dùng bởi:** CN11, CN15, CN17
+* **Thực thể liên quan:** SAN\_PHAM, DANH\_MUC\_SP, TON\_KHO
 
 #### 1.5.3.2 \[Quyên\] Quy trình xuất hóa đơn và phương thức thanh toán
 
 * **Mô tả:** \[Hóa đơn cho dịch vụ và sản phẩm; thanh toán bằng Tiền mặt, Thẻ, VNPay; vai trò Lễ tân và Nhân viên bán hàng khi lập hóa đơn.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** HOA\_DON, CHI\_TIET\_HOA\_DON  
-* **Được dùng bởi:** KB3, CN02, CN11
+* **Thực thể liên quan:** HOA\_DON, CHI\_TIET\_HOA\_DON
 
 #### 1.5.3.3 \[Quyên\] Chính sách Loyalty và quy tắc xét hạng
 
 * **Mô tả:** \[1 điểm bằng 1.000 VNĐ; hạng Silver, Gold, Platinum theo tổng chi tiêu 12 tháng gần nhất (cuộn); ngưỡng từng hạng; quy tắc đổi voucher.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** TAI\_KHOAN\_LOYALTY, HANG\_HOI\_VIEN, LICH\_SU\_TICH\_DIEM, UU\_DAI\_VOUCHER  
-* **Được dùng bởi:** KB3, CN12, CN13, CN16
+* **Thực thể liên quan:** TAI\_KHOAN\_LOYALTY, HANG\_HOI\_VIEN, LICH\_SU\_TICH\_DIEM, UU\_DAI\_VOUCHER
 
 #### 1.5.4.1 \[Mỹ\] Cơ cấu 12 chi nhánh và phân quyền nhân sự
 
 * **Mô tả:** \[Mã chi nhánh, địa chỉ, điện thoại, giờ mở và đóng cửa, dịch vụ và tiện ích có tại chi nhánh; phân quyền Lễ tân, Nhân viên bán hàng, Kỹ thuật viên Spa, Quản lý, Giám đốc.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** CHI\_NHANH, DICH\_VU\_CHI\_NHANH, NHAN\_SU, CHUC\_VU  
-* **Được dùng bởi:** KB4, KB5, KB8, CN18
+* **Thực thể liên quan:** CHI\_NHANH, DICH\_VU\_CHI\_NHANH, NHAN\_SU, CHUC\_VU
 
 #### 1.5.4.2 \[Mỹ\] Chính sách hoa hồng PT
 
 * **Mô tả:** \[Đơn giá hoặc tỷ lệ hoa hồng theo buổi dạy, cách áp dụng theo chi nhánh tại thời điểm tập.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** CHINH\_SACH\_HOA\_HONG  
-* **Được dùng bởi:** KB4, CN09
+* **Thực thể liên quan:** CHINH\_SACH\_HOA\_HONG
 
 #### 1.5.4.3 \[Mỹ\] Quản lý thiết bị phòng tập
 
 * **Mô tả:** \[Danh mục thiết bị theo chi nhánh, loại thiết bị (gồm thiết bị cổng) và tình trạng.\]  
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** THIET\_BI  
-* **Được dùng bởi:** KB1, CN19
-
-### 1.6 Bảng đối chiếu task Tuần 1 với vị trí trong file
-
-Mỗi task "Viết đặc tả..." ở Tuần 1 thuộc một trong ba loại: Kịch bản (A) điền vào mục 2; Chức năng (B) điền vào mục 3 (bản rút gọn); Nền (C) điền vào mục 1.5.
-
-| Thành viên | Task Tuần 1 | Loại | Điền vào |
-| :---- | :---- | :---- | :---- |
-| Huy | Soạn Bảng giả định chung | Nền | Mục 1.4 của file này (nguồn đầy đủ: mục 3 của kế hoạch) |
-| Huy | Soạn Bảng độ phủ yêu cầu của đề | Nền | Mục 1.7 |
-| Huy | Đặc tả đăng ký hội viên mới, cấp thẻ và mã QR | Chức năng (B) | CN01 |
-| Huy | Đặc tả mua gói (Gym, Yoga, GroupX, PT 1-1, Spa), vé Spa lẻ (hóa đơn do Quyên lập), theo dõi thời hạn | Chức năng (B) và nền (C) | CN02 (bán, gia hạn, vé Spa lẻ, quy tắc thời hạn); danh mục dịch vụ và loại gói ở mục 1.5 |
-| Huy | Đặc tả đặt, hủy lịch hẹn Spa | Chức năng (B) | CN06 |
-| Huy | Đặc tả quản lý thông tin kỹ thuật viên Spa | Nền (C) | Mục 1.5 (Huy) |
-| Huy | Đặc tả quét thẻ hoặc QR tại cổng; mô tả chi tiết Kịch bản 1 | Kịch bản (A) | KB1 |
-| Huy | Mô tả chi tiết Kịch bản 7 (phía Hội viên); xem hạn gói còn lại, tra cứu nhật ký ra/vào | Kịch bản (A) | KB7 |
-| Huy | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | Chức năng (B) | CN05 |
-| Vỹ | Đặc tả quản lý thông tin HLV (chuyên môn, chứng chỉ, chi nhánh làm việc) | Nền (C) | Mục 1.5 (Vỹ) |
-| Vỹ | Đặc tả đặt lịch hẹn 1-1; mô tả chi tiết Kịch bản 2; hội viên đặt, hủy lịch PT | Kịch bản (A) | KB2 |
-| Vỹ | Mô tả chi tiết Kịch bản 6; PT xem ca dạy, ghi nhận hoàn thành, cập nhật chỉ số cơ thể | Kịch bản (A) | KB6 |
-| Vỹ | PT xem hiệu suất (số buổi dạy, điểm đánh giá) | Chức năng (B) | CN09 (PT xem), CN08 (quản lý xem) |
-| Vỹ | Hội viên chấm sao cho PT | Kịch bản (A) | KB7 |
-| Quyên | Đặc tả quản lý kho hàng bán lẻ theo chi nhánh | Nền (C) và chức năng (B) | Mục 1.5 (Quyên); CN15 (báo cáo tồn kho), CN17 (nhập kho) |
-| Quyên | Đặc tả xuất hóa đơn cho dịch vụ và sản phẩm, phương thức thanh toán | Kịch bản (A) và chức năng (B) | KB3 (gói, dịch vụ); CN11 (bán lẻ sản phẩm); quy trình thanh toán ở mục 1.5 (Quyên) |
-| Quyên | Đặc tả chính sách Loyalty và quy tắc xét hạng | Nền (C) | Mục 1.5 (Quyên); trích quy tắc vào KB3 |
-| Quyên | Mô tả chi tiết Kịch bản 3 | Kịch bản (A) | KB3 |
-| Quyên | Hội viên tra cứu điểm, lịch sử chi tiêu; đổi điểm lấy voucher | Chức năng (B) | CN12, CN13 |
-| Quyên | Thống kê sản phẩm và gói bán chạy, tồn kho, tỷ lệ phân bổ hạng | Chức năng (B) | CN14, CN15, CN16 |
-| Mỹ | Đặc tả cơ cấu 12 chi nhánh và phân quyền nhân sự | Nền (C) | Mục 1.5 (Mỹ) |
-| Mỹ | Đặc tả điều chuyển nhân sự và PT giữa chi nhánh; mô tả chi tiết Kịch bản 4 | Kịch bản (A) | KB4 |
-| Mỹ | Đặc tả chính sách hoa hồng PT | Nền (C) | Mục 1.5 (Mỹ); trích quy tắc vào KB4 |
-| Mỹ | Mô tả chi tiết Kịch bản 5 | Kịch bản (A) | KB5 |
-| Mỹ | Mô tả chi tiết Kịch bản 8 | Kịch bản (A) | KB8 |
-| Mỹ | Quản lý thiết bị phòng tập, gồm thiết bị cổng | Nền (C) và chức năng (B) | Mục 1.5 (Mỹ); CN19 |
-
-### 1.7 Độ phủ yêu cầu truy vấn của đề
-
-Mỗi yêu cầu của đề có vị trí và người phụ trách tương ứng (chi tiết nguồn ở mục 5.5 của kế hoạch).  
-Cấp chi nhánh (mục 4 của đề):
-
-* Doanh thu theo ngày, tháng, quý, năm: KB5 (Mỹ).  
-* Danh sách hội viên check-in trong ngày theo khung giờ: CN04 (Huy).  
-* Gói tập và sản phẩm bán chạy nhất tại chi nhánh: CN14 (Quyên).  
-* Báo cáo tồn kho thực phẩm bổ sung và phụ kiện: CN15 (Quyên).  
-* Tra cứu lịch sử tập luyện và lịch hẹn PT của một hội viên: KB7 (Huy và Vỹ).  
-* Hiệu suất làm việc của HLV: CN08 (Vỹ).  
-* Hội viên sắp hết hạn gói hoặc lâu ngày chưa quay lại: CN05 (Huy).
-
-Cấp công ty và Ban giám đốc (mục 4 của đề):
-
-* Doanh thu toàn hệ thống và so sánh giữa các chi nhánh: KB8 (Mỹ).  
-* Gói dịch vụ mang lại doanh thu cao nhất trong 6 tháng gần nhất: KB8 (Mỹ).  
-* Tỷ lệ phân bổ hạng hội viên: CN16 (Quyên).  
-* Quản lý nhân sự toàn hệ thống (điều chuyển, tính hoa hồng): KB4 (Mỹ) và mục 1.5 (Mỹ).
-
-Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng tập theo khung giờ (KB5, Mỹ); tính hoa hồng PT theo chi nhánh tại thời điểm tập (KB4, Mỹ).
+* **Thực thể liên quan:** THIET\_BI
 
 ---
 
-## 2\. Đặc tả nghiệp vụ trọng điểm (8 kịch bản)
+## 2\. Đặc tả nghiệp vụ trọng điểm
 
-### KB1: Check-in bằng mã QR tại cổng giờ cao điểm
+### Kịch Bản 1: Check-in bằng mã QR tại cổng giờ cao điểm
 
-*Mã nghiệp vụ: NV-Huy-01 | Người phụ trách: Huy | Người review: Vỹ  | Task Jira: \[mã task\]*
+*Người phụ trách: Huy | Người review: Vỹ  | Task Jira: \[mã task\]*
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -410,13 +315,13 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
-| Thực thể | Thuộc tính then chốt | Chủ sở hữu |
-| :---- | :---- | :---- |
-| HOI\_VIEN | MaHV (PK), HoTen | Huy |
-| THE\_HOI\_VIEN | MaThe (PK), MaQR, MaHV (FK), TrangThai | Huy |
-| DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan, TrangThai | Huy |
-| LICH\_SU\_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), MaThietBi (FK), GioVao, GioRa | Huy |
-| THIET\_BI | MaThietBi (PK), MaCN (FK), Loai | Mỹ |
+| Thực thể | Thuộc tính then chốt |
+| :---- | :---- |
+| HOI\_VIEN | MaHV (PK), HoTen |
+| THE\_HOI\_VIEN | MaThe (PK), MaQR, MaHV (FK), TrangThai |
+| DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan, TrangThai |
+| LICH\_SU\_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), MaThietBi (FK), GioVao, GioRa |
+| THIET\_BI | MaThietBi (PK), MaCN (FK), Loai |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
@@ -442,9 +347,9 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 ---
 
-### KB2: Đặt lịch hẹn PT 1-1 và chống xung đột lịch (Overbooking)
+### Kịch Bản 2: Đặt lịch hẹn PT 1-1 và chống xung đột lịch (Overbooking)
 
-*Mã nghiệp vụ: NV-Vỹ-01 | Người phụ trách: Vỹ | Người review: Huy  | Task Jira: \[mã task\]*
+*Người phụ trách: Vỹ | Người review: Huy  | Task Jira: \[mã task\]*
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -531,14 +436,14 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
-| Thực thể | Thuộc tính then chốt | Chủ sở hữu |
-| :---- | :---- | :---- |
-| HOI\_VIEN | \[MaXX (PK), ...\] | Huy |
-| DANG\_KY\_GOI | \[MaXX (PK), ...\] | Huy |
-| HUAN\_LUYEN\_VIEN | \[MaXX (PK), ...\] | Vỹ |
-| CA\_DAY | \[MaXX (PK), ...\] | Vỹ |
-| LICH\_HEN\_PT | \[MaXX (PK), ...\] | Vỹ |
-| CHI\_NHANH | \[MaXX (PK), ...\] | Mỹ |
+| Thực thể | Thuộc tính then chốt |
+| :---- | :---- |
+| HOI\_VIEN | \[MaXX (PK), ...\] |
+| DANG\_KY\_GOI | \[MaXX (PK), ...\] |
+| HUAN\_LUYEN\_VIEN | \[MaXX (PK), ...\] |
+| CA\_DAY | \[MaXX (PK), ...\] |
+| LICH\_HEN\_PT | \[MaXX (PK), ...\] |
+| CHI\_NHANH | \[MaXX (PK), ...\] |
 
 *Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
 
@@ -556,13 +461,12 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 * \[Chỉ ghi hướng giải quyết, chưa cam kết kỹ thuật cụ thể.\]  
 * \[Chỉ số sẽ đo: ví dụ số trang đọc, thời gian xử lý mỗi giao dịch.\]
 
-*Gợi ý (đề xuất, nhóm xác nhận): Bài toán 2: chỉ mục duy nhất có điều kiện cùng khóa trong stored procedure và mức cô lập giao dịch; kịch bản đo cần nhiều phiên cùng đặt một PT và một ca.*
-
+*Gợi ý (đề xuất, nhóm xác nhận): Bài toán 2: chỉ mục duy nhất có điều kiện cùng khóa trong stored procedure và mức cô lập giao dịch; kịch bản đo cần nhiều phiên cùng đặt một PT và một ca.*  
 ---
 
-### KB3: Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên
+### Kịch Bản 3: Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên
 
-*Mã nghiệp vụ: NV-Quyên-01 | Người phụ trách: Quyên | Người review: Mỹ  | Task Jira: \[mã task\]* 
+*Người phụ trách: Quyên | Người review: Mỹ  | Task Jira: \[mã task\]* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -650,17 +554,17 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
-| Thực thể | Thuộc tính then chốt | Chủ sở hữu |
-| :---- | :---- | :---- |
-| HOA\_DON | \[MaXX (PK), ...\] | Quyên |
-| CHI\_TIET\_HOA\_DON | \[MaXX (PK), ...\] | Quyên |
-| TAI\_KHOAN\_LOYALTY | \[MaXX (PK), ...\] | Quyên |
-| HANG\_HOI\_VIEN | \[MaXX (PK), ...\] | Quyên |
-| LICH\_SU\_TICH\_DIEM | \[MaXX (PK), ...\] | Quyên |
-| LICH\_SU\_THAY\_DOI\_HANG | \[MaXX (PK), ...\] | Quyên |
-| HOI\_VIEN | \[MaXX (PK), ...\] | Huy |
-| NHAN\_SU | \[MaXX (PK), ...\] | Mỹ |
-| CHI\_NHANH | \[MaXX (PK), ...\] | Mỹ |
+| Thực thể | Thuộc tính then chốt |
+| :---- | :---- |
+| HOA\_DON | \[MaXX (PK), ...\] |
+| CHI\_TIET\_HOA\_DON | \[MaXX (PK), ...\] |
+| TAI\_KHOAN\_LOYALTY | \[MaXX (PK), ...\] |
+| HANG\_HOI\_VIEN | \[MaXX (PK), ...\] |
+| LICH\_SU\_TICH\_DIEM | \[MaXX (PK), ...\] |
+| LICH\_SU\_THAY\_DOI\_HANG | \[MaXX (PK), ...\] |
+| HOI\_VIEN | \[MaXX (PK), ...\] |
+| NHAN\_SU | \[MaXX (PK), ...\] |
+| CHI\_NHANH | \[MaXX (PK), ...\] |
 
 *Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
 
@@ -682,9 +586,9 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 ---
 
-### KB4: Điều chuyển PT giữa chi nhánh và tính hoa hồng theo mốc thời gian
+### Kịch Bản 4: Điều chuyển PT giữa chi nhánh và tính hoa hồng theo mốc thời gian
 
-*Mã nghiệp vụ: NV-Mỹ-01 | Người phụ trách: Mỹ | Người review: Quyên  | Task Jira: \[mã task\]* 
+*Người phụ trách: Mỹ | Người review: Quyên  | Task Jira: \[mã task\]* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -772,15 +676,15 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
-| Thực thể | Thuộc tính then chốt | Chủ sở hữu |
-| :---- | :---- | :---- |
-| NHAN\_SU | \[MaXX (PK), ...\] | Mỹ |
-| LICH\_SU\_DIEU\_CHUYEN | \[MaXX (PK), ...\] | Mỹ |
-| CHI\_NHANH | \[MaXX (PK), ...\] | Mỹ |
-| CHINH\_SACH\_HOA\_HONG | \[MaXX (PK), ...\] | Mỹ |
-| HUAN\_LUYEN\_VIEN | \[MaXX (PK), ...\] | Vỹ |
-| LICH\_HEN\_PT | \[MaXX (PK), ...\] | Vỹ |
-| CHI\_TIET\_BUOI\_TAP | \[MaXX (PK), ...\] | Vỹ |
+| Thực thể | Thuộc tính then chốt |
+| :---- | :---- |
+| NHAN\_SU | \[MaXX (PK), ...\] |
+| LICH\_SU\_DIEU\_CHUYEN | \[MaXX (PK), ...\] |
+| CHI\_NHANH | \[MaXX (PK), ...\] |
+| CHINH\_SACH\_HOA\_HONG | \[MaXX (PK), ...\] |
+| HUAN\_LUYEN\_VIEN | \[MaXX (PK), ...\] |
+| LICH\_HEN\_PT | \[MaXX (PK), ...\] |
+| CHI\_TIET\_BUOI\_TAP | \[MaXX (PK), ...\] |
 
 *Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
 
@@ -802,9 +706,9 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 ---
 
-### KB5: Báo cáo tỷ lệ lấp đầy theo khung giờ và doanh thu chi nhánh
+### Kịch Bản 5: Báo cáo tỷ lệ lấp đầy theo khung giờ và doanh thu chi nhánh
 
-*Mã nghiệp vụ: NV-Mỹ-02 | Người phụ trách: Mỹ | Người review: Quyên  | Task Jira: \[mã task\]* 
+*Người phụ trách: Mỹ | Người review: Quyên  | Task Jira: \[mã task\]* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -893,11 +797,11 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
-| Thực thể | Thuộc tính then chốt | Chủ sở hữu |
-| :---- | :---- | :---- |
-| LICH\_SU\_CHECKIN | \[MaXX (PK), ...\] | Huy |
-| HOA\_DON | \[MaXX (PK), ...\] | Quyên |
-| CHI\_NHANH | \[MaXX (PK), ...\] | Mỹ |
+| Thực thể | Thuộc tính then chốt |
+| :---- | :---- |
+| LICH\_SU\_CHECKIN | \[MaXX (PK), ...\] |
+| HOA\_DON | \[MaXX (PK), ...\] |
+| CHI\_NHANH | \[MaXX (PK), ...\] |
 
 *Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
 
@@ -919,9 +823,9 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 ---
 
-### KB6: PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ học viên
+### Kịch Bản 6: PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ học viên
 
-*Mã nghiệp vụ: NV-Vỹ-02 | Người phụ trách: Vỹ | Người review: Huy | Task Jira: \[mã task\]*
+*Người phụ trách: Vỹ | Người review: Huy | Task Jira: \[mã task\]*
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -1009,14 +913,14 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
-| Thực thể | Thuộc tính then chốt | Chủ sở hữu |
-| :---- | :---- | :---- |
-| HUAN\_LUYEN\_VIEN | \[MaXX (PK), ...\] | Vỹ |
-| LICH\_HEN\_PT | \[MaXX (PK), ...\] | Vỹ |
-| CHI\_TIET\_BUOI\_TAP | \[MaXX (PK), ...\] | Vỹ |
-| CHI\_SO\_THE\_HINH | \[MaXX (PK), ...\] | Vỹ |
-| HOI\_VIEN | \[MaXX (PK), ...\] | Huy |
-| DANG\_KY\_GOI | \[MaXX (PK), ...\] | Huy |
+| Thực thể | Thuộc tính then chốt |
+| :---- | :---- |
+| HUAN\_LUYEN\_VIEN | \[MaXX (PK), ...\] |
+| LICH\_HEN\_PT | \[MaXX (PK), ...\] |
+| CHI\_TIET\_BUOI\_TAP | \[MaXX (PK), ...\] |
+| CHI\_SO\_THE\_HINH | \[MaXX (PK), ...\] |
+| HOI\_VIEN | \[MaXX (PK), ...\] |
+| DANG\_KY\_GOI | \[MaXX (PK), ...\] |
 
 *Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
 
@@ -1038,9 +942,9 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 ---
 
-### KB7: Hội viên tra cứu lịch sử tập luyện, đánh giá PT và kiểm tra số buổi còn lại
+### Kịch Bản 7: Hội viên tra cứu lịch sử tập luyện, đánh giá PT và kiểm tra số buổi còn lại
 
-*Mã nghiệp vụ: NV-Huy-02 | Người phụ trách: Huy | Người review: Vỹ | Task Jira: \[mã task\]* 
+*Người phụ trách: Huy | Người review: Vỹ | Task Jira: \[mã task\]* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -1127,15 +1031,15 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
-| Thực thể | Thuộc tính then chốt | Chủ sở hữu |
-| :---- | :---- | :---- |
-| HOI\_VIEN | \[MaXX (PK), ...\] | Huy |
-| LICH\_SU\_CHECKIN | \[MaXX (PK), ...\] | Huy |
-| DANG\_KY\_GOI | \[MaXX (PK), ...\] | Huy |
-| LICH\_HEN\_PT | \[MaXX (PK), ...\] | Vỹ |
-| CHI\_TIET\_BUOI\_TAP | \[MaXX (PK), ...\] | Vỹ |
-| DANH\_GIA\_PT | \[MaXX (PK), ...\] | Vỹ |
-| CHI\_SO\_THE\_HINH | \[MaXX (PK), ...\] | Vỹ |
+| Thực thể | Thuộc tính then chốt |
+| :---- | :---- |
+| HOI\_VIEN | \[MaXX (PK), ...\] |
+| LICH\_SU\_CHECKIN | \[MaXX (PK), ...\] |
+| DANG\_KY\_GOI | \[MaXX (PK), ...\] |
+| LICH\_HEN\_PT | \[MaXX (PK), ...\] |
+| CHI\_TIET\_BUOI\_TAP | \[MaXX (PK), ...\] |
+| DANH\_GIA\_PT | \[MaXX (PK), ...\] |
+| CHI\_SO\_THE\_HINH | \[MaXX (PK), ...\] |
 
 *Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
 
@@ -1157,9 +1061,9 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 ---
 
-### KB8: Báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ doanh thu cao nhất 6 tháng
+### Kịch Bản 8: Báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ doanh thu cao nhất 6 tháng
 
-*Mã nghiệp vụ: NV-Mỹ-03 | Người phụ trách: Mỹ | Người review: Quyên | Task Jira: \[mã task\]*
+*Người phụ trách: Mỹ | Người review: Quyên | Task Jira: \[mã task\]*
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -1247,12 +1151,12 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
-| Thực thể | Thuộc tính then chốt | Chủ sở hữu |
-| :---- | :---- | :---- |
-| HOA\_DON | \[MaXX (PK), ...\] | Quyên |
-| CHI\_TIET\_HOA\_DON | \[MaXX (PK), ...\] | Quyên |
-| GOI\_DICH\_VU | \[MaXX (PK), ...\] | Huy |
-| CHI\_NHANH | \[MaXX (PK), ...\] | Mỹ |
+| Thực thể | Thuộc tính then chốt |
+| :---- | :---- |
+| HOA\_DON | \[MaXX (PK), ...\] |
+| CHI\_TIET\_HOA\_DON | \[MaXX (PK), ...\] |
+| GOI\_DICH\_VU | \[MaXX (PK), ...\] |
+| CHI\_NHANH | \[MaXX (PK), ...\] |
 
 *Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
 
@@ -1274,72 +1178,37 @@ Bổ sung từ mô tả 5 vấn đề của đề: tỷ lệ lấp đầy phòng
 
 ---
 
-## 3\. Đặc tả chức năng mở rộng (bản rút gọn)
+## 3\. Đặc tả chức năng mở rộng
 
 Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8 kịch bản trọng điểm. Mỗi chức năng một khối rút gọn gồm: mô tả, tác nhân, quy tắc nghiệp vụ chính, bảng dữ liệu tác động và tần suất. Các chức năng "Nếu còn thời gian" chỉ làm khi các chức năng "Ưu tiên cao" đã xong; có thể bỏ khỏi báo cáo nếu bị trễ.
 
-### 3.0 Bảng phân công chức năng mở rộng
+### 3.0 Bảng chức năng mở rộng
 
-| Mã | Tên chức năng | Người phụ trách | Người review | Ưu tiên | Nguồn |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| CN01 | Đăng ký hội viên mới và cấp thẻ, mã QR | Huy | Vỹ | Ưu tiên cao | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN02 | Bán và gia hạn gói dịch vụ tại quầy, gồm vé Spa lẻ | Huy | Vỹ | Ưu tiên cao | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN03 | Hội viên gia hạn gói trực tuyến | Huy | Vỹ | Ưu tiên cao | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN04 | Danh sách hội viên check-in trong ngày theo khung giờ | Huy | Vỹ | Ưu tiên cao | Đề bài (mục 4 của đề, cấp chi nhánh) |
-| CN05 | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | Huy | Vỹ | Ưu tiên cao | Đề bài (mục 4 của đề, cấp chi nhánh) |
-| CN06 | Đặt và hủy lịch hẹn Spa | Huy | Vỹ | Nếu còn thời gian | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN07 | Lễ tân tra cứu nhanh tình trạng gói của hội viên tại quầy | Huy | Vỹ | Nếu còn thời gian | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN08 | Quản lý xem hiệu suất làm việc của HLV | Vỹ | Huy | Ưu tiên cao | Đề bài (mục 4 của đề, cấp chi nhánh) |
-| CN09 | PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng | Vỹ | Huy | Ưu tiên cao | Nhóm bổ sung (mục 5.5, Phần B); phối hợp Mỹ |
-| CN10 | PT xem danh sách học viên đang phụ trách và số buổi còn lại | Vỹ | Huy | Nếu còn thời gian | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN11 | Lập hóa đơn bán lẻ và tra cứu tồn kho | Quyên | Mỹ | Ưu tiên cao | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN12 | Hội viên tra cứu điểm Loyalty, hạng và lịch sử chi tiêu | Quyên | Mỹ | Ưu tiên cao | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN13 | Hội viên đổi điểm lấy voucher | Quyên | Mỹ | Ưu tiên cao | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN14 | Thống kê gói và sản phẩm bán chạy nhất tại chi nhánh | Quyên | Mỹ | Ưu tiên cao | Đề bài (mục 4 của đề, cấp chi nhánh) |
-| CN15 | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện | Quyên | Mỹ | Ưu tiên cao | Đề bài (mục 4 của đề, cấp chi nhánh) |
-| CN16 | Thống kê tỷ lệ phân bổ hạng hội viên | Quyên | Mỹ | Ưu tiên cao | Đề bài (mục 4 của đề, cấp công ty) |
-| CN17 | Nhập kho và điều chỉnh tồn kho | Quyên | Mỹ | Nếu còn thời gian | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN18 | Danh sách nhân sự chi nhánh và lịch sử điều chuyển | Mỹ | Quyên | Nếu còn thời gian | Nhóm bổ sung (mục 5.5, Phần B) |
-| CN19 | Danh sách thiết bị phòng tập và tình trạng | Mỹ | Quyên | Nếu còn thời gian | Nhóm bổ sung (mục 5.5, Phần B) |
-
-### 3.0.1 Mẫu khối trống (copy khi cần thêm chức năng)
-
-Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dòng đánh dấu khi dùng.
-
-### CNxx: \[Tên chức năng\]
-
-*Mã chức năng: CNxx | Người phụ trách: \[TV?\] | Người review: \[TV?\]  | Task Jira: \[mã task\]*
-
-#### 1\. Mô tả
-
-* **Tên chức năng:** \[Một câu ngắn, bắt đầu bằng động từ\]  
-* **Mô tả:** \[1 đến 2 câu\]
-
-#### 2\. Tác nhân (Actors)
-
-* **Tác nhân chính:** \[Chọn từ danh sách chuẩn\]  
-* **Tác nhân phụ / hệ thống:** \[Chọn từ danh sách chuẩn, hoặc "Không có"\]
-
-#### 3\. Quy tắc nghiệp vụ chính
-
-* **BR-CNxx-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]
-
-#### 4\. Bảng dữ liệu tác động và thực thể liên quan
-
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| \[THUC\_THE\] | \[TV?\] | \[Đọc / Ghi\] | \[mục đích\] |
-
-#### 5\. Tần suất
-
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
-| :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
+| Chức năng | Tên chức năng |
+| :---- | :---- |
+| Chức Năng 01 | Đăng ký hội viên mới và cấp thẻ, mã QR |
+| Chức Năng 02 | Bán và gia hạn gói dịch vụ tại quầy, gồm vé Spa lẻ |
+| Chức Năng 03 | Hội viên gia hạn gói trực tuyến |
+| Chức Năng 04 | Danh sách hội viên check-in trong ngày theo khung giờ |
+| Chức Năng 05 | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại |
+| Chức Năng 06 | Đặt và hủy lịch hẹn Spa |
+| Chức Năng 07 | Lễ tân tra cứu nhanh tình trạng gói của hội viên tại quầy |
+| Chức Năng 08 | Quản lý xem hiệu suất làm việc của HLV |
+| Chức Năng 09 | PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng |
+| Chức Năng 10 | PT xem danh sách học viên đang phụ trách và số buổi còn lại |
+| Chức Năng 11 | Lập hóa đơn bán lẻ và tra cứu tồn kho |
+| Chức Năng 12 | Hội viên tra cứu điểm Loyalty, hạng và lịch sử chi tiêu |
+| Chức Năng 13 | Hội viên đổi điểm lấy voucher |
+| Chức Năng 14 | Thống kê gói và sản phẩm bán chạy nhất tại chi nhánh |
+| Chức Năng 15 | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện |
+| Chức Năng 16 | Thống kê tỷ lệ phân bổ hạng hội viên |
+| Chức Năng 17 | Nhập kho và điều chỉnh tồn kho |
+| Chức Năng 18 | Danh sách nhân sự chi nhánh và lịch sử điều chuyển |
+| Chức Năng 19 | Danh sách thiết bị phòng tập và tình trạng |
 
 ---
 
-### CN01: Đăng ký hội viên mới và cấp thẻ, mã QR
+### Chức Năng 01: Đăng ký hội viên mới và cấp thẻ, mã QR
 
 *Mã chức năng: CN01 | Người phụ trách: Huy | Người review: Vỹ | Task Jira: \[mã task\]* 
 
@@ -1380,7 +1249,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN02: Bán và gia hạn gói dịch vụ tại quầy, gồm vé Spa lẻ
+### Chức Năng 02: Bán và gia hạn gói dịch vụ tại quầy, gồm vé Spa lẻ
 
 *Mã chức năng: CN02 | Người phụ trách: Huy | Người review: Vỹ |  Task Jira: \[mã task\]* 
 
@@ -1405,14 +1274,14 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| GOI\_DICH\_VU | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| DANG\_KY\_GOI | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| HOA\_DON | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_TIET\_HOA\_DON | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| NHAN\_SU | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| GOI\_DICH\_VU | \[Đọc / Ghi\] | \[mục đích\] |
+| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
+| HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_TIET\_HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
+| NHAN\_SU | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1424,7 +1293,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN03: Hội viên gia hạn gói trực tuyến
+### Chức Năng 03: Hội viên gia hạn gói trực tuyến
 
 *Mã chức năng: CN03 | Người phụ trách: Huy | Người review: Vỹ |  Task Jira: \[mã task\]* 
 
@@ -1449,12 +1318,12 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| GOI\_DICH\_VU | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| DANG\_KY\_GOI | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| HOA\_DON | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| GOI\_DICH\_VU | \[Đọc / Ghi\] | \[mục đích\] |
+| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
+| HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1466,7 +1335,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN04: Danh sách hội viên check-in trong ngày theo khung giờ
+### Chức Năng 04: Danh sách hội viên check-in trong ngày theo khung giờ
 
 *Mã chức năng: CN04 | Người phụ trách: Huy | Người review: Vỹ | Nguồn: Đề bài (mục 4 của đề, cấp chi nhánh) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
 
@@ -1491,11 +1360,11 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| LICH\_SU\_CHECKIN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| LICH\_SU\_CHECKIN | \[Đọc / Ghi\] | \[mục đích\] |
+| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1507,7 +1376,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN05: Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại
+### Chức Năng 05: Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại
 
 *Mã chức năng: CN05 | Người phụ trách: Huy | Người review: Vỹ | Nguồn: Đề bài (mục 4 của đề, cấp chi nhánh) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
 
@@ -1532,11 +1401,11 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| DANG\_KY\_GOI | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| LICH\_SU\_CHECKIN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
+| LICH\_SU\_CHECKIN | \[Đọc / Ghi\] | \[mục đích\] |
+| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1548,7 +1417,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN06: Đặt và hủy lịch hẹn Spa
+### Chức Năng 06: Đặt và hủy lịch hẹn Spa
 
 *Mã chức năng: CN06 | Người phụ trách: Huy | Người review: Vỹ | Nguồn: Nhóm bổ sung (mục 5.5, Phần B) | Ưu tiên: Nếu còn thời gian | Task Jira: \[mã task\]* 
 
@@ -1573,14 +1442,14 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| LICH\_HEN\_SPA | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| KY\_THUAT\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| CA\_DAY | Vỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| DANG\_KY\_GOI | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| LICH\_HEN\_SPA | \[Đọc / Ghi\] | \[mục đích\] |
+| KY\_THUAT\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| CA\_DAY | \[Đọc / Ghi\] | \[mục đích\] |
+| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1592,7 +1461,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN07: Lễ tân tra cứu nhanh tình trạng gói của hội viên tại quầy
+### Chức Năng 07: Lễ tân tra cứu nhanh tình trạng gói của hội viên tại quầy
 
 *Mã chức năng: CN07 | Người phụ trách: Huy | Người review: Vỹ | Nguồn: Nhóm bổ sung (mục 5.5, Phần B) | Ưu tiên: Nếu còn thời gian | Task Jira: \[mã task\]* 
 
@@ -1617,11 +1486,11 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| DANG\_KY\_GOI | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| THE\_HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
+| THE\_HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1633,7 +1502,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN08: Quản lý xem hiệu suất làm việc của HLV
+### Chức Năng 08: Quản lý xem hiệu suất làm việc của HLV
 
 *Mã chức năng: CN08 | Người phụ trách: Vỹ | Người review: Huy | Nguồn: Đề bài (mục 4 của đề, cấp chi nhánh) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
 
@@ -1658,12 +1527,12 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| HUAN\_LUYEN\_VIEN | Vỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_TIET\_BUOI\_TAP | Vỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| DANH\_GIA\_PT | Vỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| HUAN\_LUYEN\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_TIET\_BUOI\_TAP | \[Đọc / Ghi\] | \[mục đích\] |
+| DANH\_GIA\_PT | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1675,7 +1544,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN09: PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng
+### Chức Năng 09: PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng
 
 *Mã chức năng: CN09 | Người phụ trách: Vỹ | Người review: Huy | Nguồn: Nhóm bổ sung (mục 5.5, Phần B); phối hợp Mỹ | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
 
@@ -1700,13 +1569,13 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| HUAN\_LUYEN\_VIEN | Vỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_TIET\_BUOI\_TAP | Vỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| DANH\_GIA\_PT | Vỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| CHINH\_SACH\_HOA\_HONG | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| LICH\_SU\_DIEU\_CHUYEN | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| HUAN\_LUYEN\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_TIET\_BUOI\_TAP | \[Đọc / Ghi\] | \[mục đích\] |
+| DANH\_GIA\_PT | \[Đọc / Ghi\] | \[mục đích\] |
+| CHINH\_SACH\_HOA\_HONG | \[Đọc / Ghi\] | \[mục đích\] |
+| LICH\_SU\_DIEU\_CHUYEN | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1718,7 +1587,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN10: PT xem danh sách học viên đang phụ trách và số buổi còn lại
+### Chức Năng 10: PT xem danh sách học viên đang phụ trách và số buổi còn lại
 
 *Mã chức năng: CN10 | Người phụ trách: Vỹ | Người review: Huy | Nguồn: Nhóm bổ sung (mục 5.5, Phần B) | Ưu tiên: Nếu còn thời gian | Task Jira: \[mã task\]* 
 
@@ -1743,12 +1612,12 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| LICH\_HEN\_PT | Vỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| HUAN\_LUYEN\_VIEN | Vỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| DANG\_KY\_GOI | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| LICH\_HEN\_PT | \[Đọc / Ghi\] | \[mục đích\] |
+| HUAN\_LUYEN\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
+| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1760,7 +1629,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN11: Lập hóa đơn bán lẻ và tra cứu tồn kho
+### Chức Năng 11: Lập hóa đơn bán lẻ và tra cứu tồn kho
 
 *Mã chức năng: CN11 | Người phụ trách: Quyên | Người review: Mỹ |  Task Jira: \[mã task\]* 
 
@@ -1785,15 +1654,15 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| HOA\_DON | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_TIET\_HOA\_DON | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| SAN\_PHAM | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| DANH\_MUC\_SP | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| TON\_KHO | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| NHAN\_SU | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_TIET\_HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
+| SAN\_PHAM | \[Đọc / Ghi\] | \[mục đích\] |
+| DANH\_MUC\_SP | \[Đọc / Ghi\] | \[mục đích\] |
+| TON\_KHO | \[Đọc / Ghi\] | \[mục đích\] |
+| NHAN\_SU | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1805,7 +1674,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN12: Hội viên tra cứu điểm Loyalty, hạng và lịch sử chi tiêu
+### Chức Năng 12: Hội viên tra cứu điểm Loyalty, hạng và lịch sử chi tiêu
 
 *Mã chức năng: CN12 | Người phụ trách: Quyên | Người review: Mỹ |  Task Jira: \[mã task\]* 
 
@@ -1830,13 +1699,13 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| TAI\_KHOAN\_LOYALTY | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| HANG\_HOI\_VIEN | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| LICH\_SU\_TICH\_DIEM | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| HOA\_DON | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| TAI\_KHOAN\_LOYALTY | \[Đọc / Ghi\] | \[mục đích\] |
+| HANG\_HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| LICH\_SU\_TICH\_DIEM | \[Đọc / Ghi\] | \[mục đích\] |
+| HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
+| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1848,7 +1717,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN13: Hội viên đổi điểm lấy voucher
+### Chức Năng 13: Hội viên đổi điểm lấy voucher
 
 *Mã chức năng: CN13 | Người phụ trách: Quyên | Người review: Mỹ |  Task Jira: \[mã task\]* 
 
@@ -1873,12 +1742,12 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| UU\_DAI\_VOUCHER | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| TAI\_KHOAN\_LOYALTY | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| LICH\_SU\_TICH\_DIEM | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| UU\_DAI\_VOUCHER | \[Đọc / Ghi\] | \[mục đích\] |
+| TAI\_KHOAN\_LOYALTY | \[Đọc / Ghi\] | \[mục đích\] |
+| LICH\_SU\_TICH\_DIEM | \[Đọc / Ghi\] | \[mục đích\] |
+| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1890,7 +1759,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN14: Thống kê gói và sản phẩm bán chạy nhất tại chi nhánh
+### Chức Năng 14: Thống kê gói và sản phẩm bán chạy nhất tại chi nhánh
 
 *Mã chức năng: CN14 | Người phụ trách: Quyên | Người review: Mỹ | Nguồn: Đề bài (mục 4 của đề, cấp chi nhánh) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
 
@@ -1915,13 +1784,13 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| HOA\_DON | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_TIET\_HOA\_DON | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| SAN\_PHAM | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| GOI\_DICH\_VU | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_TIET\_HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
+| SAN\_PHAM | \[Đọc / Ghi\] | \[mục đích\] |
+| GOI\_DICH\_VU | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1933,7 +1802,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN15: Báo cáo tồn kho thực phẩm bổ sung và phụ kiện
+### Chức Năng 15: Báo cáo tồn kho thực phẩm bổ sung và phụ kiện
 
 *Mã chức năng: CN15 | Người phụ trách: Quyên | Người review: Mỹ | Nguồn: Đề bài (mục 4 của đề, cấp chi nhánh) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
 
@@ -1958,12 +1827,12 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| TON\_KHO | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| SAN\_PHAM | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| DANH\_MUC\_SP | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| TON\_KHO | \[Đọc / Ghi\] | \[mục đích\] |
+| SAN\_PHAM | \[Đọc / Ghi\] | \[mục đích\] |
+| DANH\_MUC\_SP | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -1975,7 +1844,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN16: Thống kê tỷ lệ phân bổ hạng hội viên
+### Chức Năng 16: Thống kê tỷ lệ phân bổ hạng hội viên
 
 *Mã chức năng: CN16 | Người phụ trách: Quyên | Người review: Mỹ | Nguồn: Đề bài (mục 4 của đề, cấp công ty) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
 
@@ -2000,10 +1869,10 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| TAI\_KHOAN\_LOYALTY | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| HANG\_HOI\_VIEN | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| TAI\_KHOAN\_LOYALTY | \[Đọc / Ghi\] | \[mục đích\] |
+| HANG\_HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -2015,7 +1884,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN17: Nhập kho và điều chỉnh tồn kho
+### Chức Năng 17: Nhập kho và điều chỉnh tồn kho
 
 *Mã chức năng: CN17 | Người phụ trách: Quyên | Người review: Mỹ | Nguồn: Nhóm bổ sung (mục 5.5, Phần B) | Ưu tiên: Nếu còn thời gian | Task Jira: \[mã task\]* 
 
@@ -2040,12 +1909,12 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| TON\_KHO | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| SAN\_PHAM | Quyên | \[Đọc / Ghi\] | \[mục đích\] |
-| NHAN\_SU | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| TON\_KHO | \[Đọc / Ghi\] | \[mục đích\] |
+| SAN\_PHAM | \[Đọc / Ghi\] | \[mục đích\] |
+| NHAN\_SU | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -2057,7 +1926,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN18: Danh sách nhân sự chi nhánh và lịch sử điều chuyển
+### Chức Năng 18: Danh sách nhân sự chi nhánh và lịch sử điều chuyển
 
 *Mã chức năng: CN18 | Người phụ trách: Mỹ | Người review: Quyên | Nguồn: Nhóm bổ sung (mục 5.5, Phần B) | Ưu tiên: Nếu còn thời gian | Task Jira: \[mã task\]* 
 
@@ -2082,12 +1951,12 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| NHAN\_SU | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| LICH\_SU\_DIEU\_CHUYEN | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| CHUC\_VU | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| NHAN\_SU | \[Đọc / Ghi\] | \[mục đích\] |
+| LICH\_SU\_DIEU\_CHUYEN | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
+| CHUC\_VU | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -2099,7 +1968,7 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ---
 
-### CN19: Danh sách thiết bị phòng tập và tình trạng
+### Chức Năng 19: Danh sách thiết bị phòng tập và tình trạng
 
 *Mã chức năng: CN19 | Người phụ trách: Mỹ | Người review: Quyên | Nguồn: Nhóm bổ sung (mục 5.5, Phần B) | Ưu tiên: Nếu còn thời gian | Task Jira: \[mã task\]* 
 
@@ -2124,10 +1993,10 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
-| Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
-| :---- | :---- | :---- | :---- |
-| THIET\_BI | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| Thực thể / Bảng | Đọc / Ghi | Mục đích |
+| :---- | :---- | :---- |
+| THIET\_BI | \[Đọc / Ghi\] | \[mục đích\] |
+| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
 
 #### 5\. Tần suất
 
@@ -2143,7 +2012,6 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 ### A1. Quy ước đặt mã
 
-* Mã nghiệp vụ của kịch bản: `NV-[nn]` (ghi ở dòng in nghiêng đầu mỗi đặc tả KB).  
 * Mã chức năng mở rộng: `CN[nn]` (CN01 đến CN19), ghi ở dòng in nghiêng đầu mỗi khối ở mục 3\.  
 * Quy tắc nghiệp vụ của chức năng mở rộng: `BR-CN[nn]-[nn]` (ví dụ BR-CN01-01).  
 * Quy tắc nghiệp vụ: `BR[số KB]-[nn]` (ví dụ BR2-01 là quy tắc 1 của KB2).  
@@ -2155,18 +2023,4 @@ Phần nằm giữa hai dòng đánh dấu bên dưới là mẫu; xóa các dò
 
 * Tác nhân: Hội viên, PT, Lễ tân, Nhân viên bán hàng, Kỹ thuật viên Spa, Quản lý chi nhánh, Giám đốc, Hệ thống cổng.  
 * Thao tác dữ liệu: SELECT, INSERT, UPDATE, DELETE, COMMIT, ROLLBACK.  
-* Loại ràng buộc: Miền giá trị, Khóa và liên bộ, Tham chiếu, Liên thuộc tính, Liên quan hệ.  
-* Trạng thái tài liệu: Nháp, Đã review, Đã chốt.
-
-## Phụ lục B: Hướng dẫn điền
-
-* Chọn đúng loại trước khi viết: kịch bản trọng điểm dùng mục 2, chức năng mở rộng dùng mục 3, chính sách và quy trình nền dùng mục 1.5. Xem mục 1.6.  
-* Điền thay cho mọi chỗ trong dấu `[ ]`. Dòng "Gợi ý (đề xuất, nhóm xác nhận)" chỉ là gợi ý từ kế hoạch; dùng xong thì xóa dòng đó hoặc chuyển nội dung thành mục chính thức.  
-* Không bỏ mục nào. Mục nào chưa có nội dung thì ghi "Không có" kèm lý do ngắn.  
-* Mục 3 viết dạng "X phải tồn tại hoặc phải ở trạng thái Y", không viết thao tác của người dùng.  
-* Mục 4: mỗi quy tắc một ý, có mã để mục 5, 6, 10 trích dẫn.  
-* Mục 5: mỗi bước ghi rõ thao tác (SELECT, INSERT, UPDATE), bảng liên quan và điều kiện; luồng chính kết thúc bằng COMMIT. Nhánh rẽ là tình huống hợp lệ nhưng khác luồng chính; tình huống vi phạm quy tắc đưa vào mục 6\.  
-* Mục 6: mọi điểm có thể làm giao dịch thất bại đều có một dòng, ghi rõ có ROLLBACK hay không.  
-* Mục 8.2: ghi công thức và tham chiếu mục của Bảng giả định chung, không ghi số trần.  
-* Mục 9: đầu vào cho ERD ở Tuần 2\. Mục 10: đầu vào cho danh mục ràng buộc ở Tuần 2 và Tuần 3\. Mục 11: chỉ ghi hướng, chưa cam kết kỹ thuật.  
-* Sau khi điền xong: đổi Trạng thái sang "In review" khi người review đã nhận xét trên task Jira, và sang "Done" khi nhóm thống nhất.
+* Loại ràng buộc: Miền giá trị, Khóa và liên bộ, Tham chiếu, Liên thuộc tính, Liên quan hệ.
