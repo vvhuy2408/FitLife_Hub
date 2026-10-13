@@ -619,6 +619,16 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
   * \[Nội dung quy tắc, nêu rõ ngưỡng, điều kiện, ngoại lệ nếu có\]  
 * **BR4-02 \[Tên quy tắc\]**  
   * \[...\]
+* **BR4-02 \[Quy tắc quan hệ chi nhánh – chính sách hoa hồng\]**  
+  * Mỗi chính sách hoa hồng (CHINH_SACH_HOA_HONG) thuộc về duy nhất một chi nhánh (CHI_NHANH). Một chi nhánh có thể thiết lập và ban hành nhiều chính sách hoa hồng khác nhau (theo mốc thời gian, trình độ PT hoặc loại hình gói tập).
+* **BR4-02 \[Quy tắc quan hệ chi nhánh – buổi tập\]**  
+  * Một chi nhánh (CHI_NHANH) diễn ra nhiều buổi tập. Mỗi buổi tập (CHI_TIET_BUOI_TAP) xảy ra tại địa điểm thuộc đúng một chi nhánh.
+* **BR4-02 \[Quy tắc quan hệ chi nhánh – lịch sử điều chuyển\]**  
+  * Một chi nhánh (CHI_NHANH) tiếp nhận nhiều lượt điều chuyển nhân sự. Một bản ghi điều chuyển (LICH_SU_DIEU_CHUYEN) chỉ gắn với đúng một chi nhánh công tác trong khoảng thời gian hiệu lực.
+* **BR4-02 \[Quy tắc quan hệ huấn luyện viên – buổi tập\]**  
+  * Một Huấn luyện viên cá nhân (HUAN_LUYEN_VIEN) thực hiện nhiều buổi dạy trong tháng. Mỗi buổi dạy (CHI_TIET_BUOI_TAP) được phụ trách bởi đúng một PT.
+* **BR4-02 \[Quy tắc quan hệ huấn luyện viên – lịch sử điều chuyển\]**  
+  * Một PT (HUAN_LUYEN_VIEN) có thể có nhiều bản ghi lịch sử điều chuyển công tác giữa các chi nhánh. Mỗi bản ghi điều chuyển (LICH_SU_DIEU_CHUYEN) thuộc về đúng một PT.
 
 *Gợi ý (đề xuất, nhóm xác nhận): Mỗi nhân sự tại một thời điểm có đúng một bản ghi công tác đang mở; các khoảng thời gian công tác của cùng một nhân sự không chồng lấn; hoa hồng tính theo chi nhánh tại thời điểm buổi tập và theo CHINH\_SACH\_HOA\_HONG.*
 
