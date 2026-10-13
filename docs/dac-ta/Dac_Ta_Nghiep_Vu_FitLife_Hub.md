@@ -209,9 +209,13 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 1.5.4.2 \[Mỹ\] Chính sách hoa hồng PT
 
-* **Mô tả:** \[Đơn giá hoặc tỷ lệ hoa hồng theo buổi dạy, cách áp dụng theo chi nhánh tại thời điểm tập.\]  
+* **Mô tả:** Quy định đơn giá cố định (VNĐ/buổi) hoặc tỉ lệ phần trăm (%) hoa hồng trích thưởng cho Huấn luyện viên cá nhân (PT) trên mỗi buổi dạy hoàn thành, được áp dụng động dựa theo chi nhánh mà PT công tác tại chính thời điểm buổi tập diễn ra.
 * **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** CHINH\_SACH\_HOA\_HONG
+  - **Đơn giá và tỉ lệ hoa hồng nền:** Mỗi chi nhánh thiết lập khung hoa hồng riêng theo đơn giá cố định hoặc tỉ lệ phần trăm tương ứng với trình độ và loại hình gói tập trong bảng CHINH_SACH_HOA_HONG.
+  - **Điều kiện ghi nhận hoa hồng:** Hoa hồng chỉ được tính đối với những buổi dạy có trạng thái xác nhận hoàn thành (Status = 'HoanThanh') trong CHI_TIET_BUOI_TAP. Các ca bị hủy hoặc chưa hoàn thành không được ghi nhận.
+  - **Tổng hợp và chốt sổ định kỳ:** Vào ngày đầu tiên của tháng tiếp theo, hệ thống tự động chạy tác vụ gom nhóm để tính tổng hoa hồng tháng cho PT bằng tổng tiền hoa hồng của tất cả các buổi dạy hoàn thành trong tháng đó.
+  - **Xác định chi nhánh tính hoa hồng (Giải quyết Bài toán 5):** Chi nhánh áp dụng để tính hoa hồng cho một buổi dạy được truy xuất từ lịch sử điều chuyển (LICH_SU_DIEU_CHUYEN) của PT tại thời điểm dạy (NgayTap nằm trong khoảng [NgayBatDau, NgayKetThuc]). Không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng để tính luôn cho các buổi tập ở chi nhánh cũ.
+* **Thực thể liên quan:** CHINH\_SACH\_HOA\_HONG, CHI_NHANH, CHI_TIET_BUOI_TAP, HUAN_LUYEN_VIEN, LICH_SU_DIEU_CHUYEN.
 
 #### 1.5.4.3 \[Mỹ\] Quản lý thiết bị phòng tập
 
