@@ -422,10 +422,17 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| Số lượt mỗi ngày | 36.000 hội viên x 3,5 buổi mỗi tuần / 7 (mục 3.2) | 18.000 |
-| Số lượt trong 17h-20h | 18.000 x 65% (mục 3.2, 3.4) | khoảng 11.700 |
-| Số lượt mỗi giây (trung bình) | 11.700 / 10.800 giây (mục 3.4) | khoảng 1,08 |
-| Số lượt mỗi giây (đỉnh) | 1,08 x hệ số đỉnh 3 đến 5 (mục 3.4) | 3 đến 5,4 |
+| Số lượt check-in mỗi ngày (toàn hệ thống) | 36.000 hội viên x 3,5 buổi mỗi tuần / 7 (mục 3.2) | 18.000 |
+| Số lượt check-in mỗi ngày (mỗi chi nhánh) | 18.000 / 12 chi nhánh | 1.500 |
+| Số lượt trong khung 17h-20h (toàn hệ thống) | 18.000 x 65% | khoảng 11.700 |
+| Số lượt mỗi giờ trong khung cao điểm | 11.700 / 3 giờ | khoảng 3.900 |
+| Số lượt mỗi giờ trong khung cao điểm (mỗi chi nhánh) | 3.900 / 12 chi nhánh | khoảng 325 |
+| Số lượt mỗi giây (trung bình cao điểm) | 11.700 / 10.800 giây | khoảng 1,08 |
+| Số lượt mỗi giây (đỉnh) | 1,08 x hệ số đỉnh 3 đến 5 | khoảng 3 đến 5,4 |
+| Số thao tác đọc mỗi ngày (kiểm tra thẻ và đăng ký gói) | 1 lượt đọc x 18.000 lượt | 18.000 lượt kiểm tra |
+| Số thao tác ghi mỗi ngày | 1 dòng log x 18.000 lượt | 18.000 dòng |
+| Số dòng log mới mỗi tháng | 18.000 x 30 | khoảng 540.000 |
+| Số dòng log của bảng thử nghiệm (3 tháng) | 18.000 x 90 | khoảng 1,6 triệu |
 
 * **8.3 Thời gian phản hồi mục tiêu**
   * Dưới 50 ms mỗi lượt xác thực.
@@ -1137,9 +1144,16 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| Số lượt tra cứu mỗi ngày | 7.200 hội viên x 1 đến 2 lượt (mục 3.3, 3.4) | 7.200 đến 14.400 |
-| Số lượt đánh giá PT mỗi ngày | 40% x 1.540 ca (mục 3.3) | khoảng 620 |
-| \[Số lần trong giờ cao điểm\] | \[công thức\] | \[số\] |
+| Số hội viên mở ứng dụng mỗi ngày | 20% x 36.000 | 7.200 |
+| Số lượt tra cứu mỗi ngày (toàn hệ thống) | 7.200 hội viên x 1 đến 2 lượt | 7.200 đến 14.400 |
+| Số lượt tra cứu mỗi ngày (mỗi chi nhánh) | (7.200 đến 14.400) / 12 chi nhánh | 600 đến 1.200 |
+| Số lượt tra cứu trong khung 17h-20h | (7.200 đến 14.400) x 65% | 4.680 đến 9.360 |
+| Số lượt tra cứu mỗi giây trong cao điểm | (4.680 đến 9.360) / 10.800 giây | khoảng 0,43 đến 0,87 |
+| Số lượt đánh giá PT mỗi ngày | 40% x 1.540 ca hoàn thành | khoảng 620 |
+| Số lượt đánh giá tối đa mỗi ngày | bằng số ca PT hoàn thành mỗi ngày | khoảng 1.540 |
+| Số lượt đánh giá mỗi năm | 620 x 365 | khoảng 226.000 |
+| Số dòng check-in của một hội viên mỗi tháng | 18.000 x 30 / 36.000 | khoảng 15 |
+| Số lịch hẹn PT của một hội viên có gói PT mỗi tháng | 1.540 x 30 / 4.320 | khoảng 11 |
 
 * **8.3 Thời gian phản hồi mục tiêu**  
   * \[Ví dụ: dưới 50 ms mỗi lượt xác thực\]
@@ -1364,12 +1378,12 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 5\. Tần suất
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| Số hội viên mới đăng ký mỗi ngày (toàn hệ thống) | khoảng 30% x 150 đến 200 giao dịch đăng ký và gia hạn mỗi ngày (mục 3.3) | khoảng 50 |
-| Số hội viên mới đăng ký mỗi ngày (mỗi chi nhánh) | 50 / 12 chi nhánh (mục 3.2, 3.3) | khoảng 4 |
-| Số thẻ và mã QR cấp mỗi ngày | mỗi hội viên mới được cấp 1 thẻ, 1 mã QR (BR-CN01-02, BR-CN01-04) | khoảng 50 |
-| Số hội viên mới mỗi năm | 50 x 365 (mục 3.3) | khoảng 18.250 |
+| Số hội viên mới đăng ký mỗi ngày (toàn hệ thống) | khoảng 30% x 150 đến 200 giao dịch đăng ký và gia hạn mỗi ngày | khoảng 50 |
+| Số hội viên mới đăng ký mỗi ngày (mỗi chi nhánh) | 50 / 12 chi nhánh | khoảng 4 |
+| Số thẻ và mã QR cấp mỗi ngày | mỗi hội viên mới được cấp 1 thẻ, 1 mã QR | khoảng 50 |
+| Số hội viên mới mỗi năm | 50 x 365 | khoảng 18.250 |
 
 ---
 
@@ -1425,7 +1439,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 5\. Tần suất
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
 | Giao dịch đăng ký mới và gia hạn gói hội viên mỗi ngày (toàn hệ thống, cả quầy và trực tuyến) | mục 3.2 | 150 đến 200 |
 | Giao dịch gia hạn trực tuyến mỗi ngày | mục 3.3 | khoảng 40 |
@@ -1433,8 +1447,8 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 | Giao dịch vé Spa lẻ mỗi ngày | mục 3.2 | 180 đến 240 |
 | Tổng giao dịch CN02 tại quầy mỗi ngày | (150 đến 200) - 40 + (30 đến 50) + (180 đến 240) | 320 đến 450 |
 | Giao dịch CN02 mỗi chi nhánh mỗi ngày | (320 đến 450) / 12 chi nhánh | khoảng 27 đến 38 |
-
-*Ghi chú: CN02 không có tham số giờ cao điểm riêng; tải hóa đơn thấp (khoảng 0,07 hóa đơn mỗi giây, xem KB3) nên không đặt thời gian phản hồi mục tiêu, chỉ ghi nhận số lượng.*
+| Số hóa đơn tạo ra mỗi ngày | mỗi giao dịch một hóa đơn, bằng số giao dịch | 320 đến 450 |
+| Số hóa đơn trong khung 17h-20h | (320 đến 450) x 65% (tỷ lệ của hóa đơn, mục 3.4 KB3) | khoảng 208 đến 293 |
 
 ---
 
@@ -1472,11 +1486,13 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 5\. Tần suất
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
-
-*Gợi ý (từ Bảng giả định chung): Khoảng 40 giao dịch mỗi ngày, bằng 30% số giao dịch gia hạn (mục 3.3).*
+| Số giao dịch gia hạn trực tuyến mỗi ngày | 30% x 70% x (150 đến 200) = 32 đến 42 | khoảng 40 |
+| Số giao dịch gia hạn trực tuyến mỗi chi nhánh mỗi ngày | 40 / 12 chi nhánh | khoảng 3,3 |
+| Số hóa đơn tạo ra mỗi ngày | mỗi giao dịch một hóa đơn | khoảng 40 |
+| Số dòng ghi vào DANG_KY_GOI mỗi ngày | mỗi lần gia hạn tạo một đăng ký mới | khoảng 40 |
+| Số hóa đơn trong khung 17h-20h | 40 x 65% | khoảng 26 (khoảng 8,7 mỗi giờ) |
 
 ---
 
@@ -1515,9 +1531,11 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
-
-*Gợi ý (từ Bảng giả định chung): Gộp vào nhóm truy vấn ad-hoc 40 đến 60 lượt mỗi ngày (mục 3.2); dữ liệu log khoảng 540.000 dòng mỗi tháng (mục 3.4).*
+| Số lượt truy vấn mỗi ngày (trần, dùng chung nhóm ad-hoc) | mục 3.2 | tối đa 40 đến 60 |
+| Số dòng kết quả cho một chi nhánh trong một ngày | 18.000 / 12 chi nhánh | khoảng 1.500 |
+| Số dòng kết quả cho khung 17h-20h của một chi nhánh | 11.700 / 12 chi nhánh | khoảng 975 |
+| Số dòng kết quả cho một giờ cao điểm của một chi nhánh | 3.900 / 12 chi nhánh | khoảng 325 |
+| Số dòng log toàn hệ thống mỗi tháng | 18.000 x 30 (mục 3.4) | khoảng 540.000 |
 
 ---
 
@@ -1556,7 +1574,13 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
+| Số lượt truy vấn ad-hoc mỗi ngày (trần, dùng chung) | mục 3.2 | tối đa 40 đến 60 |
+| Số lần chạy trong báo cáo vận hành toàn chuỗi | 1 lần mỗi ngày, lúc 00:00 | 1 |
+| Số hội viên phải xét mỗi lần chạy (toàn hệ thống) | mục 3.2 | 36.000 |
+| Số hội viên phải xét mỗi lần chạy (mỗi chi nhánh) | 36.000 / 12 chi nhánh | khoảng 3.000 |
+| Số hội viên hết hạn gói mỗi ngày | 36.000 / 180 ngày vòng đời gói | khoảng 200 |
+| Số hội viên sắp hết hạn trong 7 ngày tới (toàn hệ thống) | 200 x 7 | khoảng 1.400 |
+| Số hội viên sắp hết hạn trong 7 ngày tới (mỗi chi nhánh) | 1.400 / 12 chi nhánh | khoảng 117 |
 
 *Gợi ý (từ Bảng giả định chung): Gộp vào nhóm truy vấn ad-hoc 40 đến 60 lượt mỗi ngày; có thể chạy trong báo cáo vận hành toàn chuỗi 1 lần mỗi ngày (mục 3.2).*
 
@@ -1611,13 +1635,13 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 5\. Tần suất
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
 | Số lịch hẹn Spa mỗi ngày (toàn hệ thống) | mục 3.2 | 180 đến 240 |
-| Số lịch hẹn Spa mỗi chi nhánh mỗi ngày | (180 đến 240) / 12 chi nhánh (mục 3.2) | khoảng 15 đến 20 |
-| Số lịch hẹn mỗi kỹ thuật viên mỗi ngày | 210 / 48 kỹ thuật viên (mục 3.2) | khoảng 4 đến 5 |
-| Số lượt hủy lịch Spa mỗi ngày | 10% x lịch hẹn mỗi ngày (mục 3.3) | khoảng 20 đến 24 |
-| Số dòng LICH\_HEN\_SPA mỗi năm | 210 x 365 (mục 3.6) | khoảng 80.000 |
+| Số lịch hẹn Spa mỗi chi nhánh mỗi ngày | (180 đến 240) / 12 chi nhánh | khoảng 15 đến 20 |
+| Số lịch hẹn mỗi kỹ thuật viên mỗi ngày | 210 / 48 kỹ thuật viên | khoảng 4 đến 5 |
+| Số lượt hủy lịch Spa mỗi ngày | 10% x lịch hẹn mỗi ngày | khoảng 20 đến 24 |
+| Số dòng LICH\_HEN\_SPA mỗi năm | 210 x 365 | khoảng 80.000 |
 
 ---
 
@@ -1654,9 +1678,12 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 5\. Tần suất
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
+| Số lượt tra cứu tại quầy mỗi ngày (toàn hệ thống) | mục 3.3 | khoảng 300 |
+| Số lượt tra cứu tại quầy mỗi chi nhánh mỗi ngày | 300 / 12 chi nhánh | khoảng 25 |
+| Tỷ lệ so với số lượt check-in mỗi ngày | 300 / 18.000 | khoảng 1,7% |
+| Số thao tác ghi | chức năng chỉ đọc | 0 |
 
 *Gợi ý (từ Bảng giả định chung): Khoảng 300 lượt mỗi ngày, khoảng 25 lượt mỗi chi nhánh (mục 3.3).*
 
