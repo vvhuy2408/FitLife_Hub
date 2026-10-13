@@ -3,12 +3,12 @@
 ## Mục lục
 
 - [1\. Tổng quan](#1-tổng-quan)  
-  - [1.1 Phạm vi và các quyết định](#11-phạm-vi-và-các-quyết-định-đã-chốt)  
+  - [1.1 Phạm vi và các quyết định](#11-phạm-vi-và-các-quyết-định)  
   - [1.2 Sơ đồ nghiệp vụ tổng quan](#12-sơ-đồ-nghiệp-vụ-tổng-quan)  
   - [1.3 Bảng phân chia kịch bản](#13-bảng-phân-công-8-kịch-bản)  
   - [1.4 Tham số cốt lõi của Bảng giả định chung](#14-tham-số-cốt-lõi-của-bảng-giả-định-chung)  
   - [1.5 Mô tả quy trình và chính sách nền theo phân hệ](#15-mô-tả-quy-trình-và-chính-sách-nền-theo-phân-hệ)  
-- [2\. Đặc tả nghiệp vụ trọng điểm](#2-đặc-tả-nghiệp-vụ-trọng-điểm-8-kịch-bản)  
+- [2\. Đặc tả nghiệp vụ trọng điểm](#2-đặc-tả-nghiệp-vụ-trọng-điểm)  
   - [Kịch Bản 1: Check-in bằng mã QR tại cổng giờ cao điểm](#kb1-check-in-bằng-mã-qr-tại-cổng-giờ-cao-điểm)  
   - [Kịch Bản 2: Đặt lịch hẹn PT 1-1 và chống xung đột lịch (Overbooking)](#kb2-đặt-lịch-hẹn-pt-1-1-và-chống-xung-đột-lịch-overbooking)  
   - [Kịch Bản 3: Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên](#kb3-thanh-toán-hóa-đơn-cập-nhật-điểm-loyalty-và-xét-hạng-hội-viên)  
@@ -54,6 +54,7 @@
 * Hạng hội viên (Silver, Gold, Platinum) tính theo tổng chi tiêu 12 tháng gần nhất (cuộn theo thời gian). Điểm Loyalty: 1 điểm \= 1.000 VNĐ.  
 * Spa có lịch hẹn riêng, quản lý theo kỹ thuật viên Spa; vé Spa lẻ là một loại gói và tạo hóa đơn riêng. GroupX là một loại gói, không đặt lịch theo buổi.  
 * Vai trò: Hội viên, PT, Lễ tân, Nhân viên bán hàng, Kỹ thuật viên Spa, Quản lý chi nhánh, Giám đốc (Ban giám đốc).
+* Hệ thống chỉ lưu thông tin định danh. Thông tin nhận diện khuôn mặt và thông tin thẻ thanh toán của hội viên không nằm trong phạm vi của hệ thống.
 
 ### 1.2 Sơ đồ nghiệp vụ tổng quan
 
@@ -233,12 +234,12 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 * **Quy tắc / chính sách:**
   * Thời hạn gói Trọn gói chỉ nhận một trong các giá trị 1, 3, 6, 12 tháng. Ngày hết hạn bằng ngày bắt đầu cộng số tháng của gói.
-  * Đơn giá trong gói dịch vụ là tổng giá của cả gói, đơn vị VNĐ, không âm. Khi giá thay đổi, các đăng ký đã bán không bị ảnh hưởng vì hóa đơn lưu giá tại thời điểm bán.
-  * Hội viên có gói Trọn gói còn hiệu lực được dùng Gym, Yoga, GroupX và Sauna không giới hạn số lần. Việc đặt lịch hẹn Spa và buổi PT 1-1 không nằm trong quyền lợi này.
-  * Hội viên có gói còn hiệu lực được tham gia lớp GroupX mà không cần đặt chỗ theo buổi.
-  * Gói PT 1-1 là gói riêng, có số buổi cố định. Số buổi PT còn lại không âm.
-  * Vé Spa lẻ bán theo lượt, không yêu cầu hội viên có gói Trọn gói, mỗi lần bán tạo một hóa đơn riêng.
-  * Một hội viên có thể có nhiều đăng ký gói tại cùng thời điểm (ví dụ gói Trọn gói và gói PT 1-1). Với gói cùng loại, mua khi gói cũ còn hạn thì cộng nối tiếp vào cuối hạn cũ.
+  * Hội viên có gói Trọn gói còn hiệu lực được dùng Gym, Yoga, GroupX và Sauna không giới hạn số lần. 
+  * Việc đặt lịch hẹn Spa và buổi PT 1-1 không nằm trong quyền lợi trọn gói.
+  * Hội viên có gói Trọn gói được tham gia lớp GroupX mà không cần đặt chỗ theo buổi.
+  * Gói PT 1-1 là gói riêng.
+  * Vé Spa lẻ bán theo lượt, chỉ bán nội bộ hệ thống (là hội viên).
+  * Một hội viên có thể có nhiều đăng ký gói tại cùng thời điểm.
   * Hệ thống không hỗ trợ trừ tiền định kỳ tự động. Muốn kéo dài thời hạn, hội viên gia hạn thủ công tại quầy hoặc trực tuyến.
  
 * **Thực thể liên quan:** GOI\_DICH\_VU, DANG\_KY\_GOI
@@ -257,14 +258,13 @@ Nhóm 6. Báo cáo của Ban quản lý
 * **Quy tắc / chính sách:**
   * Họ tên, ngày sinh, số điện thoại và CCCD là bắt buộc khi đăng ký. Email là tùy chọn.
   * CCCD, số điện thoại không được trùng giữa các hội viên.
-  * Hội viên phải đủ 16 tuổi tính đến ngày đăng ký.
-  * Mỗi mã QR gắn với đúng một hội viên; mỗi hội viên có tối đa một thẻ ở trạng thái hoạt động tại một thời điểm.
+  * Hội viên phải đủ 16 tuổi trở lên.
+  * Mỗi mã QR gắn với đúng một hội viên.
+  * Mỗi hội viên có tối đa một thẻ ở trạng thái hoạt động tại một thời điểm.
   * Thẻ chỉ nhận các giá trị hoạt động, khóa.
-  * Chỉ nhận các giá trị đang hoạt động, hết hạn, hủy. Một đăng ký ở trạng thái đang hoạt động khi ngày hiện tại nằm trong khoảng từ ngày bắt đầu đến ngày hết hạn.
+  * Chỉ nhận các giá trị đang hoạt động, hết hạn, hủy.
   * Ngày bắt đầu không nhỏ hơn ngày mua; ngày hết hạn lớn hơn ngày bắt đầu.
   * Chỉ cấp thẻ cho hội viên khi có ít nhất một đăng ký gói đã thanh toán.
-  * Hội viên chỉ xem được thông tin gói, thẻ và thời hạn của chính mình.
-  * Hệ thống chỉ lưu thông tin định danh. Thông tin nhận diện khuôn mặt và thông tin thẻ thanh toán của hội viên không nằm trong phạm vi của hệ thống.
 
 * **Thực thể liên quan:** HOI\_VIEN, THE\_HOI\_VIEN, DANG\_KY\_GOI
 
@@ -278,11 +278,8 @@ Nhóm 6. Báo cáo của Ban quản lý
   * Quản lý chi nhánh cập nhật thông tin kỹ thuật viên.
 
 * **Quy tắc / chính sách:**
-  * Tại một thời điểm, mỗi kỹ thuật viên chỉ thuộc đúng một chi nhánh. Việc điều chuyển giữa chi nhánh dùng chung cơ chế lịch sử điều chuyển của nhân sự: mỗi giai đoạn công tác có ngày bắt đầu, ngày kết thúc và chi nhánh; các giai đoạn của cùng một người không chồng lấn; ngày kết thúc để trống nghĩa là đang công tác.
   * Kỹ thuật viên chỉ nhận lịch hẹn Spa tại chi nhánh mình đang công tác tại ngày hẹn.
   * Mỗi kỹ thuật viên trong một ngày và một ca chỉ nhận tối đa một lịch hẹn chưa hủy.
-  * Số lịch hẹn phục vụ trong tháng không bị giới hạn ngoài ràng buộc mỗi ca một lịch hẹn nêu trên.
-  * Kỹ thuật viên đã nghỉ việc hoặc không còn bản ghi công tác đang mở thì không nhận lịch hẹn mới.
 
 * **Thực thể liên quan:** KY\_THUAT\_VIEN, NHAN\_SU
 
@@ -363,13 +360,18 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
-* **BR1-01 Đăng ký còn hiệu lực**
+* **BR1-01:**
   * Hội viên chỉ được vào khi có ít nhất một đăng ký gói còn hiệu lực tại thời điểm quét. Đăng ký còn hiệu lực là đăng ký ở trạng thái hoạt động và có ngày quét nằm trong khoảng từ ngày bắt đầu đến ngày hết hạn.
-* **BR1-02 Thẻ không dùng được**
+* **BR1-02:**
   * Thẻ ở trạng thái khóa thì không được dùng để vào. 
-* **BR1-03 Quan hệ của lượt check-in**
-  * Mỗi lượt vào hợp lệ tạo đúng một lượt check-in. Mỗi lượt check-in thuộc về đúng một hội viên, một chi nhánh và một thiết bị cổng; một hội viên có thể có nhiều lượt check-in.
-* **BR1-05 Số lượt check-in mỗi ngày** Mỗi hội viên không giới hạn tối đa số lượt check-in tại mỗi chi nhánh.
+* **BR1-03:**
+  * Mỗi lượt vào hợp lệ tạo đúng một lượt check-in.
+* **BR1-04:**
+  * Mỗi lượt check-in thuộc về đúng một hội viên, một chi nhánh và một thiết bị cổng.
+* **BR1-05:**  
+  * Một hội viên có thể có nhiều lượt check-in.
+* **BR1-06:** 
+  * Mỗi hội viên không giới hạn tối đa số lượt check-in tại mỗi chi nhánh.
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
 
@@ -1532,12 +1534,12 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 ### Chức Năng 06: Đặt và hủy lịch hẹn Spa
 
-*Mã chức năng: CN06 | Người phụ trách: Huy | Người review: Vỹ | Nguồn: Nhóm bổ sung (mục 5.5, Phần B) | Ưu tiên: Nếu còn thời gian | Task Jira: \[mã task\]* 
+*Mã chức năng: CN06 | Người phụ trách: Huy | Người review: Vỹ* 
 
 #### 1\. Mô tả
 
 * **Tên chức năng:** Đặt và hủy lịch hẹn Spa  
-* **Mô tả:** Hội viên đặt hoặc hủy lịch hẹn Spa theo kỹ thuật viên và ca; ràng buộc chống trùng lịch cùng loại với Overbooking PT.
+* **Mô tả:** Hội viên đặt hoặc hủy lịch hẹn Spa theo ca; ràng buộc chống trùng lịch cùng loại với Overbooking PT.
 
 #### 2\. Tác nhân (Actors)
 
@@ -1546,8 +1548,8 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN06-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
+* **BR-CN06-01**  
+  * Một kỹ thuật viên trong một ngày và một ca chỉ nhận tối đa một lịch hẹn chưa hủy.
 * **BR-CN06-02 \[Tên quy tắc\]**  
   * \[...\]
 
