@@ -265,13 +265,25 @@ Nhóm 6. Báo cáo của Ban quản lý
   * Chỉ cấp thẻ cho hội viên khi có ít nhất một đăng ký gói đã thanh toán.
   * Hội viên chỉ xem được thông tin gói, thẻ và thời hạn của chính mình.
   * Hệ thống chỉ lưu thông tin định danh. Thông tin nhận diện khuôn mặt và thông tin thẻ thanh toán của hội viên không nằm trong phạm vi của hệ thống.
-  
+
 * **Thực thể liên quan:** HOI\_VIEN, THE\_HOI\_VIEN, DANG\_KY\_GOI
 
-#### 1.5.1.3 \[Huy\] Quản lý thông tin kỹ thuật viên Spa
+#### 1.5.1.3 Quản lý thông tin kỹ thuật viên Spa
 
-* **Mô tả:** \[Thông tin kỹ thuật viên (chuyên môn, chi nhánh làm việc); kỹ thuật viên là thực thể con của NHAN\_SU.\]  
-* **Quy tắc / chính sách:** \[...\]  
+* **Mô tả:**
+  * Kỹ thuật viên Spa là nhân sự thực hiện các dịch vụ Spa, Sauna và phục hồi cơ theo lịch hẹn. Kỹ thuật viên là thực thể con của nhân sự: các thông tin chung (họ tên, ngày sinh, CCCD, số điện thoại, chi nhánh công tác, lịch sử điều chuyển) do nhân sự quản lý.
+  * Thông tin riêng của kỹ thuật viên: chuyên môn có thể có nhiều chuyên môn.
+  * Số lượng kỹ thuật viên theo Bảng giả định chung: 48 người, 4 người mỗi chi nhánh.
+  * Số khách phục vụ trong tháng không lưu trong cơ sở dữ liệu; hệ thống tính khi cần từ lịch sử cuộc hẹn spa.
+  * Quản lý chi nhánh cập nhật thông tin kỹ thuật viên.
+
+* **Quy tắc / chính sách:**
+  * Tại một thời điểm, mỗi kỹ thuật viên chỉ thuộc đúng một chi nhánh. Việc điều chuyển giữa chi nhánh dùng chung cơ chế lịch sử điều chuyển của nhân sự: mỗi giai đoạn công tác có ngày bắt đầu, ngày kết thúc và chi nhánh; các giai đoạn của cùng một người không chồng lấn; ngày kết thúc để trống nghĩa là đang công tác.
+  * Kỹ thuật viên chỉ nhận lịch hẹn Spa tại chi nhánh mình đang công tác tại ngày hẹn.
+  * Mỗi kỹ thuật viên trong một ngày và một ca chỉ nhận tối đa một lịch hẹn chưa hủy.
+  * Số lịch hẹn phục vụ trong tháng không bị giới hạn ngoài ràng buộc mỗi ca một lịch hẹn nêu trên.
+  * Kỹ thuật viên đã nghỉ việc hoặc không còn bản ghi công tác đang mở thì không nhận lịch hẹn mới.
+
 * **Thực thể liên quan:** KY\_THUAT\_VIEN, NHAN\_SU
 
 #### 1.5.2.1 \[Vỹ\] Quản lý thông tin HLV
