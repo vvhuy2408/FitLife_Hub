@@ -203,19 +203,30 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 1.5.4.1 \[Mỹ\] Cơ cấu 12 chi nhánh và phân quyền nhân sự
 
-* **Mô tả:** \[Mã chi nhánh, địa chỉ, điện thoại, giờ mở và đóng cửa, dịch vụ và tiện ích có tại chi nhánh; phân quyền Lễ tân, Nhân viên bán hàng, Kỹ thuật viên Spa, Quản lý, Giám đốc.\]  
-* **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** CHI\_NHANH, DICH\_VU\_CHI\_NHANH, NHAN\_SU, CHUC\_VU
+* **Mô tả:** Quản lý thông tin định danh và thông số vận hành của 12 chi nhánh thuộc chuỗi FitLife Hub (bao gồm mã chi nhánh, địa chỉ, điện thoại, giờ mở và đóng cửa, dịch vụ và tiện ích có tại chi nhánh). Quy định cơ chế phân quyền và phạm vi truy cập dữ liệu chi tiết cho 6 vai trò nhân sự gồm lễ tân, nhân viên bán hàng, kỹ thuật viên Spa, huấn luyện viên cá nhân (PT), quản lý chi nhánh và ban giám đốc.
+* **Quy tắc / chính sách:** 
+  - **Cơ cấu quản lý thông tin 12 chi nhánh:**
+    - Mỗi chi nhánh được định danh bằng MaCN duy nhất, lưu trữ đầy đủ thông tin (DiaChi, Sdt) và khung giờ vận hành cố định (GioMoCua, GioDongCua).
+    - **Cấu hình dịch vụ & tiện ích:** Mỗi chi nhánh được thiết lập danh mục dịch vụ/tiện ích hiện có trong bảng DICH_VU_CHI_NHANH (ví dụ: Khu Gym, Phòng Yoga, Phòng GroupX, Khu Spa, Cửa hàng F&B) để phục vụ việc tra cứu của hội viên và làm căn cứ kiểm tra ràng buộc khi hội viên đặt lịch hẹn.
+  - **Chính sách phân quyền nhân sự theo vai trò:**
+    - Lễ tân: Đăng ký hội viên mới, bán/gia hạn gói tập tại quầy, phát hành thẻ/mã QR, tra cứu trạng thái gói tập và hỗ trợ xác thực hội viên ra/vào quầy.
+    - Nhân viên bán hàng: Lập hóa đơn bán lẻ thực phẩm bổ sung/phụ kiện (Whey, nước uống, thảm,...), tra cứu tồn kho sản phẩm theo chi nhánh, lập phiếu nhập kho và kiểm kê tồn kho.
+    - Kỹ thuật viên Spa: Xem lịch hẹn Spa được phân công, xác nhận hoàn thành ca trị liệu. Một kỹ thuật viên trong một ca chỉ nhận tối đa 01 lịch hẹn Spa chưa bị hủy.
+    - Huấn luyện viên cá nhân: Xem lịch dạy theo tuần, xác nhận hoàn thành ca dạy, cập nhật chỉ số InBody và nhật ký tiến độ của học viên.
+    - Quản lý chi nhánh: Xem báo cáo doanh thu đóng ca tại chi nhánh, giám sát tỷ lệ lấp đầy phòng tập giờ cao điểm, quản lý danh sách nhân sự tại chi nhánh.
+    - Ban giám đốc: Truy cập toàn bộ báo cáo doanh thu của 12 chi nhánh, so sánh hiệu quả kinh doanh giữa các chi nhánh, xem thống kê doanh thu các gói dịch vụ và phê duyệt chính sách hoa hồng/đơn điều chuyển toàn hệ thống.
+  - **Quy tắc công tác và điều chuyển:** Mỗi nhân sự (NHAN\_SU) thuộc về một chức vụ chính (CHUC\_VU). Việc thay đổi địa điểm công tác giữa các chi nhánh phải được ghi nhận vào bảng lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) theo khoảng thời gian [NgayBatDau, NgayKetThuc] để tính toán hoa hồng chuẩn xác.
+* **Thực thể liên quan:** CHI\_NHANH, DICH\_VU\_CHI\_NHANH, NHAN\_SU, CHUC\_VU, LICH\_SU\_DIEU\_CHUYEN, KY\_THUAT\_VIEN, HUAN\_LUYEN\_VIEN.
 
 #### 1.5.4.2 \[Mỹ\] Chính sách hoa hồng PT
 
 * **Mô tả:** Quy định đơn giá cố định (VNĐ/buổi) hoặc tỉ lệ phần trăm (%) hoa hồng trích thưởng cho Huấn luyện viên cá nhân (PT) trên mỗi buổi dạy hoàn thành, được áp dụng động dựa theo chi nhánh mà PT công tác tại chính thời điểm buổi tập diễn ra.
-* **Quy tắc / chính sách:** \[...\]  
-  - **Đơn giá và tỉ lệ hoa hồng nền:** Mỗi chi nhánh thiết lập khung hoa hồng riêng theo đơn giá cố định hoặc tỉ lệ phần trăm tương ứng với trình độ và loại hình gói tập trong bảng CHINH_SACH_HOA_HONG.
-  - **Điều kiện ghi nhận hoa hồng:** Hoa hồng chỉ được tính đối với những buổi dạy có trạng thái xác nhận hoàn thành (Status = 'HoanThanh') trong CHI_TIET_BUOI_TAP. Các ca bị hủy hoặc chưa hoàn thành không được ghi nhận.
+* **Quy tắc / chính sách:** 
+  - **Đơn giá và tỉ lệ hoa hồng nền:** Mỗi chi nhánh thiết lập khung hoa hồng riêng theo đơn giá cố định hoặc tỉ lệ phần trăm tương ứng với trình độ và loại hình gói tập trong bảng CHINH\_SACH\_HOA\_HONG.
+  - **Điều kiện ghi nhận hoa hồng:** Hoa hồng chỉ được tính đối với những buổi dạy có trạng thái xác nhận hoàn thành (Status = 'HoanThanh') trong CHI\_TIET\_BUOI\_TAP. Các ca bị hủy hoặc chưa hoàn thành không được ghi nhận.
   - **Tổng hợp và chốt sổ định kỳ:** Vào ngày đầu tiên của tháng tiếp theo, hệ thống tự động chạy tác vụ gom nhóm để tính tổng hoa hồng tháng cho PT bằng tổng tiền hoa hồng của tất cả các buổi dạy hoàn thành trong tháng đó.
-  - **Xác định chi nhánh tính hoa hồng (Giải quyết Bài toán 5):** Chi nhánh áp dụng để tính hoa hồng cho một buổi dạy được truy xuất từ lịch sử điều chuyển (LICH_SU_DIEU_CHUYEN) của PT tại thời điểm dạy (NgayTap nằm trong khoảng [NgayBatDau, NgayKetThuc]). Không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng để tính luôn cho các buổi tập ở chi nhánh cũ.
-* **Thực thể liên quan:** CHINH\_SACH\_HOA\_HONG, CHI_NHANH, CHI_TIET_BUOI_TAP, HUAN_LUYEN_VIEN, LICH_SU_DIEU_CHUYEN.
+  - **Xác định chi nhánh tính hoa hồng (Giải quyết Bài toán 5):** Chi nhánh áp dụng để tính hoa hồng cho một buổi dạy được truy xuất từ lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) của PT tại thời điểm dạy (NgayTap nằm trong khoảng [NgayBatDau, NgayKetThuc]). Không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng để tính luôn cho các buổi tập ở chi nhánh cũ.
+* **Thực thể liên quan:** CHINH\_SACH\_HOA\_HONG, CHI\_NHANH, CHI\_TIET\_BUOI\_TAP, HUAN\_LUYEN\_VIEN, LICH\_SU\_DIEU\_CHUYEN.
 
 #### 1.5.4.3 \[Mỹ\] Quản lý thiết bị phòng tập
 
@@ -619,6 +630,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
   * \[Nội dung quy tắc, nêu rõ ngưỡng, điều kiện, ngoại lệ nếu có\]  
 * **BR4-02 \[Tên quy tắc\]**  
   * \[...\]
+
 * **BR4-02 \[Quy tắc quan hệ chi nhánh – chính sách hoa hồng\]**  
   * Mỗi chính sách hoa hồng (CHINH_SACH_HOA_HONG) thuộc về duy nhất một chi nhánh (CHI_NHANH). Một chi nhánh có thể thiết lập và ban hành nhiều chính sách hoa hồng khác nhau (theo mốc thời gian, trình độ PT hoặc loại hình gói tập).
 * **BR4-02 \[Quy tắc quan hệ chi nhánh – buổi tập\]**  
