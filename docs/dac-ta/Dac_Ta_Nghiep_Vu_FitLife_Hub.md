@@ -211,16 +211,61 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 *Tác giả: Huy, Vỹ, Quyên, Mỹ (mỗi người viết phần của mình) | Người review: theo cặp cố định*
 
-#### 1.5.1.1 \[Huy\] Danh mục dịch vụ và loại gói
+#### 1.5.1.1 Danh mục dịch vụ và loại gói
 
-* **Mô tả:** \[Gym, Yoga, GroupX (loại gói, không đặt lịch theo buổi), PT 1-1, Spa/Sauna, vé Spa lẻ; thời hạn và giá của từng loại gói.\]  
-* **Quy tắc / chính sách:** \[...\]  
+* **Mô tả:**
+  * FitLife Hub cung cấp các dịch vụ: Gym, Yoga, GroupX, PT 1-1, Spa/Sauna. Gym, Yoga, GroupX và Sauna được bán chung trong gói Trọn gói. GroupX là một quyền lợi của gói, không đặt lịch theo buổi. PT 1-1 là gói riêng, bán kèm theo hội viên đã có gói Trọn gói. Vé Spa lẻ được mua riêng theo nhu cầu, mỗi lần bán tạo một hóa đơn riêng.
+  * Thời hạn của gói tính theo tháng (1, 3, 6 hoặc 12 tháng). Giá ghi trong bảng là tổng giá của cả gói, không phải giá mỗi tháng.
+  * Danh mục gói:
+
+| Loại gói | Thời hạn | Phạm vi sử dụng | Giá cả gói (VNĐ) | Quy đổi mỗi tháng (VNĐ) |
+| :---- | :---- | :---- | :---- | :---- |
+| Trọn gói | 1 tháng | Toàn hệ thống | 499.000 | 499.000 |
+| Trọn gói | 3 tháng | Toàn hệ thống | 1.199.000 | khoảng 399.700 |
+| Trọn gói | 6 tháng | Toàn hệ thống | 1.949.000 | khoảng 324.800 |
+| Trọn gói | 12 tháng | Toàn hệ thống | 2.699.000 | khoảng 224.900 |
+| PT 1-1 | 12 buổi | 1 chi nhánh | 4.199.000 | không áp dụng |
+| PT 1-1 | 24 buổi | 1 chi nhánh | 6.999.000 | không áp dụng |
+| PT 1-1 | 36 buổi | 1 chi nhánh | 8.799.000 | không áp dụng |
+| Vé Spa lẻ | 1 lượt | 1 chi nhánh | 399.000 | không áp dụng |
+
+  * Quyền lợi của gói Trọn gói: sử dụng Gym, Yoga, GroupX và Sauna. Gói Trọn gói không bao gồm buổi PT 1-1 và không bao gồm lịch hẹn Spa có kỹ thuật viên.
+
+* **Quy tắc / chính sách:**
+  * Thời hạn gói Trọn gói chỉ nhận một trong các giá trị 1, 3, 6, 12 tháng. Ngày hết hạn bằng ngày bắt đầu cộng số tháng của gói.
+  * Đơn giá trong gói dịch vụ là tổng giá của cả gói, đơn vị VNĐ, không âm. Khi giá thay đổi, các đăng ký đã bán không bị ảnh hưởng vì hóa đơn lưu giá tại thời điểm bán.
+  * Hội viên có gói Trọn gói còn hiệu lực được dùng Gym, Yoga, GroupX và Sauna không giới hạn số lần. Việc đặt lịch hẹn Spa và buổi PT 1-1 không nằm trong quyền lợi này.
+  * Hội viên có gói còn hiệu lực được tham gia lớp GroupX mà không cần đặt chỗ theo buổi.
+  * Gói PT 1-1 là gói riêng, có số buổi cố định. Số buổi PT còn lại không âm.
+  * Vé Spa lẻ bán theo lượt, không yêu cầu hội viên có gói Trọn gói, mỗi lần bán tạo một hóa đơn riêng.
+  * Một hội viên có thể có nhiều đăng ký gói tại cùng thời điểm (ví dụ gói Trọn gói và gói PT 1-1). Với gói cùng loại, mua khi gói cũ còn hạn thì cộng nối tiếp vào cuối hạn cũ.
+  * Hệ thống không hỗ trợ trừ tiền định kỳ tự động. Muốn kéo dài thời hạn, hội viên gia hạn thủ công tại quầy hoặc trực tuyến.
+ 
 * **Thực thể liên quan:** GOI\_DICH\_VU, DANG\_KY\_GOI
 
-#### 1.5.1.2 \[Huy\] Quy trình đăng ký hội viên, cấp thẻ và mã QR, theo dõi thời hạn
+#### 1.5.1.2 Quy trình đăng ký hội viên, cấp thẻ và mã QR, theo dõi thời hạn
 
-* **Mô tả:** \[Luồng tổng quát từ đăng ký đến cấp thẻ, quy định về thời hạn và trạng thái gói.\]  
-* **Quy tắc / chính sách:** \[...\]  
+* **Mô tả:**
+  * Lễ tân đăng ký hội viên mới tại quầy. Các bước của luồng tổng quát:
+    * Bước 1. Lễ tân thu thập thông tin của khách: họ tên, ngày sinh, số điện thoại, email, CCCD. Các thủ tục giấy (hợp đồng, cam kết) thực hiện ngoài hệ thống và không lưu trong cơ sở dữ liệu.
+    * Bước 2. Hệ thống kiểm tra CCCD, số điện thoại, email chưa tồn tại, sau đó tạo mã hội viên.
+    * Bước 3. Hội viên mua gói đầu tiên.
+    * Bước 4. Sau khi thanh toán, hệ thống tạo đăng ký gói và cấp thẻ hoặc mã QR gắn với hội viên. Thẻ vật lý và mã QR trên ứng dụng dùng chung một mã định danh.
+    * Bước 5. Hội viên đăng nhập ứng dụng để xem trạng thái gói, ngày hết hạn và số buổi PT còn lại.
+  * Trạng thái của đăng ký gói gồm: đang hoạt động, hết hạn, hủy. Trạng thái của thẻ gồm: hoạt động, khóa.
+  
+* **Quy tắc / chính sách:**
+  * Họ tên, ngày sinh, số điện thoại và CCCD là bắt buộc khi đăng ký. Email là tùy chọn.
+  * CCCD, số điện thoại không được trùng giữa các hội viên.
+  * Hội viên phải đủ 16 tuổi tính đến ngày đăng ký.
+  * Mỗi mã QR gắn với đúng một hội viên; mỗi hội viên có tối đa một thẻ ở trạng thái hoạt động tại một thời điểm.
+  * Thẻ chỉ nhận các giá trị hoạt động, khóa.
+  * Chỉ nhận các giá trị đang hoạt động, hết hạn, hủy. Một đăng ký ở trạng thái đang hoạt động khi ngày hiện tại nằm trong khoảng từ ngày bắt đầu đến ngày hết hạn.
+  * Ngày bắt đầu không nhỏ hơn ngày mua; ngày hết hạn lớn hơn ngày bắt đầu.
+  * Chỉ cấp thẻ cho hội viên khi có ít nhất một đăng ký gói đã thanh toán.
+  * Hội viên chỉ xem được thông tin gói, thẻ và thời hạn của chính mình.
+  * Hệ thống chỉ lưu thông tin định danh. Thông tin nhận diện khuôn mặt và thông tin thẻ thanh toán của hội viên không nằm trong phạm vi của hệ thống.
+  
 * **Thực thể liên quan:** HOI\_VIEN, THE\_HOI\_VIEN, DANG\_KY\_GOI
 
 #### 1.5.1.3 \[Huy\] Quản lý thông tin kỹ thuật viên Spa
