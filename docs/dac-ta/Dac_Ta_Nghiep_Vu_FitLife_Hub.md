@@ -361,7 +361,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
 * **BR1-01:**
-  * Hội viên chỉ được vào khi có ít nhất một đăng ký gói còn hiệu lực tại thời điểm quét. Đăng ký còn hiệu lực là đăng ký ở trạng thái hoạt động và có ngày quét nằm trong khoảng từ ngày bắt đầu đến ngày hết hạn.
+  * Hội viên chỉ được vào khi có ít nhất một đăng ký gói còn hiệu lực tại thời điểm quét.
 * **BR1-02:**
   * Thẻ ở trạng thái khóa thì không được dùng để vào. 
 * **BR1-03:**
@@ -1325,7 +1325,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 ### Chức Năng 01: Đăng ký hội viên mới và cấp thẻ, mã QR
 
-*Mã chức năng: CN01 | Người phụ trách: Huy | Người review: Vỹ | Task Jira: \[mã task\]* 
+*Mã chức năng: CN01 | Người phụ trách: Vũ Việt Huy | Người review: Trần Thái Vỹ* 
 
 #### 1\. Mô tả
 
@@ -1339,39 +1339,48 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN01-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
-* **BR-CN01-02 \[Tên quy tắc\]**  
-  * \[...\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Mỗi hội viên có mã duy nhất; CCCD, SĐT, Email không trùng giữa các hội viên; mỗi mã QR gắn với đúng một hội viên.*
+* **BR-CN01-01:**  
+  * Mỗi lễ tân có thể đăng kí 0 hoặc nhiều hội viên mới.
+  * Mỗi hội viên được đăng ký bởi đúng một lễ tân.
+* **BR-CN01-02:**  
+  * Tại một thời điểm, mỗi hội viên có đúng một thẻ hoạt động.
+  * Mỗi thẻ thuộc về đúng một hội viên.
+* **BR-CN01-03:**  
+  * Mỗi thẻ có đúng một mã QR
+  * Mỗi mã QR là duy nhất.
+* **BR-CN01-04:**  
+  * Mỗi hội viên được đăng ký tại đúng một chi nhánh.
+* **BR-CN01-05:**  
+  * CCCD, SĐT, Email của mỗi hội viên không trùng với hội viên khác.
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- | :---- |
-| HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| THE\_HOI\_VIEN | Huy | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | Mỹ | \[Đọc / Ghi\] | \[mục đích\] |
+| HOI\_VIEN | Huy | Đọc, Ghi | Đọc để kiểm tra CCCD, SĐT, Email chưa tồn tại; ghi hồ sơ hội viên mới |
+| THE\_HOI\_VIEN | Huy | Ghi | Ghi thẻ và mã QR cấp cho hội viên mới |
+| CHI\_NHANH | Mỹ | Đọc | Xác định chi nhánh nơi hội viên đăng ký |
+| NHAN\_SU | Mỹ | Đọc | Xác định lễ tân thực hiện đăng ký |
 
 #### 5\. Tần suất
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
-
-*Gợi ý (từ Bảng giả định chung): Khoảng 50 hội viên mới mỗi ngày, khoảng 4 mỗi chi nhánh (mục 3.3).*
+| Số hội viên mới đăng ký mỗi ngày (toàn hệ thống) | khoảng 30% x 150 đến 200 giao dịch đăng ký và gia hạn mỗi ngày (mục 3.3) | khoảng 50 |
+| Số hội viên mới đăng ký mỗi ngày (mỗi chi nhánh) | 50 / 12 chi nhánh (mục 3.2, 3.3) | khoảng 4 |
+| Số thẻ và mã QR cấp mỗi ngày | mỗi hội viên mới được cấp 1 thẻ, 1 mã QR (BR-CN01-02, BR-CN01-04) | khoảng 50 |
+| Số hội viên mới mỗi năm | 50 x 365 (mục 3.3) | khoảng 18.250 |
 
 ---
 
 ### Chức Năng 02: Bán và gia hạn gói dịch vụ tại quầy, gồm vé Spa lẻ
 
-*Mã chức năng: CN02 | Người phụ trách: Huy | Người review: Vỹ |  Task Jira: \[mã task\]* 
+*Mã chức năng: CN02 | Người phụ trách: Vũ Việt Huy | Người review: Trần Thái Vỹ* 
 
 #### 1\. Mô tả
 
 * **Tên chức năng:** Bán và gia hạn gói dịch vụ tại quầy, gồm vé Spa lẻ  
-* **Mô tả:** Lễ tân bán gói mới hoặc gia hạn gói cho hội viên (Gym, Yoga, GroupX, PT 1-1, Spa) và bán vé Spa lẻ; hóa đơn do Quyên lập (liên quan KB3).
+* **Mô tả:** Lễ tân bán gói mới hoặc gia hạn gói cho hội viên (Gym, Yoga, GroupX, PT 1-1, Spa) và bán vé Spa lẻ.
 
 #### 2\. Tác nhân (Actors)
 
@@ -1380,10 +1389,26 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN02-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
-* **BR-CN02-02 \[Tên quy tắc\]**  
-  * \[...\]
+* **BR-CN02-01:**  
+  * Mỗi lễ tân có thể thực hiện 0 hoặc nhiều giao dịch bán hoặc gia hạn gói.
+  * Mỗi giao dịch bán hoặc gia hạn gói do đúng một lễ tân thực hiện.
+* **BR-CN02-02:**  
+  * Mỗi giao dịch bán hoặc gia hạn gói thuộc về đúng một hội viên.
+  * Mỗi hội viên có thể có 0 hoặc nhiều giao dịch.
+* **BR-CN02-03:**  
+  * Mỗi giao dịch bán gói tạo đúng một hóa đơn, thuộc chi nhánh của lễ tân thực hiện.
+  * Vé Spa lẻ có hóa đơn riêng, không gộp với gói khác và không tạo đăng ký gói.
+* **BR-CN02-04:**  
+  * Mỗi gói dịch vụ thuộc đúng một loại (Gym, Yoga, GroupX, PT 1-1, Spa, Vé Spa lẻ) và có thời hạn, đơn giá xác định theo gói.
+* **BR-CN02-05:**  
+  * Chỉ gói loại PT 1-1 có số buổi riêng; số buổi được ghi vào đăng ký tại thời điểm mua.
+* **BR-CN02-06:**  
+  * Mỗi vé Spa lẻ tạo hóa đơn riêng.
+* **BR-CN02-06:**  
+  * Mỗi lần gia hạn tạo một đăng ký gói mới, không sửa đăng ký cũ.
+* **BR-CN02-08:**  
+  * Mỗi gói có trạng thái đang hoạt động, hết hạn, hủy.
+
 
 *Gợi ý (đề xuất, nhóm xác nhận): Gói có thời hạn theo loại gói; gói PT kèm số buổi; vé Spa lẻ tạo hóa đơn riêng; mỗi giao dịch bán gói tạo một hóa đơn; quy tắc ngày bắt đầu, ngày hết hạn và trạng thái gói ghi ở mục này.*
 
@@ -1391,20 +1416,25 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
-| GOI\_DICH\_VU | \[Đọc / Ghi\] | \[mục đích\] |
-| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
-| HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_TIET\_HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
-| NHAN\_SU | \[Đọc / Ghi\] | \[mục đích\] |
+| HOI\_VIEN | Đọc | Xác định hội viên mua hoặc gia hạn gói |
+| GOI\_DICH\_VU | Đọc | Lấy loại gói, giá, thời hạn và số buổi PT của gói được bán |
+| DANG\_KY\_GOI | Đọc, Ghi | Đọc đăng ký hiện có để xử lý gia hạn; ghi đăng ký mới (không áp dụng cho vé Spa lẻ) |
+| HOA\_DON | Ghi | Tạo hóa đơn cho mỗi giao dịch, gồm hóa đơn vé Spa lẻ (chỉ tham chiếu) |
+| CHI\_TIET\_HOA\_DON | Ghi | Ghi dòng chi tiết gói với đơn giá tại thời điểm bán (chỉ tham chiếu) |
+| NHAN\_SU | Đọc | Xác định lễ tân thực hiện giao dịch (chỉ tham chiếu) |
 
 #### 5\. Tần suất
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
+| Giao dịch đăng ký mới và gia hạn gói hội viên mỗi ngày (toàn hệ thống, cả quầy và trực tuyến) | mục 3.2 | 150 đến 200 |
+| Giao dịch gia hạn trực tuyến mỗi ngày | mục 3.3 | khoảng 40 |
+| Giao dịch bán gói PT mỗi ngày | mục 3.2 | 30 đến 50 |
+| Giao dịch vé Spa lẻ mỗi ngày | mục 3.2 | 180 đến 240 |
+| Tổng giao dịch CN02 tại quầy mỗi ngày | (150 đến 200) - 40 + (30 đến 50) + (180 đến 240) | 320 đến 450 |
+| Giao dịch CN02 mỗi chi nhánh mỗi ngày | (320 đến 450) / 12 chi nhánh | khoảng 27 đến 38 |
 
-*Gợi ý (từ Bảng giả định chung): Đăng ký và gia hạn gói 150 đến 200 giao dịch mỗi ngày, gói PT 30 đến 50, vé Spa lẻ 180 đến 240 (mục 3.2).*
+*Ghi chú: CN02 không có tham số giờ cao điểm riêng; tải hóa đơn thấp (khoảng 0,07 hóa đơn mỗi giây, xem KB3) nên không đặt thời gian phản hồi mục tiêu, chỉ ghi nhận số lượng.*
 
 ---
 
