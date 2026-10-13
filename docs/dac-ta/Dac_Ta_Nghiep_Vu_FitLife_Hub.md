@@ -340,52 +340,52 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 ### Kịch Bản 1: Check-in bằng mã QR tại cổng giờ cao điểm
 
-*Người phụ trách: Huy | Người review: Vỹ  | Task Jira: \[mã task\]*
+*Tác giả: Vũ Việt Huy | Người review: Trần Thái Vỹ*
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
-* **Tên nghiệp vụ:** Xác thực hội viên và ghi nhận lượt check-in qua mã QR tại cổng kiểm soát  
-* **Mô tả:** Hội viên quét mã QR tại cổng. Hệ thống kiểm tra hiệu lực gói tập, ghi lịch sử vào và mở cổng. Nghiệp vụ phải đáp ứng trên 10.000 lượt trong khung 17h-20h mà mỗi lượt xác thực vẫn dưới 50 ms (Bài toán 1: nghẽn check-in giờ cao điểm).
+* **Tên nghiệp vụ:** Xác thực hội viên và ghi nhận lượt check-in qua mã QR tại cổng kiểm soát.
+* **Mô tả:** Hội viên quét mã QR tại cổng. Hệ thống kiểm tra hiệu lực gói tập, ghi lịch sử vào và mở cổng. Nghiệp vụ phải đáp ứng trong khung 17h-20h mà mỗi lượt xác thực vẫn dưới 50 ms. Hệ thống chỉ ghi nhận lượt vào, không ghi nhận lượt ra.
 
 #### 2\. Tác nhân (Actors)
 
-* **Tác nhân chính:** Hội viên  
+* **Tác nhân chính:** Hội viên
 * **Tác nhân phụ / hệ thống:** Hệ thống cổng
 
 #### 3\. Tiền điều kiện (Pre-conditions)
 
-* **3.1 Thẻ hợp lệ**  
-  * Hội viên đã được cấp thẻ hoặc mã QR (có bản ghi trong THE\_HOI\_VIEN).  
-* **3.2 Gói tập còn hiệu lực**  
-  * Hội viên có ít nhất một đăng ký gói (DANG\_KY\_GOI) còn hiệu lực tại thời điểm quét.  
-* **3.3 Thiết bị cổng đã đăng ký**  
+* **3.1 Thẻ hợp lệ**
+  * Hội viên đã được cấp thẻ hoặc mã QR (có bản ghi trong THE\_HOI\_VIEN).
+* **3.2 Gói tập còn hiệu lực**
+  * Hội viên có ít nhất một đăng ký gói (DANG\_KY\_GOI) còn hiệu lực tại thời điểm quét.
+* **3.3 Thiết bị cổng đã đăng ký**
   * Thiết bị cổng có trong THIET\_BI và gắn với một chi nhánh.
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
-* **BR1-01 Đăng ký còn hiệu lực**  
-  * Chỉ cho vào khi tồn tại đăng ký gói có ngày hiện tại nằm trong khoảng từ ngày bắt đầu đến ngày hết hạn và đang ở trạng thái hoạt động.  
-* **BR1-02 Thẻ bị khóa**  
-  * Thẻ ở trạng thái khóa hoặc báo mất thì từ chối.  
-* **BR1-03 Ghi lịch sử vào**  
-  * Mỗi lượt được cho vào ghi đúng một dòng lịch sử gồm hội viên, chi nhánh, thiết bị cổng và giờ vào.
+* **BR1-01 Đăng ký còn hiệu lực**
+  * Hội viên chỉ được vào khi có ít nhất một đăng ký gói còn hiệu lực tại thời điểm quét. Đăng ký còn hiệu lực là đăng ký ở trạng thái hoạt động và có ngày quét nằm trong khoảng từ ngày bắt đầu đến ngày hết hạn.
+* **BR1-02 Thẻ không dùng được**
+  * Thẻ ở trạng thái khóa thì không được dùng để vào. 
+* **BR1-03 Quan hệ của lượt check-in**
+  * Mỗi lượt vào hợp lệ tạo đúng một lượt check-in. Mỗi lượt check-in thuộc về đúng một hội viên, một chi nhánh và một thiết bị cổng; một hội viên có thể có nhiều lượt check-in.
+* **BR1-05 Số lượt check-in mỗi ngày** Mỗi hội viên không giới hạn tối đa số lượt check-in tại mỗi chi nhánh.
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
 
-* **5.1 Luồng chính**  
-    
-  1. Hội viên quét mã QR; thiết bị cổng gửi mã QR và mã thiết bị đến hệ thống.  
-  2. SELECT `THE_HOI_VIEN` theo mã QR: lấy MaHV và trạng thái thẻ.  
-  3. Kiểm tra BR1-02: thẻ không bị khóa.  
-  4. SELECT `DANG_KY_GOI` theo MaHV: tìm đăng ký còn hiệu lực tại ngày hiện tại (BR1-01).  
-  5. SELECT `THIET_BI`: xác định chi nhánh của thiết bị cổng.  
-  6. INSERT `LICH_SU_CHECKIN` (MaHV, MaCN, MaThietBi, GioVao) (BR1-03).  
-  7. COMMIT. Hệ thống trả kết quả "hợp lệ" cho cổng; cổng mở.  
+* **5.1 Luồng chính**
+
+  1. Hội viên quét mã QR; thiết bị cổng gửi mã QR và mã thiết bị đến hệ thống.
+  2. SELECT `THE_HOI_VIEN` theo mã QR: lấy MaHV và trạng thái thẻ.
+  3. Kiểm tra BR1-02: thẻ không bị khóa.
+  4. SELECT `DANG_KY_GOI` theo MaHV: tìm đăng ký còn hiệu lực tại ngày hiện tại.
+  5. SELECT `THIET_BI`: xác định chi nhánh của thiết bị cổng.
+  6. INSERT `LICH_SU_CHECKIN` (MaHV, MaCN, MaThietBi, GioVao).
+  7. COMMIT. Hệ thống trả kết quả "hợp lệ" cho cổng.
   8. Nghiệp vụ kết thúc.
 
+* **5.2 Luồng rẽ nhánh (nếu có)**
 
-* **5.2 Luồng rẽ nhánh (nếu có)**  
-    
   * Không có.
 
 #### 6\. Luồng ngoại lệ (Exception Flow)
@@ -398,11 +398,11 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 #### 7\. Hậu điều kiện (Post-conditions)
 
-* **7.1 Thành công**  
-  * `LICH_SU_CHECKIN` có thêm một dòng cho lượt vào.  
-* **7.2 Thất bại**  
-  * Không bảng nào thay đổi.  
-* **7.3 Bảng không được thay đổi**  
+* **7.1 Thành công**
+  * `LICH_SU_CHECKIN` có thêm một dòng cho lượt vào.
+* **7.2 Thất bại**
+  * Không bảng nào thay đổi.
+* **7.3 Bảng không được thay đổi**
   * `THE_HOI_VIEN`, `DANG_KY_GOI`, `THIET_BI` chỉ đọc.
 
 #### 8\. Thông số kỹ thuật và tần suất truy vấn
@@ -425,7 +425,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 | Số lượt mỗi giây (trung bình) | 11.700 / 10.800 giây (mục 3.4) | khoảng 1,08 |
 | Số lượt mỗi giây (đỉnh) | 1,08 x hệ số đỉnh 3 đến 5 (mục 3.4) | 3 đến 5,4 |
 
-* **8.3 Thời gian phản hồi mục tiêu**  
+* **8.3 Thời gian phản hồi mục tiêu**
   * Dưới 50 ms mỗi lượt xác thực.
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
@@ -435,29 +435,27 @@ Nhóm 6. Báo cáo của Ban quản lý
 | HOI\_VIEN | MaHV (PK), HoTen |
 | THE\_HOI\_VIEN | MaThe (PK), MaQR, MaHV (FK), TrangThai |
 | DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan, TrangThai |
-| LICH\_SU\_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), MaThietBi (FK), GioVao, GioRa |
+| LICH\_SU\_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), MaThietBi (FK), GioVao |
 | THIET\_BI | MaThietBi (PK), MaCN (FK), Loai |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
-* **RC1-01 Check-in cần đăng ký còn hiệu lực** (từ BR1-01)  
-  * **Loại:** Liên quan hệ  
-  * **Nội dung:** Một dòng `LICH_SU_CHECKIN` chỉ được tạo khi hội viên có đăng ký còn hiệu lực tại GioVao.  
-  * **Cách xử lý dự kiến:** Stored procedure.  
-* **RC1-02 Giờ ra không nhỏ hơn giờ vào**  
-  * **Loại:** Liên thuộc tính  
-  * **Nội dung:** Nếu GioRa có giá trị thì GioRa không nhỏ hơn GioVao.  
-  * **Cách xử lý dự kiến:** CHECK.  
-* **RC1-03 Trạng thái thẻ**  
-  * **Loại:** Miền giá trị  
-  * **Nội dung:** TrangThai của thẻ thuộc tập giá trị được định nghĩa (ví dụ hoạt động, khóa, báo mất).  
+* **RC1-01 Check-in cần đăng ký còn hiệu lực**
+  * **Loại:** Liên quan hệ
+  * **Nội dung:** Một dòng `LICH_SU_CHECKIN` chỉ được tạo khi hội viên có đăng ký còn hiệu lực tại GioVao.
+  * **Cách xử lý dự kiến:** Stored procedure.
+* **RC1-02 Trạng thái thẻ**
+  * **Loại:** Miền giá trị
+  * **Nội dung:** TrangThai của thẻ thuộc tập giá trị được định nghĩa (đang hoạt động, khóa).
   * **Cách xử lý dự kiến:** CHECK theo danh sách.
 
 #### 11\. Ghi chú định hướng Giai đoạn 2
 
-* Chỉ mục để tra thẻ theo mã QR và tra đăng ký theo hội viên và ngày hết hạn.  
-* Cân nhắc phân vùng `LICH_SU_CHECKIN` theo tháng.  
-* Kịch bản đo cần mô phỏng tải dồn (nhiều phiên quét cùng lúc), không chỉ tải trung bình.  
+* Chỉ mục để tra thẻ theo mã QR và tra đăng ký theo hội viên và ngày hết hạn.
+* Cân nhắc phân vùng `LICH_SU_CHECKIN` theo tháng.
+* Bảng LICH\_SU\_CHECKIN chỉ INSERT, không UPDATE, nên không phát sinh tranh chấp khóa cập nhật với các báo cáo (liên quan Bài toán 3).
+* Hệ thống không ghi giờ ra; tỷ lệ lấp đầy ở KB5 là ước lượng theo thời gian ở lại trung bình 1,5 giờ (mục 3.3 của Bảng giả định chung), ghi rõ đây là giả định trong báo cáo.
+* Kịch bản đo cần mô phỏng tải dồn (nhiều phiên quét cùng lúc), không chỉ tải trung bình.
 * Chỉ số đo: số trang đọc (logical reads) và thời gian mỗi lượt xác thực.
 
 ---
