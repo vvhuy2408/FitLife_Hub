@@ -1578,10 +1578,22 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN06-01**  
-  * Một kỹ thuật viên trong một ngày và một ca chỉ nhận tối đa một lịch hẹn chưa hủy.
-* **BR-CN06-02 \[Tên quy tắc\]**  
-  * \[...\]
+* **BR-CN06-01:**  
+  * Mỗi kỹ thuật viên Spa có thể đảm nhận 0 hoặc nhiều lịch hẹn Spa.
+  * Mỗi lịch hẹn Spa do đúng một kỹ thuật viên Spa đảm nhận.
+* **BR-CN06-02:**  
+  * Trong một ngày và một ca, mỗi kỹ thuật viên Spa chỉ nhận tối đa một lịch hẹn chưa hủy.
+  * Lịch hẹn có trạng thái Đã đặt, Đã hoàn thành hoặc Hủy; lịch hẹn chưa hủy là lịch hẹn ở trạng thái Đã đặt hoặc Đã hoàn thành.
+* **BR-CN06-03:**  
+  * Mỗi hội viên có thể đặt 0 hoặc nhiều lịch hẹn Spa.
+  * Mỗi lịch hẹn Spa do đúng một hội viên đặt.
+* **BR-CN06-04:**  
+  * Mỗi lịch hẹn Spa gắn với đúng một hóa đơn vé Spa lẻ.
+  * Mỗi vé Spa lẻ dùng cho tối đa một lịch hẹn chưa hủy.
+* **BR-CN06-05:**  
+  * Mỗi lịch hẹn Spa diễn ra trong đúng một ca tại chi nhánh nơi kỹ thuật viên làm việc.
+* **BR-CN06-06:**  
+  * Hội viên chỉ được hủy lịch hẹn trước giờ hẹn tối thiểu 2 giờ.
 
 *Gợi ý (đề xuất, nhóm xác nhận): Một kỹ thuật viên Spa trong một ngày và một ca chỉ nhận tối đa một lịch hẹn chưa hủy; dùng chung khung giờ CA\_DAY với lịch PT; mỗi lịch hẹn Spa gắn với gói hoặc vé Spa của hội viên.*
 
@@ -1589,20 +1601,23 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| LICH\_HEN\_SPA | \[Đọc / Ghi\] | \[mục đích\] |
-| KY\_THUAT\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
-| CA\_DAY | \[Đọc / Ghi\] | \[mục đích\] |
-| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
-| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
+| LICH\_HEN\_SPA | Đọc, Ghi | Đọc để kiểm tra kỹ thuật viên còn trống ở ngày và ca được chọn; ghi lịch hẹn mới; cập nhật trạng thái thành Hủy khi hủy lịch |
+| KY\_THUAT\_VIEN | Đọc | Xác định kỹ thuật viên và chi nhánh làm việc |
+| CA\_DAY | Đọc | Lấy khung giờ của ca (chỉ tham chiếu) |
+| HOI\_VIEN | Đọc | Xác định hội viên đặt lịch |
+| DANG\_KY\_GOI | Đọc | Kiểm tra hội viên có đăng ký gói Spa còn hiệu lực |
+| HOA\_DON | Đọc | Kiểm tra hóa đơn vé Spa lẻ chưa được dùng cho lịch hẹn chưa hủy (chỉ tham chiếu) |
+| CHI\_NHANH | Đọc | Xác định chi nhánh nơi diễn ra lịch hẹn (chỉ tham chiếu) |
 
 #### 5\. Tần suất
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
-
-*Gợi ý (từ Bảng giả định chung): 180 đến 240 lịch hẹn mỗi ngày; khoảng 20 đến 24 lượt hủy mỗi ngày (mục 3.2, 3.3).*
+| Số lịch hẹn Spa mỗi ngày (toàn hệ thống) | mục 3.2 | 180 đến 240 |
+| Số lịch hẹn Spa mỗi chi nhánh mỗi ngày | (180 đến 240) / 12 chi nhánh (mục 3.2) | khoảng 15 đến 20 |
+| Số lịch hẹn mỗi kỹ thuật viên mỗi ngày | 210 / 48 kỹ thuật viên (mục 3.2) | khoảng 4 đến 5 |
+| Số lượt hủy lịch Spa mỗi ngày | 10% x lịch hẹn mỗi ngày (mục 3.3) | khoảng 20 đến 24 |
+| Số dòng LICH\_HEN\_SPA mỗi năm | 210 x 365 (mục 3.6) | khoảng 80.000 |
 
 ---
 
