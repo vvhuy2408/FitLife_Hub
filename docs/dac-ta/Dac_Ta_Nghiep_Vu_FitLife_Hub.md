@@ -626,21 +626,26 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
-* **BR4-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc, nêu rõ ngưỡng, điều kiện, ngoại lệ nếu có\]  
-* **BR4-02 \[Tên quy tắc\]**  
-  * \[...\]
-
-* **BR4-02 \[Quy tắc quan hệ chi nhánh – chính sách hoa hồng\]**  
-  * Mỗi chính sách hoa hồng (CHINH_SACH_HOA_HONG) thuộc về duy nhất một chi nhánh (CHI_NHANH). Một chi nhánh có thể thiết lập và ban hành nhiều chính sách hoa hồng khác nhau (theo mốc thời gian, trình độ PT hoặc loại hình gói tập).
-* **BR4-02 \[Quy tắc quan hệ chi nhánh – buổi tập\]**  
-  * Một chi nhánh (CHI_NHANH) diễn ra nhiều buổi tập. Mỗi buổi tập (CHI_TIET_BUOI_TAP) xảy ra tại địa điểm thuộc đúng một chi nhánh.
-* **BR4-02 \[Quy tắc quan hệ chi nhánh – lịch sử điều chuyển\]**  
-  * Một chi nhánh (CHI_NHANH) tiếp nhận nhiều lượt điều chuyển nhân sự. Một bản ghi điều chuyển (LICH_SU_DIEU_CHUYEN) chỉ gắn với đúng một chi nhánh công tác trong khoảng thời gian hiệu lực.
-* **BR4-02 \[Quy tắc quan hệ huấn luyện viên – buổi tập\]**  
-  * Một Huấn luyện viên cá nhân (HUAN_LUYEN_VIEN) thực hiện nhiều buổi dạy trong tháng. Mỗi buổi dạy (CHI_TIET_BUOI_TAP) được phụ trách bởi đúng một PT.
-* **BR4-02 \[Quy tắc quan hệ huấn luyện viên – lịch sử điều chuyển\]**  
-  * Một PT (HUAN_LUYEN_VIEN) có thể có nhiều bản ghi lịch sử điều chuyển công tác giữa các chi nhánh. Mỗi bản ghi điều chuyển (LICH_SU_DIEU_CHUYEN) thuộc về đúng một PT.
+* **BR4-01 \[Quy tắc quan hệ chức vụ – nhân sự\]**  
+  * Một chức vụ (CHUC\_VU) có thể được đảm nhận bởi nhiều nhân sự (NHAN\_SU). Mỗi nhân sự thuộc về đúng một chức vụ chính tại một thời điểm.
+* **BR4-02 \[Quy tắc quan hệ thừa kế chuyên biệt hóa nhân sự – PT / Kỹ thuật viên Spa\]**  
+  * PT (HUAN\_LUYEN\_VIEN) và Kỹ thuật viên Spa (KY\_THUAT\_VIEN) là các tập con chuyên biệt thừa kế từ thực thể cha (NHAN\_SU). Một nhân sự có vai trò PT hoặc KTV Spa tương ứng với đúng một bản ghi thực thể con chuyên biệt (dùng chung khóa định danh MaNV).
+* **BR4-03 \[Quy tắc quan hệ nhân sự – lịch sử điều chuyển\]**  
+  * Một nhân sự (NHAN\_SU) có thể có nhiều bản ghi lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN). Mỗi bản ghi lịch sử điều chuyển thuộc về đúng một nhân sự duy nhất.
+* **BR4-04 \[Quy tắc quan hệ chi nhánh – Lịch sử điều chuyển\]**  
+  * Một chi nhánh (CHI\_NHANH) tiếp nhận nhiều lượt điều chuyển nhân sự đến làm việc. Mỗi bản ghi lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) ghi nhận chi nhánh làm việc của nhân sự tại đúng một chi nhánh.
+* **BR4-05 \[Quy tắc quan hệ chi nhánh – dịch vụ & tiện ích chi nhánh\]**  
+  * Một chi nhánh (CHI\_NHANH) thiết lập và sở hữu nhiều dịch vụ/tiện ích đi kèm (DICH_VU_CHI_NHANH\). Mỗi bản ghi dịch vụ/tiện ích đi kèm thuộc về đúng một chi nhánh.
+* **BR4-06 \[Quy tắc quan hệ chi nhánh – chính sách hoa hồng\]**  
+  * Mỗi chính sách hoa hồng (CHINH\_SACH\_HOA\_HONG) thuộc về duy nhất một chi nhánh (CHI\_NHANH). Một chi nhánh có thể thiết lập và ban hành nhiều chính sách hoa hồng khác nhau (theo mốc thời gian, trình độ PT hoặc loại hình gói tập).
+* **BR4-07 \[Quy tắc quan hệ chi nhánh – buổi tập\]**  
+  * Một chi nhánh (CHI\_NHANH) diễn ra nhiều buổi tập. Mỗi buổi tập (CHI\_TIET\_BUOI\_TAP) xảy ra tại địa điểm thuộc đúng một chi nhánh.
+* **BR4-08 \[Quy tắc quan hệ chi nhánh – lịch sử điều chuyển\]**  
+  * Một chi nhánh (CHI\_NHANH) tiếp nhận nhiều lượt điều chuyển nhân sự. Một bản ghi điều chuyển (LICH\_SU\_DIEU\_CHUYEN) chỉ gắn với đúng một chi nhánh công tác trong khoảng thời gian hiệu lực.
+* **BR4-09 \[Quy tắc quan hệ huấn luyện viên – buổi tập\]**  
+  * Một Huấn luyện viên cá nhân (HUAN\_LUYEN\_VIEN) thực hiện nhiều buổi dạy trong tháng. Mỗi buổi dạy (CHI\_TIET\_BUOI\_TAP) được phụ trách bởi đúng một PT.
+* **BR4-10 \[Quy tắc quan hệ huấn luyện viên – lịch sử điều chuyển\]**  
+  * Một PT (HUAN\_LUYEN\_VIEN) có thể có nhiều bản ghi lịch sử điều chuyển công tác giữa các chi nhánh. Mỗi bản ghi điều chuyển (LICH\_SU\_DIEU\_CHUYEN) thuộc về đúng một PT.
 
 *Gợi ý (đề xuất, nhóm xác nhận): Mỗi nhân sự tại một thời điểm có đúng một bản ghi công tác đang mở; các khoảng thời gian công tác của cùng một nhân sự không chồng lấn; hoa hồng tính theo chi nhánh tại thời điểm buổi tập và theo CHINH\_SACH\_HOA\_HONG.*
 
