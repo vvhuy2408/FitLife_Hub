@@ -1,3 +1,4 @@
+
 # **Đặc Tả Quy Trình Nghiệp Vụ Hệ Thống Quản Lý Chuỗi Phòng Tập \- FitLife Hub**
 
 ## Mục lục
@@ -185,20 +186,34 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 1.5.3.1 \[Quyên\] Quản lý kho hàng bán lẻ theo chi nhánh
 
-* **Mô tả:** \[Danh mục sản phẩm, mã SP, danh mục, tồn kho theo từng chi nhánh.\]  
-* **Quy tắc / chính sách:** \[...\]  
+* **Mô tả:** Quản lí các sản phẩm bán lẻ bao gồm tên sản phẩm, mã sản phẩm, danh mục, tồn kho theo từng chi nhánh. Các sản phẩm bán lẻ có nước khoáng, whey, thanh năng lượng, dụng cụ tập gym,... Nhân viên có thể tra cứu sô lượng sản phẩm có trong kho, ghi nhận nhập hàng vào kho và điều chỉnh số lượng tồn kho của chi nhánh.
+* **Quy tắc / chính sách:** 
+- Mỗi sản phẩm có một mã sản phẩm riêng và mã danh mục nó thuộc về.
+- Số lượng tồn kho ở mỗi chi nhánh là khác nhau.
+- Chỉ nhân viên được phân công ở chi nhánh đó mới được điều chỉnh số lượng tồn kho chi nhánh đó.
+- Khi nhập kho, số lượng nhập phải là số dương và phải nhập đúng chi nhánh.
+- Khi nhập kho nhân viên phải ghi rõ lí do và số lượng nhập kho, số hàng tồn trong kho không nhỏ hơn 0.
 * **Thực thể liên quan:** SAN\_PHAM, DANH\_MUC\_SP, TON\_KHO
 
 #### 1.5.3.2 \[Quyên\] Quy trình xuất hóa đơn và phương thức thanh toán
 
-* **Mô tả:** \[Hóa đơn cho dịch vụ và sản phẩm; thanh toán bằng Tiền mặt, Thẻ, VNPay; vai trò Lễ tân và Nhân viên bán hàng khi lập hóa đơn.\]  
-* **Quy tắc / chính sách:** \[...\]  
+* **Mô tả:** Lập hóa đơn cho dịch vụ và sản phẩm được bán ở FitLife Hub. Trong hóa đơn phải ghi nhận chi nhánh, thông tin khách hàng, nhân viên lập, loại dịch vụ/sản phẩm, số lượng, giá tiền, giá tiền sản phẩm, tổng tiền, số điểm tích lũy và phương thức thanh toán. Các phương thức thanh toán hợp lệ là tiền mặt, thẻ và VNPay. Lễ tân phụ trách lập hóa đơn đăng ký/gia hạn gói hội viên, nhân viên bán hàng phụ trách lập hóa đơn bán sản phẩm bán lẻ.  
+* **Quy tắc / chính sách:**
+- Mỗi hóa đơn có một mã riêng biệt, gắn với một chi nhánh, nhân viên lập đơn và thông tin khách hàng
+- Với hóa đơn bán lẻ, số lượng bán ra không được vượt quá số lượng tồn kho tại chi nhánh đó. Sau khi thanh toán thành công thì số lượng tồn kho phải giảm tương ứng.
+- Hóa đơn chỉ được ghi nhận đã thanh toán khi thanh toán tiền thành công. Các phương thức thanh toán hợp lệ là tiền mặt, thẻ và VNPay.
 * **Thực thể liên quan:** HOA\_DON, CHI\_TIET\_HOA\_DON
 
 #### 1.5.3.3 \[Quyên\] Chính sách Loyalty và quy tắc xét hạng
 
-* **Mô tả:** \[1 điểm bằng 1.000 VNĐ; hạng Silver, Gold, Platinum theo tổng chi tiêu 12 tháng gần nhất (cuộn); ngưỡng từng hạng; quy tắc đổi voucher.\]  
-* **Quy tắc / chính sách:** \[...\]  
+* **Mô tả:** Tài khoản Loyalty ghi nhận điểm tích lũy hiện có và lịch sử cộng/trừ điểm của hội viên. Điểm được khi nhận khi có chi tiêu hợp lệ, 1 điểm bằng 1.000 VNĐ. Hạng Silver, Gold, Platium được tính theo tổng chi tiêu 12 tháng gần nhất (cuộn). Hạng Silver có dưới chi tiêu dưới 5 triệu VNĐ, hạng Gold khi có chi tiêu từ 5 triệu VNĐ đến dưới 15 triệu VNĐ, hạng Platium khi có chi tiêu từ 15 triệu VNĐ. Điểm có thể đổi sang voucher còn hạn khi đủ điều kiện.
+* **Quy tắc / chính sách:** 
+- 1.000 VNĐ = 1 điểm
+- Một hóa đơn được thanh toán thành công chỉ cộng điểm một lần cho một tài khoản.
+- Điểm tích lũy không được âm.
+- Lịch sử cộng/trừ điểm phải được ghi nhận rõ ràng với số điểm, thời gian giao dịch, loại hàng hóa giao dịch hoặc voucher tương ứng.
+- Ngưỡng hạng quy định: Silver: Dưới 5 triệu VNĐ, Gold: Từ 5 triệu VNĐ đến dưới 15 triệu VNĐ, Platium: từ 15 triệu VNĐ.
+- Điểm chỉ có thể đổi lấy voucher còn hạn khi đủ điều kiện.
 * **Thực thể liên quan:** TAI\_KHOAN\_LOYALTY, HANG\_HOI\_VIEN, LICH\_SU\_TICH\_DIEM, UU\_DAI\_VOUCHER
 
 #### 1.5.4.1 \[Mỹ\] Cơ cấu 12 chi nhánh và phân quyền nhân sự
@@ -489,11 +504,20 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
-* **BR3-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc, nêu rõ ngưỡng, điều kiện, ngoại lệ nếu có\]  
-* **BR3-02 \[Tên quy tắc\]**  
-  * \[...\]
-
+* **BR3-01 \[Tích điểm\]**  
+  * \[1.000 VNĐ = 1 điểm\]  
+* **BR3-02 \[Ngưỡng hạng\]**  
+  * \[Silver: Dưới 5 triệu VNĐ, Gold: Từ 5 triệu VNĐ đến dưới 15 triệu VNĐ, Platium: từ 15 triệu VNĐ.\]
+* **BR3-06 \[Xét hạng\]**  
+  * \[Hạng được xác định dựa vào tổng điểm chi tiêu trong 12 tháng gần nhất (cuộn).\]  
+* **BR3-03 \[Phương thức thanh toán hợp lệ\]**  
+  * \[Chấp nhận thanh toán bằng tiền mặt, thẻ hoặc VNPay.\]  
+* **BR3-04 \[Chi tiết hóa đơn\]**  
+  * \[Hóa đơn cần phải ghi nhận chi nhánh, thông tin khách hàng, nhân viên lập, loại dịch vụ/sản phẩm, số lượng, giá tiền, giá tiền sản phẩm, tổng tiền, số điểm tích lũy và phương thức thanh toán. Hóa đơn chỉ được ghi nhận đã thanh toán khi thanh toán tiền thành công.\]
+* **BR3-05 \[Số điểm tích lũy\]**  
+  * \[Số điểm tích lũy không được âm, chỉ có thể đổi sang voucher khi có đủ số điểm tích lũy.\]  
+* **BR3-08 \[Giá tại thời điểm bán\]**  
+  * \[Giá tại thời điểm bán ra phải được lưu trên hóa đơn đó\]
 *Gợi ý (đề xuất, nhóm xác nhận): 1 điểm \= 1.000 VNĐ; hạng Silver, Gold, Platinum theo tổng chi tiêu 12 tháng gần nhất (cuộn); phương thức thanh toán gồm Tiền mặt, Thẻ, VNPay; đơn giá lưu theo giá tại thời điểm bán; điểm không âm.*
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
@@ -1645,30 +1669,35 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN11-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
-* **BR-CN11-02 \[Tên quy tắc\]**  
-  * \[...\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Không bán vượt tồn kho; bán làm giảm tồn kho của chi nhánh; đơn giá lưu theo giá tại thời điểm bán; thanh toán bằng Tiền mặt, Thẻ hoặc VNPay.*
+* **BR-CN11-01 \[Không bán vượt tồn kho\]**  
+  * \[Số lượng sản phẩm bán ra phải lớn hơn không và không được vượt quá số lượng tồn kho ở chi nhánh\]  
+* **BR-CN11-02 \[Cập nhật tồn kho\]**  
+  * \[Sau khi thanh toán thành công, số lượng tồn kho phải giảm đi tương ứng tại chi nhánh đó\]
+* **BR-CN11-03 \[Giá tại thời điểm bán\]**  
+  * \[Giá tại thời điểm bán ra phải được lưu trên hóa đơn đó\]
+* **BR-CN11-04 \[Phương thức thanh toán\]**  
+  * \[Chỉ chấp nhận thanh toán bằng tiền mặt, thẻ và VNPay\]
+* **BR-CN11-05 \[Phạm vi chi nhánh\]**  
+  * \[Số lượng hàng tồn kho phải được tra cứu tại chính chi nhánh đó, không được sử dụng hay điều chỉnh hàng tồn kho của chi nhánh khác\]
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_TIET\_HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
-| SAN\_PHAM | \[Đọc / Ghi\] | \[mục đích\] |
-| DANH\_MUC\_SP | \[Đọc / Ghi\] | \[mục đích\] |
-| TON\_KHO | \[Đọc / Ghi\] | \[mục đích\] |
-| NHAN\_SU | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
+| HOA_DON | Đọc / Ghi | Tạo hóa đơn và ghi trạng thái thanh toán |
+| CHI_TIET_HOA_DON | Đọc / Ghi | Ghi sản phẩm, số lượng, đơn giá và thành tiền |
+| SAN_PHAM | Đọc | Kiểm tra mã/tên và trạng thái sản phẩm |
+| DANH_MUC_SP | Đọc | Hiển thị loại sản phẩm |
+| TON_KHO | Đọc / Ghi | Kiểm tra và giảm tồn tại chi nhánh bán |
+| NHAN_SU | Đọc | Xác định nhân viên bán hàng |
+| CHI_NHANH | Đọc | Xác định chi nhánh phát sinh giao dịch |
 
 #### 5\. Tần suất
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
+| Giao dịch hóa đơn bán lẻ mỗi ngày | Giả định chung mục 3.2 | 600–750 giao dịch/ngày |
+| Lượt tra cứu tồn kho mỗi ngày | Giả định chung mục 3.3 | Khoảng 1.000 lượt/ngày |
 
 *Gợi ý (từ Bảng giả định chung): Bán lẻ 600 đến 750 giao dịch mỗi ngày; tra cứu tồn kho khoảng 1.000 lượt mỗi ngày (mục 3.2, 3.3).*
 
@@ -1900,28 +1929,32 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN17-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
-* **BR-CN17-02 \[Tên quy tắc\]**  
-  * \[...\]
-
+* **BR-CN17-01 \[Nhập làm tăng hàng tồn\]**  
+  * \[Số lượng nhập kho phải là số dương, khi cộng vào tăng hàng tồn trong kho.\]  
+* **BR-CN17-02 \[Điều chỉnh phải có lý do\]**  
+  * \[Khi nhân viên điều chỉnh hàng tồn phải ghi rõ lí do và số lượng điều chỉnh.\]
+* **BR-CN17-03 \[Tồn kho không âm\]**  
+  * \[Số lượng sản phẩm tồn kho sau khi thao tác không được bé hơn 0.\]
+* **BR-CN17-04\[Đúng người thực hiện\]**  
+  * \[Người điều chỉnh phải là nhân viên được phân quyền tại chi nhánh đó.\]
 *Gợi ý (đề xuất, nhóm xác nhận): Nhập làm tăng tồn kho; điều chỉnh có lý do và người thực hiện; tồn kho không âm.*
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| TON\_KHO | \[Đọc / Ghi\] | \[mục đích\] |
-| SAN\_PHAM | \[Đọc / Ghi\] | \[mục đích\] |
-| NHAN\_SU | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
+| TON\_KHO | Đọc / Ghi | Đọc số lượng tồn kho của sản phẩm tại chi nhánh; cập nhật số lượng sau khi nhập kho hoặc điều chỉnh. |
+| SAN\_PHAM | Đọc | Kiểm tra sản phẩm tồn tại và lấy thông tinsản phẩm cần nhập hoặc điều chỉnh. |
+| NHAN\_SU | Đọc | Xác nhận nhân viên được phân quyền điều chỉnh và thông tin chi nhánh của nhân viên|
+| CHI\_NHANH | Đọc | Xác nhận chi nhánh tiếp nhận hàng hoặc nơi phát sinh điều chỉnh. |
+
 
 #### 5\. Tần suất
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
-
+| Số phiếu nhập kho và điều chỉnh hàng tồn mỗi ngày | 1 phiếu/chi nhánh x 12 chi nhánh | 12 phiếu/ngày |
+| Số dòng dòng sản phẩm mỗi ngày | 12 phiếu/ngày x khoảng 10 dòng/phiếu | Khoảng 120 dòng/ngày |
 *Gợi ý (từ Bảng giả định chung): 12 phiếu mỗi ngày (mỗi chi nhánh một phiếu), mỗi phiếu khoảng 10 dòng sản phẩm (mục 3.3).*
 
 ---
