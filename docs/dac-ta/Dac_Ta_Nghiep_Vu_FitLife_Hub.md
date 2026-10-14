@@ -230,9 +230,12 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 1.5.4.3 \[Mỹ\] Quản lý thiết bị phòng tập
 
-* **Mô tả:** \[Danh mục thiết bị theo chi nhánh, loại thiết bị (gồm thiết bị cổng) và tình trạng.\]  
-* **Quy tắc / chính sách:** \[...\]  
-* **Thực thể liên quan:** THIET\_BI
+* **Mô tả:** Hệ thống quản lý danh mục thiết bị của toàn bộ các chi nhánh trong chuỗi phòng tập FitLife Hub, bao gồm cả thiết bị chuyên dụng tại cổng kiểm soát (cửa quay/máy quét QR) phục vụ cho kịch bản check-in và các thiết bị tập luyện thông thường tại phòng tập. Mỗi thiết bị được phân loại theo nhóm, gắn với một chi nhánh cụ thể và theo dõi chặt chẽ tình trạng hoạt động thực tế.
+* **Quy tắc / chính sách:**
+  * Mỗi thiết bị (THIET\_BI) thuộc về đúng một chi nhánh (CHI\_NHANH) duy nhất tại một thời điểm.
+  * Phân loại thiết bị bao gồm các loại thông dụng (như máy chạy bộ, tạ, máy tập nhóm) và đặc thù là thiết bị cổng (ThietBiCong). Thiết bị cổng có liên kết trực tiếp với nghiệp vụ quét mã QR xác thực hội viên ra/vào phòng tập (phối hợp chặt chẽ với phân hệ Check-in của Huy trong KB1).
+  * Tình trạng thiết bị phải luôn được cập nhật chính xác (ví dụ: Đang hoạt động, Đang bảo trì, Hỏng cần thay thế). Thiết bị cổng ở trạng thái hỏng sẽ kích hoạt quy trình xử lý ngoại lệ cho cổng kiểm soát.
+* **Thực thể liên quan:** THIET\_BI, CHI\_NHANH, LICH\_SU\_CHECKIN.
 
 ---
 
@@ -1975,10 +1978,9 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 #### 3\. Quy tắc nghiệp vụ chính
 
 * **BR-CN18-01 \[Quy định phân quyền phạm vi dữ liệu theo chi nhánh\]**  
-  * Quản lý chi nhánh chỉ được phép tra cứu, xem danh sách nhân sự và lịch sử điều chuyển của đúng chi nhánh do mình quản lý.
+  * Một chi nhánh (CHI\_NHANH) quản lý nhiều nhân sự (NHAN\_SU). Quản lý chi nhánh chỉ được phép tra cứu và xem danh sách nhân sự thuộc đúng chi nhánh do mình phụ trách.
 * **BR-CN18-02 \[Quy tắc hiển thị bản ghi mở và giai đoạn công tác\]**  
-  * Lịch sử điều chuyển được quản lý theo từng giai đoạn thông qua cặp giá trị ngày bắt đầu (NgayBatDau) và ngày kết thúc (NgayKetThuc).
-  * Bản ghi lịch sử điều chuyển đang mở (nhân sự vẫn đang công tác tại chi nhánh đó) sẽ có cột NgayKetThuc để trống (NULL). Các giai đoạn đã kết thúc bắt buộc phải ghi nhận đầy đủ ngày kết thúc.
+  *Một nhân sự (NHAN\_SU) có thể có nhiều bản ghi lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN). Mỗi bản ghi ghi nhận chi nhánh làm việc theo một giai đoạn (ngày bắt đầu, ngày kết thúc). Bản ghi đang mở có ngày kết thúc để trống (NULL).
 
 *Gợi ý (đề xuất, nhóm xác nhận): Lịch sử điều chuyển theo giai đoạn (ngày bắt đầu, ngày kết thúc, chi nhánh); bản ghi đang mở có ngày kết thúc để trống.*
 
@@ -2007,29 +2009,27 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 1\. Mô tả
 
-* **Tên chức năng:** Danh sách thiết bị phòng tập và tình trạng  
-* **Mô tả:** Quản lý chi nhánh xem danh sách thiết bị của chi nhánh (gồm thiết bị cổng) và tình trạng hoạt động.
+* **Tên chức năng:** Danh sách thiết bị phòng tập và tình trạng.
+* **Mô tả:** Quản lý chi nhánh xem danh sách toàn bộ thiết bị đang được lắp đặt tại chi nhánh của mình (bao gồm cả các thiết bị cổng kiểm soát ra vào) kèm theo tình trạng hoạt động hiện tại của từng thiết bị.
 
 #### 2\. Tác nhân (Actors)
 
-* **Tác nhân chính:** Quản lý chi nhánh  
-* **Tác nhân phụ / hệ thống:** Không có
+* **Tác nhân chính:** Quản lý chi nhánh.
+* **Tác nhân phụ / hệ thống:** Không có.
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN19-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
-* **BR-CN19-02 \[Tên quy tắc\]**  
-  * \[...\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Thiết bị có loại (gồm thiết bị cổng) và tình trạng.*
+* **BR-CN19-01 \[Quy tắc quan hệ chi nhánh – thiết bị phòng tập\]**  
+  * Một chi nhánh (CHI\_NHANH) sở hữu và quản lý nhiều thiết bị (THIET\_BI). Mỗi thiết bị thuộc về đúng một chi nhánh duy nhất tại một thời điểm.
+* **BR-CN19-02 \[Quy tắc phân loại và theo dõi tình trạng thiết bị\]**  
+  * Thiết bị (THIET\_BI) được phân loại rõ ràng (bao gồm cả thiết bị cổng dùng cho check-in) và phải luôn được cập nhật trạng thái hoạt động chính xác (đang hoạt động, bảo trì, hỏng) nhằm hỗ trợ giám sát kỹ thuật.
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| THIET\_BI | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
+| THIET\_BI | Đọc | Lấy thông tin chi tiết thiết bị (Mã thiết bị, Tên thiết bị, Loại thiết bị, Tình trạng). |
+| CHI\_NHANH | Đọc | Lọc danh sách thiết bị theo đúng chi nhánh của quản lý.    |
 
 #### 5\. Tần suất
 
