@@ -1078,71 +1078,79 @@ Nhóm 6. Báo cáo của Ban quản lý
 * **Tác nhân chính:** Hội viên  
 * **Tác nhân phụ / hệ thống:** PT (người được đánh giá)
 
-#### 3\. Tiền điều kiện (Pre-conditions)
+#### 3. Tiền điều kiện (Pre-conditions)
 
-* **3.1 \[Tên điều kiện\]**  
-  * \[Điều kiện dữ liệu phải đúng trước khi bắt đầu, viết sao cho kiểm tra được\]  
-* **3.2 \[Tên điều kiện\]**  
-  * \[...\]
+* **3.1 Tài khoản đã xác thực:**
+  * Hội viên đã đăng nhập thành công vào ứng dụng di động FitLife Hub (hệ thống có `MaHV` hợp lệ từ phiên làm việc).
+* **3.2 Buổi tập đủ điều kiện đánh giá:**
+  * Đối với thao tác đánh giá PT: Buổi tập phải có trạng thái đã hoàn thành (tồn tại bản ghi trong `CHI_TIET_BUOI_TAP`) và chưa từng có bản ghi đánh giá trước đó trong `DANH_GIA_PT`.
 
-*Gợi ý (đề xuất, nhóm xác nhận): Hội viên đã đăng nhập; có lịch sử check-in hoặc lịch hẹn.*
+#### 4. Quy tắc nghiệp vụ (Business Rules)
 
-#### 4\. Quy tắc nghiệp vụ (Business Rules)
-
-* **BR7-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc, nêu rõ ngưỡng, điều kiện, ngoại lệ nếu có\]  
-* **BR7-02 \[Tên quy tắc\]**  
-  * \[...\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Hội viên chỉ xem dữ liệu của chính mình; điểm đánh giá từ 1 đến 5 sao; mỗi buổi đã hoàn thành có tối đa một đánh giá; chỉ buổi đã hoàn thành mới được đánh giá.*
-
-#### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
-
-* **5.1 Luồng chính**  
-    
-  1. \[Tác nhân thực hiện hành động hoặc hệ thống nhận yêu cầu.\]  
-  2. \[SELECT `[BANG]`: điều kiện lọc, các cột lấy ra.\]  
-  3. \[Kiểm tra quy tắc BR7-xx.\]  
-  4. \[INSERT / UPDATE `[BANG]`: các cột được ghi.\]  
-  5. \[COMMIT. Hệ thống trả kết quả cho tác nhân.\]  
-  6. \[Nghiệp vụ kết thúc.\]
+* **BR7-01**
+  * Hội viên chỉ được phép tra cứu lịch sử check-in, thông tin gói tập, lịch tập PT và chỉ số InBody thuộc về chính hồ sơ của mình.
+* **BR7-02**
+  * Mỗi đánh giá thuộc về đúng một buổi tập đã hoàn thành, do đúng PT hướng dẫn buổi tập đó và do đúng hội viên tham gia buổi tập thực hiện.
+* **BR7-03**
+  * Mỗi buổi tập đã hoàn thành chỉ được đánh giá tối đa một lần.
 
 
-* **5.2 Luồng rẽ nhánh (nếu có)**  
-    
-  * **5.2.1 \[Tên nhánh\]**  
-    * **\[Số bước\]. \[Điều kiện rẽ nhánh tại bước đó\]**  
-      * \[Số bước\].1 \[...\]  
-      * \[Số bước\].2 \[Luồng quay lại bước X của luồng chính hoặc kết thúc.\]
+#### 5. Luồng thao tác dữ liệu chính (Main Data Flow)
 
-#### 6\. Luồng ngoại lệ (Exception Flow)
+* **5.1 Luồng chính (Tra cứu thông tin cá nhân):**
+  1. Hội viên mở màn hình hoạt động cá nhân trên ứng dụng di động.
+  2. SELECT `DANG_KY_GOI` WHERE `MaHV = :MaHV` AND `TrangThai = 'Đang hoạt động'`: lấy danh sách gói tập còn hạn, ngày hết hạn và số buổi PT còn lại (`SoBuoiConLai`).
+  3. SELECT `LICH_SU_CHECKIN` WHERE `MaHV = :MaHV` ORDER BY `GioVao DESC`: lấy lịch sử các lần check-in cổng.
+  4. SELECT `LICH_HEN_PT` kết hợp `CHI_TIET_BUOI_TAP` WHERE `MaHV = :MaHV` ORDER BY `NgayTap DESC`: lấy danh sách lịch hẹn PT, ca tập, tên HLV và trạng thái buổi tập.
+  5. SELECT `CHI_SO_THE_HINH` WHERE `MaHV = :MaHV` ORDER BY `NgayDo DESC`: lấy lịch sử các lần đo InBody (cân nặng, tỷ lệ mỡ, khối lượng cơ).
+  6. Hệ thống hiển thị toàn bộ thông tin tra cứu tổng hợp cho hội viên.
+  7. Nghiệp vụ tra cứu kết thúc.
+
+* **5.2 Luồng rẽ nhánh (Hội viên đánh giá buổi tập PT):**
+  * **5.2.1 Gửi đánh giá buổi tập hoàn thành:**
+    * 5.2.1.1. Từ danh sách buổi tập đã hoàn thành, hội viên chọn buổi tập chưa đánh giá, nhập số sao (1-5), nhập nhận xét (tùy chọn) và bấm "Gửi đánh giá".
+    * 5.2.1.2. SELECT `DANH_GIA_PT` WHERE `MaBuoiTap = :MaBuoiTap`: kiểm tra buổi tập chưa được đánh giá trước đó (BR7-03).
+    * 5.2.1.3. Kiểm tra BR7-04: số sao nằm trong khoảng 1 đến 5.
+    * 5.2.1.4. INSERT INTO `DANH_GIA_PT` (`MaBuoiTap`, `SoSao`, `NhanXet`, `NgayDanhGia`).
+    * 5.2.1.5. COMMIT giao dịch. Hệ thống thông báo đánh giá thành công và cập nhật trạng thái buổi tập thành "Đã đánh giá".
+    * 5.2.1.6. Kết thúc nhánh đánh giá.
+
+#### 6. Luồng ngoại lệ (Exception Flow)
 
 | Mã lỗi | Điều kiện vi phạm (quy tắc) | Hành động | Thông báo cho tác nhân |
 | :---- | :---- | :---- | :---- |
-| E7-01 | \[Mô tả, trích BR7-xx\] | \[ROLLBACK / Từ chối, không ghi dữ liệu\] | \[Nội dung thông báo\] |
-| E7-02 | \[...\] | \[...\] | \[...\] |
+| E7-01 | Buổi tập chưa hoàn thành hoặc không thuộc về hội viên (BR7-02) | Từ chối yêu cầu, không ghi dữ liệu | "Buổi tập chưa hoàn thành hoặc thông tin không hợp lệ" |
+| E7-02 | Buổi tập đã được đánh giá trước đó (BR7-03) | Từ chối yêu cầu | "Buổi tập này đã được đánh giá trước đó" |
+| E7-03 | Điểm số sao không nằm trong khoảng 1 đến 5 (BR7-04) | Từ chối yêu cầu | "Vui lòng chọn mức đánh giá từ 1 đến 5 sao" |
+| E7-04 | Lỗi hệ thống khi ghi bản ghi `DANH_GIA_PT` | ROLLBACK giao dịch | "Hệ thống tạm thời gián đoạn, vui lòng thử lại sau" |
 
-#### 7\. Hậu điều kiện (Post-conditions)
+#### 7. Hậu điều kiện (Post-conditions)
 
 * **7.1 Thành công**  
-  * \[Trạng thái các bảng sau khi COMMIT: bảng nào thêm dòng, bảng nào được cập nhật cột nào\]  
+  * Đối với tác vụ tra cứu: Toàn bộ thông tin lịch sử được hiển thị; không có bảng nào bị thay đổi.
+  * Đối với tác vụ đánh giá: Bảng `DANH_GIA_PT` có thêm đúng một bản ghi mới gắn với `MaBuoiTap`.
 * **7.2 Thất bại**  
-  * \[Không bảng nào thay đổi / các bảng nào vẫn giữ nguyên\]  
+  * Không bảng nào bị thay đổi dữ liệu; giao dịch được ROLLBACK nếu có lỗi.
 * **7.3 Bảng không được thay đổi**  
-  * \[Danh sách bảng chỉ đọc trong nghiệp vụ này\]
+  * `HOI_VIEN`, `LICH_SU_CHECKIN`, `DANG_KY_GOI`, `LICH_HEN_PT`, `CHI_TIET_BUOI_TAP`, `CHI_SO_THE_HINH` (chỉ đọc trong nghiệp vụ này).
 
-#### 8\. Thông số kỹ thuật và tần suất truy vấn
+#### 8. Thông số kỹ thuật và tần suất truy vấn
 
 * **8.1 Bảng dữ liệu tác động**
 
 | Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| \[BANG\_1\] | \[Đọc\] | \[...\] |
-| \[BANG\_2\] | \[Ghi\] | \[...\] |
+| HOI_VIEN | Đọc | Xác định thông tin hội viên qua phiên đăng nhập (chỉ tham chiếu) |
+| LICH_SU_CHECKIN | Đọc | Lấy lịch sử vào phòng tập theo thời gian giảm dần |
+| DANG_KY_GOI | Đọc | Lấy hạn gói tập và số buổi PT 1-1 còn lại khả dụng |
+| LICH_HEN_PT | Đọc | Lấy danh sách lịch hẹn PT và trạng thái lịch hẹn (chỉ tham chiếu) |
+| CHI_TIET_BUOI_TAP | Đọc | Lấy thông tin buổi tập đã hoàn thành để hiển thị và kiểm tra điều kiện đánh giá (chỉ tham chiếu) |
+| DANH_GIA_PT | Đọc, Ghi | Đọc kiểm tra chưa từng đánh giá; ghi nhận bản ghi đánh giá mới của hội viên |
+| CHI_SO_THE_HINH | Đọc | Lấy lịch sử các lần đo chỉ số InBody của hội viên theo ngày đo (chỉ tham chiếu) |
 
 * **8.2 Tần suất thực thi**
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
 | Số hội viên mở ứng dụng mỗi ngày | 20% x 36.000 | 7.200 |
 | Số lượt tra cứu mỗi ngày (toàn hệ thống) | 7.200 hội viên x 1 đến 2 lượt | 7.200 đến 14.400 |
@@ -1156,37 +1164,41 @@ Nhóm 6. Báo cáo của Ban quản lý
 | Số lịch hẹn PT của một hội viên có gói PT mỗi tháng | 1.540 x 30 / 4.320 | khoảng 11 |
 
 * **8.3 Thời gian phản hồi mục tiêu**  
-  * \[Ví dụ: dưới 50 ms mỗi lượt xác thực\]
+  * Dưới 200 ms cho tác vụ tra cứu tổng hợp có phân trang trên ứng dụng di động; dưới 100 ms cho giao dịch ghi nhận đánh giá PT.
 
-#### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
+#### 9. Thực thể và thuộc tính liên quan (sơ bộ)
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOI\_VIEN | \[MaXX (PK), ...\] |
-| LICH\_SU\_CHECKIN | \[MaXX (PK), ...\] |
-| DANG\_KY\_GOI | \[MaXX (PK), ...\] |
-| LICH\_HEN\_PT | \[MaXX (PK), ...\] |
-| CHI\_TIET\_BUOI\_TAP | \[MaXX (PK), ...\] |
-| DANH\_GIA\_PT | \[MaXX (PK), ...\] |
-| CHI\_SO\_THE\_HINH | \[MaXX (PK), ...\] |
+| HOI_VIEN | MaHV (PK), HoTen, SoDienThoai |
+| LICH_SU_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), MaThietBi (FK), GioVao |
+| DANG_KY_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan, SoBuoiConLai, TrangThai |
+| LICH_HEN_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK), NgayTap, MaCa (FK), TrangThai |
+| CHI_TIET_BUOI_TAP | MaBuoiTap (PK), MaLichHen (FK), MaHLV (FK), GioBatDauThucTe, GioKetThucThucTe, GhiChuTienDo |
+| DANH_GIA_PT | MaDanhGia (PK), MaBuoiTap (FK, Unique), SoSao, NhanXet, NgayDanhGia |
+| CHI_SO_THE_HINH | MaChiSo (PK), MaHV (FK), NgayDo, CanNang, TyLeMo, KhoiLuongCo, MaHLV (FK) |
 
-*Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
+#### 10. Ràng buộc ngữ nghĩa phát sinh
 
-#### 10\. Ràng buộc ngữ nghĩa phát sinh
+* **RC7-01 Đánh giá duy nhất cho mỗi buổi tập**
+  * **Loại:** Khóa và liên bộ
+  * **Nội dung:** Mỗi buổi tập đã hoàn thành chỉ nhận tối đa một bản ghi đánh giá (`MaBuoiTap` là duy nhất trong `DANH_GIA_PT`).
+  * **Cách xử lý dự kiến:** Khai báo chỉ mục duy nhất (UNIQUE constraint / Unique Index) trên cột `MaBuoiTap`.
+* **RC7-02 Miền giá trị điểm đánh giá**
+  * **Loại:** Miền giá trị
+  * **Nội dung:** Điểm số sao (`SoSao`) phải là số nguyên từ 1 đến 5.
+  * **Cách xử lý dự kiến:** Khai báo CHECK constraint (`CHECK (SoSao BETWEEN 1 AND 5)`).
+* **RC7-03 Đánh giá đúng buổi tập của hội viên**
+  * **Loại:** Liên quan hệ
+  * **Nội dung:** Hội viên chỉ được tạo đánh giá cho buổi tập mà chính hội viên đó tham gia (`HOI_VIEN.MaHV` khớp với `LICH_HEN_PT.MaHV` của buổi tập tương ứng).
+  * **Cách xử lý dự kiến:** Stored procedure kiểm tra tính hợp lệ trước khi INSERT hoặc dùng Trigger.
 
-* **RC7-01 \[Tên ràng buộc\]** (từ BR7-xx)  
-  * **Loại:** \[Miền giá trị / Khóa và liên bộ / Tham chiếu / Liên thuộc tính / Liên quan hệ\]  
-  * **Nội dung:** \[...\]  
-  * **Cách xử lý dự kiến:** \[Khai báo (CHECK, UNIQUE, FK) / Trigger / Stored procedure\]  
-* **RC7-02 \[Tên ràng buộc\]**  
-  * \[...\]
+#### 11. Ghi chú định hướng Giai đoạn 2
 
-#### 11\. Ghi chú định hướng Giai đoạn 2
-
-* \[Chỉ ghi hướng giải quyết, chưa cam kết kỹ thuật cụ thể.\]  
-* \[Chỉ số sẽ đo: ví dụ số trang đọc, thời gian xử lý mỗi giao dịch.\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Chỉ mục theo (MaHV, thời gian) cho lịch sử; truy vấn phân trang cho lịch sử dài.*
+* Đánh chỉ mục kết hợp (Composite Index) theo `(MaHV, GioVao DESC)` trên `LICH_SU_CHECKIN` và `(MaHV, NgayTap DESC)` trên `LICH_HEN_PT` để tối ưu hóa truy vấn xem lịch sử cá nhân trên ứng dụng.
+* Sử dụng cơ chế phân trang (Pagination với `OFFSET ... FETCH NEXT`) cho các danh sách lịch sử dài nhằm hạn chế tải dữ liệu dư thừa về máy khách.
+* Tạo chỉ mục duy nhất (Unique Index) trên `DANH_GIA_PT(MaBuoiTap)` để ngăn chặn triệt để tình huống người dùng bấm gửi liên tiếp nhiều lần gây trùng lặp bản ghi.
+* Chỉ số đo lường: Số trang đọc logic (logical reads) khi quét lịch sử hội viên và thời gian phản hồi giao dịch ghi nhận đánh giá.
 
 ---
 
