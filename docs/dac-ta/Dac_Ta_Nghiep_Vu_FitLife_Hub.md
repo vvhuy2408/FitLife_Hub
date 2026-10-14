@@ -420,9 +420,9 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 * **8.2 Tần suất thực thi**
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| Số lượt check-in mỗi ngày (toàn hệ thống) | 36.000 hội viên x 3,5 buổi mỗi tuần / 7 (mục 3.2) | 18.000 |
+| Số lượt check-in mỗi ngày (toàn hệ thống) | 36.000 hội viên x 3,5 buổi mỗi tuần / 7 | 18.000 |
 | Số lượt check-in mỗi ngày (mỗi chi nhánh) | 18.000 / 12 chi nhánh | 1.500 |
 | Số lượt trong khung 17h-20h (toàn hệ thống) | 18.000 x 65% | khoảng 11.700 |
 | Số lượt mỗi giờ trong khung cao điểm | 11.700 / 3 giờ | khoảng 3.900 |
@@ -1066,7 +1066,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 ### Kịch Bản 7: Hội viên tra cứu lịch sử tập luyện, đánh giá PT và kiểm tra số buổi còn lại
 
-*Người phụ trách: Huy | Người review: Vỹ | Task Jira: \[mã task\]* 
+*Người phụ trách: Huy | Người review: Vỹ* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -1441,10 +1441,10 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| Giao dịch đăng ký mới và gia hạn gói hội viên mỗi ngày (toàn hệ thống, cả quầy và trực tuyến) | mục 3.2 | 150 đến 200 |
-| Giao dịch gia hạn trực tuyến mỗi ngày | mục 3.3 | khoảng 40 |
-| Giao dịch bán gói PT mỗi ngày | mục 3.2 | 30 đến 50 |
-| Giao dịch vé Spa lẻ mỗi ngày | mục 3.2 | 180 đến 240 |
+| Giao dịch đăng ký mới và gia hạn gói hội viên mỗi ngày (toàn hệ thống, cả quầy và trực tuyến) | 150 đến 200 | 150 đến 200 |
+| Giao dịch gia hạn trực tuyến mỗi ngày | 30% x 70% x (150 đến 200) | khoảng 40 |
+| Giao dịch bán gói PT mỗi ngày | 30 đến 50 | 30 đến 50 |
+| Giao dịch vé Spa lẻ mỗi ngày | 180 đến 240 | 180 đến 240 |
 | Tổng giao dịch CN02 tại quầy mỗi ngày | (150 đến 200) - 40 + (30 đến 50) + (180 đến 240) | 320 đến 450 |
 | Giao dịch CN02 mỗi chi nhánh mỗi ngày | (320 đến 450) / 12 chi nhánh | khoảng 27 đến 38 |
 | Số hóa đơn tạo ra mỗi ngày | mỗi giao dịch một hóa đơn, bằng số giao dịch | 320 đến 450 |
@@ -1454,7 +1454,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 ### Chức Năng 03: Hội viên gia hạn gói trực tuyến
 
-*Mã chức năng: CN03 | Người phụ trách: Huy | Người review: Vỹ |  Task Jira: \[mã task\]* 
+*Mã chức năng: CN03 | Người phụ trách: Huy | Người review: Vỹ* 
 
 #### 1\. Mô tả
 
@@ -1468,21 +1468,35 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN03-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
-* **BR-CN03-02 \[Tên quy tắc\]**  
-  * \[...\]
+* **BR-CN03-01:**  
+  * Mỗi hội viên có thể thực hiện 0 hoặc nhiều lần gia hạn gói trực tuyến.
+  * Mỗi lần gia hạn gói trực tuyến thuộc về đúng một hội viên.
+* **BR-CN03-02:**  
+  * Mỗi giao dịch gia hạn trực tuyến thành công tạo đúng một hóa đơn thanh toán trực tuyến.
+  * Mỗi hóa đơn trực tuyến thuộc về đúng một hội viên và không có nhân viên xử lý.
+* **BR-CN03-03:**  
+  * Mỗi lần gia hạn tạo đúng một đăng ký gói mới, không cập nhật đè lên đăng ký gói cũ.
+  * Mỗi lần gia hạn chỉ áp dụng cho đúng một gói dịch vụ (gói Trọn gói hoặc gói PT 1-1; không áp dụng cho vé Spa lẻ).
+* **BR-CN03-04:**  
+  * Nếu gói dịch vụ cùng loại của hội viên vẫn còn hiệu lực tại thời điểm gia hạn, ngày bắt đầu của đăng ký mới bằng ngày hết hạn của gói cũ cộng thêm 1 ngày.
+  * Nếu gói cũ đã hết hạn, ngày bắt đầu của đăng ký mới bằng ngày thanh toán thành công.
+  * Ngày hết hạn của đăng ký mới bằng ngày bắt đầu cộng với số tháng quy định của gói.
+* **BR-CN03-05:**  
+  * Hội viên chỉ được gia hạn trực tuyến khi thẻ hội viên đang ở trạng thái hoạt động.
+  * Đăng ký gói mới chỉ có hiệu lực sau khi giao dịch thanh toán trực tuyến tạo hóa đơn thành công.
+* **BR-CN03-06:**  
+  * Đối với gói PT 1-1, số buổi tập mới được ghi nhận độc lập vào đăng ký mới theo định mức của gói tại thời điểm mua.
 
-*Gợi ý (đề xuất, nhóm xác nhận): Gia hạn cộng thời hạn vào đăng ký hiện có hoặc tạo đăng ký mới; thanh toán trực tuyến tạo hóa đơn; nhóm quyết định cách xử lý khi gói đang còn hiệu lực.*
-
-#### 4\. Bảng dữ liệu tác động và thực thể liên quan
+#### 4. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
-| GOI\_DICH\_VU | \[Đọc / Ghi\] | \[mục đích\] |
-| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
-| HOA\_DON | \[Đọc / Ghi\] | \[mục đích\] |
+| HOI_VIEN | Đọc | Xác định thông tin hội viên thực hiện giao dịch gia hạn trực tuyến qua tài khoản ứng dụng |
+| THE_HOI_VIEN | Đọc | Kiểm tra thẻ hội viên đang ở trạng thái hoạt động (không bị khóa) trước khi cho phép gia hạn |
+| GOI_DICH_VU | Đọc | Lấy thông tin gói dịch vụ (thời hạn, đơn giá niêm yết, quyền lợi) để tính tiền thanh toán và thời hạn gia hạn |
+| DANG_KY_GOI | Đọc, Ghi | Đọc gói hiện tại để tính ngày bắt đầu mới (nối tiếp ngày hết hạn cũ nếu gói còn hạn); ghi nhận bản ghi đăng ký gói mới sau khi thanh toán thành công |
+| HOA_DON | Ghi | Tạo hóa đơn thanh toán trực tuyến cho giao dịch gia hạn (chỉ tham chiếu) |
+| CHI_TIET_HOA_DON | Ghi | Ghi nhận dòng chi tiết hóa đơn tương ứng với gói được gia hạn kèm đơn giá tại thời điểm giao dịch (chỉ tham chiếu) |
 
 #### 5\. Tần suất
 
@@ -1498,7 +1512,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 ### Chức Năng 04: Danh sách hội viên check-in trong ngày theo khung giờ
 
-*Mã chức năng: CN04 | Người phụ trách: Huy | Người review: Vỹ | Nguồn: Đề bài (mục 4 của đề, cấp chi nhánh) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
+*Mã chức năng: CN04 | Người phụ trách: Huy | Người review: Vỹ* 
 
 #### 1\. Mô tả
 
@@ -1512,20 +1526,28 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN04-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
-* **BR-CN04-02 \[Tên quy tắc\]**  
-  * \[...\]
+* **BR-CN04-01:**  
+  * Mỗi quản lý chi nhánh chỉ được phép tra cứu dữ liệu check-in thuộc chi nhánh mình phụ trách.
+  * Mỗi lượt check-in gắn liền với đúng một chi nhánh và đúng một thiết bị cổng tại chi nhánh đó.
+* **BR-CN04-02:**  
+  * Một hội viên có thể có 0 hoặc nhiều lượt check-in trong ngày tại một chi nhánh.
+  * Mỗi lượt check-in thuộc về đúng một hội viên xác định.
+* **BR-CN04-03:**  
+  * Danh sách chỉ bao gồm các lượt check-in có ngày vào trùng khớp với ngày được tra cứu.
+  * Lượt check-in hợp lệ trong khung giờ phải có giờ vào nằm trong khoảng thời gian từ giờ bắt đầu đến giờ kết thúc được chỉ định.
+* **BR-CN04-04:**  
+  * Thao tác tra cứu danh sách check-in là tác vụ chỉ đọc dữ liệu, không làm thay đổi trạng thái hay phát sinh dữ liệu.
 
 *Gợi ý (đề xuất, nhóm xác nhận): Quản lý chỉ xem dữ liệu của chi nhánh mình quản lý.*
 
-#### 4\. Bảng dữ liệu tác động và thực thể liên quan
+#### 4. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| LICH\_SU\_CHECKIN | \[Đọc / Ghi\] | \[mục đích\] |
-| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
+| LICH_SU_CHECKIN | Đọc | Quét và lọc các lượt check-in theo ngày hiện tại, mã chi nhánh và khoảng thời gian khung giờ được chọn (GioVao) |
+| HOI_VIEN | Đọc | Lấy thông tin cá nhân của hội viên (MaHV, HoTen, SĐT) tương ứng với từng lượt check-in để hiển thị danh sách |
+| CHI_NHANH | Đọc | Xác định chi nhánh của Quản lý đang đăng nhập nhằm giới hạn phạm vi dữ liệu (chỉ xem chi nhánh mình quản lý - chỉ tham chiếu) |
+| THIET_BI | Đọc | Xác định tên cổng/vị trí cửa quét mã QR nơi hội viên thực hiện check-in (chỉ tham chiếu) |
 
 #### 5\. Tần suất
 
@@ -1541,7 +1563,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 ### Chức Năng 05: Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại
 
-*Mã chức năng: CN05 | Người phụ trách: Huy | Người review: Vỹ | Nguồn: Đề bài (mục 4 của đề, cấp chi nhánh) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
+*Mã chức năng: CN05 | Người phụ trách: Huy | Người review: Vỹ* 
 
 #### 1\. Mô tả
 
@@ -1555,20 +1577,35 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN05-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
-* **BR-CN05-02 \[Tên quy tắc\]**  
-  * \[...\]
+* **BR-CN05-01:**  
+  * Quản lý chi nhánh chỉ được thống kê danh sách hội viên đăng ký cơ sở tại chi nhánh mình quản lý.
+* **BR-CN05-02:**  
+  * Mỗi hội viên có thể có nhiều đăng ký gói dịch vụ và nhiều lượt check-in theo thời gian.
+  * Mỗi đăng ký gói và mỗi lượt check-in thuộc về đúng một hội viên.
+* **BR-CN05-03:**  
+  * Một gói tập được xác định là "sắp hết hạn" khi thỏa mãn đồng thời:
+    * Trạng thái đăng ký gói đang ở trạng thái hoạt động.
+    * Ngày hết hạn của gói nằm trong khoảng 7 ngày tới tính từ ngày truy vấn.
+    * Gói dịch vụ thuộc loại có thời hạn (Trọn gói hoặc PT 1-1; không áp dụng cho vé Spa lẻ).
+* **BR-CN05-04:**  
+  * Một hội viên được xác định là "lâu ngày chưa quay lại" khi thỏa mãn đồng thời:
+    * Hội viên đang có ít nhất một gói tập còn hiệu lực tại thời điểm truy vấn.
+    * Khoảng thời gian từ lượt check-in gần nhất đến ngày hiện tại từ 30 ngày trở lên.
+    * Hội viên đã kích hoạt gói trên 30 ngày nhưng chưa có bất kỳ lượt check-in nào trong hệ thống.
+* **BR-CN05-05**  
+  * Chức năng thống kê là tác vụ chỉ đọc dữ liệu (Read-only), không làm thay đổi trạng thái gói hay dữ liệu hồ sơ của hội viên.
 
 *Gợi ý (đề xuất, nhóm xác nhận): Ngưỡng "sắp hết hạn" và "lâu ngày chưa quay lại" (số ngày) do nhóm quy định và ghi ở mục này.*
 
-#### 4\. Bảng dữ liệu tác động và thực thể liên quan
+#### 4. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
-| LICH\_SU\_CHECKIN | \[Đọc / Ghi\] | \[mục đích\] |
-| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| DANG_KY_GOI | Đọc | Lọc các đăng ký gói có ngày hết hạn nằm trong khoảng cảnh báo (ví dụ: trong 7 ngày tới) hoặc kiểm tra trạng thái gói còn hiệu lực |
+| LICH_SU_CHECKIN | Đọc | Quét mốc thời gian check-in gần nhất (`MAX(GioVao)`) của từng hội viên để tìm những người không có lượt check-in quá số ngày quy định (ví dụ: quá 30 ngày) |
+| HOI_VIEN | Đọc | Lấy thông tin liên hệ của hội viên (MaHV, HoTen, SĐT, Email) thuộc chi nhánh phụ trách để phục vụ liên hệ và chăm sóc khách hàng |
+| GOI_DICH_VU | Đọc | Lấy thông tin tên gói dịch vụ và loại gói mà hội viên đang tham gia để hiển thị chi tiết trên danh sách (chỉ tham chiếu) |
+| CHI_NHANH | Đọc | Xác định chi nhánh phụ trách của Quản lý chi nhánh để giới hạn danh sách hội viên cần thống kê (chỉ tham chiếu) |
 
 #### 5\. Tần suất
 
@@ -1637,7 +1674,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| Số lịch hẹn Spa mỗi ngày (toàn hệ thống) | mục 3.2 | 180 đến 240 |
+| Số lịch hẹn Spa mỗi ngày (toàn hệ thống) | 180 đến 240 | 180 đến 240 |
 | Số lịch hẹn Spa mỗi chi nhánh mỗi ngày | (180 đến 240) / 12 chi nhánh | khoảng 15 đến 20 |
 | Số lịch hẹn mỗi kỹ thuật viên mỗi ngày | 210 / 48 kỹ thuật viên | khoảng 4 đến 5 |
 | Số lượt hủy lịch Spa mỗi ngày | 10% x lịch hẹn mỗi ngày | khoảng 20 đến 24 |
@@ -1647,12 +1684,12 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 ### Chức Năng 07: Lễ tân tra cứu nhanh tình trạng gói của hội viên tại quầy
 
-*Mã chức năng: CN07 | Người phụ trách: Huy | Người review: Vỹ | Nguồn: Nhóm bổ sung (mục 5.5, Phần B) | Ưu tiên: Nếu còn thời gian | Task Jira: \[mã task\]* 
+*Mã chức năng: CN07 | Người phụ trách: Huy | Người review: Vỹ* 
 
 #### 1\. Mô tả
 
 * **Tên chức năng:** Lễ tân tra cứu nhanh tình trạng gói của hội viên tại quầy  
-* **Mô tả:** Lễ tân tra cứu nhanh gói còn hiệu lực, ngày hết hạn và trạng thái thẻ của hội viên (liên quan KB1).
+* **Mô tả:** Lễ tân tra cứu nhanh gói còn hiệu lực, ngày hết hạn và trạng thái thẻ của hội viên.
 
 #### 2\. Tác nhân (Actors)
 
@@ -1661,20 +1698,21 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN07-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
-* **BR-CN07-02 \[Tên quy tắc\]**  
-  * \[...\]
+* **BR-CN07-01:**  
+  * Lễ tân tại mọi chi nhánh đều được phép tra cứu thông tin hội viên và tình trạng gói trên toàn chuỗi hệ thống.
+* **BR-CN07-02:**  
+  * Mỗi lần tra cứu được thực hiện dựa trên ít nhất một thông tin định danh duy nhất của hội viên: Mã thẻ/Mã QR, Số điện thoại, CCCD hoặc Mã hội viên.
+* **BR-CN07-03:**  
+  * Chức năng tra cứu nhanh tại quầy là tác vụ chỉ đọc dữ liệu, không làm thay đổi trạng thái thẻ, không chỉnh sửa thời hạn gói hay thông tin cá nhân của hội viên.
 
-*Gợi ý (đề xuất, nhóm xác nhận): Chức năng chỉ đọc, không thay đổi dữ liệu.*
-
-#### 4\. Bảng dữ liệu tác động và thực thể liên quan
+#### 4. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
-| DANG\_KY\_GOI | \[Đọc / Ghi\] | \[mục đích\] |
-| THE\_HOI\_VIEN | \[Đọc / Ghi\] | \[mục đích\] |
+| HOI_VIEN | Đọc | Tra cứu hồ sơ hội viên theo MaHV, SĐT, CCCD hoặc Họ tên; hiển thị thông tin định danh cá nhân |
+| DANG_KY_GOI | Đọc | Kiểm tra danh sách các gói dịch vụ đã đăng ký, trạng thái (đang hoạt động / hết hạn / hủy), ngày bắt đầu, ngày hết hạn và số buổi PT còn lại (nếu có) |
+| THE_HOI_VIEN | Đọc | Kiểm tra mã thẻ, mã QR tương ứng và trạng thái thẻ (hoạt động hay đang bị khóa) để hỗ trợ xử lý sự cố tại cổng check-in |
+| GOI_DICH_VU | Đọc | Lấy thông tin tên gói, loại gói dịch vụ (Trọn gói, PT 1-1, Vé Spa) và quyền lợi gói để lễ tân tư vấn/giải đáp cho hội viên (chỉ tham chiếu) |
 
 #### 5\. Tần suất
 
