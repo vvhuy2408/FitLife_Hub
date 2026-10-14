@@ -625,27 +625,24 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 *Gợi ý (đề xuất, nhóm xác nhận): PT có bản ghi lịch sử công tác đang mở; chi nhánh nhận tồn tại.*
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
-
-* **BR4-01 \[Quy tắc quan hệ chức vụ – nhân sự\]**  
-  * Một chức vụ (CHUC\_VU) có thể được đảm nhận bởi nhiều nhân sự (NHAN\_SU). Mỗi nhân sự thuộc về đúng một chức vụ chính tại một thời điểm.
-* **BR4-02 \[Quy tắc quan hệ thừa kế chuyên biệt hóa nhân sự – PT / Kỹ thuật viên Spa\]**  
-  * PT (HUAN\_LUYEN\_VIEN) và Kỹ thuật viên Spa (KY\_THUAT\_VIEN) là các tập con chuyên biệt thừa kế từ thực thể cha (NHAN\_SU). Một nhân sự có vai trò PT hoặc KTV Spa tương ứng với đúng một bản ghi thực thể con chuyên biệt (dùng chung khóa định danh MaNV).
-* **BR4-03 \[Quy tắc quan hệ nhân sự – lịch sử điều chuyển\]**  
+* **BR4-01 \[Quy tắc quan hệ nhân sự – lịch sử điều chuyển\]**  
   * Một nhân sự (NHAN\_SU) có thể có nhiều bản ghi lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN). Mỗi bản ghi lịch sử điều chuyển thuộc về đúng một nhân sự duy nhất.
-* **BR4-04 \[Quy tắc quan hệ chi nhánh – Lịch sử điều chuyển\]**  
+* **BR4-02 \[Quy tắc quan hệ chi nhánh – Lịch sử điều chuyển\]**  
   * Một chi nhánh (CHI\_NHANH) tiếp nhận nhiều lượt điều chuyển nhân sự đến làm việc. Mỗi bản ghi lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) ghi nhận chi nhánh làm việc của nhân sự tại đúng một chi nhánh.
-* **BR4-05 \[Quy tắc quan hệ chi nhánh – dịch vụ & tiện ích chi nhánh\]**  
+* **BR4-03 \[Quy tắc quan hệ huấn luyện viên – lịch sử điều chuyển\]**  
+  * Một PT (HUAN\_LUYEN\_VIEN) có thể có nhiều bản ghi lịch sử điều chuyển công tác giữa các chi nhánh. Mỗi bản ghi điều chuyển (LICH\_SU\_DIEU\_CHUYEN) thuộc về đúng một PT.
+* **BR4-04 \[Quy tắc quan hệ chức vụ – nhân sự\]**  
+  * Một chức vụ (CHUC\_VU) có thể được đảm nhận bởi nhiều nhân sự (NHAN\_SU). Mỗi nhân sự thuộc về đúng một chức vụ chính tại một thời điểm.
+* **BR4-05 \[Quy tắc quan hệ thừa kế chuyên biệt hóa nhân sự – PT / Kỹ thuật viên Spa\]**  
+  * PT (HUAN\_LUYEN\_VIEN) và Kỹ thuật viên Spa (KY\_THUAT\_VIEN) là các tập con chuyên biệt thừa kế từ thực thể cha (NHAN\_SU). Một nhân sự có vai trò PT hoặc KTV Spa tương ứng với đúng một bản ghi thực thể con chuyên biệt (dùng chung khóa định danh MaNV).
+* **BR4-06 \[Quy tắc quan hệ chi nhánh – dịch vụ & tiện ích chi nhánh\]**  
   * Một chi nhánh (CHI\_NHANH) thiết lập và sở hữu nhiều dịch vụ/tiện ích đi kèm (DICH_VU_CHI_NHANH\). Mỗi bản ghi dịch vụ/tiện ích đi kèm thuộc về đúng một chi nhánh.
-* **BR4-06 \[Quy tắc quan hệ chi nhánh – chính sách hoa hồng\]**  
+* **BR4-07 \[Quy tắc quan hệ chi nhánh – chính sách hoa hồng\]**  
   * Mỗi chính sách hoa hồng (CHINH\_SACH\_HOA\_HONG) thuộc về duy nhất một chi nhánh (CHI\_NHANH). Một chi nhánh có thể thiết lập và ban hành nhiều chính sách hoa hồng khác nhau (theo mốc thời gian, trình độ PT hoặc loại hình gói tập).
-* **BR4-07 \[Quy tắc quan hệ chi nhánh – buổi tập\]**  
+* **BR4-08 \[Quy tắc quan hệ chi nhánh – buổi tập\]**  
   * Một chi nhánh (CHI\_NHANH) diễn ra nhiều buổi tập. Mỗi buổi tập (CHI\_TIET\_BUOI\_TAP) xảy ra tại địa điểm thuộc đúng một chi nhánh.
-* **BR4-08 \[Quy tắc quan hệ chi nhánh – lịch sử điều chuyển\]**  
-  * Một chi nhánh (CHI\_NHANH) tiếp nhận nhiều lượt điều chuyển nhân sự. Một bản ghi điều chuyển (LICH\_SU\_DIEU\_CHUYEN) chỉ gắn với đúng một chi nhánh công tác trong khoảng thời gian hiệu lực.
 * **BR4-09 \[Quy tắc quan hệ huấn luyện viên – buổi tập\]**  
   * Một Huấn luyện viên cá nhân (HUAN\_LUYEN\_VIEN) thực hiện nhiều buổi dạy trong tháng. Mỗi buổi dạy (CHI\_TIET\_BUOI\_TAP) được phụ trách bởi đúng một PT.
-* **BR4-10 \[Quy tắc quan hệ huấn luyện viên – lịch sử điều chuyển\]**  
-  * Một PT (HUAN\_LUYEN\_VIEN) có thể có nhiều bản ghi lịch sử điều chuyển công tác giữa các chi nhánh. Mỗi bản ghi điều chuyển (LICH\_SU\_DIEU\_CHUYEN) thuộc về đúng một PT.
 
 *Gợi ý (đề xuất, nhóm xác nhận): Mỗi nhân sự tại một thời điểm có đúng một bản ghi công tác đang mở; các khoảng thời gian công tác của cùng một nhân sự không chồng lấn; hoa hồng tính theo chi nhánh tại thời điểm buổi tập và theo CHINH\_SACH\_HOA\_HONG.*
 
@@ -721,12 +718,16 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
-* **RC4-01 \[Tên ràng buộc\]** (từ BR4-xx)  
-  * **Loại:** \[Miền giá trị / Khóa và liên bộ / Tham chiếu / Liên thuộc tính / Liên quan hệ\]  
-  * **Nội dung:** \[...\]  
-  * **Cách xử lý dự kiến:** \[Khai báo (CHECK, UNIQUE, FK) / Trigger / Stored procedure\]  
-* **RC4-02 \[Tên ràng buộc\]**  
-  * \[...\]
+* **RC4-01 \[Ràng buộc không chồng lấn khoảng thời gian công tác\]** (từ BR4-01, BR4-03)  
+  * **Loại:** Liên quan hệ / Liên thuộc tính.
+  * **Nội dung:** Đối với cùng một nhân sự (hoặc PT), các khoảng thời gian công tác (từ NgayBatDau đến NgayKetThuc) trong bảng LICH\_SU\_DIEU\_CHUYEN tuyệt đối không được phép chồng lấn lên nhau. Tại mọi thời điểm, mỗi nhân sự chỉ được phép có tối đa một bản ghi lịch sử điều chuyển đang mở (có NgayKetThuc là NULL) đại diện cho chi nhánh công tác hiện tại.
+  * **Cách xử lý dự kiến:** 
+    1. Sử dụng Filtered Unique Index (WHERE NgayKetThuc IS NULL) để ràng buộc duy nhất cho bản ghi đang mở ở mức vật lý.
+    2. Sử dụng Stored Procedure (sp_DieuChuyenNhanSu) để kiểm soát toàn vẹn khoảng thời gian lịch sử (đóng mốc cũ, mở mốc mới) trong cùng một giao dịch an toàn, đảm bảo tính mở rộng cho ứng dụng ở Giai đoạn 2.
+* **RC4-02 \[Ràng buộc tính hợp lệ của mốc thời gian điều chuyển\]**  (từ BR4-02)
+  * **Loại:** Miền giá trị / Liên thuộc tính
+  * **Nội dung:** Trong mỗi bản ghi lịch sử điều chuyển, nếu tồn tại NgayKetThuc, bắt buộc giá trị của NgayKetThuc phải lớn hơn hoặc bằng NgayBatDau (NgayKetThuc >= NgayBatDau).
+  * **Cách xử lý dự kiến:** Khai báo bằng ràng buộc CHECK trực tiếp trên bảng LICH_SU_DIEU_CHUYEN (CHECK (NgayKetThuc IS NULL OR NgayKetThuc >= NgayBatDau)).
 
 #### 11\. Ghi chú định hướng Giai đoạn 2
 
@@ -1963,20 +1964,21 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 1\. Mô tả
 
-* **Tên chức năng:** Danh sách nhân sự chi nhánh và lịch sử điều chuyển  
-* **Mô tả:** Quản lý chi nhánh xem danh sách nhân sự của chi nhánh và lịch sử điều chuyển đến, đi (liên quan KB4).
+* **Tên chức năng:** Danh sách nhân sự chi nhánh và lịch sử điều chuyển.
+* **Mô tả:** Quản lý chi nhánh xem danh sách toàn bộ nhân sự hiện đang công tác tại chi nhánh của mình, đồng thời tra cứu chi tiết lịch sử điều chuyển công tác (đến, đi) của từng nhân sự qua các mốc giai đoạn (liên quan KB4).
 
 #### 2\. Tác nhân (Actors)
 
-* **Tác nhân chính:** Quản lý chi nhánh  
-* **Tác nhân phụ / hệ thống:** Không có
+* **Tác nhân chính:** Quản lý chi nhánh.
+* **Tác nhân phụ / hệ thống:** Không có.
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN18-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc\]  
-* **BR-CN18-02 \[Tên quy tắc\]**  
-  * \[...\]
+* **BR-CN18-01 \[Quy định phân quyền phạm vi dữ liệu theo chi nhánh\]**  
+  * Quản lý chi nhánh chỉ được phép tra cứu, xem danh sách nhân sự và lịch sử điều chuyển của đúng chi nhánh do mình quản lý.
+* **BR-CN18-02 \[Quy tắc hiển thị bản ghi mở và giai đoạn công tác\]**  
+  * Lịch sử điều chuyển được quản lý theo từng giai đoạn thông qua cặp giá trị ngày bắt đầu (NgayBatDau) và ngày kết thúc (NgayKetThuc).
+  * Bản ghi lịch sử điều chuyển đang mở (nhân sự vẫn đang công tác tại chi nhánh đó) sẽ có cột NgayKetThuc để trống (NULL). Các giai đoạn đã kết thúc bắt buộc phải ghi nhận đầy đủ ngày kết thúc.
 
 *Gợi ý (đề xuất, nhóm xác nhận): Lịch sử điều chuyển theo giai đoạn (ngày bắt đầu, ngày kết thúc, chi nhánh); bản ghi đang mở có ngày kết thúc để trống.*
 
@@ -1984,10 +1986,10 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| NHAN\_SU | \[Đọc / Ghi\] | \[mục đích\] |
-| LICH\_SU\_DIEU\_CHUYEN | \[Đọc / Ghi\] | \[mục đích\] |
-| CHI\_NHANH | \[Đọc / Ghi\] | \[mục đích\] |
-| CHUC\_VU | \[Đọc / Ghi\] | \[mục đích\] |
+| NHAN\_SU | Đọc | Lấy thông tin chi tiết nhân sự (Mã NV, Họ tên, SĐT, Lương cơ bản,...) thuộc hệ thống. |
+| LICH\_SU\_DIEU\_CHUYEN | Đọc | Truy vấn các mốc thời gian bắt đầu, kết thúc và chi nhánh làm việc qua các thời kỳ của nhân sự. |
+| CHI\_NHANH | Đọc | Lấy thông tin định danh và tên chi nhánh phục vụ việc lọc và hiển thị. |
+| CHUC\_VU | Đọc | Phân loại chức vụ của nhân sự tại chi nhánh (như PT, Lễ tân, Quản lý, Kỹ thuật viên Spa...). |
 
 #### 5\. Tần suất
 
