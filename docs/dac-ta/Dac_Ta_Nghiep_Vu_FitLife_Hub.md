@@ -1088,70 +1088,58 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 ### Kịch Bản 8: Báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ doanh thu cao nhất 6 tháng
 
-*Người phụ trách: Mỹ | Người review: Quyên | Task Jira: \[mã task\]*
+*Người phụ trách: Châu Phụng Mỹ | Người review: Ngô Tuyết Quyên*
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
-* **Tên nghiệp vụ:** Báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ doanh thu cao nhất 6 tháng  
-* **Mô tả:** Ban giám đốc chạy báo cáo so sánh doanh thu giữa 12 chi nhánh và thống kê gói dịch vụ có doanh thu cao nhất trong 6 tháng gần nhất. Mỹ chịu trách nhiệm chính; dữ liệu hóa đơn do Quyên cung cấp.
+* **Tên nghiệp vụ:** Báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ doanh thu cao nhất 6 tháng.
+* **Mô tả:** Ban giám đốc chạy báo cáo so sánh doanh thu giữa 12 chi nhánh và thống kê gói dịch vụ có doanh thu cao nhất trong 6 tháng gần nhất. 
 
 #### 2\. Tác nhân (Actors)
 
-* **Tác nhân chính:** Giám đốc  
-* **Tác nhân phụ / hệ thống:** Không có
+* **Tác nhân chính:** Giám đốc.
+* **Tác nhân phụ / hệ thống:** Không có.
 
 #### 3\. Tiền điều kiện (Pre-conditions)
 
-* **3.1 \[Tên điều kiện\]**  
-  * \[Điều kiện dữ liệu phải đúng trước khi bắt đầu, viết sao cho kiểm tra được\]  
-* **3.2 \[Tên điều kiện\]**  
-  * \[...\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Có dữ liệu hóa đơn của 12 chi nhánh trong 6 tháng gần nhất.*
+* **3.1 Tồn tại dữ liệu hóa đơn**  
+  * Hệ thống có dữ liệu hóa đơn (HOA\_DON) và chi tiết hóa đơn (CHI\_TIET\_HOA\_DON) của 12 chi nhánh trong 6 tháng gần nhất.
+* **3.2 Dữ liệu chi nhánh và gói dịch vụ hợp lệ**  
+  * Các chi nhánh (CHI\_NHANH) và gói dịch vụ (GOI\_DICH\_VU) đã được khai báo và tồn tại trên hệ thống.
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
-* **BR8-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc, nêu rõ ngưỡng, điều kiện, ngoại lệ nếu có\]  
-* **BR8-02 \[Tên quy tắc\]**  
-  * \[...\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Doanh thu tính từ hóa đơn đã thanh toán; gói dịch vụ xếp hạng theo tổng doanh thu 6 tháng; so sánh giữa các chi nhánh dùng cùng kỳ báo cáo.*
+* **BR8-01 Tính doanh thu theo chi nhánh**  
+  * Doanh thu của từng chi nhánh được tính dựa trên tổng giá trị các hóa đơn đã thanh toán thành công thuộc chi nhánh đó trong vòng 6 tháng gần nhất. 
+* **BR8-02 Tiêu chí xếp hạng gói dịch vụ cao nhất**  
+  * Gói dịch vụ có doanh thu cao nhất được xác định bằng cách tính tổng thành tiền của từng loại gói dịch vụ dựa trên chi tiết hóa đơn trên toàn hệ thống 12 chi nhánh trong cùng kỳ báo cáo 6 tháng.
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
 
 * **5.1 Luồng chính**  
     
-  1. \[Tác nhân thực hiện hành động hoặc hệ thống nhận yêu cầu.\]  
-  2. \[SELECT `[BANG]`: điều kiện lọc, các cột lấy ra.\]  
-  3. \[Kiểm tra quy tắc BR8-xx.\]  
-  4. \[INSERT / UPDATE `[BANG]`: các cột được ghi.\]  
-  5. \[COMMIT. Hệ thống trả kết quả cho tác nhân.\]  
-  6. \[Nghiệp vụ kết thúc.\]
-
-
-* **5.2 Luồng rẽ nhánh (nếu có)**  
-    
-  * **5.2.1 \[Tên nhánh\]**  
-    * **\[Số bước\]. \[Điều kiện rẽ nhánh tại bước đó\]**  
-      * \[Số bước\].1 \[...\]  
-      * \[Số bước\].2 \[Luồng quay lại bước X của luồng chính hoặc kết thúc.\]
+  1. Giám đốc yêu cầu kết xuất báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ 6 tháng gần nhất.
+  2. SELECT HOA_DON, CHI_TIET_HOA_DON, CHI_NHANH, GOI_DICH_VU: Hệ thống truy vấn dữ liệu hóa đơn, lọc trong khoảng thời gian 6 tháng và join với bảng chi nhánh, gói dịch vụ.  
+  3. Kiểm tra quy tắc BR8-01, BR8-02: Gom nhóm (GROUP BY) và tính tổng (SUM) doanh thu theo từng chi nhánh và theo từng gói dịch vụ.
+  4. Sắp xếp kết quả so sánh doanh thu chi nhánh và tìm ra gói dịch vụ có tổng doanh thu cao nhất.
+  5. Hệ thống trả kết quả hiển thị báo cáo cho Giám đốc.
+  6. Nghiệp vụ kết thúc.
 
 #### 6\. Luồng ngoại lệ (Exception Flow)
 
 | Mã lỗi | Điều kiện vi phạm (quy tắc) | Hành động | Thông báo cho tác nhân |
 | :---- | :---- | :---- | :---- |
-| E8-01 | \[Mô tả, trích BR8-xx\] | \[ROLLBACK / Từ chối, không ghi dữ liệu\] | \[Nội dung thông báo\] |
-| E8-02 | \[...\] | \[...\] | \[...\] |
+| E8-01 | Không có dữ liệu hóa đơn trong kỳ báo cáo (vi phạm BR8-01) | Trả về báo cáo rỗng, không tính toán | "Không có dữ liệu hóa đơn trong 6 tháng gần nhất để thống kê." |
+| E8-02 | Chi tiết hóa đơn thiếu thông tin tham chiếu gói dịch vụ (vi phạm BR8-02) | Bỏ qua các dòng chi tiết không xác định được gói khi tổng hợp | (Thông báo log hệ thống) "Dữ liệu chi tiết hóa đơn không đầy đủ để thống kê gói." |
 
 #### 7\. Hậu điều kiện (Post-conditions)
 
 * **7.1 Thành công**  
-  * \[Trạng thái các bảng sau khi COMMIT: bảng nào thêm dòng, bảng nào được cập nhật cột nào\]  
+  * Hệ thống kết xuất và hiển thị dữ liệu báo cáo so sánh doanh thu và gói dịch vụ thành công.
 * **7.2 Thất bại**  
-  * \[Không bảng nào thay đổi / các bảng nào vẫn giữ nguyên\]  
+  * Không có thay đổi nào đối với cơ sở dữ liệu.
 * **7.3 Bảng không được thay đổi**  
-  * \[Danh sách bảng chỉ đọc trong nghiệp vụ này\]
+  * Các bảng HOA\_DON, CHI\_TIET\_HOA\_DON, GOI\_DICH\_VU, CHI\_NHANH giữ nguyên trạng thái chỉ đọc.
 
 #### 8\. Thông số kỹ thuật và tần suất truy vấn
 
@@ -1159,47 +1147,48 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 | Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| \[BANG\_1\] | \[Đọc\] | \[...\] |
-| \[BANG\_2\] | \[Ghi\] | \[...\] |
+| HOA\_DON (Bảng nguồn thuộc về Quyên) | Đọc | Lấy dữ liệu gom nhóm tính tổng doanh thu theo chi nhánh và khoảng thời gian. |
+| CHI\_TIET\_HOA\_DON (Bảng nguồn thuộc Quyên) | Đọc | Lấy dữ liệu gom nhóm tính doanh thu theo từng gói dịch vụ. |
+| CHI\_NHANH | Đọc | Lấy thông tin định danh 12 chi nhánh để so sánh. |
+| GOI\_DICH\_VU | Đọc | Lấy thông tin gói dịch vụ. |
 
 * **8.2 Tần suất thực thi**
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| Số báo cáo toàn chuỗi mỗi ngày | mục 3.2 | 1 (chạy lúc 00:00) |
-| Số báo cáo nặng đầu tháng | mục 3.2 | 5 đến 10 |
-| Số hóa đơn phải quét cho báo cáo 6 tháng | 1.100 x 180 ngày (mục 3.4) | khoảng 198.000 |
-| \[Số lần trong giờ cao điểm\] | \[công thức\] | \[số\] |
+| Số báo cáo toàn chuỗi mỗi ngày | chạy tự động lúc 00:00 | 1 |
+| Số báo cáo nặng đầu tháng | 5 đến 10 lượt kết xuất báo cáo ad-hoc của Ban giám đốc vào thời điểm đầu tháng | 5 đến 10 |
+| Số hóa đơn phải quét cho báo cáo 6 tháng | 1.100 x 180 ngày | khoảng 198.000 |
+| Số lần trong giờ cao điểm | Báo cáo tự động chạy lúc 00:00 | 0 (không đáng kể) |
 
 * **8.3 Thời gian phản hồi mục tiêu**  
-  * \[Ví dụ: dưới 50 ms mỗi lượt xác thực\]
+  * Hoàn thành dưới 10 giây đối với các tác vụ chạy báo cáo tự động lúc 00:00 hoặc kết xuất báo cáo nặng.
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOA\_DON | \[MaXX (PK), ...\] |
-| CHI\_TIET\_HOA\_DON | \[MaXX (PK), ...\] |
-| GOI\_DICH\_VU | \[MaXX (PK), ...\] |
-| CHI\_NHANH | \[MaXX (PK), ...\] |
-
-*Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
+| HOA\_DON | MaHoaDon (PK), MaCN (FK), NgayLap, TongTien |
+| CHI\_TIET\_HOA\_DON | MaCTHD (PK), MaHoaDon (FK), MaGoi (FK), ThanhTien |
+| GOI\_DICH\_VU | MaGoi (PK), TenGoi |
+| CHI\_NHANH | MaCN (PK), TenCN |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
-* **RC8-01 \[Tên ràng buộc\]** (từ BR8-xx)  
-  * **Loại:** \[Miền giá trị / Khóa và liên bộ / Tham chiếu / Liên thuộc tính / Liên quan hệ\]  
-  * **Nội dung:** \[...\]  
-  * **Cách xử lý dự kiến:** \[Khai báo (CHECK, UNIQUE, FK) / Trigger / Stored procedure\]  
-* **RC8-02 \[Tên ràng buộc\]**  
-  * \[...\]
+* **RC8-01 Ràng buộc kỳ báo cáo hợp lệ** (từ BR8-01)
+  * **Loại:** Liên quan hệ. 
+  * **Nội dung:** Chỉ tính tổng doanh thu từ các hóa đơn có ngày lập (NgayLap) nằm trong khoảng 6 tháng tính lùi từ thời điểm chạy báo cáo.
+  * **Cách xử lý dự kiến:** Áp dụng bộ lọc WHERE xử lý trực tiếp trong Stored procedure.
+* **RC8-02 Ràng buộc dữ liệu doanh thu**  
+  * **Loại:** Miền giá trị.
+  * **Nội dung:** Giá trị tổng tiền của hóa đơn và thành tiền của chi tiết hóa đơn không được phép âm.
+  * **Cách xử lý dự kiến:** Khai báo bằng ràng buộc CHECK (> 0) trên cơ sở dữ liệu.
 
 #### 11\. Ghi chú định hướng Giai đoạn 2
 
-* \[Chỉ ghi hướng giải quyết, chưa cam kết kỹ thuật cụ thể.\]  
-* \[Chỉ số sẽ đo: ví dụ số trang đọc, thời gian xử lý mỗi giao dịch.\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Báo cáo nặng: phân vùng hóa đơn theo tháng, bảng tổng hợp doanh thu; chạy ngoài giờ cao điểm.*
+* Báo cáo 6 tháng yêu cầu quét khối lượng dữ liệu rất lớn (khoảng 198.000 dòng HOA\_DON và số dòng CHI\_TIET\_HOA\_DON tương ứng), do đó cần tính toán phương án phân vùng bảng hóa đơn theo tháng.
+* Cân nhắc tạo các bảng tổng hợp hoặc View chốt doanh thu theo ngày/chi nhánh để tránh việc phải quét toàn bộ dữ liệu lịch sử mỗi lần Ban giám đốc chạy báo cáo ad-hoc.
+* Tác vụ này nên được lập lịch chạy ngoài giờ cao điểm; chỉ số sẽ cần đo lường ở giai đoạn 2 là số trang đọc (logical reads) và thời gian thực thi (execution time) trước và sau khi tối ưu.
 
 ---
 
