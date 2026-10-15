@@ -606,7 +606,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 ### Kịch Bản 4: Điều chuyển PT giữa chi nhánh và tính hoa hồng theo mốc thời gian
 
-*Người phụ trách: Mỹ | Người review: Quyên* 
+*Người phụ trách: Châu Phụng Mỹ | Người review: NGô Tuyết Quyên* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -745,70 +745,57 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 ### Kịch Bản 5: Báo cáo tỷ lệ lấp đầy theo khung giờ và doanh thu chi nhánh
 
-*Người phụ trách: Mỹ | Người review: Quyên  | Task Jira: \[mã task\]* 
+*Người phụ trách: Châu Phụng Mỹ | Người review: NGô Tuyết Quyên* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
-* **Tên nghiệp vụ:** Báo cáo tỷ lệ lấp đầy theo khung giờ và doanh thu chi nhánh  
+* **Tên nghiệp vụ:** Báo cáo tỷ lệ lấp đầy theo khung giờ và doanh thu chi nhánh.
 * **Mô tả:** Quản lý chi nhánh kết xuất báo cáo tỷ lệ lấp đầy phòng tập theo khung giờ và doanh thu chi nhánh trong tháng trên bảng log lớn (Bài toán 3).
 
 #### 2\. Tác nhân (Actors)
 
-* **Tác nhân chính:** Quản lý chi nhánh  
-* **Tác nhân phụ / hệ thống:** Không có
+* **Tác nhân chính:** Quản lý chi nhánh.
+* **Tác nhân phụ / hệ thống:** Không có.
 
 #### 3\. Tiền điều kiện (Pre-conditions)
 
-* **3.1 \[Tên điều kiện\]**  
-  * \[Điều kiện dữ liệu phải đúng trước khi bắt đầu, viết sao cho kiểm tra được\]  
-* **3.2 \[Tên điều kiện\]**  
-  * \[...\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Có dữ liệu check-in và hóa đơn của chi nhánh trong kỳ báo cáo; sức chứa chi nhánh đã được khai báo.*
+* **3.1 Dữ liệu báo cáo hợp lệ**  
+  * Hệ thống có dữ liệu check-in (LICH\_SU\_CHECKIN) và dữ liệu hóa đơn (HOA\_DON) của chi nhánh trong kỳ cần báo cáo.    
+* **3.2 Sức chứa chi nhánh đã khai báo**  
+  * Sức chứa tối đa của chi nhánh đã được thiết lập sẵn trong hệ thống để làm cơ sở tính toán.   
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
-* **BR5-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc, nêu rõ ngưỡng, điều kiện, ngoại lệ nếu có\]  
-* **BR5-02 \[Tên quy tắc\]**  
-  * \[...\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Tỷ lệ lấp đầy bằng số người có mặt cùng lúc chia sức chứa chi nhánh; doanh thu theo ngày, tháng, quý, năm tính từ hóa đơn của chi nhánh.*
+* **BR5-01 Tính tỷ lệ lấp đầy**  
+  * Tỷ lệ lấp đầy phòng tập được tính bằng số lượng người có mặt cùng lúc chia cho sức chứa tối đa của chi nhánh.   
+* **BR5-02 Tính doanh thu**  
+  * Doanh thu theo ngày, tháng, quý, năm được tính tổng dựa trên các hóa đơn phát sinh tại chi nhánh đó.
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
 
 * **5.1 Luồng chính**  
     
-  1. \[Tác nhân thực hiện hành động hoặc hệ thống nhận yêu cầu.\]  
-  2. \[SELECT `[BANG]`: điều kiện lọc, các cột lấy ra.\]  
-  3. \[Kiểm tra quy tắc BR5-xx.\]  
-  4. \[INSERT / UPDATE `[BANG]`: các cột được ghi.\]  
-  5. \[COMMIT. Hệ thống trả kết quả cho tác nhân.\]  
-  6. \[Nghiệp vụ kết thúc.\]
-
-
-* **5.2 Luồng rẽ nhánh (nếu có)**  
-    
-  * **5.2.1 \[Tên nhánh\]**  
-    * **\[Số bước\]. \[Điều kiện rẽ nhánh tại bước đó\]**  
-      * \[Số bước\].1 \[...\]  
-      * \[Số bước\].2 \[Luồng quay lại bước X của luồng chính hoặc kết thúc.\]
+  1. Quản lý chi nhánh gửi yêu cầu kết xuất báo cáo (tỷ lệ lấp đầy theo khung giờ hoặc doanh thu) trên hệ thống. 
+  2. SELECT LICH\_SU\_CHECKIN, HOA\_DON: Truy vấn dữ liệu, lọc theo chi nhánh (MaCN) và khoảng thời gian (giờ, ngày, tháng, năm).   
+  3. Hệ thống kiểm tra quy tắc tính toán tỷ lệ lấp đầy (BR5-01) và gom nhóm tính tổng doanh thu (BR5-02).   
+  4. Hệ thống tổng hợp số liệu và trả kết quả báo cáo hiển thị cho tác nhân.
+  5. Nghiệp vụ kết thúc.
 
 #### 6\. Luồng ngoại lệ (Exception Flow)
 
 | Mã lỗi | Điều kiện vi phạm (quy tắc) | Hành động | Thông báo cho tác nhân |
 | :---- | :---- | :---- | :---- |
-| E5-01 | \[Mô tả, trích BR5-xx\] | \[ROLLBACK / Từ chối, không ghi dữ liệu\] | \[Nội dung thông báo\] |
-| E5-02 | \[...\] | \[...\] | \[...\] |
+| E5-01 | Thiếu cấu hình sức chứa chi nhánh (vi phạm BR5-01) | Không tính được tỷ lệ lấp đầy, bỏ qua tính toán tỷ lệ | "Chưa cấu hình sức chứa tối đa cho chi nhánh. Không thể tính tỷ lệ lấp đầy." |
+| E5-02 | Không tìm thấy dữ liệu hóa đơn/check-in trong khoảng thời gian tra cứu | Trả về báo cáo rỗng | "Không có dữ liệu trong khoảng thời gian được chọn." |
 
 #### 7\. Hậu điều kiện (Post-conditions)
 
 * **7.1 Thành công**  
-  * \[Trạng thái các bảng sau khi COMMIT: bảng nào thêm dòng, bảng nào được cập nhật cột nào\]  
+  * Hệ thống kết xuất và hiển thị dữ liệu báo cáo thành công mà không gây nghẽn các giao dịch check-in.   
 * **7.2 Thất bại**  
-  * \[Không bảng nào thay đổi / các bảng nào vẫn giữ nguyên\]  
+  * Không có bảng nào bị thay đổi.   
 * **7.3 Bảng không được thay đổi**  
-  * \[Danh sách bảng chỉ đọc trong nghiệp vụ này\]
+  * Tất cả các bảng trong nghiệp vụ này chỉ được Đọc (LICH\_SU\_CHECKIN, HOA\_DON, CHI\_NHANH).   
 
 #### 8\. Thông số kỹ thuật và tần suất truy vấn
 
@@ -816,47 +803,48 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 | Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| \[BANG\_1\] | \[Đọc\] | \[...\] |
-| \[BANG\_2\] | \[Ghi\] | \[...\] |
+| LICH\_SU\_CHECKIN| Đọc | Tính số lượt người có mặt cùng lúc theo khung giờ. |
+| HOA\_DON | Đọc | Lấy dữ liệu gom nhóm tính tổng doanh thu. |
+| CHI\_NHANH | Đọc | Lấy thông tin sức chứa tối đa để làm mẫu số. |   
 
 * **8.2 Tần suất thực thi**
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| Số báo cáo đóng ca mỗi ngày | 2 lần x 12 chi nhánh (mục 3.2) | 24 |
-| Số truy vấn ad-hoc mỗi ngày | mục 3.2 | 40 đến 60 |
-| Số dòng log phải quét mỗi tháng | 18.000 lượt x 30 (mục 3.4) | khoảng 540.000 |
-| Số người có mặt cùng lúc tại cao điểm (mỗi chi nhánh) | 325 lượt mỗi giờ x 1,5 giờ ở lại (mục 3.3, 3.4) | khoảng 490 trên sức chứa 600 |
-| \[Số lần trong giờ cao điểm\] | \[công thức\] | \[số\] |
+| Số báo cáo đóng ca mỗi ngày | 2 lần x 12 chi nhánh | 24 |
+| Số truy vấn ad-hoc mỗi ngày | Cấp quản lý rà soát tức thời trên toàn hệ thống | 40 đến 60 |
+| Số dòng log phải quét mỗi tháng | 18.000 lượt x 30 | khoảng 540.000 |
+| Số người có mặt cùng lúc tại cao điểm (mỗi chi nhánh) | 325 lượt mỗi giờ x 1,5 giờ ở lại | khoảng 490 trên sức chứa 600 |
+| Số lần truy vấn trong giờ cao điểm | Nhu cầu giám sát lấp đầy liên tục trong khung giờ từ 17h-20h | Khoảng 15-20 lượt ad-hoc trên toàn chuỗi |
 
 * **8.3 Thời gian phản hồi mục tiêu**  
-  * \[Ví dụ: dưới 50 ms mỗi lượt xác thực\]
+  * Mục tiêu tối ưu thời gian truy vấn báo cáo: Hoàn thành trong tối đa 60s nhằm giải phóng giao dịch nhanh chóng và giảm thiểu tình trạng tranh chấp khóa với các tác vụ check-in đang diễn ra tại cổng.
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| LICH\_SU\_CHECKIN | \[MaXX (PK), ...\] |
-| HOA\_DON | \[MaXX (PK), ...\] |
-| CHI\_NHANH | \[MaXX (PK), ...\] |
-
-*Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
+| LICH\_SU\_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), GioVao, GioRa |
+| HOA\_DON | MaHoaDon (PK), MaCN (FK), NgayLap, TongTien |
+| CHI\_NHANH | MaCN (PK), SucChua |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
-* **RC5-01 \[Tên ràng buộc\]** (từ BR5-xx)  
-  * **Loại:** \[Miền giá trị / Khóa và liên bộ / Tham chiếu / Liên thuộc tính / Liên quan hệ\]  
-  * **Nội dung:** \[...\]  
-  * **Cách xử lý dự kiến:** \[Khai báo (CHECK, UNIQUE, FK) / Trigger / Stored procedure\]  
-* **RC5-02 \[Tên ràng buộc\]**  
-  * \[...\]
+* **RC5-01 Ràng buộc sức chứa hợp lệ** (từ BR5-01)
+  * **Loại:** Miền giá trị / Liên thuộc tính. 
+  * **Nội dung:** Sức chứa (SucChua) của chi nhánh phải lớn hơn 0 để phép chia tính tỷ lệ lấp đầy không bị lỗi.
+  * **Cách xử lý dự kiến:** Khai báo CHECK trực tiếp trên bảng CHI_NHANH (> 0).
+* **RC5-02 Ràng buộc kỳ báo cáo**  
+  * **Loại:** Liên quan hệ.
+  * **Nội dung:** Khi tổng hợp doanh thu và check-in, chỉ lấy các bản ghi có tham chiếu (MaCN) trùng khớp với chi nhánh mà người quản lý đang được phân quyền báo cáo.
+  * **Cách xử lý dự kiến:** Xử lý bằng Stored Procedure và View báo cáo.
 
 #### 11\. Ghi chú định hướng Giai đoạn 2
 
-* \[Chỉ ghi hướng giải quyết, chưa cam kết kỹ thuật cụ thể.\]  
-* \[Chỉ số sẽ đo: ví dụ số trang đọc, thời gian xử lý mỗi giao dịch.\]
+* Giải quyết Bài toán 3: Thực hiện phân vùng bảng LICH_SU_CHECKIN theo tháng để xử lý bài toán dữ liệu tăng hơn 300.000 dòng/tháng.
+* Xây dựng bảng tổng hợp chuyên biệt (doanh thu theo ngày/chi nhánh, lượt check-in theo khung giờ/chi nhánh) hoặc sử dụng View/Trigger để tăng tốc truy vấn.
+* Cần kiểm chứng tranh chấp khóa giữa tác vụ ghi dữ liệu check-in tại cổng và tác vụ chạy báo cáo đọc khối lượng lớn.
 
-*Gợi ý (đề xuất, nhóm xác nhận): Bài toán 3: phân vùng LICH\_SU\_CHECKIN theo tháng; bảng tổng hợp (doanh thu theo ngày và chi nhánh, lượt check-in theo khung giờ và chi nhánh); kiểm tra tranh chấp khóa giữa ghi check-in và đọc báo cáo.*
 
 ---
 
