@@ -1974,9 +1974,8 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
+| Số lần tra cứu mỗi ngày | Gộp chung vào nhóm truy vấn ad-hoc của toàn hệ thống | 40 đến 60 lượt |
 
-*Gợi ý (từ Bảng giả định chung): Gộp vào nhóm truy vấn ad-hoc 40 đến 60 lượt mỗi ngày (mục 3.2).*
 
 ---
 
@@ -2012,9 +2011,8 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| \[Số lần mỗi ngày\] | \[công thức\] | \[số\] |
+| Số lần tra cứu mỗi ngày | Gộp chung vào nhóm truy vấn ad-hoc của toàn hệ thống | 40 đến 60 lượt |
 
-*Gợi ý (từ Bảng giả định chung): Gộp vào nhóm truy vấn ad-hoc 40 đến 60 lượt mỗi ngày (mục 3.2).*
 
 ---
 
