@@ -203,38 +203,38 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 1.5.4.1 \[Mỹ\] Cơ cấu 12 chi nhánh và phân quyền nhân sự
 
-* **Mô tả:** Quản lý thông tin định danh và thông số vận hành của 12 chi nhánh thuộc chuỗi FitLife Hub (bao gồm mã chi nhánh, địa chỉ, điện thoại, giờ mở và đóng cửa, dịch vụ và tiện ích có tại chi nhánh). Quy định cơ chế phân quyền và phạm vi truy cập dữ liệu chi tiết cho 6 vai trò nhân sự gồm lễ tân, nhân viên bán hàng, kỹ thuật viên Spa, huấn luyện viên cá nhân (PT), quản lý chi nhánh và ban giám đốc.
+* **Mô tả:** Quản lý thông tin định danh và thông số vận hành của 12 chi nhánh thuộc chuỗi FitLife Hub (bao gồm mã chi nhánh, tên chi nhánh, địa chỉ, điện thoại, giờ mở và đóng cửa, sức chứa tối đa thiết kế khoảng 600 người/chi nhánh theo Bảng giả định chung, danh mục dịch vụ và tiện ích có tại chi nhánh). Quy định cơ chế phân quyền và phạm vi truy cập dữ liệu chi tiết cho 6 vai trò nhân sự gồm lễ tân, nhân viên bán hàng, kỹ thuật viên Spa, huấn luyện viên cá nhân (PT), quản lý chi nhánh và ban giám đốc.
 * **Quy tắc / chính sách:** 
   - **Cơ cấu quản lý thông tin 12 chi nhánh:**
-    - Mỗi chi nhánh được định danh bằng MaCN duy nhất, lưu trữ đầy đủ thông tin (DiaChi, Sdt) và khung giờ vận hành cố định (GioMoCua, GioDongCua).
+    - Mỗi chi nhánh được định danh bằng MaCN duy nhất, lưu trữ đầy đủ thông tin (TenCN, DiaChi, Sdt), khung giờ vận hành cố định (GioMoCua, GioDongCua) và sức chứa tối đa (SucChua, quy chuẩn khoảng 600 người/chi nhánh theo Bảng giả định chung) làm căn cứ phục vụ giám sát và tính toán tỷ lệ lấp đầy phòng tập.
     - **Cấu hình dịch vụ & tiện ích:** Mỗi chi nhánh được thiết lập danh mục dịch vụ/tiện ích hiện có trong bảng DICH_VU_CHI_NHANH (ví dụ: Khu Gym, Phòng Yoga, Phòng GroupX, Khu Spa, Cửa hàng F&B) để phục vụ việc tra cứu của hội viên và làm căn cứ kiểm tra ràng buộc khi hội viên đặt lịch hẹn.
   - **Chính sách phân quyền nhân sự theo vai trò:**
     - Lễ tân: Đăng ký hội viên mới, bán/gia hạn gói tập tại quầy, phát hành thẻ/mã QR, tra cứu trạng thái gói tập và hỗ trợ xác thực hội viên ra/vào quầy.
     - Nhân viên bán hàng: Lập hóa đơn bán lẻ thực phẩm bổ sung/phụ kiện (Whey, nước uống, thảm,...), tra cứu tồn kho sản phẩm theo chi nhánh, lập phiếu nhập kho và kiểm kê tồn kho.
     - Kỹ thuật viên Spa: Xem lịch hẹn Spa được phân công, xác nhận hoàn thành ca trị liệu. Một kỹ thuật viên trong một ca chỉ nhận tối đa 01 lịch hẹn Spa chưa bị hủy.
-    - Huấn luyện viên cá nhân: Xem lịch dạy theo tuần, xác nhận hoàn thành ca dạy, cập nhật chỉ số InBody và nhật ký tiến độ của học viên.
-    - Quản lý chi nhánh: Xem báo cáo doanh thu đóng ca tại chi nhánh, giám sát tỷ lệ lấp đầy phòng tập giờ cao điểm, quản lý danh sách nhân sự tại chi nhánh.
-    - Ban giám đốc: Truy cập toàn bộ báo cáo doanh thu của 12 chi nhánh, so sánh hiệu quả kinh doanh giữa các chi nhánh, xem thống kê doanh thu các gói dịch vụ và phê duyệt chính sách hoa hồng/đơn điều chuyển toàn hệ thống.
+    - Huấn luyện viên cá nhân (PT): Xem lịch dạy theo tuần, xác nhận hoàn thành ca dạy, cập nhật chỉ số InBody và nhật ký tiến độ của học viên (KB6); xem danh sách học viên đang phụ trách và số buổi PT còn lại trong gói của từng học viên (CN10); xem hiệu suất cá nhân (số ca dạy hoàn thành, điểm đánh giá trung bình từ hội viên) và xem hoa hồng tạm tính theo tháng dựa trên các buổi dạy thực tế (CN09).
+    - Quản lý chi nhánh: Xem báo cáo doanh thu đóng ca tại chi nhánh, giám sát tỷ lệ lấp đầy phòng tập giờ cao điểm (KB5); quản lý danh sách nhân sự tại chi nhánh và tra cứu lịch sử điều chuyển công tác (CN18); quản lý danh sách thiết bị phòng tập cùng tình trạng hoạt động (CN19); xem báo cáo hiệu suất làm việc của các HLV/PT thuộc chi nhánh (CN08); theo dõi bảng tổng hợp hoa hồng PT phát sinh tại chi nhánh do mình phụ trách.
+    - Ban giám đốc: Truy cập toàn bộ báo cáo doanh thu của 12 chi nhánh, so sánh hiệu quả kinh doanh giữa các chi nhánh, xem thống kê doanh thu các gói dịch vụ; thẩm định và phê duyệt các khung chính sách hoa hồng do từng chi nhánh đề xuất để ban hành áp dụng chính thức trên toàn hệ thống; phê duyệt quyết định điều chuyển nhân sự toàn chuỗi.
   - **Quy tắc công tác và điều chuyển:** Mỗi nhân sự (NHAN\_SU) thuộc về một chức vụ chính (CHUC\_VU). Việc thay đổi địa điểm công tác giữa các chi nhánh phải được ghi nhận vào bảng lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) theo khoảng thời gian [NgayBatDau, NgayKetThuc] để tính toán hoa hồng chuẩn xác.
-* **Thực thể liên quan:** CHI\_NHANH, DICH\_VU\_CHI\_NHANH, NHAN\_SU, CHUC\_VU, LICH\_SU\_DIEU\_CHUYEN, KY\_THUAT\_VIEN, HUAN\_LUYEN\_VIEN.
+* **Thực thể liên quan:** CHI\_NHANH, DICH\_VU\_CHI\_NHANH, NHAN\_SU, CHUC\_VU, LICH\_SU\_DIEU\_CHUYEN, KY\_THUAT\_VIEN, HUAN\_LUYEN\_VIEN, THIET\_BI.
 
 #### 1.5.4.2 \[Mỹ\] Chính sách hoa hồng PT
 
-* **Mô tả:** Quy định đơn giá cố định (VNĐ/buổi) hoặc tỉ lệ phần trăm (%) hoa hồng trích thưởng cho Huấn luyện viên cá nhân (PT) trên mỗi buổi dạy hoàn thành, được áp dụng động dựa theo chi nhánh mà PT công tác tại chính thời điểm buổi tập diễn ra.
+* **Mô tả:** Quy định đơn giá cố định (VNĐ/buổi) hoặc tỉ lệ phần trăm (%) hoa hồng trích thưởng cho Huấn luyện viên cá nhân (PT) trên mỗi buổi dạy hoàn thành, được áp dụng động dựa theo chi nhánh mà PT công tác tại chính thời điểm buổi tập diễn ra. Khung hoa hồng do ban quản lý từng chi nhánh đề xuất dựa trên đặc thù chi phí vận hành và trình độ PT tại địa bàn, sau đó bắt buộc phải được Ban Giám đốc thẩm định và phê duyệt trước khi chính thức áp dụng trong toàn hệ thống.
 * **Quy tắc / chính sách:** 
-  - **Đơn giá và tỉ lệ hoa hồng nền:** Mỗi chi nhánh thiết lập khung hoa hồng riêng theo đơn giá cố định hoặc tỉ lệ phần trăm tương ứng với trình độ và loại hình gói tập trong bảng CHINH\_SACH\_HOA\_HONG.
-  - **Điều kiện ghi nhận hoa hồng:** Hoa hồng chỉ được tính đối với những buổi dạy có trạng thái xác nhận hoàn thành (Status = 'HoanThanh') trong CHI\_TIET\_BUOI\_TAP. Các ca bị hủy hoặc chưa hoàn thành không được ghi nhận.
+  - **Quy trình đề xuất và phê duyệt khung hoa hồng:** Ban Quản lý mỗi chi nhánh chủ động lập đề xuất khung hoa hồng riêng theo đơn giá cố định (VNĐ/buổi) hoặc tỉ lệ phần trăm (%) tương ứng với cấp bậc/trình độ PT và loại hình gói tập trong bảng CHINH\_SACH\_HOA\_HONG. Khung hoa hồng đề xuất này chỉ chính thức có hiệu lực áp dụng sau khi được Ban Giám đốc phê duyệt toàn hệ thống, nhằm đảm bảo tính linh hoạt phù hợp với thực tế của từng chi nhánh nhưng vẫn nằm trong sự kiểm soát ngân sách tập trung của chuỗi FitLife Hub.
+  - **Điều kiện ghi nhận hoa hồng:** Hoa hồng chỉ được tính đối với những buổi dạy có trạng thái xác nhận hoàn thành (TrangThai = 'DaHoanThanh') trong CHI\_TIET\_BUOI\_TAP. Các ca bị hủy hoặc chưa diễn ra/chưa hoàn thành không được ghi nhận hoa hồng.
   - **Tổng hợp và chốt sổ định kỳ:** Vào ngày đầu tiên của tháng tiếp theo, hệ thống tự động chạy tác vụ gom nhóm để tính tổng hoa hồng tháng cho PT bằng tổng tiền hoa hồng của tất cả các buổi dạy hoàn thành trong tháng đó.
-  - **Xác định chi nhánh tính hoa hồng (Giải quyết Bài toán 5):** Chi nhánh áp dụng để tính hoa hồng cho một buổi dạy được truy xuất từ lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) của PT tại thời điểm dạy (NgayTap nằm trong khoảng [NgayBatDau, NgayKetThuc]). Không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng để tính luôn cho các buổi tập ở chi nhánh cũ.
+  - **Xác định chi nhánh tính hoa hồng (Giải quyết Bài toán 5):** Chi nhánh áp dụng để tính hoa hồng cho một buổi dạy được truy xuất từ lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) của PT tại thời điểm dạy (NgayTap nằm trong khoảng [NgayBatDau, NgayKetThuc]). Không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng để tính luôn cho các buổi tập đã thực hiện ở chi nhánh cũ trước đó.
 * **Thực thể liên quan:** CHINH\_SACH\_HOA\_HONG, CHI\_NHANH, CHI\_TIET\_BUOI\_TAP, HUAN\_LUYEN\_VIEN, LICH\_SU\_DIEU\_CHUYEN.
 
 #### 1.5.4.3 \[Mỹ\] Quản lý thiết bị phòng tập
 
-* **Mô tả:** Hệ thống quản lý danh mục thiết bị của toàn bộ các chi nhánh trong chuỗi phòng tập FitLife Hub, bao gồm cả thiết bị chuyên dụng tại cổng kiểm soát (cửa quay/máy quét QR) phục vụ cho kịch bản check-in và các thiết bị tập luyện thông thường tại phòng tập. Mỗi thiết bị được phân loại theo nhóm, gắn với một chi nhánh cụ thể và theo dõi chặt chẽ tình trạng hoạt động thực tế.
+* **Mô tả:** Hệ thống quản lý danh mục thiết bị của toàn bộ các chi nhánh trong chuỗi phòng tập FitLife Hub, bao gồm cả thiết bị chuyên dụng tại cổng kiểm soát (cửa quay/máy quét QR) phục vụ cho kịch bản check-in và các thiết bị tập luyện thông thường tại phòng tập. Mỗi thiết bị được phân loại theo nhóm, gắn cố định với một chi nhánh cụ thể và theo dõi chặt chẽ tình trạng hoạt động thực tế.
 * **Quy tắc / chính sách:**
-  * Mỗi thiết bị (THIET\_BI) thuộc về đúng một chi nhánh (CHI\_NHANH) duy nhất tại một thời điểm.
+  * Mỗi thiết bị (THIET\_BI) thuộc về đúng một chi nhánh (CHI\_NHANH) cố định (không áp dụng nghiệp vụ điều chuyển thiết bị giữa các chi nhánh).
   * Phân loại thiết bị bao gồm các loại thông dụng (như máy chạy bộ, tạ, máy tập nhóm) và đặc thù là thiết bị cổng (ThietBiCong). Thiết bị cổng có liên kết trực tiếp với nghiệp vụ quét mã QR xác thực hội viên ra/vào phòng tập (phối hợp chặt chẽ với phân hệ Check-in của Huy trong KB1).
-  * Tình trạng thiết bị phải luôn được cập nhật chính xác (ví dụ: Đang hoạt động, Đang bảo trì, Hỏng cần thay thế). Thiết bị cổng ở trạng thái hỏng sẽ kích hoạt quy trình xử lý ngoại lệ cho cổng kiểm soát.
+  * Tình trạng thiết bị phải luôn được theo dõi và cập nhật chính xác (ví dụ: Đang hoạt động, Đang bảo trì, Hỏng cần thay thế). Khi thiết bị cổng gặp sự cố hỏng hóc, hệ thống cần kích hoạt quy trình xử lý ngoại lệ cho cổng kiểm soát ra vào (cần trao đổi và thống nhất với Huy để bổ sung thuộc tính TrangThai vào thực thể THIET\_BI trong KB1, đồng thời bổ sung nhánh/ngoại lệ xử lý khi cổng hỏng tại quầy check-in).
 * **Thực thể liên quan:** THIET\_BI, CHI\_NHANH, LICH\_SU\_CHECKIN.
 
 ---
@@ -624,65 +624,63 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
   * Huấn luyện viên (HUAN\_LUYEN\_VIEN) phải tồn tại trong hệ thống và đang có ít nhất một bản ghi lịch sử điều chuyển công tác hợp lệ (thuộc bảng LICH\_SU\_DIEU\_CHUYEN).
 * **3.2 Chi nhánh nhận điều chuyển tồn tại**  
   * Chi nhánh tiếp nhận PT mới phải có bản ghi đang hoạt động trong bảng CHI\_NHANH.
-* **3.3 Chính sách hoa hồng của chi nhánh đã được thiết lập**  
-  * Chi nhánh diễn ra buổi tập phải cấu hình đầy đủ đơn giá hoặc tỉ lệ phần trăm hoa hồng tương ứng trong bảng CHINH\_SACH\_HOA\_HONG tại thời điểm tập.
+* **3.3 Chính sách hoa hồng của chi nhánh đã được thiết lập và phê duyệt**  
+  * Chi nhánh diễn ra buổi tập phải cấu hình đầy đủ đơn giá hoặc tỉ lệ phần trăm hoa hồng tương ứng trong bảng CHINH\_SACH\_HOA\_HONG và đã được Ban Giám đốc phê duyệt trước thời điểm diễn ra buổi tập.
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
-* **BR4-01 \[Quy tắc quan hệ nhân sự – lịch sử điều chuyển\]**  
-  * Một nhân sự (NHAN\_SU) có thể có nhiều bản ghi lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN). Mỗi bản ghi lịch sử điều chuyển thuộc về đúng một nhân sự duy nhất.
-* **BR4-02 \[Quy tắc quan hệ chi nhánh – Lịch sử điều chuyển\]**  
-  * Một chi nhánh (CHI\_NHANH) tiếp nhận nhiều lượt điều chuyển nhân sự đến làm việc. Mỗi bản ghi lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) ghi nhận chi nhánh làm việc của nhân sự tại đúng một chi nhánh.
-* **BR4-03 \[Quy tắc quan hệ huấn luyện viên – lịch sử điều chuyển\]**  
-  * Một PT (HUAN\_LUYEN\_VIEN) có thể có nhiều bản ghi lịch sử điều chuyển công tác giữa các chi nhánh. Mỗi bản ghi điều chuyển (LICH\_SU\_DIEU\_CHUYEN) thuộc về đúng một PT.
-* **BR4-04 \[Quy tắc quan hệ chức vụ – nhân sự\]**  
-  * Một chức vụ (CHUC\_VU) có thể được đảm nhận bởi nhiều nhân sự (NHAN\_SU). Mỗi nhân sự thuộc về đúng một chức vụ chính tại một thời điểm.
-* **BR4-05 \[Quy tắc quan hệ thừa kế chuyên biệt hóa nhân sự – PT / Kỹ thuật viên Spa\]**  
-  * PT (HUAN\_LUYEN\_VIEN) và Kỹ thuật viên Spa (KY\_THUAT\_VIEN) là các tập con chuyên biệt thừa kế từ thực thể cha (NHAN\_SU). Một nhân sự có vai trò PT hoặc KTV Spa tương ứng với đúng một bản ghi thực thể con chuyên biệt (dùng chung khóa định danh MaNV).
-* **BR4-06 \[Quy tắc quan hệ chi nhánh – dịch vụ & tiện ích chi nhánh\]**  
-  * Một chi nhánh (CHI\_NHANH) thiết lập và sở hữu nhiều dịch vụ/tiện ích đi kèm (DICH_VU_CHI_NHANH\). Mỗi bản ghi dịch vụ/tiện ích đi kèm thuộc về đúng một chi nhánh.
-* **BR4-07 \[Quy tắc quan hệ chi nhánh – chính sách hoa hồng\]**  
-  * Mỗi chính sách hoa hồng (CHINH\_SACH\_HOA\_HONG) thuộc về duy nhất một chi nhánh (CHI\_NHANH). Một chi nhánh có thể thiết lập và ban hành nhiều chính sách hoa hồng khác nhau (theo mốc thời gian, trình độ PT hoặc loại hình gói tập).
-* **BR4-08 \[Quy tắc quan hệ chi nhánh – buổi tập\]**  
-  * Một chi nhánh (CHI\_NHANH) diễn ra nhiều buổi tập. Mỗi buổi tập (CHI\_TIET\_BUOI\_TAP) xảy ra tại địa điểm thuộc đúng một chi nhánh.
-* **BR4-09 \[Quy tắc quan hệ huấn luyện viên – buổi tập\]**  
-  * Một Huấn luyện viên cá nhân (HUAN\_LUYEN\_VIEN) thực hiện nhiều buổi dạy trong tháng. Mỗi buổi dạy (CHI\_TIET\_BUOI\_TAP) được phụ trách bởi đúng một PT.
+* **BR4-01 \[Quy tắc điều chuyển nhân sự và PT\]**  
+  * Một nhân sự (trong đó Huấn luyện viên cá nhân - PT là tập con chuyên biệt hóa kế thừa từ NHAN\_SU, dùng chung khóa định danh MaNV) có thể có nhiều bản ghi lịch sử điều chuyển công tác (LICH\_SU\_DIEU\_CHUYEN) qua các thời kỳ. Mỗi bản ghi lịch sử điều chuyển thuộc về đúng một nhân sự/PT duy nhất. Tại mọi thời điểm, mỗi nhân sự/PT chỉ có tối đa một bản ghi điều chuyển đang mở (NgayKetThuc IS NULL) đại diện cho chi nhánh công tác hiện tại.
+* **BR4-02 \[Quy tắc địa điểm điều chuyển chi nhánh\]**  
+  * Mỗi bản ghi lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) ghi nhận việc nhân sự/PT được điều chuyển đến làm việc tại đúng một chi nhánh (CHI\_NHANH). Một chi nhánh tiếp nhận nhiều lượt điều chuyển nhân sự đến làm việc.
+* **BR4-03 \[Quy tắc mốc thời gian công tác hợp lệ và không chồng lấn\]**  
+  * Trong mỗi bản ghi lịch sử điều chuyển, nếu tồn tại NgayKetThuc thì NgayKetThuc phải lớn hơn hoặc bằng NgayBatDau (NgayKetThuc >= NgayBatDau). Các khoảng thời gian điều chuyển [NgayBatDau, NgayKetThuc] của cùng một nhân sự/PT tuyệt đối không được phép chồng lấn lên nhau.
+* **BR4-04 \[Quy tắc chính sách hoa hồng theo chi nhánh do Ban Giám đốc phê duyệt\]**  
+  * Mỗi chi nhánh lập khung chính sách hoa hồng riêng (CHINH\_SACH\_HOA\_HONG) theo trình độ PT và loại gói dịch vụ, sau đó phải được Ban Giám đốc phê duyệt trước khi có hiệu lực áp dụng. Một chi nhánh có thể có nhiều mức chính sách hoa hồng khác nhau theo từng thời kỳ, cấp bậc PT hoặc gói tập.
+* **BR4-05 \[Quy tắc điều kiện ghi nhận hoa hồng buổi dạy\]**  
+  * Hoa hồng chỉ được tính đối với những buổi dạy có trạng thái xác nhận đã hoàn thành (TrangThai = 'DaHoanThanh') trong CHI\_TIET\_BUOI\_TAP. Mỗi buổi tập diễn ra tại địa điểm thuộc đúng một chi nhánh (MaCN) và do đúng một PT phụ trách (MaNV). Các buổi tập bị hủy hoặc chưa diễn ra/chưa hoàn thành không được tính hoa hồng.
+* **BR4-06 \[Quy tắc áp dụng hoa hồng theo mốc thời gian điều chuyển (Giải quyết Bài toán 5)\]**  
+  * Khi chốt sổ tính hoa hồng cho từng buổi dạy của PT, mức hoa hồng được áp dụng theo đúng chính sách của chi nhánh nơi PT đang thực tế công tác tại thời điểm diễn ra buổi tập (dựa vào NgayTap nằm trong khoảng [NgayBatDau, COALESCE(NgayKetThuc, GETDATE())] của LICH\_SU\_DIEU\_CHUYEN). Tuyệt đối không lấy mức hoa hồng ở chi nhánh quản lý hiện tại (cuối tháng) để áp dụng cho toàn bộ các buổi dạy đã diễn ra ở chi nhánh cũ trong quá khứ.
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
 
 * **5.1 Luồng chính**  
     
-  1. Ban giám đốc hoặc hệ thống kích hoạt tác vụ chốt sổ hoa hồng tự động vào ngày đầu tiên của tháng tiếp theo.
-  2. Hệ thống quét danh sách các PT (HUAN\_LUYEN\_VIEN) và lấy toàn bộ các buổi dạy có trạng thái 'HoanThanh' trong tháng (CHI\_TIET\_BUOI\_TAP).
-  3. Đối với mỗi buổi tập, hệ thống ánh xạ MaCN nơi diễn ra buổi tập với bảng CHINH\_SACH\_HOA\_HONG để tra cứu đơn giá/tỷ lệ hoa hồng tương ứng.
-  4. Hệ thống tính tổng tiền hoa hồng trong tháng bằng cách cộng dồn thù lao của tất cả các buổi dạy hoàn thành.
-  5. Lưu kết quả vào bảng tổng hợp hoa hồng. Hệ thống trả kết quả cho tác nhân.
-  6. Nghiệp vụ kết thúc.
+  1. Ban giám đốc hoặc người có thẩm quyền lập quyết định điều chuyển PT sang chi nhánh mới, nhập thông tin: mã PT (MaNV), chi nhánh tiếp nhận mới (MaCN_Moi) và ngày bắt đầu công tác mới (NgayBatDau_Moi).
+  2. SELECT `LICH_SU_DIEU_CHUYEN`: Tìm bản ghi điều chuyển công tác đang mở hiện tại của PT (`MaNV = 'manv' AND NgayKetThuc IS NULL`).
+  3. Kiểm tra BR4-01, BR4-03: Kiểm tra tính hợp lệ của mốc thời gian (NgayBatDau_Moi >= NgayBatDau cũ, không bị chồng lấn khoảng thời gian với các quyết định công tác khác).
+  4. UPDATE `LICH_SU_DIEU_CHUYEN`: Cập nhật ngày kết thúc của bản ghi công tác cũ (`SET NgayKetThuc = DATEADD(day, -1, NgayBatDau_Moi)` hoặc ngày bàn giao công tác).
+  5. INSERT `LICH_SU_DIEU_CHUYEN`: Tạo bản ghi điều chuyển mới (`MaDieuChuyen`, `MaNV = 'manv'`, `MaCN = MaCN_Moi`, `NgayBatDau = NgayBatDau_Moi`, `NgayKetThuc = NULL`).
+  6. COMMIT giao dịch. Hệ thống thông báo ghi nhận quyết định điều chuyển thành công.
+  7. Nghiệp vụ kết thúc.
 
-
-* **5.2 Luồng rẽ nhánh (nếu có)**  
-    
-  * **5.2.1 Chạy tổng kết tính hoa hồng cuối tháng - Bài toán 5**  
+* **5.2 Luồng rẽ nhánh (nếu có)** 
+  * **5.2.1 Luồng tổng kết và tính hoa hồng PT định kỳ theo mốc thời gian (Giải quyết Bài toán 5)**  
     * **2. Hệ thống phát hiện PT thực hiện các buổi dạy trong tháng nhưng có lịch sử điều chuyển giữa các chi nhánh khác nhau.**  
-      * 2.1 Khi tính hoa hồng cho từng buổi dạy của PT này, hệ thống thực hiện truy vấn nối (JOIN) với bảng LICH\_SU\_DIEU\_CHUYEN, kiểm tra điều kiện thời gian: NgayTap BETWEEN NgayBatDau AND COALESCE(NgayKetThuc, GETDATE()).
-      * 2.2 Hệ thống gom nhóm và tính toán chính xác thù lao theo từng phân đoạn chi nhánh mà PT từng công tác mà không bị nhầm lẫn hay áp dụng gộp một mức giá duy nhất của cuối tháng
-      * 2.3 COMMIT giao dịch và kết thúc.
+      * 2.1 Hệ thống tự động kích hoạt tác vụ chốt sổ hoa hồng định kỳ vào ngày đầu tiên của tháng tiếp theo (lúc 00:00).
+      * 2.2 SELECT `HUAN_LUYEN_VIEN`, `CHI_TIET_BUOI_TAP`: Quét danh sách PT và lấy toàn bộ các buổi dạy có trạng thái hoàn thành (`TrangThai = 'DaHoanThanh'`) diễn ra trong tháng cần chốt sổ (BR4-05).
+      * 2.3 Đối với mỗi buổi dạy của PT, hệ thống thực hiện phép nối thời gian (JOIN) giữa `CHI_TIET_BUOI_TAP` và `LICH_SU_DIEU_CHUYEN` theo điều kiện: `NgayTap BETWEEN NgayBatDau AND COALESCE(NgayKetThuc, GETDATE())` để xác định chính xác chi nhánh công tác hợp lệ của PT tại thời điểm buổi tập diễn ra (BR4-06).
+      * 2.4 Hệ thống ánh xạ chi nhánh công tác (`MaCN`) và loại gói/trình độ với `CHINH_SACH_HOA_HONG` (đã được Ban Giám đốc phê duyệt) để tra cứu đơn giá hoặc tỉ lệ phần trăm hoa hồng tương ứng (BR4-04).
+      * 2.5 Hệ thống tính tổng tiền hoa hồng trong tháng của từng PT bằng cách cộng dồn thù lao của tất cả các buổi dạy hoàn thành theo đúng chính sách đơn giá của từng chi nhánh mà PT đã thực tế công tác trong kỳ.
+      * 2.6 Hệ thống kết xuất bảng kê thù lao hoa hồng chi trả cho PT (phân tách rõ ràng theo từng chi nhánh công tác trong tháng) và COMMIT giao dịch chốt sổ kỳ hoa hồng.
+      * 2.7 Nghiệp vụ kết thúc.
 
 #### 6\. Luồng ngoại lệ (Exception Flow)
 
 | Mã lỗi | Điều kiện vi phạm (quy tắc) | Hành động | Thông báo cho tác nhân |
 | :---- | :---- | :---- | :---- |
-| E4-01 | Khoảng thời gian điều chuyển bị chồng lấn (NgayBatDau / NgayKetThuc xung đột với bản ghi khác của cùng 1 PT) (BR4-03) | ROLLBACK giao dịch, từ chối cập nhật | "Khoảng thời gian công tác bị chồng lấn với quyết định điều chuyển khác" |
-| E4-02 | Ngày kết thúc nhỏ hơn ngày bắt đầu (NgayKetThuc < NgayBatDau) (BR4-02, BR4-03) | ROLLBACK giao dịch, từ chối | "Ngày kết thúc điều chuyển không được nhỏ hơn ngày bắt đầu" |
-| E4-03 | Buổi tập phát sinh tại mốc thời gian không tìm thấy bản ghi lịch sử công tác hợp lệ của PT (BR4-03, BR4-09) | ROLLBACK, ghi log lỗi hệ thống | "Không tìm thấy thông tin chi nhánh công tác của PT tại thời điểm tập" |
+| E4-01 | Khoảng thời gian điều chuyển bị chồng lấn (NgayBatDau / NgayKetThuc xung đột với bản ghi khác của cùng 1 PT) (BR4-01, BR4-03) | ROLLBACK giao dịch, từ chối cập nhật | "Khoảng thời gian công tác bị chồng lấn với quyết định điều chuyển khác" |
+| E4-02 | Ngày kết thúc nhỏ hơn ngày bắt đầu (NgayKetThuc < NgayBatDau) (BR4-03) | ROLLBACK giao dịch, từ chối | "Ngày kết thúc điều chuyển không được nhỏ hơn ngày bắt đầu" |
+| E4-03 | Buổi tập phát sinh tại mốc thời gian không tìm thấy bản ghi lịch sử công tác hợp lệ của PT (BR4-01, BR4-06) | ROLLBACK, ghi log lỗi hệ thống | "Không tìm thấy thông tin chi nhánh công tác của PT tại thời điểm tập" |
 
 #### 7\. Hậu điều kiện (Post-conditions)
 
 * **7.1 Thành công**  
-  * Hệ thống ghi nhận chính xác tổng số tiền hoa hồng tháng của PT được phân bổ rạch ròi theo đúng các chi nhánh mà PT đã thực tế giảng dạy trong từng giai đoạn.
+  * Khi điều chuyển: Bản ghi công tác cũ được đóng lại và bản ghi điều chuyển mới được tạo lập hợp lệ trong `LICH_SU_DIEU_CHUYEN`.
+  * Khi chốt sổ hoa hồng: Hệ thống ghi nhận chính xác tổng số tiền hoa hồng tháng của PT được phân bổ rạch ròi theo đúng các chi nhánh mà PT đã thực tế giảng dạy trong từng giai đoạn.
 * **7.2 Thất bại**  
-  * Không có dữ liệu tính toán hoa hồng nào được ghi nhận; các bảng liên quan được đưa về trạng thái trước khi thực thi (ROLLBACK).
+  * Không có dữ liệu điều chuyển hoặc tính toán hoa hồng nào được ghi nhận; các bảng liên quan được đưa về trạng thái trước khi thực thi (ROLLBACK).
 * **7.3 Bảng không được thay đổi**  
-  * Các bảng danh mục gốc như HOI\_VIEN, GOI\_DICH\_VU, CHUC\_VU ở trạng thái chỉ đọc.
+  * Các bảng liên quan trong luồng gồm `CHI\_NHANH`, `CHINH\_SACH\_HOA\_HONG`, `HUAN\_LUYEN\_VIEN`, `CHI\_TIET\_BUOI\_TAP` (chỉ đọc dữ liệu buổi tập hoàn thành, không chỉnh sửa thuộc tính buổi tập) ở trạng thái chỉ đọc.
 
 #### 8\. Thông số kỹ thuật và tần suất truy vấn
 
@@ -690,11 +688,11 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 | Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| HUAN_LUYEN_VIEN | Đọc | Lấy danh sách PT cần tổng kết để tính hoa hồng cuối tháng. |
-| CHI_TIET_BUOI_TAP | Đọc | Lấy dữ liệu toàn bộ các buổi dạy có trạng thái hoàn thành trong tháng để tính thù lao. |
-| LICH_SU_DIEU_CHUYEN | Đọc/Ghi | Ghi nhận mốc điều chuyển mới khi PT chuyển chi nhánh; Đọc để tra cứu chi nhánh công tác hợp lệ tại thời điểm diễn ra buổi tập (NgayTap). |
-| CHINH_SACH_HOA_HONG | Đọc | Tra cứu đơn giá cố định hoặc tỷ lệ phần trăm hoa hồng áp dụng theo chi nhánh tại thời điểm tập. |
-| CHI_NHANH | Đọc | Lấy thông tin định danh chi nhánh tham gia vào quá trình điều chuyển và tính toán. |
+| HUAN\_LUYEN\_VIEN | Đọc | Lấy danh sách PT cần điều chuyển hoặc tổng kết hoa hồng cuối tháng. |
+| CHI\_TIET\_BUOI\_TAP | Đọc | Lấy dữ liệu toàn bộ các buổi dạy có trạng thái hoàn thành (TrangThai = 'DaHoanThanh') và địa điểm (MaCN) trong tháng để tính thù lao. |
+| LICH\_SU\_DIEU\_CHUYEN | Đọc/Ghi | Ghi (UPDATE/INSERT) mốc điều chuyển mới khi PT chuyển chi nhánh; Đọc để tra cứu chi nhánh công tác hợp lệ tại thời điểm diễn ra buổi tập (NgayTap). |
+| CHINH\_SACH\_HOA\_HONG | Đọc | Tra cứu đơn giá cố định hoặc tỷ lệ phần trăm hoa hồng đã được phê duyệt áp dụng theo chi nhánh tại thời điểm tập. |
+| CHI_NHANH | Đọc | Lấy thông tin định danh chi nhánh tiếp nhận điều chuyển và tham gia tính toán hoa hồng. |
 
 * **8.2 Tần suất thực thi**
 
@@ -715,11 +713,11 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 | :---- | :---- |
 | NHAN\_SU | MaNV (PK), HoTen, Sdt, MaChucVu (FK) |
 | LICH\_SU\_DIEU\_CHUYEN | MaDieuChuyen (PK), MaNV (FK), MaCN (FK), NgayBatDau, NgayKetThuc |
-| CHI\_NHANH | MaCN (PK), TenCN, DiaChi |
-| CHINH\_SACH\_HOA\_HONG | MaChinhSach (PK), MaCN (FK), LoaiGoi, DonGia, TyLeHoaHong |
+| CHI\_NHANH | MaCN (PK), TenCN, DiaChi, SucChua |
+| CHINH\_SACH\_HOA\_HONG | MaChinhSach (PK), MaCN (FK), LoaiGoi, DonGia, TyLeHoaHong, TrangThai |
 | HUAN\_LUYEN\_VIEN | MaNV (PK, FK), TrinhDo, ChungChi |
 | LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaNV (FK), MaCa (FK), NgayGio |
-| CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK), MaNV (FK), NgayTap, TrangThai |
+| CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK), MaNV (FK), MaCN (FK), NgayTap, TrangThai |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
@@ -729,14 +727,18 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
   * **Cách xử lý dự kiến:** 
     1. Sử dụng Filtered Unique Index (WHERE NgayKetThuc IS NULL) để ràng buộc duy nhất cho bản ghi đang mở ở mức vật lý.
     2. Sử dụng Stored Procedure (sp_DieuChuyenNhanSu) để kiểm soát toàn vẹn khoảng thời gian lịch sử (đóng mốc cũ, mở mốc mới) trong cùng một giao dịch an toàn, đảm bảo tính mở rộng cho ứng dụng ở Giai đoạn 2.
-* **RC4-02 Ràng buộc tính hợp lệ của mốc thời gian điều chuyển**  (từ BR4-02)
+* **RC4-02 Ràng buộc tính hợp lệ của mốc thời gian điều chuyển** (từ BR4-03)
   * **Loại:** Miền giá trị / Liên thuộc tính
   * **Nội dung:** Trong mỗi bản ghi lịch sử điều chuyển, nếu tồn tại NgayKetThuc, bắt buộc giá trị của NgayKetThuc phải lớn hơn hoặc bằng NgayBatDau (NgayKetThuc >= NgayBatDau).
   * **Cách xử lý dự kiến:** Khai báo bằng ràng buộc CHECK trực tiếp trên bảng LICH_SU_DIEU_CHUYEN (CHECK (NgayKetThuc IS NULL OR NgayKetThuc >= NgayBatDau)).
+* **RC4-03 Ràng buộc trạng thái buổi tập ghi nhận hoa hồng** (từ BR4-05)
+  * **Loại:** Miền giá trị
+  * **Nội dung:** Thuộc tính TrangThai của CHI\_TIET\_BUOI\_TAP phải mang giá trị 'DaHoanThanh' mới được hệ thống tính thù lao hoa hồng cho PT.
+  * **Cách xử lý dự kiến:** Khai báo ràng buộc CHECK trên CHI\_TIET\_BUOI\_TAP hoặc lọc điều kiện WHERE TrangThai = 'DaHoanThanh' trong Stored Procedure tính hoa hồng.
 
 #### 11\. Ghi chú định hướng Giai đoạn 2
 
-* Xử lý Bài toán 5: Thực hiện truy vấn nối khoảng thời gian (JOIN với điều kiện NgayTap BETWEEN NgayBatDau AND NgayKetThuc) giữa bảng buổi tập và lịch sử điều chuyển để tính hoa hồng chuẩn xác.
+* Xử lý Bài toán 5: Thực hiện truy vấn nối khoảng thời gian (JOIN với điều kiện NgayTap BETWEEN NgayBatDau AND COALESCE(NgayKetThuc, GETDATE())) giữa bảng buổi tập và lịch sử điều chuyển để tính hoa hồng chuẩn xác.
 * Do SQL Server không hỗ trợ ràng buộc loại trừ khoảng thời gian chồng lấn (exclusion constraint), giải pháp bắt buộc là sử dụng Filtered Unique Index (WHERE NgayKetThuc IS NULL) cho các bản ghi đang mở, kết hợp với Trigger hoặc Stored Procedure kèm cơ chế khóa (Locking/Isolation Level) để kiểm soát khi Insert/Update.
 * Chỉ số sẽ đo: Số trang đọc (logical reads) khi quét bảng buổi tập (~46.200 dòng/tháng) và thời gian thực thi (execution time) trước và sau khi tối ưu bằng Composite Index trên bộ cột thời gian và mã nhân viên.
 
@@ -766,8 +768,8 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
-* **BR5-01 Tính tỷ lệ lấp đầy**  
-  * Tỷ lệ lấp đầy phòng tập được tính bằng số lượng người có mặt cùng lúc chia cho sức chứa tối đa của chi nhánh.   
+* **BR5-01 Tính tỷ lệ lấp đầy theo khung giờ**  
+  * Tỷ lệ lấp đầy của một khung giờ được tính bằng số lượng người có mặt cùng lúc trong khung giờ đó chia cho sức chứa tối đa của chi nhánh.   
 * **BR5-02 Tính doanh thu**  
   * Doanh thu theo ngày, tháng, quý, năm được tính tổng dựa trên các hóa đơn phát sinh tại chi nhánh đó.
 
@@ -776,7 +778,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 * **5.1 Luồng chính**  
     
   1. Quản lý chi nhánh gửi yêu cầu kết xuất báo cáo (tỷ lệ lấp đầy theo khung giờ hoặc doanh thu) trên hệ thống. 
-  2. SELECT LICH\_SU\_CHECKIN, HOA\_DON: Truy vấn dữ liệu, lọc theo chi nhánh (MaCN) và khoảng thời gian (giờ, ngày, tháng, năm).   
+  2. SELECT LICH\_SU\_CHECKIN, HOA\_DON: Truy vấn dữ liệu, lọc theo chi nhánh (MaCN) và khoảng thời gian (giờ, ngày, tháng, quý, năm) cho đồng nhất với các tiêu chí báo cáo.   
   3. Hệ thống kiểm tra quy tắc tính toán tỷ lệ lấp đầy (BR5-01) và gom nhóm tính tổng doanh thu (BR5-02).   
   4. Hệ thống tổng hợp số liệu và trả kết quả báo cáo hiển thị cho tác nhân.
   5. Nghiệp vụ kết thúc.
@@ -818,7 +820,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 | Số lần truy vấn trong giờ cao điểm | Nhu cầu giám sát lấp đầy liên tục trong khung giờ từ 17h-20h | Khoảng 15-20 lượt ad-hoc trên toàn chuỗi |
 
 * **8.3 Thời gian phản hồi mục tiêu**  
-  * Mục tiêu tối ưu thời gian truy vấn báo cáo: Hoàn thành trong tối đa 60s nhằm giải phóng giao dịch nhanh chóng và giảm thiểu tình trạng tranh chấp khóa với các tác vụ check-in đang diễn ra tại cổng.
+  * Thời gian phản hồi mục tiêu sau khi áp dụng tối ưu (phân vùng/bảng tổng hợp): Dưới 3 đến 5 giây đối với các truy vấn báo cáo ad-hoc (thay vì trên 1 phút khi quét toàn bộ bảng log hơn 540.000 dòng chưa tối ưu), nhằm giải phóng giao dịch tức thì và giảm thiểu tối đa nguy cơ tranh chấp khóa với các tác vụ check-in đang diễn ra tại cổng.
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
@@ -834,7 +836,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
   * **Loại:** Miền giá trị / Liên thuộc tính. 
   * **Nội dung:** Sức chứa (SucChua) của chi nhánh phải lớn hơn 0 để phép chia tính tỷ lệ lấp đầy không bị lỗi.
   * **Cách xử lý dự kiến:** Khai báo CHECK trực tiếp trên bảng CHI_NHANH (> 0).
-* **RC5-02 Ràng buộc kỳ báo cáo**  
+* **RC5-02 Ràng buộc báo cáo theo chi nhánh**  
   * **Loại:** Liên quan hệ.
   * **Nội dung:** Khi tổng hợp doanh thu và check-in, chỉ lấy các bản ghi có tham chiếu (MaCN) trùng khớp với chi nhánh mà người quản lý đang được phân quyền báo cáo.
   * **Cách xử lý dự kiến:** Xử lý bằng Stored Procedure và View báo cáo.
@@ -1119,9 +1121,9 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 * **5.1 Luồng chính**  
     
   1. Giám đốc yêu cầu kết xuất báo cáo so sánh doanh thu 12 chi nhánh và gói dịch vụ 6 tháng gần nhất.
-  2. SELECT HOA_DON, CHI_TIET_HOA_DON, CHI_NHANH, GOI_DICH_VU: Hệ thống truy vấn dữ liệu hóa đơn, lọc trong khoảng thời gian 6 tháng và join với bảng chi nhánh, gói dịch vụ.  
-  3. Kiểm tra quy tắc BR8-01, BR8-02: Gom nhóm (GROUP BY) và tính tổng (SUM) doanh thu theo từng chi nhánh và theo từng gói dịch vụ.
-  4. Sắp xếp kết quả so sánh doanh thu chi nhánh và tìm ra gói dịch vụ có tổng doanh thu cao nhất.
+  2. SELECT HOA\_DON, CHI\_TIET\_HOA\_DON, CHI\_NHANH, GOI\_DICH\_VU: Hệ thống truy vấn dữ liệu hóa đơn, lọc trong khoảng thời gian 6 tháng gần nhất và kết nối (JOIN) với bảng chi nhánh, gói dịch vụ.  
+  3. Kiểm tra quy tắc BR8-01, BR8-02: Gom nhóm (GROUP BY) và tính tổng (SUM) doanh thu theo từng chi nhánh; đối với thống kê gói dịch vụ, hệ thống lọc các dòng chi tiết có `MaGoi IS NOT NULL` (bỏ qua các dòng mua sản phẩm bán lẻ có `MaSP IS NOT NULL`) để tính tổng thành tiền theo từng gói dịch vụ.
+  4. Sắp xếp kết quả so sánh doanh thu chi nhánh và xác định gói dịch vụ có tổng doanh thu cao nhất toàn chuỗi trong 6 tháng.
   5. Hệ thống trả kết quả hiển thị báo cáo cho Giám đốc.
   6. Nghiệp vụ kết thúc.
 
@@ -1130,7 +1132,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 | Mã lỗi | Điều kiện vi phạm (quy tắc) | Hành động | Thông báo cho tác nhân |
 | :---- | :---- | :---- | :---- |
 | E8-01 | Không có dữ liệu hóa đơn trong kỳ báo cáo (vi phạm BR8-01) | Trả về báo cáo rỗng, không tính toán | "Không có dữ liệu hóa đơn trong 6 tháng gần nhất để thống kê." |
-| E8-02 | Chi tiết hóa đơn thiếu thông tin tham chiếu gói dịch vụ (vi phạm BR8-02) | Bỏ qua các dòng chi tiết không xác định được gói khi tổng hợp | (Thông báo log hệ thống) "Dữ liệu chi tiết hóa đơn không đầy đủ để thống kê gói." |
+| E8-02 | Chi tiết hóa đơn có cả mã gói (MaGoi) và mã sản phẩm (MaSP) đều rỗng (NULL) | Bỏ qua dòng dữ liệu bất thường và ghi log hệ thống để kiểm tra toàn vẹn | (Thông báo log hệ thống) "Dữ liệu chi tiết hóa đơn không hợp lệ (thiếu cả mã gói lẫn mã sản phẩm)." |
 
 #### 7\. Hậu điều kiện (Post-conditions)
 
@@ -1148,9 +1150,9 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 | Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
 | HOA\_DON (Bảng nguồn thuộc về Quyên) | Đọc | Lấy dữ liệu gom nhóm tính tổng doanh thu theo chi nhánh và khoảng thời gian. |
-| CHI\_TIET\_HOA\_DON (Bảng nguồn thuộc Quyên) | Đọc | Lấy dữ liệu gom nhóm tính doanh thu theo từng gói dịch vụ. |
+| CHI\_TIET\_HOA\_DON (Bảng nguồn thuộc Quyên) | Đọc | Lấy dữ liệu các dòng bán gói (MaGoi IS NOT NULL) gom nhóm tính doanh thu theo từng gói dịch vụ. |
 | CHI\_NHANH | Đọc | Lấy thông tin định danh 12 chi nhánh để so sánh. |
-| GOI\_DICH\_VU | Đọc | Lấy thông tin gói dịch vụ. |
+| GOI\_DICH\_VU | Đọc | Lấy thông tin danh mục gói dịch vụ. |
 
 * **8.2 Tần suất thực thi**
 
@@ -1168,10 +1170,11 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOA\_DON | MaHoaDon (PK), MaCN (FK), NgayLap, TongTien |
-| CHI\_TIET\_HOA\_DON | MaCTHD (PK), MaHoaDon (FK), MaGoi (FK), ThanhTien |
-| GOI\_DICH\_VU | MaGoi (PK), TenGoi |
-| CHI\_NHANH | MaCN (PK), TenCN |
+| HOA\_DON | MaHoaDon (PK), MaHV (FK), MaNV (FK), MaCN (FK), NgayLap, TongTien, PhuongThucTT, TrangThai |
+| CHI\_TIET\_HOA\_DON | MaCTHD (PK), MaHoaDon (FK), MaGoi (FK), MaSP (FK), SoLuong, DonGia, ThanhTien |
+| GOI\_DICH\_VU | MaGoi (PK), TenGoi, LoaiGoi, ThoiHan, GiaGoi |
+| CHI\_NHANH | MaCN (PK), TenCN, DiaChi |
+| SAN\_PHAM | MaSP (PK), TenSP, DonGia |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
@@ -1182,7 +1185,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 * **RC8-02 Ràng buộc dữ liệu doanh thu**  
   * **Loại:** Miền giá trị.
   * **Nội dung:** Giá trị tổng tiền của hóa đơn và thành tiền của chi tiết hóa đơn không được phép âm.
-  * **Cách xử lý dự kiến:** Khai báo bằng ràng buộc CHECK (> 0) trên cơ sở dữ liệu.
+  * **Cách xử lý dự kiến:** Khai báo bằng ràng buộc CHECK (TongTien >= 0 và ThanhTien >= 0) trên cơ sở dữ liệu cho khớp với quy tắc giá trị không âm.
 
 #### 11\. Ghi chú định hướng Giai đoạn 2
 
@@ -1947,7 +1950,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 #### 1\. Mô tả
 
 * **Tên chức năng:** Danh sách nhân sự chi nhánh và lịch sử điều chuyển.
-* **Mô tả:** Quản lý chi nhánh xem danh sách toàn bộ nhân sự hiện đang công tác tại chi nhánh của mình, đồng thời tra cứu chi tiết lịch sử điều chuyển công tác (đến, đi) của từng nhân sự qua các mốc giai đoạn (liên quan KB4).
+* **Mô tả:** Quản lý chi nhánh xem danh sách toàn bộ nhân sự hiện đang làm việc tại chi nhánh của mình, đồng thời tra cứu chi tiết lịch sử biến động điều chuyển công tác (bao gồm nhân sự mới chuyển đến và nhân sự cũ từng làm việc tại chi nhánh đã chuyển đi nơi khác) qua các mốc giai đoạn thời gian (liên quan KB4).
 
 #### 2\. Tác nhân (Actors)
 
@@ -1957,7 +1960,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 #### 3\. Quy tắc nghiệp vụ chính
 
 * **BR-CN18-01 Quy định phân quyền phạm vi dữ liệu theo chi nhánh**  
-  * Một chi nhánh (CHI\_NHANH) quản lý nhiều nhân sự (NHAN\_SU). Quản lý chi nhánh chỉ được phép tra cứu và xem danh sách nhân sự thuộc đúng chi nhánh do mình phụ trách.
+  * Một chi nhánh (CHI\_NHANH) quản lý nhiều nhân sự (NHAN\_SU). Quản lý chi nhánh chỉ được phép tra cứu và xem danh sách nhân sự đã hoặc đang có lịch sử điều chuyển làm việc tại chi nhánh do mình phụ trách.
 * **BR-CN18-02 Quy tắc hiển thị bản ghi mở và giai đoạn công tác**  
   *Một nhân sự (NHAN\_SU) có thể có nhiều bản ghi lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN). Mỗi bản ghi ghi nhận chi nhánh làm việc theo một giai đoạn (ngày bắt đầu, ngày kết thúc). Bản ghi đang mở có ngày kết thúc để trống (NULL).
 
@@ -1965,9 +1968,9 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| NHAN\_SU | Đọc | Lấy thông tin chi tiết nhân sự (Mã NV, Họ tên, SĐT, Lương cơ bản,...) thuộc hệ thống. |
-| LICH\_SU\_DIEU\_CHUYEN | Đọc | Truy vấn các mốc thời gian bắt đầu, kết thúc và chi nhánh làm việc qua các thời kỳ của nhân sự. |
-| CHI\_NHANH | Đọc | Lấy thông tin định danh và tên chi nhánh phục vụ việc lọc và hiển thị. |
+| NHAN\_SU | Đọc | Lấy thông tin định danh và hồ sơ nhân sự (Mã NV, Họ tên, SĐT, Chức vụ,...) của các nhân sự đang làm việc hoặc từng làm việc tại chi nhánh rồi chuyển đi. |
+| LICH\_SU\_DIEU\_CHUYEN | Đọc | Truy vấn các mốc thời gian (NgayBatDau, NgayKetThuc) và chi nhánh làm việc để lọc ra nhân sự hiện tại (NgayKetThuc IS NULL) và các lượt điều chuyển đến/đi gắn với MaCN của chi nhánh. |
+| CHI\_NHANH | Đọc | Lấy thông tin định danh và tên chi nhánh (chi nhánh hiện tại, chi nhánh chuyển đến, chi nhánh chuyển đi) phục vụ việc lọc theo quyền của quản lý và hiển thị trực quan luồng điều chuyển. |
 | CHUC\_VU | Đọc | Phân loại chức vụ của nhân sự tại chi nhánh (như PT, Lễ tân, Quản lý, Kỹ thuật viên Spa...). |
 
 #### 5\. Tần suất
@@ -1995,17 +1998,19 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN19-01 Quy tắc quan hệ chi nhánh – thiết bị phòng tập**  
-  * Một chi nhánh (CHI\_NHANH) sở hữu và quản lý nhiều thiết bị (THIET\_BI). Mỗi thiết bị thuộc về đúng một chi nhánh duy nhất tại một thời điểm.
-* **BR-CN19-02 Quy tắc phân loại và theo dõi tình trạng thiết bị**  
-  * Thiết bị (THIET\_BI) được phân loại rõ ràng (bao gồm cả thiết bị cổng dùng cho check-in) và phải luôn được cập nhật trạng thái hoạt động chính xác (đang hoạt động, bảo trì, hỏng) nhằm hỗ trợ giám sát kỹ thuật.
+* **BR-CN19-01 Quy định phân quyền phạm vi truy cập thiết bị theo chi nhánh**  
+  * Quản lý chi nhánh chỉ được phép tra cứu và xem danh sách thiết bị thuộc đúng chi nhánh do mình phụ trách, không được phép truy cập danh mục thiết bị của các chi nhánh khác trong hệ thống.
+* **BR-CN19-02 Quy tắc quan hệ chi nhánh – thiết bị phòng tập**  
+  * Một chi nhánh (CHI\_NHANH) sở hữu và quản lý nhiều thiết bị (THIET\_BI). Mỗi thiết bị thuộc về đúng một chi nhánh cố định và không áp dụng nghiệp vụ điều chuyển thiết bị giữa các chi nhánh.
+* **BR-CN19-03 Quy tắc phân loại và theo dõi tình trạng thiết bị**  
+  * Thiết bị (THIET\_BI) được phân loại rõ ràng (bao gồm thiết bị tập luyện thông thường và thiết bị cổng dùng cho check-in) và phải luôn được lưu trữ, cập nhật trạng thái hoạt động chính xác (DangHoatDong, BaoTri, Hong) nhằm hỗ trợ giám sát kỹ thuật (cần thống nhất với Huy để bổ sung thuộc tính TrangThai vào thực thể THIET\_BI trong thiết kế chung).
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| THIET\_BI | Đọc | Lấy thông tin chi tiết thiết bị (Mã thiết bị, Tên thiết bị, Loại thiết bị, Tình trạng). |
-| CHI\_NHANH | Đọc | Lọc danh sách thiết bị theo đúng chi nhánh của quản lý.    |
+| THIET\_BI | Đọc | Lấy thông tin chi tiết thiết bị (Mã thiết bị, Tên thiết bị, Loại thiết bị, Trạng thái hoạt động). |
+| CHI\_NHANH | Đọc | Lọc danh sách thiết bị theo đúng mã chi nhánh (MaCN) do quản lý phụ trách. |
 
 #### 5\. Tần suất
 
