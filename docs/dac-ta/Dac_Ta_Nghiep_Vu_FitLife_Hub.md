@@ -641,7 +641,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 | DOI\_VOUCHER | MaDoi (PK), MaHV (FK), MaUuDai (FK), NgayDoi, HanSuDung |
 | UU\_DAI\_VOUCHER | MaUuDai (PK), TenUuDai, DiemCanDoi, GiaTriGiam, SoNgayHieuLuc, TrangThai |
 | HOI\_VIEN | MaHV (PK), HoTen, MaCN (FK, chi nhánh đăng ký) |
-| NHAN\_SU | MaNV (PK), HoTen, MaChucVu (FK) |
+| NHAN\_SU | MaNV (PK), HoTen, Sdt, MaChucVu (FK),  |
 | CHUC\_VU | MaChucVu (PK), TenCV |
 | CHI\_NHANH | MaCN (PK), TenCN |
 | GOI\_DICH\_VU | MaGoi (PK), TenGoi, GiaTien, LoaiGoi |
