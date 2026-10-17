@@ -52,9 +52,10 @@
 * Hệ thống quản lý chuỗi phòng tập FitLife Hub: 12 chi nhánh, đa dịch vụ (Gym, Yoga, GroupX, PT 1-1, Spa/Sauna, sản phẩm phụ trợ).  
 * Hệ quản trị CSDL cho Giai đoạn 2: Microsoft SQL Server.  
 * Hạng hội viên (Silver, Gold, Platinum) tính theo tổng chi tiêu 12 tháng gần nhất (cuộn theo thời gian). Điểm Loyalty: 1 điểm \= 1.000 VNĐ.  
-* Spa có lịch hẹn riêng, quản lý theo kỹ thuật viên Spa; vé Spa lẻ là một loại gói và tạo hóa đơn riêng. GroupX là một loại gói, không đặt lịch theo buổi.  
+* Spa có lịch hẹn riêng, quản lý theo kỹ thuật viên Spa; dịch vụ Spa chỉ cung cấp theo hình thức vé Spa lẻ (mỗi lần sử dụng là 1 hóa đơn riêng, không có gói Spa dài hạn theo tháng). GroupX là quyền lợi nằm trong gói Trọn gói, không bán riêng và không đặt lịch theo buổi.  
 * Vai trò: Hội viên, PT, Lễ tân, Nhân viên bán hàng, Kỹ thuật viên Spa, Quản lý chi nhánh, Giám đốc (Ban giám đốc).
 * Hệ thống chỉ lưu thông tin định danh. Thông tin nhận diện khuôn mặt và thông tin thẻ thanh toán của hội viên không nằm trong phạm vi của hệ thống.
+* Cổng kiểm soát chỉ ghi nhận lượt vào (không ghi nhận lượt ra); tỷ lệ lấp đầy phòng tập được ước lượng dựa trên thời gian lưu lại trung bình (1,5 giờ).
 
 ### 1.2 Sơ đồ nghiệp vụ tổng quan
 
@@ -157,7 +158,7 @@ Nhóm 2. Hóa đơn
 
 | Tham số | Giá trị |
 | :---- | :---- |
-| Số hóa đơn mỗi ngày toàn hệ thống | 980 đến 1.240; giá trị dùng để tính toán là 1.100 |
+| Số hóa đơn mỗi ngày toàn hệ thống | 960 đến 1.240; giá trị dùng để tính toán là 1.100 |
 | Đăng ký mới và gia hạn gói hội viên | 150 đến 200 giao dịch mỗi ngày |
 | Mua gói PT | 30 đến 50 giao dịch mỗi ngày |
 | Bán lẻ F&B và thực phẩm bổ sung | 600 đến 750 giao dịch mỗi ngày |
@@ -256,10 +257,10 @@ Nhóm 6. Báo cáo của Ban quản lý
   * Trạng thái của đăng ký gói gồm: đang hoạt động, hết hạn, hủy. Trạng thái của thẻ gồm: hoạt động, khóa.
   
 * **Quy tắc / chính sách:**
-  * Họ tên, ngày sinh, số điện thoại và CCCD là bắt buộc khi đăng ký. Email là tùy chọn.
+  * Họ tên, ngày sinh, số điện thoại và CCCD là bắt buộc khi đăng ký. Email là tùy chọn; nếu có cung cấp Email thì Email không được trùng với hội viên khác.
   * CCCD, số điện thoại không được trùng giữa các hội viên.
   * Hội viên phải đủ 16 tuổi trở lên.
-  * Mỗi mã QR gắn với đúng một hội viên.
+  * Mỗi hội viên được cấp một mã định danh duy nhất dùng chung cho cả thẻ vật lý và mã QR trên ứng dụng; mỗi mã định danh gắn với đúng một hội viên.
   * Mỗi hội viên có tối đa một thẻ ở trạng thái hoạt động tại một thời điểm.
   * Thẻ chỉ nhận các giá trị hoạt động, khóa.
   * Chỉ nhận các giá trị đang hoạt động, hết hạn, hủy.
@@ -337,7 +338,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 ### Kịch Bản 1: Check-in bằng mã QR tại cổng giờ cao điểm
 
-*Tác giả: Vũ Việt Huy | Người review: Trần Thái Vỹ*
+*Tác giả: Vũ Việt Huy | Người review: Trần Thái Vỹ | Task Jira: [mã task]*
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -378,13 +379,14 @@ Nhóm 6. Báo cáo của Ban quản lý
 * **5.1 Luồng chính**
 
   1. Hội viên quét mã QR; thiết bị cổng gửi mã QR và mã thiết bị đến hệ thống.
-  2. SELECT `THE_HOI_VIEN` theo mã QR: lấy MaHV và trạng thái thẻ.
-  3. Kiểm tra BR1-02: thẻ không bị khóa.
-  4. SELECT `DANG_KY_GOI` theo MaHV: tìm đăng ký còn hiệu lực tại ngày hiện tại.
-  5. SELECT `THIET_BI`: xác định chi nhánh của thiết bị cổng.
-  6. INSERT `LICH_SU_CHECKIN` (MaHV, MaCN, MaThietBi, GioVao).
-  7. COMMIT. Hệ thống trả kết quả "hợp lệ" cho cổng.
-  8. Nghiệp vụ kết thúc.
+  2. BEGIN TRANSACTION.
+  3. SELECT `THE_HOI_VIEN` theo mã QR: lấy MaHV và trạng thái thẻ.
+  4. Kiểm tra BR1-02: thẻ không bị khóa.
+  5. SELECT `DANG_KY_GOI` theo MaHV: tìm đăng ký còn hiệu lực tại ngày hiện tại.
+  6. SELECT `THIET_BI`: xác định chi nhánh của thiết bị cổng.
+  7. INSERT `LICH_SU_CHECKIN` (MaHV, MaCN, MaThietBi, GioVao).
+  8. COMMIT TRANSACTION. Hệ thống trả kết quả "hợp lệ" cho cổng.
+  9. Nghiệp vụ kết thúc.
 
 * **5.2 Luồng rẽ nhánh (nếu có)**
 
@@ -394,9 +396,9 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 | Mã lỗi | Điều kiện vi phạm (quy tắc) | Hành động | Thông báo cho tác nhân |
 | :---- | :---- | :---- | :---- |
-| E1-01 | Mã QR không tồn tại hoặc thẻ bị khóa (BR1-02) | Từ chối, không ghi lịch sử, không mở cổng | "Thẻ không hợp lệ" |
-| E1-02 | Không có đăng ký còn hiệu lực (BR1-01) | ROLLBACK nếu đã mở giao dịch; từ chối | "Gói tập đã hết hạn" |
-| E1-03 | Lỗi khi ghi `LICH_SU_CHECKIN` | ROLLBACK; không mở cổng | "Hệ thống tạm thời gián đoạn, liên hệ lễ tân" |
+| E1-01 | Mã QR không tồn tại hoặc thẻ bị khóa (BR1-02) | ROLLBACK TRANSACTION; từ chối, không ghi lịch sử, không mở cổng | "Thẻ không hợp lệ" |
+| E1-02 | Không có đăng ký còn hiệu lực (BR1-01) | ROLLBACK TRANSACTION; từ chối | "Gói tập đã hết hạn" |
+| E1-03 | Lỗi khi ghi `LICH_SU_CHECKIN` | ROLLBACK TRANSACTION; không mở cổng | "Hệ thống tạm thời gián đoạn, liên hệ lễ tân" |
 
 #### 7\. Hậu điều kiện (Post-conditions)
 
@@ -1109,10 +1111,11 @@ Nhóm 6. Báo cáo của Ban quản lý
 * **5.2 Luồng rẽ nhánh (Hội viên đánh giá buổi tập PT):**
   * **5.2.1 Gửi đánh giá buổi tập hoàn thành:**
     * 5.2.1.1. Từ danh sách buổi tập đã hoàn thành, hội viên chọn buổi tập chưa đánh giá, nhập số sao (1-5), nhập nhận xét (tùy chọn) và bấm "Gửi đánh giá".
-    * 5.2.1.2. SELECT `DANH_GIA_PT` WHERE `MaBuoiTap = :MaBuoiTap`: kiểm tra buổi tập chưa được đánh giá trước đó (BR7-03).
-    * 5.2.1.3. Kiểm tra BR7-04: số sao nằm trong khoảng 1 đến 5.
+    * 5.2.1.2. SELECT `CHI_TIET_BUOI_TAP` kết hợp `LICH_HEN_PT` WHERE `MaBuoiTap = :MaBuoiTap` AND `MaHV = :MaHV`: kiểm tra buổi tập thuộc về chính hội viên và có trạng thái đã hoàn thành (BR7-02; nếu vi phạm báo lỗi E7-01).
+    * SELECT `DANH_GIA_PT` WHERE `MaBuoiTap = :MaBuoiTap`: kiểm tra buổi tập chưa từng được đánh giá trước đó (BR7-03; nếu vi phạm báo lỗi E7-02).
+    * 5.2.1.3. Kiểm tra số sao nằm trong khoảng 1 đến 5 (theo miền giá trị RC7-02; nếu vi phạm báo lỗi E7-03).
     * 5.2.1.4. INSERT INTO `DANH_GIA_PT` (`MaBuoiTap`, `SoSao`, `NhanXet`, `NgayDanhGia`).
-    * 5.2.1.5. COMMIT giao dịch. Hệ thống thông báo đánh giá thành công và cập nhật trạng thái buổi tập thành "Đã đánh giá".
+    * 5.2.1.5. COMMIT giao dịch. Hệ thống thông báo đánh giá thành công. (Trạng thái đã đánh giá được suy ra từ sự tồn tại của bản ghi trong `DANH_GIA_PT`, không cập nhật bảng `CHI_TIET_BUOI_TAP`).
     * 5.2.1.6. Kết thúc nhánh đánh giá.
 
 #### 6. Luồng ngoại lệ (Exception Flow)
@@ -1121,7 +1124,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 | :---- | :---- | :---- | :---- |
 | E7-01 | Buổi tập chưa hoàn thành hoặc không thuộc về hội viên (BR7-02) | Từ chối yêu cầu, không ghi dữ liệu | "Buổi tập chưa hoàn thành hoặc thông tin không hợp lệ" |
 | E7-02 | Buổi tập đã được đánh giá trước đó (BR7-03) | Từ chối yêu cầu | "Buổi tập này đã được đánh giá trước đó" |
-| E7-03 | Điểm số sao không nằm trong khoảng 1 đến 5 (BR7-04) | Từ chối yêu cầu | "Vui lòng chọn mức đánh giá từ 1 đến 5 sao" |
+| E7-03 | Điểm số sao không nằm trong khoảng 1 đến 5 (RC7-02) | Từ chối yêu cầu | "Vui lòng chọn mức đánh giá từ 1 đến 5 sao" |
 | E7-04 | Lỗi hệ thống khi ghi bản ghi `DANH_GIA_PT` | ROLLBACK giao dịch | "Hệ thống tạm thời gián đoạn, vui lòng thử lại sau" |
 
 #### 7. Hậu điều kiện (Post-conditions)
@@ -1132,7 +1135,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 * **7.2 Thất bại**  
   * Không bảng nào bị thay đổi dữ liệu; giao dịch được ROLLBACK nếu có lỗi.
 * **7.3 Bảng không được thay đổi**  
-  * `HOI_VIEN`, `LICH_SU_CHECKIN`, `DANG_KY_GOI`, `LICH_HEN_PT`, `CHI_TIET_BUOI_TAP`, `CHI_SO_THE_HINH` (chỉ đọc trong nghiệp vụ này).
+  * `HOI_VIEN`, `LICH_SU_CHECKIN`, `DANG_KY_GOI`, `LICH_HEN_PT`, `CHI_TIET_BUOI_TAP`, `CHI_SO_THE_HINH`, `NHAN_SU`, `CA_DAY` (chỉ đọc trong nghiệp vụ này).
 
 #### 8. Thông số kỹ thuật và tần suất truy vấn
 
@@ -1145,6 +1148,8 @@ Nhóm 6. Báo cáo của Ban quản lý
 | DANG_KY_GOI | Đọc | Lấy hạn gói tập và số buổi PT 1-1 còn lại khả dụng |
 | LICH_HEN_PT | Đọc | Lấy danh sách lịch hẹn PT và trạng thái lịch hẹn (chỉ tham chiếu) |
 | CHI_TIET_BUOI_TAP | Đọc | Lấy thông tin buổi tập đã hoàn thành để hiển thị và kiểm tra điều kiện đánh giá (chỉ tham chiếu) |
+| NHAN_SU | Đọc | Lấy họ tên huấn luyện viên (HLV) của buổi tập để hiển thị (chỉ tham chiếu) |
+| CA_DAY | Đọc | Lấy thông tin khung giờ ca tập PT để hiển thị (chỉ tham chiếu) |
 | DANH_GIA_PT | Đọc, Ghi | Đọc kiểm tra chưa từng đánh giá; ghi nhận bản ghi đánh giá mới của hội viên |
 | CHI_SO_THE_HINH | Đọc | Lấy lịch sử các lần đo chỉ số InBody của hội viên theo ngày đo (chỉ tham chiếu) |
 
@@ -1356,7 +1361,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 #### 1\. Mô tả
 
 * **Tên chức năng:** Đăng ký hội viên mới và cấp thẻ, mã QR  
-* **Mô tả:** Lễ tân đăng ký thông tin hội viên mới tại quầy và cấp thẻ hoặc mã QR cho hội viên.
+* **Mô tả:** Lễ tân đăng ký thông tin hội viên mới tại quầy và cấp thẻ, mã QR sau khi hội viên hoàn tất thanh toán gói dịch vụ đầu tiên.
 
 #### 2\. Tác nhân (Actors)
 
@@ -1366,25 +1371,28 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 #### 3\. Quy tắc nghiệp vụ chính
 
 * **BR-CN01-01:**  
-  * Mỗi lễ tân có thể đăng kí 0 hoặc nhiều hội viên mới.
+  * Mỗi lễ tân có thể đăng ký 0 hoặc nhiều hội viên mới.
   * Mỗi hội viên được đăng ký bởi đúng một lễ tân.
 * **BR-CN01-02:**  
-  * Tại một thời điểm, mỗi hội viên có đúng một thẻ hoạt động.
+  * Thẻ hoặc mã QR chỉ được kích hoạt và cấp cho hội viên sau khi có ít nhất một đăng ký gói đã thanh toán thành công (khớp chính sách nền 1.5.1.2).
+  * Tại một thời điểm, mỗi hội viên có tối đa một thẻ ở trạng thái hoạt động.
   * Mỗi thẻ thuộc về đúng một hội viên.
 * **BR-CN01-03:**  
-  * Mỗi thẻ có đúng một mã QR
-  * Mỗi mã QR là duy nhất.
+  * Mỗi hội viên được cấp một mã định danh duy nhất dùng chung cho cả thẻ vật lý và mã QR trên ứng dụng di động.
+  * Mỗi mã định danh (thẻ/QR) là duy nhất trên toàn hệ thống.
 * **BR-CN01-04:**  
   * Mỗi hội viên được đăng ký tại đúng một chi nhánh.
 * **BR-CN01-05:**  
-  * CCCD, SĐT, Email của mỗi hội viên không trùng với hội viên khác.
+  * CCCD và SĐT của mỗi hội viên là bắt buộc và không trùng với hội viên khác.
+  * Email là trường thông tin tùy chọn; nếu hội viên có cung cấp Email thì Email không được trùng với hội viên khác.
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Chủ sở hữu | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- | :---- |
-| HOI\_VIEN | Huy | Đọc, Ghi | Đọc để kiểm tra CCCD, SĐT, Email chưa tồn tại; ghi hồ sơ hội viên mới |
-| THE\_HOI\_VIEN | Huy | Ghi | Ghi thẻ và mã QR cấp cho hội viên mới |
+| HOI\_VIEN | Huy | Đọc, Ghi | Đọc để kiểm tra CCCD, SĐT, Email (nếu có) chưa tồn tại; ghi hồ sơ hội viên mới |
+| DANG\_KY\_GOI | Huy | Đọc | Xác minh hội viên đã có đăng ký gói đã thanh toán thành công trước khi cấp thẻ |
+| THE\_HOI\_VIEN | Huy | Ghi | Ghi thẻ và mã QR cấp cho hội viên mới sau khi thanh toán gói |
 | CHI\_NHANH | Mỹ | Đọc | Xác định chi nhánh nơi hội viên đăng ký |
 | NHAN\_SU | Mỹ | Đọc | Xác định lễ tân thực hiện đăng ký |
 
@@ -1406,7 +1414,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 #### 1\. Mô tả
 
 * **Tên chức năng:** Bán và gia hạn gói dịch vụ tại quầy, gồm vé Spa lẻ  
-* **Mô tả:** Lễ tân bán gói mới hoặc gia hạn gói cho hội viên (Gym, Yoga, GroupX, PT 1-1, Spa) và bán vé Spa lẻ.
+* **Mô tả:** Lễ tân bán gói mới hoặc gia hạn gói cho hội viên (gói Trọn gói, gói PT 1-1) và bán vé Spa lẻ.
 
 #### 2\. Tác nhân (Actors)
 
@@ -1425,7 +1433,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
   * Mỗi giao dịch bán gói tạo đúng một hóa đơn, thuộc chi nhánh của lễ tân thực hiện.
   * Vé Spa lẻ có hóa đơn riêng, không gộp với gói khác và không tạo đăng ký gói.
 * **BR-CN02-04:**  
-  * Mỗi gói dịch vụ thuộc đúng một loại (Gym, Yoga, GroupX, PT 1-1, Spa, Vé Spa lẻ) và có thời hạn, đơn giá xác định theo gói.
+  * Mỗi gói dịch vụ thuộc đúng một loại: Gói Trọn gói (1, 3, 6, 12 tháng), Gói PT 1-1 (12, 24, 36 buổi) và Vé Spa lẻ (1 lượt); có thời hạn/định mức và đơn giá xác định theo gói.
 * **BR-CN02-05:**  
   * Chỉ gói loại PT 1-1 có số buổi riêng; số buổi được ghi vào đăng ký tại thời điểm mua.
 * **BR-CN02-06:**  
@@ -1453,11 +1461,11 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| Giao dịch đăng ký mới và gia hạn gói hội viên mỗi ngày (toàn hệ thống, cả quầy và trực tuyến) | 150 đến 200 | 150 đến 200 |
-| Giao dịch gia hạn trực tuyến mỗi ngày | 30% x 70% x (150 đến 200) | khoảng 40 |
-| Giao dịch bán gói PT mỗi ngày | 30 đến 50 | 30 đến 50 |
-| Giao dịch vé Spa lẻ mỗi ngày | 180 đến 240 | 180 đến 240 |
-| Tổng giao dịch CN02 tại quầy mỗi ngày | (150 đến 200) - 40 + (30 đến 50) + (180 đến 240) | 320 đến 450 |
+| Giao dịch đăng ký mới và gia hạn gói hội viên mỗi ngày (toàn hệ thống) | 150 đến 200 (trong đó tại quầy khoảng 110 đến 160; trực tuyến khoảng 40) | 150 đến 200 |
+| Giao dịch gia hạn trực tuyến mỗi ngày (CN03) | 30% x 70% x (150 đến 200) | khoảng 40 |
+| Giao dịch bán gói PT mỗi ngày (tại quầy) | 30 đến 50 | 30 đến 50 |
+| Giao dịch vé Spa lẻ mỗi ngày (tại quầy) | 180 đến 240 | 180 đến 240 |
+| Tổng giao dịch CN02 tại quầy mỗi ngày | (110 đến 160) gói hội viên + (30 đến 50) gói PT + (180 đến 240) vé Spa lẻ | 320 đến 450 |
 | Giao dịch CN02 mỗi chi nhánh mỗi ngày | (320 đến 450) / 12 chi nhánh | khoảng 27 đến 38 |
 | Số hóa đơn tạo ra mỗi ngày | mỗi giao dịch một hóa đơn, bằng số giao dịch | 320 đến 450 |
 | Số hóa đơn trong khung 17h-20h | (320 đến 450) x 65% (tỷ lệ của hóa đơn, mục 3.4 KB3) | khoảng 208 đến 293 |
@@ -1490,14 +1498,13 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
   * Mỗi lần gia hạn tạo đúng một đăng ký gói mới, không cập nhật đè lên đăng ký gói cũ.
   * Mỗi lần gia hạn chỉ áp dụng cho đúng một gói dịch vụ (gói Trọn gói hoặc gói PT 1-1; không áp dụng cho vé Spa lẻ).
 * **BR-CN03-04:**  
-  * Nếu gói dịch vụ cùng loại của hội viên vẫn còn hiệu lực tại thời điểm gia hạn, ngày bắt đầu của đăng ký mới bằng ngày hết hạn của gói cũ cộng thêm 1 ngày.
-  * Nếu gói cũ đã hết hạn, ngày bắt đầu của đăng ký mới bằng ngày thanh toán thành công.
-  * Ngày hết hạn của đăng ký mới bằng ngày bắt đầu cộng với số tháng quy định của gói.
+  * Đối với gói Trọn gói: Nếu gói cũ còn hiệu lực tại thời điểm gia hạn, ngày bắt đầu của đăng ký mới bằng ngày hết hạn của gói cũ cộng thêm 1 ngày; nếu gói cũ đã hết hạn, ngày bắt đầu bằng ngày thanh toán thành công. Ngày hết hạn của đăng ký mới bằng ngày bắt đầu cộng với số tháng quy định của gói (1, 3, 6 hoặc 12 tháng).
+  * Đối với gói PT 1-1: Hiệu lực tính theo số buổi tập (12, 24, 36 buổi) và không áp dụng thời hạn theo tháng; gói hết hiệu lực khi số buổi còn lại bằng 0.
 * **BR-CN03-05:**  
   * Hội viên chỉ được gia hạn trực tuyến khi thẻ hội viên đang ở trạng thái hoạt động.
   * Đăng ký gói mới chỉ có hiệu lực sau khi giao dịch thanh toán trực tuyến tạo hóa đơn thành công.
 * **BR-CN03-06:**  
-  * Đối với gói PT 1-1, số buổi tập mới được ghi nhận độc lập vào đăng ký mới theo định mức của gói tại thời điểm mua.
+  * Đối với gói PT 1-1, số buổi tập mới được ghi nhận độc lập vào đăng ký mới theo định mức của gói tại thời điểm mua, không áp dụng thời hạn theo tháng.
 
 #### 4. Bảng dữ liệu tác động và thực thể liên quan
 
@@ -1556,7 +1563,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| LICH_SU_CHECKIN | Đọc | Quét và lọc các lượt check-in theo ngày hiện tại, mã chi nhánh và khoảng thời gian khung giờ được chọn (GioVao) |
+| LICH_SU_CHECKIN | Đọc | Quét và lọc các lượt check-in theo ngày được tra cứu (mặc định là ngày hiện tại hoặc ngày do quản lý chọn), mã chi nhánh và khoảng thời gian khung giờ được chỉ định (GioVao) |
 | HOI_VIEN | Đọc | Lấy thông tin cá nhân của hội viên (MaHV, HoTen, SĐT) tương ứng với từng lượt check-in để hiển thị danh sách |
 | CHI_NHANH | Đọc | Xác định chi nhánh của Quản lý đang đăng nhập nhằm giới hạn phạm vi dữ liệu (chỉ xem chi nhánh mình quản lý - chỉ tham chiếu) |
 | THIET_BI | Đọc | Xác định tên cổng/vị trí cửa quét mã QR nơi hội viên thực hiện check-in (chỉ tham chiếu) |
@@ -1600,10 +1607,9 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
     * Ngày hết hạn của gói nằm trong khoảng 7 ngày tới tính từ ngày truy vấn.
     * Gói dịch vụ thuộc loại có thời hạn (Trọn gói hoặc PT 1-1; không áp dụng cho vé Spa lẻ).
 * **BR-CN05-04:**  
-  * Một hội viên được xác định là "lâu ngày chưa quay lại" khi thỏa mãn đồng thời:
-    * Hội viên đang có ít nhất một gói tập còn hiệu lực tại thời điểm truy vấn.
-    * Khoảng thời gian từ lượt check-in gần nhất đến ngày hiện tại từ 30 ngày trở lên.
-    * Hội viên đã kích hoạt gói trên 30 ngày nhưng chưa có bất kỳ lượt check-in nào trong hệ thống.
+  * Một hội viên được xác định là "lâu ngày chưa quay lại" khi có ít nhất một gói tập còn hiệu lực tại thời điểm truy vấn VÀ thỏa mãn một trong hai trường hợp:
+    * Trường hợp 1: Đã từng check-in và khoảng thời gian từ lượt check-in gần nhất đến ngày hiện tại từ 30 ngày trở lên.
+    * Trường hợp 2: Gói tập đã kích hoạt trên 30 ngày nhưng chưa có bất kỳ lượt check-in nào trong hệ thống.
 * **BR-CN05-05**  
   * Chức năng thống kê là tác vụ chỉ đọc dữ liệu (Read-only), không làm thay đổi trạng thái gói hay dữ liệu hồ sơ của hội viên.
 
@@ -1668,7 +1674,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 * **BR-CN06-06:**  
   * Hội viên chỉ được hủy lịch hẹn trước giờ hẹn tối thiểu 2 giờ.
 
-*Gợi ý (đề xuất, nhóm xác nhận): Một kỹ thuật viên Spa trong một ngày và một ca chỉ nhận tối đa một lịch hẹn chưa hủy; dùng chung khung giờ CA\_DAY với lịch PT; mỗi lịch hẹn Spa gắn với gói hoặc vé Spa của hội viên.*
+*Gợi ý (đề xuất, nhóm xác nhận): Một kỹ thuật viên Spa trong một ngày và một ca chỉ nhận tối đa một lịch hẹn chưa hủy; dùng chung khung giờ CA\_DAY với lịch PT; mỗi lịch hẹn Spa gắn với một hóa đơn vé Spa lẻ hợp lệ của hội viên.*
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
@@ -1678,7 +1684,6 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 | KY\_THUAT\_VIEN | Đọc | Xác định kỹ thuật viên và chi nhánh làm việc |
 | CA\_DAY | Đọc | Lấy khung giờ của ca (chỉ tham chiếu) |
 | HOI\_VIEN | Đọc | Xác định hội viên đặt lịch |
-| DANG\_KY\_GOI | Đọc | Kiểm tra hội viên có đăng ký gói Spa còn hiệu lực |
 | HOA\_DON | Đọc | Kiểm tra hóa đơn vé Spa lẻ chưa được dùng cho lịch hẹn chưa hủy (chỉ tham chiếu) |
 | CHI\_NHANH | Đọc | Xác định chi nhánh nơi diễn ra lịch hẹn (chỉ tham chiếu) |
 
@@ -1713,7 +1718,8 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 * **BR-CN07-01:**  
   * Lễ tân tại mọi chi nhánh đều được phép tra cứu thông tin hội viên và tình trạng gói trên toàn chuỗi hệ thống.
 * **BR-CN07-02:**  
-  * Mỗi lần tra cứu được thực hiện dựa trên ít nhất một thông tin định danh duy nhất của hội viên: Mã thẻ/Mã QR, Số điện thoại, CCCD hoặc Mã hội viên.
+  * Mỗi lần tra cứu chi tiết tình trạng gói bắt buộc dựa trên một thông tin định danh duy nhất của hội viên: Mã thẻ/Mã QR, Số điện thoại, CCCD hoặc Mã hội viên.
+  * Trường hợp tìm kiếm theo Họ tên: hệ thống chỉ hiển thị danh sách kết quả sơ bộ (Họ tên, SĐT che một phần, MaHV); lễ tân bắt buộc phải chọn đúng một hội viên cụ thể từ danh sách để tiến hành tra cứu chi tiết.
 * **BR-CN07-03:**  
   * Chức năng tra cứu nhanh tại quầy là tác vụ chỉ đọc dữ liệu, không làm thay đổi trạng thái thẻ, không chỉnh sửa thời hạn gói hay thông tin cá nhân của hội viên.
 
@@ -1721,10 +1727,10 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| HOI_VIEN | Đọc | Tra cứu hồ sơ hội viên theo MaHV, SĐT, CCCD hoặc Họ tên; hiển thị thông tin định danh cá nhân |
+| HOI_VIEN | Đọc | Tra cứu hồ sơ hội viên theo MaHV, SĐT, CCCD (định danh trực tiếp) hoặc theo Họ tên (tìm kiếm sơ bộ theo danh sách để chọn một hội viên xác định); hiển thị thông tin định danh cá nhân |
 | DANG_KY_GOI | Đọc | Kiểm tra danh sách các gói dịch vụ đã đăng ký, trạng thái (đang hoạt động / hết hạn / hủy), ngày bắt đầu, ngày hết hạn và số buổi PT còn lại (nếu có) |
 | THE_HOI_VIEN | Đọc | Kiểm tra mã thẻ, mã QR tương ứng và trạng thái thẻ (hoạt động hay đang bị khóa) để hỗ trợ xử lý sự cố tại cổng check-in |
-| GOI_DICH_VU | Đọc | Lấy thông tin tên gói, loại gói dịch vụ (Trọn gói, PT 1-1, Vé Spa) và quyền lợi gói để lễ tân tư vấn/giải đáp cho hội viên (chỉ tham chiếu) |
+| GOI_DICH_VU | Đọc | Lấy thông tin tên gói, loại gói dịch vụ (Trọn gói, PT 1-1, Vé Spa lẻ) và quyền lợi gói để lễ tân tư vấn/giải đáp cho hội viên (chỉ tham chiếu) |
 
 #### 5\. Tần suất
 
