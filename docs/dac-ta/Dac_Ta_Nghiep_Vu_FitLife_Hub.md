@@ -213,16 +213,16 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
     - Nhân viên bán hàng: Lập hóa đơn bán lẻ thực phẩm bổ sung/phụ kiện (Whey, nước uống, thảm,...), tra cứu tồn kho sản phẩm theo chi nhánh, lập phiếu nhập kho và kiểm kê tồn kho.
     - Kỹ thuật viên Spa: Xem lịch hẹn Spa được phân công, xác nhận hoàn thành ca trị liệu. Một kỹ thuật viên trong một ca chỉ nhận tối đa 01 lịch hẹn Spa chưa bị hủy.
     - Huấn luyện viên cá nhân (PT): Xem lịch dạy theo tuần, xác nhận hoàn thành ca dạy, cập nhật chỉ số InBody và nhật ký tiến độ của học viên (KB6); xem danh sách học viên đang phụ trách và số buổi PT còn lại trong gói của từng học viên (CN10); xem hiệu suất cá nhân (số ca dạy hoàn thành, điểm đánh giá trung bình từ hội viên) và xem hoa hồng tạm tính theo tháng dựa trên các buổi dạy thực tế (CN09).
-    - Quản lý chi nhánh: Xem báo cáo doanh thu đóng ca tại chi nhánh, giám sát tỷ lệ lấp đầy phòng tập giờ cao điểm (KB5); quản lý danh sách nhân sự tại chi nhánh và tra cứu lịch sử điều chuyển công tác (CN18); quản lý danh sách thiết bị phòng tập cùng tình trạng hoạt động (CN19); xem báo cáo hiệu suất làm việc của các HLV/PT thuộc chi nhánh (CN08); theo dõi bảng tổng hợp hoa hồng PT phát sinh tại chi nhánh do mình phụ trách.
+    - Quản lý chi nhánh: Xem báo cáo doanh thu đóng ca tại chi nhánh, giám sát tỷ lệ lấp đầy phòng tập giờ cao điểm (KB5); quản lý danh sách nhân sự tại chi nhánh và tra cứu lịch sử điều chuyển công tác (CN18); quản lý danh sách thiết bị phòng tập cùng tình trạng hoạt động (CN19); xem báo cáo hiệu suất làm việc của các HLV/PT thuộc chi nhánh (CN08); theo dõi kết quả truy vấn tổng hợp hoa hồng PT phát sinh tại chi nhánh do mình phụ trách (kết quả truy vấn kết xuất từ dữ liệu buổi tập hoàn thành).
     - Ban giám đốc: Truy cập toàn bộ báo cáo doanh thu của 12 chi nhánh, so sánh hiệu quả kinh doanh giữa các chi nhánh, xem thống kê doanh thu các gói dịch vụ; thẩm định và phê duyệt các khung chính sách hoa hồng do từng chi nhánh đề xuất để ban hành áp dụng chính thức trên toàn hệ thống; phê duyệt quyết định điều chuyển nhân sự toàn chuỗi.
   - **Quy tắc công tác và điều chuyển:** Mỗi nhân sự (NHAN\_SU) thuộc về một chức vụ chính (CHUC\_VU). Việc thay đổi địa điểm công tác giữa các chi nhánh phải được ghi nhận vào bảng lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) theo khoảng thời gian [NgayBatDau, NgayKetThuc] để tính toán hoa hồng chuẩn xác.
 * **Thực thể liên quan:** CHI\_NHANH, DICH\_VU\_CHI\_NHANH, NHAN\_SU, CHUC\_VU, LICH\_SU\_DIEU\_CHUYEN, KY\_THUAT\_VIEN, HUAN\_LUYEN\_VIEN, THIET\_BI.
 
 #### 1.5.4.2 \[Mỹ\] Chính sách hoa hồng PT
 
-* **Mô tả:** Quy định đơn giá cố định (VNĐ/buổi) hoặc tỉ lệ phần trăm (%) hoa hồng trích thưởng cho Huấn luyện viên cá nhân (PT) trên mỗi buổi dạy hoàn thành, được áp dụng động dựa theo chi nhánh mà PT công tác tại chính thời điểm buổi tập diễn ra. Khung hoa hồng do ban quản lý từng chi nhánh đề xuất dựa trên đặc thù chi phí vận hành và trình độ PT tại địa bàn, sau đó bắt buộc phải được Ban Giám đốc thẩm định và phê duyệt trước khi chính thức áp dụng trong toàn hệ thống.
+* **Mô tả:** Quy định đơn giá cố định (VNĐ/buổi) hoặc tỉ lệ phần trăm (%) hoa hồng trích thưởng cho Huấn luyện viên cá nhân (PT) trên mỗi buổi dạy hoàn thành, được áp dụng động dựa theo chi nhánh mà PT công tác tại chính thời điểm buổi tập diễn ra. Khung hoa hồng do ban quản lý từng chi nhánh đề xuất dựa trên đặc thù chi phí vận hành tại địa bàn, sau đó bắt buộc phải được Ban Giám đốc thẩm định và phê duyệt trước khi chính thức áp dụng trong toàn hệ thống.
 * **Quy tắc / chính sách:** 
-  - **Quy trình đề xuất và phê duyệt khung hoa hồng:** Ban Quản lý mỗi chi nhánh chủ động lập đề xuất khung hoa hồng riêng theo đơn giá cố định (VNĐ/buổi) hoặc tỉ lệ phần trăm (%) tương ứng với cấp bậc/trình độ PT và loại hình gói tập trong bảng CHINH\_SACH\_HOA\_HONG. Khung hoa hồng đề xuất này chỉ chính thức có hiệu lực áp dụng sau khi được Ban Giám đốc phê duyệt toàn hệ thống, nhằm đảm bảo tính linh hoạt phù hợp với thực tế của từng chi nhánh nhưng vẫn nằm trong sự kiểm soát ngân sách tập trung của chuỗi FitLife Hub.
+  - **Quy trình đề xuất và phê duyệt khung hoa hồng:** Ban Quản lý mỗi chi nhánh chủ động lập đề xuất khung hoa hồng riêng theo đơn giá cố định (VNĐ/buổi) hoặc tỉ lệ phần trăm (%) tương ứng với từng loại hình gói tập trong bảng CHINH\_SACH\_HOA\_HONG. Khung hoa hồng đề xuất này chỉ chính thức có hiệu lực áp dụng sau khi được Ban Giám đốc phê duyệt toàn hệ thống, nhằm đảm bảo tính linh hoạt phù hợp với thực tế của từng chi nhánh nhưng vẫn nằm trong sự kiểm soát ngân sách tập trung của chuỗi FitLife Hub.
   - **Điều kiện ghi nhận hoa hồng:** Hoa hồng chỉ được tính đối với những buổi dạy có trạng thái xác nhận hoàn thành (TrangThai = 'DaHoanThanh') trong CHI\_TIET\_BUOI\_TAP. Các ca bị hủy hoặc chưa diễn ra/chưa hoàn thành không được ghi nhận hoa hồng.
   - **Tổng hợp và chốt sổ định kỳ:** Vào ngày đầu tiên của tháng tiếp theo, hệ thống tự động chạy tác vụ gom nhóm để tính tổng hoa hồng tháng cho PT bằng tổng tiền hoa hồng của tất cả các buổi dạy hoàn thành trong tháng đó.
   - **Xác định chi nhánh tính hoa hồng (Giải quyết Bài toán 5):** Chi nhánh áp dụng để tính hoa hồng cho một buổi dạy được truy xuất từ lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) của PT tại thời điểm dạy (NgayTap nằm trong khoảng [NgayBatDau, NgayKetThuc]). Không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng để tính luôn cho các buổi tập đã thực hiện ở chi nhánh cũ trước đó.
@@ -606,7 +606,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 ### Kịch Bản 4: Điều chuyển PT giữa chi nhánh và tính hoa hồng theo mốc thời gian
 
-*Người phụ trách: Châu Phụng Mỹ | Người review: NGô Tuyết Quyên* 
+*Người phụ trách: Châu Phụng Mỹ | Người review: Ngô Tuyết Quyên* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -626,6 +626,8 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
   * Chi nhánh tiếp nhận PT mới phải có bản ghi đang hoạt động trong bảng CHI\_NHANH.
 * **3.3 Chính sách hoa hồng của chi nhánh đã được thiết lập và phê duyệt**  
   * Chi nhánh diễn ra buổi tập phải cấu hình đầy đủ đơn giá hoặc tỉ lệ phần trăm hoa hồng tương ứng trong bảng CHINH\_SACH\_HOA\_HONG và đã được Ban Giám đốc phê duyệt trước thời điểm diễn ra buổi tập.
+* **3.4 Dữ liệu buổi tập trong kỳ đã được ghi nhận**  
+  * Hệ thống có dữ liệu các ca dạy hoàn thành (`TrangThai = 'DaHoanThanh'`) của PT trong tháng cần chốt sổ thù lao hoa hồng.
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 * **BR4-01 \[Quy tắc điều chuyển nhân sự và PT\]**  
@@ -635,7 +637,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 * **BR4-03 \[Quy tắc mốc thời gian công tác hợp lệ và không chồng lấn\]**  
   * Trong mỗi bản ghi lịch sử điều chuyển, nếu tồn tại NgayKetThuc thì NgayKetThuc phải lớn hơn hoặc bằng NgayBatDau (NgayKetThuc >= NgayBatDau). Các khoảng thời gian điều chuyển [NgayBatDau, NgayKetThuc] của cùng một nhân sự/PT tuyệt đối không được phép chồng lấn lên nhau.
 * **BR4-04 \[Quy tắc chính sách hoa hồng theo chi nhánh do Ban Giám đốc phê duyệt\]**  
-  * Mỗi chi nhánh lập khung chính sách hoa hồng riêng (CHINH\_SACH\_HOA\_HONG) theo trình độ PT và loại gói dịch vụ, sau đó phải được Ban Giám đốc phê duyệt trước khi có hiệu lực áp dụng. Một chi nhánh có thể có nhiều mức chính sách hoa hồng khác nhau theo từng thời kỳ, cấp bậc PT hoặc gói tập.
+  * Mỗi chi nhánh lập khung chính sách hoa hồng riêng (CHINH\_SACH\_HOA\_HONG) theo từng loại gói tập, sau đó phải được Ban Giám đốc phê duyệt trước khi có hiệu lực áp dụng. Một chi nhánh có thể có nhiều mức chính sách hoa hồng khác nhau theo từng gói tập.
 * **BR4-05 \[Quy tắc điều kiện ghi nhận hoa hồng buổi dạy\]**  
   * Hoa hồng chỉ được tính đối với những buổi dạy có trạng thái xác nhận đã hoàn thành (TrangThai = 'DaHoanThanh') trong CHI\_TIET\_BUOI\_TAP. Mỗi buổi tập diễn ra tại địa điểm thuộc đúng một chi nhánh (MaCN) và do đúng một PT phụ trách (MaNV). Các buổi tập bị hủy hoặc chưa diễn ra/chưa hoàn thành không được tính hoa hồng.
 * **BR4-06 \[Quy tắc áp dụng hoa hồng theo mốc thời gian điều chuyển (Giải quyết Bài toán 5)\]**  
@@ -661,7 +663,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
       * 2.3 Đối với mỗi buổi dạy của PT, hệ thống thực hiện phép nối thời gian (JOIN) giữa `CHI_TIET_BUOI_TAP` và `LICH_SU_DIEU_CHUYEN` theo điều kiện: `NgayTap BETWEEN NgayBatDau AND COALESCE(NgayKetThuc, GETDATE())` để xác định chính xác chi nhánh công tác hợp lệ của PT tại thời điểm buổi tập diễn ra (BR4-06).
       * 2.4 Hệ thống ánh xạ chi nhánh công tác (`MaCN`) và loại gói/trình độ với `CHINH_SACH_HOA_HONG` (đã được Ban Giám đốc phê duyệt) để tra cứu đơn giá hoặc tỉ lệ phần trăm hoa hồng tương ứng (BR4-04).
       * 2.5 Hệ thống tính tổng tiền hoa hồng trong tháng của từng PT bằng cách cộng dồn thù lao của tất cả các buổi dạy hoàn thành theo đúng chính sách đơn giá của từng chi nhánh mà PT đã thực tế công tác trong kỳ.
-      * 2.6 Hệ thống kết xuất bảng kê thù lao hoa hồng chi trả cho PT (phân tách rõ ràng theo từng chi nhánh công tác trong tháng) và COMMIT giao dịch chốt sổ kỳ hoa hồng.
+      * 2.6 Hệ thống kết xuất kết quả truy vấn tổng hợp hoa hồng PT (kết quả truy vấn, không lưu thành bảng riêng, phân tách rõ ràng theo từng chi nhánh công tác trong tháng) và COMMIT giao dịch chốt sổ kỳ hoa hồng.
       * 2.7 Nghiệp vụ kết thúc.
 
 #### 6\. Luồng ngoại lệ (Exception Flow)
@@ -827,7 +829,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
 | LICH\_SU\_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), GioVao, GioRa |
-| HOA\_DON | MaHoaDon (PK), MaCN (FK), NgayLap, TongTien |
+| HOA\_DON | MaHD (PK), NgayLap, MaHV (FK, rỗng được), MaNV (FK, rỗng khi trực tuyến), MaCN (FK), KenhBan, PhuongThucTT, TongTien, ThanhTien, GiamGia, MaDoi (FK, rỗng được, duy nhất khi khác rỗng) |
 | CHI\_NHANH | MaCN (PK), SucChua |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
@@ -1141,7 +1143,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 * **7.2 Thất bại**  
   * Không có thay đổi nào đối với cơ sở dữ liệu.
 * **7.3 Bảng không được thay đổi**  
-  * Các bảng HOA\_DON, CHI\_TIET\_HOA\_DON, GOI\_DICH\_VU, CHI\_NHANH giữ nguyên trạng thái chỉ đọc.
+  * Các bảng HOA\_DON, CHI\_TIET\_HOA\_DON, GOI\_DICH\_VU, CHI\_NHANH, SAN\_PHAM giữ nguyên trạng thái chỉ đọc.
 
 #### 8\. Thông số kỹ thuật và tần suất truy vấn
 
@@ -1152,7 +1154,8 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 | HOA\_DON (Bảng nguồn thuộc về Quyên) | Đọc | Lấy dữ liệu gom nhóm tính tổng doanh thu theo chi nhánh và khoảng thời gian. |
 | CHI\_TIET\_HOA\_DON (Bảng nguồn thuộc Quyên) | Đọc | Lấy dữ liệu các dòng bán gói (MaGoi IS NOT NULL) gom nhóm tính doanh thu theo từng gói dịch vụ. |
 | CHI\_NHANH | Đọc | Lấy thông tin định danh 12 chi nhánh để so sánh. |
-| GOI\_DICH\_VU | Đọc | Lấy thông tin danh mục gói dịch vụ. |
+| GOI\_DICH\_VU (Bảng nguồn thuộc về Quyên) | Đọc | Lấy thông tin danh mục gói dịch vụ. |
+| SAN\_PHAM (Bảng nguồn thuộc về Quyên) | Đọc | Lấy thông tin danh mục sản phẩm. |
 
 * **8.2 Tần suất thực thi**
 
@@ -1170,11 +1173,11 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOA\_DON | MaHoaDon (PK), MaHV (FK), MaNV (FK), MaCN (FK), NgayLap, TongTien, PhuongThucTT, TrangThai |
-| CHI\_TIET\_HOA\_DON | MaCTHD (PK), MaHoaDon (FK), MaGoi (FK), MaSP (FK), SoLuong, DonGia, ThanhTien |
-| GOI\_DICH\_VU | MaGoi (PK), TenGoi, LoaiGoi, ThoiHan, GiaGoi |
+| HOA\_DON | MaHD (PK), NgayLap, MaHV (FK, rỗng được), MaNV (FK, rỗng khi trực tuyến), MaCN (FK), KenhBan, PhuongThucTT, TongTien, ThanhTien, GiamGia, MaDoi (FK, rỗng được, duy nhất khi khác rỗng) |
+| CHI\_TIET\_HOA\_DON | MaCTHD (PK), MaHD (FK), MaGoi (FK, rỗng được), MaSP (FK, rỗng được), SoLuong, DonGia |
+| GOI\_DICH\_VU | MaGoi (PK), TenGoi, GiaTien, LoaiGoi |
 | CHI\_NHANH | MaCN (PK), TenCN, DiaChi |
-| SAN\_PHAM | MaSP (PK), TenSP, DonGia |
+| SAN\_PHAM | MaSP (PK), TenSP, MaDM (FK), GiaBan |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
@@ -1184,8 +1187,8 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
   * **Cách xử lý dự kiến:** Áp dụng bộ lọc WHERE xử lý trực tiếp trong Stored procedure.
 * **RC8-02 Ràng buộc dữ liệu doanh thu**  
   * **Loại:** Miền giá trị.
-  * **Nội dung:** Giá trị tổng tiền của hóa đơn và thành tiền của chi tiết hóa đơn không được phép âm.
-  * **Cách xử lý dự kiến:** Khai báo bằng ràng buộc CHECK (TongTien >= 0 và ThanhTien >= 0) trên cơ sở dữ liệu cho khớp với quy tắc giá trị không âm.
+  * **Nội dung:** Giá trị tổng tiền (TongTien) của hóa đơn không được phép âm (TongTien >= 0). Đồng thời, giá trị giảm giá (GiamGia) không được phép âm và không được lớn hơn tổng giá trị hàng hóa/gói dịch vụ trước giảm giá.
+  * **Cách xử lý dự kiến:** Khai báo bằng ràng buộc CHECK (TongTien >= 0 AND GiamGia >= 0) trực tiếp trên bảng HOA_DON, kết hợp kiểm soát logic tính toán bằng Trigger hoặc Stored Procedure khi tạo hóa đơn.
 
 #### 11\. Ghi chú định hướng Giai đoạn 2
 
