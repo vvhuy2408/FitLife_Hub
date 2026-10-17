@@ -213,9 +213,9 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
   * **Chi tiêu tính hạng:** Tổng số tiền đã chi tiêu của hội viên trong 12 tháng gần nhất tính cuộn theo thời gian.
   * **Ngưỡng hạng:** Silver: tổng chi tiêu từ 0 đến dưới 5.000.000 VNĐ; Gold: từ 5.000.000 đến dưới 15.000.000 VNĐ; Platinum: từ 15.000.000 VNĐ trở lên. Hội viên mới bắt đầu ở hạng Silver với 0 điểm.
   * **Thời điểm xét hạng:** Hạng được xét khi có hóa đơn mới. 
-  * **Ghi vết:** Mỗi lần hạng thay đổi (lên hoặc xuống) được ghi lịch sử gồm hạng cũ, hạng mới và thời điểm.  
+  * **Lịch sử thay đổi hạng:** Mỗi lần hạng thay đổi (lên hoặc xuống) được ghi lịch sử gồm hạng cũ, hạng mới và thời điểm.  
   * **Đổi voucher:** Hội viên chỉ đổi khi điểm hiện tại đủ số điểm của ưu đãi. Đổi thành công thì trừ điểm, tạo một voucher có hạn sử dụng và ghi lịch sử. Mỗi voucher chỉ dùng một lần, cho một hóa đơn của chính hội viên đã đổi, trước hạn sử dụng.
-* **Thực thể liên quan:** TAI\_KHOAN\_LOYALTY, HANG\_HOI\_VIEN, LICH\_SU\_TICH\_DIEM, LICH\_SU\_THAY\_DOI\_HANG, UU\_DAI\_VOUCHER, DOI\_VOUCHER 
+* **Thực thể liên quan:** TAI\_KHOAN\_LOYALTY, HANG\_HOI\_VIEN, LICH\_SU\_TICH\_DIEM, LICH\_SU\_THAY\_DOI\_HANG, UU\_DAI\_VOUCHER, DOI\_VOUCHER, HOA\_DON, HOI\_VIEN.
 
 #### 1.5.4.1 \[Mỹ\] Cơ cấu 12 chi nhánh và phân quyền nhân sự
 
@@ -586,6 +586,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
   * `HOA_DON` có thêm một dòng; `CHI_TIET_HOA_DON` có thêm một dòng cho mỗi dòng hàng.  
   * `TON_KHO` giảm số lượng tồn của các sản phẩm đã bán tại chi nhánh lập.  
   * Với hóa đơn gắn hội viên: `LICH_SU_TICH_DIEM` có thêm một dòng, `TAI_KHOAN_LOYALTY` tăng DiemHienTai và có TongChiTieu12Thang mới, nếu đổi hạng (lên hoặc xuống) thì MaHang được cập nhật và `LICH_SU_THAY_DOI_HANG` có thêm một dòng.  
+  * `DANG_KY_GOI` được sửa đổi hoặc có thêm dòng mới khi có hội viên gia hạn hoặc đăng ký gói mới.
 * **7.2 Thất bại**  
   * Không bảng nào thay đổi (ROLLBACK).  
 * **7.3 Bảng không được thay đổi**  
@@ -612,6 +613,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 | LICH\_SU\_THAY\_DOI\_HANG | Ghi | Ghi vết khi tăng hoặc hạ hạng |
 | DOI\_VOUCHER | Đọc | Kiểm tra voucher của hội viên |
 | UU\_DAI\_VOUCHER | Đọc | Lấy giá trị ưu đãi của voucher |
+| DANG\_KY\_GOI | Ghi | Gia hạn hoặc tạo gói đăng ký mới |
 
 * **8.2 Tần suất thực thi**
 
@@ -645,8 +647,8 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 | GOI\_DICH\_VU | MaGoi (PK), TenGoi, GiaTien, LoaiGoi |
 | SAN\_PHAM | MaSP (PK), TenSP, MaDM (FK), GiaBan |
 | TON\_KHO | MaCN (PK, FK), MaSP (PK, FK), SoLuongTon |
+| DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan, TrangThai |
 
-*DOI\_VOUCHER, UU\_DAI\_VOUCHER và các cột KenhBan, MaDoi, MaTK, TongChiTieu12Thang, MaHD của LICH\_SU\_THAY\_DOI\_HANG là đề xuất của Quyên, chờ nhóm xác nhận. Cột MaCN của HOI\_VIEN (chi nhánh đăng ký, BR-CN01-04) và cột LoaiGoi của GOI\_DICH\_VU (để nhận biết vé Spa lẻ) do Huy quản lý, KB3 chỉ tham chiếu. Thực thể dùng chung (HOI\_VIEN, NHAN\_SU, CHUC\_VU, CHI\_NHANH, GOI\_DICH\_VU) chỉ tham chiếu.*
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
@@ -1884,9 +1886,9 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 #### 3\. Quy tắc nghiệp vụ chính
 
 * **BR-CN14-01 Tiêu chí bán chạy**  
-  * Sản phẩm và gói bán chạy xếp theo tổng số lượt bán. Khi bằng nhau, xếp trước mặt hàng có doanh thu cao hơn. Mỗi danh sách lấy 10 mặt hàng đầu.
+  * Một sản phẩm có thể xuất hiện trên nhiều dòng chi tiết hóa đơn, một gói dịch vụ cũng vậy. Mỗi dòng chi tiết thuộc đúng một gói hoặc đúng một sản phẩm. Mặt hàng bán chạy xếp theo tổng số lượng bán của các dòng chi tiết, khi bằng nhau xếp trước mặt hàng có doanh thu cao hơn.
 * **BR-CN14-02 Kỳ thống kê**  
-  * Kỳ thống kê mặc định là 30 ngày gần nhất, quản lý có thể chọn khoảng từ ngày đến ngày với độ dài tối đa 12 tháng, chỉ tính hóa đơn có ngày lập trong kỳ.
+  * Mỗi hóa đơn có đúng một ngày lập, chỉ hóa đơn có ngày lập trong kỳ được tính. Kỳ thống kê chỉ tính hóa đơn có ngày lập trong kỳ.
 * **BR-CN14-03 Phạm vi theo chi nhánh**  
   * Một chi nhánh có nhiều hóa đơn. Mỗi hóa đơn thuộc đúng một chi nhánh, và quản lý chi nhánh chỉ thống kê trên hóa đơn của chi nhánh mình quản lý.  
 
@@ -1899,6 +1901,7 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 | SAN\_PHAM | Đọc | Lấy tên sản phẩm |
 | GOI\_DICH\_VU | Đọc | Lấy tên gói |
 | CHI\_NHANH | Đọc | Xác định chi nhánh thống kê |
+| NHAN\_SU | Đọc | Xác định chi nhánh mà quản lý đang quản lý |
 
 #### 5\. Tần suất
 
@@ -1929,9 +1932,9 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 #### 3\. Quy tắc nghiệp vụ chính
 
 * **BR-CN15-01 Tồn kho theo cặp (chi nhánh, sản phẩm)**  
-  * Một chi nhánh có tồn kho của nhiều sản phẩm. Một sản phẩm có tồn kho tại nhiều Chi nhánh. Mỗi dòng tồn kho thuộc đúng một cặp (chi nhánh, sản phẩm), và quản lý chi nhánh chỉ xem tồn kho của chi nhánh mình.  
-* **BR-CN15-02 Số lượng tồn không âm và đánh dấu hết hàng**  
-  * Mỗi dòng tồn kho có đúng một số lượng tồn, không âm. Sản phẩm có số lượng tồn bằng 0 được đánh dấu hết hàng.  
+  * Một chi nhánh có tồn kho của nhiều sản phẩm. Một sản phẩm có tồn kho tại nhiều chi nhánh. Mỗi dòng tồn kho thuộc đúng một cặp (chi nhánh, sản phẩm), và quản lý chi nhánh chỉ xem tồn kho của chi nhánh mình.   
+* **BR-CN15-02 Danh mục và sản phẩm**  
+  * Một danh mục gồm nhiều sản phẩm, mỗi sản phẩm thuộc đúng một danh mục.
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
@@ -1941,6 +1944,7 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 | SAN\_PHAM | Đọc | Lấy tên sản phẩm |
 | DANH\_MUC\_SP | Đọc | Nhóm theo danh mục |
 | CHI\_NHANH | Đọc | Xác định chi nhánh báo cáo |
+| NHAN\_SU | Đọc | Xác định chi nhánh nhân viên công tác |
 
 #### 5\. Tần suất
 
@@ -1977,7 +1981,7 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 | :---- | :---- | :---- |
 | TAI\_KHOAN\_LOYALTY | Đọc | Đếm tài khoản theo hạng hiện tại |
 | HANG\_HOI\_VIEN | Đọc | Lấy tên hạng |
-
+| NHAN\_SU | Đọc | Xác định chức vụ Giám đốc để có quyền xem thống kê |
 #### 5\. Tần suất
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
