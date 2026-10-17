@@ -173,14 +173,23 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 1.5.2.1 \[Vỹ\] Quản lý thông tin HLV
 
-* **Mô tả:** Quản lý hồ sơ huấn luyện viên/PT gồm thông tin chuyên môn, chứng chỉ nghề nghiệp, trạng thái làm việc và chi nhánh công tác hiện tại. HLV là thực thể con của `NHAN_SU`, dùng chung mã nhân sự để kế thừa thông tin cá nhân, chức vụ và lịch sử điều chuyển.
-* **Quy tắc / chính sách:** Mỗi HLV phải tồn tại trước trong `NHAN_SU` và có vai trò PT/HLV hợp lệ; một HLV có thể có nhiều chuyên môn và nhiều chứng chỉ, nhưng chứng chỉ phải còn hiệu lực nếu dùng để phân công ca dạy. Chi nhánh làm việc hiện tại lấy theo lịch sử công tác/điều chuyển của nhân sự; khi tính hiệu suất hoặc hoa hồng phải xác định đúng chi nhánh tại thời điểm buổi tập, không chỉ dựa trên chi nhánh hiện tại.
+* **Mô tả:** Quản lý hồ sơ huấn luyện viên/PT gồm chuyên môn, chứng chỉ nghề nghiệp, trạng thái làm việc và chi nhánh công tác hiện tại. Huấn luyện viên là một loại nhân sự, kế thừa thông tin cá nhân, chức vụ và lịch sử điều chuyển từ hồ sơ nhân sự.
+* **Quy tắc / chính sách:**
+  * Một huấn luyện viên phải có hồ sơ nhân sự hợp lệ và được phân công vai trò PT/HLV.
+  * Một huấn luyện viên có thể có nhiều chuyên môn và chứng chỉ; chứng chỉ được dùng để phân công ca dạy phải còn hiệu lực.
+  * Chi nhánh làm việc hiện tại của huấn luyện viên được xác định theo lịch sử công tác hoặc điều chuyển.
+  * Khi tính hiệu suất hoặc hoa hồng, phải xác định chi nhánh nơi huấn luyện viên công tác tại thời điểm diễn ra buổi tập.
 * **Thực thể liên quan:** HUAN\_LUYEN\_VIEN, CHUYEN\_MON, NHAN\_SU
 
 #### 1.5.2.2 \[Vỹ\] Quy định đặt, hủy lịch PT và khung giờ ca
 
-* **Mô tả:** Lịch PT 1-1 sử dụng danh mục khung giờ cố định `CA_DAY`; mỗi ca kéo dài 60 phút và được dùng thống nhất cho đặt lịch, hủy lịch, xác nhận hoàn thành và kiểm tra trùng lịch. Khi hội viên đặt hoặc hủy lịch, hệ thống kiểm tra số buổi PT khả dụng trong gói và trạng thái lịch hẹn hiện tại.
-* **Quy tắc / chính sách:** Một HLV trong một ngày và một ca `CA_DAY` chỉ có tối đa một lịch hẹn chưa hủy. Hội viên chỉ được đặt khi có gói PT còn hiệu lực và số buổi PT còn lại lớn hơn 0; việc xác nhận hoàn thành buổi tập mới làm giảm số buổi còn lại. Hủy lịch chỉ được chấp nhận nếu thời điểm hủy trước giờ bắt đầu ca tối thiểu 2 giờ; hủy trễ phải bị từ chối hoặc chuyển sang quy trình xử lý thủ công theo chính sách vận hành.
+* **Mô tả:** Lịch PT 1-1 sử dụng các khung giờ ca cố định, mỗi ca kéo dài 60 phút. Các khung giờ này được dùng thống nhất khi đặt lịch, hủy lịch, xác nhận hoàn thành buổi tập và kiểm tra trùng lịch. Khi hội viên đặt hoặc hủy lịch, hệ thống kiểm tra số buổi PT còn lại trong gói và trạng thái lịch hẹn.
+* **Quy tắc / chính sách:**
+  * Mỗi ca dạy kéo dài 60 phút.
+  * Một huấn luyện viên trong cùng một ngày và một ca chỉ có tối đa một lịch hẹn chưa hủy.
+  * Hội viên chỉ được đặt lịch khi có gói PT còn hiệu lực và còn số buổi PT khả dụng.
+  * Số buổi PT chỉ giảm khi buổi tập được xác nhận hoàn thành và không được âm.
+  * Hội viên chỉ được hủy lịch trước giờ bắt đầu ca tối thiểu 2 giờ. Yêu cầu hủy trễ bị từ chối hoặc chuyển sang quy trình xử lý thủ công.
 * **Thực thể liên quan:** CA\_DAY, LICH\_HEN\_PT, DANG\_KY\_GOI
 
 #### 1.5.3.1 \[Quyên\] Quản lý kho hàng bán lẻ theo chi nhánh
@@ -257,7 +266,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
 
-* **5.1 Luồng chính**  
+* **5.1 Luồng chính: đặt lịch PT**
     
   1. Hội viên quét mã QR; thiết bị cổng gửi mã QR và mã thiết bị đến hệ thống.  
   2. SELECT `THE_HOI_VIEN` theo mã QR: lấy MaHV và trạng thái thẻ.  
@@ -354,7 +363,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
 * **Tên nghiệp vụ:** Đặt lịch hẹn PT 1-1 và chống xung đột lịch (Overbooking)  
-* **Mô tả:** Hội viên chọn PT và khung giờ. Hệ thống kiểm tra lịch trống của PT, số buổi PT còn lại trong gói và khóa ca dạy để chống Overbooking khi nhiều hội viên cùng đặt một PT trong một ca (Bài toán 2).
+* **Mô tả:** Hội viên đặt hoặc hủy lịch PT 1-1 theo huấn luyện viên, chi nhánh, ngày và ca dạy. Hệ thống kiểm tra lịch trống, số buổi còn lại trong gói PT và ngăn hai hội viên cùng đặt một huấn luyện viên trong cùng một ca.
 
 #### 2\. Tác nhân (Actors)
 
@@ -363,56 +372,66 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 3\. Tiền điều kiện (Pre-conditions)
 
-* **3.1 \[Tên điều kiện\]**  
-  * \[Điều kiện dữ liệu phải đúng trước khi bắt đầu, viết sao cho kiểm tra được\]  
-* **3.2 \[Tên điều kiện\]**  
-  * \[...\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Hội viên có đăng ký gói PT còn hiệu lực và còn buổi PT; PT thuộc chi nhánh được chọn tại ngày tập.*
+* **3.1 Hội viên đã xác thực**
+  * Tài khoản đang đăng nhập phải xác định được hội viên thực hiện đặt hoặc hủy lịch.
+* **3.2 Gói PT hợp lệ**
+  * Hội viên có gói PT đang hiệu lực và còn số buổi PT khả dụng.
+* **3.3 Huấn luyện viên và ca dạy hợp lệ**
+  * Huấn luyện viên đang làm việc tại chi nhánh được chọn vào ngày tập; ca dạy được chọn tồn tại trong danh mục ca cố định.
+* **3.4 Lịch hẹn cần hủy**
+  * Khi hủy lịch, lịch hẹn phải thuộc hội viên đang đăng nhập và đang ở trạng thái “Đã đặt”.
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
-* **BR2-01 \[Tên quy tắc\]**  
-  * \[Nội dung quy tắc, nêu rõ ngưỡng, điều kiện, ngoại lệ nếu có\]  
-* **BR2-02 \[Tên quy tắc\]**  
-  * \[...\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Hủy lịch trước tối thiểu 2 giờ; một PT trong một ngày và một ca (CA\_DAY) chỉ có tối đa một lịch hẹn chưa hủy; số buổi PT còn lại không âm; ca tập là khung giờ cố định.*
+* **BR2-01**
+  * Hội viên chỉ được đặt lịch khi có gói PT còn hiệu lực và còn số buổi PT khả dụng.
+* **BR2-02**
+  * Mỗi ca dạy có khung giờ cố định và kéo dài 60 phút.
+* **BR2-03**
+  * Một huấn luyện viên trong cùng một ngày và một ca chỉ có tối đa một lịch hẹn chưa hủy.
+* **BR2-04**
+  * Hội viên chỉ được hủy lịch trước giờ bắt đầu ca tối thiểu 2 giờ; yêu cầu hủy trễ bị từ chối hoặc chuyển sang quy trình xử lý thủ công.
+* **BR2-05**
+  * Số buổi PT chỉ giảm khi buổi tập được xác nhận hoàn thành và không được âm.
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
 
 * **5.1 Luồng chính**  
     
-  1. \[Tác nhân thực hiện hành động hoặc hệ thống nhận yêu cầu.\]  
-  2. \[SELECT `[BANG]`: điều kiện lọc, các cột lấy ra.\]  
-  3. \[Kiểm tra quy tắc BR2-xx.\]  
-  4. \[INSERT / UPDATE `[BANG]`: các cột được ghi.\]  
-  5. \[COMMIT. Hệ thống trả kết quả cho tác nhân.\]  
-  6. \[Nghiệp vụ kết thúc.\]
+  1. Hội viên chọn chi nhánh, huấn luyện viên, ngày tập và ca dạy.
+  2. SELECT `HOI_VIEN` và `DANG_KY_GOI` theo hội viên đang đăng nhập để kiểm tra gói PT còn hiệu lực và số buổi còn lại theo BR2-01.
+  3. SELECT `HUAN_LUYEN_VIEN`, thông tin công tác của huấn luyện viên và `CA_DAY` để kiểm tra huấn luyện viên, chi nhánh, ngày tập và ca dạy theo BR2-02.
+  4. BEGIN TRANSACTION; SELECT `LICH_HEN_PT` theo huấn luyện viên, ngày tập và ca dạy để kiểm tra BR2-03.
+  5. INSERT `LICH_HEN_PT` gồm hội viên, huấn luyện viên, gói PT, chi nhánh, ngày tập, ca dạy và trạng thái “Đã đặt”.
+  6. COMMIT. Hệ thống trả thông tin lịch hẹn cho hội viên.
+  7. Nghiệp vụ kết thúc.
 
 
 * **5.2 Luồng rẽ nhánh (nếu có)**  
     
-  * **5.2.1 \[Tên nhánh\]**  
-    * **\[Số bước\]. \[Điều kiện rẽ nhánh tại bước đó\]**  
-      * \[Số bước\].1 \[...\]  
-      * \[Số bước\].2 \[Luồng quay lại bước X của luồng chính hoặc kết thúc.\]
+  1. Hội viên chọn một lịch hẹn PT cần hủy.
+  2. BEGIN TRANSACTION; SELECT `LICH_HEN_PT` và `CA_DAY` để kiểm tra lịch hẹn thuộc hội viên, đang ở trạng thái “Đã đặt” và còn đủ thời gian hủy theo BR2-04.
+  3. UPDATE `LICH_HEN_PT`: chuyển trạng thái sang “Hủy” và ghi thời điểm hủy.
+  4. COMMIT. Hệ thống trả kết quả hủy lịch; số buổi PT không thay đổi vì chỉ giảm khi hoàn thành theo BR2-05.
 
 #### 6\. Luồng ngoại lệ (Exception Flow)
 
 | Mã lỗi | Điều kiện vi phạm (quy tắc) | Hành động | Thông báo cho tác nhân |
 | :---- | :---- | :---- | :---- |
-| E2-01 | \[Mô tả, trích BR2-xx\] | \[ROLLBACK / Từ chối, không ghi dữ liệu\] | \[Nội dung thông báo\] |
-| E2-02 | \[...\] | \[...\] | \[...\] |
+| E2-01 | Hội viên không có gói PT còn hiệu lực hoặc không còn số buổi PT (BR2-01) | Từ chối, không ghi dữ liệu | “Gói PT không còn buổi khả dụng” |
+| E2-02 | Huấn luyện viên đã có lịch hẹn chưa hủy trong ngày và ca được chọn (BR2-03) | ROLLBACK | “Khung giờ này của huấn luyện viên đã được đặt” |
+| E2-03 | Huấn luyện viên, chi nhánh, ngày tập hoặc ca dạy không hợp lệ | Từ chối, không ghi dữ liệu | “Thông tin lịch hẹn không hợp lệ” |
+| E2-04 | Lịch hẹn không thuộc hội viên, đã hủy hoặc hủy muộn (BR2-04) | ROLLBACK | “Không thể hủy lịch hẹn này” |
+| E2-05 | Hai yêu cầu cùng đặt một huấn luyện viên trong cùng ca hoặc lỗi ghi lịch hẹn | ROLLBACK | “Không thể ghi nhận lịch hẹn, vui lòng chọn ca khác” |
 
 #### 7\. Hậu điều kiện (Post-conditions)
 
-* **7.1 Thành công**  
-  * \[Trạng thái các bảng sau khi COMMIT: bảng nào thêm dòng, bảng nào được cập nhật cột nào\]  
-* **7.2 Thất bại**  
-  * \[Không bảng nào thay đổi / các bảng nào vẫn giữ nguyên\]  
-* **7.3 Bảng không được thay đổi**  
-  * \[Danh sách bảng chỉ đọc trong nghiệp vụ này\]
+* **7.1 Thành công**
+  * Khi đặt lịch thành công, `LICH_HEN_PT` có thêm một lịch hẹn ở trạng thái “Đã đặt”. Khi hủy thành công, trạng thái lịch hẹn được chuyển sang “Hủy” và có thời điểm hủy.
+* **7.2 Thất bại**
+  * Không có lịch hẹn mới hoặc thay đổi trạng thái nào được ghi; số buổi PT còn lại giữ nguyên.
+* **7.3 Bảng không được thay đổi**
+  * `HOI_VIEN`, `DANG_KY_GOI`, `HUAN_LUYEN_VIEN`, `CA_DAY` và `CHI_NHANH` chỉ được đọc trong nghiệp vụ này.
 
 #### 8\. Thông số kỹ thuật và tần suất truy vấn
 
@@ -420,48 +439,54 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 | Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| \[BANG\_1\] | \[Đọc\] | \[...\] |
-| \[BANG\_2\] | \[Ghi\] | \[...\] |
+| HOI\_VIEN | Đọc | Xác định hội viên đang đặt hoặc hủy lịch |
+| DANG\_KY\_GOI | Đọc | Kiểm tra gói PT còn hiệu lực và số buổi PT khả dụng |
+| HUAN\_LUYEN\_VIEN | Đọc | Kiểm tra huấn luyện viên đang làm việc |
+| CA\_DAY | Đọc | Kiểm tra ca dạy cố định và thời điểm bắt đầu ca |
+| CHI\_NHANH | Đọc | Kiểm tra chi nhánh diễn ra buổi tập |
+| LICH\_HEN\_PT | Đọc/Ghi | Kiểm tra trùng lịch; tạo lịch hẹn hoặc chuyển trạng thái sang hủy |
 
 * **8.2 Tần suất thực thi**
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| Số lịch hẹn thành công mỗi ngày | 4.320 hội viên có gói PT x 2,5 buổi mỗi tuần / 7 (mục 3.2) | khoảng 1.540 |
-| Số lượt hủy mỗi ngày | 10% x 1.540 (mục 3.3) | khoảng 150 |
-| Số thao tác đặt/hủy trong 17h-20h | (1.540 lịch hẹn thành công + 150 lượt hủy) x 65% (mục 3.3, 3.4) | khoảng 1.100 |
+| Số lịch hẹn thành công mỗi ngày | 4.320 hội viên có gói PT x 2,5 buổi mỗi tuần / 7 | khoảng 1.540 |
+| Số lượt hủy mỗi ngày | 10% x 1.540 | khoảng 150 |
+| Số thao tác đặt/hủy trong 17h-20h | (1.540 lịch hẹn thành công + 150 lượt hủy) x 65% | khoảng 1.100 |
 
-* **8.3 Thời gian phản hồi mục tiêu**  
-  * \[Ví dụ: dưới 50 ms mỗi lượt xác thực\]
+* **8.3 Thời gian phản hồi mục tiêu**
+  * Kiểm tra và ghi lịch hẹn hoặc hủy lịch dưới 500 ms trong điều kiện dữ liệu mô phỏng của Giai đoạn 2; không được tạo hai lịch chưa hủy cho cùng một huấn luyện viên, ngày và ca.
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOI\_VIEN | \[MaXX (PK), ...\] |
-| DANG\_KY\_GOI | \[MaXX (PK), ...\] |
-| HUAN\_LUYEN\_VIEN | \[MaXX (PK), ...\] |
-| CA\_DAY | \[MaXX (PK), ...\] |
-| LICH\_HEN\_PT | \[MaXX (PK), ...\] |
-| CHI\_NHANH | \[MaXX (PK), ...\] |
-
-*Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
+| HOI\_VIEN | MaHV (PK), HoTen, TrangThai |
+| DANG\_KY\_GOI | MaDangKy (PK), MaHV, MaGoi, SoBuoiPTConLai, NgayBatDau, NgayHetHan, TrangThai |
+| HUAN\_LUYEN\_VIEN | MaHLV (PK, FK tới NHAN\_SU), TrangThai |
+| CA\_DAY | MaCa (PK), GioBatDau, GioKetThuc, ThoiLuongPhut |
+| LICH\_HEN\_PT | MaLichPT (PK), MaHV, MaHLV, MaDangKy, MaCa, NgayTap, MaCN, TrangThai, ThoiDiemHuy |
+| CHI\_NHANH | MaCN (PK), TenCN, TrangThai |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
-* **RC2-01 \[Tên ràng buộc\]** (từ BR2-xx)  
-  * **Loại:** \[Miền giá trị / Khóa và liên bộ / Tham chiếu / Liên thuộc tính / Liên quan hệ\]  
-  * **Nội dung:** \[...\]  
-  * **Cách xử lý dự kiến:** \[Khai báo (CHECK, UNIQUE, FK) / Trigger / Stored procedure\]  
-* **RC2-02 \[Tên ràng buộc\]**  
-  * \[...\]
+* **RC2-01 Không trùng lịch hẹn PT** (từ BR2-03)
+  * **Loại:** Khóa và liên bộ
+  * **Nội dung:** Một huấn luyện viên trong cùng một ngày và ca chỉ có tối đa một lịch hẹn không ở trạng thái “Hủy”.
+  * **Cách xử lý dự kiến:** Chỉ mục UNIQUE có điều kiện trên huấn luyện viên, ngày tập và ca dạy; stored procedure kiểm tra trong cùng giao dịch.
+* **RC2-02 Hủy lịch trước giờ ca tối thiểu 2 giờ** (từ BR2-04)
+  * **Loại:** Liên thuộc tính
+  * **Nội dung:** Thời điểm hủy phải sớm hơn thời điểm bắt đầu ca ít nhất 2 giờ.
+  * **Cách xử lý dự kiến:** Stored procedure hoặc trigger đối chiếu ngày tập, giờ bắt đầu ca và thời điểm hủy.
+* **RC2-03 Số buổi PT còn lại không âm** (từ BR2-01, BR2-05)
+  * **Loại:** Liên thuộc tính
+  * **Nội dung:** Số buổi PT còn lại của một gói không được nhỏ hơn 0; lịch hẹn phải tham chiếu đến gói PT của chính hội viên.
+  * **Cách xử lý dự kiến:** CHECK kết hợp khóa ngoại và stored procedure xác nhận hoàn thành buổi tập.
 
 #### 11\. Ghi chú định hướng Giai đoạn 2
 
-* \[Chỉ ghi hướng giải quyết, chưa cam kết kỹ thuật cụ thể.\]  
-* \[Chỉ số sẽ đo: ví dụ số trang đọc, thời gian xử lý mỗi giao dịch.\]
-
-*Gợi ý (đề xuất, nhóm xác nhận): Bài toán 2: chỉ mục duy nhất có điều kiện cùng khóa trong stored procedure và mức cô lập giao dịch; kịch bản đo cần nhiều phiên cùng đặt một PT và một ca.*  
+* Dùng chỉ mục duy nhất có điều kiện cùng khóa trong stored procedure để chặn Overbooking khi nhiều hội viên đồng thời đặt cùng một huấn luyện viên và ca.
+* Đo logical reads, thời gian xử lý giao dịch và số yêu cầu bị từ chối trong kịch bản nhiều phiên đồng thời đặt cùng một ca.
 ---
 
 ### Kịch Bản 3: Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên
@@ -850,15 +875,15 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
-* **BR6-01 PT chỉ xem và xử lý lịch của chính mình**
+* **BR6-01**
   * PT chỉ được tra cứu, xác nhận hoàn thành và cập nhật tiến độ cho các lịch hẹn có `MaHLV` trùng với HLV/PT của tài khoản đang đăng nhập.
-* **BR6-02 Chỉ buổi đã đặt mới được xác nhận hoàn thành**
-  * Chỉ `LICH_HEN_PT` ở trạng thái "Đã đặt" mới được chuyển sang "Đã hoàn thành"; lịch đã hủy hoặc đã hoàn thành không được xác nhận lại.
-* **BR6-03 Xác nhận hoàn thành làm giảm số buổi PT còn lại**
-  * Khi buổi tập được xác nhận hoàn thành, hệ thống trừ 1 vào số buổi PT còn lại của `DANG_KY_GOI`; giá trị sau khi trừ không được âm.
-* **BR6-04 Ghi chú tiến độ gắn với buổi tập hoàn thành**
+* **BR6-02**
+  * Một buổi tập chỉ được xác nhận hoàn thành khi đang ở trạng thái "Đã đặt"; lịch đã hủy hoặc đã hoàn thành không được xác nhận lại.
+* **BR6-03**
+  * Khi buổi tập được xác nhận hoàn thành, số buổi PT còn lại của gói giảm 1 và không được âm.
+* **BR6-04**
   * Mỗi lịch hẹn đã hoàn thành có tối đa một dòng `CHI_TIET_BUOI_TAP` ghi nội dung buổi tập và ghi chú tiến độ.
-* **BR6-05 Chỉ số thể hình chỉ ghi cho học viên đúng lịch hẹn**
+* **BR6-05**
   * Chỉ số thể hình chỉ được thêm/cập nhật cho hội viên của buổi tập đã hoàn thành; các chỉ số định lượng phải nằm trong miền giá trị hợp lệ do nhóm chốt ở lược đồ logic.
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
@@ -919,12 +944,12 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 * **8.2 Tần suất thực thi**
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| Số lượt xác nhận hoàn thành mỗi ngày | bằng số ca PT mỗi ngày (mục 3.4) | khoảng 1.540 |
-| Số lượt tra cứu lịch dạy mỗi ngày | 384 PT x 3 lượt (mục 3.3, 3.4) | khoảng 1.150 |
-| Số lượt đo chỉ số thể hình mỗi ngày | 4.320 / 7 (mục 3.3) | khoảng 617 |
-| Số thao tác KB6 trong 17h-20h | (1.540 xác nhận + 1.150 tra cứu + 617 đo chỉ số) x 65% (mục 3.3, 3.4) | khoảng 2.150 |
+| Số lượt xác nhận hoàn thành mỗi ngày | bằng số ca PT mỗi ngày | khoảng 1.540 |
+| Số lượt tra cứu lịch dạy mỗi ngày | 384 PT x 3 lượt | khoảng 1.150 |
+| Số lượt đo chỉ số thể hình mỗi ngày | 4.320 / 7 | khoảng 617 |
+| Số thao tác KB6 trong 17h-20h | (1.540 xác nhận + 1.150 tra cứu + 617 đo chỉ số) x 65% | khoảng 2.150 |
 
 * **8.3 Thời gian phản hồi mục tiêu**
   * Tra cứu lịch ngày/tuần dưới 1 giây; giao dịch xác nhận hoàn thành và ghi tiến độ dưới 500 ms trong điều kiện dữ liệu mô phỏng của Giai đoạn 2.
@@ -966,7 +991,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 * Ưu tiên chỉ mục theo `(MaHLV, NgayTap, MaCa, TrangThai)` cho truy vấn lịch ngày/tuần của PT.
 * Giao dịch xác nhận hoàn thành cần khóa đúng dòng `LICH_HEN_PT` và `DANG_KY_GOI` để tránh trừ buổi hai lần khi thao tác lặp.
-* Chỉ mục theo `(MaHV, NgayDo)` cho `CHI_SO_THE_HINH` để hội viên tra cứu chỉ số theo thời gian ở KB7.
+* Chỉ mục theo `(MaHV, NgayDo)` cho `CHI_SO_THE_HINH` để tra cứu diễn biến chỉ số theo thời gian.
 * Chỉ số sẽ đo ở Giai đoạn 2: logical reads của truy vấn lịch tuần, thời gian commit khi xác nhận hoàn thành, số lỗi cạnh tranh khi hai thao tác cùng xử lý một lịch hẹn.
 
 ---
@@ -977,79 +1002,35 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
-* **Tên nghiệp vụ:** Hội viên tra cứu lịch sử tập luyện, đánh giá PT và kiểm tra số buổi còn lại
-* **Mô tả:** Hội viên tra cứu lịch sử tập luyện, lịch hẹn PT và chỉ số thể hình của mình, đánh giá chất lượng buổi tập của PT và kiểm tra số buổi còn lại. Huy chịu trách nhiệm chính; Vỹ cung cấp thông tin về lịch hẹn, chỉ số thể hình và đánh giá PT.
 
 #### 2\. Tác nhân (Actors)
 
-* **Tác nhân chính:** Hội viên
-* **Tác nhân phụ / hệ thống:** PT (người được đánh giá)
 
 #### 3\. Tiền điều kiện (Pre-conditions)
 
-* **3.1 Hội viên đã xác thực**
-  * Tài khoản đang đăng nhập ánh xạ được tới một bản ghi `HOI_VIEN`.
-* **3.2 Dữ liệu tra cứu thuộc chính hội viên**
-  * Lịch sử check-in, lịch hẹn PT, số buổi còn lại và chỉ số thể hình được lọc theo `MaHV` của hội viên đang đăng nhập.
-* **3.3 Buổi tập đủ điều kiện đánh giá**
-  * Nếu hội viên gửi đánh giá PT, buổi tập phải đã hoàn thành, thuộc chính hội viên đó và chưa có đánh giá trước đó.
 
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
-* **BR7-01 Hội viên chỉ xem dữ liệu của chính mình**
-  * Hội viên chỉ được tra cứu lịch sử check-in, lịch hẹn PT, số buổi PT còn lại và chỉ số thể hình có `MaHV` trùng với tài khoản đang đăng nhập.
-* **BR7-02 Chỉ buổi PT đã hoàn thành mới được đánh giá**
-  * Hội viên chỉ được chấm sao cho PT sau khi `LICH_HEN_PT` hoặc `CHI_TIET_BUOI_TAP` của buổi đó ở trạng thái "Đã hoàn thành".
-* **BR7-03 Mỗi buổi hoàn thành có tối đa một đánh giá**
-  * Với mỗi buổi PT đã hoàn thành, hội viên chỉ được tạo một dòng `DANH_GIA_PT`; không cho tạo đánh giá trùng cho cùng `MaLichPT`/`MaBuoiTap`.
-* **BR7-04 Điểm đánh giá nằm trong thang 1 đến 5**
-  * `DiemSao` phải là số nguyên từ 1 đến 5; nội dung nhận xét là tùy chọn và phải gắn với đúng buổi tập được đánh giá.
-* **BR7-05 Chỉ số thể hình chỉ được tra cứu theo chính hội viên**
-  * `CHI_SO_THE_HINH` hiển thị theo thời gian cho đúng `MaHV` của hội viên; PT chỉ là người ghi nhận, không làm thay đổi quyền xem của hội viên.
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
 
 * **5.1 Luồng chính**
 
-  1. Hội viên mở màn hình lịch sử tập luyện, lịch hẹn PT, số buổi còn lại hoặc chỉ số thể hình.
-  2. SELECT `HOI_VIEN` theo tài khoản đăng nhập để lấy `MaHV`.
-  3. SELECT `LICH_SU_CHECKIN` theo `MaHV` và khoảng thời gian để hiển thị lịch sử ra/vào.
-  4. SELECT `LICH_HEN_PT` JOIN `HUAN_LUYEN_VIEN`, `CA_DAY`, `CHI_TIET_BUOI_TAP` theo `MaHV` để hiển thị lịch hẹn và trạng thái buổi tập.
-  5. SELECT `DANG_KY_GOI` theo `MaHV` để hiển thị gói PT còn hiệu lực và số buổi PT còn lại.
-  6. SELECT `CHI_SO_THE_HINH` theo `MaHV`, sắp xếp theo ngày đo để hiển thị diễn biến chỉ số.
-  7. Hệ thống trả dữ liệu cho hội viên; nếu chỉ tra cứu thì không ghi bảng nào.
-  8. Nghiệp vụ kết thúc.
 
 
 * **5.2 Luồng rẽ nhánh (nếu có)**
 
-  * **5.2.1 Hội viên đánh giá PT sau buổi tập**
-    * **Bước A.** Hội viên chọn một buổi PT đã hoàn thành và nhập số sao từ 1 đến 5, kèm nhận xét nếu có.
-      * A.1 BEGIN TRANSACTION.
-      * A.2 SELECT `LICH_HEN_PT`/`CHI_TIET_BUOI_TAP` theo mã buổi tập và `MaHV` để kiểm tra BR7-01, BR7-02.
-      * A.3 SELECT `DANH_GIA_PT` theo `MaLichPT`/`MaBuoiTap` để kiểm tra chưa có đánh giá trước đó theo BR7-03.
-      * A.4 Kiểm tra `DiemSao` trong khoảng 1 đến 5 theo BR7-04.
-      * A.5 INSERT `DANH_GIA_PT` (MaLichPT/MaBuoiTap, MaHV, MaHLV, DiemSao, NhanXet, ThoiDiemDanhGia).
-      * A.6 COMMIT và trả kết quả "đã ghi nhận đánh giá".
 
 #### 6\. Luồng ngoại lệ (Exception Flow)
 
 | Mã lỗi | Điều kiện vi phạm (quy tắc) | Hành động | Thông báo cho tác nhân |
 | :---- | :---- | :---- | :---- |
-| E7-01 | Hội viên yêu cầu xem dữ liệu không thuộc mình (BR7-01, BR7-05) | Từ chối, không trả dữ liệu chi tiết | "Bạn không có quyền xem dữ liệu này" |
-| E7-02 | Buổi PT chưa hoàn thành hoặc đã hủy nhưng hội viên gửi đánh giá (BR7-02) | ROLLBACK | "Chỉ có thể đánh giá buổi tập đã hoàn thành" |
-| E7-03 | Buổi PT đã có đánh giá trước đó (BR7-03) | ROLLBACK | "Buổi tập này đã được đánh giá" |
-| E7-04 | Điểm sao nằm ngoài khoảng 1 đến 5 (BR7-04) | ROLLBACK | "Điểm đánh giá phải từ 1 đến 5 sao" |
-| E7-05 | Lỗi ghi `DANH_GIA_PT` hoặc lỗi đồng thời khi hai yêu cầu đánh giá cùng một buổi | ROLLBACK | "Chưa ghi nhận được đánh giá, vui lòng thử lại" |
 
 #### 7\. Hậu điều kiện (Post-conditions)
 
 * **7.1 Thành công**
-  * Luồng tra cứu chỉ trả dữ liệu và không thay đổi bảng. Nếu hội viên đánh giá PT thành công, `DANH_GIA_PT` có thêm một dòng cho buổi tập đã hoàn thành.
 * **7.2 Thất bại**
-  * Không có đánh giá mới được ghi; các bảng lịch sử, lịch hẹn, gói tập và chỉ số thể hình giữ nguyên.
 * **7.3 Bảng không được thay đổi**
-  * `HOI_VIEN`, `LICH_SU_CHECKIN`, `DANG_KY_GOI`, `LICH_HEN_PT`, `CHI_TIET_BUOI_TAP`, `CHI_SO_THE_HINH` chỉ đọc trong luồng tra cứu của KB7.
 
 #### 8\. Thông số kỹ thuật và tần suất truy vấn
 
@@ -1057,68 +1038,24 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 | Bảng | Đọc / Ghi | Mục đích |
 | :---- | :---- | :---- |
-| HOI\_VIEN | Đọc | Xác định hội viên đang đăng nhập |
-| LICH\_SU\_CHECKIN | Đọc | Tra cứu lịch sử ra/vào |
-| DANG\_KY\_GOI | Đọc | Xem gói PT còn hiệu lực và số buổi còn lại |
-| LICH\_HEN\_PT | Đọc | Tra cứu lịch hẹn PT và kiểm tra buổi được đánh giá |
-| HUAN\_LUYEN\_VIEN | Đọc | Hiển thị PT phụ trách buổi tập |
-| CA\_DAY | Đọc | Hiển thị khung giờ lịch hẹn PT |
-| CHI\_TIET\_BUOI\_TAP | Đọc | Xem buổi đã hoàn thành và ghi chú tiến độ |
-| DANH\_GIA\_PT | Đọc/Ghi | Kiểm tra trùng và ghi đánh giá PT |
-| CHI\_SO\_THE\_HINH | Đọc | Tra cứu chỉ số thể hình theo thời gian |
 
 * **8.2 Tần suất thực thi**
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| Số lượt tra cứu mỗi ngày | 7.200 hội viên x 1 đến 2 lượt (mục 3.3, 3.4) | 7.200 đến 14.400 |
-| Số lượt đánh giá PT mỗi ngày | 1.540 ca hoàn thành x 40% (mục 3.3, 3.4) | khoảng 620 |
-| Số lượt tra cứu trong 17h-20h | 7.200 đến 14.400 lượt tra cứu x 65% (mục 3.3, 3.4) | khoảng 4.680 đến 9.360 |
 
 * **8.3 Thời gian phản hồi mục tiêu**
-  * Tra cứu lịch sử/chỉ số theo trang dưới 1 giây; ghi đánh giá PT dưới 300 ms trong điều kiện dữ liệu mô phỏng của Giai đoạn 2.
 
 #### 9\. Thực thể và thuộc tính liên quan (sơ bộ)
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOI\_VIEN | MaHV (PK), HoTen, TrangThai |
-| LICH\_SU\_CHECKIN | MaCheckin (PK), MaHV, MaCN, MaThietBi, GioVao, GioRa |
-| DANG\_KY\_GOI | MaDangKy (PK), MaHV, MaGoi, SoBuoiPTConLai, NgayBatDau, NgayHetHan, TrangThai |
-| LICH\_HEN\_PT | MaLichPT (PK), MaHV, MaHLV, MaDangKy, MaCa, NgayTap, TrangThai |
-| HUAN\_LUYEN\_VIEN | MaHLV (PK, FK tới NHAN\_SU), TrangThai |
-| CA\_DAY | MaCa (PK), GioBatDau, GioKetThuc, ThoiLuongPhut |
-| CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichPT, MaHV, MaHLV, ThoiDiemHoanThanh, GhiChuTienDo |
-| DANH\_GIA\_PT | MaDanhGia (PK), MaLichPT/MaBuoiTap, MaHV, MaHLV, DiemSao, NhanXet, ThoiDiemDanhGia |
-| CHI\_SO\_THE\_HINH | MaChiSo (PK), MaHV, MaHLV, MaBuoiTap/MaLichPT, NgayDo, CanNang, TyLeMo, KhoiLuongCo, GhiChu |
-
-*Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
-* **RC7-01 Hội viên chỉ xem dữ liệu của chính mình** (từ BR7-01, BR7-05)
-  * **Loại:** Liên quan hệ
-  * **Nội dung:** Mọi truy vấn lịch sử, lịch PT, số buổi còn lại và chỉ số thể hình phải lọc theo `MaHV` của tài khoản đang đăng nhập.
-  * **Cách xử lý dự kiến:** Stored procedure/view có tham số `MaHV` từ phiên đăng nhập; không nhận `MaHV` tùy ý từ client.
-* **RC7-02 Điểm đánh giá PT từ 1 đến 5** (từ BR7-04)
-  * **Loại:** Miền giá trị
-  * **Nội dung:** `DANH_GIA_PT.DiemSao` là số nguyên từ 1 đến 5.
-  * **Cách xử lý dự kiến:** CHECK (`DiemSao BETWEEN 1 AND 5`).
-* **RC7-03 Mỗi buổi hoàn thành tối đa một đánh giá** (từ BR7-02, BR7-03)
-  * **Loại:** Khóa và liên bộ
-  * **Nội dung:** Một `MaLichPT`/`MaBuoiTap` đã hoàn thành chỉ có tối đa một dòng `DANH_GIA_PT`, và chỉ buổi hoàn thành mới được đánh giá.
-  * **Cách xử lý dự kiến:** UNIQUE trên `MaLichPT` hoặc `MaBuoiTap`, kết hợp FK và trigger/stored procedure kiểm tra trạng thái hoàn thành.
-* **RC7-04 Chỉ số thể hình thuộc đúng hội viên** (từ BR7-05)
-  * **Loại:** Tham chiếu và liên quan hệ
-  * **Nội dung:** `CHI_SO_THE_HINH.MaHV` phải trỏ tới `HOI_VIEN` và chỉ được trả cho đúng hội viên đó.
-  * **Cách xử lý dự kiến:** FK, chỉ mục `(MaHV, NgayDo)` và stored procedure lọc theo phiên đăng nhập.
 
 #### 11\. Ghi chú định hướng Giai đoạn 2
 
-* Chỉ mục theo `(MaHV, GioVao)` cho `LICH_SU_CHECKIN` và `(MaHV, NgayTap)` cho `LICH_HEN_PT` để phân trang lịch sử.
-* Chỉ mục theo `(MaHV, NgayDo)` cho `CHI_SO_THE_HINH` để vẽ diễn biến chỉ số theo thời gian.
-* `DANH_GIA_PT` cần ràng buộc duy nhất theo buổi tập để chặn đánh giá lặp khi hội viên gửi nhiều lần.
-* Chỉ số sẽ đo: logical reads của truy vấn lịch sử theo trang, thời gian ghi một đánh giá và số lỗi cạnh tranh khi gửi trùng đánh giá.
 
 ---
 
@@ -1570,7 +1507,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 #### 1\. Mô tả
 
 * **Tên chức năng:** Quản lý xem hiệu suất làm việc của HLV  
-* **Mô tả:** Quản lý chi nhánh xem hiệu suất làm việc của từng HLV: số buổi dạy và điểm đánh giá.
+* **Mô tả:** Quản lý chi nhánh xem hiệu suất làm việc của từng HLV, gồm số buổi dạy đã hoàn thành và điểm đánh giá trung bình từ các đánh giá hợp lệ.
 
 #### 2\. Tác nhân (Actors)
 
@@ -1579,14 +1516,10 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN08-01 Phạm vi dữ liệu theo chi nhánh quản lý**
+* **BR-CN08-01**
   * Quản lý chi nhánh chỉ xem hiệu suất của HLV thuộc chi nhánh mình quản lý trong khoảng thời gian được chọn.
-* **BR-CN08-02 Chỉ tính buổi đã hoàn thành**
+* **BR-CN08-02**
   * Số buổi dạy lấy từ các buổi PT đã hoàn thành; lịch đã hủy hoặc chưa diễn ra không được tính vào hiệu suất.
-* **BR-CN08-03 Điểm đánh giá là trung bình các đánh giá hợp lệ**
-  * Điểm đánh giá của HLV được tính từ `DANH_GIA_PT` có điểm sao hợp lệ 1 đến 5; buổi chưa có đánh giá không làm sai lệch điểm trung bình.
-* **BR-CN08-04 Chức năng chỉ đọc**
-  * Việc xem hiệu suất không thay đổi lịch hẹn, chi tiết buổi tập hoặc đánh giá.
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
@@ -1601,10 +1534,10 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 5\. Tần suất
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| Số lượt xem hiệu suất HLV mỗi ngày | Gộp vào nhóm truy vấn ad-hoc của quản lý toàn hệ thống (mục 3.2) | 40 đến 60 |
-| Số buổi dạy làm dữ liệu hiệu suất tháng | 1.540 ca PT mỗi ngày x 30 ngày (mục 3.4) | khoảng 46.200 |
+| Số lượt xem hiệu suất HLV mỗi ngày | Gộp vào nhóm truy vấn ad-hoc của quản lý toàn hệ thống | 40 đến 60 |
+| Số buổi dạy làm dữ liệu hiệu suất tháng | 1.540 ca PT mỗi ngày x 30 ngày | khoảng 46.200 |
 
 ---
 
@@ -1624,13 +1557,13 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN09-01 PT chỉ xem hiệu suất của chính mình**
-  * Tài khoản PT chỉ được xem số buổi dạy, điểm đánh giá và hoa hồng tạm tính của `MaHLV` gắn với tài khoản đó.
-* **BR-CN09-02 Hiệu suất chỉ tính từ buổi đã hoàn thành**
+* **BR-CN09-01**
+  * Mỗi PT chỉ được xem số buổi dạy, điểm đánh giá và hoa hồng tạm tính của chính mình.
+* **BR-CN09-02**
   * Số buổi dạy và điểm đánh giá lấy từ các buổi PT đã hoàn thành trong tháng được chọn; lịch hủy hoặc chưa hoàn thành không được tính.
-* **BR-CN09-03 Hoa hồng tạm tính theo chi nhánh tại thời điểm tập**
-  * Khi tính hoa hồng, hệ thống phải xác định chi nhánh của PT tại thời điểm từng buổi tập bằng dữ liệu `LICH_SU_DIEU_CHUYEN`, rồi áp dụng `CHINH_SACH_HOA_HONG` hiệu lực ở chi nhánh đó; phần này phối hợp với Mỹ vì dùng dữ liệu điều chuyển và chính sách hoa hồng.
-* **BR-CN09-04 Số tiền hiển thị là tạm tính**
+* **BR-CN09-03**
+  * Hoa hồng tạm tính được tính theo chính sách còn hiệu lực tại chi nhánh nơi PT làm việc khi buổi tập diễn ra.
+* **BR-CN09-04**
   * Kết quả chỉ phục vụ PT theo dõi trong tháng, chưa phải số chốt lương/hoa hồng cuối tháng và không ghi dữ liệu thanh toán.
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
@@ -1647,10 +1580,10 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 5\. Tần suất
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| Số lượt PT xem hiệu suất/hoa hồng mỗi ngày | 384 PT x 1 lượt mỗi tuần / 7 ngày (mục 3.3) | khoảng 55 |
-| Số buổi dạy trong tháng dùng để tính tạm | 1.540 ca PT mỗi ngày x 30 ngày (mục 3.4) | khoảng 46.200 |
+| Số lượt PT xem hiệu suất/hoa hồng mỗi ngày | 384 PT x 1 lượt mỗi tuần / 7 ngày | khoảng 55 |
+| Số buổi dạy trong tháng dùng để tính tạm | 1.540 ca PT mỗi ngày x 30 ngày | khoảng 46.200 |
 
 ---
 
@@ -1670,14 +1603,12 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN10-01 PT chỉ xem học viên đang phụ trách**
-  * Tài khoản PT chỉ được xem danh sách hội viên có lịch hẹn/gói PT gắn với `MaHLV` của chính mình.
-* **BR-CN10-02 Chỉ liệt kê học viên có gói PT còn hiệu lực**
-  * Danh sách chỉ bao gồm hội viên có `DANG_KY_GOI` PT đang hoạt động và số buổi PT còn lại lớn hơn 0.
-* **BR-CN10-03 Số buổi còn lại lấy từ đăng ký gói hiện hành**
-  * Số buổi PT còn lại hiển thị theo `DANG_KY_GOI` hiện hành; các gói hết hạn, đã hủy hoặc đã dùng hết buổi không được đưa vào danh sách chính.
-* **BR-CN10-04 Chức năng chỉ đọc**
-  * Việc xem danh sách học viên không làm thay đổi lịch hẹn, gói tập hoặc hồ sơ hội viên.
+* **BR-CN10-01**
+  * Mỗi PT chỉ được xem danh sách học viên đang do mình phụ trách.
+* **BR-CN10-02**
+  * Danh sách chỉ bao gồm hội viên có gói PT còn hiệu lực và còn số buổi PT khả dụng.
+* **BR-CN10-03**
+  * Số buổi PT còn lại được hiển thị theo gói PT hiện hành; gói hết hạn, đã hủy hoặc đã dùng hết buổi không thuộc danh sách chính.
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
@@ -1691,10 +1622,10 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 5\. Tần suất
 
-| Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
+| Chỉ số | Công thức | Giá trị |
 | :---- | :---- | :---- |
-| Số lượt PT xem danh sách học viên mỗi ngày | 384 PT x 2 lượt mỗi ngày (mục 3.3) | khoảng 770 |
-| Số PT phát sinh truy vấn | mục 3.2 | 384 |
+| Số lượt PT xem danh sách học viên mỗi ngày | 384 PT x 2 lượt mỗi ngày | khoảng 770 |
+| Số PT phát sinh truy vấn | 384 PT | 384 |
 
 ---
 
