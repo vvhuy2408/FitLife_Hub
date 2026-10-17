@@ -185,14 +185,14 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 #### 1.5.3.1 \[Quyên\] Quản lý kho hàng bán lẻ theo chi nhánh
 
-* **Mô tả:** Mỗi chi nhánh có một quầy bán lẻ thực phẩm bổ sung và phụ kiện tập luyện (whey protein, nước khoáng, thanh năng lượng, bình nước, thảm yoga). Danh mục sản phẩm dùng chung toàn chuỗi: mỗi sản phẩm có mã SP, tên, một danh mục (DANH\_MUC\_SP) và giá bán. Số lượng tồn kho được quản lý riêng cho từng chi nhánh, theo từng cặp (chi nhánh, sản phẩm). Hàng về chi nhánh được ghi bằng phiếu nhập kho, nhân viên bán hàng lập phiếu điều chỉnh tồn có ghi lý do. 
+* **Mô tả:** Mỗi chi nhánh có một quầy bán lẻ thực phẩm bổ sung và phụ kiện tập luyện (whey protein, nước khoáng, thanh năng lượng, bình nước, thảm yoga). Danh mục sản phẩm dùng chung toàn chuỗi: mỗi sản phẩm có mã SP, tên, một danh mục (DANH\_MUC\_SP) và giá bán. Số lượng tồn kho được quản lý riêng cho từng chi nhánh, theo từng cặp (chi nhánh, sản phẩm). Hàng về chi nhánh được ghi bằng phiếu kho loại Nhập, nhân viên bán hàng lập phiếu kho loại Điều chỉnh phải có ghi lý do. 
 * **Quy tắc / chính sách:**  
-  * **Danh mục sản phẩm:** Mã SP là duy nhất trên toàn chuỗi. Mỗi sản phẩm thuộc đúng một danh mục; một danh mục gồm nhiều sản phẩm. Sản phẩm ngừng kinh doanh chuyển sang trạng thái ngừng bán và không bị xóa, để hóa đơn cũ vẫn tham chiếu được.  
+  * **Danh mục sản phẩm:** Mã SP là duy nhất trên toàn chuỗi. Mỗi sản phẩm thuộc đúng một danh mục, một danh mục gồm nhiều sản phẩm. Sản phẩm ngừng kinh doanh chuyển sang trạng thái ngừng bán và không bị xóa, để hóa đơn cũ vẫn tham chiếu được.  
   * **Giá bán:** Một sản phẩm có một giá bán hiện hành áp dụng chung cho 12 chi nhánh.
   * **Tồn kho theo chi nhánh:** Mỗi cặp (chi nhánh, sản phẩm) có tối đa một dòng tồn kho. Số lượng tồn không âm. Nhân viên bán hàng không bán vượt số lượng tồn của chi nhánh mình.  
-  * **Nhập kho:** Phiếu nhập làm tăng tồn của đúng chi nhánh lập phiếu. Mỗi phiếu thuộc một chi nhánh, do một nhân viên bán hàng của chi nhánh đó lập, gồm nhiều dòng sản phẩm và không lặp sản phẩm trong cùng một phiếu.
-  * **Điều chỉnh tồn:** Phiếu điều chỉnh có thể tăng hoặc giảm tồn, bắt buộc ghi lý do (ví dụ kiểm kê lệch, hàng hỏng) và không làm tồn âm.  
-* **Thực thể liên quan:** SAN\_PHAM, DANH\_MUC\_SP, TON\_KHO; PHIEU\_NHAP\_KHO, CHI\_TIET\_PHIEU\_NHAP\_KHO .
+  * **Nhập kho:** Phiếu kho loại Nhập làm tăng tồn của đúng chi nhánh lập phiếu. Mỗi phiếu thuộc một chi nhánh, do một nhân viên bán hàng của chi nhánh đó lập, gồm nhiều dòng sản phẩm và không lặp sản phẩm trong cùng một phiếu.
+  * **Điều chỉnh tồn:** Phiếu kho loại Điều chỉnh có thể tăng hoặc giảm tồn, bắt buộc ghi lý do (ví dụ kiểm kê lệch, hàng hỏng) và không làm tồn âm. Mỗi phiếu thuộc một chi nhánh và do đúng một nhân viên của chi nhánh đó lập.
+* **Thực thể liên quan:** SAN\_PHAM, DANH\_MUC\_SP, TON\_KHO; PHIEU\_KHO, CHI\_TIET\_PHIEU\_KHO, NHAN\_SU, CHI\_NHANH.
 
 #### 1.5.3.2 \[Quyên\] Quy trình xuất hóa đơn và phương thức thanh toán
 
@@ -203,7 +203,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
   * **Dòng chi tiết:** Các dòng của một hóa đơn cùng loại, hoặc toàn gói hoặc toàn sản phẩm. Vé Spa lẻ có hóa đơn riêng.
   * **Tiền:** Tổng tiền bằng tổng thành tiền các dòng, trước giảm giá khi áp dụng voucher. Giảm giá không âm và không vượt tổng tiền. Số tiền phải trả bằng tổng tiền trừ giảm giá.  
   * **Phương thức thanh toán:** Các phương thức thanh toán hợp lệ là: tiền mặt, thẻ, VNPay. Hóa đơn chỉ được lập khi thanh toán thành công. Thanh toán trực tuyến chỉ dùng thẻ hoặc VNPay.  
-* **Thực thể liên quan:** HOA\_DON, CHI\_TIET\_HOA\_DON.
+* **Thực thể liên quan:** HOA\_DON, CHI\_TIET\_HOA\_DON, HOI\_VIEN, NHAN\_SU, CHI\_NHANH, DOI\_VOUCHER.
 
 #### 1.5.3.3 \[Quyên\] Chính sách Loyalty và quy tắc xét hạng
 
@@ -1739,10 +1739,16 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 #### 3\. Quy tắc nghiệp vụ chính
 
-* **BR-CN11-01 Trừ tồn**  
-  * Một dòng tồn kho có thể bị trừ bởi nhiều dòng chi tiết hóa đơn. Mỗi dòng chi tiết bán sản phẩm trừ đúng một dòng tồn kho.
-* **BR-CN11-02 Tra cứu theo danh mục**  
-  * Một danh mục sản phẩm gồm nhiều sản phẩm. Mỗi sản phẩm thuộc đúng một danh mục, nhân viên có thể lọc sản phẩm theo danh mục khi tra cứu.
+* **BR-CN11-01 Cấu trúc hóa đơn bán lẻ**  
+  * Một hóa đơn bán lẻ gồm ít nhất một dòng chi tiết. Mỗi dòng chi tiết thuộc đúng một hóa đơn và bán đúng một sản phẩm, một sản phẩm có thể xuất hiện trên nhiều dòng chi tiết.
+* **BR-CN11-02 Người lập, chi nhánh và hội viên của hóa đơn**  
+  * Một nhân viên bán hàng có thể lập nhiều hóa đơn bán lẻ, một chi nhánh có nhiều hóa đơn bán lẻ. Mỗi hóa đơn bán lẻ do đúng một nhân viên bán hàng lập và thuộc đúng một chi nhánh. Mỗi hóa đơn gắn tối đa một hội viên, khách vãng lai thì không gắn hội viên.
+* **BR-CN11-03 Trừ tồn**  
+  * Một dòng tồn kho có thể bị trừ bởi nhiều dòng chi tiết hóa đơn. Mỗi dòng chi tiết bán sản phẩm trừ đúng một dòng tồn kho, là dòng tồn của chi nhánh lập hóa đơn và sản phẩm của dòng.
+* **BR-CN11-04 Tra cứu tồn kho**  
+  * Một chi nhánh có tồn kho của nhiều sản phẩm, một sản phẩm có tồn kho tại nhiều chi nhánh. Nhân viên bán hàng chỉ tra cứu tồn kho của chi nhánh mình công tác. 
+* **BR-CN11-05 Tra cứu sản phẩm theo danh mục**  
+  * Một danh mục sản phẩm gồm nhiều sản phẩm, mỗi sản phẩm thuộc đúng một danh mục, nhân viên có thể lọc sản phẩm theo danh mục khi tra cứu.
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
@@ -1988,7 +1994,7 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 #### 1\. Mô tả
 
 * **Tên chức năng:** Nhập kho và điều chỉnh tồn kho  
-* **Mô tả:** Nhân viên bán hàng ghi phiếu nhập kho và điều chỉnh tồn kho của sản phẩm tại chi nhánh.
+* **Mô tả:** Nhân viên bán hàng ghi phiếu kho (nhập hoặc điều chỉnh) của sản phẩm tại chi nhánh.
 
 #### 2\. Tác nhân (Actors)
 
@@ -1998,7 +2004,7 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 #### 3\. Quy tắc nghiệp vụ chính
 
 * **BR-CN17-01 Phiếu thuộc một chi nhánh và một nhân viên lập**  
-  * Một chi nhánh có nhiều phiếu nhập kho. Mỗi phiếu thuộc đúng một chi nhánh. Một nhân viên bán hàng có thể lập nhiều phiếu, mỗi phiếu do đúng một nhân viên bán hàng lập, và nhân viên đó đang công tác tại chi nhánh của phiếu. Nếu là phiếu điều chỉnh thì phải ghi lý do.
+  * Một chi nhánh có nhiều phiếu kho. Mỗi phiếu thuộc đúng một chi nhánh. Một nhân viên bán hàng có thể lập nhiều phiếu, mỗi phiếu do đúng một nhân viên bán hàng lập, và nhân viên đó đang công tác tại chi nhánh của phiếu. Nếu là phiếu điều chỉnh thì phải ghi lý do.
 * **BR-CN17-02 Phiếu gồm nhiều dòng sản phẩm**  
   * Một phiếu gồm ít nhất một dòng phiếu. Mỗi dòng phiếu thuộc đúng một sản phẩm, một sản phẩm không lặp hai lần trong cùng một phiếu. Một sản phẩm có thể xuất hiện trên nhiều phiếu.  
 
@@ -2010,8 +2016,8 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 | SAN\_PHAM | Đọc | Xác định sản phẩm trên từng dòng phiếu |
 | NHAN\_SU | Đọc | Xác định nhân viên lập và chi nhánh công tác |
 | CHI\_NHANH | Đọc | Xác định chi nhánh của phiếu |
-| PHIEU\_NHAP\_KHO | Ghi | Ghi phiếu nhập hoặc điều chỉnh |
-| CHI\_TIET\_PHIEU\_NHAP\_KHO | Ghi | Ghi từng dòng sản phẩm của phiếu |
+| PHIEU\_KHO | Ghi | Ghi phiếu nhập hoặc điều chỉnh |
+| CHI\_TIET\_PHIEU\_KHO | Ghi | Ghi từng dòng sản phẩm của phiếu |
 
 #### 5\. Tần suất
 
