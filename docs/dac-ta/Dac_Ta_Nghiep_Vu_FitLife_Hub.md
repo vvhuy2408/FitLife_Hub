@@ -187,7 +187,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 * **Mô tả:** Mỗi chi nhánh có một quầy bán lẻ thực phẩm bổ sung và phụ kiện tập luyện (whey protein, nước khoáng, thanh năng lượng, bình nước, thảm yoga). Danh mục sản phẩm dùng chung toàn chuỗi: mỗi sản phẩm có mã SP, tên, một danh mục (DANH\_MUC\_SP) và giá bán. Số lượng tồn kho được quản lý riêng cho từng chi nhánh, theo từng cặp (chi nhánh, sản phẩm). Hàng về chi nhánh được ghi bằng phiếu kho loại Nhập, nhân viên bán hàng lập phiếu kho loại Điều chỉnh phải có ghi lý do. 
 * **Quy tắc / chính sách:**  
-  * **Danh mục sản phẩm:** Mã SP là duy nhất trên toàn chuỗi. Mỗi sản phẩm thuộc đúng một danh mục, một danh mục gồm nhiều sản phẩm. Sản phẩm ngừng kinh doanh chuyển sang trạng thái ngừng bán và không bị xóa, để hóa đơn cũ vẫn tham chiếu được.  
+  * **Danh mục sản phẩm:** Mã SP là duy nhất trên toàn chuỗi. Mỗi sản phẩm thuộc đúng một danh mục, một danh mục gồm nhiều sản phẩm.  
   * **Giá bán:** Một sản phẩm có một giá bán hiện hành áp dụng chung cho 12 chi nhánh.
   * **Tồn kho theo chi nhánh:** Mỗi cặp (chi nhánh, sản phẩm) có tối đa một dòng tồn kho. Số lượng tồn không âm. Nhân viên bán hàng không bán vượt số lượng tồn của chi nhánh mình.  
   * **Nhập kho:** Phiếu kho loại Nhập làm tăng tồn của đúng chi nhánh lập phiếu. Mỗi phiếu thuộc một chi nhánh, do một nhân viên bán hàng của chi nhánh đó lập, gồm nhiều dòng sản phẩm và không lặp sản phẩm trong cùng một phiếu.
@@ -501,7 +501,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 * **3.2 Nhân viên lập hợp lệ**  
   * Với hóa đơn lập tại quầy, nhân viên lập đang làm việc tại chi nhánh lập hóa đơn và có chức vụ Lễ tân hoặc Nhân viên bán hàng.  
 * **3.3 Dòng hàng có đơn giá hiện hành**  
-  * Mỗi gói trong hóa đơn có trong GOI\_DICH\_VU, mỗi sản phẩm có trong SAN\_PHAM ở trạng thái đang bán và có số lượng tồn lớn hơn 0.
+  * Mỗi gói trong hóa đơn có trong GOI\_DICH\_VU, mỗi sản phẩm có trong SAN\_PHAM và có số lượng tồn lớn hơn 0.
 * **3.4 Ngưỡng hạng đã khai báo**  
   * HANG\_HOI\_VIEN có đủ ba hạng Silver, Gold, Platinum, các khoảng chi tiêu liền nhau và không chồng lấn.
 
@@ -632,7 +632,7 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOA\_DON | MaHD (PK), NgayLap, MaHV (FK, rỗng được), MaNV (FK, rỗng khi trực tuyến), MaCN (FK), KenhBan, PhuongThucTT, TongTien, GiamGia, MaDoi (FK, rỗng được, duy nhất khi khác rỗng) |
+| HOA\_DON | MaHD (PK), NgayLap, MaHV (FK, rỗng được), MaNV (FK, rỗng khi trực tuyến), MaCN (FK), KenhBan, PhuongThucTT, TongTien, ThanhTien, GiamGia, MaDoi (FK, rỗng được, duy nhất khi khác rỗng) |
 | CHI\_TIET\_HOA\_DON | MaCTHD (PK), MaHD (FK), MaGoi (FK, rỗng được), MaSP (FK, rỗng được), SoLuong, DonGia |
 | TAI\_KHOAN\_LOYALTY | MaTK (PK), MaHV (FK, duy nhất), MaHang (FK), DiemHienTai, TongChiTieu12Thang |
 | HANG\_HOI\_VIEN | MaHang (PK), TenHang, ChiTieuTu, ChiTieuDen |
@@ -641,13 +641,14 @@ Mọi con số tần suất trong đặc tả phải tính từ các tham số d
 | DOI\_VOUCHER | MaDoi (PK), MaHV (FK), MaUuDai (FK), NgayDoi, HanSuDung |
 | UU\_DAI\_VOUCHER | MaUuDai (PK), TenUuDai, DiemCanDoi, GiaTriGiam, SoNgayHieuLuc, TrangThai |
 | HOI\_VIEN | MaHV (PK), HoTen, MaCN (FK, chi nhánh đăng ký) |
-| NHAN\_SU | MaNV (PK), HoTen, MaCV (FK) |
-| CHUC\_VU | MaCV (PK), TenCV |
+| NHAN\_SU | MaNV (PK), HoTen, MaChucVu (FK) |
+| CHUC\_VU | MaChucVu (PK), TenCV |
 | CHI\_NHANH | MaCN (PK), TenCN |
 | GOI\_DICH\_VU | MaGoi (PK), TenGoi, GiaTien, LoaiGoi |
 | SAN\_PHAM | MaSP (PK), TenSP, MaDM (FK), GiaBan |
 | TON\_KHO | MaCN (PK, FK), MaSP (PK, FK), SoLuongTon |
 | DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan, TrangThai |
+| DANH\_MUC\_SP | MaDM (PK), TenDM |
 
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
