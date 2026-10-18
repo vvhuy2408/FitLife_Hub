@@ -1,0 +1,813 @@
+# TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN - ĐHQG TP.HCM
+## KHOA CÔNG NGHỆ THÔNG TIN - BỘ MÔN HỆ THỐNG THÔNG TIN
+
+---
+
+# BÁO CÁO ĐỒ ÁN MÔN HỌC: CƠ SỞ DỮ LIỆU NÂNG CAO
+## ĐỀ TÀI: HỆ THỐNG QUẢN LÝ VẬN HÀNH VÀ CHĂM SÓC KHÁCH HÀNG CHUỖI PHÒNG TẬP FITLIFE HUB
+
+---
+
+### THÔNG TIN NHÓM VÀ HỌC PHẦN
+- **Môn học:** Cơ sở dữ liệu Nâng cao (Advanced Databases)
+- **Học kỳ / Năm học:** Học kỳ 1 – Năm học 2026 - 2027
+- **Lớp học phần:** [Điền mã lớp học phần, ví dụ: 23CLC01]
+- **Nhóm thực hiện:** Nhóm [Điền số nhóm]
+- **Giảng viên hướng dẫn:** [Điền tên Giảng viên lý thuyết / Giảng viên thực hành]
+
+### DANH SÁCH THÀNH VIÊN NHÓM
+| STT | Họ và Tên | MSSV | Email sinh viên | Vai trò / Phân hệ phụ trách chính |
+| :--: | :--- | :---: | :--- | :--- |
+| 1 | [Điền Họ tên TV1 - Trưởng nhóm] | [MSSV 1] | [Email 1] | Nhóm trưởng - Phân hệ Hội viên, Gói tập, Check-in & Spa (KB1, KB7) |
+| 2 | [Điền Họ tên TV2] | [MSSV 2] | [Email 2] | Thành viên - Phân hệ Huấn luyện viên (PT), Lịch tập & InBody (KB2, KB6) |
+| 3 | [Điền Họ tên TV3] | [MSSV 3] | [Email 3] | Thành viên - Phân hệ Hóa đơn, Bán lẻ & Loyalty (KB3) |
+| 4 | [Điền Họ tên TV4] | [MSSV 4] | [Email 4] | Thành viên - Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (KB4, KB5, KB8) |
+
+---
+
+### BẢNG PHÂN CÔNG CÔNG VIỆC VÀ ĐÁNH GIÁ MỨC ĐỘ HOÀN THÀNH
+
+#### Giai đoạn 1: Thiết kế mức Quan niệm và Mức Logic (Tỉ lệ điểm: 30%)
+| STT | Thành viên | Nhiệm vụ phân công cụ thể | Kết quả / Sản phẩm bàn giao | Tỉ lệ hoàn thành (%) | Đánh giá |
+| :--: | :--- | :--- | :--- | :---: | :---: |
+| 1 | [Điền tên TV1] | Đặc tả quy tắc BR Phân hệ Hội viên & Spa; ERD Hội viên; Chuẩn hóa BCNF | [Sản phẩm bàn giao] | ...% | [Đánh giá] |
+| 2 | [Điền tên TV2] | Đặc tả quy tắc BR Phân hệ PT & InBody; ERD Lịch tập PT; Chuẩn hóa BCNF | [Sản phẩm bàn giao] | ...% | [Đánh giá] |
+| 3 | [Điền tên TV3] | Đặc tả quy tắc BR Phân hệ Hóa đơn, Kho & Loyalty; ERD Kho & HĐ; Chuẩn hóa | [Sản phẩm bàn giao] | ...% | [Đánh giá] |
+| 4 | [Điền tên TV4] | Đặc tả quy tắc BR Chi nhánh & Nhân sự; ERD Tổng thể toàn chuỗi; Chuẩn hóa | [Sản phẩm bàn giao] | ...% | [Đánh giá] |
+
+#### Giai đoạn 2: Thiết kế Biểu diễn Vật lý và Tối ưu hóa Truy vấn (Tỉ lệ điểm: 40%)
+| STT | Thành viên | Kịch bản / Module tối ưu phụ trách | Kỹ thuật tối ưu đề xuất & áp dụng | Tỉ lệ hoàn thành (%) | Đánh giá |
+| :--: | :--- | :--- | :--- | :---: | :---: |
+| 1 | [Điền tên TV1] | KB1 (Nghẽn Check-in QR), KB7 (Lịch sử & Đánh giá) | Non-clustered Index, Covering Index, Partitioning Log | ...% | [Đánh giá] |
+| 2 | [Điền tên TV2] | KB2 (Xung đột PT - Overbooking), KB6 (Lịch dạy & InBody) | Filtered Unique Index, Transaction Isolation, Concurrency Locking | ...% | [Đánh giá] |
+| 3 | [Điền tên TV3] | KB3 (Thanh toán & Xét duyệt hạng Loyalty quá tải) | Redesign Data Model, Trigger / Stored Procedure Asynchronous | ...% | [Đánh giá] |
+| 4 | [Điền tên TV4] | KB4 (Lịch sử điều chuyển & Hoa hồng), KB5, KB8 (Báo cáo lớn) | SCD Type 2, Table Partitioning theo tháng, Columnstore Index | ...% | [Đánh giá] |
+
+#### Giai đoạn 3: Thiết kế Website Demo và Báo cáo tổng kết (Tỉ lệ điểm: 30%)
+| STT | Thành viên | Màn hình / Phân hệ chức năng Website | Công nghệ / Mã nguồn đóng góp | Tỉ lệ hoàn thành (%) | Đánh giá |
+| :--: | :--- | :--- | :--- | :---: | :---: |
+| 1 | [Điền tên TV1] | Portal Khách hàng / Hội viên (Check-in, Đặt lịch, Tra cứu InBody) | Frontend UI, API Hội viên, Kiểm thử | ...% | [Đánh giá] |
+| 2 | [Điền tên TV2] | Portal Huấn luyện viên PT & KTV Spa (Xem ca dạy, Nhập InBody) | Frontend UI, API PT/KTV, Kiểm thử | ...% | [Đánh giá] |
+| 3 | [Điền tên TV3] | Phân hệ Lễ tân & POS Bán lẻ (Bán gói, Quét mã vạch bán Whey, Loyalty) | Frontend UI, API Bán lẻ & Kho, Kiểm thử | ...% | [Đánh giá] |
+| 4 | [Điền tên TV4] | Admin Dashboard Quản lý & Giám đốc (Chart báo cáo, Giám sát Occupancy) | Dashboard Analytics, API Quản lý, Triển khai | ...% | [Đánh giá] |
+
+---
+
+# MỤC LỤC
+- [A. YÊU CẦU CỦA BÀI TẬP](#a-yêu-cầu-của-bài-tập)
+  - [1. Thiết kế mức quan niệm và mức logic](#1-thiết-kế-mức-quan-niệm-và-mức-logic)
+  - [2. Thiết kế vật lý](#2-thiết-kế-vật-lý)
+  - [3. Thiết kế website](#3-thiết-kế-website)
+  - [4. Một số lưu ý quan trọng](#4-một-số-lưu-ý-quan-trọng)
+- [B. LƯU Ý VÀ TÀI NGUYÊN DỰ ÁN](#b-lưu-ý-và-tài-nguyên-dự-án)
+  - [1. Bảng quy ước ký hiệu viết tắt](#1-bảng-quy-ước-ký-hiệu-viết-tắt)
+  - [2. Liên kết tài nguyên dự án](#2-liên-kết-tài-nguyên-dự-án)
+- [C. THỰC HIỆN](#c-thực-hiện)
+  - [1. Chi tiết hoá yêu cầu](#1-chi-tiết-hoá-yêu-cầu)
+    - [1.1. Khái quát hệ thống và phạm vi ứng dụng](#11-khái-quát-hệ-thống-và-phạm-vi-ứng-dụng)
+    - [1.2. Phân hệ Cơ cấu tổ chức & Chi nhánh](#12-phân-hệ-cơ-cấu-tổ-chức--chi-nhánh)
+    - [1.3. Phân hệ Quản lý Kho hàng & Sản phẩm bán lẻ](#13-phân-hệ-quản-lý-kho-hàng--sản-phẩm-bán-lẻ)
+    - [1.4. Phân hệ Quản lý Nhân sự & Huấn luyện viên](#14-phân-hệ-quản-lý-nhân-sự--huấn-luyện-viên)
+    - [1.5. Phân hệ Hội viên & Chính sách Khách hàng thân thiết (Loyalty)](#15-phân-hệ-hội-viên--chính-sách-khách-hàng-thân-thiết-loyalty)
+    - [1.6. Phân hệ Gói dịch vụ, Lịch tập PT 1-1 & Dịch vụ Spa](#16-phân-hệ-gói-dịch-vụ-lịch-tập-pt-1-1--dịch-vụ-spa)
+    - [1.7. Phân hệ Hóa đơn, Thanh toán, Voucher & Đánh giá dịch vụ](#17-phân-hệ-hóa-đơn-thanh-toán-voucher--đánh-giá-dịch-vụ)
+    - [1.8. Phân quyền và Vai trò người dùng trong hệ thống](#18-phân-quyền-và-vai-trò-người-dùng-trong-hệ-thống)
+  - [2. Thiết kế mức Quan niệm](#2-thiết-kế-mức-quan-niệm)
+    - [2.1. Quy tắc nghiệp vụ (Business Rules)](#21-quy-tắc-nghiệp-vụ-business-rules)
+      - [2.1.1. Phân hệ Hội viên, Gói dịch vụ, Check-in & Spa (Huy)](#211-phân-hệ-hội-viên-gói-dịch-vụ-check-in--spa-huy)
+        - [2.1.1.1. Quy tắc Hội viên và Thẻ tập (BR-MBR)](#2111-quy-tắc-hội-viên-và-thẻ-tập-br-mbr)
+        - [2.1.1.2. Quy tắc Kiểm soát Check-in cổng (BR-CHK)](#2112-quy-tắc-kiểm-soát-check-in-cổng-br-chk)
+        - [2.1.1.3. Quy tắc Gói dịch vụ và Đăng ký tập (BR-PKG)](#2113-quy-tắc-gói-dịch-vụ-và-đăng-ký-tập-br-pkg)
+        - [2.1.1.4. Quy tắc Dịch vụ Spa & Kỹ thuật viên (BR-SPA)](#2114-quy-tắc-dịch-vụ-spa--kỹ-thuật-viên-br-spa)
+      - [2.1.2. Phân hệ Huấn luyện viên PT, Lịch tập & InBody (Vỹ)](#212-phân-hệ-huấn-luyện-viên-pt-lịch-tập--inbody-vỹ)
+        - [2.1.2.1. Quy tắc Lịch hẹn PT 1-1 & Chống Overbooking (BR-PT)](#2121-quy-tắc-lịch-hẹn-pt-1-1--chống-overbooking-br-pt)
+        - [2.1.2.2. Quy tắc Hoàn thành buổi tập và Giáo án (BR-SES)](#2122-quy-tắc-hoàn-thành-buổi-tập-và-giáo-án-br-ses)
+        - [2.1.2.3. Quy tắc Chỉ số InBody & Đánh giá HLV (BR-INB / BR-REV)](#2123-quy-tắc-chỉ-số-inbody--đánh-giá-hlv-br-inb--br-rev)
+      - [2.1.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)](#213-phân-hệ-hóa-đơn-bán-lẻ--loyalty-quyên)
+        - [2.1.3.1. Quy tắc Lập hóa đơn và Thanh toán (BR-BILL)](#2131-quy-tắc-lập-hóa-đơn-và-thanh-toán-br-bill)
+        - [2.1.3.2. Quy tắc Quản lý Kho và Hạn dùng FEFO (BR-INV)](#2132-quy-tắc-quản-lý-kho-và-hạn-dùng-fefo-br-inv)
+        - [2.1.3.3. Quy tắc Khách hàng thân thiết Loyalty & Voucher (BR-LOY)](#2133-quy-tắc-khách-hàng-thân-thiết-loyalty--voucher-br-loy)
+      - [2.1.4. Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)](#214-phân-hệ-cơ-cấu-chi-nhánh-nhân-sự--báo-cáo-mỹ)
+        - [2.1.4.1. Quy tắc Chi nhánh và Thiết bị phòng tập (BR-ORG)](#2141-quy-tắc-chi-nhánh-và-thiết-bị-phòng-tập-br-org)
+        - [2.1.4.2. Quy tắc Nhân sự, Ca trực & Điều chuyển công tác (BR-STAFF)](#2142-quy-tắc-nhân-sự-ca-trực--điều-chuyển-công-tác-br-staff)
+        - [2.1.4.3. Quy tắc Giám sát Lấp đầy & Báo cáo định kỳ (BR-REP)](#2143-quy-tắc-giám-sát-lấp-đầy--báo-cáo-định-kỳ-br-rep)
+    - [2.2. Mô hình Thực thể - Mối quan hệ (Conceptual ERD)](#22-mô-hình-thực-thể---mối-quan-hệ-conceptual-erd)
+    - [2.3. Danh mục thực thể và thuộc tính theo phân hệ](#23-danh-mục-thực-thể-và-thuộc-tính-theo-phân-hệ)
+    - [2.4. Mối quan hệ giữa các thực thể (Relationships)](#24-mối-quan-hệ-giữa-các-thực-thể-relationships)
+    - [2.5. Phân tích chức năng và tần suất giao dịch (Transactions & Operations)](#25-phân-tích-chức-năng-và-tần-suất-giao-dịch-transactions--operations)
+      - [2.5.1. Tầng I: Các cấp Tác nghiệp & Giao dịch hàng ngày (OLTP)](#251-tầng-i-các-cấp-tác-nghiệp--giao-dịch-hàng-ngày-oltp)
+        - [2.5.1.1. Cấp Hội viên / Khách hàng (Huy)](#2511-cấp-hội-viên--khách-hàng-huy)
+        - [2.5.1.2. Cấp Huấn luyện viên PT & Kỹ thuật viên Spa (Vỹ)](#2512-cấp-huấn-luyện-viên-pt--kỹ-thuật-viên-spa-vỹ)
+        - [2.5.1.3. Cấp Nghiệp vụ tại quầy: Lễ tân & Bán lẻ (Quyên)](#2513-cấp-nghiệp-vụ-tại-quầy-lễ-tân--bán-lẻ-quyên)
+      - [2.5.2. Tầng II: Các cấp Quản lý & Thống kê - Báo cáo](#252-tầng-ii-các-cấp-quản-lý--thống-kê---báo-cáo)
+        - [2.5.2.1. Cấp Chi nhánh (Quản lý Chi nhánh)](#2521-cấp-chi-nhánh-quản-lý-chi-nhánh)
+        - [2.5.2.2. Cấp Công ty / Ban Giám đốc (Ban Giám đốc)](#2522-cấp-công-ty--ban-giám-đốc-ban-giám-đốc)
+  - [3. Thiết kế mức Logic](#3-thiết-kế-mức-logic)
+    - [3.1. Lược đồ quan hệ (Relational Schema)](#31-lược-đồ-quan-hệ-relational-schema)
+    - [3.2. Phụ thuộc hàm & Đánh giá dạng chuẩn (Normalization)](#32-phụ-thuộc-hàm--đánh-giá-dạng-chuẩn-normalization)
+  - [4. Thiết kế cơ sở dữ liệu](#4-thiết-kế-cơ-sở-dữ-liệu)
+    - [4.1. Bảng từ điển dữ liệu (Data Dictionary / Schema Tables)](#41-bảng-từ-điển-dữ-liệu-data-dictionary--schema-tables)
+    - [4.2. Danh mục các thuộc tính suy diễn (Derived Attributes)](#42-danh-mục-các-thuộc-tính-suy-diễn-derived-attributes)
+  - [5. Thiết kế biểu diễn vật lý (Tối ưu hóa và Thực nghiệm)](#5-thiết-kế-biểu-diễn-vật-lý-tối-ưu-hóa-và-thực-nghiệm)
+    - [5.0. Môi trường thực nghiệm và Kích thước dữ liệu giả lập](#50-môi-trường-thực-nghiệm-và-kích-thước-dữ-liệu-giả-lập)
+    - [5.1. Phân hệ Hội viên & Khách hàng](#51-phân-hệ-hội-viên--khách-hàng)
+      - [5.1.1. Kịch bản KB1: Check-in bằng mã QR giờ cao điểm](#511-kịch-bản-kb1-check-in-bằng-mã-qr-giờ-cao-điểm)
+      - [5.1.2. Kịch bản KB2: Hội viên đặt lịch tập 1-1 với PT & Xử lý Overbooking](#512-kịch-bản-kb2-hội-viên-đặt-lịch-tập-1-1-với-pt--xử-lý-overbooking)
+      - [5.1.3. Kịch bản KB7: Tra cứu lịch sử tập luyện và Đánh giá huấn luyện viên](#513-kịch-bản-kb7-tra-cứu-lịch-sử-tập-luyện-và-đánh-giá-huấn-luyện-viên)
+    - [5.2. Phân hệ Huấn luyện viên & Vận hành phòng tập](#52-phân-hệ-huấn-luyện-viên--vận-hành-phòng-tập)
+      - [5.2.1. Kịch bản KB6: Huấn luyện viên xem lịch dạy trong ngày và Cập nhật chỉ số InBody](#521-kịch-bản-kb6-huấn-luyện-viên-xem-lịch-dạy-trong-ngày-và-cập-nhật-chỉ-số-inbody)
+      - [5.2.2. Kịch bản KB4: Điều chuyển nhân sự/PT giữa các chi nhánh và Tính toán hoa hồng](#522-kịch-bản-kb4-điều-chuyển-nhân-sựpt-giữa-các-chi-nhánh-và-tính-toán-hoa-hồng)
+    - [5.3. Phân hệ Lễ tân & Bán lẻ](#53-phân-hệ-lễ-tân--bán-lẻ)
+      - [5.3.1. Kịch bản KB3: Thanh toán gói tập, Áp dụng Voucher và Nâng hạng Loyalty](#531-kịch-bản-kb3-thanh-toán-gói-tập-áp-dụng-voucher-và-nâng-hạng-loyalty)
+    - [5.4. Phân hệ Quản lý Chi nhánh & Ban Giám đốc](#54-phân-hệ-quản-lý-chi-nhánh--ban-giám-đốc)
+      - [5.4.1. Kịch bản KB5: Giám sát tỷ lệ lấp đầy phòng tập và Doanh thu theo thời gian thực](#541-kịch-bản-kb5-giám-sát-tỷ-lệ-lấp-đầy-phòng-tập-và-doanh-thu-theo-thời-gian-thực)
+      - [5.4.2. Kịch bản KB8: Báo cáo phân tích so sánh hiệu quả kinh doanh 12 chi nhánh qua 6 tháng](#542-kịch-bản-kb8-báo-cáo-phân-tích-so-sánh-hiệu-quả-kinh-doanh-12-chi-nhánh-qua-6-tháng)
+  - [6. Thiết kế Website](#6-thiết-kế-website)
+    - [6.1. Phân hệ Khách hàng / Hội viên (Portal / Mobile Web)](#61-phân-hệ-khách-hàng--hội-viên-portal--mobile-web)
+    - [6.2. Phân hệ Nhân viên & Huấn luyện viên](#62-phân-hệ-nhân-viên--huấn-luyện-viên)
+    - [6.3. Phân hệ Quản lý & Ban Giám đốc (Admin Dashboard)](#63-phân-hệ-quản-lý--ban-giám-đốc-admin-dashboard)
+    - [6.4. Kiến trúc hệ thống và Hướng dẫn triển khai](#64-kiến-trúc-hệ-thống-và-hướng-dẫn-triển-khai)
+
+---
+
+# A. YÊU CẦU CỦA BÀI TẬP
+
+## 1. Thiết kế mức quan niệm và mức logic
+- [Điền yêu cầu của đề bài về thiết kế quan niệm và logic...]
+
+## 2. Thiết kế vật lý
+- [Điền yêu cầu của đề bài về thiết kế vật lý và tối ưu hóa truy vấn...]
+
+## 3. Thiết kế website
+- [Điền yêu cầu của đề bài về xây dựng ứng dụng web...]
+
+## 4. Một số lưu ý quan trọng
+- [Điền các lưu ý quan trọng của giảng viên nếu có...]
+
+---
+
+# B. LƯU Ý VÀ TÀI NGUYÊN DỰ ÁN
+
+## 1. Bảng quy ước ký hiệu viết tắt
+| Ký hiệu | Ý nghĩa đầy đủ | Diễn giải / Ví dụ |
+| :--- | :--- | :--- |
+| **PK** | Primary Key | Khóa chính của bảng |
+| **FK** | Foreign Key | Khóa ngoại tham chiếu đến bảng khác |
+| **UK** | Unique Key | Ràng buộc duy nhất trên cột hoặc nhóm cột |
+| **NN** | Not Null | Thuộc tính bắt buộc có giá trị |
+| **DER** | Derived Attribute | Thuộc tính suy diễn (tính toán từ thuộc tính khác) |
+| **BR** | Business Rule | Quy tắc nghiệp vụ hệ thống |
+| **KB** | Kịch bản nghiệp vụ | Kịch bản kiểm thử và tối ưu vật lý (KB1 - KB8) |
+| **CN** | Chức năng mở rộng | Chức năng nghiệp vụ hệ thống (CN01 - CN19) |
+
+## 2. Liên kết tài nguyên dự án
+- **GitHub Repository:** `[Điền link GitHub Repository của nhóm]`
+- **Google Drive (Tài liệu / Video Demo / File .bak CSDL):** `[Điền link Google Drive]`
+- **Figma Design / UI Mockup:** `[Điền link Figma nếu có]`
+- **Website Live Demo:** `[Điền URL Website nếu đã deploy]`
+
+---
+
+# C. THỰC HIỆN
+
+## 1. Chi tiết hoá yêu cầu
+
+### 1.1. Khái quát hệ thống và phạm vi ứng dụng
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - Tham khảo **Mục 1.1 (Bối cảnh và mục tiêu dự án)** và **Mục 1.2 (Quy mô và các con số giả định nền tảng)** trong file `docs/dac-ta/Dac_Ta_Nghiep_Vu_FitLife_Hub.md`.
+
+[Điền nội dung mô tả khái quát hệ thống, mục tiêu và quy mô 12 chi nhánh, 36.000 hội viên...]
+
+### 1.2. Phân hệ Cơ cấu tổ chức & Chi nhánh
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - Tham khảo **Mục 1.5.4.1 (Cơ cấu 12 chi nhánh)** và **Mục 1.5.4.3 (Quản lý thiết bị phòng tập)** trong file đặc tả.
+
+[Điền nội dung mô tả chi nhánh, phòng tập, máy móc thiết bị...]
+
+### 1.3. Phân hệ Quản lý Kho hàng & Sản phẩm bán lẻ
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - Tham khảo **Mục 1.5.3.1 (Quản lý kho hàng bán lẻ theo chi nhánh)** trong file đặc tả.
+
+[Điền nội dung mô tả quản lý kho, nhập/xuất/chuyển kho, hạn dùng FEFO...]
+
+### 1.4. Phân hệ Quản lý Nhân sự & Huấn luyện viên
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - Tham khảo **Mục 1.5.2.1 (Quản lý HLV)**, **Mục 1.5.4.1 (Phân quyền nhân sự)** và **Mục 1.5.4.2 (Chính sách hoa hồng PT)** trong file đặc tả.
+
+[Điền nội dung mô tả cơ cấu nhân sự, ca làm việc, điều chuyển, chính sách hoa hồng...]
+
+### 1.5. Phân hệ Hội viên & Chính sách Khách hàng thân thiết (Loyalty)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - Tham khảo **Mục 1.5.1.2 (Quy trình đăng ký hội viên)** và **Mục 1.5.3.3 (Chính sách Loyalty và quy tắc xét hạng)** trong file đặc tả.
+
+[Điền nội dung mô tả hồ sơ hội viên, loại thẻ, vòng đời thẻ, chính sách tích/tiêu điểm và 3 hạng thẻ...]
+
+### 1.6. Phân hệ Gói dịch vụ, Lịch tập PT 1-1 & Dịch vụ Spa
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - Tham khảo **Mục 1.5.1.1 (Danh mục dịch vụ và loại gói)**, **Mục 1.5.2.2 (Quy định đặt, hủy lịch PT)** và **Mục 1.5.1.3 (Quản lý KTV Spa)** trong file đặc tả.
+
+[Điền nội dung mô tả các loại gói tập, quy tắc đặt/hủy lịch PT, chống overbooking, dịch vụ Spa...]
+
+### 1.7. Phân hệ Hóa đơn, Thanh toán, Voucher & Đánh giá dịch vụ
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - Tham khảo **Mục 1.5.3.2 (Quy trình xuất hóa đơn và thanh toán)** và **Mục 1.5.2.1 / KB7 (Đánh giá HLV)** trong file đặc tả.
+
+[Điền nội dung mô tả lập hóa đơn, phương thức thanh toán, hoàn tiền, áp voucher, đánh giá sao...]
+
+### 1.8. Phân quyền và Vai trò người dùng trong hệ thống
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - Tham khảo **Mục 1.4 (Phân cấp người dùng trong hệ thống)** trong file đặc tả.
+
+| Vai trò người dùng | Nhóm tác nhân | Phạm vi dữ liệu và Quyền hạn chính |
+| :--- | :---: | :--- |
+| [Tên vai trò 1] | `Customer` | [Mô tả phạm vi dữ liệu và quyền hạn] |
+| [Tên vai trò 2] | `PT / Spa Staff` | [Mô tả phạm vi dữ liệu và quyền hạn] |
+| [Tên vai trò 3] | `Receptionist` | [Mô tả phạm vi dữ liệu và quyền hạn] |
+| [Tên vai trò 4] | `Branch Manager` | [Mô tả phạm vi dữ liệu và quyền hạn] |
+| [Tên vai trò 5] | `Director` | [Mô tả phạm vi dữ liệu và quyền hạn] |
+
+---
+
+## 2. Thiết kế mức Quan niệm
+
+### 2.1. Quy tắc nghiệp vụ (Business Rules)
+
+#### 2.1.1. Phân hệ Hội viên, Gói dịch vụ, Check-in & Spa (Huy)
+
+##### 2.1.1.1. Quy tắc Hội viên và Thẻ tập (BR-MBR)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.1.2** (Quy trình đăng ký hội viên, cấp thẻ và mã QR, theo dõi thời hạn).
+> - **Kịch bản:** **KB1** (`BR1-02`: Thẻ bị khóa không được check-in).
+> - **Chức năng:** **CN01** (`BR-CN01-01` đến `04`: Đăng ký mới, mã duy nhất, tối đa 1 thẻ hoạt động), **CN05** (`BR-CN05-01` đến `03`: Cảnh báo thẻ sắp hết hạn).
+
+- **BR-MBR01:** [Điền quy tắc độ tuổi đăng ký hội viên, thông tin định danh CCCD/SĐT...]
+- **BR-MBR02:** [Điền quy tắc mã định danh duy nhất (thẻ vật lý và mã QR dynamic)...]
+- **BR-MBR03:** [Điền quy tắc phân loại quyền truy cập thẻ Classic vs Royal...]
+- **BR-MBR04:** [Điền quy tắc vòng đời trạng thái thẻ tập (ChoKichHoat, DangHoatDong, TamDongBang, HetHan, DaHuy)...]
+- *[Điền thêm các quy tắc hội viên khác nếu có...]*
+
+##### 2.1.1.2. Quy tắc Kiểm soát Check-in cổng (BR-CHK)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.1.2** (Ràng buộc check-in: Trọn gói toàn chuỗi vs PT 1-1 tại đúng CN cơ sở; ghi nhận 1 chiều).
+> - **Kịch bản:** **KB1** (Toàn bộ `BR1-01` đến `BR1-06`: Điều kiện mở cổng, 1 vào = 1 log, gắn thiết bị cổng, thời gian phản hồi < 50ms).
+> - **Chức năng:** **CN04** (`BR-CN04-01` đến `03`: Thống kê check-in theo khung giờ cao điểm).
+
+- **BR-CHK01:** [Điền quy tắc điều kiện thẻ hợp lệ và còn hạn để mở cổng...]
+- **BR-CHK02:** [Điền quy tắc phân quyền chi nhánh (Trọn gói vào bất kỳ CN nào, gói PT chỉ vào đúng CN cơ sở)...]
+- **BR-CHK03:** [Điền quy tắc ghi nhận log: 1 lượt vào = 1 bản ghi check-in gắn với HV, Chi nhánh, Thiết bị cổng...]
+- **BR-CHK04:** [Điền quy tắc hệ thống chỉ ghi nhận lượt vào, không ghi nhận lượt ra...]
+- *[Điền thêm các quy tắc check-in khác nếu có...]*
+
+##### 2.1.1.3. Quy tắc Gói dịch vụ và Đăng ký tập (BR-PKG)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.1.1** (Danh mục dịch vụ và 4 loại gói: Trọn gói Gym/Yoga, PT 1-1, Vé Spa lẻ, GroupX không đặt lịch).
+> - **Kịch bản:** **KB1** (`BR1-01`: Hiệu lực gói), **KB2** (`BR2-01`: Ràng buộc còn số buổi PT `> 0`).
+> - **Chức năng:** **CN03** (`BR-CN03-01` đến `03`: Quy định gia hạn gói online), **CN07** (`BR-CN07-01` đến `03`: Tra cứu nhanh tình trạng gói tại quầy).
+
+- **BR-PKG01:** [Điền quy tắc phân loại 4 nhóm gói dịch vụ và thời hạn (1, 3, 6, 12 tháng)...]
+- **BR-PKG02:** [Điền quy tắc kích hoạt gói tập, thời hạn chờ kích hoạt tối đa (30 ngày)...]
+- **BR-PKG03:** [Điền quy tắc chính sách tạm đóng băng gói tập (tối đa 2 lần, tổng ngày đóng băng $\le 60$ ngày)...]
+- **BR-PKG04:** [Điền quy tắc gia hạn trực tuyến qua app di động...]
+- *[Điền thêm các quy tắc gói dịch vụ khác nếu có...]*
+
+##### 2.1.1.4. Quy tắc Dịch vụ Spa & Kỹ thuật viên (BR-SPA)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.1.1** (Vé Spa lẻ, gói Spa), Mục **1.5.1.3** (Quản lý KTV Spa: 48 KTV, 4 KTV/CN, thực thể con của Nhân sự, 1 KTV/ca chỉ nhận 1 lịch).
+> - **Chức năng:** **CN06** (`BR-CN06-01` đến `04`: Quy tắc đặt/hủy Spa, kiểm tra KTV trống, hủy trước 2h, vé lẻ tạo HĐ riêng).
+
+- **BR-SPA01:** [Điền quy tắc danh mục dịch vụ Spa, thời lượng, bảng giá vé lẻ vs gói combo...]
+- **BR-SPA02:** [Điền quy tắc phân bổ Kỹ thuật viên: 1 KTV trong 1 ca chỉ nhận tối đa 1 lịch hẹn chưa hủy...]
+- **BR-SPA03:** [Điền quy tắc thời gian đặt trước tối thiểu và thời gian hủy lịch trước tối thiểu 2 giờ...]
+- **BR-SPA04:** [Điền quy tắc vé Spa lẻ tạo hóa đơn riêng khi thanh toán...]
+- *[Điền thêm các quy tắc Spa khác nếu có...]*
+
+---
+
+#### 2.1.2. Phân hệ Huấn luyện viên PT, Lịch tập & InBody (Vỹ)
+
+##### 2.1.2.1. Quy tắc Lịch hẹn PT 1-1 & Chống Overbooking (BR-PT)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.2.2** (Quy định đặt, hủy lịch PT và khung giờ ca: đặt trước $\ge 2$h, hủy trước $\ge 2$h, ca 60 phút từ 6h-21h).
+> - **Kịch bản:** **KB2** (Toàn bộ `BR2-01` đến `BR2-06`: Kiểm tra slot trống, 1 PT/ca chỉ dạy 1 HV, chặn tuyệt đối Overbooking).
+
+- **BR-PT01:** [Điền quy tắc điều kiện số buổi PT khả dụng trong gói phải $> 0$...]
+- **BR-PT02:** [Điền quy tắc khung giờ ca dạy chuẩn (ca 60 phút từ 06:00 đến 21:00 hàng ngày)...]
+- **BR-PT03:** [Điền quy tắc chống Overbooking tuyệt đối: 1 PT tại 1 ca chỉ kèm đúng 1 hội viên...]
+- **BR-PT04:** [Điền quy tắc chống trùng lịch của hội viên trong cùng khung giờ...]
+- **BR-PT05:** [Điền quy tắc hủy lịch trước tối thiểu 2 giờ, chính sách phạt trừ buổi khi vắng mặt...]
+- *[Điền thêm các quy tắc đặt lịch PT khác nếu có...]*
+
+##### 2.1.2.2. Quy tắc Hoàn thành buổi tập và Giáo án (BR-SES)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.2.1** (Phân công HLV), Mục **1.5.2.2** (Xác nhận hoàn thành ca).
+> - **Kịch bản:** **KB6** (`BR6-01` đến `BR6-03`, `BR6-06`: Xem ca dạy trong ngày, xác nhận hoàn thành, trừ số buổi còn lại).
+> - **Chức năng:** **CN10** (`BR-CN10-01` đến `03`: PT xem danh sách học viên phụ trách & số buổi còn lại).
+
+- **BR-SES01:** [Điền quy tắc PT tra cứu lịch dạy cá nhân trong ngày theo thời gian thực...]
+- **BR-SES02:** [Điền quy tắc PT xác nhận hoàn thành buổi tập trên ứng dụng di động...]
+- **BR-SES03:** [Điền quy tắc hệ thống tự động giảm số buổi còn lại trong gói của hội viên đi 1...]
+- **BR-SES04:** [Điền quy tắc ghi nhận buổi tập hoàn thành làm căn cứ tính hoa hồng cho PT...]
+- *[Điền thêm các quy tắc buổi tập khác nếu có...]*
+
+##### 2.1.2.3. Quy tắc Chỉ số InBody & Đánh giá HLV (BR-INB / BR-REV)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.2.1** (Tiêu chí đánh giá HLV), Mục **3.3 Kế hoạch v2** (Đo InBody định kỳ 1 lần/tuần).
+> - **Kịch bản:** **KB6** (`BR6-04`, `BR6-05`: Quyền hạn nhập InBody: chiều cao, cân nặng, PBF, SMM, BMI), **KB7** (`BR7-01` đến `BR7-06`: Hội viên xem lịch sử tập, chấm sao 1-5 và nhận xét HLV).
+> - **Chức năng:** **CN08** (`BR-CN08-01` đến `03`: Hiệu suất HLV = số buổi dạy + điểm đánh giá trung bình).
+
+- **BR-INB01:** [Điền quy tắc các chỉ số sinh trắc bắt buộc khi đo InBody (Chiều cao, Cân nặng, PBF, SMM, BMI)...]
+- **BR-INB02:** [Điền quy tắc chỉ HLV cá nhân hoặc nhân viên y tế mới có quyền nhập kết quả đo InBody...]
+- **BR-REV01:** [Điền quy tắc gửi thông báo mời hội viên đánh giá chất lượng buổi tập (1 - 5 sao) sau khi hoàn thành...]
+- **BR-REV02:** [Điền quy tắc điểm đánh giá trung bình của HLV được tính trên các ca hoàn thành trong 90 ngày gần nhất...]
+- *[Điền thêm các quy tắc InBody và đánh giá khác nếu có...]*
+
+---
+
+#### 2.1.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)
+
+##### 2.1.3.1. Quy tắc Lập hóa đơn và Thanh toán (BR-BILL)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.3.2** (Quy trình xuất hóa đơn và phương thức thanh toán: Tiền mặt, Thẻ, VNPay).
+> - **Kịch bản:** **KB3** (`BR3-01`, `BR3-02`, `BR3-06`: Mã HĐ tự sinh, tính tổng tiền, thanh toán thành công mới ghi nhận).
+> - **Chức năng:** **CN02** (`BR-CN02-01` đến `04`: Bán gói & vé Spa lẻ tại quầy), **CN11** (`BR-CN11-01` đến `04`: Hóa đơn bán lẻ F&B/phụ kiện, trừ kho tức thời).
+
+- **BR-BILL01:** [Điền quy tắc mỗi giao dịch bán gói hoặc bán lẻ đều tạo một mã hóa đơn duy nhất...]
+- **BR-BILL02:** [Điền quy tắc hóa đơn có thể có hoặc không có thông tin hội viên (khách vãng lai mua nước)...]
+- **BR-BILL03:** [Điền công thức tính tổng thanh toán hóa đơn (Gốc - Giảm giá Voucher - Giảm điểm Loyalty)...]
+- **BR-BILL04:** [Điền quy tắc các phương thức thanh toán hợp lệ (Tiền mặt, VNPay, Thẻ quẹt POS)...]
+- **BR-BILL05:** [Điền quy tắc điều kiện hoàn tiền trong vòng 3 ngày chưa kích hoạt gói tập...]
+- *[Điền thêm các quy tắc hóa đơn khác nếu có...]*
+
+##### 2.1.3.2. Quy tắc Quản lý Kho và Hạn dùng FEFO (BR-INV)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.3.1** (Quản lý kho hàng bán lẻ theo chi nhánh: Kho riêng, theo Lô & Hạn sử dụng, xuất FEFO, không âm kho).
+> - **Chức năng:** **CN11** (Trừ tồn kho bán lẻ), **CN15** (`BR-CN15-01` đến `03`: Cảnh báo tồn tối thiểu & hàng sắp hết hạn), **CN17** (`BR-CN17-01` đến `04`: Phiếu nhập từ NCC, phiếu kiểm kê/điều chỉnh).
+
+- **BR-INV01:** [Điền quy tắc mỗi chi nhánh có kho hàng riêng, ghi nhận tồn kho độc lập...]
+- **BR-INV02:** [Điền quy tắc sản phẩm thực phẩm bổ sung bắt buộc quản lý theo Lô và Hạn sử dụng...]
+- **BR-INV03:** [Điền quy tắc xuất kho bán lẻ theo nguyên tắc FEFO (hàng hết hạn trước xuất trước)...]
+- **BR-INV04:** [Điền quy tắc không cho phép số lượng tồn kho âm sau khi tạo hóa đơn thành công...]
+- **BR-INV05:** [Điền quy tắc cảnh báo khi tồn kho giảm xuống dưới định mức tối thiểu...]
+- *[Điền thêm các quy tắc kho hàng khác nếu có...]*
+
+##### 2.1.3.3. Quy tắc Khách hàng thân thiết Loyalty & Voucher (BR-LOY)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.3.3** (Chính sách Loyalty và xét hạng: 3 hạng Silver - Gold - Platinum theo chi tiêu 12 tháng cuộn, tỷ lệ 1 điểm = 100.000đ thanh toán = 1.000đ quy đổi).
+> - **Kịch bản:** **KB3** (`BR3-03` đến `BR3-05`: Tích điểm tự động, cập nhật điểm/hạng không làm nghẽn thanh toán - Bài toán 4).
+> - **Chức năng:** **CN12** (`BR-CN12-01` đến `03`: Hội viên tra cứu điểm/hạng/chi tiêu), **CN13** (`BR-CN13-01` đến `03`: Quy tắc đổi điểm lấy voucher, trừ điểm, sinh mã voucher).
+
+- **BR-LOY01:** [Điền quy tắc tỷ lệ tích điểm: 1 điểm cho mỗi 100.000 VNĐ thanh toán thành công...]
+- **BR-LOY02:** [Điền quy tắc 3 hạng hội viên (Silver, Gold, Platinum) dựa trên chi tiêu tích lũy 12 tháng cuộn...]
+- **BR-LOY03:** [Điền quy tắc cơ chế cập nhật điểm và xét hạng tách biệt để không làm nghẽn giao dịch in hóa đơn...]
+- **BR-LOY04:** [Điền quy tắc đổi điểm lấy voucher ưu đãi và giá trị quy đổi (1 điểm = 1.000 VNĐ)...]
+- **BR-LOY05:** [Điền quy tắc mỗi hóa đơn chỉ được áp dụng tối đa 1 voucher giảm giá...]
+- *[Điền thêm các quy tắc Loyalty khác nếu có...]*
+
+---
+
+#### 2.1.4. Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)
+
+##### 2.1.4.1. Quy tắc Chi nhánh và Thiết bị phòng tập (BR-ORG)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.4.1** (Cơ cấu 12 chi nhánh, diện tích, hotline, giờ mở cửa), Mục **1.5.4.3** (Quản lý thiết bị phòng tập, lịch bảo trì máy).
+> - **Kịch bản:** **KB5** (`BR5-01`: Sức chứa tối đa của chi nhánh = 600 người).
+> - **Chức năng:** **CN19** (`BR-CN19-01` đến `03`: Danh sách thiết bị, trạng thái hoạt động/hư hỏng, hạn bảo trì định kỳ).
+
+- **BR-ORG01:** [Điền quy tắc mỗi chi nhánh có mã duy nhất, tên, địa chỉ, hotline, giờ mở/đóng cửa...]
+- **BR-ORG02:** [Điền quy tắc sức chứa tối đa của mỗi phòng tập (làm mẫu số tính tỷ lệ lấp đầy: 600 người)...]
+- **BR-ORG03:** [Điền quy tắc quản lý thiết bị máy móc gắn với từng phòng chức năng tại chi nhánh...]
+- **BR-ORG04:** [Điền quy tắc cập nhật trạng thái thiết bị (Hoạt động, Hư hỏng, Đang bảo trì định kỳ)...]
+- *[Điền thêm các quy tắc cơ cấu tổ chức khác nếu có...]*
+
+##### 2.1.4.2. Quy tắc Nhân sự, Ca trực & Điều chuyển công tác (BR-STAFF)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.4.1** (Phân cấp vai trò nhân sự), Mục **1.5.4.2** (Chính sách hoa hồng PT theo buổi dạy thực tế tại chi nhánh).
+> - **Kịch bản:** **KB4** (Toàn bộ `BR4-01` đến `BR4-06`: Mô hình lưu lịch sử công tác theo mốc thời gian SCD Type 2 để tính hoa hồng chuẩn xác - Bài toán 5).
+> - **Chức năng:** **CN09** (PT xem hoa hồng tạm tính), **CN18** (`BR-CN18-01` đến `03`: Danh sách nhân sự chi nhánh, quản lý điều chuyển công tác).
+
+- **BR-STAFF01:** [Điền quy tắc quản lý nhân sự: HLV (PT), Lễ tân, Quản lý chi nhánh, Nhân viên bán hàng, Giám đốc...]
+- **BR-STAFF02:** [Điền quy tắc một nhân viên tại một thời điểm chỉ trực thuộc một chi nhánh chính...]
+- **BR-STAFF03:** [Điền quy tắc lưu vết lịch sử điều chuyển công tác theo mốc thời gian có ngày hiệu lực...]
+- **BR-STAFF04:** [Điền quy tắc tính hoa hồng PT: xác định đúng chi nhánh tại thời điểm diễn ra buổi tập...]
+- *[Điền thêm các quy tắc nhân sự khác nếu có...]*
+
+##### 2.1.4.3. Quy tắc Giám sát Lấp đầy & Báo cáo định kỳ (BR-REP)
+> [!NOTE]
+> **Nguồn trích xuất từ file đặc tả:**
+> - **Chính sách nền:** Mục **1.5.4.1** (Phân quyền báo cáo cấp Chi nhánh vs cấp Công ty).
+> - **Kịch bản:** **KB5** (`BR5-02` đến `BR5-06`: Công thức tỷ lệ lấp đầy real-time, báo cáo doanh thu hôm nay), **KB8** (Toàn bộ `BR8-01` đến `BR8-06`: Báo cáo so sánh 12 chi nhánh & gói bán chạy 6 tháng, phân vùng dữ liệu).
+> - **Chức năng:** **CN04** (Báo cáo check-in theo giờ), **CN14** (Gói/SP bán chạy), **CN16** (Tỷ lệ phân bổ hạng hội viên).
+
+- **BR-REP01:** [Điền công thức tính tỷ lệ lấp đầy phòng tập theo thời gian thực: Khách đang tập / Sức chứa...]
+- **BR-REP02:** [Điền quy tắc báo cáo đóng ca và doanh thu chi nhánh: chạy 2 lần/ngày...]
+- **BR-REP03:** [Điền quy tắc báo cáo tổng hợp toàn chuỗi lúc 00:00 hàng ngày...]
+- **BR-REP04:** [Điền quy tắc phân vùng dữ liệu theo tháng để tối ưu hóa truy vấn báo cáo 6 tháng gần nhất...]
+- *[Điền thêm các quy tắc báo cáo khác nếu có...]*
+
+---
+
+### 2.2. Mô hình Thực thể - Mối quan hệ (Conceptual ERD)
+> [!TIP]
+> **Hướng dẫn thực hiện:**
+> - Chèn hình ảnh sơ đồ ERD mức quan niệm hoàn chỉnh (Link: `docs/bao-cao/images/erd_conceptual.png`).
+> - Thuyết minh 4 vùng thực thể tương ứng với 4 phân hệ của 4 thành viên.
+
+```
++-----------------------------------------------------------------------------------+
+|               [ CHÈN HÌNH ẢNH SƠ ĐỒ ERD MỨC QUAN NIỆM TẠI ĐÂY ]                   |
+|                       (Link ảnh: docs/bao-cao/images/erd_conceptual.png)           |
++-----------------------------------------------------------------------------------+
+```
+
+---
+
+### 2.3. Danh mục thực thể và thuộc tính theo phân hệ
+
+#### 2.3.1. Phân hệ Hội viên, Gói tập, Check-in & Spa (Huy)
+- **`HOI_VIEN`** (`MaHV` [PK], `HoTen`, `SDT`, `Email`, `CCCD`, `GioiTinh`, `NgaySinh`, `NgayDangKy`, `MaHang` [FK],...)
+- **`THE_HOI_VIEN`** (`MaThe` [PK], `MaHV` [FK], `LoaiThe`, `MaCN_Goc` [FK], `NgayKichHoat`, `NgayHetHan`, `TrangThai`, `MaQR`)
+- **`DANG_KY_GOI`** (`MaDK` [PK], `MaHV` [FK], `MaGoi` [FK], `MaHD` [FK], `NgayDangKy`, `NgayBatDau`, `NgayKetThuc`, `SoBuoiTong`, `SoBuoiConLai`)
+- **`GOI_DICH_VU`** (`MaGoi` [PK], `TenGoi`, `LoaiGoi`, `ThoiHanThang`, `SoBuoiPT`, `GiaTien`)
+- **`LICH_SU_CHECKIN`** (`MaCheckIn` [PK], `MaHV` [FK], `MaCN` [FK], `MaThietBi` [FK], `GioVao`)
+- **`LICH_HEN_SPA`** (`MaLichSpa` [PK], `MaHV` [FK], `MaKTV` [FK], `MaCN` [FK], `NgayHen`, `GioBatDau`, `GioKetThuc`, `TrangThai`)
+- **`KY_THUAT_VIEN`** (`MaKTV` [PK, FK], `ChungChi`, `TrangThai`)
+
+#### 2.3.2. Phân hệ Huấn luyện viên (PT), Lịch tập & InBody (Vỹ)
+- **`LICH_HEN_PT`** (`MaLichHen` [PK], `MaDK` [FK], `MaHV` [FK], `MaHLV` [FK], `MaCN` [FK], `NgayTap`, `KhungGioBatDau`, `KhungGioKetThuc`, `TrangThai`)
+- **`CHI_TIET_BUOI_TAP`** (`MaBuoiTap` [PK], `MaLichHen` [FK], `GioBatDauThucTe`, `GioKetThucThucTe`, `GhiChuGiaoAn`)
+- **`CHI_SO_THE_HINH`** (`MaInBody` [PK], `MaHV` [FK], `MaPT_Do` [FK], `NgayDo`, `ChieuCao`, `CanNang`, `TyLeMo_PBF`, `KhoiLuongCo_SMM`, `BMI`)
+- **`DANH_GIA_PT`** (`MaDanhGia` [PK], `MaBuoiTap` [FK], `MaHV` [FK], `MaHLV` [FK], `SoSao` [1-5], `NhanXet`, `NgayDanhGia`)
+- **`MUC_TIEU_TAP_LUYEN`** (`MaMucTieu` [PK], `MaHV` [FK], `LoaiMucTieu`, `CanNangMucTieu`, `HanHoanThanh`, `TrangThai`)
+
+#### 2.3.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)
+- **`HOA_DON`** (`MaHD` [PK], `MaHV` [FK], `MaNV` [FK], `MaCN` [FK], `NgayLap`, `TongTienGoc`, `GiamGiaVoucher`, `GiamGiaDiem`, `TongThanhToan`, `HinhThucTT`)
+- **`CHI_TIET_HOA_DON`** (`MaChiTiet` [PK], `MaHD` [FK], `LoaiItem`, `MaItemRef`, `SoLuong`, `DonGia`, `ThanhTien`)
+- **`SAN_PHAM`** (`MaSP` [PK], `TenSP`, `LoaiSP`, `DonViTinh`, `GiaBan`)
+- **`LO_HANG`** (`MaLo` [PK], `MaSP` [FK], `SoLo`, `NgaySanXuat`, `HanSuDung`, `GiaNhap`)
+- **`TON_KHO`** (`MaCN` [PK, FK], `MaLo` [PK, FK], `SoLuongTon`)
+- **`HANG_HOI_VIEN`** (`MaHang` [PK], `TenHang`, `ChiTieuToiThieu12Thang`, `HeSoTichDiem`)
+- **`TAI_KHOAN_LOYALTY`** (`MaHV` [PK, FK], `DiemHienTai`, `TongChiTieu12Thang`)
+- **`LICH_SU_TICH_DIEM`** (`MaLSTichDiem` [PK], `MaHV` [FK], `MaHD` [FK], `SoDiemBienDong`, `LoaiBienDong`, `NgayPhatSinh`)
+- **`VOUCHER`** (`MaVoucher` [PK], `CodeVoucher` [UK], `GiaTriGiam`, `GiaTriDonToiThieu`, `NgayHetHan`, `TrangThai`)
+
+#### 2.3.4. Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)
+- **`CHI_NHANH`** (`MaCN` [PK], `TenCN`, `DiaChi`, `SoDienThoai`, `DienTich`, `GioMoCua`, `GioDongCua`, `SucChuaToiDa`)
+- **`PHONG_TAP`** (`MaPhong` [PK], `MaCN` [FK], `TenPhong`, `LoaiPhong`, `Tang`)
+- **`THIET_BI`** (`MaThietBi` [PK], `MaCN` [FK], `TenThietBi`, `LoaiThietBi`, `NgayBaoTriGanNhat`, `HanBaoTriTiepTheo`, `TrangThai`)
+- **`NHAN_SU`** (`MaNV` [PK], `HoTen`, `SDT`, `Email`, `CCCD`, `MaChucVu` [FK], `MaCN_HienTai` [FK], `LuongCoBan`, `TrangThai`)
+- **`CHUC_VU`** (`MaChucVu` [PK], `TenChucVu`, `HeSoLuong`)
+- **`LICH_SU_DIEU_CHUYEN`** (`MaDieuChuyen` [PK], `MaNV` [FK], `MaCN_Cu` [FK], `MaCN_Moi` [FK], `NgayHieuLuc`, `NgayKetThuc`, `NguoiDuyet`)
+
+---
+
+### 2.4. Mối quan hệ giữa các thực thể (Relationships)
+| STT | Thực thể 1 | Động từ quan hệ | Thực thể 2 | Bản số (Card.) | Ý nghĩa nghiệp vụ thực tế | Thuộc tính quan hệ |
+| :--: | :--- | :---: | :--- | :---: | :--- | :--- |
+| 1 | `CHI_NHANH` | Có | `PHONG_TAP` | 1 - N | Mỗi chi nhánh gồm nhiều phòng chức năng chuyên biệt | - |
+| 2 | `CHI_NHANH` | Đặt | `THIET_BI` | 1 - N | Máy tập và cổng kiểm soát phân bổ tại các chi nhánh | - |
+| 3 | `CHI_NHANH` | Làm việc tại | `NHAN_SU` | 1 - N | Nhân viên thuộc biên chế làm việc của một chi nhánh | `NgayBatDauLam` |
+| 4 | `HOI_VIEN` | Sở hữu | `THE_HOI_VIEN` | 1 - N | Hội viên sở hữu mã định danh (thẻ/QR) để vào phòng tập | - |
+| 5 | `THE_HOI_VIEN`| Quét qua | `LICH_SU_CHECKIN`| 1 - N | Mỗi lần quét mã hợp lệ ghi nhận 1 bản ghi vào cổng | - |
+| 6 | `HOI_VIEN` | Mua gói | `DANG_KY_GOI` | 1 - N | Hội viên có thể đăng ký nhiều gói tập khác nhau | - |
+| 7 | `DANG_KY_GOI` | Phát sinh | `LICH_HEN_PT` | 1 - N | Gói PT 1-1 cho phép đặt các buổi học với huấn luyện viên | - |
+| 8 | `NHAN_SU` (PT)| Dạy ca | `LICH_HEN_PT` | 1 - N | Huấn luyện viên phụ trách các lịch hẹn tập cá nhân | - |
+| 9 | `HOI_VIEN` | Đo chỉ số | `CHI_SO_THE_HINH`| 1 - N | Hội viên đo chỉ số InBody định kỳ để theo dõi cơ/mỡ | - |
+| 10 | `HOI_VIEN` | Thanh toán | `HOA_DON` | 1 - N | Hội viên thanh toán tiền mua gói hoặc mua lẻ F&B | - |
+| 11 | `HOA_DON` | Gồm có | `CHI_TIET_HOA_DON`| 1 - N | Hóa đơn gồm nhiều dòng sản phẩm hoặc dịch vụ | - |
+| 12 | `SAN_PHAM` | Đóng theo | `LO_HANG` | 1 - N | Sản phẩm quản lý theo từng lô sản xuất và hạn dùng | - |
+| 13 | `CHI_NHANH` | Quản lý kho | `TON_KHO` | 1 - N | Ghi nhận số lượng tồn kho từng lô hàng tại chi nhánh | `SoLuongTon` |
+| 14 | `NHAN_SU` | Ghi nhận | `LICH_SU_DIEU_CHUYEN`| 1 - N | Lưu lịch sử công tác theo mốc thời gian để tính hoa hồng | `NgayHieuLuc` |
+
+---
+
+### 2.5. Phân tích chức năng và tần suất giao dịch (Transactions & Operations)
+
+#### 2.5.1. Tầng I: Các cấp Tác nghiệp & Giao dịch hàng ngày (OLTP)
+
+##### 2.5.1.1. Cấp Hội viên / Khách hàng (Huy)
+| Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính (Toàn chuỗi) | Mô tả phân tích nghiệp vụ |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| **KB01** | Check-in bằng mã QR tại cổng kiểm soát | `THE_HOI_VIEN` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (W) | Ghi nhanh / OLTP | **18.000 lượt/ngày** (~1.500/ngày/CN). Cao điểm 17h-20h: 3-5,4 lượt/giây | Quét QR tại cổng, kiểm tra hiệu lực gói tập và ghi nhận giờ vào; yêu cầu xác thực cực nhanh (< 50ms). |
+| **KB02** | Đặt lịch tập 1-1 với PT & Chống Overbooking | `LICH_HEN_PT` (R/W), `DANG_KY_GOI` (R), `NHAN_SU` (R) | Ghi đồng thời / Concurrency | **~1.540 lượt đặt/ngày**, tập trung cao điểm buổi tối | Kiểm tra HLV còn trống ca và hội viên còn buổi; kích hoạt cơ chế khóa để ngăn 2 người đặt trùng lịch. |
+| **KB07** | Tra cứu lịch sử tập, đánh giá PT và kiểm tra số buổi | `LICH_SU_CHECKIN` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (W) | Đọc nhiều / Read Heavy | **~7.200 - 14.400 lượt tra cứu/ngày**; ~620 lượt đánh giá/ngày | Hội viên xem lịch sử các buổi đã tập, số buổi PT còn lại trong gói và chấm điểm 1-5 sao kèm nhận xét cho HLV. |
+| **CN03** | Hội viên gia hạn gói trực tuyến | `DANG_KY_GOI` (W), `HOA_DON` (W), `TAI_KHOAN_LOYALTY` (R/W) | Giao dịch / Transaction | **~40 giao dịch/ngày** | Hội viên mua tiếp gói tập qua ứng dụng di động, thanh toán trực tuyến và tự động cộng điểm tích lũy. |
+| **CN06** | Đặt và hủy lịch hẹn Spa | `LICH_HEN_SPA` (R/W), `KY_THUAT_VIEN` (R) | Ghi / Update | **~180 - 240 lịch/ngày**; ~20-24 lượt hủy/ngày | Đặt giường và chọn KTV Spa; ràng buộc 1 KTV chỉ nhận tối đa 1 khách/ca; cho phép hủy trước tối thiểu 2 giờ. |
+| **CN12** | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | `TAI_KHOAN_LOYALTY` (R), `LICH_SU_TICH_DIEM` (R), `HANG_HOI_VIEN` (R) | Đọc / Read | **~7.200 lượt/ngày** (khoảng 20% hội viên mở app) | Hiển thị hạng thẻ hiện tại (Silver/Gold/Platinum), tổng chi tiêu trong 12 tháng qua và số điểm có thể đổi. |
+| **CN13** | Hội viên đổi điểm lấy voucher ưu đãi | `TAI_KHOAN_LOYALTY` (W), `VOUCHER` (W) | Giao dịch / Transaction | **~40 lượt đổi/ngày** | Trừ điểm Loyalty tích lũy của hội viên và sinh mã Voucher giảm giá áp dụng cho lần thanh toán tiếp theo. |
+
+##### 2.5.1.2. Cấp Huấn luyện viên PT & Kỹ thuật viên Spa (Vỹ)
+| Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| **KB06** | HLV xem lịch dạy & Cập nhật chỉ số InBody | `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (W), `CHI_SO_THE_HINH` (W) | Đọc & Ghi / OLTP | Tra cứu: **~1.150 lượt/ngày**; Nhập InBody: **~617 lượt/ngày** | HLV tra cứu danh sách học viên trong ngày, bấm xác nhận hoàn thành ca dạy và nhập kết quả đo chỉ số cơ/mỡ. |
+| **CN09** | PT xem hiệu suất cá nhân và hoa hồng tạm tính | `CHI_TIET_BUOI_TAP` (R), `LICH_SU_DIEU_CHUYEN` (R), `NHAN_SU` (R) | Đọc tổng hợp / Aggregation | **~55 lượt/ngày** (mỗi PT xem ~1 lần/tuần) | Thống kê số buổi đã dạy trong tháng tại từng chi nhánh và tính hoa hồng tạm tính dựa trên chính sách chiết khấu. |
+| **CN10** | PT xem danh sách học viên phụ trách & số buổi còn lại | `DANG_KY_GOI` (R), `HOI_VIEN` (R), `LICH_HEN_PT` (R) | Đọc / Read | **~770 lượt/ngày** (mỗi PT xem ~2 lần/ngày) | HLV theo dõi tiến độ của từng học viên được phân công, phát hiện học viên sắp hết hạn gói để nhắc nhở. |
+
+##### 2.5.1.3. Cấp Nghiệp vụ tại quầy: Lễ tân & Bán lẻ (Quyên)
+| Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| **KB03** | Bán gói tập, áp dụng Voucher và nâng hạng Loyalty | `HOA_DON` (W), `DANG_KY_GOI` (W), `TAI_KHOAN_LOYALTY` (W), `VOUCHER` (W) | Giao dịch / Transaction | **~150 - 200 hóa đơn/ngày** toàn hệ thống | Lập hóa đơn tại quầy, trừ mã voucher, tự động tính điểm tích lũy và cập nhật hạng mà không làm đơ máy in. |
+| **CN01** | Đăng ký hội viên mới và cấp thẻ, mã QR | `HOI_VIEN` (W), `THE_HOI_VIEN` (W) | Ghi / Insert | **~50 hội viên mới/ngày** (~4 HV/ngày/CN) | Tiếp nhận hồ sơ khách mới, nhập CCCD, chụp ảnh, sinh mã QR duy nhất và gắn chi nhánh đăng ký ban đầu. |
+| **CN02** | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `DANG_KY_GOI` (W) | Giao dịch / Transaction | **~180 - 240 vé Spa lẻ/ngày**; ~110-150 gói tập/ngày | Xử lý thanh toán các gói tập trực tiếp tại quầy hoặc xuất vé lẻ dịch vụ Spa/xông hơi. |
+| **CN07** | Lễ tân tra cứu nhanh tình trạng gói tại quầy | `THE_HOI_VIEN` (R), `DANG_KY_GOI` (R) | Đọc tức thời / Index Seek | **~300 lượt/ngày** (~25 lượt/ngày/CN) | Hỗ trợ tìm kiếm theo SĐT hoặc CCCD khi khách quên mang điện thoại/thẻ để kiểm tra quyền vào cửa. |
+| **CN11** | Lập hóa đơn bán lẻ sản phẩm và tra cứu tồn kho | `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `TON_KHO` (R/W) | Giao dịch / Transaction | Tra tồn kho: **~1.000 lượt/ngày**; Bán lẻ: **~600 - 750 HĐ/ngày** | Quét mã vạch bán nước suối, Whey protein, găng tay tại quầy POS; tự động trừ số lượng tồn kho của chi nhánh. |
+
+---
+
+#### 2.5.2. Tầng II: Các cấp Quản lý & Thống kê - Báo cáo
+
+##### 2.5.2.1. Cấp Chi nhánh (Quản lý Chi nhánh)
+| Mã | Tên chức năng / Báo cáo thống kê | Nguồn yêu cầu Đề bài PDF | Bảng dữ liệu tác động | Tần suất ước tính | Mô tả nghiệp vụ báo cáo |
+| :---: | :--- | :---: | :--- | :---: | :--- |
+| **KB05** | Giám sát tỷ lệ lấp đầy & Doanh thu chi nhánh hôm nay | *Vấn đề 3 PDF* | `LICH_SU_CHECKIN` (R), `HOA_DON` (R) | **40 - 60 lượt/ngày** (Ad-hoc real-time) | Đếm số khách check-in chưa check-out trên sức chứa 600 người và tổng tiền thực thu từ đầu ca đến giờ. |
+| **CN04** | Danh sách hội viên check-in trong ngày theo khung giờ | **Ý 2 Cấp CN** | `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R) | **24 lượt/ngày** (Đóng ca sáng/tối) | Biểu đồ cột phân bố lượng khách theo các khung giờ (sáng, trưa, cao điểm chiều tối) tại chi nhánh. |
+| **CN14** | Thống kê gói tập / sản phẩm bán chạy nhất chi nhánh | **Ý 3 Cấp CN** | `CHI_TIET_HOA_DON` (R), `SAN_PHAM` (R), `GOI_DICH_VU` (R) | Định kỳ cuối tuần / cuối tháng | Bảng xếp hạng Top 5 gói tập và Top 10 sản phẩm F&B có doanh thu và sản lượng bán cao nhất cơ sở. |
+| **CN15** | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện | **Ý 4 Cấp CN** | `TON_KHO` (R), `SAN_PHAM` (R), `LO_HANG` (R) | Hàng ngày / Đầu ca sáng | Báo cáo chi tiết số lượng tồn theo lô, hạn sử dụng; tự động lọc ra các sản phẩm sắp hết hạn (< 30 ngày). |
+| **CN17** | Nhập kho và điều chỉnh tồn kho chi nhánh | *Phân hệ Kho* | `PHIEU_NHAP` (W), `TON_KHO` (W), `LO_HANG` (W) | **12 phiếu/ngày** (1 phiếu/ngày/CN) | Tiếp nhận lô hàng mới từ nhà cung cấp hoặc điều chỉnh số lượng sau các đợt kiểm kê định kỳ. |
+| **CN08** | Quản lý xem hiệu suất làm việc của HLV | **Ý 6 Cấp CN** | `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R) | 1 - 2 lần/tuần | Đánh giá tổng số buổi dạy hoàn thành và điểm số hài lòng trung bình (1-5 sao) của từng HLV trong cơ sở. |
+| **CN05** | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | **Ý 7 Cấp CN** | `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R) | Hàng tuần / Đầu tháng | Lọc danh sách hội viên còn hạn dưới 7 ngày hoặc không đi tập > 14 ngày để bộ phận CSKH gọi điện chăm sóc. |
+| **KB04** | Quản lý điều chuyển nhân sự và lịch sử công tác | *Vấn đề 5 PDF* | `LICH_SU_DIEU_CHUYEN` (W), `NHAN_SU` (W) | **4 - 8 lượt/tháng** toàn chuỗi | Tạo quyết định điều chuyển PT/nhân viên từ chi nhánh này sang chi nhánh khác, ghi nhận mốc thời gian hiệu lực. |
+| **CN18** | Danh sách nhân sự chi nhánh và ca làm việc | *Phân hệ Nhân sự* | `NHAN_SU` (R), `CHUC_VU` (R) | Khi có biến động nhân sự | Quản lý danh sách HLV, kỹ thuật viên, lễ tân đang biên chế tại chi nhánh và xếp lịch trực ca. |
+| **CN19** | Danh sách thiết bị phòng tập và tình trạng bảo trì | *Phân hệ Thiết bị* | `THIET_BI` (R/W), `PHONG_TAP` (R) | Định kỳ hàng tháng | Theo dõi danh mục máy chạy bộ, giàn tạ; cập nhật trạng thái hư hỏng và lịch bảo dưỡng kỹ thuật. |
+
+##### 2.5.2.2. Cấp Công ty / Ban Giám đốc (Ban Giám đốc)
+| Mã | Tên chức năng / Báo cáo phân tích toàn chuỗi | Nguồn yêu cầu Đề bài PDF | Bảng dữ liệu tác động | Tần suất ước tính | Mô tả nghiệp vụ báo cáo |
+| :---: | :--- | :---: | :--- | :---: | :--- |
+| **KB08** | Báo cáo so sánh doanh thu 12 chi nhánh & gói cao nhất 6 tháng | **Ý 1 & 2 Cấp Cty** | `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `CHI_NHANH` (R) | **5 - 10 lượt đầu tháng**; 1 lượt/ngày lúc 00:00 | Truy vấn nặng quét dữ liệu 6 tháng (~200.000 HĐ) để so sánh tăng trưởng doanh thu 12 cơ sở và tìm gói sinh lời nhất. |
+| **CN16** | Thống kê tỷ lệ phân bổ hạng hội viên toàn chuỗi | **Ý 3 Cấp Cty** | `HOI_VIEN` (R), `HANG_HOI_VIEN` (R) | Đầu mỗi tháng | Biểu đồ tròn tỷ lệ phần trăm hội viên hạng Silver, Gold, Platinum trên tổng số 36.000 khách hàng toàn hệ thống. |
+| **SYS01**| Quản lý nhân sự toàn hệ thống & Chốt hoa hồng tháng | **Ý 4 Cấp Cty** | `NHAN_SU` (R), `CHI_TIET_BUOI_TAP` (R), `LICH_SU_DIEU_CHUYEN` (R) | Ngày 01 hàng tháng | Tổng hợp khối lượng buổi dạy của 384 PT trên 12 chi nhánh, đối chiếu lịch sử điều chuyển để chốt bảng lương và hoa hồng. |
+| **SYS02**| Giám sát tỷ lệ lấp đầy toàn hệ thống 12 chi nhánh | *Điều hành chuỗi* | `LICH_SU_CHECKIN` (R), `CHI_NHANH` (R) | Real-time (mỗi 10 phút) | Dashboard hiển thị mức độ quá tải/trống của 12 phòng tập trên bản đồ số để điều phối voucher kích cầu. |
+
+---
+
+## 3. Thiết kế mức Logic
+
+### 3.1. Lược đồ quan hệ (Relational Schema)
+> [!TIP]
+> Chuyển đổi từ mô hình ERD ở Mục 2 sang lược đồ quan hệ chuẩn. Ký hiệu rõ khóa chính (gạch chân / PK) và khóa ngoại (`*` / FK).
+
+```text
+-- [Điền danh sách các quan hệ dạng văn bản chuẩn tại đây]
+```
+
+### 3.2. Phụ thuộc hàm & Đánh giá dạng chuẩn (Normalization)
+- **3.2.1. Xác định tập Phụ thuộc hàm (FDs):** [Trình bày FDs cho các bảng chính...]
+- **3.2.2. Đánh giá dạng chuẩn:** [Chứng minh thỏa mãn 1NF, 2NF, 3NF, BCNF...]
+
+---
+
+## 4. Thiết kế cơ sở dữ liệu
+
+### 4.1. Bảng từ điển dữ liệu (Data Dictionary / Schema Tables)
+[Cấu trúc bảng SQL Server: Tên cột, Kiểu dữ liệu, Null, Khóa, Ràng buộc, Diễn giải...]
+
+### 4.2. Danh mục các thuộc tính suy diễn (Derived Attributes)
+| STT | Thuộc tính suy diễn | Thuộc về thực thể | Kiểu dữ liệu | Công thức / Thuật toán tính toán | Cơ chế duy trì & Cập nhật dữ liệu |
+| :--: | :--- | :--- | :--- | :--- | :--- |
+| 1 | `[TenThuocTinh1]` | `[TenBang]` | `[KieuDuLieu]` | [Công thức tính toán...] | [Trigger / Computed Column / Stored Proc] |
+| ... | ... | ... | ... | ... | ... |
+
+---
+
+## 5. Thiết kế biểu diễn vật lý (Tối ưu hóa và Thực nghiệm)
+
+### 5.0. Môi trường thực nghiệm và Kích thước dữ liệu giả lập
+- **Hệ quản trị CSDL:** Microsoft SQL Server 2022
+- **Cấu hình máy thử nghiệm:** [CPU, RAM, NVMe SSD]
+- **Công cụ đo lường:** `SET STATISTICS IO, TIME ON`, Graphical Execution Plan, Profiler.
+
+---
+
+### 5.1. Phân hệ Hội viên & Khách hàng *(Thực hiện: Huy)*
+
+#### 5.1.1. Kịch bản KB1: Check-in bằng mã QR giờ cao điểm
+##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
+> [!NOTE]
+> Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB1** trong file đặc tả.
+
+| Chỉ số đo lường | Công thức tính toán | Giá trị |
+| :--- | :--- | :---: |
+| Số lượt check-in mỗi ngày (toàn hệ thống) | $36.000\text{ hội viên} \times 3,5\text{ buổi/tuần} / 7$ | **18.000** lượt/ngày |
+| Số lượt check-in mỗi ngày (mỗi chi nhánh) | $18.000 / 12\text{ chi nhánh}$ | **1.500** lượt/ngày |
+| Số lượt trong khung cao điểm 17h - 20h | $18.000 \times 65\%$ | **11.700** lượt (3 giờ) |
+| Số lượt mỗi giờ trong khung cao điểm | $11.700 / 3\text{ giờ}$ | **3.900** lượt/giờ |
+| Số lượt mỗi giờ cao điểm tại 1 chi nhánh | $3.900 / 12\text{ chi nhánh}$ | **325** lượt/giờ |
+| Số lượt mỗi giây (trung bình cao điểm) | $11.700 / 10.800\text{ giây}$ | **~1,08** lượt/giây |
+| Số lượt mỗi giây (đỉnh dồn - Burst load) | $1,08 \times \text{hệ số đỉnh (3 - 5)}$ | **3 đến 5,4** lượt/giây |
+
+- **Câu truy vấn SQL ban đầu:**
+```sql
+-- [Điền câu truy vấn SQL ban đầu]
+```
+##### b) Phân tích Execution Plan & Xác định điểm nghẽn
+##### c) Đề xuất giải pháp tối ưu (Covering Index, Partitioning log)
+##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+---
+
+#### 5.1.2. Kịch bản KB2: Hội viên đặt lịch tập 1-1 với PT & Xử lý Overbooking
+##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
+> [!NOTE]
+> Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB2** trong file đặc tả.
+
+| Chỉ số đo lường | Công thức tính toán | Giá trị |
+| :--- | :--- | :---: |
+| Tổng số ca PT toàn hệ thống mỗi ngày | $4.320\text{ HV có PT} \times 2,5\text{ buổi/tuần} / 7$ | **~1.540** ca/ngày |
+| Số ca PT mỗi chi nhánh mỗi ngày | $1.540 / 12\text{ chi nhánh}$ | **~128** ca/ngày |
+| Số lượt hủy lịch hẹn PT mỗi ngày | $1.540 \times 10\%$ | **~150** lượt/ngày |
+
+- **Câu truy vấn SQL ban đầu:**
+```sql
+-- [Điền mã SQL]
+```
+##### b) Phân tích Execution Plan & Xác định điểm nghẽn (Concurrency conflict)
+##### c) Đề xuất giải pháp tối ưu (Filtered Unique Index, Transaction Isolation)
+##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+---
+
+#### 5.1.3. Kịch bản KB7: Tra cứu lịch sử tập luyện và Đánh giá huấn luyện viên
+##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
+> [!NOTE]
+> Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB7** trong file đặc tả.
+
+| Chỉ số đo lường | Công thức tính toán | Giá trị |
+| :--- | :--- | :---: |
+| Số lượt hội viên tra cứu lịch sử mỗi ngày | $7.200\text{ hội viên mở app} \times (1 - 2)\text{ lượt}$ | **7.200 - 14.400** lượt/ngày |
+| Số lượt đánh giá PT sau buổi tập mỗi ngày | $1.540\text{ ca hoàn thành} \times 40\%$ | **~620** đánh giá/ngày |
+
+- **Câu truy vấn SQL ban đầu:**
+```sql
+-- [Điền mã SQL]
+```
+##### b) Phân tích Execution Plan & Xác định điểm nghẽn
+##### c) Đề xuất giải pháp tối ưu
+##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+---
+
+### 5.2. Phân hệ Huấn luyện viên & Vận hành phòng tập *(Thực hiện: Vỹ)*
+
+#### 5.2.1. Kịch bản KB6: Huấn luyện viên xem lịch dạy trong ngày và Cập nhật chỉ số InBody
+##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
+> [!NOTE]
+> Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB6** trong file đặc tả.
+
+| Chỉ số đo lường | Công thức tính toán | Giá trị |
+| :--- | :--- | :---: |
+| Số lượt PT xem lịch dạy trên app | $384\text{ PT} \times 3\text{ lượt/ngày}$ | **~1.150** lượt/ngày |
+| Số lượt xác nhận hoàn thành buổi tập | Bằng tổng số ca PT thành công | **~1.540** lượt/ngày |
+| Số lượt đo và nhập InBody mỗi ngày | $4.320\text{ HV} / 7\text{ ngày}$ | **~617** lượt/ngày |
+
+- **Câu truy vấn SQL ban đầu:**
+```sql
+-- [Điền mã SQL]
+```
+##### b) Phân tích Execution Plan & Xác định điểm nghẽn
+##### c) Đề xuất giải pháp tối ưu
+##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+---
+
+#### 5.2.2. Kịch bản KB4: Điều chuyển nhân sự/PT giữa các chi nhánh và Tính toán hoa hồng
+##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
+> [!NOTE]
+> Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB4** trong file đặc tả.
+
+| Chỉ số đo lường | Công thức tính toán | Giá trị |
+| :--- | :--- | :---: |
+| Số lượt điều chuyển PT giữa các chi nhánh | $384\text{ PT} \times (1\% - 2\%)$ | **4 - 8** lượt/tháng |
+| Số ca dạy cần đối chiếu tính hoa hồng cuối tháng | $1.540\text{ ca/ngày} \times 30\text{ ngày}$ | **~46.200** ca/tháng |
+
+- **Câu truy vấn SQL ban đầu:**
+```sql
+-- [Điền mã SQL]
+```
+##### b) Phân tích Execution Plan & Xác định điểm nghẽn
+##### c) Đề xuất giải pháp tối ưu (SCD Type 2, Stored Procedure Transaction)
+##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+---
+
+### 5.3. Phân hệ Lễ tân & Bán lẻ *(Thực hiện: Quyên)*
+
+#### 5.3.1. Kịch bản KB3: Thanh toán gói tập, Áp dụng Voucher và Nâng hạng Loyalty
+##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
+> [!NOTE]
+> Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB3** trong file đặc tả.
+
+| Chỉ số đo lường | Công thức tính toán | Giá trị |
+| :--- | :--- | :---: |
+| Tổng số hóa đơn phát sinh mỗi ngày | HĐ gói + HĐ PT + HĐ bán lẻ + HĐ Spa | **980 - 1.240** (TB: 1.100) HĐ/ngày |
+| Số hóa đơn giờ cao điểm 17h - 20h | $1.100 \times 65\%$ | **~715** HĐ (3 giờ) |
+| Tần suất hóa đơn giờ cao điểm | $715 / 10.800\text{ giây}$ | **~0,07** HĐ/giây |
+| Số lần kích hoạt xét duyệt điểm và hạng | Mỗi hóa đơn có hội viên kích hoạt 1 lần | **~990 - 1.045** lần/ngày |
+
+- **Câu truy vấn SQL ban đầu:**
+```sql
+-- [Điền mã SQL]
+```
+##### b) Phân tích Execution Plan & Xác định điểm nghẽn (Nghẽn do tính lại 12 tháng)
+##### c) Đề xuất giải pháp tối ưu (Redesign Model lưu điểm, Asynchronous/Trigger)
+##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+---
+
+### 5.4. Phân hệ Quản lý Chi nhánh & Ban Giám đốc *(Thực hiện: Mỹ)*
+
+#### 5.4.1. Kịch bản KB5: Giám sát tỷ lệ lấp đầy phòng tập và Doanh thu theo thời gian thực
+##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
+> [!NOTE]
+> Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB5** trong file đặc tả.
+
+| Chỉ số đo lường | Công thức tính toán | Giá trị |
+| :--- | :--- | :---: |
+| Báo cáo đóng ca và doanh thu chi nhánh | 2 lần/ngày $\times$ 12 chi nhánh | **24** lượt/ngày |
+| Báo cáo tức thời (Ad-hoc) từ cấp quản lý | Theo dõi doanh thu & occupancy real-time | **40 - 60** lượt/ngày toàn chuỗi |
+| Số dòng log check-in cần quét mỗi tháng | $18.000\text{ lượt/ngày} \times 30\text{ ngày}$ | **~540.000** dòng/tháng |
+| Tỷ lệ lấp đầy cao điểm tại 1 chi nhánh | $325\text{ khách/giờ} \times 1,5\text{h} / 600\text{ chỗ}$ | **~80%** sức chứa |
+
+- **Câu truy vấn SQL ban đầu:**
+```sql
+-- [Điền mã SQL]
+```
+##### b) Phân tích Execution Plan & Xác định điểm nghẽn
+##### c) Đề xuất giải pháp tối ưu (Filtered Index khách chưa ra, View tổng hợp)
+##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+---
+
+#### 5.4.2. Kịch bản KB8: Báo cáo phân tích so sánh hiệu quả kinh doanh 12 chi nhánh qua 6 tháng
+##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
+> [!NOTE]
+> Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB8** trong file đặc tả.
+
+| Chỉ số đo lường | Công thức tính toán | Giá trị |
+| :--- | :--- | :---: |
+| Báo cáo tổng hợp vận hành toàn chuỗi | Chạy tự động hàng ngày lúc 00:00 | **1** lượt/ngày |
+| Báo cáo tài chính, KPI và hoa hồng đầu tháng | Chạy ngày đầu tiên của tháng | **5 - 10** báo cáo nặng |
+| Số dòng hóa đơn cần quét trong 6 tháng | $1.100\text{ HĐ/ngày} \times 180\text{ ngày}$ | **~198.000** hóa đơn |
+
+- **Câu truy vấn SQL ban đầu:**
+```sql
+-- [Điền mã SQL]
+```
+##### b) Phân tích Execution Plan & Xác định điểm nghẽn (Table Scan bảng hóa đơn lớn)
+##### c) Đề xuất giải pháp tối ưu (Table Partitioning theo tháng, Columnstore Index)
+##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+---
+
+## 6. Thiết kế Website
+
+### 6.1. Phân hệ Khách hàng / Hội viên (Portal / Mobile Web)
+- [Mô tả các màn hình chức năng dành cho Hội viên: Thẻ QR, Đặt lịch PT, Theo dõi InBody, Voucher...]
+- *(Chèn hình ảnh giao diện tại đây)*
+
+### 6.2. Phân hệ Nhân viên & Huấn luyện viên
+- [Mô tả các màn hình: Quét QR check-in của lễ tân, POS bán hàng, Portal HLV xem lịch & nhập InBody...]
+- *(Chèn hình ảnh giao diện tại đây)*
+
+### 6.3. Phân hệ Quản lý & Ban Giám đốc (Admin Dashboard)
+- [Mô tả các màn hình: Dashboard occupancy trực tiếp, Biểu đồ doanh thu 12 CN, Quản lý nhân sự...]
+- *(Chèn hình ảnh giao diện tại đây)*
+
+### 6.4. Kiến trúc hệ thống và Hướng dẫn triển khai
+- **Kiến trúc công nghệ sử dụng:** [Frontend, Backend API, Database SQL Server]
+- **Hướng dẫn cài đặt và chạy thử nghiệm:**
+  1. [Bước 1: Chạy script tạo CSDL và nạp dữ liệu...]
+  2. [Bước 2: Cấu hình connection string...]
+  3. [Bước 3: Khởi động Backend API...]
+  4. [Bước 4: Khởi động giao diện Website...]
+
+---
+
+# KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+
+### 1. Kết quả đạt được
+- [Tóm tắt kết quả chính của đồ án...]
+
+### 2. Hạn chế và Hướng phát triển trong tương lai
+- [Nêu các điểm hạn chế và hướng phát triển...]
+
+---
+*Báo cáo được hoàn thành bởi Nhóm sinh viên - Môn học Cơ sở dữ liệu Nâng cao.*
