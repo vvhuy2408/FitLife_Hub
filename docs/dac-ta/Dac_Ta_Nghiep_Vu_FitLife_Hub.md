@@ -45,8 +45,6 @@
 
 ## 1\. Tổng quan
 
-*Tác giả: Huy | Người review: Vỹ, Quyên, Mỹ*
-
 ### 1.1 Phạm vi và các quyết định
 
 * Hệ thống quản lý chuỗi phòng tập FitLife Hub: 12 chi nhánh, đa dịch vụ (Gym, Yoga, GroupX, PT 1-1, Spa/Sauna, sản phẩm phụ trợ).  
@@ -211,7 +209,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 ### 1.5 Mô tả quy trình và chính sách nền theo phân hệ
 
-*Tác giả: Huy, Vỹ, Quyên, Mỹ (mỗi người viết phần của mình) | Người review: theo cặp cố định*
+*Tác giả: Huy, Vỹ, Quyên, Mỹ | Người review: theo cặp cố định*
 
 #### 1.5.1.1 Danh mục dịch vụ và loại gói
 
@@ -242,6 +240,10 @@ Nhóm 6. Báo cáo của Ban quản lý
   * Vé Spa lẻ bán theo lượt, chỉ bán nội bộ hệ thống (là hội viên).
   * Một hội viên có thể có nhiều đăng ký gói tại cùng thời điểm.
   * Hệ thống không hỗ trợ trừ tiền định kỳ tự động. Muốn kéo dài thời hạn, hội viên gia hạn thủ công tại quầy hoặc trực tuyến.
+  * **Định nghĩa ThanhTien:** ThanhTien = TongTien - GiamGia (số tiền hội viên thực trả sau khi áp dụng voucher). Điểm Loyalty tích lũy tính trên ThanhTien: SoDiem = FLOOR(ThanhTien / 1.000).
+  * **Quy tắc ngày bắt đầu khi gia hạn gói (áp dụng cho cả gia hạn tại quầy CN02 và gia hạn trực tuyến CN03):**
+    * Gói Trọn gói: Nếu gói cũ còn hiệu lực tại thời điểm gia hạn, NgayBatDau của đăng ký mới = NgayHetHan của gói cũ + 1 ngày; nếu gói cũ đã hết hạn, NgayBatDau = ngày thanh toán thành công. NgayHetHan của đăng ký mới = NgayBatDau + số tháng của gói (1, 3, 6 hoặc 12 tháng).
+    * Gói PT 1-1: Không có NgayHetHan (NULL); gói hết hiệu lực khi SoBuoiPTConLai = 0.
  
 * **Thực thể liên quan:** GOI\_DICH\_VU, DANG\_KY\_GOI
 
@@ -284,17 +286,18 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 * **Thực thể liên quan:** KY\_THUAT\_VIEN, NHAN\_SU
 
-#### 1.5.2.1 \[Vỹ\] Quản lý thông tin HLV
+#### 1.5.2.1 Quản lý thông tin HLV
 
 * **Mô tả:** Quản lý hồ sơ huấn luyện viên/PT gồm chuyên môn, chứng chỉ nghề nghiệp, trạng thái làm việc và chi nhánh công tác hiện tại. Huấn luyện viên là một loại nhân sự, kế thừa thông tin cá nhân, chức vụ và lịch sử điều chuyển từ hồ sơ nhân sự.
 * **Quy tắc / chính sách:**
   * Một huấn luyện viên phải có hồ sơ nhân sự hợp lệ và được phân công vai trò PT/HLV.
   * Một huấn luyện viên có thể có nhiều chuyên môn và chứng chỉ; chứng chỉ được dùng để phân công ca dạy phải còn hiệu lực.
-  * Chi nhánh làm việc hiện tại của huấn luyện viên được xác định theo lịch sử công tác hoặc điều chuyển.
+  * Chi nhánh làm việc hiện tại của huấn luyện viên được xác định theo lịch sử công tác hoặc điều chuyển (bản ghi `LICH_SU_DIEU_CHUYEN` có `NgayKetThuc IS NULL`).
   * Khi tính hiệu suất hoặc hoa hồng, phải xác định chi nhánh nơi huấn luyện viên công tác tại thời điểm diễn ra buổi tập.
+  * **[Denormalized - tùy chọn]** Nếu nhóm quyết định lưu thêm `MaCNHienTai` vào `HUAN_LUYEN_VIEN` để tối ưu truy vấn, đây là cột phi chuẩn hóa có kiểm soát: phải được stored procedure điều chuyển (sp_DieuChuyenNhanSu) cập nhật đồng thời mỗi khi ghi bản ghi mới vào `LICH_SU_DIEU_CHUYEN`. Ghi nhận vào nhật ký phi chuẩn hóa.
 * **Thực thể liên quan:** HUAN\_LUYEN\_VIEN, CHUYEN\_MON, NHAN\_SU
 
-#### 1.5.2.2 \[Vỹ\] Quy định đặt, hủy lịch PT và khung giờ ca
+#### 1.5.2.2 Quy định đặt, hủy lịch PT và khung giờ ca
 
 * **Mô tả:** Lịch PT 1-1 sử dụng các khung giờ ca cố định, mỗi ca kéo dài 60 phút. Các khung giờ này được dùng thống nhất khi đặt lịch, hủy lịch, xác nhận hoàn thành buổi tập và kiểm tra trùng lịch. Khi hội viên đặt hoặc hủy lịch, hệ thống kiểm tra số buổi PT còn lại trong gói và trạng thái lịch hẹn.
 * **Quy tắc / chính sách:**
@@ -305,7 +308,7 @@ Nhóm 6. Báo cáo của Ban quản lý
   * Hội viên chỉ được hủy lịch trước giờ bắt đầu ca tối thiểu 2 giờ. Yêu cầu hủy trễ bị từ chối hoặc chuyển sang quy trình xử lý thủ công.
 * **Thực thể liên quan:** CA\_DAY, LICH\_HEN\_PT, DANG\_KY\_GOI
 
-#### 1.5.3.1 \[Quyên\] Quản lý kho hàng bán lẻ theo chi nhánh
+#### 1.5.3.1 Quản lý kho hàng bán lẻ theo chi nhánh
 
 * **Mô tả:** Mỗi chi nhánh có một quầy bán lẻ thực phẩm bổ sung và phụ kiện tập luyện (whey protein, nước khoáng, thanh năng lượng, bình nước, thảm yoga). Danh mục sản phẩm dùng chung toàn chuỗi: mỗi sản phẩm có mã SP, tên, một danh mục (DANH\_MUC\_SP) và giá bán. Số lượng tồn kho được quản lý riêng cho từng chi nhánh, theo từng cặp (chi nhánh, sản phẩm). Hàng về chi nhánh được ghi bằng phiếu kho loại Nhập, nhân viên bán hàng lập phiếu kho loại Điều chỉnh phải có ghi lý do. 
 * **Quy tắc / chính sách:**  
@@ -316,7 +319,7 @@ Nhóm 6. Báo cáo của Ban quản lý
   * **Điều chỉnh tồn:** Phiếu kho loại Điều chỉnh có thể tăng hoặc giảm tồn, bắt buộc ghi lý do (ví dụ kiểm kê lệch, hàng hỏng) và không làm tồn âm. Mỗi phiếu thuộc một chi nhánh và do đúng một nhân viên của chi nhánh đó lập.
 * **Thực thể liên quan:** SAN\_PHAM, DANH\_MUC\_SP, TON\_KHO; PHIEU\_KHO, CHI\_TIET\_PHIEU\_KHO, NHAN\_SU, CHI\_NHANH.
 
-#### 1.5.3.2 \[Quyên\] Quy trình xuất hóa đơn và phương thức thanh toán
+#### 1.5.3.2 Quy trình xuất hóa đơn và phương thức thanh toán
 
 * **Mô tả:** Hóa đơn ghi mã hóa đơn, ngày lập, nhân viên lập, chi nhánh, hội viên (nếu có), các dòng chi tiết (gói hoặc sản phẩm, số lượng, đơn giá), tổng tiền, voucher và phương thức thanh toán (tiền mặt, thẻ, VNPay). Lễ tân lập hóa đơn có liên quan đến gói hoặc vé Spa lẻ, nhân viên bán hàng lập hóa đơn bán lẻ chỉ bao gồm sản phẩm. Khi hội viên gia hạn gói trên ứng dụng, hóa đơn được hệ thống tự động lập sau khi thanh toán trực tuyến thành công. Hóa đơn có hội viên kích hoạt việc cập nhật điểm và hạng Loyalty.  
 * **Quy tắc / chính sách:**  
@@ -327,7 +330,7 @@ Nhóm 6. Báo cáo của Ban quản lý
   * **Phương thức thanh toán:** Các phương thức thanh toán hợp lệ là: tiền mặt, thẻ, VNPay. Hóa đơn chỉ được lập khi thanh toán thành công. Thanh toán trực tuyến chỉ dùng thẻ hoặc VNPay.  
 * **Thực thể liên quan:** HOA\_DON, CHI\_TIET\_HOA\_DON, HOI\_VIEN, NHAN\_SU, CHI\_NHANH, DOI\_VOUCHER.
 
-#### 1.5.3.3 \[Quyên\] Chính sách Loyalty và quy tắc xét hạng
+#### 1.5.3.3 Chính sách Loyalty và quy tắc xét hạng
 
 * **Mô tả:** Mỗi hội viên có một tài khoản Loyalty lưu điểm hiện tại, tổng chi tiêu 12 tháng và hạng hiện tại. Mỗi lần cộng/trừ điểm và mỗi lần đổi hạng đều có lịch sử. 1 điểm tương ứng 1.000 VNĐ. Hạng Silver, Gold, Platinum xét theo tổng chi tiêu 12 tháng gần nhất tính cuộn theo thời gian (không theo năm dương lịch). Điểm tích lũy dùng để đổi voucher ưu đãi.   
 * **Quy tắc / chính sách:**  
@@ -339,7 +342,7 @@ Nhóm 6. Báo cáo của Ban quản lý
   * **Đổi voucher:** Hội viên chỉ đổi khi điểm hiện tại đủ số điểm của ưu đãi. Đổi thành công thì trừ điểm, tạo một voucher có hạn sử dụng và ghi lịch sử. Mỗi voucher chỉ dùng một lần, cho một hóa đơn của chính hội viên đã đổi, trước hạn sử dụng.
 * **Thực thể liên quan:** TAI\_KHOAN\_LOYALTY, HANG\_HOI\_VIEN, LICH\_SU\_TICH\_DIEM, LICH\_SU\_THAY\_DOI\_HANG, UU\_DAI\_VOUCHER, DOI\_VOUCHER, HOA\_DON, HOI\_VIEN.
 
-#### 1.5.4.1 \[Mỹ\] Cơ cấu 12 chi nhánh và phân quyền nhân sự
+#### 1.5.4.1 Cơ cấu 12 chi nhánh và phân quyền nhân sự
 
 * **Mô tả:** Quản lý thông tin định danh và thông số vận hành của 12 chi nhánh thuộc chuỗi FitLife Hub (bao gồm mã chi nhánh, tên chi nhánh, địa chỉ, điện thoại, giờ mở và đóng cửa, sức chứa tối đa thiết kế khoảng 600 người/chi nhánh theo Bảng giả định chung, danh mục dịch vụ và tiện ích có tại chi nhánh). Quy định cơ chế phân quyền và phạm vi truy cập dữ liệu chi tiết cho 6 vai trò nhân sự gồm lễ tân, nhân viên bán hàng, kỹ thuật viên Spa, huấn luyện viên cá nhân (PT), quản lý chi nhánh và ban giám đốc.
 * **Quy tắc / chính sách:** 
@@ -356,7 +359,7 @@ Nhóm 6. Báo cáo của Ban quản lý
   - **Quy tắc công tác và điều chuyển:** Mỗi nhân sự (NHAN\_SU) thuộc về một chức vụ chính (CHUC\_VU). Việc thay đổi địa điểm công tác giữa các chi nhánh phải được ghi nhận vào bảng lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) theo khoảng thời gian [NgayBatDau, NgayKetThuc] để tính toán hoa hồng chuẩn xác.
 * **Thực thể liên quan:** CHI\_NHANH, DICH\_VU\_CHI\_NHANH, NHAN\_SU, CHUC\_VU, LICH\_SU\_DIEU\_CHUYEN, KY\_THUAT\_VIEN, HUAN\_LUYEN\_VIEN, THIET\_BI.
 
-#### 1.5.4.2 \[Mỹ\] Chính sách hoa hồng PT
+#### 1.5.4.2 Chính sách hoa hồng PT
 
 * **Mô tả:** Quy định đơn giá cố định (VNĐ/buổi) hoặc tỉ lệ phần trăm (%) hoa hồng trích thưởng cho Huấn luyện viên cá nhân (PT) trên mỗi buổi dạy hoàn thành, được áp dụng động dựa theo chi nhánh mà PT công tác tại chính thời điểm buổi tập diễn ra. Khung hoa hồng do ban quản lý từng chi nhánh đề xuất dựa trên đặc thù chi phí vận hành tại địa bàn, sau đó bắt buộc phải được Ban Giám đốc thẩm định và phê duyệt trước khi chính thức áp dụng trong toàn hệ thống.
 * **Quy tắc / chính sách:** 
@@ -366,7 +369,7 @@ Nhóm 6. Báo cáo của Ban quản lý
   - **Xác định chi nhánh tính hoa hồng (Giải quyết Bài toán 5):** Chi nhánh áp dụng để tính hoa hồng cho một buổi dạy được truy xuất từ lịch sử điều chuyển (LICH\_SU\_DIEU\_CHUYEN) của PT tại thời điểm dạy (NgayTap nằm trong khoảng [NgayBatDau, NgayKetThuc]). Không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng để tính luôn cho các buổi tập đã thực hiện ở chi nhánh cũ trước đó.
 * **Thực thể liên quan:** CHINH\_SACH\_HOA\_HONG, CHI\_NHANH, CHI\_TIET\_BUOI\_TAP, HUAN\_LUYEN\_VIEN, LICH\_SU\_DIEU\_CHUYEN.
 
-#### 1.5.4.3 \[Mỹ\] Quản lý thiết bị phòng tập
+#### 1.5.4.3 Quản lý thiết bị phòng tập
 
 * **Mô tả:** Hệ thống quản lý danh mục thiết bị của toàn bộ các chi nhánh trong chuỗi phòng tập FitLife Hub, bao gồm cả thiết bị chuyên dụng tại cổng kiểm soát (cửa quay/máy quét QR) phục vụ cho kịch bản check-in và các thiết bị tập luyện thông thường tại phòng tập. Mỗi thiết bị được phân loại theo nhóm, gắn cố định với một chi nhánh cụ thể và theo dõi chặt chẽ tình trạng hoạt động thực tế.
 * **Quy tắc / chính sách:**
@@ -380,8 +383,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 ## 2\. Đặc tả nghiệp vụ trọng điểm
 
 ### Kịch Bản 1: Check-in bằng mã QR tại cổng giờ cao điểm
-
-*Tác giả: Vũ Việt Huy | Người review: Trần Thái Vỹ | Task Jira: [mã task]*
+*Người phụ trách: Huy | Người review: Vỹ* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -405,7 +407,9 @@ Nhóm 6. Báo cáo của Ban quản lý
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
 * **BR1-01:**
-  * Hội viên chỉ được vào khi có ít nhất một đăng ký gói còn hiệu lực tại thời điểm quét.
+  * Hội viên được vào khi thỏa mãn ít nhất một trong hai điều kiện sau tại đúng chi nhánh của cổng quét:
+    * (a) Có đăng ký gói **Trọn gói** còn hiệu lực — phạm vi toàn hệ thống, được vào bất kỳ chi nhánh nào.
+    * (b) Có đăng ký gói **PT 1-1** còn hiệu lực tại **đúng chi nhánh** của cổng quét.
 * **BR1-02:**
   * Thẻ ở trạng thái khóa thì không được dùng để vào. 
 * **BR1-03:**
@@ -425,8 +429,8 @@ Nhóm 6. Báo cáo của Ban quản lý
   2. BEGIN TRANSACTION.
   3. SELECT `THE_HOI_VIEN` theo mã QR: lấy MaHV và trạng thái thẻ.
   4. Kiểm tra BR1-02: thẻ không bị khóa.
-  5. SELECT `DANG_KY_GOI` theo MaHV: tìm đăng ký còn hiệu lực tại ngày hiện tại.
-  6. SELECT `THIET_BI`: xác định chi nhánh của thiết bị cổng.
+  5. SELECT `THIET_BI`: xác định MaCN của thiết bị cổng.
+  6. SELECT `DANG_KY_GOI` theo MaHV và MaCN: kiểm tra BR1-01 — có gói Trọn gói còn hiệu lực (bất kỳ chi nhánh) HOẶC có gói PT 1-1 còn hiệu lực tại đúng MaCN của cổng.
   7. INSERT `LICH_SU_CHECKIN` (MaHV, MaCN, MaThietBi, GioVao).
   8. COMMIT TRANSACTION. Hệ thống trả kết quả "hợp lệ" cho cổng.
   9. Nghiệp vụ kết thúc.
@@ -486,9 +490,9 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOI\_VIEN | MaHV (PK), HoTen |
+| HOI\_VIEN | MaHV (PK), HoTen, MaCN (FK, chi nhánh đăng ký) |
 | THE\_HOI\_VIEN | MaThe (PK), MaQR, MaHV (FK), TrangThai |
-| DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan, TrangThai |
+| DANG\_KY\_GOI | MaDangKy (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
 | LICH\_SU\_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), MaThietBi (FK), GioVao |
 | THIET\_BI | MaThietBi (PK), MaCN (FK), Loai |
 
@@ -515,8 +519,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 ---
 
 ### Kịch Bản 2: Đặt lịch hẹn PT 1-1 và chống xung đột lịch (Overbooking)
-
-*Người phụ trách: Vỹ | Người review: Huy  | Task Jira: \[mã task\]*
+*Người phụ trách: vy | Người review: Huy* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -542,7 +545,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 #### 4\. Quy tắc nghiệp vụ (Business Rules)
 
 * **BR2-01**
-  * Hội viên chỉ được đặt lịch khi có gói PT còn hiệu lực và còn số buổi PT khả dụng.
+  * Hội viên chỉ được đặt lịch khi có gói PT còn hiệu lực VÀ `SoBuoiPTConLai` > số lịch hẹn của gói đó đang ở trạng thái "Đã đặt" (chưa hoàn thành, chưa hủy). Kiểm tra này thực hiện trong cùng giao dịch với bước INSERT lịch hẹn để tránh race condition.
 * **BR2-02**
   * Mỗi ca dạy có khung giờ cố định và kéo dài 60 phút.
 * **BR2-03**
@@ -619,11 +622,11 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOI\_VIEN | MaHV (PK), HoTen, TrangThai |
-| DANG\_KY\_GOI | MaDangKy (PK), MaHV, MaGoi, SoBuoiPTConLai, NgayBatDau, NgayHetHan, TrangThai |
-| HUAN\_LUYEN\_VIEN | MaHLV (PK, FK tới NHAN\_SU), TrangThai |
+| HOI\_VIEN | MaHV (PK), HoTen, TrangThai, MaCN (FK, chi nhánh đăng ký) |
+| DANG\_KY\_GOI | MaDangKy (PK), MaHV (FK), MaGoi (FK), SoBuoiPTConLai (NULL cho gói Trọn gói), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), TrangThai |
+| HUAN\_LUYEN\_VIEN | MaHLV (PK, FK → NHAN\_SU), TrangThai |
 | CA\_DAY | MaCa (PK), GioBatDau, GioKetThuc, ThoiLuongPhut |
-| LICH\_HEN\_PT | MaLichPT (PK), MaHV, MaHLV, MaDangKy, MaCa, NgayTap, MaCN, TrangThai, ThoiDiemHuy |
+| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDangKy (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
 | CHI\_NHANH | MaCN (PK), TenCN, TrangThai |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
@@ -649,7 +652,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 ### Kịch Bản 3: Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên
 
-*Người phụ trách: Quyên | Người review: Mỹ  | Task Jira: \[mã task\]* 
+*Người phụ trách: Quyên | Người review: Mỹ* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -786,7 +789,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 | Chỉ số | Công thức (tham chiếu Bảng giả định chung) | Giá trị |
 | :---- | :---- | :---- |
-| Số hóa đơn mỗi ngày | 980 đến 1.240, giá trị tính toán 1.100 | 1.100 |
+| Số hóa đơn mỗi ngày | 960 đến 1.240, giá trị tính toán 1.100 | 1.100 |
 | Số hóa đơn trong 17h-20h | 1.100 x 65% | khoảng 715 (640 đến 810) |
 | Số hóa đơn mỗi giờ mỗi chi nhánh (giờ cao điểm) | 715 / 3 giờ / 12 chi nhánh | khoảng 20 |
 | Số lần cập nhật điểm và hạng mỗi ngày | 1.100 x 90% đến 95% hóa đơn có hội viên | khoảng 990 đến 1.045 |
@@ -799,7 +802,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOA\_DON | MaHD (PK), NgayLap, MaHV (FK, rỗng được), MaNV (FK, rỗng khi trực tuyến), MaCN (FK), KenhBan, PhuongThucTT, TongTien, ThanhTien, GiamGia, MaDoi (FK, rỗng được, duy nhất khi khác rỗng) |
+| HOA\_DON | MaHD (PK), NgayLap, MaHV (FK, rỗng được), MaNV (FK, rỗng khi trực tuyến), MaCN (FK), KenhBan, PhuongThucTT, TongTien, GiamGia, ThanhTien (= TongTien - GiamGia, là số tiền thực trả, dùng để tính điểm Loyalty), MaDoi (FK, rỗng được, duy nhất khi khác rỗng) |
 | CHI\_TIET\_HOA\_DON | MaCTHD (PK), MaHD (FK), MaGoi (FK, rỗng được), MaSP (FK, rỗng được), SoLuong, DonGia |
 | TAI\_KHOAN\_LOYALTY | MaTK (PK), MaHV (FK, duy nhất), MaHang (FK), DiemHienTai, TongChiTieu12Thang |
 | HANG\_HOI\_VIEN | MaHang (PK), TenHang, ChiTieuTu, ChiTieuDen |
@@ -814,9 +817,8 @@ Nhóm 6. Báo cáo của Ban quản lý
 | GOI\_DICH\_VU | MaGoi (PK), TenGoi, GiaTien, LoaiGoi |
 | SAN\_PHAM | MaSP (PK), TenSP, MaDM (FK), GiaBan |
 | TON\_KHO | MaCN (PK, FK), MaSP (PK, FK), SoLuongTon |
-| DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan, TrangThai |
+| DANG\_KY\_GOI | MaDangKy (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
 | DANH\_MUC\_SP | MaDM (PK), TenDM |
-
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
@@ -839,7 +841,8 @@ Nhóm 6. Báo cáo của Ban quản lý
 * **RC3-05 Ràng buộc duy nhất tài khoản Loyalty** 
   * **Loại:** Khóa và liên bộ  
   * **Nội dung:** MaHV trong TAI\_KHOAN\_LOYALTY duy nhất.  
-  * **Cách xử lý dự kiến:** UNIQUE, FK; tạo tài khoản khi đăng ký hội viên.  
+  * **Cách xử lý dự kiến:** UNIQUE, FK; tạo tài khoản khi đăng ký hội viên.
+
 #### 11\. Ghi chú định hướng Giai đoạn 2
 
 * Bài toán 4: hạng chỉ xét khi có hóa đơn mới, không có tác vụ định kỳ. Mỗi hóa đơn tính lại tổng chi tiêu 12 tháng của riêng hội viên đó bằng SUM trên HOA\_DON theo chỉ mục (MaHV, NgayLap), khoảng 10 đến 11 dòng mỗi hội viên, rồi xét hạng lên hoặc xuống trong cùng giao dịch. Không quét toàn bộ hóa đơn của chuỗi.  
@@ -851,8 +854,6 @@ Nhóm 6. Báo cáo của Ban quản lý
 ---
 
 ### Kịch Bản 4: Điều chuyển PT giữa chi nhánh và tính hoa hồng theo mốc thời gian
-
-*Người phụ trách: Châu Phụng Mỹ | Người review: Ngô Tuyết Quyên* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -963,23 +964,23 @@ Nhóm 6. Báo cáo của Ban quản lý
 | LICH\_SU\_DIEU\_CHUYEN | MaDieuChuyen (PK), MaNV (FK), MaCN (FK), NgayBatDau, NgayKetThuc |
 | CHI\_NHANH | MaCN (PK), TenCN, DiaChi, SucChua |
 | CHINH\_SACH\_HOA\_HONG | MaChinhSach (PK), MaCN (FK), LoaiGoi, DonGia, TyLeHoaHong, TrangThai |
-| HUAN\_LUYEN\_VIEN | MaNV (PK, FK), TrinhDo, ChungChi |
-| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaNV (FK), MaCa (FK), NgayGio |
-| CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK), MaNV (FK), MaCN (FK), NgayTap, TrangThai |
+| HUAN\_LUYEN\_VIEN | MaHLV (PK, FK → NHAN\_SU), TrinhDo, ChungChi |
+| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDangKy (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
+| CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK → LICH\_HEN\_PT), ThoiDiemHoanThanh, GhiChuTienDo, NoiDungTap, TrangThai |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
-* **RC4-01 Ràng buộc không chồng lấn khoảng thời gian công tác** (từ BR4-01, BR4-03)  
+* **RC4-01 Ràng buộc không chồng lấn khoảng thời gian công tác** 
   * **Loại:** Liên quan hệ / Liên thuộc tính.
   * **Nội dung:** Đối với cùng một nhân sự (hoặc PT), các khoảng thời gian công tác (từ NgayBatDau đến NgayKetThuc) trong bảng LICH\_SU\_DIEU\_CHUYEN tuyệt đối không được phép chồng lấn lên nhau. Tại mọi thời điểm, mỗi nhân sự chỉ được phép có tối đa một bản ghi lịch sử điều chuyển đang mở (có NgayKetThuc là NULL) đại diện cho chi nhánh công tác hiện tại.
   * **Cách xử lý dự kiến:** 
     1. Sử dụng Filtered Unique Index (WHERE NgayKetThuc IS NULL) để ràng buộc duy nhất cho bản ghi đang mở ở mức vật lý.
     2. Sử dụng Stored Procedure (sp_DieuChuyenNhanSu) để kiểm soát toàn vẹn khoảng thời gian lịch sử (đóng mốc cũ, mở mốc mới) trong cùng một giao dịch an toàn, đảm bảo tính mở rộng cho ứng dụng ở Giai đoạn 2.
-* **RC4-02 Ràng buộc tính hợp lệ của mốc thời gian điều chuyển** (từ BR4-03)
+* **RC4-02 Ràng buộc tính hợp lệ của mốc thời gian điều chuyển** 
   * **Loại:** Miền giá trị / Liên thuộc tính
   * **Nội dung:** Trong mỗi bản ghi lịch sử điều chuyển, nếu tồn tại NgayKetThuc, bắt buộc giá trị của NgayKetThuc phải lớn hơn hoặc bằng NgayBatDau (NgayKetThuc >= NgayBatDau).
   * **Cách xử lý dự kiến:** Khai báo bằng ràng buộc CHECK trực tiếp trên bảng LICH_SU_DIEU_CHUYEN (CHECK (NgayKetThuc IS NULL OR NgayKetThuc >= NgayBatDau)).
-* **RC4-03 Ràng buộc trạng thái buổi tập ghi nhận hoa hồng** (từ BR4-05)
+* **RC4-03 Ràng buộc trạng thái buổi tập ghi nhận hoa hồng** 
   * **Loại:** Miền giá trị
   * **Nội dung:** Thuộc tính TrangThai của CHI\_TIET\_BUOI\_TAP phải mang giá trị 'DaHoanThanh' mới được hệ thống tính thù lao hoa hồng cho PT.
   * **Cách xử lý dự kiến:** Khai báo ràng buộc CHECK trên CHI\_TIET\_BUOI\_TAP hoặc lọc điều kiện WHERE TrangThai = 'DaHoanThanh' trong Stored Procedure tính hoa hồng.
@@ -995,7 +996,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 ### Kịch Bản 5: Báo cáo tỷ lệ lấp đầy theo khung giờ và doanh thu chi nhánh
 
-*Người phụ trách: Châu Phụng Mỹ | Người review: NGô Tuyết Quyên* 
+*Người phụ trách: Châu Phụng Mỹ | Người review: Ngô Tuyết Quyên* 
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -1095,12 +1096,11 @@ Nhóm 6. Báo cáo của Ban quản lý
 * Xây dựng bảng tổng hợp chuyên biệt (doanh thu theo ngày/chi nhánh, lượt check-in theo khung giờ/chi nhánh) hoặc sử dụng View/Trigger để tăng tốc truy vấn.
 * Cần kiểm chứng tranh chấp khóa giữa tác vụ ghi dữ liệu check-in tại cổng và tác vụ chạy báo cáo đọc khối lượng lớn.
 
-
 ---
 
 ### Kịch Bản 6: PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ học viên
 
-*Người phụ trách: Vỹ | Người review: Huy | Task Jira: \[mã task\]*
+*Người phụ trách: Vỹ | Người review: Huy*
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
@@ -1150,7 +1150,6 @@ Nhóm 6. Báo cáo của Ban quản lý
   8. Nếu PT nhập chỉ số thể hình, INSERT `CHI_SO_THE_HINH` (MaHV, MaHLV, MaLichPT/MaBuoiTap, NgayDo, các chỉ số đo, GhiChu) theo BR6-05.
   9. COMMIT. Hệ thống trả kết quả và cập nhật lại lịch dạy cho PT.
   10. Nghiệp vụ kết thúc.
-
 
 * **5.2 Luồng rẽ nhánh (nếu có)**
 
@@ -1208,15 +1207,14 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HUAN\_LUYEN\_VIEN | MaHLV (PK, FK tới NHAN\_SU), TrangThai, MaCNHienTai |
-| LICH\_HEN\_PT | MaLichPT (PK), MaHV, MaHLV, MaDangKy, MaCa, NgayTap, MaCN, TrangThai |
+| HUAN\_LUYEN\_VIEN | MaHLV (PK, FK → NHAN\_SU), TrangThai |
+| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDangKy (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
 | CA\_DAY | MaCa (PK), GioBatDau, GioKetThuc, ThoiLuongPhut |
-| CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichPT, MaHV, MaHLV, ThoiDiemHoanThanh, GhiChuTienDo, NoiDungTap |
-| CHI\_SO\_THE\_HINH | MaChiSo (PK), MaHV, MaHLV, MaBuoiTap/MaLichPT, NgayDo, CanNang, TyLeMo, KhoiLuongCo, GhiChu |
-| HOI\_VIEN | MaHV (PK), HoTen, TrangThai |
-| DANG\_KY\_GOI | MaDangKy (PK), MaHV, MaGoi, SoBuoiPTConLai, NgayBatDau, NgayHetHan, TrangThai |
+| CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK → LICH\_HEN\_PT), ThoiDiemHoanThanh, GhiChuTienDo, NoiDungTap, TrangThai |
+| CHI\_SO\_THE\_HINH | MaChiSo (PK), MaHV (FK), MaHLV (FK), MaBuoiTap (FK → CHI\_TIET\_BUOI\_TAP, rỗng được), NgayDo, CanNang, TyLeMo, KhoiLuongCo, GhiChu |
+| HOI\_VIEN | MaHV (PK), HoTen, TrangThai, MaCN (FK, chi nhánh đăng ký) |
+| DANG\_KY\_GOI | MaDangKy (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
 
-*Các thực thể trên là gợi ý từ kế hoạch; thêm hoặc bớt theo thực tế. Thực thể dùng chung chỉ tham chiếu, không tự thêm thuộc tính (mục 6.2 của kế hoạch).*
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
 
@@ -1252,9 +1250,12 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 #### 1\. Tên nghiệp vụ và mô tả ngắn
 
+* **Tên nghiệp vụ:** Hội viên tra cứu lịch sử tập luyện, đánh giá PT và kiểm tra số buổi còn lại.
+* **Mô tả:** Hội viên tra cứu lịch sử tập luyện và lịch hẹn PT của mình, đánh giá chất lượng buổi tập của PT và kiểm tra số buổi còn lại. Huy chịu trách nhiệm chính; Vỹ cung cấp thông tin về lịch hẹn và đánh giá PT.
 
 #### 2\. Tác nhân (Actors)
-
+* **Tác nhân chính:** Hội viên
+* **Tác nhân phụ / hệ thống:** PT (người được đánh giá)
 
 #### 3. Tiền điều kiện (Pre-conditions)
 
@@ -1271,7 +1272,6 @@ Nhóm 6. Báo cáo của Ban quản lý
   * Mỗi đánh giá thuộc về đúng một buổi tập đã hoàn thành, do đúng PT hướng dẫn buổi tập đó và do đúng hội viên tham gia buổi tập thực hiện.
 * **BR7-03**
   * Mỗi buổi tập đã hoàn thành chỉ được đánh giá tối đa một lần.
-
 
 #### 5. Luồng thao tác dữ liệu chính (Main Data Flow)
 
@@ -1351,13 +1351,13 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOI_VIEN | MaHV (PK), HoTen, SoDienThoai |
-| LICH_SU_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), MaThietBi (FK), GioVao |
-| DANG_KY_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan, SoBuoiConLai, TrangThai |
-| LICH_HEN_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK), NgayTap, MaCa (FK), TrangThai |
-| CHI_TIET_BUOI_TAP | MaBuoiTap (PK), MaLichHen (FK), MaHLV (FK), GioBatDauThucTe, GioKetThucThucTe, GhiChuTienDo |
-| DANH_GIA_PT | MaDanhGia (PK), MaBuoiTap (FK, Unique), SoSao, NhanXet, NgayDanhGia |
-| CHI_SO_THE_HINH | MaChiSo (PK), MaHV (FK), NgayDo, CanNang, TyLeMo, KhoiLuongCo, MaHLV (FK) |
+| HOI\_VIEN | MaHV (PK), HoTen, SoDienThoai, MaCN (FK, chi nhánh đăng ký) |
+| LICH\_SU\_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), MaThietBi (FK), GioVao |
+| DANG\_KY\_GOI | MaDangKy (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
+| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDangKy (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
+| CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK → LICH\_HEN\_PT), ThoiDiemHoanThanh, GhiChuTienDo, NoiDungTap, TrangThai |
+| DANH\_GIA\_PT | MaDanhGia (PK), MaBuoiTap (FK, Unique), SoSao, NhanXet, NgayDanhGia |
+| CHI\_SO\_THE\_HINH | MaChiSo (PK), MaHV (FK), MaHLV (FK), MaBuoiTap (FK → CHI\_TIET\_BUOI\_TAP, rỗng được), NgayDo, CanNang, TyLeMo, KhoiLuongCo, GhiChu |
 
 #### 10. Ràng buộc ngữ nghĩa phát sinh
 
@@ -1466,7 +1466,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
-| HOA\_DON | MaHD (PK), NgayLap, MaHV (FK, rỗng được), MaNV (FK, rỗng khi trực tuyến), MaCN (FK), KenhBan, PhuongThucTT, TongTien, ThanhTien, GiamGia, MaDoi (FK, rỗng được, duy nhất khi khác rỗng) |
+| HOA\_DON | MaHD (PK), NgayLap, MaHV (FK, rỗng được), MaNV (FK, rỗng khi trực tuyến), MaCN (FK), KenhBan, PhuongThucTT, TongTien, GiamGia, ThanhTien (= TongTien - GiamGia, là số tiền thực trả), MaDoi (FK, rỗng được, duy nhất khi khác rỗng) |
 | CHI\_TIET\_HOA\_DON | MaCTHD (PK), MaHD (FK), MaGoi (FK, rỗng được), MaSP (FK, rỗng được), SoLuong, DonGia |
 | GOI\_DICH\_VU | MaGoi (PK), TenGoi, GiaTien, LoaiGoi |
 | CHI\_NHANH | MaCN (PK), TenCN, DiaChi |
@@ -1605,8 +1605,8 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
   * Chỉ gói loại PT 1-1 có số buổi riêng; số buổi được ghi vào đăng ký tại thời điểm mua.
 * **BR-CN02-06:**  
   * Mỗi vé Spa lẻ tạo hóa đơn riêng.
-* **BR-CN02-06:**  
-  * Mỗi lần gia hạn tạo một đăng ký gói mới, không sửa đăng ký cũ.
+* **BR-CN02-07:**  
+  * Mỗi lần gia hạn tạo một đăng ký gói mới, không sửa đăng ký cũ. Quy tắc tính NgayBatDau và NgayHetHan của đăng ký mới áp dụng theo chính sách nền mục 1.5.1.1.
 * **BR-CN02-08:**  
   * Mỗi gói có trạng thái đang hoạt động, hết hạn, hủy.
 
@@ -1665,8 +1665,9 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
   * Mỗi lần gia hạn tạo đúng một đăng ký gói mới, không cập nhật đè lên đăng ký gói cũ.
   * Mỗi lần gia hạn chỉ áp dụng cho đúng một gói dịch vụ (gói Trọn gói hoặc gói PT 1-1; không áp dụng cho vé Spa lẻ).
 * **BR-CN03-04:**  
+  * Quy tắc tính ngày bắt đầu và ngày hết hạn khi gia hạn áp dụng theo chính sách nền mục 1.5.1.1 (thống nhất chung cho cả gia hạn tại quầy CN02 và gia hạn trực tuyến CN03).
   * Đối với gói Trọn gói: Nếu gói cũ còn hiệu lực tại thời điểm gia hạn, ngày bắt đầu của đăng ký mới bằng ngày hết hạn của gói cũ cộng thêm 1 ngày; nếu gói cũ đã hết hạn, ngày bắt đầu bằng ngày thanh toán thành công. Ngày hết hạn của đăng ký mới bằng ngày bắt đầu cộng với số tháng quy định của gói (1, 3, 6 hoặc 12 tháng).
-  * Đối với gói PT 1-1: Hiệu lực tính theo số buổi tập (12, 24, 36 buổi) và không áp dụng thời hạn theo tháng; gói hết hiệu lực khi số buổi còn lại bằng 0.
+  * Đối với gói PT 1-1: Hiệu lực tính theo số buổi tập (12, 24, 36 buổi), không áp dụng thời hạn theo tháng (NgayHetHan = NULL); gói hết hiệu lực khi SoBuoiPTConLai = 0.
 * **BR-CN03-05:**  
   * Hội viên chỉ được gia hạn trực tuyến khi thẻ hội viên đang ở trạng thái hoạt động.
   * Đăng ký gói mới chỉ có hiệu lực sau khi giao dịch thanh toán trực tuyến tạo hóa đơn thành công.
@@ -1724,8 +1725,6 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 * **BR-CN04-04:**  
   * Thao tác tra cứu danh sách check-in là tác vụ chỉ đọc dữ liệu, không làm thay đổi trạng thái hay phát sinh dữ liệu.
 
-*Gợi ý (đề xuất, nhóm xác nhận): Quản lý chỉ xem dữ liệu của chi nhánh mình quản lý.*
-
 #### 4. Bảng dữ liệu tác động và thực thể liên quan
 
 | Thực thể / Bảng | Đọc / Ghi | Mục đích |
@@ -1769,18 +1768,16 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
   * Mỗi hội viên có thể có nhiều đăng ký gói dịch vụ và nhiều lượt check-in theo thời gian.
   * Mỗi đăng ký gói và mỗi lượt check-in thuộc về đúng một hội viên.
 * **BR-CN05-03:**  
-  * Một gói tập được xác định là "sắp hết hạn" khi thỏa mãn đồng thời:
-    * Trạng thái đăng ký gói đang ở trạng thái hoạt động.
-    * Ngày hết hạn của gói nằm trong khoảng 7 ngày tới tính từ ngày truy vấn.
-    * Gói dịch vụ thuộc loại có thời hạn (Trọn gói hoặc PT 1-1; không áp dụng cho vé Spa lẻ).
+  * Một gói tập được xác định là "sắp hết" theo từng loại gói:
+    * **Gói Trọn gói:** Trạng thái đang hoạt động VÀ `NgayHetHan` nằm trong khoảng 7 ngày tới tính từ ngày truy vấn.
+    * **Gói PT 1-1:** Trạng thái đang hoạt động VÀ `SoBuoiPTConLai` <= 3 buổi (ngưỡng cảnh báo sắp hết buổi khả dụng).
+    * Vé Spa lẻ không áp dụng tiêu chí này.
 * **BR-CN05-04:**  
   * Một hội viên được xác định là "lâu ngày chưa quay lại" khi có ít nhất một gói tập còn hiệu lực tại thời điểm truy vấn VÀ thỏa mãn một trong hai trường hợp:
     * Trường hợp 1: Đã từng check-in và khoảng thời gian từ lượt check-in gần nhất đến ngày hiện tại từ 30 ngày trở lên.
     * Trường hợp 2: Gói tập đã kích hoạt trên 30 ngày nhưng chưa có bất kỳ lượt check-in nào trong hệ thống.
 * **BR-CN05-05**  
   * Chức năng thống kê là tác vụ chỉ đọc dữ liệu (Read-only), không làm thay đổi trạng thái gói hay dữ liệu hồ sơ của hội viên.
-
-*Gợi ý (đề xuất, nhóm xác nhận): Ngưỡng "sắp hết hạn" và "lâu ngày chưa quay lại" (số ngày) do nhóm quy định và ghi ở mục này.*
 
 #### 4. Bảng dữ liệu tác động và thực thể liên quan
 
@@ -1834,14 +1831,13 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
   * Mỗi hội viên có thể đặt 0 hoặc nhiều lịch hẹn Spa.
   * Mỗi lịch hẹn Spa do đúng một hội viên đặt.
 * **BR-CN06-04:**  
-  * Mỗi lịch hẹn Spa gắn với đúng một hóa đơn vé Spa lẻ.
-  * Mỗi vé Spa lẻ dùng cho tối đa một lịch hẹn chưa hủy.
+  * Quy trình thực hiện theo Luồng X (thanh toán trước): Hội viên thanh toán vé Spa lẻ tại quầy để tạo hóa đơn (`HOA_DON`), sau đó sử dụng mã hóa đơn này để đặt lịch hẹn Spa (`LICH_HEN_SPA`).
+  * Mỗi lịch hẹn Spa gắn với đúng một hóa đơn vé Spa lẻ (MaHD bắt buộc có giá trị, không được để trống).
+  * Mỗi hóa đơn vé Spa lẻ chỉ được dùng cho tối đa một lịch hẹn chưa hủy; khi lịch hẹn bị hủy hợp lệ (trước giờ hẹn ít nhất 2 giờ theo BR-CN06-06), hóa đơn vé Spa đó được giải phóng để hội viên có thể đặt lại lịch khác.
 * **BR-CN06-05:**  
-  * Mỗi lịch hẹn Spa diễn ra trong đúng một ca tại chi nhánh nơi kỹ thuật viên làm việc.
+  * Mỗi lịch hẹn Spa diễn ra trong đúng một ca tại chi nhánh nơi kỹ thuật viên làm việc (dùng chung danh mục khung giờ `CA_DAY` với lịch PT, mỗi ca 60 phút).
 * **BR-CN06-06:**  
-  * Hội viên chỉ được hủy lịch hẹn trước giờ hẹn tối thiểu 2 giờ.
-
-*Gợi ý (đề xuất, nhóm xác nhận): Một kỹ thuật viên Spa trong một ngày và một ca chỉ nhận tối đa một lịch hẹn chưa hủy; dùng chung khung giờ CA\_DAY với lịch PT; mỗi lịch hẹn Spa gắn với một hóa đơn vé Spa lẻ hợp lệ của hội viên.*
+  * Hội viên chỉ được hủy lịch hẹn trước giờ bắt đầu ca tối thiểu 2 giờ.
 
 #### 4\. Bảng dữ liệu tác động và thực thể liên quan
 
@@ -1908,8 +1904,6 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 | Tỷ lệ so với số lượt check-in mỗi ngày | 300 / 18.000 | khoảng 1,7% |
 | Số thao tác ghi | chức năng chỉ đọc | 0 |
 
-*Gợi ý (từ Bảng giả định chung): Khoảng 300 lượt mỗi ngày, khoảng 25 lượt mỗi chi nhánh (mục 3.3).*
-
 ---
 
 ### Chức Năng 08: Quản lý xem hiệu suất làm việc của HLV
@@ -1955,7 +1949,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 ### Chức Năng 09: PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng
 
-*Mã chức năng: CN09 | Người phụ trách: Vỹ | Người review: Huy | Nguồn: Nhóm bổ sung (mục 5.5, Phần B); phối hợp Mỹ | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]*
+*Mã chức năng: CN09 | Người phụ trách: Vỹ | Người review: Huy*
 
 #### 1\. Mô tả
 
@@ -2001,7 +1995,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 ### Chức Năng 10: PT xem danh sách học viên đang phụ trách và số buổi còn lại
 
-*Mã chức năng: CN10 | Người phụ trách: Vỹ | Người review: Huy | Nguồn: Nhóm bổ sung (mục 5.5, Phần B) | Ưu tiên: Nếu còn thời gian | Task Jira: \[mã task\]*
+*Mã chức năng: CN10 | Người phụ trách: Vỹ | Người review: Huy*
 
 #### 1\. Mô tả
 
@@ -2043,7 +2037,7 @@ Dùng cho các chức năng ở mục 5.5 của kế hoạch không phải là 8
 
 ### Chức Năng 11: Lập hóa đơn bán lẻ và tra cứu tồn kho
 
-*Mã chức năng: CN11 | Người phụ trách: Quyên | Người review: Mỹ |  Task Jira: \[mã task\]* 
+*Mã chức năng: CN11 | Người phụ trách: Quyên | Người review: Mỹ* 
 
 #### 1\. Mô tả
 
@@ -2097,7 +2091,7 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 
 ### Chức Năng 12: Hội viên tra cứu điểm Loyalty, hạng và lịch sử chi tiêu
 
-*Mã chức năng: CN12 | Người phụ trách: Quyên | Người review: Mỹ |  Task Jira: \[mã task\]* 
+*Mã chức năng: CN12 | Người phụ trách: Quyên | Người review: Mỹ* 
 
 #### 1\. Mô tả
 
@@ -2187,7 +2181,7 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 
 ### Chức Năng 14: Thống kê gói và sản phẩm bán chạy nhất tại chi nhánh
 
-*Mã chức năng: CN14 | Người phụ trách: Quyên | Người review: Mỹ | Nguồn: Đề bài (mục 4 của đề, cấp chi nhánh) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
+*Mã chức năng: CN14 | Người phụ trách: Quyên | Người review: Mỹ* 
 
 #### 1\. Mô tả
 
@@ -2233,7 +2227,7 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 
 ### Chức Năng 15: Báo cáo tồn kho thực phẩm bổ sung và phụ kiện
 
-*Mã chức năng: CN15 | Người phụ trách: Quyên | Người review: Mỹ | Nguồn: Đề bài (mục 4 của đề, cấp chi nhánh) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
+*Mã chức năng: CN15 | Người phụ trách: Quyên | Người review: Mỹ* 
 
 #### 1\. Mô tả
 
@@ -2272,7 +2266,7 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 
 ### Chức Năng 16: Thống kê tỷ lệ phân bổ hạng hội viên
 
-*Mã chức năng: CN16 | Người phụ trách: Quyên | Người review: Mỹ | Nguồn: Đề bài (mục 4 của đề, cấp công ty) | Ưu tiên: Ưu tiên cao | Task Jira: \[mã task\]* 
+*Mã chức năng: CN16 | Người phụ trách: Quyên | Người review: Mỹ* 
 
 #### 1\. Mô tả
 
@@ -2309,7 +2303,7 @@ Việc cập nhật điểm và hạng của hội viên (TAI\_KHOAN\_LOYALTY, L
 
 ### Chức Năng 17: Nhập kho và điều chỉnh tồn kho
 
-*Mã chức năng: CN17 | Người phụ trách: Quyên | Người review: Mỹ | Nguồn: Nhóm bổ sung (mục 5.5, Phần B) | Ưu tiên: Nếu còn thời gian | Task Jira: \[mã task\]* 
+*Mã chức năng: CN17 | Người phụ trách: Quyên | Người review: Mỹ* 
 
 #### 1\. Mô tả
 
