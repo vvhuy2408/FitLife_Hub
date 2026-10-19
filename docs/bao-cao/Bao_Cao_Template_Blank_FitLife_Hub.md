@@ -172,54 +172,75 @@
 
 ## 1. Chi tiết hoá yêu cầu
 
+Trong phần này, những yêu cầu của hệ thống FitLife Hub được trình bày chi tiết dựa trên bối cảnh và mục tiêu ban đầu của đề tài, đồng thời phản ánh đầy đủ các phân hệ chức năng, quy trình hoạt động và chính sách nền tảng đã được nhóm phân tích, khảo sát và thống nhất trong tài liệu đặc tả nghiệp vụ.
+
 ### 1.1. Khái quát hệ thống và phạm vi ứng dụng
 > [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - Tham khảo **Mục 1.1 (Bối cảnh và mục tiêu dự án)** và **Mục 1.2 (Quy mô và các con số giả định nền tảng)** trong file `docs/dac-ta/Dac_Ta_Nghiep_Vu_FitLife_Hub.md`.
+> **Nguồn trích xuất từ file đặc tả & kế hoạch:**
+> - Tham khảo **Mục 1.1 (Bối cảnh và mục tiêu dự án)**, **Mục 1.2 (Quy mô và các con số giả định nền tảng)** trong file `docs/dac-ta/Dac_Ta_Nghiep_Vu_FitLife_Hub.md`.
+> - Tham khảo **Mục 1 (Mục tiêu đồ án)** và **Mục 2 (Phạm vi hệ thống)** trong file `docs/quan-ly/ke-hoach/Ke_Hoach_Do_An_CSDLNC_FitLife_Hub_v2.md`.
 
-[Điền nội dung mô tả khái quát hệ thống, mục tiêu và quy mô 12 chi nhánh, 36.000 hội viên...]
+Hệ thống **FitLife Hub** là nền tảng quản trị vận hành và chăm sóc khách hàng toàn diện cho chuỗi tổ hợp thể thao và phong cách sống cao cấp, bao gồm 12 chi nhánh hoạt động tại các đô thị lớn như Thành phố Hồ Chí Minh, Hà Nội,... Hệ thống được thiết kế theo hướng linh hoạt, chuẩn hóa và sẵn sàng mở rộng mạng lưới cơ sở trên toàn quốc trong tương lai. Hiện tại, FitLife Hub vận hành phục vụ quy mô khoảng 36.000 hội viên hoạt động thường xuyên (trung bình khoảng 3.000 hội viên trên mỗi chi nhánh), đáp ứng tần suất tập luyện trung bình 3,5 buổi/tuần/hội viên với lưu lượng khoảng 18.000 lượt ra vào mỗi ngày trên toàn hệ thống.
+
+Hệ thống tích hợp đa dạng các dịch vụ thể chất và chăm sóc sức khỏe chuyên sâu, bao gồm các dịch vụ tập luyện cơ bản (Gym, Yoga, GroupX và Sauna) được cung cấp trọn gói theo các kỳ hạn 1, 3, 6, 12 tháng với phạm vi tập luyện toàn chuỗi; dịch vụ Huấn luyện viên cá nhân (Personal Trainer - PT 1-1) theo các gói số buổi (12, 24, 36 buổi); dịch vụ trị liệu phục hồi cơ (Spa/Sauna có kỹ thuật viên) theo hình thức Vé Spa lẻ thanh toán trước; cùng quầy bán lẻ thực phẩm bổ sung dinh dưỡng (Whey Protein, BCAA, bánh năng lượng) và phụ kiện tập luyện tại từng cơ sở. Khách hàng khi đăng ký được cấp một mã định danh duy nhất dùng chung cho cả thẻ vật lý và mã QR động trên ứng dụng di động để thực hiện check-in cổng tự động một chiều, chủ động đặt/hủy lịch hẹn PT và Spa, theo dõi biểu đồ tiến độ sinh trắc học InBody, đồng thời tham gia chương trình khách hàng thân thiết (Loyalty) với cơ chế tích điểm ($100.000\text{ VNĐ} = 1\text{ điểm} = 1.000\text{ VNĐ}$ quy đổi) và tự động xét 3 hạng thẻ **Silver, Gold, Platinum** dựa trên tổng chi tiêu 12 tháng gần nhất dạng cửa sổ trượt (Rolling Window).
+
+Về mặt quản lý và điều hành, hệ thống hỗ trợ Ban Giám đốc và Quản lý cơ sở theo dõi, giám sát và thống kê doanh thu của từng chi nhánh hoặc toàn bộ chuỗi theo ngày, tháng, năm cũng như theo từng nhóm dịch vụ và mặt hàng bán lẻ. Bên cạnh đó, FitLife Hub cung cấp chức năng quản lý cơ cấu tổ chức và nhân sự toàn hệ thống bao gồm Ban Giám đốc, Quản lý chi nhánh, Huấn luyện viên PT, Kỹ thuật viên Spa (định mức 48 KTV, 4 KTV/chi nhánh), Lễ tân/Thu ngân và Nhân viên bán hàng. Hệ thống ghi nhận lịch phân ca, lưu vết lịch sử điều chuyển công tác giữa các chi nhánh theo mốc thời gian (mô hình SCD Type 2) nhằm bảo đảm tính toán lương cơ bản và hạch toán chính xác tiền hoa hồng giảng dạy PT theo đúng địa điểm diễn ra buổi tập thực tế. Hệ thống cũng hỗ trợ theo dõi tỷ lệ lấp đầy phòng tập theo thời gian thực (Occupancy Rate) dựa trên sức chứa tối đa 600 người/cơ sở và thời gian lưu lại trung bình 1,5 giờ của hội viên.
+
+Nhằm tập trung giải quyết tối ưu bài toán cơ sở dữ liệu nâng cao, phạm vi hệ thống chỉ lưu trữ và xử lý các thông tin định danh và giao dịch cốt lõi; các dữ liệu sinh trắc học nhận diện khuôn mặt (FaceID), thông tin bảo mật thẻ tín dụng/CVV và các thủ tục hợp đồng giấy tờ ký tay được xử lý bên ngoài cơ sở dữ liệu. Đồng thời, hệ thống không áp dụng cơ chế tự động trừ tiền định kỳ mà yêu cầu hội viên chủ động gia hạn tại quầy hoặc thanh toán trực tuyến. FitLife Hub được xây dựng nhằm đảm bảo nghiêm ngặt các tiêu chuẩn ACID, ngăn chặn tuyệt đối tình trạng đặt trùng lịch (Overbooking) cho PT và Kỹ thuật viên Spa, kiểm soát tồn kho không âm theo nguyên tắc FEFO, và đáp ứng thông lượng truy xuất cực lớn trong khung giờ cao điểm (17h00 – 20h00 chiếm 65% lượt trong ngày, tương đương khoảng 11.700 lượt check-in toàn chuỗi) với thời gian phản hồi xác thực dưới $50\text{ ms}$. Toàn bộ dữ liệu được bảo mật và phân quyền truy cập chặt chẽ theo từng vai trò người dùng trong hệ thống.
 
 ### 1.2. Phân hệ Cơ cấu tổ chức & Chi nhánh
 > [!NOTE]
 > **Nguồn trích xuất từ file đặc tả:**
 > - Tham khảo **Mục 1.5.4.1 (Cơ cấu 12 chi nhánh)** và **Mục 1.5.4.3 (Quản lý thiết bị phòng tập)** trong file đặc tả.
 
-[Điền nội dung mô tả chi nhánh, phòng tập, máy móc thiết bị...]
+Toàn bộ mạng lưới FitLife Hub gồm 12 chi nhánh cơ sở hoạt động tại các vị trí đắc địa ở TP.HCM và Hà Nội. Mỗi chi nhánh được quản lý chặt chẽ với các thông tin định danh: mã chi nhánh, tên cơ sở, địa chỉ, số hotline, thời gian mở cửa (06:00) và đóng cửa (22:00). Mỗi cơ sở có diện tích sàn rộng lớn với sức chứa tối đa đồng thời là 600 người (làm căn cứ tính toán tỷ lệ lấp đầy phòng tập - Occupancy Rate theo thời gian thực).
+
+Bên trong mỗi chi nhánh được phân chia thành các phòng chức năng chuyên biệt: Phòng Gym tập tạ, Phòng Cardio, Yoga Studio, Phòng Spa/Sauna trị liệu và khu vực tủ đồ Locker. Toàn bộ máy móc tập luyện và thiết bị cổng từ kiểm soát check-in đều được định danh bằng mã thiết bị duy nhất, gắn trực tiếp với một phòng chức năng cụ thể tại chi nhánh và có lịch bảo trì kỹ thuật định kỳ tối thiểu 3 tháng một lần để đảm bảo an toàn vận hành.
 
 ### 1.3. Phân hệ Quản lý Kho hàng & Sản phẩm bán lẻ
 > [!NOTE]
 > **Nguồn trích xuất từ file đặc tả:**
 > - Tham khảo **Mục 1.5.3.1 (Quản lý kho hàng bán lẻ theo chi nhánh)** trong file đặc tả.
 
-[Điền nội dung mô tả quản lý kho, nhập/xuất/chuyển kho, hạn dùng FEFO...]
+Mỗi chi nhánh sở hữu một kho hàng độc lập để quản lý và phân phối các mặt hàng thực phẩm bổ sung dinh dưỡng (Whey Protein, BCAA, thanh năng lượng, nước uống đóng chai) và phụ kiện thể thao (găng tay, bình lắc, thảm tập). Các nghiệp vụ nhập kho, xuất bán tại quầy và điều chuyển kho giữa các chi nhánh đều được ghi nhận riêng biệt theo từng cơ sở.
+
+Đối với các sản phẩm thực phẩm bổ sung, hệ thống bắt buộc quản lý chi tiết theo Lô sản xuất (`MaLo`) và Hạn sử dụng (`NgayHetHan`), đồng thời áp dụng nghiêm ngặt nguyên tắc xuất kho FEFO (First Expired, First Out - lô hàng có hạn dùng gần nhất được ưu tiên xuất trước). Hệ thống kiểm soát tính toàn vẹn dữ liệu tồn kho, tuyệt đối không cho phép số lượng tồn kho bị âm (`SoLuongTon >= 0`) sau khi xuất bán và tự động kích hoạt cảnh báo khi tồn kho giảm xuống dưới định mức an toàn.
 
 ### 1.4. Phân hệ Quản lý Nhân sự & Huấn luyện viên
 > [!NOTE]
 > **Nguồn trích xuất từ file đặc tả:**
 > - Tham khảo **Mục 1.5.2.1 (Quản lý HLV)**, **Mục 1.5.4.1 (Phân quyền nhân sự)** và **Mục 1.5.4.2 (Chính sách hoa hồng PT)** trong file đặc tả.
 
-[Điền nội dung mô tả cơ cấu nhân sự, ca làm việc, điều chuyển, chính sách hoa hồng...]
+Cơ cấu nhân sự của FitLife Hub bao gồm 5 chức danh chính: Ban Giám đốc, Quản lý chi nhánh, Huấn luyện viên cá nhân (PT), Kỹ thuật viên Spa, Lễ tân/Thu ngân và Nhân viên bán hàng. Mỗi nhân sự tại một thời điểm chỉ trực thuộc biên chế chính thức của một chi nhánh và hưởng mức lương cơ bản theo chức vụ.
+
+Hệ thống ghi nhận ca trực làm việc hàng ngày và theo dõi lịch sử điều chuyển công tác giữa các chi nhánh theo mốc thời gian (áp dụng mô hình SCD Type 2). Dữ liệu lịch sử điều chuyển là căn cứ pháp lý bắt buộc để hệ thống phân định chính xác chi nhánh công tác của PT tại thời điểm diễn ra buổi tập, từ đó hạch toán minh bạch tiền hoa hồng dạy ca vào báo cáo chi phí của đúng chi nhánh cơ sở đó mà không bị sai lệch khi PT chuyển cơ sở trong tháng.
 
 ### 1.5. Phân hệ Hội viên & Chính sách Khách hàng thân thiết (Loyalty)
 > [!NOTE]
 > **Nguồn trích xuất từ file đặc tả:**
 > - Tham khảo **Mục 1.5.1.2 (Quy trình đăng ký hội viên)** và **Mục 1.5.3.3 (Chính sách Loyalty và quy tắc xét hạng)** trong file đặc tả.
 
-[Điền nội dung mô tả hồ sơ hội viên, loại thẻ, vòng đời thẻ, chính sách tích/tiêu điểm và 3 hạng thẻ...]
+Khách hàng đăng ký hội viên phải đủ từ 16 tuổi trở lên, cung cấp thông tin định danh bắt buộc (Họ tên, Ngày sinh, SĐT, CCCD) và gắn với một chi nhánh cơ sở ban đầu. Mỗi hội viên được cấp một mã định danh duy nhất dùng chung cho cả thẻ vật lý và mã QR động trên ứng dụng di động; tại một thời điểm, mỗi hội viên chỉ có tối đa một thẻ ở trạng thái hoạt động (`hoạt động` hoặc `khóa`).
+
+Hệ thống tích hợp chương trình khách hàng thân thiết Loyalty tự động: mỗi $100.000\text{ VNĐ}$ thanh toán thành công được tích lũy 1 điểm Loyalty (1 điểm quy đổi tương đương $1.000\text{ VNĐ}$). Hội viên được tự động xét nâng/hạ vào 3 hạng thẻ: **Silver** (dưới 15 triệu), **Gold** (từ 15 đến dưới 35 triệu) và **Platinum** (từ 35 triệu trở lên) dựa trên Tổng chi tiêu tích lũy trong 12 tháng gần nhất dạng cửa sổ trượt (Rolling Window). Hội viên có thể sử dụng điểm tích lũy để đổi lấy các Voucher giảm giá khi mua gói dịch vụ hoặc sản phẩm bán lẻ.
 
 ### 1.6. Phân hệ Gói dịch vụ, Lịch tập PT 1-1 & Dịch vụ Spa
 > [!NOTE]
 > **Nguồn trích xuất từ file đặc tả:**
 > - Tham khảo **Mục 1.5.1.1 (Danh mục dịch vụ và loại gói)**, **Mục 1.5.2.2 (Quy định đặt, hủy lịch PT)** và **Mục 1.5.1.3 (Quản lý KTV Spa)** trong file đặc tả.
 
-[Điền nội dung mô tả các loại gói tập, quy tắc đặt/hủy lịch PT, chống overbooking, dịch vụ Spa...]
+Hệ thống cung cấp 3 nhóm dịch vụ chính: Gói Trọn gói (Gym, Yoga, GroupX, Sauna theo kỳ hạn 1, 3, 6, 12 tháng, phạm vi toàn hệ thống); Gói PT 1-1 (bán theo số buổi 12, 24, 36 buổi, phạm vi tại 1 chi nhánh); và Vé Spa lẻ (định mức 1 lượt sử dụng). Hội viên có gói Trọn gói được tập luyện không giới hạn và tham gia các lớp GroupX mà không cần đặt chỗ trước.
+
+Quy trình đặt lịch tập PT 1-1 và lịch hẹn Spa được chia theo các khung ca chuẩn 60 phút cố định. Hệ thống cài đặt ràng buộc chống Overbooking tuyệt đối: một Huấn luyện viên hoặc một Kỹ thuật viên Spa tại một ca làm việc chỉ tiếp nhận tối đa đúng một khách hàng. Hội viên chỉ được đặt lịch khi còn số buổi khả dụng (hoặc đã mua vé Spa lẻ trước qua hóa đơn), đồng thời phải tuân thủ quy tắc đặt trước tối thiểu 2 giờ và hủy lịch trước tối thiểu 2 giờ để không bị trừ buổi/mất vé.
 
 ### 1.7. Phân hệ Hóa đơn, Thanh toán, Voucher & Đánh giá dịch vụ
 > [!NOTE]
 > **Nguồn trích xuất từ file đặc tả:**
 > - Tham khảo **Mục 1.5.3.2 (Quy trình xuất hóa đơn và thanh toán)** và **Mục 1.5.2.1 / KB7 (Đánh giá HLV)** trong file đặc tả.
 
-[Điền nội dung mô tả lập hóa đơn, phương thức thanh toán, hoàn tiền, áp voucher, đánh giá sao...]
+Mọi giao dịch mua gói tập, mua vé Spa lẻ hay mua sản phẩm bán lẻ đều phát sinh duy nhất một Hóa đơn có mã tự sinh trên toàn chuỗi. Hệ thống chấp nhận thanh toán đa kênh: Tiền mặt tại quầy, quét mã QR VNPay hoặc quẹt thẻ ngân hàng qua máy POS. Khách hàng được áp dụng tối đa một Voucher giảm giá và trừ tiền từ điểm Loyalty khả dụng trên mỗi hóa đơn. Chính sách hoàn tiền chỉ áp dụng cho gói tập chưa kích hoạt trong vòng 3 ngày kể từ lúc thanh toán.
+
+Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng dụng di động, hệ thống tự động trừ 1 buổi tập vào gói của hội viên và gửi thông báo mời hội viên chấm điểm từ 1 đến 5 sao kèm nhận xét chất lượng huấn luyện. Điểm đánh giá trung bình trong 90 ngày gần nhất là tiêu chí bắt buộc để đánh giá KPI và xét thưởng hiệu suất hàng tháng của PT.
 
 ### 1.8. Phân quyền và Vai trò người dùng trong hệ thống
 > [!NOTE]
@@ -228,11 +249,11 @@
 
 | Vai trò người dùng | Nhóm tác nhân | Phạm vi dữ liệu và Quyền hạn chính |
 | :--- | :---: | :--- |
-| [Tên vai trò 1] | `Customer` | [Mô tả phạm vi dữ liệu và quyền hạn] |
-| [Tên vai trò 2] | `PT / Spa Staff` | [Mô tả phạm vi dữ liệu và quyền hạn] |
-| [Tên vai trò 3] | `Receptionist` | [Mô tả phạm vi dữ liệu và quyền hạn] |
-| [Tên vai trò 4] | `Branch Manager` | [Mô tả phạm vi dữ liệu và quyền hạn] |
-| [Tên vai trò 5] | `Director` | [Mô tả phạm vi dữ liệu và quyền hạn] |
+| **Ban Giám đốc** | `Director` | Toàn quyền tra cứu báo cáo tổng hợp toàn chuỗi, so sánh doanh thu 12 chi nhánh, phê duyệt quyết định điều chuyển nhân sự và cấu hình chính sách dịch vụ toàn hệ thống. |
+| **Quản lý Chi nhánh** | `Branch Manager` | Quản lý toàn bộ vận hành nội bộ tại chi nhánh phụ trách; phân ca trực; giám sát tỷ lệ lấp đầy phòng tập real-time; xem danh sách check-in; xem báo cáo doanh thu cơ sở. |
+| **Lễ tân / Thu ngân** | `Receptionist` | Tiếp đón khách hàng tại quầy; đăng ký hội viên mới; quét mã check-in cổng; lập hóa đơn bán gói/sản phẩm; xử lý gia hạn gói; tra cứu nhanh tình trạng thẻ hội viên. |
+| **Huấn luyện viên / KTV** | `PT / Spa Staff` | Tra cứu lịch dạy/lịch hẹn cá nhân theo ngày; xác nhận hoàn thành buổi tập; nhập và cập nhật chỉ số InBody học viên; theo dõi bảng hoa hồng giảng dạy tạm tính. |
+| **Hội viên / Khách hàng** | `Customer` | Mở mã QR động để check-in cổng; tự đặt/hủy lịch tập PT và lịch hẹn Spa; theo dõi lịch sử tập luyện và biểu đồ InBody; đổi điểm voucher; đánh giá chất lượng HLV. |
 
 ---
 
