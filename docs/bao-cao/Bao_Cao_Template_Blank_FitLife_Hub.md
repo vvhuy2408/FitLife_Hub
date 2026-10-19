@@ -247,51 +247,65 @@
 > **Nguồn trích xuất từ file đặc tả:**
 > - **Chính sách nền:** Mục **1.5.1.2** (Quy trình đăng ký hội viên, cấp thẻ và mã QR, theo dõi thời hạn).
 > - **Kịch bản:** **KB1** (`BR1-02`: Thẻ bị khóa không được check-in).
-> - **Chức năng:** **CN01** (`BR-CN01-01` đến `04`: Đăng ký mới, mã duy nhất, tối đa 1 thẻ hoạt động), **CN05** (`BR-CN05-01` đến `03`: Cảnh báo thẻ sắp hết hạn).
+> - **Chức năng:** **CN01** (`BR-CN01-01` đến `BR-CN01-05`: Đăng ký mới, chi nhánh cơ sở, mã định danh duy nhất, tối đa 1 thẻ hoạt động), **CN03** (`BR-CN03-05`: Thẻ hoạt động mới được gia hạn), **CN05** (`BR-CN05-04`: Tiêu chí hội viên lâu ngày chưa quay lại), **CN07** (`BR-CN07-01` đến `BR-CN07-03`: Tra cứu nhanh tình trạng thẻ/gói tại quầy).
 
-- **BR-MBR01:** [Điền quy tắc độ tuổi đăng ký hội viên, thông tin định danh CCCD/SĐT...]
-- **BR-MBR02:** [Điền quy tắc mã định danh duy nhất (thẻ vật lý và mã QR dynamic)...]
-- **BR-MBR03:** [Điền quy tắc phân loại quyền truy cập thẻ Classic vs Royal...]
-- **BR-MBR04:** [Điền quy tắc vòng đời trạng thái thẻ tập (ChoKichHoat, DangHoatDong, TamDongBang, HetHan, DaHuy)...]
-- *[Điền thêm các quy tắc hội viên khác nếu có...]*
+- **BR-MBR01 (Điều kiện đăng ký và thông tin định danh hội viên):** Khách hàng đăng ký hội viên mới phải đủ từ 16 tuổi trở lên. Thông tin Họ tên, Ngày sinh, Số điện thoại (SĐT) và Căn cước công dân (CCCD) là bắt buộc. SĐT và CCCD phải là duy nhất trên toàn hệ thống (không được trùng giữa các hội viên). Email là trường tùy chọn; nếu có cung cấp thì Email cũng không được trùng với hội viên khác.  
+- **BR-MBR02 (Chi nhánh cơ sở và lễ tân đăng ký):** Mỗi hội viên khi tạo mới được liên kết với đúng một chi nhánh cơ sở ban đầu. Mỗi hội viên được đăng ký bởi đúng một lễ tân tại quầy; một lễ tân có thể thực hiện đăng ký cho 0 hoặc nhiều hội viên mới.  
+- **BR-MBR03 (Mã định danh duy nhất dùng chung):** Mỗi hội viên được cấp đúng một mã định danh duy nhất trên toàn hệ thống dùng chung cho cả thẻ vật lý và mã QR động trên ứng dụng di động; mỗi mã định danh gắn liền với đúng một hội viên xác định.  
+- **BR-MBR04 (Điều kiện cấp thẻ và giới hạn kích hoạt):** Thẻ hoặc mã QR chỉ được hệ thống kích hoạt và bàn giao cho hội viên sau khi hội viên hoàn tất thanh toán thành công ít nhất một đăng ký gói dịch vụ. Tại một thời điểm, mỗi hội viên chỉ có tối đa một thẻ ở trạng thái hoạt động; mỗi thẻ thuộc về đúng một hội viên.  
+- **BR-MBR05 (Vòng đời trạng thái thẻ và quyền truy cập):** Trạng thái của thẻ hội viên chỉ nhận một trong hai giá trị hợp lệ: `hoạt động` hoặc `khóa`. Thẻ ở trạng thái `khóa` bị hệ thống từ chối mọi quyền quét mã check-in qua cổng kiểm soát và không được phép thực hiện gia hạn gói trực tuyến qua ứng dụng di động.  
+  *(Nguồn trích xuất: Chính sách nền mục 1.5.1.2; Kịch bản KB1 quy tắc `BR1-02`; Chức năng CN03 quy tắc `BR-CN03-05`)*
+- **BR-MBR06 (Tiêu chí nhận diện hội viên lâu ngày chưa quay lại):** Một hội viên đang có gói tập còn hiệu lực bị hệ thống xếp vào diện "lâu ngày chưa quay lại" phục vụ chăm sóc khách hàng khi thỏa mãn một trong hai điều kiện: (1) Đã từng check-in và khoảng cách từ lần check-in gần nhất đến ngày hiện tại từ 30 ngày trở lên; HOẶC (2) Gói tập đã kích hoạt trên 30 ngày nhưng chưa phát sinh bất kỳ lượt check-in nào trong hệ thống.  
+- **BR-MBR07 (Phân quyền và phương thức tra cứu thông tin tại quầy):** Lễ tân tại bất kỳ chi nhánh nào cũng có quyền tra cứu thông tin hội viên và tình trạng gói trên phạm vi toàn chuỗi hệ thống. Tra cứu chi tiết bắt buộc dựa trên một thông tin định danh duy nhất (Mã thẻ/QR, SĐT, CCCD hoặc Mã hội viên). Tìm kiếm theo họ tên chỉ trả về danh sách kết quả sơ bộ để lễ tân chọn. Thao tác tra cứu là tác vụ chỉ đọc dữ liệu.  
 
 ##### 2.1.1.2. Quy tắc Kiểm soát Check-in cổng (BR-CHK)
 > [!NOTE]
 > **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.1.2** (Ràng buộc check-in: Trọn gói toàn chuỗi vs PT 1-1 tại đúng CN cơ sở; ghi nhận 1 chiều).
+> - **Chính sách nền:** Mục **1.1** (Tổng quan: Cổng chỉ ghi nhận 1 chiều, thời gian lưu lại 1,5h), Mục **1.5.1.1** (Phạm vi gói Trọn gói vs PT 1-1), Mục **1.5.1.2** (Trạng thái thẻ).
 > - **Kịch bản:** **KB1** (Toàn bộ `BR1-01` đến `BR1-06`: Điều kiện mở cổng, 1 vào = 1 log, gắn thiết bị cổng, thời gian phản hồi < 50ms).
-> - **Chức năng:** **CN04** (`BR-CN04-01` đến `03`: Thống kê check-in theo khung giờ cao điểm).
+> - **Chức năng:** **CN04** (`BR-CN04-01` đến `BR-CN04-04`: Giám sát check-in theo khung giờ, lọc theo ngày và chi nhánh phụ trách).
 
-- **BR-CHK01:** [Điền quy tắc điều kiện thẻ hợp lệ và còn hạn để mở cổng...]
-- **BR-CHK02:** [Điền quy tắc phân quyền chi nhánh (Trọn gói vào bất kỳ CN nào, gói PT chỉ vào đúng CN cơ sở)...]
-- **BR-CHK03:** [Điền quy tắc ghi nhận log: 1 lượt vào = 1 bản ghi check-in gắn với HV, Chi nhánh, Thiết bị cổng...]
-- **BR-CHK04:** [Điền quy tắc hệ thống chỉ ghi nhận lượt vào, không ghi nhận lượt ra...]
-- *[Điền thêm các quy tắc check-in khác nếu có...]*
+- **BR-CHK01 (Điều kiện hợp lệ để mở cổng check-in):** Cổng kiểm soát tự động chỉ mở cửa cho hội viên khi thẻ hội viên đang ở trạng thái `hoạt động` (không bị khóa) VÀ thỏa mãn ít nhất một trong hai điều kiện về hiệu lực gói tập tại thời điểm quét:  
+  - (a) Đang có đăng ký gói **Trọn gói** còn hiệu lực — áp dụng phạm vi toàn chuỗi, được quyền vào bất kỳ chi nhánh nào trong 12 chi nhánh.  
+  - (b) Đang có đăng ký gói **PT 1-1** còn hiệu lực tại **đúng chi nhánh cơ sở** nơi đặt thiết bị cổng quét.  
+- **BR-CHK02 (Tính toàn vẹn của bản ghi Check-in):** Mỗi lượt quét thẻ/QR mở cổng thành công tạo đúng một bản ghi lịch sử trong hệ thống. Mỗi lượt check-in thuộc về đúng một hội viên, diễn ra tại đúng một chi nhánh và thông qua đúng một thiết bị cổng quét xác định.  
+- **BR-CHK03 (Số lượng và giới hạn lượt vào):** Một hội viên có thể có nhiều lượt check-in theo thời gian. Hệ thống không giới hạn số lượt check-in tối đa của mỗi hội viên trong một ngày tại mỗi chi nhánh.  
+- **BR-CHK04 (Cơ chế ghi nhận một chiều và ràng buộc thời gian thực):** Cổng kiểm soát và hệ thống chỉ ghi nhận lượt vào, tuyệt đối không ghi nhận lượt ra (không có dữ liệu check-out). Toàn bộ giao dịch xác thực gói và ghi log check-in phải hoàn tất trong thời gian phản hồi dưới 50 ms nhằm bảo đảm thông lượng giờ cao điểm (17h–20h).  
+- **BR-CHK05 (Phân quyền tra cứu lịch sử check-in theo khung giờ):** Quản lý chi nhánh chỉ được quyền tra cứu dữ liệu check-in của các thiết bị cổng thuộc chi nhánh mình trực tiếp phụ trách. Dữ liệu lọc theo ngày chỉ định và khoảng thời gian khung giờ (từ giờ bắt đầu đến giờ kết thúc); thao tác tra cứu là chỉ đọc.  
 
 ##### 2.1.1.3. Quy tắc Gói dịch vụ và Đăng ký tập (BR-PKG)
 > [!NOTE]
 > **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.1.1** (Danh mục dịch vụ và 4 loại gói: Trọn gói Gym/Yoga, PT 1-1, Vé Spa lẻ, GroupX không đặt lịch).
-> - **Kịch bản:** **KB1** (`BR1-01`: Hiệu lực gói), **KB2** (`BR2-01`: Ràng buộc còn số buổi PT `> 0`).
-> - **Chức năng:** **CN03** (`BR-CN03-01` đến `03`: Quy định gia hạn gói online), **CN07** (`BR-CN07-01` đến `03`: Tra cứu nhanh tình trạng gói tại quầy).
+> - **Chính sách nền:** Mục **1.5.1.1** (Danh mục dịch vụ và loại gói: Trọn gói 1, 3, 6, 12 tháng; PT 1-1 12, 24, 36 buổi; Vé Spa lẻ 1 lượt; Quy tắc ngày bắt đầu khi gia hạn).
+> - **Chức năng:** **CN02** (`BR-CN02-01` đến `BR-CN02-08`: Bán và gia hạn gói tại quầy, vé Spa lẻ tạo HĐ riêng, trạng thái gói), **CN03** (`BR-CN03-01` đến `BR-CN03-06`: Gia hạn trực tuyến, quy tắc tính ngày gia hạn), **CN05** (`BR-CN05-03`: Tiêu chí cảnh báo gói sắp hết).
 
-- **BR-PKG01:** [Điền quy tắc phân loại 4 nhóm gói dịch vụ và thời hạn (1, 3, 6, 12 tháng)...]
-- **BR-PKG02:** [Điền quy tắc kích hoạt gói tập, thời hạn chờ kích hoạt tối đa (30 ngày)...]
-- **BR-PKG03:** [Điền quy tắc chính sách tạm đóng băng gói tập (tối đa 2 lần, tổng ngày đóng băng $\le 60$ ngày)...]
-- **BR-PKG04:** [Điền quy tắc gia hạn trực tuyến qua app di động...]
-- *[Điền thêm các quy tắc gói dịch vụ khác nếu có...]*
+- **BR-PKG01 (Danh mục phân loại và quyền lợi gói dịch vụ):** Hệ thống cung cấp 3 nhóm gói dịch vụ chính:  
+  - (1) **Gói Trọn gói:** Thời hạn cố định 1, 3, 6 hoặc 12 tháng; phạm vi áp dụng toàn hệ thống (12 chi nhánh); bao gồm quyền tập Gym, Yoga, GroupX (không cần đặt lịch trước) và Sauna không giới hạn số lần; gói không bao gồm buổi tập kèm PT 1-1 và không bao gồm dịch vụ Spa có KTV.  
+  - (2) **Gói PT 1-1:** Định mức theo số buổi (12, 24 hoặc 36 buổi); phạm vi áp dụng tại đúng 1 chi nhánh đăng ký; không giới hạn ngày hết hạn theo tháng.
+  - (3) **Vé Spa lẻ:** Định mức 1 lượt sử dụng; phạm vi tại 1 chi nhánh; bán nội bộ cho hội viên; mỗi lần bán tạo một hóa đơn riêng và không tạo bản ghi đăng ký gói.
+- **BR-PKG02 (Đa đăng ký gói và vòng đời trạng thái gói):** Một hội viên có thể sở hữu nhiều đăng ký gói dịch vụ đồng thời tại cùng một thời điểm (ví dụ: vừa có gói Trọn gói 12 tháng, vừa có gói PT 1-1 36 buổi). Trạng thái của một đăng ký gói chỉ nhận một trong 3 giá trị hợp lệ: `đang hoạt động`, `hết hạn`, hoặc `hủy`.  
+- **BR-PKG03 (Tính bất biến và quy tắc nối tiếp thời hạn khi gia hạn gói Trọn gói):** Mỗi lần gia hạn gói dịch vụ (tại quầy hoặc trực tuyến) đều tạo ra một bản ghi đăng ký mới trong bản ghi đăng ký gói, tuyệt đối không chỉnh sửa hay ghi đè lên bản ghi đăng ký cũ. Đối với gói Trọn gói:  
+  - Nếu gói cũ còn hiệu lực tại thời điểm gia hạn: `NgayBatDau` của gói mới = `NgayHetHan` của gói cũ + 1 ngày (nối tiếp liên tục).  
+  - Nếu gói cũ đã hết hạn: `NgayBatDau` = Ngày thanh toán thành công.  
+  - `NgayHetHan` mới = `NgayBatDau` + Số tháng của gói (1, 3, 6 hoặc 12 tháng).  
+- **BR-PKG04 (Quy tắc hiệu lực và số buổi của gói PT 1-1):** Gói PT 1-1 không có ngày hết hạn cố định. Gói PT 1-1 chỉ hết hiệu lực và chuyển sang trạng thái `hết hạn` khi không còn buổi tập nào. Khi hội viên mua thêm gói PT, số buổi mới được ghi nhận độc lập vào đăng ký mới theo định mức gói mua, không cộng dồn sửa đổi đăng ký cũ.  
+- **BR-PKG05 (Quy định thực hiện gia hạn trực tuyến):** Hội viên chỉ được phép thực hiện gia hạn gói trực tuyến qua ứng dụng di động khi thẻ hội viên đang ở trạng thái `hoạt động`. Giao dịch gia hạn trực tuyến thành công tự động tạo một hóa đơn thanh toán trực tuyến không có nhân viên xử lý; đăng ký gói mới chỉ có hiệu lực sau khi hóa đơn được xác nhận thanh toán thành công. Mỗi giao dịch gia hạn chỉ áp dụng cho đúng một gói (Trọn gói hoặc PT 1-1; không áp dụng cho vé Spa lẻ).  
+- **BR-PKG06 (Tiêu chí cảnh báo gói dịch vụ sắp hết hạn/hết buổi):** Hệ thống nhận diện gói tập sắp hết để phục vụ thông báo và thống kê chăm sóc khách hàng dựa theo từng loại gói:  
+  - Gói Trọn gói: Đang ở trạng thái `đang hoạt động` VÀ `NgayHetHan` nằm trong khoảng 7 ngày tới tính từ ngày truy vấn.  
+  - Gói PT 1-1: Đang ở trạng thái `đang hoạt động` VÀ số buổi tập còn lại từ 3 buổi trở xuống.  
 
 ##### 2.1.1.4. Quy tắc Dịch vụ Spa & Kỹ thuật viên (BR-SPA)
 > [!NOTE]
 > **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.1.1** (Vé Spa lẻ, gói Spa), Mục **1.5.1.3** (Quản lý KTV Spa: 48 KTV, 4 KTV/CN, thực thể con của Nhân sự, 1 KTV/ca chỉ nhận 1 lịch).
-> - **Chức năng:** **CN06** (`BR-CN06-01` đến `04`: Quy tắc đặt/hủy Spa, kiểm tra KTV trống, hủy trước 2h, vé lẻ tạo HĐ riêng).
+> - **Chính sách nền:** Mục **1.1** (Tổng quan dịch vụ Spa), Mục **1.5.1.1** (Vé Spa lẻ), Mục **1.5.1.3** (Quản lý KTV Spa: 48 KTV, 4 KTV/CN, thực thể con của Nhân sự).
+> - **Chức năng:** **CN06** (`BR-CN06-01` đến `BR-CN06-06`: Quy tắc đặt/hủy Spa, Luồng thanh toán trước qua hóa đơn, kiểm tra KTV trống, hủy trước 2h, giải phóng vé khi hủy).
 
-- **BR-SPA01:** [Điền quy tắc danh mục dịch vụ Spa, thời lượng, bảng giá vé lẻ vs gói combo...]
-- **BR-SPA02:** [Điền quy tắc phân bổ Kỹ thuật viên: 1 KTV trong 1 ca chỉ nhận tối đa 1 lịch hẹn chưa hủy...]
-- **BR-SPA03:** [Điền quy tắc thời gian đặt trước tối thiểu và thời gian hủy lịch trước tối thiểu 2 giờ...]
-- **BR-SPA04:** [Điền quy tắc vé Spa lẻ tạo hóa đơn riêng khi thanh toán...]
-- *[Điền thêm các quy tắc Spa khác nếu có...]*
+- **BR-SPA01 (Hình thức cung cấp dịch vụ và hóa đơn vé Spa lẻ):** Dịch vụ Spa tại FitLife Hub chỉ được cung cấp dưới hình thức Vé Spa lẻ (định mức 1 lượt sử dụng); hệ thống không áp dụng hình thức gói Spa dài hạn theo tháng. Mỗi lần bán vé Spa lẻ tạo đúng một hóa đơn thanh toán riêng biệt tại quầy, không gộp chung với gói tập hay hàng hóa khác và không tạo bản ghi trong bảng bản ghi đăng ký gói.  
+- **BR-SPA02 (Kỹ thuật viên Spa và phân bổ chi nhánh công tác):** Kỹ thuật viên (KTV) Spa là một chức danh chuyên môn thuộc thực thể Nhân sự; kế thừa các thông tin định danh và lịch sử điều chuyển từ hồ sơ nhân sự. Mỗi chi nhánh có định mức 4 KTV Spa (toàn hệ thống 48 KTV). KTV chỉ được tiếp nhận lịch hẹn Spa tại chi nhánh mà mình đang công tác hợp lệ vào ngày hẹn đó.  
+- **BR-SPA03 (Quy tắc chống trùng lịch Kỹ thuật viên Spa tuyệt đối):** Mỗi lịch hẹn Spa do đúng một KTV đảm nhận và diễn ra trong đúng một ca 60 phút (dùng chung danh mục khung giờ với lịch tập PT). Trong cùng một ngày và một ca làm việc, mỗi KTV Spa chỉ nhận tối đa một lịch hẹn chưa hủy (lịch hẹn ở trạng thái `Đã đặt` hoặc `Đã hoàn thành`). Hệ thống chặn tuyệt đối việc xếp lịch trùng ca cho KTV.  
+- **BR-SPA04 (Cơ chế liên kết Hóa đơn vé Spa lẻ - Luồng thanh toán trước):** Hệ thống áp dụng quy trình thanh toán trước: Hội viên bắt buộc phải mua vé Spa lẻ tại quầy để có mã hóa đơn hợp lệ, sau đó mới dùng mã hóa đơn này để đặt lịch hẹn Spa. Mỗi lịch hẹn Spa gắn với đúng một hóa đơn vé Spa lẻ. Tại một thời điểm, mỗi hóa đơn vé Spa lẻ chỉ được sử dụng cho tối đa một lịch hẹn chưa hủy.  
+- **BR-SPA05 (Thời hạn hủy lịch Spa và cơ chế giải phóng vé):** Hội viên chỉ được phép hủy lịch hẹn Spa trước giờ bắt đầu của ca hẹn tối thiểu 2 giờ. Khi lịch hẹn được hủy hợp lệ, trạng thái lịch hẹn chuyển sang `Hủy`, đồng thời hóa đơn vé Spa lẻ liên kết được hệ thống tự động giải phóng (trở về trạng thái chưa dùng) để hội viên có thể đặt lại vào ca hẹn khác.  
+- **BR-SPA06 (Khách hàng sử dụng dịch vụ Spa):** Dịch vụ Spa chỉ bán và phục vụ nội bộ cho hội viên đã có tài khoản/hồ sơ trong hệ thống. Một hội viên có thể đặt 0 hoặc nhiều lịch hẹn Spa theo thời gian; mỗi lịch hẹn Spa thuộc về đúng một hội viên xác định.  
 
 ---
 
