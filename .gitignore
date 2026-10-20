@@ -23,6 +23,7 @@ data-gen/output/
 *.mdf
 *.ldf
 *.ndf
+*.history/
 
 # Cấu hình IDE cá nhân
 .vscode/
