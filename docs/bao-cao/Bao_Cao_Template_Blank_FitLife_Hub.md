@@ -391,7 +391,7 @@
 - **BR-LOY07:** Một ưu đãi voucher có thể được nhiều tài khoản đổi nhiều lần; mỗi lượt đổi thuộc đúng một ưu đãi và đúng một tài khoản.
 - **BR-LOY08:** Mỗi lượt đổi voucher thành công trừ điểm của tài khoản và tạo đúng một dòng lịch sử loại Đổi; mỗi dòng loại Đổi do đúng một lượt đổi tạo ra.
 - **BR-LOY09:** Mỗi lượt đổi tạo một voucher có mã riêng và hạn sử dụng. Voucher chỉ dùng một lần, cho một hóa đơn của chính hội viên đã đổi, trước hạn sử dụng.
-- **BR-LOY10:** Hội viên chỉ xem được tài khoản và hóa đơn của chính mình; chức năng chỉ đọc. Màn hình hiển thị điểm hiện tại, hạng hiện tại, tổng chi tiêu 12 tháng gần nhất, số tiền còn thiếu để lên hạng kế tiếp, cùng lịch sử tích điểm/đổi điểm, lịch sử thay đổi hạng và lịch sử chi tiêu.
+- **BR-LOY10:** Hội viên chỉ xem được tài khoản và hóa đơn của chính mình; chức năng chỉ đọc. Màn hình hiển thị điểm hiện tại, hạng hiện tại, tổng chi tiêu 12 tháng gần nhất, cùng lịch sử tích điểm/đổi điểm, lịch sử thay đổi hạng và lịch sử chi tiêu.
 
 ---
 
@@ -541,11 +541,11 @@
 ##### 2.5.1.3. Cấp Nghiệp vụ tại quầy: Lễ tân & Bán lẻ (Quyên)
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **KB03** | Bán gói tập, áp dụng Voucher và nâng hạng Loyalty | `HOA_DON` (W), `DANG_KY_GOI` (W), `TAI_KHOAN_LOYALTY` (W), `VOUCHER` (W) | Giao dịch / Transaction | **~150 - 200 hóa đơn/ngày** toàn hệ thống | Lập hóa đơn tại quầy, trừ mã voucher, tự động tính điểm tích lũy và cập nhật hạng mà không làm đơ máy in. |
-| **CN01** | Đăng ký hội viên mới và cấp thẻ, mã QR | `HOI_VIEN` (W), `THE_HOI_VIEN` (W) | Ghi / Insert | **~50 hội viên mới/ngày** (~4 HV/ngày/CN) | Tiếp nhận hồ sơ khách mới, nhập CCCD, chụp ảnh, sinh mã QR duy nhất và gắn chi nhánh đăng ký ban đầu. |
-| **CN02** | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `DANG_KY_GOI` (W) | Giao dịch / Transaction | **~180 - 240 vé Spa lẻ/ngày**; ~110-150 gói tập/ngày | Xử lý thanh toán các gói tập trực tiếp tại quầy hoặc xuất vé lẻ dịch vụ Spa/xông hơi. |
-| **CN07** | Lễ tân tra cứu nhanh tình trạng gói tại quầy | `THE_HOI_VIEN` (R), `DANG_KY_GOI` (R) | Đọc tức thời / Index Seek | **~300 lượt/ngày** (~25 lượt/ngày/CN) | Hỗ trợ tìm kiếm theo SĐT hoặc CCCD khi khách quên mang điện thoại/thẻ để kiểm tra quyền vào cửa. |
-| **CN11** | Lập hóa đơn bán lẻ sản phẩm và tra cứu tồn kho | `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `TON_KHO` (R/W) | Giao dịch / Transaction | Tra tồn kho: **~1.000 lượt/ngày**; Bán lẻ: **~600 - 750 HĐ/ngày** | Quét mã vạch bán nước suối, Whey protein, găng tay tại quầy POS; tự động trừ số lượng tồn kho của chi nhánh. |
+| **KB03** | Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên | `HOA_DON` (R/W), `CHI_TIET_HOA_DON` (W), `TON_KHO` (R/W), `GOI_DICH_VU` (R), `SAN_PHAM` (R), `NHAN_SU` (R), `CHUC_VU` (R), `CHI_NHANH` (R), `HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `HANG_HOI_VIEN` (R), `LICH_SU_TICH_DIEM` (W), `LICH_SU_THAY_DOI_HANG` (W), `DOI_VOUCHER` (R), `UU_DAI_VOUCHER` (R), `DANG_KY_GOI` (W) | Giao dịch / Transaction | **960 - 1.240 hóa đơn/ngày**. Cập nhật điểm và hạng: **~990 - 1.045 lần/ngày** | Lập hóa đơn tại quầy, trừ mã voucher, tự động tính điểm tích lũy và cập nhật hạng hội viên mà không làm chậm việc in hóa đơn |
+| **CN01** | Đăng ký hội viên mới và cấp thẻ, mã QR | `HOI_VIEN` (R/W), `DANG_KY_GOI` (R), `THE_HOI_VIEN` (W), `CHI_NHANH` (R), `NHAN_SU` (R) | Ghi / Insert | **~50 hội viên mới/ngày**; ~50 thẻ và mã QR cấp mỗi ngày | Tiếp nhận hồ sơ khách mới, kiểm tra đảm bảo không trùng CCCD, SĐT, Email, gắn chi nhánh đăng ký và cấp thẻ, mã QR duy nhất sau khi hội viên thanh toán gói đầu tiên. |
+| **CN02** | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `NHAN_SU` (R) | Giao dịch / Transaction | Đăng ký mới và gia hạn gói: **150 - 200 giao dịch/ngày**; mua gói PT: **30 - 50 giao dịch/ngày**; vé Spa lẻ: **180 - 240 giao dịch/ngày** | Xử lý thanh toán các gói tập trực tiếp tại quầy hoặc xuất vé lẻ dịch vụ Spa/xông hơi. |
+| **CN07** | Lễ tân tra cứu nhanh tình trạng gói tại quầy | `HOI_VIEN` (R), `DANG_KY_GOI` (R), `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R) | Đọc tức thời / Index Seek | **~300 lượt/ngày** | Hỗ trợ tìm hội viên theo SĐT, CCCD hoặc mã thẻ khi khách quên mang điện thoại/thẻ để kiểm tra quyền vào cửa. |
+| **CN11** | Lập hóa đơn bán lẻ sản phẩm và tra cứu tồn kho | `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `SAN_PHAM` (R), `DANH_MUC_SP` (R), `TON_KHO` (R/W), `NHAN_SU` (R), `CHI_NHANH` (R), `HOI_VIEN` (R) | Giao dịch / Transaction | Bán lẻ: **600 - 750 hóa đơn/ngày**; tra cứu tồn kho: **~1.000 lượt/ngày** | Tra cứu tồn kho và bán các sản phẩm bán lẻ tại quầy bán lẻ; tự động trừ số lượng tồn kho của chi nhánh. |
 
 ---
 
