@@ -303,12 +303,12 @@
 > - **Chính sách nền:** Mục **1.5.2.2** (Quy định đặt, hủy lịch PT và khung giờ ca: đặt trước $\ge 2$h, hủy trước $\ge 2$h, ca 60 phút từ 6h-21h).
 > - **Kịch bản:** **KB2** (Toàn bộ `BR2-01` đến `BR2-06`: Kiểm tra slot trống, 1 PT/ca chỉ dạy 1 HV, chặn tuyệt đối Overbooking).
 
-- **BR-PT01:** [Điền quy tắc điều kiện số buổi PT khả dụng trong gói phải $> 0$...]
-- **BR-PT02:** [Điền quy tắc khung giờ ca dạy chuẩn (ca 60 phút từ 06:00 đến 21:00 hàng ngày)...]
-- **BR-PT03:** [Điền quy tắc chống Overbooking tuyệt đối: 1 PT tại 1 ca chỉ kèm đúng 1 hội viên...]
-- **BR-PT04:** [Điền quy tắc chống trùng lịch của hội viên trong cùng khung giờ...]
-- **BR-PT05:** [Điền quy tắc hủy lịch trước tối thiểu 2 giờ, chính sách phạt trừ buổi khi vắng mặt...]
-- *[Điền thêm các quy tắc đặt lịch PT khác nếu có...]*
+- **BR-PT01:** Hội viên chỉ được đặt lịch khi có gói PT còn hiệu lực và số buổi PT còn lại lớn hơn số lịch hẹn của chính gói đó đang ở trạng thái “Đã đặt”. Việc kiểm tra và tạo lịch hẹn phải thuộc cùng một giao dịch.
+- **BR-PT02:** Lịch PT sử dụng các ca cố định, mỗi ca 60 phút trong khung giờ hoạt động từ 06:00 đến 21:00; hội viên chỉ chọn một ca đã được khai báo.
+- **BR-PT03:** Một PT trong cùng một ngày và một ca chỉ có tối đa một lịch hẹn chưa hủy. Hệ thống phải chặn tuyệt đối Overbooking khi có nhiều yêu cầu đặt đồng thời.
+- **BR-PT04:** PT được đặt phải đang làm việc tại chi nhánh được chọn vào ngày tập; ca dạy, chi nhánh và ngày tập phải hợp lệ trước khi ghi lịch hẹn.
+- **BR-PT05:** Hội viên chỉ được hủy lịch trước giờ bắt đầu ca tối thiểu 2 giờ. Yêu cầu hủy trễ bị từ chối hoặc chuyển sang quy trình xử lý thủ công.
+- **BR-PT06:** Đặt hoặc hủy lịch không làm thay đổi số buổi PT còn lại. Số buổi chỉ giảm khi buổi tập được xác nhận hoàn thành và không được âm.
 
 ##### 2.1.2.2. Quy tắc Hoàn thành buổi tập và Giáo án (BR-SES)
 > [!NOTE]
@@ -317,11 +317,12 @@
 > - **Kịch bản:** **KB6** (`BR6-01` đến `BR6-03`, `BR6-06`: Xem ca dạy trong ngày, xác nhận hoàn thành, trừ số buổi còn lại).
 > - **Chức năng:** **CN10** (`BR-CN10-01` đến `03`: PT xem danh sách học viên phụ trách & số buổi còn lại).
 
-- **BR-SES01:** [Điền quy tắc PT tra cứu lịch dạy cá nhân trong ngày theo thời gian thực...]
-- **BR-SES02:** [Điền quy tắc PT xác nhận hoàn thành buổi tập trên ứng dụng di động...]
-- **BR-SES03:** [Điền quy tắc hệ thống tự động giảm số buổi còn lại trong gói của hội viên đi 1...]
-- **BR-SES04:** [Điền quy tắc ghi nhận buổi tập hoàn thành làm căn cứ tính hoa hồng cho PT...]
-- *[Điền thêm các quy tắc buổi tập khác nếu có...]*
+- **BR-SES01:** PT chỉ được tra cứu lịch dạy, xác nhận hoàn thành và cập nhật tiến độ đối với các lịch hẹn do chính PT đó phụ trách.
+- **BR-SES02:** PT chỉ được xem danh sách học viên đang phụ trách khi học viên có gói PT còn hiệu lực và còn số buổi khả dụng; số buổi hiển thị lấy từ gói PT hiện hành.
+- **BR-SES03:** Một buổi tập chỉ được xác nhận hoàn thành khi đang ở trạng thái “Đã đặt”; lịch đã hủy hoặc đã hoàn thành không được xác nhận lại.
+- **BR-SES04:** Khi buổi tập được xác nhận hoàn thành, hệ thống giảm một buổi PT của đúng gói liên quan; số buổi còn lại không được âm.
+- **BR-SES05:** Mỗi lịch hẹn đã hoàn thành có tối đa một bản ghi chi tiết buổi tập để lưu nội dung tập và ghi chú tiến độ.
+- **BR-SES06:** Việc xác nhận hoàn thành tạo dữ liệu buổi tập làm căn cứ cho hiệu suất và hoa hồng; chỉ các buổi đã hoàn thành mới được tính, còn lịch hủy hoặc chưa hoàn thành bị loại trừ.
 
 ##### 2.1.2.3. Quy tắc Chỉ số InBody & Đánh giá HLV (BR-INB / BR-REV)
 > [!NOTE]
@@ -330,11 +331,14 @@
 > - **Kịch bản:** **KB6** (`BR6-04`, `BR6-05`: Quyền hạn nhập InBody: chiều cao, cân nặng, PBF, SMM, BMI), **KB7** (`BR7-01` đến `BR7-06`: Hội viên xem lịch sử tập, chấm sao 1-5 và nhận xét HLV).
 > - **Chức năng:** **CN08** (`BR-CN08-01` đến `03`: Hiệu suất HLV = số buổi dạy + điểm đánh giá trung bình).
 
-- **BR-INB01:** [Điền quy tắc các chỉ số sinh trắc bắt buộc khi đo InBody (Chiều cao, Cân nặng, PBF, SMM, BMI)...]
-- **BR-INB02:** [Điền quy tắc chỉ HLV cá nhân hoặc nhân viên y tế mới có quyền nhập kết quả đo InBody...]
-- **BR-REV01:** [Điền quy tắc gửi thông báo mời hội viên đánh giá chất lượng buổi tập (1 - 5 sao) sau khi hoàn thành...]
-- **BR-REV02:** [Điền quy tắc điểm đánh giá trung bình của HLV được tính trên các ca hoàn thành trong 90 ngày gần nhất...]
-- *[Điền thêm các quy tắc InBody và đánh giá khác nếu có...]*
+- **BR-INB01:** Chỉ số InBody chỉ được thêm hoặc cập nhật cho đúng hội viên của buổi tập đã hoàn thành; các chỉ số định lượng phải nằm trong miền giá trị hợp lệ của lược đồ.
+- **BR-INB02:** Kết quả đo InBody gắn với hội viên, PT ghi nhận, ngày đo và buổi tập tương ứng nếu có. PT có thể bổ sung chỉ số hoặc cập nhật ghi chú tiến độ cho buổi đã hoàn thành mà không trừ thêm số buổi PT.
+- **BR-REV01:** Hội viên chỉ được tra cứu lịch sử check-in, gói tập, lịch PT và chỉ số InBody thuộc chính hồ sơ của mình.
+- **BR-REV02:** Một đánh giá phải gắn với đúng buổi tập đã hoàn thành, do đúng PT hướng dẫn và do đúng hội viên tham gia gửi.
+- **BR-REV03:** Mỗi buổi tập đã hoàn thành được đánh giá tối đa một lần; điểm sao là số nguyên từ 1 đến 5 và nhận xét là tùy chọn.
+- **BR-REV04:** Trạng thái “đã đánh giá” được suy ra từ bản ghi đánh giá tồn tại; hệ thống không cập nhật lại trạng thái của chi tiết buổi tập.
+- **BR-REV05:** Quản lý chi nhánh chỉ xem hiệu suất HLV thuộc chi nhánh mình trong khoảng thời gian chọn; số buổi dạy chỉ tính từ các buổi đã hoàn thành, còn điểm đánh giá là trung bình của các đánh giá hợp lệ.
+- **BR-REV06:** PT chỉ xem hiệu suất, điểm đánh giá và hoa hồng tạm tính của chính mình. Hoa hồng chỉ là số theo dõi trong tháng, tính theo chính sách có hiệu lực tại chi nhánh nơi buổi tập diễn ra và chưa phải số chốt lương.
 
 ---
 
@@ -453,10 +457,10 @@
 - **`KY_THUAT_VIEN`** (`MaKTV` [PK, FK], `ChungChi`, `TrangThai`)
 
 #### 2.3.2. Phân hệ Huấn luyện viên (PT), Lịch tập & InBody (Vỹ)
-- **`LICH_HEN_PT`** (`MaLichHen` [PK], `MaDK` [FK], `MaHV` [FK], `MaHLV` [FK], `MaCN` [FK], `NgayTap`, `KhungGioBatDau`, `KhungGioKetThuc`, `TrangThai`)
-- **`CHI_TIET_BUOI_TAP`** (`MaBuoiTap` [PK], `MaLichHen` [FK], `GioBatDauThucTe`, `GioKetThucThucTe`, `GhiChuGiaoAn`)
-- **`CHI_SO_THE_HINH`** (`MaInBody` [PK], `MaHV` [FK], `MaPT_Do` [FK], `NgayDo`, `ChieuCao`, `CanNang`, `TyLeMo_PBF`, `KhoiLuongCo_SMM`, `BMI`)
-- **`DANH_GIA_PT`** (`MaDanhGia` [PK], `MaBuoiTap` [FK], `MaHV` [FK], `MaHLV` [FK], `SoSao` [1-5], `NhanXet`, `NgayDanhGia`)
+- **`LICH_HEN_PT`** (`MaLichHen` [PK], `MaHV` [FK], `MaHLV` [FK], `MaDangKy` [FK], `MaCa` [FK], `MaCN` [FK], `NgayTap`, `TrangThai`, `ThoiDiemHuy`)
+- **`CHI_TIET_BUOI_TAP`** (`MaBuoiTap` [PK], `MaLichHen` [FK], `ThoiDiemHoanThanh`, `NoiDungTap`, `GhiChuTienDo`, `TrangThai`)
+- **`CHI_SO_THE_HINH`** (`MaInBody` [PK], `MaHV` [FK], `MaHLV` [FK], `MaBuoiTap` [FK, có thể rỗng], `NgayDo`, `ChieuCao`, `CanNang`, `TyLeMo_PBF`, `KhoiLuongCo_SMM`, `BMI`, `GhiChu`)
+- **`DANH_GIA_PT`** (`MaDanhGia` [PK], `MaBuoiTap` [FK, UNIQUE], `MaHV` [FK], `MaHLV` [FK], `SoSao` [1-5], `NhanXet` [tùy chọn], `NgayDanhGia`)
 - **`MUC_TIEU_TAP_LUYEN`** (`MaMucTieu` [PK], `MaHV` [FK], `LoaiMucTieu`, `CanNangMucTieu`, `HanHoanThanh`, `TrangThai`)
 
 #### 2.3.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)
