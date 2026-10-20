@@ -391,7 +391,7 @@
 - **BR-LOY07:** Một ưu đãi voucher có thể được nhiều tài khoản đổi nhiều lần; mỗi lượt đổi thuộc đúng một ưu đãi và đúng một tài khoản.
 - **BR-LOY08:** Mỗi lượt đổi voucher thành công trừ điểm của tài khoản và tạo đúng một dòng lịch sử loại Đổi; mỗi dòng loại Đổi do đúng một lượt đổi tạo ra.
 - **BR-LOY09:** Mỗi lượt đổi tạo một voucher có mã riêng và hạn sử dụng. Voucher chỉ dùng một lần, cho một hóa đơn của chính hội viên đã đổi, trước hạn sử dụng.
-- **BR-LOY10:** Hội viên chỉ xem được tài khoản và hóa đơn của chính mình; chức năng chỉ đọc. Màn hình hiển thị điểm hiện tại, hạng hiện tại, tổng chi tiêu 12 tháng gần nhất, cùng lịch sử tích điểm/đổi điểm, lịch sử thay đổi hạng và lịch sử chi tiêu.
+- **BR-LOY10:** Hội viên chỉ xem được tài khoản và hóa đơn của chính mình; chức năng chỉ đọc. Màn hình hiển thị điểm hiện tại, hạng hiện tại, tổng chi tiêu 12 tháng gần nhất, số tiền còn thiếu để lên hạng kế tiếp, cùng lịch sử tích điểm/đổi điểm, lịch sử thay đổi hạng và lịch sử chi tiêu.
 
 ---
 
