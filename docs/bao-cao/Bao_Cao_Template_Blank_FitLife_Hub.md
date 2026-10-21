@@ -11,17 +11,18 @@
 ### THÔNG TIN NHÓM VÀ HỌC PHẦN
 - **Môn học:** Cơ sở dữ liệu Nâng cao (Advanced Databases)
 - **Học kỳ / Năm học:** Học kỳ 1 – Năm học 2026 - 2027
-- **Lớp học phần:** [Điền mã lớp học phần, ví dụ: 23CLC01]
-- **Nhóm thực hiện:** Nhóm [Điền số nhóm]
-- **Giảng viên hướng dẫn:** [Điền tên Giảng viên lý thuyết / Giảng viên thực hành]
+- **Lớp học phần:** 24HTTT03
+- **Nhóm thực hiện:** ADB.24C03.04
+- **Giảng viên hướng dẫn:** Nguyễn Trần Minh Thư, Hồ Thị Hoàng Vy
+
 
 ### DANH SÁCH THÀNH VIÊN NHÓM
-| STT | Họ và Tên | MSSV | Email sinh viên | Vai trò / Phân hệ phụ trách chính |
+| STT | Họ và Tên | MSSV | Email sinh viên | 
 | :--: | :--- | :---: | :--- | :--- |
-| 1 | [Điền Họ tên TV1 - Trưởng nhóm] | [MSSV 1] | [Email 1] | Nhóm trưởng - Phân hệ Hội viên, Gói tập, Check-in & Spa (KB1, KB7) |
-| 2 | [Điền Họ tên TV2] | [MSSV 2] | [Email 2] | Thành viên - Phân hệ Huấn luyện viên (PT), Lịch tập & InBody (KB2, KB6) |
-| 3 | [Điền Họ tên TV3] | [MSSV 3] | [Email 3] | Thành viên - Phân hệ Hóa đơn, Bán lẻ & Loyalty (KB3) |
-| 4 | [Điền Họ tên TV4] | [MSSV 4] | [Email 4] | Thành viên - Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (KB4, KB5, KB8) |
+| 1 | Vũ Việt Huy | 24127406 | [Email 1] | 
+| 2 | Trần Thái Vỹ | 24127264 | [Email 2] |
+| 3 | Ngô Tuyết Quyên | 24127527 | [Email 3] |
+| 4 | Châu Phụng Mỹ | 24127453 | [Email 4] |
 
 ---
 
