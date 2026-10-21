@@ -395,10 +395,10 @@
 - **BR-ORG01:** Mỗi chi nhánh được định danh bằng mã MaCN duy nhất, lưu trữ đầy đủ địa chỉ, số điện thoại, khung giờ vận hành (GioMoCua, GioDongCua) và sức chứa tối đa thiết kế khoảng 600 người/chi nhánh làm căn cứ tính tỷ lệ lấp đầy.
 - **BR-ORG02:** Một chi nhánh thiết lập và sở hữu nhiều dịch vụ/tiện ích đi kèm (như Khu Gym, Phòng Yoga, Phòng GroupX, Khu Spa, Cửa hàng F&B). Mỗi tiện ích đi kèm thuộc về đúng một chi nhánh sở hữu.
 - **BR-ORG03:** Một chi nhánh sở hữu và quản lý nhiều thiết bị. Mỗi thiết bị thuộc về đúng một chi nhánh cố định và không áp dụng nghiệp vụ điều chuyển thiết bị giữa các chi nhánh. Quản lý chi nhánh chỉ được tra cứu danh mục thiết bị thuộc chi nhánh phụ trách.
-- **BR-ORG04:** Thiết bị được phân thành loại thông thường (máy chạy bộ, tạ) và thiết bị cổng (ThietBiCong). Mỗi thiết bị phải luôn được theo dõi và cập nhật trạng thái hoạt động chính xác (DangHoatDong, BaoTri, Hong). Thiết bị cổng kết nối trực tiếp với lượt quét mã QR check-in ra/vào phòng tập.
+- **BR-ORG04:** Thiết bị được phân thành loại thông thường (máy chạy bộ, tạ) và thiết bị cổng (ThietBiCong). Mỗi thiết bị phải luôn được theo dõi và cập nhật trạng thái hoạt động chính xác (DangHoatDong, BaoTri, Hong). Thiết bị cổng kết nối trực tiếp với lượt quét mã QR check-in vào phòng tập.
 
 
-##### 2.1.4.2. Quy tắc Nhân sự, Ca trực & Điều chuyển công tác (BR-STAFF)
+##### 2.1.4.2. Quy tắc Nhân sự & Điều chuyển công tác (BR-STAFF)
 > [!NOTE]
 > **Nguồn trích xuất từ file đặc tả:**
 > - **Chính sách nền:** Mục **1.5.4.1** (Phân cấp vai trò nhân sự), Mục **1.5.4.2** (Chính sách hoa hồng PT theo buổi dạy thực tế tại chi nhánh).
@@ -411,6 +411,7 @@
 - **BR-STAFF04:** Trong bảng ghi lịch sử điều chuyển, nếu có NgayKetThuc thì phải NgayKetThuc >= NgayBatDau. Các khoảng thời gian điều chuyển [NgayBatDau, NgayKetThuc] của cùng một nhân sự tuyệt đối không được chồng lấn lên nhau.
 - **BR-STAFF05:** Ban Quản lý từng chi nhánh lập đề xuất khung hoa hồng riêng theo đơn giá cố định (VNĐ/buổi) hoặc tỷ lệ phần trăm (%) tương ứng từng loại gói tập. Khung hoa hồng này chỉ có hiệu lực sau khi được Ban Giám đốc phê duyệt toàn hệ thống.
 - **BR-STAFF06:** Hoa hồng chỉ được tính đối với các buổi dạy đã xác nhận hoàn thành (TrangThai = 'DaHoanThanh') trong bảng chi tiết buổi tập. Mức hoa hồng áp dụng cho mỗi buổi dạy được tra cứu theo chính sách của chi nhánh nơi PT công tác tại chính thời điểm buổi tập diễn ra (NgayTap nằm trong [NgayBatDau, NgayKetThuc] của bảng lịch sử điều chuyển), không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng.
+- **BR-STAFF07:** Mỗi bản ghi điều chuyển ghi nhận nhân sự làm việc tại đúng một chi nhánh trong một giai đoạn. Quyết định điều chuyển nhân sự toàn chuỗi do Ban Giám đốc phê duyệt.
 
 ##### 2.1.4.3. Quy tắc Giám sát Lấp đầy & Báo cáo định kỳ (BR-REP)
 > [!NOTE]
@@ -421,9 +422,10 @@
 
 - **BR-REP01:** Tỷ lệ lấp đầy phòng tập của một khung giờ được tính bằng số lượng hội viên có mặt cùng lúc (xác định từ lượt check-in và thời gian lưu lại trung bình 1,5 giờ) chia cho sức chứa tối đa (SucChua khoảng 600 người) của chi nhánh đó.
 - **BR-REP02:** Quản lý chi nhánh chỉ được xem báo cáo đóng ca (2 lần/ngày) và báo cáo doanh thu tại chi nhánh mình phụ trách. Ban Giám đốc có quyền truy cập toàn bộ báo cáo tổng hợp doanh thu 12 chi nhánh, so sánh hiệu quả kinh doanh toàn chuỗi và phân vùng dữ liệu theo tháng.
-- **BR-REP03:** Doanh thu từng chi nhánh tính dựa trên tổng giá trị hóa đơn đã thanh toán thành công thuộc chi nhánh đó trong 6 tháng gần nhất. Gói dịch vụ có doanh thu cao nhất toàn hệ thống được xếp hạng dựa trên tổng thành tiền các dòng chi tiết bán gói (chi tiết hóa đơn có MaGoi IS NOT NULL) trong cùng kỳ báo cáo 6 tháng.
+- **BR-REP03:** Doanh thu chi nhánh được tính bằng tổng ThanhTien (số tiền thực trả sau voucher) của các hóa đơn đã thanh toán thành công thuộc chi nhánh đó trong 6 tháng gần nhất. Gói dịch vụ có doanh thu cao nhất toàn hệ thống được xếp hạng dựa trên tổng thành tiền các dòng chi tiết bán gói (chi tiết hóa đơn có MaGoi IS NOT NULL) trong cùng kỳ báo cáo 6 tháng.
 - **BR-REP04:** Gói tập và sản phẩm bán chạy nhất tại từng chi nhánh được xếp theo tổng số lượng bán của các dòng chi tiết hóa đơn thuộc chi nhánh trong kỳ thống kê. Trường hợp số lượng bằng nhau sẽ ưu tiên mặt hàng có tổng doanh thu cao hơn.
 - **BR-REP05:** Thống kê tỷ lệ phân bổ hạng hội viên (Silver, Gold, Platinum) được thực hiện trên phạm vi toàn bộ tài khoản Loyalty toàn hệ thống 12 chi nhánh dựa trên hạng hiện tại (xét duyệt từ tổng chi tiêu 12 tháng gần nhất).
+- **BR-REP06:** Doanh thu chi nhánh theo ngày, tháng, quý, năm được tính bằng tổng ThanhTien của các hóa đơn phát sinh tại chi nhánh đó. Hóa đơn thanh toán trực tuyến được tính cho chi nhánh nơi hội viên đăng ký.
 
 ---
 
@@ -472,12 +474,12 @@
 - **`VOUCHER`** (`MaVoucher` [PK], `CodeVoucher` [UK], `GiaTriGiam`, `GiaTriDonToiThieu`, `NgayHetHan`, `TrangThai`)
 
 #### 2.3.4. Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)
-- **`CHI_NHANH`** (`MaCN` [PK], `TenCN`, `DiaChi`, `SoDienThoai`, `GioMoCua`, `GioDongCua`, `SucChua`)
+- **`CHI_NHANH`** (`MaCN` [PK], `TenCN`, `DiaChi`, `Sdt`, `GioMoCua`, `GioDongCua`, `SucChua`, `TrangThai`)
 - **`DICH_VU_CHI_NHANH`** (`MaDVCN` [PK], `MaCN` [FK], `TenDichVu`, `TrangThai`)
 - **`THIET_BI`** (`MaThietBi` [PK], `MaCN` [FK], `TenThietBi`, `Loai`, `TrangThai`, `NgayBaoTriGanNhat`, `HanBaoTriTiepTheo`)
-- **`NHAN_SU`** (`MaNV` [PK], `HoTen`, `SDT`, `Email`, `CCCD`, `MaChucVu` [FK], `MaCN_HienTai` [FK], `LuongCoBan`, `NgayVaoLam`)
-- **`CHUC_VU`** (`MaChucVu` [PK], `TenChucVu`, `HeSoLuong`)
-- **`LICH_SU_DIEU_CHUYEN`** (`MaDieuChuyen` [PK], `MaNV` [FK], `MaCN_Cu` [FK], `MaCN_Moi` [FK], `NgayBatDau`, `NgayKetThuc`, `NguoiDuyet`)
+- **`NHAN_SU`** (`MaNV` [PK], `HoTen`, `Sdt`, `Email`, `CCCD`, `MaChucVu` [FK], `MaCN_HienTai` [FK], `LuongCoBan`, `NgayVaoLam`)
+- **`CHUC_VU`** (`MaChucVu` [PK], `TenCV`, `HeSoLuong`)
+- **`LICH_SU_DIEU_CHUYEN`** (`MaDieuChuyen` [PK], `MaNV` [FK], `MaCN ` [FK], `NgayBatDau`, `NgayKetThuc`, `NguoiDuyet`)
 - **`CHINH_SACH_HOA_HONG`** (`MaChinhSach` [PK], `MaCN` [FK], `LoaiGoi`, `DonGia`, `TyLeHoaHong`, `TrangThai`)
 
 ---
@@ -544,10 +546,10 @@
 | **CN04** | Danh sách hội viên check-in trong ngày theo khung giờ | **Yêu cầu 2:** Danh sách hội viên check-in trong ngày theo khung giờ | `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R), `CHI_NHANH` (R), `THIET_BI` (R) | **40 - 60 lượt/ngày** (Ad-hoc real-time) | Biểu đồ cột phân bố lượng khách theo các khung giờ (sáng, trưa, cao điểm chiều tối) tại chi nhánh. |
 | **CN14** | Thống kê gói tập & sản phẩm bán chạy nhất chi nhánh | **Yêu cầu 3:** Thống kê các gói tập/sản phẩm bán chạy nhất tại chi nhánh | `HOA_DON` (R),`CHI_TIET_HOA_DON` (R), `SAN_PHAM` (R), `GOI_DICH_VU` (R)`CHI_NHANH` (R),`NHAN_SU` (R), | Định kỳ cuối tuần / cuối tháng | Bảng xếp hạng Top 5 gói tập và Top 10 sản phẩm F&B có doanh thu và sản lượng bán cao nhất cơ sở (nếu bằng nhau ưu tiên mặt hàng có doanh thu cao hơn). |
 | **CN15** | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện | **Yêu cầu 4:** Báo cáo tồn kho thực phẩm bổ sung/phụ kiện | `TON_KHO` (R), `SAN_PHAM` (R), `DANH_MUC_SP` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Hàng ngày / Đầu ca sáng | Báo cáo chi tiết số lượng tồn theo danh mục, hạn sử dụng để quản lý tại chi nhánh phụ trách chủ động kế hoạch nhập kho. |
-| **CN17** | Nhập kho và điều chỉnh tồn kho chi nhánh | *(Chức năng nghiệp vụ bổ trợ cho Quản lý kho hàng)* | `PHIEU_KHO` (W), `CHI_TIET_PHIEU_KHO` (W), `TON_KHO` (W), `SAN_PHAM` (R), `NHAN_SU` (R), `CHI_NHANH` (R) | **12 phiếu/ngày** (1 phiếu/ngày/chi nhánh) | Tiếp nhận lô hàng mới từ nhà cung cấp hoặc điều chỉnh số lượng sau các đợt kiểm kê định kỳ tại chi nhánh. |
+| **CN17** | Nhập kho và điều chỉnh tồn kho chi nhánh | *(Chức năng nghiệp vụ bổ trợ cho Quản lý kho hàng)* | `PHIEU_KHO` (W), `CHI_TIET_PHIEU_KHO` (W), `TON_KHO` (R/W), `SAN_PHAM` (R), `NHAN_SU` (R), `CHI_NHANH` (R) | **12 phiếu/ngày** (1 phiếu/ngày/chi nhánh) | Tiếp nhận lô hàng mới từ nhà cung cấp hoặc điều chỉnh số lượng sau các đợt kiểm kê định kỳ tại chi nhánh. |
 | **CN08** | Quản lý xem hiệu suất làm việc của PT | **Yêu cầu 6:** Hiệu suất làm việc của HLV (Số buổi dạy, điểm đánh giá từ hội viên) |  `HUAN_LUYEN_VIEN` (R), `NHAN_SU` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `CHI_NHANH` (R) | 1 - 2 lần/tuần | Đánh giá tổng số buổi dạy hoàn thành và điểm số hài lòng trung bình (1-5 sao) của từng PT trong cơ sở. |
-| **CN05** | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | **Yêu cầu 7:** Thống kê hội viên sắp hết hạn gói tập hoặc lâu ngày chưa quay lại | `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R) | Hàng tuần / Đầu tháng | Thống kê danh sách hội viên còn hạn dưới 7 ngày hoặc không đi tập > 14 ngày tại chi nhánh để phục vụ chăm sóc khách hàng. |
-| **KB04** | Điều chuyển PT giữa chi nhánh & tính hoa hồng theo mốc thời gian | *(Phân hệ Nhân sự & Hoa hồng PT - Bài toán 5)* | `LICH_SU_DIEU_CHUYEN` (W), `NHAN_SU` (W) | **4 - 8 lượt/tháng** toàn chuỗi | Tạo quyết định điều chuyển PT/nhân viên từ chi nhánh này sang chi nhánh khác, ghi nhận mốc thời gian hiệu lực. |
+| **CN05** | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | **Yêu cầu 7:** Thống kê hội viên sắp hết hạn gói tập hoặc lâu ngày chưa quay lại | `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R) | Hàng tuần / Đầu tháng | Thống kê danh sách hội viên không đi tập > 30 ngày và hội viên còn gói hiệu lực tại chi nhánh để phục vụ chăm sóc khách hàng. |
+| **KB04** | Điều chuyển PT giữa chi nhánh & tính hoa hồng theo mốc thời gian | *(Phân hệ Nhân sự & Hoa hồng PT - Bài toán 5)* | `LICH_SU_DIEU_CHUYEN` (R/W), `HUAN_LUYEN_VIEN` (R), `CHI_TIET_BUOI_TAP` (R), `CHINH_SACH_HOA_HONG` (R), `CHI_NHANH` (R) | **4 - 8 lượt/tháng** toàn chuỗi | Tạo quyết định điều chuyển PT/nhân viên từ chi nhánh này sang chi nhánh khác, ghi nhận mốc thời gian hiệu lực. Tổng hợp và tính hoa hồng PT hàng tháng dựa trên các buổi dạy hoàn thành thực tế, áp dụng đúng chính sách hoa hồng của chi nhánh |
 | **CN18** | Danh sách nhân sự chi nhánh và lịch sử điều chuyển | *(Chức năng mở rộng Quản lý nhân sự Chi nhánh)* | `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R), `CHI_NHANH` (R), `CHUC_VU` (R) | Khi có biến động nhân sự | Quản lý danh sách HLV, kỹ thuật viên, lễ tân đang biên chế tại chi nhánh và diễn biến lịch sử điều chuyển công tác (nhân sự mới đến, nhân sự cũ chuyển đi). |
 | **CN19** | Danh sách thiết bị phòng tập và tình trạng bảo trì | *(Chức năng mở rộng Quản lý Cơ sở vật chất)* | `THIET_BI` (R/W), `CHI_NHANH` (R) | Định kỳ hàng tháng | Theo dõi danh mục máy tập và thiết bị cổng kiểm soát ra vào tại chi nhánh phụ trách; cập nhật trạng thái hư hỏng và lịch bảo dưỡng kỹ thuật. |
 
@@ -555,7 +557,7 @@
 | Mã | Tên chức năng / Báo cáo phân tích toàn chuỗi | Nguồn yêu cầu Đề bài PDF | Bảng dữ liệu tác động | Tần suất ước tính | Mô tả nghiệp vụ báo cáo |
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **KB08** | Báo cáo so sánh doanh thu 12 chi nhánh & gói bán chạy 6 tháng | **Yêu cầu 1 & 2:** Doanh thu toàn hệ thống, so sánh giữa các chi nhánh & Gói dịch vụ doanh thu cao nhất 6 tháng | `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R), `SAN_PHAM` (R) | 5 - 10 lượt đầu tháng + 1 lượt/ngày (lúc 00:00) | Ban Giám đốc xuất báo cáo so sánh tổng doanh thu giữa 12 chi nhánh và xếp hạng các gói dịch vụ bán chạy nhất trên toàn hệ thống trong 6 tháng gần nhất. |
-| **CN16** | Thống kê tỷ lệ phân bổ hạng hội viên toàn chuỗi | **Yêu cầu 3:** Tỷ lệ phân bổ hạng hội viên (Silver / Gold / Platinum) | `HOI_VIEN` (R), `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R) | Đầu mỗi tháng | Biểu đồ tròn tỷ lệ phần trăm hội viên hạng Silver, Gold, Platinum trên tổng số 36.000 khách hàng toàn hệ thống. |
+| **CN16** | Thống kê tỷ lệ phân bổ hạng hội viên toàn chuỗi | **Yêu cầu 3:** Tỷ lệ phân bổ hạng hội viên (Silver / Gold / Platinum) | `NHAN_SU` (R), `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R) | Đầu mỗi tháng | Biểu đồ tròn tỷ lệ phần trăm hội viên hạng Silver, Gold, Platinum trên tổng số 36.000 khách hàng toàn hệ thống. |
 | **SYS01**| Quản lý nhân sự toàn hệ thống & Phê duyệt chính sách hoa hồng | **Yêu cầu 4:** Quản lý nhân sự toàn hệ thống (điều chuyển, cập nhật lương, tính hoa hồng) | `CHINH_SACH_HOA_HONG` (R/W), `LICH_SU_DIEU_CHUYEN` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Ngày 01 hàng tháng | Tổng hợp khối lượng buổi dạy của 384 PT trên 12 chi nhánh, đối chiếu lịch sử điều chuyển để chốt bảng lương và hoa hồng. |
 | **SYS02**| Giám sát tỷ lệ lấp đầy toàn hệ thống | *(Chức năng Báo cáo tự động cấp Hệ thống)* | `LICH_SU_CHECKIN` (R), `CHI_NHANH` (R) | Real-time (mỗi 10 phút) | Dashboard hiển thị mức độ quá tải/trống của 12 phòng tập trên bản đồ số để điều phối voucher kích cầu. |
 
