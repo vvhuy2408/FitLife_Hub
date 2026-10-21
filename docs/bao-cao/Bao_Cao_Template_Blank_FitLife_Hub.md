@@ -221,18 +221,12 @@ Hệ thống cung cấp 3 nhóm dịch vụ chính: Gói Trọn gói (Gym, Yoga,
 Quy trình đặt lịch tập PT 1-1 và lịch hẹn Spa được chia theo các khung ca chuẩn 60 phút cố định. Hệ thống cài đặt ràng buộc chống Overbooking tuyệt đối: một Huấn luyện viên hoặc một Kỹ thuật viên Spa tại một ca làm việc chỉ tiếp nhận tối đa đúng một khách hàng. Hội viên chỉ được đặt lịch khi còn số buổi khả dụng (hoặc đã mua vé Spa lẻ trước qua hóa đơn), đồng thời phải tuân thủ quy tắc đặt trước tối thiểu 2 giờ và hủy lịch trước tối thiểu 2 giờ để không bị trừ buổi/mất vé.
 
 ### 1.7. Phân hệ Hóa đơn, Thanh toán, Voucher & Đánh giá dịch vụ
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - Tham khảo **Mục 1.5.3.2 (Quy trình xuất hóa đơn và thanh toán)** và **Mục 1.5.2.1 / KB7 (Đánh giá HLV)** trong file đặc tả.
 
 Mọi giao dịch mua gói tập, mua vé Spa lẻ hay mua sản phẩm bán lẻ đều phát sinh duy nhất một Hóa đơn có mã tự sinh trên toàn chuỗi. Hệ thống chấp nhận thanh toán đa kênh: Tiền mặt tại quầy, quét mã QR VNPay hoặc quẹt thẻ ngân hàng qua máy POS. Khách hàng được áp dụng tối đa một Voucher giảm giá và trừ tiền từ điểm Loyalty khả dụng trên mỗi hóa đơn. Chính sách hoàn tiền chỉ áp dụng cho gói tập chưa kích hoạt trong vòng 3 ngày kể từ lúc thanh toán.
 
 Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng dụng di động, hệ thống tự động trừ 1 buổi tập vào gói của hội viên và gửi thông báo mời hội viên chấm điểm từ 1 đến 5 sao kèm nhận xét chất lượng huấn luyện. Điểm đánh giá trung bình trong 90 ngày gần nhất là tiêu chí bắt buộc để đánh giá KPI và xét thưởng hiệu suất hàng tháng của PT.
 
 ### 1.8. Phân quyền và Vai trò người dùng trong hệ thống
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - Tham khảo **Mục 1.4 (Phân cấp người dùng trong hệ thống)** trong file đặc tả.
 
 | Vai trò người dùng | Nhóm tác nhân | Phạm vi dữ liệu và Quyền hạn chính |
 | :--- | :---: | :--- |
@@ -251,11 +245,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 #### 2.1.1. Phân hệ Hội viên, Gói dịch vụ, Check-in & Spa (Huy)
 
 ##### 2.1.1.1. Quy tắc Hội viên và Thẻ tập (BR-MBR)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.1.2** (Quy trình đăng ký hội viên, cấp thẻ và mã QR, theo dõi thời hạn).
-> - **Kịch bản:** **KB1** (`BR1-02`: Thẻ bị khóa không được check-in).
-> - **Chức năng:** **CN01** (`BR-CN01-01` đến `BR-CN01-05`: Đăng ký mới, chi nhánh cơ sở, mã định danh duy nhất, tối đa 1 thẻ hoạt động), **CN03** (`BR-CN03-05`: Thẻ hoạt động mới được gia hạn), **CN05** (`BR-CN05-04`: Tiêu chí hội viên lâu ngày chưa quay lại), **CN07** (`BR-CN07-01` đến `BR-CN07-03`: Tra cứu nhanh tình trạng thẻ/gói tại quầy).
 
 - **BR-MBR01 (Điều kiện đăng ký và thông tin định danh hội viên):** Khách hàng đăng ký hội viên mới phải đủ từ 16 tuổi trở lên. Thông tin Họ tên, Ngày sinh, Số điện thoại (SĐT) và Căn cước công dân (CCCD) là bắt buộc. SĐT và CCCD phải là duy nhất trên toàn hệ thống (không được trùng giữa các hội viên). Email là trường tùy chọn; nếu có cung cấp thì Email cũng không được trùng với hội viên khác.  
 - **BR-MBR02 (Chi nhánh cơ sở và lễ tân đăng ký):** Mỗi hội viên khi tạo mới được liên kết với đúng một chi nhánh cơ sở ban đầu. Mỗi hội viên được đăng ký bởi đúng một lễ tân tại quầy; một lễ tân có thể thực hiện đăng ký cho 0 hoặc nhiều hội viên mới.  
@@ -267,11 +256,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-MBR07 (Phân quyền và phương thức tra cứu thông tin tại quầy):** Lễ tân tại bất kỳ chi nhánh nào cũng có quyền tra cứu thông tin hội viên và tình trạng gói trên phạm vi toàn chuỗi hệ thống. Tra cứu chi tiết bắt buộc dựa trên một thông tin định danh duy nhất (Mã thẻ/QR, SĐT, CCCD hoặc Mã hội viên). Tìm kiếm theo họ tên chỉ trả về danh sách kết quả sơ bộ để lễ tân chọn. Thao tác tra cứu là tác vụ chỉ đọc dữ liệu.  
 
 ##### 2.1.1.2. Quy tắc Kiểm soát Check-in cổng (BR-CHK)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.1** (Tổng quan: Cổng chỉ ghi nhận 1 chiều, thời gian lưu lại 1,5h), Mục **1.5.1.1** (Phạm vi gói Trọn gói vs PT 1-1), Mục **1.5.1.2** (Trạng thái thẻ).
-> - **Kịch bản:** **KB1** (Toàn bộ `BR1-01` đến `BR1-06`: Điều kiện mở cổng, 1 vào = 1 log, gắn thiết bị cổng, thời gian phản hồi < 50ms).
-> - **Chức năng:** **CN04** (`BR-CN04-01` đến `BR-CN04-04`: Giám sát check-in theo khung giờ, lọc theo ngày và chi nhánh phụ trách).
 
 - **BR-CHK01 (Điều kiện hợp lệ để mở cổng check-in):** Cổng kiểm soát tự động chỉ mở cửa cho hội viên khi thẻ hội viên đang ở trạng thái `hoạt động` (không bị khóa) VÀ thỏa mãn ít nhất một trong hai điều kiện về hiệu lực gói tập tại thời điểm quét:  
   - (a) Đang có đăng ký gói **Trọn gói** còn hiệu lực — áp dụng phạm vi toàn chuỗi, được quyền vào bất kỳ chi nhánh nào trong 12 chi nhánh.  
@@ -282,10 +266,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-CHK05 (Phân quyền tra cứu lịch sử check-in theo khung giờ):** Quản lý chi nhánh chỉ được quyền tra cứu dữ liệu check-in của các thiết bị cổng thuộc chi nhánh mình trực tiếp phụ trách. Dữ liệu lọc theo ngày chỉ định và khoảng thời gian khung giờ (từ giờ bắt đầu đến giờ kết thúc); thao tác tra cứu là chỉ đọc.  
 
 ##### 2.1.1.3. Quy tắc Gói dịch vụ và Đăng ký tập (BR-PKG)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.1.1** (Danh mục dịch vụ và loại gói: Trọn gói 1, 3, 6, 12 tháng; PT 1-1 12, 24, 36 buổi; Vé Spa lẻ 1 lượt; Quy tắc ngày bắt đầu khi gia hạn).
-> - **Chức năng:** **CN02** (`BR-CN02-01` đến `BR-CN02-08`: Bán và gia hạn gói tại quầy, vé Spa lẻ tạo HĐ riêng, trạng thái gói), **CN03** (`BR-CN03-01` đến `BR-CN03-06`: Gia hạn trực tuyến, quy tắc tính ngày gia hạn), **CN05** (`BR-CN05-03`: Tiêu chí cảnh báo gói sắp hết).
 
 - **BR-PKG01 (Danh mục phân loại và quyền lợi gói dịch vụ):** Hệ thống cung cấp 3 nhóm gói dịch vụ chính:  
   - (1) **Gói Trọn gói:** Thời hạn cố định 1, 3, 6 hoặc 12 tháng; phạm vi áp dụng toàn hệ thống (12 chi nhánh); bao gồm quyền tập Gym, Yoga, GroupX (không cần đặt lịch trước) và Sauna không giới hạn số lần; gói không bao gồm buổi tập kèm PT 1-1 và không bao gồm dịch vụ Spa có KTV.  
@@ -303,10 +283,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
   - Gói PT 1-1: Đang ở trạng thái `đang hoạt động` VÀ số buổi tập còn lại từ 3 buổi trở xuống.  
 
 ##### 2.1.1.4. Quy tắc Dịch vụ Spa & Kỹ thuật viên (BR-SPA)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.1** (Tổng quan dịch vụ Spa), Mục **1.5.1.1** (Vé Spa lẻ), Mục **1.5.1.3** (Quản lý KTV Spa: 48 KTV, 4 KTV/CN, thực thể con của Nhân sự).
-> - **Chức năng:** **CN06** (`BR-CN06-01` đến `BR-CN06-06`: Quy tắc đặt/hủy Spa, Luồng thanh toán trước qua hóa đơn, kiểm tra KTV trống, hủy trước 2h, giải phóng vé khi hủy).
 
 - **BR-SPA01 (Hình thức cung cấp dịch vụ và hóa đơn vé Spa lẻ):** Dịch vụ Spa tại FitLife Hub chỉ được cung cấp dưới hình thức Vé Spa lẻ (định mức 1 lượt sử dụng); hệ thống không áp dụng hình thức gói Spa dài hạn theo tháng. Mỗi lần bán vé Spa lẻ tạo đúng một hóa đơn thanh toán riêng biệt tại quầy, không gộp chung với gói tập hay hàng hóa khác và không tạo bản ghi trong bảng bản ghi đăng ký gói.  
 - **BR-SPA02 (Kỹ thuật viên Spa và phân bổ chi nhánh công tác):** Kỹ thuật viên (KTV) Spa là một chức danh chuyên môn thuộc thực thể Nhân sự; kế thừa các thông tin định danh và lịch sử điều chuyển từ hồ sơ nhân sự. Mỗi chi nhánh có định mức 4 KTV Spa (toàn hệ thống 48 KTV). KTV chỉ được tiếp nhận lịch hẹn Spa tại chi nhánh mà mình đang công tác hợp lệ vào ngày hẹn đó.  
@@ -320,10 +296,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 #### 2.1.2. Phân hệ Huấn luyện viên PT, Lịch tập & InBody (Vỹ)
 
 ##### 2.1.2.1. Quy tắc Lịch hẹn PT 1-1 & Chống Overbooking (BR-PT)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.2.2** (Quy định đặt, hủy lịch PT và khung giờ ca: đặt trước $\ge 2$h, hủy trước $\ge 2$h, ca 60 phút từ 6h-21h).
-> - **Kịch bản:** **KB2** (Toàn bộ `BR2-01` đến `BR2-06`: Kiểm tra slot trống, 1 PT/ca chỉ dạy 1 HV, chặn tuyệt đối Overbooking).
 
 - **BR-PT01:** Hội viên chỉ được đặt lịch khi có gói PT còn hiệu lực và số buổi PT còn lại lớn hơn số lịch hẹn của chính gói đó đang ở trạng thái “Đã đặt”. Việc kiểm tra và tạo lịch hẹn phải thuộc cùng một giao dịch.
 - **BR-PT02:** Lịch PT sử dụng các ca cố định, mỗi ca 60 phút trong khung giờ hoạt động từ 06:00 đến 21:00; hội viên chỉ chọn một ca đã được khai báo.
@@ -333,11 +305,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-PT06:** Đặt hoặc hủy lịch không làm thay đổi số buổi PT còn lại. Số buổi chỉ giảm khi buổi tập được xác nhận hoàn thành và không được âm.
 
 ##### 2.1.2.2. Quy tắc Hoàn thành buổi tập và Giáo án (BR-SES)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.2.1** (Phân công HLV), Mục **1.5.2.2** (Xác nhận hoàn thành ca).
-> - **Kịch bản:** **KB6** (`BR6-01` đến `BR6-03`, `BR6-06`: Xem ca dạy trong ngày, xác nhận hoàn thành, trừ số buổi còn lại).
-> - **Chức năng:** **CN10** (`BR-CN10-01` đến `03`: PT xem danh sách học viên phụ trách & số buổi còn lại).
 
 - **BR-SES01:** PT chỉ được tra cứu lịch dạy, xác nhận hoàn thành và cập nhật tiến độ đối với các lịch hẹn do chính PT đó phụ trách.
 - **BR-SES02:** PT chỉ được xem danh sách học viên đang phụ trách khi học viên có gói PT còn hiệu lực và còn số buổi khả dụng; số buổi hiển thị lấy từ gói PT hiện hành.
@@ -347,11 +314,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-SES06:** Việc xác nhận hoàn thành tạo dữ liệu buổi tập làm căn cứ cho hiệu suất và hoa hồng; chỉ các buổi đã hoàn thành mới được tính, còn lịch hủy hoặc chưa hoàn thành bị loại trừ.
 
 ##### 2.1.2.3. Quy tắc Chỉ số InBody & Đánh giá HLV (BR-INB / BR-REV)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.2.1** (Tiêu chí đánh giá HLV), Mục **3.3 Kế hoạch v2** (Đo InBody định kỳ 1 lần/tuần).
-> - **Kịch bản:** **KB6** (`BR6-04`, `BR6-05`: Quyền hạn nhập InBody: chiều cao, cân nặng, PBF, SMM, BMI), **KB7** (`BR7-01` đến `BR7-06`: Hội viên xem lịch sử tập, chấm sao 1-5 và nhận xét HLV).
-> - **Chức năng:** **CN08** (`BR-CN08-01` đến `03`: Hiệu suất HLV = số buổi dạy + điểm đánh giá trung bình).
 
 - **BR-INB01:** Chỉ số InBody chỉ được thêm hoặc cập nhật cho đúng hội viên của buổi tập đã hoàn thành; các chỉ số định lượng phải nằm trong miền giá trị hợp lệ của lược đồ.
 - **BR-INB02:** Kết quả đo InBody gắn với hội viên, PT ghi nhận, ngày đo và buổi tập tương ứng nếu có. PT có thể bổ sung chỉ số hoặc cập nhật ghi chú tiến độ cho buổi đã hoàn thành mà không trừ thêm số buổi PT.
@@ -367,11 +329,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 #### 2.1.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)
 
 ##### 2.1.3.1. Quy tắc Lập hóa đơn và Thanh toán (BR-BILL)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.3.2** (Quy trình xuất hóa đơn và phương thức thanh toán: Tiền mặt, Thẻ, VNPay).
-> - **Kịch bản:** **KB3** (`BR3-01`, `BR3-02`, `BR3-06`: Mã HĐ tự sinh, tính tổng tiền, thanh toán thành công mới ghi nhận).
-> - **Chức năng:** **CN02** (`BR-CN02-01` đến `04`: Bán gói & vé Spa lẻ tại quầy), **CN11** (`BR-CN11-01` đến `04`: Hóa đơn bán lẻ F&B/phụ kiện, trừ kho tức thời).
 
 - **BR-BILL01:** Một hội viên có thể có nhiều hóa đơn; mỗi hóa đơn gắn tối đa một hội viên. Hóa đơn có dòng gói hoặc vé Spa lẻ bắt buộc gắn hội viên; hóa đơn bán lẻ chỉ gồm sản phẩm có thể không gắn hội viên (khách vãng lai) và khi đó không tích điểm.
 - **BR-BILL02:** Một nhân viên có thể lập nhiều hóa đơn; mỗi hóa đơn lập tại quầy do đúng một nhân viên lập. Lễ tân lập hóa đơn gói và vé Spa lẻ, Nhân viên bán hàng lập hóa đơn bán lẻ. Hóa đơn gia hạn trực tuyến do hệ thống tự lập nên không có nhân viên lập.
@@ -387,10 +344,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-BILL12:** Hội viên chỉ gia hạn trực tuyến khi thẻ đang ở trạng thái hoạt động, mỗi lần gia hạn một gói. Đăng ký gói mới chỉ có hiệu lực sau khi hóa đơn thanh toán trực tuyến được tạo thành công.
 
 ##### 2.1.3.2. Quy tắc Quản lý Kho và Hạn dùng FEFO (BR-INV)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.3.1** (Quản lý kho hàng bán lẻ theo chi nhánh: Kho riêng, theo Lô & Hạn sử dụng, xuất FEFO, không âm kho).
-> - **Chức năng:** **CN11** (Trừ tồn kho bán lẻ), **CN15** (`BR-CN15-01` đến `03`: Cảnh báo tồn tối thiểu & hàng sắp hết hạn), **CN17** (`BR-CN17-01` đến `04`: Phiếu nhập từ NCC, phiếu kiểm kê/điều chỉnh).
 
 - **BR-INV01:** Một danh mục gồm nhiều sản phẩm; mỗi sản phẩm thuộc đúng một danh mục. Nhân viên bán hàng có thể lọc sản phẩm theo danh mục khi tra cứu.
 - **BR-INV02:** Danh mục sản phẩm dùng chung toàn chuỗi: mã MaSP duy nhất trên toàn chuỗi và mỗi sản phẩm có một giá bán hiện hành áp dụng chung cho 12 chi nhánh.
@@ -402,11 +355,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-INV08:** Nhân viên bán hàng chỉ tra cứu tồn kho của chi nhánh mình công tác; Quản lý chi nhánh chỉ xem báo cáo tồn kho của chi nhánh mình phụ trách. Tra cứu và báo cáo chỉ đọc, không thay đổi dữ liệu.
 
 ##### 2.1.3.3. Quy tắc Khách hàng thân thiết Loyalty & Voucher (BR-LOY)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.3.3** (Chính sách Loyalty và xét hạng: 3 hạng Silver - Gold - Platinum theo chi tiêu 12 tháng cuộn, tỷ lệ 1 điểm = 100.000đ thanh toán = 1.000đ quy đổi).
-> - **Kịch bản:** **KB3** (`BR3-03` đến `BR3-05`: Tích điểm tự động, cập nhật điểm/hạng không làm nghẽn thanh toán - Bài toán 4).
-> - **Chức năng:** **CN12** (`BR-CN12-01` đến `03`: Hội viên tra cứu điểm/hạng/chi tiêu), **CN13** (`BR-CN13-01` đến `03`: Quy tắc đổi điểm lấy voucher, trừ điểm, sinh mã voucher).
 
 - **BR-LOY01:** Mỗi hội viên có đúng một tài khoản Loyalty và mỗi tài khoản thuộc đúng một hội viên. Tài khoản được tạo khi đăng ký hội viên; hội viên mới bắt đầu ở hạng Silver với 0 điểm.
 - **BR-LOY02:** Mỗi hóa đơn gắn hội viên tạo đúng một dòng lịch sử tích điểm; mỗi dòng tích điểm do đúng một hóa đơn tạo ra. Hóa đơn không gắn hội viên không tích điểm.
@@ -424,11 +372,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 #### 2.1.4. Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)
 
 ##### 2.1.4.1. Quy tắc Chi nhánh và Thiết bị phòng tập (BR-ORG)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.4.1** (Cơ cấu 12 chi nhánh, diện tích, hotline, giờ mở cửa), Mục **1.5.4.3** (Quản lý thiết bị phòng tập, lịch bảo trì máy).
-> - **Kịch bản:** **KB5** (`BR5-01`: Sức chứa tối đa của chi nhánh = 600 người).
-> - **Chức năng:** **CN19** (`BR-CN19-01` đến `03`: Danh sách thiết bị, trạng thái hoạt động/hư hỏng, hạn bảo trì định kỳ).
 
 - **BR-ORG01:** Mỗi chi nhánh được định danh bằng mã MaCN duy nhất, lưu trữ đầy đủ địa chỉ, số điện thoại, khung giờ vận hành (GioMoCua, GioDongCua) và sức chứa tối đa thiết kế khoảng 600 người/chi nhánh làm căn cứ tính tỷ lệ lấp đầy.
 - **BR-ORG02:** Một chi nhánh thiết lập và sở hữu nhiều dịch vụ/tiện ích đi kèm (như Khu Gym, Phòng Yoga, Phòng GroupX, Khu Spa, Cửa hàng F&B). Mỗi tiện ích đi kèm thuộc về đúng một chi nhánh sở hữu.
@@ -437,11 +380,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 
 
 ##### 2.1.4.2. Quy tắc Nhân sự & Điều chuyển công tác (BR-STAFF)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.4.1** (Phân cấp vai trò nhân sự), Mục **1.5.4.2** (Chính sách hoa hồng PT theo buổi dạy thực tế tại chi nhánh).
-> - **Kịch bản:** **KB4** (Toàn bộ `BR4-01` đến `BR4-06`: Mô hình lưu lịch sử công tác theo mốc thời gian SCD Type 2 để tính hoa hồng chuẩn xác - Bài toán 5).
-> - **Chức năng:** **CN09** (PT xem hoa hồng tạm tính), **CN18** (`BR-CN18-01` đến `03`: Danh sách nhân sự chi nhánh, quản lý điều chuyển công tác).
 
 - **BR-STAFF01:** Mỗi nhân sự thuộc về đúng một chức vụ chính (gồm Lễ tân, Nhân viên bán hàng, Kỹ thuật viên Spa, PT, Quản lý chi nhánh, Ban giám đốc). Phạm vi truy cập và thao tác dữ liệu được giới hạn nghiêm ngặt theo đúng chức vụ.
 - **BR-STAFF02:** Huấn luyện viên cá nhân và Kỹ thuật viên Spa là các tập con chuyên biệt kế thừa từ nhân sự, dùng chung khóa định danh MaNV.
@@ -452,11 +390,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-STAFF07:** Mỗi bản ghi điều chuyển ghi nhận nhân sự làm việc tại đúng một chi nhánh trong một giai đoạn. Quyết định điều chuyển nhân sự toàn chuỗi do Ban Giám đốc phê duyệt.
 
 ##### 2.1.4.3. Quy tắc Giám sát Lấp đầy & Báo cáo định kỳ (BR-REP)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - **Chính sách nền:** Mục **1.5.4.1** (Phân quyền báo cáo cấp Chi nhánh vs cấp Công ty).
-> - **Kịch bản:** **KB5** (`BR5-02` đến `BR5-06`: Công thức tỷ lệ lấp đầy real-time, báo cáo doanh thu hôm nay), **KB8** (Toàn bộ `BR8-01` đến `BR8-06`: Báo cáo so sánh 12 chi nhánh & gói bán chạy 6 tháng, phân vùng dữ liệu).
-> - **Chức năng:** **CN04** (Báo cáo check-in theo giờ), **CN14** (Gói/SP bán chạy), **CN16** (Tỷ lệ phân bổ hạng hội viên).
 
 - **BR-REP01:** Tỷ lệ lấp đầy phòng tập của một khung giờ được tính bằng số lượng hội viên có mặt cùng lúc (xác định từ lượt check-in và thời gian lưu lại trung bình 1,5 giờ) chia cho sức chứa tối đa (SucChua khoảng 600 người) của chi nhánh đó.
 - **BR-REP02:** Quản lý chi nhánh chỉ được xem báo cáo đóng ca (2 lần/ngày) và báo cáo doanh thu tại chi nhánh mình phụ trách. Ban Giám đốc có quyền truy cập toàn bộ báo cáo tổng hợp doanh thu 12 chi nhánh, so sánh hiệu quả kinh doanh toàn chuỗi và phân vùng dữ liệu theo tháng.
@@ -468,10 +401,6 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ---
 
 ### 2.2. Mô hình Thực thể - Mối quan hệ (Conceptual ERD)
-> [!TIP]
-> **Hướng dẫn thực hiện:**
-> - Chèn hình ảnh sơ đồ ERD mức quan niệm hoàn chỉnh (Link: `docs/bao-cao/images/erd_conceptual.png`).
-> - Thuyết minh 4 vùng thực thể tương ứng với 4 phân hệ của 4 thành viên.
 
 ```
 +-----------------------------------------------------------------------------------+
