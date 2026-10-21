@@ -86,7 +86,7 @@
         - [2.1.2.3. Quy tắc Chỉ số InBody & Đánh giá HLV (BR-INB / BR-REV)](#2123-quy-tắc-chỉ-số-inbody--đánh-giá-hlv-br-inb--br-rev)
       - [2.1.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)](#213-phân-hệ-hóa-đơn-bán-lẻ--loyalty-quyên)
         - [2.1.3.1. Quy tắc Lập hóa đơn và Thanh toán (BR-BILL)](#2131-quy-tắc-lập-hóa-đơn-và-thanh-toán-br-bill)
-        - [2.1.3.2. Quy tắc Quản lý Kho và Hạn dùng FEFO (BR-INV)](#2132-quy-tắc-quản-lý-kho-và-hạn-dùng-fefo-br-inv)
+        - [2.1.3.2. Quy tắc Quản lý Kho (BR-INV)](#2132-quy-tắc-quản-lý-kho-br-inv)
         - [2.1.3.3. Quy tắc Khách hàng thân thiết Loyalty & Voucher (BR-LOY)](#2133-quy-tắc-khách-hàng-thân-thiết-loyalty--voucher-br-loy)
       - [2.1.4. Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)](#214-phân-hệ-cơ-cấu-chi-nhánh-nhân-sự--báo-cáo-mỹ)
         - [2.1.4.1. Quy tắc Chi nhánh và Thiết bị phòng tập (BR-ORG)](#2141-quy-tắc-chi-nhánh-và-thiết-bị-phòng-tập-br-org)
@@ -183,13 +183,13 @@ Trong phần này, những yêu cầu của hệ thống FitLife Hub được tr
 
 ### 1.1. Khái quát hệ thống và phạm vi ứng dụng
 
-Hệ thống **FitLife Hub** là nền tảng quản trị vận hành và chăm sóc khách hàng toàn diện cho chuỗi tổ hợp thể thao và phong cách sống cao cấp, bao gồm 12 chi nhánh hoạt động tại các đô thị lớn như Thành phố Hồ Chí Minh, Hà Nội,... Hệ thống được thiết kế theo hướng linh hoạt, chuẩn hóa và sẵn sàng mở rộng mạng lưới cơ sở trên toàn quốc trong tương lai. Hiện tại, FitLife Hub vận hành phục vụ quy mô khoảng 36.000 hội viên hoạt động thường xuyên (trung bình khoảng 3.000 hội viên trên mỗi chi nhánh), đáp ứng tần suất tập luyện trung bình 3,5 buổi/tuần/hội viên với lưu lượng khoảng 18.000 lượt ra vào mỗi ngày trên toàn hệ thống.
+Hệ thống **FitLife Hub** là nền tảng quản trị vận hành và chăm sóc khách hàng toàn diện cho chuỗi tổ hợp thể thao và phong cách sống cao cấp, bao gồm 12 chi nhánh hoạt động tại các đô thị lớn như Thành phố Hồ Chí Minh, Hà Nội,... Hệ thống được thiết kế theo hướng linh hoạt, chuẩn hóa và sẵn sàng mở rộng mạng lưới cơ sở trên toàn quốc trong tương lai. Hiện tại, FitLife Hub vận hành phục vụ quy mô khoảng 36.000 hội viên hoạt động thường xuyên (trung bình khoảng 3.000 hội viên trên mỗi chi nhánh), đáp ứng tần suất tập luyện trung bình 3,5 buổi/tuần/hội viên với lưu lượng khoảng 18.000 lượt vào mỗi ngày trên toàn hệ thống.
 
-Hệ thống tích hợp đa dạng các dịch vụ thể chất và chăm sóc sức khỏe chuyên sâu, bao gồm các dịch vụ tập luyện cơ bản (Gym, Yoga, GroupX và Sauna) được cung cấp trọn gói theo các kỳ hạn 1, 3, 6, 12 tháng với phạm vi tập luyện toàn chuỗi; dịch vụ Huấn luyện viên cá nhân (Personal Trainer - PT 1-1) theo các gói số buổi (12, 24, 36 buổi); dịch vụ trị liệu phục hồi cơ (Spa/Sauna có kỹ thuật viên) theo hình thức Vé Spa lẻ thanh toán trước; cùng quầy bán lẻ thực phẩm bổ sung dinh dưỡng (Whey Protein, BCAA, bánh năng lượng) và phụ kiện tập luyện tại từng cơ sở. Khách hàng khi đăng ký được cấp một mã định danh duy nhất dùng chung cho cả thẻ vật lý và mã QR động trên ứng dụng di động để thực hiện check-in cổng tự động một chiều, chủ động đặt/hủy lịch hẹn PT và Spa, theo dõi biểu đồ tiến độ sinh trắc học InBody, đồng thời tham gia chương trình khách hàng thân thiết (Loyalty) với cơ chế tích điểm ($100.000\text{ VNĐ} = 1\text{ điểm} = 1.000\text{ VNĐ}$ quy đổi) và tự động xét 3 hạng thẻ **Silver, Gold, Platinum** dựa trên tổng chi tiêu 12 tháng gần nhất dạng cửa sổ trượt.
+Hệ thống tích hợp đa dạng các dịch vụ thể chất và chăm sóc sức khỏe chuyên sâu, bao gồm các dịch vụ tập luyện cơ bản (Gym, Yoga, GroupX và Sauna) được cung cấp trọn gói theo các kỳ hạn 1, 3, 6, 12 tháng với phạm vi tập luyện toàn chuỗi; dịch vụ Huấn luyện viên cá nhân (Personal Trainer - PT 1-1) theo các gói số buổi (12, 24, 36 buổi); dịch vụ trị liệu phục hồi cơ (Spa/Sauna có kỹ thuật viên) theo hình thức Vé Spa lẻ thanh toán trước; cùng quầy bán lẻ thực phẩm bổ sung dinh dưỡng (Whey Protein, BCAA, bánh năng lượng) và phụ kiện tập luyện tại từng cơ sở. Khách hàng khi đăng ký được cấp một mã định danh duy nhất dùng chung cho cả thẻ vật lý và mã QR động trên ứng dụng di động để thực hiện check-in cổng tự động một chiều, chủ động đặt/hủy lịch hẹn PT và Spa, theo dõi biểu đồ tiến độ sinh trắc học InBody, đồng thời tham gia chương trình khách hàng thân thiết (Loyalty) với cơ chế tích điểm (mỗi 1.000 VNĐ thanh toán thành công được tích lũy 1 điểm Loyalty) và tự động xét 3 hạng thẻ **Silver, Gold, Platinum** dựa trên tổng chi tiêu 12 tháng gần nhất dạng cửa sổ trượt.
 
 Về mặt quản lý và điều hành, hệ thống hỗ trợ Ban Giám đốc và Quản lý cơ sở theo dõi, giám sát và thống kê doanh thu của từng chi nhánh hoặc toàn bộ chuỗi theo ngày, tháng, năm cũng như theo từng nhóm dịch vụ và mặt hàng bán lẻ. Bên cạnh đó, FitLife Hub cung cấp chức năng quản lý cơ cấu tổ chức và nhân sự toàn hệ thống bao gồm Ban Giám đốc, Quản lý chi nhánh, Huấn luyện viên PT, Kỹ thuật viên Spa (định mức 48 Kỹ Thuật Viên, 4 người/chi nhánh), Lễ tân/Thu ngân và Nhân viên bán hàng. Hệ thống ghi nhận lịch phân ca, lưu vết lịch sử điều chuyển công tác giữa các chi nhánh theo mốc thời gian nhằm bảo đảm tính toán lương cơ bản và hạch toán chính xác tiền hoa hồng giảng dạy PT theo đúng địa điểm diễn ra buổi tập thực tế. Hệ thống cũng hỗ trợ theo dõi tỷ lệ lấp đầy phòng tập theo thời gian thực (Occupancy Rate) dựa trên sức chứa tối đa 600 người/cơ sở và thời gian lưu lại trung bình 1,5 giờ của hội viên.
 
-Nhằm tập trung giải quyết tối ưu bài toán cơ sở dữ liệu nâng cao, phạm vi hệ thống chỉ lưu trữ và xử lý các thông tin định danh và giao dịch cốt lõi; các dữ liệu sinh trắc học nhận diện khuôn mặt (FaceID), thông tin bảo mật thẻ tín dụng/CVV và các thủ tục hợp đồng giấy tờ ký tay được xử lý bên ngoài cơ sở dữ liệu. Đồng thời, hệ thống không áp dụng cơ chế tự động trừ tiền định kỳ mà yêu cầu hội viên chủ động gia hạn tại quầy hoặc thanh toán trực tuyến. FitLife Hub được xây dựng nhằm đảm bảo nghiêm ngặt các tiêu chuẩn ACID, ngăn chặn tuyệt đối tình trạng đặt trùng lịch (Overbooking) cho PT và Kỹ thuật viên Spa, kiểm soát tồn kho không âm theo nguyên tắc FEFO, và đáp ứng thông lượng truy xuất cực lớn trong khung giờ cao điểm (17h00 – 20h00 chiếm 65% lượt trong ngày, tương đương khoảng 11.700 lượt check-in toàn chuỗi) với thời gian phản hồi xác thực dưới $50\text{ ms}$. Toàn bộ dữ liệu được bảo mật và phân quyền truy cập chặt chẽ theo từng vai trò người dùng trong hệ thống.
+Nhằm tập trung giải quyết tối ưu bài toán cơ sở dữ liệu nâng cao, phạm vi hệ thống chỉ lưu trữ và xử lý các thông tin định danh và giao dịch cốt lõi; các dữ liệu sinh trắc học nhận diện khuôn mặt (FaceID), thông tin bảo mật thẻ tín dụng/CVV và các thủ tục hợp đồng giấy tờ ký tay được xử lý bên ngoài cơ sở dữ liệu. Đồng thời, hệ thống không áp dụng cơ chế tự động trừ tiền định kỳ mà yêu cầu hội viên chủ động gia hạn tại quầy hoặc thanh toán trực tuyến. FitLife Hub được xây dựng nhằm đảm bảo nghiêm ngặt các tiêu chuẩn ACID, ngăn chặn tuyệt đối tình trạng đặt trùng lịch (Overbooking) cho PT và Kỹ thuật viên Spa, kiểm soát tồn kho không âm, và đáp ứng thông lượng truy xuất cực lớn trong khung giờ cao điểm (17h00 – 20h00 chiếm 65% lượt trong ngày, tương đương khoảng 11.700 lượt check-in toàn chuỗi) với thời gian phản hồi xác thực dưới 50 ms. Toàn bộ dữ liệu được bảo mật và phân quyền truy cập chặt chẽ theo từng vai trò người dùng trong hệ thống.
 
 ### 1.2. Phân hệ Cơ cấu tổ chức & Chi nhánh
 
@@ -199,31 +199,31 @@ Bên trong mỗi chi nhánh được phân chia thành các phòng chức năng 
 
 ### 1.3. Phân hệ Quản lý Kho hàng & Sản phẩm bán lẻ
 
-Mỗi chi nhánh sở hữu một kho hàng độc lập để quản lý và phân phối các mặt hàng thực phẩm bổ sung dinh dưỡng (Whey Protein, BCAA, thanh năng lượng, nước uống đóng chai) và phụ kiện thể thao (găng tay, bình lắc, thảm tập). Các nghiệp vụ nhập kho, xuất bán tại quầy và điều chuyển kho giữa các chi nhánh đều được ghi nhận riêng biệt theo từng cơ sở.
+Mỗi chi nhánh sở hữu một kho hàng độc lập để quản lý và phân phối các mặt hàng thực phẩm bổ sung dinh dưỡng (Whey Protein, BCAA, thanh năng lượng, nước uống đóng chai) và phụ kiện thể thao (găng tay, bình lắc, thảm tập). Các nghiệp vụ nhập kho từ nhà cung cấp, xuất bán lẻ tại quầy và kiểm kê điều chỉnh tồn kho đều được ghi nhận riêng biệt theo từng cơ sở.
 
-Đối với các sản phẩm thực phẩm bổ sung, hệ thống bắt buộc quản lý chi tiết theo Lô sản xuất và Hạn sử dụng, đồng thời áp dụng nghiêm ngặt nguyên tắc xuất kho FEFO (First Expired, First Out - lô hàng có hạn dùng gần nhất được ưu tiên xuất trước). Hệ thống kiểm soát tính toàn vẹn dữ liệu tồn kho, tuyệt đối không cho phép số lượng tồn kho bị âm sau khi xuất bán và tự động kích hoạt cảnh báo khi tồn kho giảm xuống dưới định mức an toàn.
+Hệ thống ghi nhận và quản lý tồn kho độc lập theo từng cặp (chi nhánh, sản phẩm), kiểm soát nghiêm ngặt tính toàn vẹn dữ liệu và tuyệt đối không cho phép số lượng tồn kho bị âm sau khi xuất bán hoặc điều chỉnh.
 
 ### 1.4. Phân hệ Quản lý Nhân sự & Huấn luyện viên
 
-Cơ cấu nhân sự của FitLife Hub bao gồm 5 chức danh chính: Ban Giám đốc, Quản lý chi nhánh, Huấn luyện viên cá nhân (PT), Kỹ thuật viên Spa, Lễ tân/Thu ngân và Nhân viên bán hàng. Mỗi nhân sự tại một thời điểm chỉ trực thuộc biên chế chính thức của một chi nhánh và hưởng mức lương cơ bản theo chức vụ.
+Cơ cấu nhân sự của FitLife Hub bao gồm 6 chức danh chính: Ban Giám đốc, Quản lý chi nhánh, Huấn luyện viên cá nhân (PT), Kỹ thuật viên Spa, Lễ tân/Thu ngân và Nhân viên bán hàng. Mỗi nhân sự tại một thời điểm chỉ trực thuộc biên chế chính thức của một chi nhánh và hưởng mức lương cơ bản theo chức vụ.
 
-Hệ thống ghi nhận ca trực làm việc hàng ngày và theo dõi lịch sử điều chuyển công tác giữa các chi nhánh theo mốc thời gian (áp dụng mô hình SCD Type 2). Dữ liệu lịch sử điều chuyển là căn cứ pháp lý bắt buộc để hệ thống phân định chính xác chi nhánh công tác của PT tại thời điểm diễn ra buổi tập, từ đó hạch toán minh bạch tiền hoa hồng dạy ca vào báo cáo chi phí của đúng chi nhánh cơ sở đó mà không bị sai lệch khi PT chuyển cơ sở trong tháng.
+Hệ thống theo dõi lịch sử điều chuyển công tác giữa các chi nhánh theo mốc thời gian (áp dụng mô hình SCD Type 2). Dữ liệu lịch sử điều chuyển là căn cứ pháp lý bắt buộc để hệ thống phân định chính xác chi nhánh công tác của PT tại thời điểm diễn ra buổi tập, từ đó hạch toán minh bạch tiền hoa hồng dạy ca vào báo cáo chi phí của đúng chi nhánh cơ sở đó mà không bị sai lệch khi PT chuyển cơ sở trong tháng.
 
 ### 1.5. Phân hệ Hội viên & Chính sách Khách hàng thân thiết (Loyalty)
 
 Khách hàng đăng ký hội viên phải đủ từ 16 tuổi trở lên, cung cấp thông tin định danh bắt buộc (Họ tên, Ngày sinh, SĐT, CCCD) và gắn với một chi nhánh cơ sở ban đầu. Mỗi hội viên được cấp một mã định danh duy nhất dùng chung cho cả thẻ vật lý và mã QR động trên ứng dụng di động; tại một thời điểm, mỗi hội viên chỉ có tối đa một thẻ ở trạng thái hoạt động.
 
-Hệ thống tích hợp chương trình khách hàng thân thiết Loyalty tự động: mỗi $100.000\text{ VNĐ}$ thanh toán thành công được tích lũy 1 điểm Loyalty (1 điểm quy đổi tương đương $1.000\text{ VNĐ}$). Hội viên được tự động xét nâng/hạ vào 3 hạng thẻ: **Silver** (dưới 15 triệu), **Gold** (từ 15 đến dưới 35 triệu) và **Platinum** (từ 35 triệu trở lên) dựa trên Tổng chi tiêu tích lũy trong 12 tháng gần nhất dạng cửa sổ trượt (Rolling Window). Hội viên có thể sử dụng điểm tích lũy để đổi lấy các Voucher giảm giá khi mua gói dịch vụ hoặc sản phẩm bán lẻ.
+Hệ thống tích hợp chương trình khách hàng thân thiết Loyalty tự động: mỗi 1.000 VNĐ thanh toán thành công (ThanhTien) được tích lũy 1 điểm Loyalty. Hội viên được tự động xét nâng/hạ vào 3 hạng thẻ: **Silver** (từ 0 đến dưới 5.000.000 VNĐ), **Gold** (từ 5.000.000 đến dưới 15.000.000 VNĐ) và **Platinum** (từ 15.000.000 VNĐ trở lên) dựa trên Tổng chi tiêu tích lũy trong 12 tháng gần nhất dạng cửa sổ trượt (Rolling Window). Hội viên có thể sử dụng điểm tích lũy để đổi lấy các Voucher giảm giá khi mua gói dịch vụ hoặc sản phẩm bán lẻ.
 
 ### 1.6. Phân hệ Gói dịch vụ, Lịch tập PT 1-1 & Dịch vụ Spa
 
 Hệ thống cung cấp 3 nhóm dịch vụ chính: Gói Trọn gói (Gym, Yoga, GroupX, Sauna theo kỳ hạn 1, 3, 6, 12 tháng, phạm vi toàn hệ thống); Gói PT 1-1 (bán theo số buổi 12, 24, 36 buổi, phạm vi tại 1 chi nhánh); và Vé Spa lẻ (định mức 1 lượt sử dụng). Hội viên có gói Trọn gói được tập luyện không giới hạn và tham gia các lớp GroupX mà không cần đặt chỗ trước.
 
-Quy trình đặt lịch tập PT 1-1 và lịch hẹn Spa được chia theo các khung ca chuẩn 60 phút cố định. Hệ thống cài đặt ràng buộc chống Overbooking tuyệt đối: một Huấn luyện viên hoặc một Kỹ thuật viên Spa tại một ca làm việc chỉ tiếp nhận tối đa đúng một khách hàng. Hội viên chỉ được đặt lịch khi còn số buổi khả dụng (hoặc đã mua vé Spa lẻ trước qua hóa đơn), đồng thời phải tuân thủ quy tắc đặt trước tối thiểu 2 giờ và hủy lịch trước tối thiểu 2 giờ để không bị trừ buổi/mất vé.
+Quy trình đặt lịch tập PT 1-1 và lịch hẹn Spa được chia theo các khung ca chuẩn 60 phút cố định. Hệ thống cài đặt ràng buộc chống Overbooking tuyệt đối: một Huấn luyện viên hoặc một Kỹ thuật viên Spa tại một ca làm việc chỉ tiếp nhận tối đa đúng một khách hàng. Hội viên chỉ được đặt lịch khi còn số buổi khả dụng (hoặc đã mua vé Spa lẻ trước qua hóa đơn). Hội viên chỉ được hủy lịch trước giờ bắt đầu ca tối thiểu 2 giờ. Việc đặt hoặc hủy lịch PT không làm thay đổi số buổi; số buổi chỉ giảm khi PT xác nhận hoàn thành ca dạy. Với Spa, lịch hủy hợp lệ sẽ giải phóng vé để hội viên đặt lại.
 
 ### 1.7. Phân hệ Hóa đơn, Thanh toán, Voucher & Đánh giá dịch vụ
 
-Mọi giao dịch mua gói tập, mua vé Spa lẻ hay mua sản phẩm bán lẻ đều phát sinh duy nhất một Hóa đơn có mã tự sinh trên toàn chuỗi. Hệ thống chấp nhận thanh toán đa kênh: Tiền mặt tại quầy, quét mã QR VNPay hoặc quẹt thẻ ngân hàng qua máy POS. Khách hàng được áp dụng tối đa một Voucher giảm giá và trừ tiền từ điểm Loyalty khả dụng trên mỗi hóa đơn. Chính sách hoàn tiền chỉ áp dụng cho gói tập chưa kích hoạt trong vòng 3 ngày kể từ lúc thanh toán.
+Mọi giao dịch mua gói tập, mua vé Spa lẻ hay mua sản phẩm bán lẻ đều phát sinh duy nhất một Hóa đơn có mã tự sinh trên toàn chuỗi. Hệ thống chấp nhận thanh toán đa kênh: Tiền mặt tại quầy, quét mã QR VNPay hoặc quẹt thẻ ngân hàng qua máy POS. Khách hàng được áp dụng tối đa một Voucher giảm giá hợp lệ cho mỗi hóa đơn.
 
 Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng dụng di động, hệ thống tự động trừ 1 buổi tập vào gói của hội viên và gửi thông báo mời hội viên chấm điểm từ 1 đến 5 sao kèm nhận xét chất lượng huấn luyện. Điểm đánh giá trung bình trong 90 ngày gần nhất là tiêu chí bắt buộc để đánh giá KPI và xét thưởng hiệu suất hàng tháng của PT.
 
@@ -234,6 +234,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | **Ban Giám đốc** | `Director` | Toàn quyền tra cứu báo cáo tổng hợp toàn chuỗi, so sánh doanh thu 12 chi nhánh, phê duyệt quyết định điều chuyển nhân sự và cấu hình chính sách dịch vụ toàn hệ thống. |
 | **Quản lý Chi nhánh** | `Branch Manager` | Quản lý toàn bộ vận hành nội bộ tại chi nhánh phụ trách; phân ca trực; giám sát tỷ lệ lấp đầy phòng tập real-time; xem danh sách check-in; xem báo cáo doanh thu cơ sở. |
 | **Lễ tân / Thu ngân** | `Receptionist` | Tiếp đón khách hàng tại quầy; đăng ký hội viên mới; quét mã check-in cổng; lập hóa đơn bán gói/sản phẩm; xử lý gia hạn gói; tra cứu nhanh tình trạng thẻ hội viên. |
+| **Nhân viên bán hàng** | `Sales Staff` | Tra cứu tồn kho sản phẩm tại quầy; lập hóa đơn bán lẻ thực phẩm bổ sung/phụ kiện; tiếp nhận nhập kho và lập phiếu kiểm kê điều chỉnh tồn kho tại chi nhánh. |
 | **Huấn luyện viên / KTV** | `PT / Spa Staff` | Tra cứu lịch dạy/lịch hẹn cá nhân theo ngày; xác nhận hoàn thành buổi tập; nhập và cập nhật chỉ số InBody học viên; theo dõi bảng hoa hồng giảng dạy tạm tính. |
 | **Hội viên / Khách hàng** | `Customer` | Mở mã QR động để check-in cổng; tự đặt/hủy lịch tập PT và lịch hẹn Spa; theo dõi lịch sử tập luyện và biểu đồ InBody; đổi điểm voucher; đánh giá chất lượng HLV. |
 
@@ -344,7 +345,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-BILL11:** Hóa đơn gia hạn gói thì mỗi lần gia hạn tạo một đăng ký mới, không sửa đăng ký cũ. Vé Spa lẻ không tạo đăng ký.
 - **BR-BILL12:** Hội viên chỉ gia hạn trực tuyến khi thẻ đang ở trạng thái hoạt động, mỗi lần gia hạn một gói. Đăng ký gói mới chỉ có hiệu lực sau khi hóa đơn thanh toán trực tuyến được tạo thành công.
 
-##### 2.1.3.2. Quy tắc Quản lý Kho và Hạn dùng FEFO (BR-INV)
+##### 2.1.3.2. Quy tắc Quản lý Kho (BR-INV)
 
 - **BR-INV01:** Một danh mục gồm nhiều sản phẩm; mỗi sản phẩm thuộc đúng một danh mục. Nhân viên bán hàng có thể lọc sản phẩm theo danh mục khi tra cứu.
 - **BR-INV02:** Danh mục sản phẩm dùng chung toàn chuỗi: mã MaSP duy nhất trên toàn chuỗi và mỗi sản phẩm có một giá bán hiện hành áp dụng chung cho 12 chi nhánh.
@@ -387,13 +388,13 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-STAFF03:** Một nhân sự có thể có nhiều bản ghi lịch sử điều chuyển công tác. Mỗi bản ghi ghi nhận chi nhánh làm việc theo từng giai đoạn [NgayBatDau, NgayKetThuc]. Tại mọi thời điểm, mỗi nhân sự chỉ có tối đa một bản ghi điều chuyển đang mở (NgayKetThuc IS NULL), đại diện cho chi nhánh công tác hiện tại. Quản lý chi nhánh chỉ xem danh sách nhân sự đã hoặc đang làm việc tại chi nhánh do mình phụ trách.
 - **BR-STAFF04:** Trong bảng ghi lịch sử điều chuyển, nếu có NgayKetThuc thì phải NgayKetThuc >= NgayBatDau. Các khoảng thời gian điều chuyển [NgayBatDau, NgayKetThuc] của cùng một nhân sự tuyệt đối không được chồng lấn lên nhau.
 - **BR-STAFF05:** Ban Quản lý từng chi nhánh lập đề xuất khung hoa hồng riêng theo đơn giá cố định (VNĐ/buổi) hoặc tỷ lệ phần trăm (%) tương ứng từng loại gói tập. Khung hoa hồng này chỉ có hiệu lực sau khi được Ban Giám đốc phê duyệt toàn hệ thống.
-- **BR-STAFF06:** Hoa hồng chỉ được tính đối với các buổi dạy đã xác nhận hoàn thành (TrangThai = 'DaHoanThanh') trong bảng chi tiết buổi tập. Mức hoa hồng áp dụng cho mỗi buổi dạy được tra cứu theo chính sách của chi nhánh nơi PT công tác tại chính thời điểm buổi tập diễn ra (NgayTap nằm trong [NgayBatDau, NgayKetThuc] của bảng lịch sử điều chuyển), không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng.
+- **BR-STAFF06:** Hoa hồng chỉ được tính đối với các buổi dạy đã xác nhận hoàn thành (lịch hẹn có TrangThai = 'Đã hoàn thành' và có bản ghi tương ứng trong CHI_TIET_BUOI_TAP). Mức hoa hồng áp dụng cho mỗi buổi dạy được tra cứu theo chính sách có hiệu lực của chi nhánh nơi PT công tác tại chính thời điểm buổi tập diễn ra (NgayTap nằm trong khoảng [NgayBatDau, NgayKetThuc] của bảng lịch sử điều chuyển và [NgayHieuLuc, NgayHetHieuLuc] của bảng chính sách hoa hồng), không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng.
 - **BR-STAFF07:** Mỗi bản ghi điều chuyển ghi nhận nhân sự làm việc tại đúng một chi nhánh trong một giai đoạn. Quyết định điều chuyển nhân sự toàn chuỗi do Ban Giám đốc phê duyệt.
 
 ##### 2.1.4.3. Quy tắc Giám sát Lấp đầy & Báo cáo định kỳ (BR-REP)
 
 - **BR-REP01:** Tỷ lệ lấp đầy phòng tập của một khung giờ được tính bằng số lượng hội viên có mặt cùng lúc (xác định từ lượt check-in và thời gian lưu lại trung bình 1,5 giờ) chia cho sức chứa tối đa (SucChua khoảng 600 người) của chi nhánh đó.
-- **BR-REP02:** Quản lý chi nhánh chỉ được xem báo cáo đóng ca (2 lần/ngày) và báo cáo doanh thu tại chi nhánh mình phụ trách. Ban Giám đốc có quyền truy cập toàn bộ báo cáo tổng hợp doanh thu 12 chi nhánh, so sánh hiệu quả kinh doanh toàn chuỗi và phân vùng dữ liệu theo tháng.
+- **BR-REP02:** Quản lý chi nhánh chỉ được xem báo cáo đóng ca (2 lần/ngày) và báo cáo doanh thu tại chi nhánh mình phụ trách. Ban Giám đốc có quyền truy cập toàn bộ báo cáo tổng hợp doanh thu 12 chi nhánh và so sánh hiệu quả kinh doanh toàn chuỗi.
 - **BR-REP03:** Doanh thu chi nhánh được tính bằng tổng ThanhTien (số tiền thực trả sau voucher) của các hóa đơn đã thanh toán thành công thuộc chi nhánh đó trong 6 tháng gần nhất. Gói dịch vụ có doanh thu cao nhất toàn hệ thống được xếp hạng dựa trên tổng thành tiền các dòng chi tiết bán gói (chi tiết hóa đơn có MaGoi IS NOT NULL) trong cùng kỳ báo cáo 6 tháng.
 - **BR-REP04:** Gói tập và sản phẩm bán chạy nhất tại từng chi nhánh được xếp theo tổng số lượng bán của các dòng chi tiết hóa đơn thuộc chi nhánh trong kỳ thống kê. Trường hợp số lượng bằng nhau sẽ ưu tiên mặt hàng có tổng doanh thu cao hơn.
 - **BR-REP05:** Thống kê tỷ lệ phân bổ hạng hội viên (Silver, Gold, Platinum) được thực hiện trên phạm vi toàn bộ tài khoản Loyalty toàn hệ thống 12 chi nhánh dựa trên hạng hiện tại (xét duyệt từ tổng chi tiêu 12 tháng gần nhất).
@@ -415,19 +416,21 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ### 2.3. Danh mục thực thể và thuộc tính theo phân hệ
 
 #### 2.3.1. Phân hệ Hội viên, Gói tập, Check-in & Spa (Huy)
-- **`HOI_VIEN`** (`MaHV` [PK], `HoTen`, `SDT`, `Email`, `CCCD`, `GioiTinh`, `NgaySinh`, `NgayDangKy`, `MaHang` [FK],...)
-- **`THE_HOI_VIEN`** (`MaThe` [PK], `MaHV` [FK], `LoaiThe`, `MaCN_Goc` [FK], `NgayKichHoat`, `NgayHetHan`, `TrangThai`, `MaQR`)
-- **`DANG_KY_GOI`** (`MaDK` [PK], `MaHV` [FK], `MaGoi` [FK], `MaHD` [FK], `NgayDangKy`, `NgayBatDau`, `NgayKetThuc`, `SoBuoiTong`, `SoBuoiConLai`)
+- **`HOI_VIEN`** (`MaHV` [PK], `HoTen`, `SDT`, `Email`, `CCCD`, `GioiTinh`, `NgaySinh`, `NgayDangKy`, `MaCN` [FK], `MaNV` [FK])
+- **`THE_HOI_VIEN`** (`MaThe` [PK], `MaHV` [FK], `MaQR` [UK], `NgayKichHoat`, `TrangThai`)
+- **`DANG_KY_GOI`** (`MaDK` [PK], `MaHV` [FK], `MaGoi` [FK], `MaHD` [FK], `MaCN` [FK, có thể rỗng đối với gói toàn chuỗi], `NgayDangKy`, `NgayBatDau`, `NgayHetHan` [NULL đối với gói PT], `SoBuoiTong`, `SoBuoiConLai` [DER])
 - **`GOI_DICH_VU`** (`MaGoi` [PK], `TenGoi`, `LoaiGoi`, `ThoiHanThang`, `SoBuoiPT`, `GiaTien`)
 - **`LICH_SU_CHECKIN`** (`MaCheckIn` [PK], `MaHV` [FK], `MaCN` [FK], `MaThietBi` [FK], `GioVao`)
-- **`LICH_HEN_SPA`** (`MaLichSpa` [PK], `MaHV` [FK], `MaKTV` [FK], `MaCN` [FK], `NgayHen`, `GioBatDau`, `GioKetThuc`, `TrangThai`)
-- **`KY_THUAT_VIEN`** (`MaKTV` [PK, FK], `ChungChi`, `TrangThai`)
+- **`LICH_HEN_SPA`** (`MaLichSpa` [PK], `MaHV` [FK], `MaKTV` [FK], `MaCN` [FK], `MaCa` [FK], `MaHD` [FK], `NgayHen`, `TrangThai`)
+- **`KY_THUAT_VIEN`** (`MaKTV` [PK, FK -> NHAN_SU], `ChuyenMon`, `TrangThai`)
+- **`CA_DAY`** (`MaCa` [PK], `TenCa`, `GioBatDau`, `GioKetThuc`)
 
 #### 2.3.2. Phân hệ Huấn luyện viên (PT), Lịch tập & InBody (Vỹ)
+- **`HUAN_LUYEN_VIEN`** (`MaHLV` [PK, FK -> NHAN_SU], `HangHLV`, `TrangThai`)
 - **`LICH_HEN_PT`** (`MaLichHen` [PK], `MaHV` [FK], `MaHLV` [FK], `MaDangKy` [FK], `MaCa` [FK], `MaCN` [FK], `NgayTap`, `TrangThai`, `ThoiDiemHuy`)
-- **`CHI_TIET_BUOI_TAP`** (`MaBuoiTap` [PK], `MaLichHen` [FK], `ThoiDiemHoanThanh`, `NoiDungTap`, `GhiChuTienDo`, `TrangThai`)
+- **`CHI_TIET_BUOI_TAP`** (`MaBuoiTap` [PK], `MaLichHen` [FK, UK], `ThoiDiemHoanThanh`, `NoiDungTap`, `GhiChuTienDo`)
 - **`CHI_SO_THE_HINH`** (`MaInBody` [PK], `MaHV` [FK], `MaHLV` [FK], `MaBuoiTap` [FK, có thể rỗng], `NgayDo`, `ChieuCao`, `CanNang`, `TyLeMo_PBF`, `KhoiLuongCo_SMM`, `BMI`, `GhiChu`)
-- **`DANH_GIA_PT`** (`MaDanhGia` [PK], `MaBuoiTap` [FK, UNIQUE], `MaHV` [FK], `MaHLV` [FK], `SoSao` [1-5], `NhanXet` [tùy chọn], `NgayDanhGia`)
+- **`DANH_GIA_PT`** (`MaDanhGia` [PK], `MaBuoiTap` [FK, UNIQUE], `SoSao` [1-5], `NhanXet` [tùy chọn], `NgayDanhGia`)
 - **`MUC_TIEU_TAP_LUYEN`** (`MaMucTieu` [PK], `MaHV` [FK], `LoaiMucTieu`, `CanNangMucTieu`, `HanHoanThanh`, `TrangThai`)
 
 #### 2.3.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)
@@ -443,7 +446,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **`LICH_SU_TICH_DIEM`** (`MaLSTD` [PK], `MaTK` [FK], `LoaiBienDong`, `SoDiem` [DER], `MaHD` [FK], `MaDoi` [FK], `ThoiGian`)
 - **`LICH_SU_THAY_DOI_HANG`** (`MaLSH` [PK], `MaTK` [FK], `MaHangCu` [FK], `MaHangMoi` [FK], `NgayDoiHang`, `MaHD` [FK])
 - **`UU_DAI_VOUCHER`** (`MaUuDai` [PK], `TenUuDai`, `DiemCanDoi`, `GiaTriGiam`, `SoNgayHieuLuc`, `TrangThai`)
-- **`DOI_VOUCHER`** (`MaDoi` [PK], `MaHV` [FK], `MaUuDai` [FK], `NgayDoi`, `HanSuDung` [DER])
+- **`DOI_VOUCHER`** (`MaDoi` [PK], `MaTK` [FK], `MaUuDai` [FK], `NgayDoi`, `HanSuDung` [DER])
 
 #### 2.3.4. Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)
 - **`CHI_NHANH`** (`MaCN` [PK], `TenCN`, `DiaChi`, `Sdt`, `GioMoCua`, `GioDongCua`, `SucChua`, `TrangThai`)
@@ -451,8 +454,8 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **`THIET_BI`** (`MaThietBi` [PK], `MaCN` [FK], `TenThietBi`, `Loai`, `TrangThai`, `NgayBaoTriGanNhat`, `HanBaoTriTiepTheo`)
 - **`NHAN_SU`** (`MaNV` [PK], `HoTen`, `Sdt`, `Email`, `CCCD`, `MaChucVu` [FK], `MaCN_HienTai` [FK], `LuongCoBan`, `NgayVaoLam`)
 - **`CHUC_VU`** (`MaChucVu` [PK], `TenCV`, `HeSoLuong`)
-- **`LICH_SU_DIEU_CHUYEN`** (`MaDieuChuyen` [PK], `MaNV` [FK], `MaCN ` [FK], `NgayBatDau`, `NgayKetThuc`, `NguoiDuyet`)
-- **`CHINH_SACH_HOA_HONG`** (`MaChinhSach` [PK], `MaCN` [FK], `LoaiGoi`, `DonGia`, `TyLeHoaHong`, `TrangThai`)
+- **`LICH_SU_DIEU_CHUYEN`** (`MaDieuChuyen` [PK], `MaNV` [FK], `MaCN` [FK], `NgayBatDau`, `NgayKetThuc`, `MaNV_Duyet` [FK -> NHAN_SU])
+- **`CHINH_SACH_HOA_HONG`** (`MaChinhSach` [PK], `MaCN` [FK], `LoaiGoi`, `DonGia`, `TyLeHoaHong`, `NgayHieuLuc`, `NgayHetHieuLuc`, `MaNV_Duyet` [FK -> NHAN_SU], `TrangThai`)
 
 ---
 
@@ -470,9 +473,8 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | 9 | `HOI_VIEN` | Đo chỉ số | `CHI_SO_THE_HINH`| 1 - N | Hội viên đo chỉ số InBody định kỳ để theo dõi cơ/mỡ | - |
 | 10 | `HOI_VIEN` | Thanh toán | `HOA_DON` | 1 - N | Hội viên thanh toán tiền mua gói hoặc mua lẻ F&B | - |
 | 11 | `HOA_DON` | Gồm có | `CHI_TIET_HOA_DON`| 1 - N | Hóa đơn gồm nhiều dòng sản phẩm hoặc dịch vụ | - |
-| 12 | `SAN_PHAM` | Đóng theo | `LO_HANG` | 1 - N | Sản phẩm quản lý theo từng lô sản xuất và hạn dùng | - |
-| 13 | `CHI_NHANH` | Quản lý kho | `TON_KHO` | 1 - N | Ghi nhận số lượng tồn kho từng lô hàng tại chi nhánh | `SoLuongTon` |
-| 14 | `NHAN_SU` | Ghi nhận | `LICH_SU_DIEU_CHUYEN`| 1 - N | Lưu lịch sử công tác theo mốc thời gian để tính hoa hồng | `NgayHieuLuc` |
+| 12 | `CHI_NHANH` | Quản lý kho | `TON_KHO` | 1 - N | Ghi nhận số lượng tồn kho của từng sản phẩm tại chi nhánh | `SoLuongTon` |
+| 13 | `NHAN_SU` | Ghi nhận | `LICH_SU_DIEU_CHUYEN`| 1 - N | Lưu lịch sử công tác theo mốc thời gian để tính hoa hồng | `NgayHieuLuc` |
 
 ---
 
@@ -487,9 +489,9 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | **KB02** | Đặt lịch tập 1-1 với PT & Chống Overbooking | `LICH_HEN_PT` (R/W), `DANG_KY_GOI` (R), `NHAN_SU` (R) | Ghi đồng thời / Concurrency | **~1.540 lượt đặt/ngày**, tập trung cao điểm buổi tối | Kiểm tra HLV còn trống ca và hội viên còn buổi; kích hoạt cơ chế khóa để ngăn 2 người đặt trùng lịch. |
 | **KB07** | Tra cứu lịch sử tập, đánh giá PT và kiểm tra số buổi | `LICH_SU_CHECKIN` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (W) | Đọc nhiều / Read Heavy | **~7.200 - 14.400 lượt tra cứu/ngày**; ~620 lượt đánh giá/ngày | Hội viên xem lịch sử các buổi đã tập, số buổi PT còn lại trong gói và chấm điểm 1-5 sao kèm nhận xét cho HLV. |
 | **CN03** | Hội viên gia hạn gói trực tuyến | `DANG_KY_GOI` (W), `HOA_DON` (W), `TAI_KHOAN_LOYALTY` (R/W) | Giao dịch / Transaction | **~40 giao dịch/ngày** | Hội viên mua tiếp gói tập qua ứng dụng di động, thanh toán trực tuyến và tự động cộng điểm tích lũy. |
-| **CN06** | Đặt và hủy lịch hẹn Spa | `LICH_HEN_SPA` (R/W), `KY_THUAT_VIEN` (R) | Ghi / Update | **~180 - 240 lịch/ngày**; ~20-24 lượt hủy/ngày | Đặt giường và chọn KTV Spa; ràng buộc 1 KTV chỉ nhận tối đa 1 khách/ca; cho phép hủy trước tối thiểu 2 giờ. |
-| **CN12** | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | `TAI_KHOAN_LOYALTY` (R), `LICH_SU_TICH_DIEM` (R), `HANG_HOI_VIEN` (R) | Đọc / Read | **~7.200 lượt/ngày** (khoảng 20% hội viên mở app) | Hiển thị hạng thẻ hiện tại (Silver/Gold/Platinum), tổng chi tiêu trong 12 tháng qua và số điểm có thể đổi. |
-| **CN13** | Hội viên đổi điểm lấy voucher ưu đãi | `TAI_KHOAN_LOYALTY` (W), `VOUCHER` (W) | Giao dịch / Transaction | **~40 lượt đổi/ngày** | Trừ điểm Loyalty tích lũy của hội viên và sinh mã Voucher giảm giá áp dụng cho lần thanh toán tiếp theo. |
+| **CN06** | Đặt và hủy lịch hẹn Spa | `LICH_HEN_SPA` (R/W), `KY_THUAT_VIEN` (R), `CA_DAY` (R), `HOA_DON` (R) | Ghi / Update | **~180 - 240 lịch/ngày**; ~20-24 lượt hủy/ngày | Đặt giường và chọn KTV Spa theo ca trực; kiểm tra hóa đơn vé Spa lẻ chưa sử dụng; ràng buộc 1 KTV chỉ nhận tối đa 1 khách/ca; cho phép hủy trước tối thiểu 2 giờ. |
+| **CN12** | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | `TAI_KHOAN_LOYALTY` (R), `LICH_SU_TICH_DIEM` (R), `HANG_HOI_VIEN` (R) | Đọc / Read | **7.200 - 14.400 lượt/ngày** (khoảng 20% hội viên mở app, 1-2 lượt/ngày) | Hiển thị hạng thẻ hiện tại (Silver/Gold/Platinum), tổng chi tiêu trong 12 tháng qua và số điểm có thể đổi. |
+| **CN13** | Hội viên đổi điểm lấy voucher ưu đãi | `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (W), `TAI_KHOAN_LOYALTY` (W), `LICH_SU_TICH_DIEM` (W) | Giao dịch / Transaction | **~40 lượt đổi/ngày** | Trừ điểm Loyalty tích lũy của hội viên và sinh mã Voucher giảm giá áp dụng cho lần thanh toán tiếp theo. |
 
 ##### 2.5.1.2. Cấp Huấn luyện viên PT & Kỹ thuật viên Spa (Vỹ)
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
@@ -501,7 +503,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ##### 2.5.1.3. Cấp Nghiệp vụ tại quầy: Lễ tân & Bán lẻ (Quyên)
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **KB03** | Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên | `HOA_DON` (R/W), `CHI_TIET_HOA_DON` (W), `TON_KHO` (R/W), `GOI_DICH_VU` (R), `SAN_PHAM` (R), `NHAN_SU` (R), `CHUC_VU` (R), `CHI_NHANH` (R), `HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `HANG_HOI_VIEN` (R), `LICH_SU_TICH_DIEM` (W), `LICH_SU_THAY_DOI_HANG` (W), `DOI_VOUCHER` (R), `UU_DAI_VOUCHER` (R), `DANG_KY_GOI` (W) | Giao dịch / Transaction | **960 - 1.240 hóa đơn/ngày**. Cập nhật điểm và hạng: **~990 - 1.045 lần/ngày** | Lập hóa đơn tại quầy, trừ mã voucher, tự động tính điểm tích lũy và cập nhật hạng hội viên mà không làm chậm việc in hóa đơn |
+| **KB03** | Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên | `HOA_DON` (R/W), `CHI_TIET_HOA_DON` (W), `TON_KHO` (R/W), `GOI_DICH_VU` (R), `SAN_PHAM` (R), `NHAN_SU` (R), `CHUC_VU` (R), `CHI_NHANH` (R), `HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `HANG_HOI_VIEN` (R), `LICH_SU_TICH_DIEM` (W), `LICH_SU_THAY_DOI_HANG` (W), `DOI_VOUCHER` (R), `UU_DAI_VOUCHER` (R), `DANG_KY_GOI` (W) | Giao dịch / Transaction | **960 - 1.240 hóa đơn/ngày** (giá trị tính toán 1.100). Cập nhật điểm và hạng: **~990 - 1.045 lần/ngày** | Lập hóa đơn tại quầy, trừ mã voucher, tự động tính điểm tích lũy và cập nhật hạng hội viên mà không làm chậm việc in hóa đơn |
 | **CN01** | Đăng ký hội viên mới và cấp thẻ, mã QR | `HOI_VIEN` (R/W), `DANG_KY_GOI` (R), `THE_HOI_VIEN` (W), `CHI_NHANH` (R), `NHAN_SU` (R) | Ghi / Insert | **~50 hội viên mới/ngày**; ~50 thẻ và mã QR cấp mỗi ngày | Tiếp nhận hồ sơ khách mới, kiểm tra đảm bảo không trùng CCCD, SĐT, Email, gắn chi nhánh đăng ký và cấp thẻ, mã QR duy nhất sau khi hội viên thanh toán gói đầu tiên. |
 | **CN02** | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `NHAN_SU` (R) | Giao dịch / Transaction | Đăng ký mới và gia hạn gói: **150 - 200 giao dịch/ngày**; mua gói PT: **30 - 50 giao dịch/ngày**; vé Spa lẻ: **180 - 240 giao dịch/ngày** | Xử lý thanh toán các gói tập trực tiếp tại quầy hoặc xuất vé lẻ dịch vụ Spa/xông hơi. |
 | **CN07** | Lễ tân tra cứu nhanh tình trạng gói tại quầy | `HOI_VIEN` (R), `DANG_KY_GOI` (R), `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R) | Đọc tức thời / Index Seek | **~300 lượt/ngày** | Hỗ trợ tìm hội viên theo SĐT, CCCD hoặc mã thẻ khi khách quên mang điện thoại/thẻ để kiểm tra quyền vào cửa. |
@@ -516,12 +518,11 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **KB05** | Báo cáo tỷ lệ lấp đầy & Doanh thu chi nhánh hôm nay | **Yêu cầu 1:** Doanh thu theo ngày/tháng/quý/năm (Gắn Bài toán 3) |  `LICH_SU_CHECKIN` (R), `HOA_DON` (R), `CHI_NHANH` (R) | **24 lần/ngày** (2 lần/ngày/chi nhánh lúc đóng ca) + **40 - 60 lượt/ngày** (Ad-hoc real-time) | Đếm số khách check-in trên sức chứa 600 người và tổng tiền thực thu từ đầu ca đến giờ. |
 | **CN04** | Danh sách hội viên check-in trong ngày theo khung giờ | **Yêu cầu 2:** Danh sách hội viên check-in trong ngày theo khung giờ | `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R), `CHI_NHANH` (R), `THIET_BI` (R) | **40 - 60 lượt/ngày** (Ad-hoc real-time) | Biểu đồ cột phân bố lượng khách theo các khung giờ (sáng, trưa, cao điểm chiều tối) tại chi nhánh. |
-| **CN14** | Thống kê gói tập & sản phẩm bán chạy nhất chi nhánh | **Yêu cầu 3:** Thống kê các gói tập/sản phẩm bán chạy nhất tại chi nhánh | `HOA_DON` (R),`CHI_TIET_HOA_DON` (R), `SAN_PHAM` (R), `GOI_DICH_VU` (R)`CHI_NHANH` (R),`NHAN_SU` (R), | Định kỳ cuối tuần / cuối tháng | Bảng xếp hạng Top 5 gói tập và Top 10 sản phẩm F&B có doanh thu và sản lượng bán cao nhất cơ sở (nếu bằng nhau ưu tiên mặt hàng có doanh thu cao hơn). |
-| **CN15** | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện | **Yêu cầu 4:** Báo cáo tồn kho thực phẩm bổ sung/phụ kiện | `TON_KHO` (R), `SAN_PHAM` (R), `DANH_MUC_SP` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Hàng ngày / Đầu ca sáng | Báo cáo chi tiết số lượng tồn theo danh mục, hạn sử dụng để quản lý tại chi nhánh phụ trách chủ động kế hoạch nhập kho. |
+| **CN14** | Thống kê gói tập & sản phẩm bán chạy nhất chi nhánh | **Yêu cầu 3:** Thống kê các gói tập/sản phẩm bán chạy nhất tại chi nhánh | `HOA_DON` (R),`CHI_TIET_HOA_DON` (R), `SAN_PHAM` (R), `GOI_DICH_VU` (R)`CHI_NHANH` (R),`NHAN_SU` (R), | Nằm trong nhóm Ad-hoc (40 - 60 lượt/ngày toàn chuỗi) | Bảng xếp hạng Top 5 gói tập và Top 10 sản phẩm F&B có doanh thu và sản lượng bán cao nhất cơ sở (nếu bằng nhau ưu tiên mặt hàng có doanh thu cao hơn). |
+| **CN15** | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện | **Yêu cầu 4:** Báo cáo tồn kho thực phẩm bổ sung/phụ kiện | `TON_KHO` (R), `SAN_PHAM` (R), `DANH_MUC_SP` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | **12 lượt/ngày** (1 lượt/ngày/chi nhánh lúc đầu ca sáng) + Ad-hoc (nằm trong 40 - 60 lượt/ngày) | Báo cáo chi tiết số lượng tồn theo danh mục sản phẩm để quản lý tại chi nhánh phụ trách chủ động kế hoạch nhập kho. |
 | **CN17** | Nhập kho và điều chỉnh tồn kho chi nhánh | *(Chức năng nghiệp vụ bổ trợ cho Quản lý kho hàng)* | `PHIEU_KHO` (W), `CHI_TIET_PHIEU_KHO` (W), `TON_KHO` (R/W), `SAN_PHAM` (R), `NHAN_SU` (R), `CHI_NHANH` (R) | **12 phiếu/ngày** (1 phiếu/ngày/chi nhánh) | Tiếp nhận lô hàng mới từ nhà cung cấp hoặc điều chỉnh số lượng sau các đợt kiểm kê định kỳ tại chi nhánh. |
-| **CN08** | Quản lý xem hiệu suất làm việc của PT | **Yêu cầu 6:** Hiệu suất làm việc của HLV (Số buổi dạy, điểm đánh giá từ hội viên) |  `HUAN_LUYEN_VIEN` (R), `NHAN_SU` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `CHI_NHANH` (R) | 1 - 2 lần/tuần | Đánh giá tổng số buổi dạy hoàn thành và điểm số hài lòng trung bình (1-5 sao) của từng PT trong cơ sở. |
-| **CN05** | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | **Yêu cầu 7:** Thống kê hội viên sắp hết hạn gói tập hoặc lâu ngày chưa quay lại | `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R) | Hàng tuần / Đầu tháng | Thống kê danh sách hội viên không đi tập từ 30 ngày trở lên và hội viên còn gói hiệu lực tại chi nhánh để phục vụ chăm sóc khách hàng. |
-| **KB04** | Điều chuyển PT giữa chi nhánh & tính hoa hồng theo mốc thời gian | *(Phân hệ Nhân sự & Hoa hồng PT - Bài toán 5)* | `LICH_SU_DIEU_CHUYEN` (R/W), `HUAN_LUYEN_VIEN` (R), `CHI_TIET_BUOI_TAP` (R), `CHINH_SACH_HOA_HONG` (R), `CHI_NHANH` (R) | **4 - 8 lượt/tháng** toàn chuỗi | Tạo quyết định điều chuyển PT/nhân viên từ chi nhánh này sang chi nhánh khác, ghi nhận mốc thời gian hiệu lực. Tổng hợp và tính hoa hồng PT hàng tháng dựa trên các buổi dạy hoàn thành thực tế, áp dụng đúng chính sách hoa hồng của chi nhánh |
+| **CN08** | Quản lý xem hiệu suất làm việc của PT | **Yêu cầu 6:** Hiệu suất làm việc của HLV (Số buổi dạy, điểm đánh giá từ hội viên) |  `HUAN_LUYEN_VIEN` (R), `NHAN_SU` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `CHI_NHANH` (R) | Nằm trong nhóm Ad-hoc (40 - 60 lượt/ngày toàn chuỗi) | Đánh giá tổng số buổi dạy hoàn thành và điểm số hài lòng trung bình (1-5 sao) của từng PT trong cơ sở. |
+| **CN05** | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | **Yêu cầu 7:** Thống kê hội viên sắp hết hạn gói tập hoặc lâu ngày chưa quay lại | `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R) | Chạy trong Báo cáo chuỗi (1 lần/ngày lúc 00:00) + Ad-hoc (nằm trong 40 - 60 lượt/ngày) | Thống kê danh sách hội viên không đi tập từ 30 ngày trở lên và hội viên còn gói hiệu lực tại chi nhánh để phục vụ chăm sóc khách hàng. |
 | **CN18** | Danh sách nhân sự chi nhánh và lịch sử điều chuyển | *(Chức năng mở rộng Quản lý nhân sự Chi nhánh)* | `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R), `CHI_NHANH` (R), `CHUC_VU` (R) | Khi có biến động nhân sự | Quản lý danh sách HLV, kỹ thuật viên, lễ tân đang biên chế tại chi nhánh và diễn biến lịch sử điều chuyển công tác (nhân sự mới đến, nhân sự cũ chuyển đi). |
 | **CN19** | Danh sách thiết bị phòng tập và tình trạng bảo trì | *(Chức năng mở rộng Quản lý Cơ sở vật chất)* | `THIET_BI` (R/W), `CHI_NHANH` (R) | Định kỳ hàng tháng | Theo dõi danh mục máy tập và thiết bị cổng kiểm soát ra vào tại chi nhánh phụ trách; cập nhật trạng thái hư hỏng và lịch bảo dưỡng kỹ thuật. |
 
@@ -529,9 +530,8 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | Mã | Tên chức năng / Báo cáo phân tích toàn chuỗi | Nguồn yêu cầu Đề bài PDF | Bảng dữ liệu tác động | Tần suất ước tính | Mô tả nghiệp vụ báo cáo |
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **KB08** | Báo cáo so sánh doanh thu 12 chi nhánh & gói bán chạy 6 tháng | **Yêu cầu 1 & 2:** Doanh thu toàn hệ thống, so sánh giữa các chi nhánh & Gói dịch vụ doanh thu cao nhất 6 tháng | `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R), `SAN_PHAM` (R) | 5 - 10 lượt đầu tháng + 1 lượt/ngày (lúc 00:00) | Ban Giám đốc xuất báo cáo so sánh tổng doanh thu giữa 12 chi nhánh và xếp hạng các gói dịch vụ bán chạy nhất trên toàn hệ thống trong 6 tháng gần nhất. |
-| **CN16** | Thống kê tỷ lệ phân bổ hạng hội viên toàn chuỗi | **Yêu cầu 3:** Tỷ lệ phân bổ hạng hội viên (Silver / Gold / Platinum) | `NHAN_SU` (R), `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R) | Đầu mỗi tháng | Biểu đồ tròn tỷ lệ phần trăm hội viên hạng Silver, Gold, Platinum trên tổng số 36.000 khách hàng toàn hệ thống. |
-| **SYS01**| Quản lý nhân sự toàn hệ thống & Phê duyệt chính sách hoa hồng | **Yêu cầu 4:** Quản lý nhân sự toàn hệ thống (điều chuyển, cập nhật lương, tính hoa hồng) | `CHINH_SACH_HOA_HONG` (R/W), `LICH_SU_DIEU_CHUYEN` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Ngày 01 hàng tháng | Tổng hợp khối lượng buổi dạy của 384 PT trên 12 chi nhánh, đối chiếu lịch sử điều chuyển để chốt bảng lương và hoa hồng. |
-| **SYS02**| Giám sát tỷ lệ lấp đầy toàn hệ thống | *(Chức năng Báo cáo tự động cấp Hệ thống)* | `LICH_SU_CHECKIN` (R), `CHI_NHANH` (R) | Real-time (mỗi 10 phút) | Dashboard hiển thị mức độ quá tải/trống của 12 phòng tập trên bản đồ số để điều phối voucher kích cầu. |
+| **CN16** | Thống kê tỷ lệ phân bổ hạng hội viên toàn chuỗi | **Yêu cầu 3:** Tỷ lệ phân bổ hạng hội viên (Silver / Gold / Platinum) | `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R) | Chạy trong Báo cáo chuỗi (1 lần/ngày lúc 00:00) + Báo cáo tháng (5 - 10 lượt nặng đầu tháng) | Biểu đồ tròn tỷ lệ phần trăm hội viên hạng Silver, Gold, Platinum trên tổng số 36.000 khách hàng toàn hệ thống. |
+| **KB04** | Điều chuyển PT giữa chi nhánh & Tính hoa hồng theo mốc thời gian | **Yêu cầu 4:** Quản lý nhân sự toàn hệ thống (điều chuyển, cập nhật lương, tính hoa hồng) *(Bài toán 5)* | `LICH_SU_DIEU_CHUYEN` (R/W), `HUAN_LUYEN_VIEN` (R), `CHI_TIET_BUOI_TAP` (R), `CHINH_SACH_HOA_HONG` (R/W), `CHI_NHANH` (R), `NHAN_SU` (R) | **4 - 8 lượt điều chuyển/tháng** + Chốt hoa hồng **ngày 01 hàng tháng** (nằm trong 5 - 10 báo cáo nặng đầu tháng) | Ban Giám đốc phê duyệt quyết định điều chuyển PT/nhân sự giữa các chi nhánh (mô hình SCD Type 2). Định kỳ ngày 01 hàng tháng tổng hợp các ca dạy hoàn thành và tính hoa hồng theo đúng chính sách hiệu lực tại thời điểm tập. |
 
 ---
 
@@ -693,7 +693,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 
 | Chỉ số đo lường | Công thức tính toán | Giá trị |
 | :--- | :--- | :---: |
-| Tổng số hóa đơn phát sinh mỗi ngày | HĐ gói + HĐ PT + HĐ bán lẻ + HĐ Spa | **980 - 1.240** (TB: 1.100) HĐ/ngày |
+| Tổng số hóa đơn phát sinh mỗi ngày | HĐ gói + HĐ PT + HĐ bán lẻ + HĐ Spa | **960 - 1.240** (TB: 1.100) HĐ/ngày |
 | Số hóa đơn giờ cao điểm 17h - 20h | $1.100 \times 65\%$ | **~715** HĐ (3 giờ) |
 | Tần suất hóa đơn giờ cao điểm | $715 / 10.800\text{ giây}$ | **~0,07** HĐ/giây |
 | Số lần kích hoạt xét duyệt điểm và hạng | Mỗi hóa đơn có hội viên kích hoạt 1 lần | **~990 - 1.045** lần/ngày |
