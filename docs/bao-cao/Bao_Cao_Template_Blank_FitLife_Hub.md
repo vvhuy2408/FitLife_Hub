@@ -133,16 +133,22 @@
 # A. YÊU CẦU CỦA BÀI TẬP
 
 ## 1. Thiết kế mức quan niệm và mức logic
-- [Điền yêu cầu của đề bài về thiết kế quan niệm và logic...]
+- Khảo sát, phân tích và mô tả chi tiết hiện trạng quy trình vận hành thực tế, xác định các đối tượng tham gia  và cách thức dữ liệu luân chuyển trong hệ thống.
+- Thiết lập tài liệu đặc tả yêu cầu nghiệp vụ rõ ràng, bao gồm các giả định hệ thống, quy tắc nghiệp vụ, các kịch bản tương tác và các chức năng phân hệ.
+- Xây dựng mô hình quan niệm dữ liệu (ERD) thể hiện đầy đủ các thực thể, thuộc tính và mối kết hợp.
+- Chuyển đổi mô hình ERD sang mô hình quan hệ (Relational Model), chuẩn hóa dữ liệu tối thiểu đạt dạng chuẩn 3NF hoặc BCNF để loại bỏ dư thừa và đảm bảo tính nhất quán.
 
 ## 2. Thiết kế vật lý
-- [Điền yêu cầu của đề bài về thiết kế vật lý và tối ưu hóa truy vấn...]
+- Thiết kế biểu diễn vật lý cho các cấu trúc bảng dữ liệu, ràng buộc khóa chính, khóa ngoại, kiểm tra miền giá trị, giá trị mặc định và các đối tượng như Store Procedure, Function, Trigger.
+- Khởi tạo dữ liệu giả lập đủ lớn (Scale kiểm thử: 12 chi nhánh, ~36.000 hội viên, hàng trăm nghìn dòng check-in và hóa đơn).
+- Xác định và giải quyết các vấn đề hiệu năng truy vấn cho ít nhất 8 kịch bản nghiệp vụ trọng điểm.
+- Áp dụng các giải pháp tối ưu: Chỉ mục (Clustered, Non-clustered, Covering Index, Filtered Index), Phân vùng dữ liệu (Partitioning), Phi chuẩn hóa (Denormalization), Giao dịch an toàn (Transaction Isolation Levels), Thủ tục lưu trữ (Stored Procedures).
+- Phát sinh dữ liệu mẫu quy mô lớn. Thực hiện so sánh hiệu năng (thời gian phản hồi, chi phí truy vấn) giữa hai trường hợp: Khi chưa áp dụng và sau khi áp dụng các kỹ thuật tối ưu hóa. Kết quả cần được minh chứng bằng hình ảnh thực thi (Execution Plan).
 
 ## 3. Thiết kế website
-- [Điền yêu cầu của đề bài về xây dựng ứng dụng web...]
-
-## 4. Một số lưu ý quan trọng
-- [Điền các lưu ý quan trọng của giảng viên nếu có...]
+- Xây dựng ứng dụng web demo minh họa hoạt động của hệ thống, kết nối trực tiếp đến cơ sở dữ liệu đã thiết kế và tối ưu.
+- Đảm bảo đầy đủ giao diện và luồng thao tác cho các nhóm người dùng: Hội viên, Huấn luyện viên PT, Lễ tân/Bán lẻ, Quản lý chi nhánh và Ban Giám đốc.
+- Cài đặt các chức năng có tần suất giao dịch khác nhau để minh họa rõ nét hiệu quả của các giải pháp tối ưu hóa đã thực hiện ở mức vật lý.
 
 ---
 
@@ -175,10 +181,6 @@
 Trong phần này, những yêu cầu của hệ thống FitLife Hub được trình bày chi tiết dựa trên bối cảnh và mục tiêu ban đầu của đề tài, đồng thời phản ánh đầy đủ các phân hệ chức năng, quy trình hoạt động và chính sách nền tảng đã được nhóm phân tích, khảo sát và thống nhất trong tài liệu đặc tả nghiệp vụ.
 
 ### 1.1. Khái quát hệ thống và phạm vi ứng dụng
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả & kế hoạch:**
-> - Tham khảo **Mục 1.1 (Bối cảnh và mục tiêu dự án)**, **Mục 1.2 (Quy mô và các con số giả định nền tảng)** trong file `docs/dac-ta/Dac_Ta_Nghiep_Vu_FitLife_Hub.md`.
-> - Tham khảo **Mục 1 (Mục tiêu đồ án)** và **Mục 2 (Phạm vi hệ thống)** trong file `docs/quan-ly/ke-hoach/Ke_Hoach_Do_An_CSDLNC_FitLife_Hub_v2.md`.
 
 Hệ thống **FitLife Hub** là nền tảng quản trị vận hành và chăm sóc khách hàng toàn diện cho chuỗi tổ hợp thể thao và phong cách sống cao cấp, bao gồm 12 chi nhánh hoạt động tại các đô thị lớn như Thành phố Hồ Chí Minh, Hà Nội,... Hệ thống được thiết kế theo hướng linh hoạt, chuẩn hóa và sẵn sàng mở rộng mạng lưới cơ sở trên toàn quốc trong tương lai. Hiện tại, FitLife Hub vận hành phục vụ quy mô khoảng 36.000 hội viên hoạt động thường xuyên (trung bình khoảng 3.000 hội viên trên mỗi chi nhánh), đáp ứng tần suất tập luyện trung bình 3,5 buổi/tuần/hội viên với lưu lượng khoảng 18.000 lượt ra vào mỗi ngày trên toàn hệ thống.
 
@@ -189,45 +191,30 @@ Về mặt quản lý và điều hành, hệ thống hỗ trợ Ban Giám đố
 Nhằm tập trung giải quyết tối ưu bài toán cơ sở dữ liệu nâng cao, phạm vi hệ thống chỉ lưu trữ và xử lý các thông tin định danh và giao dịch cốt lõi; các dữ liệu sinh trắc học nhận diện khuôn mặt (FaceID), thông tin bảo mật thẻ tín dụng/CVV và các thủ tục hợp đồng giấy tờ ký tay được xử lý bên ngoài cơ sở dữ liệu. Đồng thời, hệ thống không áp dụng cơ chế tự động trừ tiền định kỳ mà yêu cầu hội viên chủ động gia hạn tại quầy hoặc thanh toán trực tuyến. FitLife Hub được xây dựng nhằm đảm bảo nghiêm ngặt các tiêu chuẩn ACID, ngăn chặn tuyệt đối tình trạng đặt trùng lịch (Overbooking) cho PT và Kỹ thuật viên Spa, kiểm soát tồn kho không âm theo nguyên tắc FEFO, và đáp ứng thông lượng truy xuất cực lớn trong khung giờ cao điểm (17h00 – 20h00 chiếm 65% lượt trong ngày, tương đương khoảng 11.700 lượt check-in toàn chuỗi) với thời gian phản hồi xác thực dưới $50\text{ ms}$. Toàn bộ dữ liệu được bảo mật và phân quyền truy cập chặt chẽ theo từng vai trò người dùng trong hệ thống.
 
 ### 1.2. Phân hệ Cơ cấu tổ chức & Chi nhánh
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - Tham khảo **Mục 1.5.4.1 (Cơ cấu 12 chi nhánh)** và **Mục 1.5.4.3 (Quản lý thiết bị phòng tập)** trong file đặc tả.
 
 Toàn bộ mạng lưới FitLife Hub gồm 12 chi nhánh cơ sở hoạt động tại các vị trí đắc địa ở TP.HCM và Hà Nội. Mỗi chi nhánh được quản lý chặt chẽ với các thông tin định danh: mã chi nhánh, tên cơ sở, địa chỉ, số hotline, thời gian mở cửa (06:00) và đóng cửa (22:00). Mỗi cơ sở có diện tích sàn rộng lớn với sức chứa tối đa đồng thời là 600 người.
 
 Bên trong mỗi chi nhánh được phân chia thành các phòng chức năng chuyên biệt: Phòng Gym tập tạ, Phòng Cardio, Yoga Studio, Phòng Spa/Sauna trị liệu và khu vực tủ đồ Locker. Toàn bộ máy móc tập luyện và thiết bị cổng từ kiểm soát check-in đều được định danh bằng mã thiết bị duy nhất, gắn trực tiếp với một phòng chức năng cụ thể tại chi nhánh và có lịch bảo trì kỹ thuật định kỳ tối thiểu 3 tháng một lần để đảm bảo an toàn vận hành.
 
 ### 1.3. Phân hệ Quản lý Kho hàng & Sản phẩm bán lẻ
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - Tham khảo **Mục 1.5.3.1 (Quản lý kho hàng bán lẻ theo chi nhánh)** trong file đặc tả.
 
 Mỗi chi nhánh sở hữu một kho hàng độc lập để quản lý và phân phối các mặt hàng thực phẩm bổ sung dinh dưỡng (Whey Protein, BCAA, thanh năng lượng, nước uống đóng chai) và phụ kiện thể thao (găng tay, bình lắc, thảm tập). Các nghiệp vụ nhập kho, xuất bán tại quầy và điều chuyển kho giữa các chi nhánh đều được ghi nhận riêng biệt theo từng cơ sở.
 
 Đối với các sản phẩm thực phẩm bổ sung, hệ thống bắt buộc quản lý chi tiết theo Lô sản xuất và Hạn sử dụng, đồng thời áp dụng nghiêm ngặt nguyên tắc xuất kho FEFO (First Expired, First Out - lô hàng có hạn dùng gần nhất được ưu tiên xuất trước). Hệ thống kiểm soát tính toàn vẹn dữ liệu tồn kho, tuyệt đối không cho phép số lượng tồn kho bị âm sau khi xuất bán và tự động kích hoạt cảnh báo khi tồn kho giảm xuống dưới định mức an toàn.
 
 ### 1.4. Phân hệ Quản lý Nhân sự & Huấn luyện viên
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - Tham khảo **Mục 1.5.2.1 (Quản lý HLV)**, **Mục 1.5.4.1 (Phân quyền nhân sự)** và **Mục 1.5.4.2 (Chính sách hoa hồng PT)** trong file đặc tả.
 
 Cơ cấu nhân sự của FitLife Hub bao gồm 5 chức danh chính: Ban Giám đốc, Quản lý chi nhánh, Huấn luyện viên cá nhân (PT), Kỹ thuật viên Spa, Lễ tân/Thu ngân và Nhân viên bán hàng. Mỗi nhân sự tại một thời điểm chỉ trực thuộc biên chế chính thức của một chi nhánh và hưởng mức lương cơ bản theo chức vụ.
 
 Hệ thống ghi nhận ca trực làm việc hàng ngày và theo dõi lịch sử điều chuyển công tác giữa các chi nhánh theo mốc thời gian (áp dụng mô hình SCD Type 2). Dữ liệu lịch sử điều chuyển là căn cứ pháp lý bắt buộc để hệ thống phân định chính xác chi nhánh công tác của PT tại thời điểm diễn ra buổi tập, từ đó hạch toán minh bạch tiền hoa hồng dạy ca vào báo cáo chi phí của đúng chi nhánh cơ sở đó mà không bị sai lệch khi PT chuyển cơ sở trong tháng.
 
 ### 1.5. Phân hệ Hội viên & Chính sách Khách hàng thân thiết (Loyalty)
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - Tham khảo **Mục 1.5.1.2 (Quy trình đăng ký hội viên)** và **Mục 1.5.3.3 (Chính sách Loyalty và quy tắc xét hạng)** trong file đặc tả.
 
 Khách hàng đăng ký hội viên phải đủ từ 16 tuổi trở lên, cung cấp thông tin định danh bắt buộc (Họ tên, Ngày sinh, SĐT, CCCD) và gắn với một chi nhánh cơ sở ban đầu. Mỗi hội viên được cấp một mã định danh duy nhất dùng chung cho cả thẻ vật lý và mã QR động trên ứng dụng di động; tại một thời điểm, mỗi hội viên chỉ có tối đa một thẻ ở trạng thái hoạt động.
 
 Hệ thống tích hợp chương trình khách hàng thân thiết Loyalty tự động: mỗi $100.000\text{ VNĐ}$ thanh toán thành công được tích lũy 1 điểm Loyalty (1 điểm quy đổi tương đương $1.000\text{ VNĐ}$). Hội viên được tự động xét nâng/hạ vào 3 hạng thẻ: **Silver** (dưới 15 triệu), **Gold** (từ 15 đến dưới 35 triệu) và **Platinum** (từ 35 triệu trở lên) dựa trên Tổng chi tiêu tích lũy trong 12 tháng gần nhất dạng cửa sổ trượt (Rolling Window). Hội viên có thể sử dụng điểm tích lũy để đổi lấy các Voucher giảm giá khi mua gói dịch vụ hoặc sản phẩm bán lẻ.
 
 ### 1.6. Phân hệ Gói dịch vụ, Lịch tập PT 1-1 & Dịch vụ Spa
-> [!NOTE]
-> **Nguồn trích xuất từ file đặc tả:**
-> - Tham khảo **Mục 1.5.1.1 (Danh mục dịch vụ và loại gói)**, **Mục 1.5.2.2 (Quy định đặt, hủy lịch PT)** và **Mục 1.5.1.3 (Quản lý KTV Spa)** trong file đặc tả.
 
 Hệ thống cung cấp 3 nhóm dịch vụ chính: Gói Trọn gói (Gym, Yoga, GroupX, Sauna theo kỳ hạn 1, 3, 6, 12 tháng, phạm vi toàn hệ thống); Gói PT 1-1 (bán theo số buổi 12, 24, 36 buổi, phạm vi tại 1 chi nhánh); và Vé Spa lẻ (định mức 1 lượt sử dụng). Hội viên có gói Trọn gói được tập luyện không giới hạn và tham gia các lớp GroupX mà không cần đặt chỗ trước.
 
