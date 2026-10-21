@@ -386,12 +386,18 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 > - **Kịch bản:** **KB3** (`BR3-01`, `BR3-02`, `BR3-06`: Mã HĐ tự sinh, tính tổng tiền, thanh toán thành công mới ghi nhận).
 > - **Chức năng:** **CN02** (`BR-CN02-01` đến `04`: Bán gói & vé Spa lẻ tại quầy), **CN11** (`BR-CN11-01` đến `04`: Hóa đơn bán lẻ F&B/phụ kiện, trừ kho tức thời).
 
-- **BR-BILL01:** [Điền quy tắc mỗi giao dịch bán gói hoặc bán lẻ đều tạo một mã hóa đơn duy nhất...]
-- **BR-BILL02:** [Điền quy tắc hóa đơn có thể có hoặc không có thông tin hội viên (khách vãng lai mua nước)...]
-- **BR-BILL03:** [Điền công thức tính tổng thanh toán hóa đơn (Gốc - Giảm giá Voucher - Giảm điểm Loyalty)...]
-- **BR-BILL04:** [Điền quy tắc các phương thức thanh toán hợp lệ (Tiền mặt, VNPay, Thẻ quẹt POS)...]
-- **BR-BILL05:** [Điền quy tắc điều kiện hoàn tiền trong vòng 3 ngày chưa kích hoạt gói tập...]
-- *[Điền thêm các quy tắc hóa đơn khác nếu có...]*
+- **BR-BILL01:** Một hội viên có thể có nhiều hóa đơn; mỗi hóa đơn gắn tối đa một hội viên. Hóa đơn có dòng gói hoặc vé Spa lẻ bắt buộc gắn hội viên; hóa đơn bán lẻ chỉ gồm sản phẩm có thể không gắn hội viên (khách vãng lai) và khi đó không tích điểm.
+- **BR-BILL02:** Một nhân viên có thể lập nhiều hóa đơn; mỗi hóa đơn lập tại quầy do đúng một nhân viên lập. Lễ tân lập hóa đơn gói và vé Spa lẻ, Nhân viên bán hàng lập hóa đơn bán lẻ. Hóa đơn gia hạn trực tuyến do hệ thống tự lập nên không có nhân viên lập.
+- **BR-BILL03:** Một chi nhánh có nhiều hóa đơn; mỗi hóa đơn thuộc đúng một chi nhánh. Nhân viên lập hóa đơn tại quầy phải đang làm việc tại chi nhánh đó vào ngày lập; hóa đơn trực tuyến thuộc chi nhánh nơi hội viên đăng ký.
+- **BR-BILL04:** Một hóa đơn gồm ít nhất một dòng chi tiết; mỗi dòng chi tiết thuộc đúng một hóa đơn. Các dòng của một hóa đơn phải cùng loại: gói, vé Spa lẻ và sản phẩm không được gộp chung một hóa đơn, và mỗi vé Spa lẻ có hóa đơn riêng.
+- **BR-BILL05:** Một gói dịch vụ có thể xuất hiện trên nhiều dòng chi tiết. Dòng gói tham chiếu đúng một gói, có SoLuong > 0 và DonGia là đơn giá gói tại thời điểm bán.
+- **BR-BILL06:** Một sản phẩm có thể xuất hiện trên nhiều dòng chi tiết. Dòng sản phẩm tham chiếu đúng một sản phẩm, có SoLuong > 0 và DonGia là giá bán tại thời điểm bán.
+- **BR-BILL07:** TongTien của hóa đơn bằng tổng SoLuong × DonGia của các dòng chi tiết thuộc hóa đơn đó, trước giảm giá. Số tiền hội viên phải trả: ThanhTien = TongTien − GiamGia; ThanhTien là cơ sở tính điểm Loyalty và chi tiêu xét hạng.
+- **BR-BILL08:** Mỗi hóa đơn dùng tối đa một voucher; mỗi lượt đổi voucher dùng cho tối đa một hóa đơn. Voucher chỉ hợp lệ khi thuộc chính hội viên của hóa đơn, còn hạn sử dụng và chưa dùng cho hóa đơn khác. GiamGia ≥ 0, không vượt quá TongTien và chỉ khác 0 khi có voucher.
+- **BR-BILL09:** Mỗi hóa đơn thanh toán bằng đúng một phương thức trong ba phương thức hợp lệ: tiền mặt, thẻ, VNPay; một phương thức có thể dùng cho nhiều hóa đơn. Hóa đơn thanh toán trực tuyến chỉ dùng thẻ hoặc VNPay. Hệ thống không lưu thông tin thẻ thanh toán của hội viên. 
+- **BR-BILL10:** Hóa đơn chỉ được lập và in khi thanh toán thành công. Nếu một bước bất kỳ của giao dịch thất bại (thanh toán, trừ tồn, ghi điểm hoặc cập nhật hạng), toàn bộ giao dịch được ROLLBACK và không bảng nào thay đổi.
+- **BR-BILL11:** Hóa đơn gia hạn gói thì mỗi lần gia hạn tạo một đăng ký mới, không sửa đăng ký cũ. Vé Spa lẻ không tạo đăng ký.
+- **BR-BILL12:** Hội viên chỉ gia hạn trực tuyến khi thẻ đang ở trạng thái hoạt động, mỗi lần gia hạn một gói. Đăng ký gói mới chỉ có hiệu lực sau khi hóa đơn thanh toán trực tuyến được tạo thành công.
 
 ##### 2.1.3.2. Quy tắc Quản lý Kho và Hạn dùng FEFO (BR-INV)
 > [!NOTE]
@@ -399,12 +405,14 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 > - **Chính sách nền:** Mục **1.5.3.1** (Quản lý kho hàng bán lẻ theo chi nhánh: Kho riêng, theo Lô & Hạn sử dụng, xuất FEFO, không âm kho).
 > - **Chức năng:** **CN11** (Trừ tồn kho bán lẻ), **CN15** (`BR-CN15-01` đến `03`: Cảnh báo tồn tối thiểu & hàng sắp hết hạn), **CN17** (`BR-CN17-01` đến `04`: Phiếu nhập từ NCC, phiếu kiểm kê/điều chỉnh).
 
-- **BR-INV01:** [Điền quy tắc mỗi chi nhánh có kho hàng riêng, ghi nhận tồn kho độc lập...]
-- **BR-INV02:** [Điền quy tắc sản phẩm thực phẩm bổ sung bắt buộc quản lý theo Lô và Hạn sử dụng...]
-- **BR-INV03:** [Điền quy tắc xuất kho bán lẻ theo nguyên tắc FEFO (hàng hết hạn trước xuất trước)...]
-- **BR-INV04:** [Điền quy tắc không cho phép số lượng tồn kho âm sau khi tạo hóa đơn thành công...]
-- **BR-INV05:** [Điền quy tắc cảnh báo khi tồn kho giảm xuống dưới định mức tối thiểu...]
-- *[Điền thêm các quy tắc kho hàng khác nếu có...]*
+- **BR-INV01:** Một danh mục gồm nhiều sản phẩm; mỗi sản phẩm thuộc đúng một danh mục. Nhân viên bán hàng có thể lọc sản phẩm theo danh mục khi tra cứu.
+- **BR-INV02:** Danh mục sản phẩm dùng chung toàn chuỗi: mã MaSP duy nhất trên toàn chuỗi và mỗi sản phẩm có một giá bán hiện hành áp dụng chung cho 12 chi nhánh.
+- **BR-INV03:** Mỗi chi nhánh có kho riêng và ghi nhận tồn kho độc lập. Một chi nhánh có tồn kho của nhiều sản phẩm, một sản phẩm có tồn kho tại nhiều chi nhánh; mỗi cặp (chi nhánh, sản phẩm) có tối đa một dòng tồn kho.
+- **BR-INV04:** Mỗi dòng chi tiết bán sản phẩm trừ đúng một dòng tồn kho, là dòng tồn của chi nhánh lập hóa đơn và đúng sản phẩm của dòng đó. Một dòng tồn kho có thể bị trừ bởi nhiều dòng chi tiết.
+- **BR-INV05:** Một chi nhánh có nhiều phiếu kho; mỗi phiếu thuộc đúng một chi nhánh. Phiếu loại Nhập làm tăng tồn của đúng chi nhánh lập phiếu, phiếu loại Điều chỉnh có thể làm tăng hoặc giảm tồn và bắt buộc phải ghi lí do.
+- **BR-INV06:** Một nhân viên bán hàng có thể lập nhiều phiếu kho; mỗi phiếu do đúng một nhân viên bán hàng lập, và nhân viên đó phải đang công tác tại chi nhánh của phiếu.
+- **BR-INV07:** Một phiếu gồm ít nhất một dòng phiếu; mỗi dòng thuộc đúng một sản phẩm và không lặp sản phẩm trong cùng một phiếu. Một sản phẩm có thể xuất hiện trên nhiều phiếu.
+- **BR-INV08:** Nhân viên bán hàng chỉ tra cứu tồn kho của chi nhánh mình công tác; Quản lý chi nhánh chỉ xem báo cáo tồn kho của chi nhánh mình phụ trách. Tra cứu và báo cáo chỉ đọc, không thay đổi dữ liệu.
 
 ##### 2.1.3.3. Quy tắc Khách hàng thân thiết Loyalty & Voucher (BR-LOY)
 > [!NOTE]
@@ -413,12 +421,16 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 > - **Kịch bản:** **KB3** (`BR3-03` đến `BR3-05`: Tích điểm tự động, cập nhật điểm/hạng không làm nghẽn thanh toán - Bài toán 4).
 > - **Chức năng:** **CN12** (`BR-CN12-01` đến `03`: Hội viên tra cứu điểm/hạng/chi tiêu), **CN13** (`BR-CN13-01` đến `03`: Quy tắc đổi điểm lấy voucher, trừ điểm, sinh mã voucher).
 
-- **BR-LOY01:** [Điền quy tắc tỷ lệ tích điểm: 1 điểm cho mỗi 100.000 VNĐ thanh toán thành công...]
-- **BR-LOY02:** [Điền quy tắc 3 hạng hội viên (Silver, Gold, Platinum) dựa trên chi tiêu tích lũy 12 tháng cuộn...]
-- **BR-LOY03:** [Điền quy tắc cơ chế cập nhật điểm và xét hạng tách biệt để không làm nghẽn giao dịch in hóa đơn...]
-- **BR-LOY04:** [Điền quy tắc đổi điểm lấy voucher ưu đãi và giá trị quy đổi (1 điểm = 1.000 VNĐ)...]
-- **BR-LOY05:** [Điền quy tắc mỗi hóa đơn chỉ được áp dụng tối đa 1 voucher giảm giá...]
-- *[Điền thêm các quy tắc Loyalty khác nếu có...]*
+- **BR-LOY01:** Mỗi hội viên có đúng một tài khoản Loyalty và mỗi tài khoản thuộc đúng một hội viên. Tài khoản được tạo khi đăng ký hội viên; hội viên mới bắt đầu ở hạng Silver với 0 điểm.
+- **BR-LOY02:** Mỗi hóa đơn gắn hội viên tạo đúng một dòng lịch sử tích điểm; mỗi dòng tích điểm do đúng một hóa đơn tạo ra. Hóa đơn không gắn hội viên không tích điểm.
+- **BR-LOY03:** Một tài khoản Loyalty có nhiều dòng lịch sử tích điểm, mỗi dòng thuộc đúng một tài khoản.
+- **BR-LOY04:** Một hạng có nhiều tài khoản Loyalty; mỗi tài khoản thuộc đúng một hạng tại một thời điểm. Ngưỡng hạng theo chi tiêu 12 tháng: Silver từ 0 đến dưới 5.000.000 VNĐ; Gold từ 5.000.000 đến dưới 15.000.000 VNĐ; Platinum từ 15.000.000 VNĐ trở lên. Các khoảng ngưỡng liền nhau, không chồng lấn.
+- **BR-LOY05:** Chi tiêu tính hạng là tổng số tiền hội viên đã thanh toán trong 12 tháng gần nhất, tính cuộn theo thời gian (không theo năm dương lịch). Hạng được xét lại mỗi khi có hóa đơn mới của hội viên.
+- **BR-LOY06:** Một tài khoản có thể có nhiều lần thay đổi hạng; mỗi lần hạng tăng hoặc giảm ghi một bản ghi gồm tài khoản, hạng cũ, hạng mới và ngày đổi.
+- **BR-LOY07:** Một ưu đãi voucher có thể được nhiều tài khoản đổi nhiều lần; mỗi lượt đổi thuộc đúng một ưu đãi và đúng một tài khoản.
+- **BR-LOY08:** Mỗi lượt đổi voucher thành công trừ điểm của tài khoản và tạo đúng một dòng lịch sử loại Đổi; mỗi dòng loại Đổi do đúng một lượt đổi tạo ra.
+- **BR-LOY09:** Mỗi lượt đổi tạo một voucher có mã riêng và hạn sử dụng. Voucher chỉ dùng một lần, cho một hóa đơn của chính hội viên đã đổi, trước hạn sử dụng.
+- **BR-LOY10:** Hội viên chỉ xem được tài khoản và hóa đơn của chính mình; chức năng chỉ đọc. Màn hình hiển thị điểm hiện tại, hạng hiện tại, tổng chi tiêu 12 tháng gần nhất, số tiền còn thiếu để lên hạng kế tiếp, cùng lịch sử tích điểm/đổi điểm, lịch sử thay đổi hạng và lịch sử chi tiêu.
 
 ---
 
@@ -499,15 +511,19 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **`MUC_TIEU_TAP_LUYEN`** (`MaMucTieu` [PK], `MaHV` [FK], `LoaiMucTieu`, `CanNangMucTieu`, `HanHoanThanh`, `TrangThai`)
 
 #### 2.3.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)
-- **`HOA_DON`** (`MaHD` [PK], `MaHV` [FK], `MaNV` [FK], `MaCN` [FK], `NgayLap`, `TongTienGoc`, `GiamGiaVoucher`, `GiamGiaDiem`, `TongThanhToan`, `HinhThucTT`)
-- **`CHI_TIET_HOA_DON`** (`MaChiTiet` [PK], `MaHD` [FK], `LoaiItem`, `MaItemRef`, `SoLuong`, `DonGia`, `ThanhTien`)
-- **`SAN_PHAM`** (`MaSP` [PK], `TenSP`, `LoaiSP`, `DonViTinh`, `GiaBan`)
-- **`LO_HANG`** (`MaLo` [PK], `MaSP` [FK], `SoLo`, `NgaySanXuat`, `HanSuDung`, `GiaNhap`)
-- **`TON_KHO`** (`MaCN` [PK, FK], `MaLo` [PK, FK], `SoLuongTon`)
-- **`HANG_HOI_VIEN`** (`MaHang` [PK], `TenHang`, `ChiTieuToiThieu12Thang`, `HeSoTichDiem`)
-- **`TAI_KHOAN_LOYALTY`** (`MaHV` [PK, FK], `DiemHienTai`, `TongChiTieu12Thang`)
-- **`LICH_SU_TICH_DIEM`** (`MaLSTichDiem` [PK], `MaHV` [FK], `MaHD` [FK], `SoDiemBienDong`, `LoaiBienDong`, `NgayPhatSinh`)
-- **`VOUCHER`** (`MaVoucher` [PK], `CodeVoucher` [UK], `GiaTriGiam`, `GiaTriDonToiThieu`, `NgayHetHan`, `TrangThai`)
+- **`HOA_DON`** (`MaHD` [PK], `NgayLap`, `MaHV` [FK], `MaNV` [FK], `MaCN` [FK], `KenhBan`, `PhuongThucTT`, `TongTien` [DER], `GiamGia`, `ThanhTien` [DER], `MaDoi` [FK, UK])
+- **`CHI_TIET_HOA_DON`** (`MaCTHD` [PK], `MaHD` [FK], `MaGoi` [FK], `MaSP` [FK], `SoLuong`, `DonGia`)
+- **`DANH_MUC_SP`** (`MaDM` [PK], `TenDM`)
+- **`SAN_PHAM`** (`MaSP` [PK], `TenSP`, `MaDM` [FK], `GiaBan`)
+- **`TON_KHO`** (`MaCN` [PK, FK], `MaSP` [PK, FK], `SoLuongTon`)
+- **`PHIEU_KHO`** (`MaPhieu` [PK], `MaCN` [FK], `MaNV` [FK], `LoaiPhieu`, `NgayLap`, `LyDo`)
+- **`CHI_TIET_PHIEU_KHO`** (`MaPhieu` [PK, FK], `MaSP` [PK, FK], `SoLuong`)
+- **`HANG_HOI_VIEN`** (`MaHang` [PK], `TenHang`, `ChiTieuTu`, `ChiTieuDen`)
+- **`TAI_KHOAN_LOYALTY`** (`MaTK` [PK], `MaHV` [FK, UK], `MaHang` [FK], `DiemHienTai` [DER], `TongChiTieu12Thang` [DER])
+- **`LICH_SU_TICH_DIEM`** (`MaLSTD` [PK], `MaTK` [FK], `LoaiBienDong`, `SoDiem` [DER], `MaHD` [FK], `MaDoi` [FK], `ThoiGian`)
+- **`LICH_SU_THAY_DOI_HANG`** (`MaLSH` [PK], `MaTK` [FK], `MaHangCu` [FK], `MaHangMoi` [FK], `NgayDoiHang`, `MaHD` [FK])
+- **`UU_DAI_VOUCHER`** (`MaUuDai` [PK], `TenUuDai`, `DiemCanDoi`, `GiaTriGiam`, `SoNgayHieuLuc`, `TrangThai`)
+- **`DOI_VOUCHER`** (`MaDoi` [PK], `MaHV` [FK], `MaUuDai` [FK], `NgayDoi`, `HanSuDung` [DER])
 
 #### 2.3.4. Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)
 - **`CHI_NHANH`** (`MaCN` [PK], `TenCN`, `DiaChi`, `SoDienThoai`, `DienTich`, `GioMoCua`, `GioDongCua`, `SucChuaToiDa`)
@@ -564,11 +580,11 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ##### 2.5.1.3. Cấp Nghiệp vụ tại quầy: Lễ tân & Bán lẻ (Quyên)
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **KB03** | Bán gói tập, áp dụng Voucher và nâng hạng Loyalty | `HOA_DON` (W), `DANG_KY_GOI` (W), `TAI_KHOAN_LOYALTY` (W), `VOUCHER` (W) | Giao dịch / Transaction | **~150 - 200 hóa đơn/ngày** toàn hệ thống | Lập hóa đơn tại quầy, trừ mã voucher, tự động tính điểm tích lũy và cập nhật hạng mà không làm đơ máy in. |
-| **CN01** | Đăng ký hội viên mới và cấp thẻ, mã QR | `HOI_VIEN` (W), `THE_HOI_VIEN` (W) | Ghi / Insert | **~50 hội viên mới/ngày** (~4 HV/ngày/CN) | Tiếp nhận hồ sơ khách mới, nhập CCCD, chụp ảnh, sinh mã QR duy nhất và gắn chi nhánh đăng ký ban đầu. |
-| **CN02** | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `DANG_KY_GOI` (W) | Giao dịch / Transaction | **~180 - 240 vé Spa lẻ/ngày**; ~110-150 gói tập/ngày | Xử lý thanh toán các gói tập trực tiếp tại quầy hoặc xuất vé lẻ dịch vụ Spa/xông hơi. |
-| **CN07** | Lễ tân tra cứu nhanh tình trạng gói tại quầy | `THE_HOI_VIEN` (R), `DANG_KY_GOI` (R) | Đọc tức thời / Index Seek | **~300 lượt/ngày** (~25 lượt/ngày/CN) | Hỗ trợ tìm kiếm theo SĐT hoặc CCCD khi khách quên mang điện thoại/thẻ để kiểm tra quyền vào cửa. |
-| **CN11** | Lập hóa đơn bán lẻ sản phẩm và tra cứu tồn kho | `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `TON_KHO` (R/W) | Giao dịch / Transaction | Tra tồn kho: **~1.000 lượt/ngày**; Bán lẻ: **~600 - 750 HĐ/ngày** | Quét mã vạch bán nước suối, Whey protein, găng tay tại quầy POS; tự động trừ số lượng tồn kho của chi nhánh. |
+| **KB03** | Thanh toán hóa đơn, cập nhật điểm Loyalty và xét hạng hội viên | `HOA_DON` (R/W), `CHI_TIET_HOA_DON` (W), `TON_KHO` (R/W), `GOI_DICH_VU` (R), `SAN_PHAM` (R), `NHAN_SU` (R), `CHUC_VU` (R), `CHI_NHANH` (R), `HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `HANG_HOI_VIEN` (R), `LICH_SU_TICH_DIEM` (W), `LICH_SU_THAY_DOI_HANG` (W), `DOI_VOUCHER` (R), `UU_DAI_VOUCHER` (R), `DANG_KY_GOI` (W) | Giao dịch / Transaction | **960 - 1.240 hóa đơn/ngày**. Cập nhật điểm và hạng: **~990 - 1.045 lần/ngày** | Lập hóa đơn tại quầy, trừ mã voucher, tự động tính điểm tích lũy và cập nhật hạng hội viên mà không làm chậm việc in hóa đơn |
+| **CN01** | Đăng ký hội viên mới và cấp thẻ, mã QR | `HOI_VIEN` (R/W), `DANG_KY_GOI` (R), `THE_HOI_VIEN` (W), `CHI_NHANH` (R), `NHAN_SU` (R) | Ghi / Insert | **~50 hội viên mới/ngày**; ~50 thẻ và mã QR cấp mỗi ngày | Tiếp nhận hồ sơ khách mới, kiểm tra đảm bảo không trùng CCCD, SĐT, Email, gắn chi nhánh đăng ký và cấp thẻ, mã QR duy nhất sau khi hội viên thanh toán gói đầu tiên. |
+| **CN02** | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `NHAN_SU` (R) | Giao dịch / Transaction | Đăng ký mới và gia hạn gói: **150 - 200 giao dịch/ngày**; mua gói PT: **30 - 50 giao dịch/ngày**; vé Spa lẻ: **180 - 240 giao dịch/ngày** | Xử lý thanh toán các gói tập trực tiếp tại quầy hoặc xuất vé lẻ dịch vụ Spa/xông hơi. |
+| **CN07** | Lễ tân tra cứu nhanh tình trạng gói tại quầy | `HOI_VIEN` (R), `DANG_KY_GOI` (R), `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R) | Đọc tức thời / Index Seek | **~300 lượt/ngày** | Hỗ trợ tìm hội viên theo SĐT, CCCD hoặc mã thẻ khi khách quên mang điện thoại/thẻ để kiểm tra quyền vào cửa. |
+| **CN11** | Lập hóa đơn bán lẻ sản phẩm và tra cứu tồn kho | `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `SAN_PHAM` (R), `DANH_MUC_SP` (R), `TON_KHO` (R/W), `NHAN_SU` (R), `CHI_NHANH` (R), `HOI_VIEN` (R) | Giao dịch / Transaction | Bán lẻ: **600 - 750 hóa đơn/ngày**; tra cứu tồn kho: **~1.000 lượt/ngày** | Tra cứu tồn kho và bán các sản phẩm bán lẻ tại quầy bán lẻ; tự động trừ số lượng tồn kho của chi nhánh. |
 
 ---
 
