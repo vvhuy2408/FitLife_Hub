@@ -425,7 +425,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 
 #### 2.3.2. Phân hệ Huấn luyện viên (PT), Lịch tập & InBody (Vỹ)
 - **`HUAN_LUYEN_VIEN`** (`MaHLV` [PK, FK], `HangHLV`, `TrangThai`)
-- **`LICH_HEN_PT`** (`MaLichHen` [PK], `MaHV` [FK], `MaHLV` [FK], `MaDangKy` [FK], `MaCa` [FK], `MaCN` [FK], `NgayTap`, `TrangThai`, `ThoiDiemHuy`)
+- **`LICH_HEN_PT`** (`MaLichHen` [PK], `MaHV` [FK], `MaHLV` [FK], `MaDK` [FK], `MaCa` [FK], `MaCN` [FK], `NgayTap`, `TrangThai`, `ThoiDiemHuy`)
 - **`CHI_TIET_BUOI_TAP`** (`MaBuoiTap` [PK], `MaLichHen` [FK, UK], `ThoiDiemHoanThanh`, `NoiDungTap`, `GhiChuTienDo`)
 - **`CHI_SO_THE_HINH`** (`MaInBody` [PK], `MaHV` [FK], `MaHLV` [FK], `MaBuoiTap` [FK], `NgayDo`, `ChieuCao`, `CanNang`, `TyLeMo_PBF`, `KhoiLuongCo_SMM`, `BMI`, `GhiChu`)
 - **`DANH_GIA_PT`** (`MaDanhGia` [PK], `MaBuoiTap` [FK], `SoSao`, `NhanXet`, `NgayDanhGia`)
