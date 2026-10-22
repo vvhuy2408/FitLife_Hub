@@ -160,8 +160,6 @@
 | :--- | :--- | :--- |
 | **PK** | Primary Key | Khóa chính của bảng |
 | **FK** | Foreign Key | Khóa ngoại tham chiếu đến bảng khác |
-| **UK** | Unique Key | Ràng buộc duy nhất trên cột hoặc nhóm cột |
-| **NN** | Not Null | Thuộc tính bắt buộc có giá trị |
 | **DER** | Derived Attribute | Thuộc tính suy diễn (tính toán từ thuộc tính khác) |
 | **BR** | Business Rule | Quy tắc nghiệp vụ hệ thống |
 | **KB** | Kịch bản nghiệp vụ | Kịch bản kiểm thử và tối ưu vật lý (KB1 - KB8) |
@@ -417,24 +415,24 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 
 #### 2.3.1. Phân hệ Hội viên, Gói tập, Check-in & Spa (Huy)
 - **`HOI_VIEN`** (`MaHV` [PK], `HoTen`, `SDT`, `Email`, `CCCD`, `GioiTinh`, `NgaySinh`, `NgayDangKy`, `MaCN` [FK], `MaNV` [FK])
-- **`THE_HOI_VIEN`** (`MaThe` [PK], `MaHV` [FK], `MaQR` [UK], `NgayKichHoat`, `TrangThai`)
-- **`DANG_KY_GOI`** (`MaDK` [PK], `MaHV` [FK], `MaGoi` [FK], `MaHD` [FK], `MaCN` [FK, có thể rỗng đối với gói toàn chuỗi], `NgayDangKy`, `NgayBatDau`, `NgayHetHan` [NULL đối với gói PT], `SoBuoiTong`, `SoBuoiConLai` [DER])
+- **`THE_HOI_VIEN`** (`MaThe` [PK], `MaHV` [FK], `MaQR`, `NgayKichHoat`, `TrangThai`)
+- **`DANG_KY_GOI`** (`MaDK` [PK], `MaHV` [FK], `MaGoi` [FK], `MaHD` [FK], `MaCN` [FK], `NgayDangKy`, `NgayBatDau`, `NgayHetHan, `SoBuoiTong`, `SoBuoiConLai` [DER])
 - **`GOI_DICH_VU`** (`MaGoi` [PK], `TenGoi`, `LoaiGoi`, `ThoiHanThang`, `SoBuoiPT`, `GiaTien`)
 - **`LICH_SU_CHECKIN`** (`MaCheckIn` [PK], `MaHV` [FK], `MaCN` [FK], `MaThietBi` [FK], `GioVao`)
 - **`LICH_HEN_SPA`** (`MaLichSpa` [PK], `MaHV` [FK], `MaKTV` [FK], `MaCN` [FK], `MaCa` [FK], `MaHD` [FK], `NgayHen`, `TrangThai`)
-- **`KY_THUAT_VIEN`** (`MaKTV` [PK, FK -> NHAN_SU], `ChuyenMon`, `TrangThai`)
+- **`KY_THUAT_VIEN`** (`MaKTV` [PK, FK], `ChuyenMon`, `TrangThai`)
 - **`CA_DAY`** (`MaCa` [PK], `TenCa`, `GioBatDau`, `GioKetThuc`)
 
 #### 2.3.2. Phân hệ Huấn luyện viên (PT), Lịch tập & InBody (Vỹ)
-- **`HUAN_LUYEN_VIEN`** (`MaHLV` [PK, FK -> NHAN_SU], `HangHLV`, `TrangThai`)
+- **`HUAN_LUYEN_VIEN`** (`MaHLV` [PK, FK], `HangHLV`, `TrangThai`)
 - **`LICH_HEN_PT`** (`MaLichHen` [PK], `MaHV` [FK], `MaHLV` [FK], `MaDangKy` [FK], `MaCa` [FK], `MaCN` [FK], `NgayTap`, `TrangThai`, `ThoiDiemHuy`)
 - **`CHI_TIET_BUOI_TAP`** (`MaBuoiTap` [PK], `MaLichHen` [FK, UK], `ThoiDiemHoanThanh`, `NoiDungTap`, `GhiChuTienDo`)
-- **`CHI_SO_THE_HINH`** (`MaInBody` [PK], `MaHV` [FK], `MaHLV` [FK], `MaBuoiTap` [FK, có thể rỗng], `NgayDo`, `ChieuCao`, `CanNang`, `TyLeMo_PBF`, `KhoiLuongCo_SMM`, `BMI`, `GhiChu`)
-- **`DANH_GIA_PT`** (`MaDanhGia` [PK], `MaBuoiTap` [FK, UNIQUE], `SoSao` [1-5], `NhanXet` [tùy chọn], `NgayDanhGia`)
+- **`CHI_SO_THE_HINH`** (`MaInBody` [PK], `MaHV` [FK], `MaHLV` [FK], `MaBuoiTap` [FK], `NgayDo`, `ChieuCao`, `CanNang`, `TyLeMo_PBF`, `KhoiLuongCo_SMM`, `BMI`, `GhiChu`)
+- **`DANH_GIA_PT`** (`MaDanhGia` [PK], `MaBuoiTap` [FK], `SoSao`, `NhanXet`, `NgayDanhGia`)
 - **`MUC_TIEU_TAP_LUYEN`** (`MaMucTieu` [PK], `MaHV` [FK], `LoaiMucTieu`, `CanNangMucTieu`, `HanHoanThanh`, `TrangThai`)
 
 #### 2.3.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)
-- **`HOA_DON`** (`MaHD` [PK], `NgayLap`, `MaHV` [FK], `MaNV` [FK], `MaCN` [FK], `KenhBan`, `PhuongThucTT`, `TongTien` [DER], `GiamGia`, `ThanhTien` [DER], `MaDoi` [FK, UK])
+- **`HOA_DON`** (`MaHD` [PK], `NgayLap`, `MaHV` [FK], `MaNV` [FK], `MaCN` [FK], `KenhBan`, `PhuongThucTT`, `TongTien` [DER], `GiamGia`, `ThanhTien` [DER], `MaDoi` [FK])
 - **`CHI_TIET_HOA_DON`** (`MaCTHD` [PK], `MaHD` [FK], `MaGoi` [FK], `MaSP` [FK], `SoLuong`, `DonGia`)
 - **`DANH_MUC_SP`** (`MaDM` [PK], `TenDM`)
 - **`SAN_PHAM`** (`MaSP` [PK], `TenSP`, `MaDM` [FK], `GiaBan`)
@@ -442,7 +440,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **`PHIEU_KHO`** (`MaPhieu` [PK], `MaCN` [FK], `MaNV` [FK], `LoaiPhieu`, `NgayLap`, `LyDo`)
 - **`CHI_TIET_PHIEU_KHO`** (`MaPhieu` [PK, FK], `MaSP` [PK, FK], `SoLuong`)
 - **`HANG_HOI_VIEN`** (`MaHang` [PK], `TenHang`, `ChiTieuTu`, `ChiTieuDen`)
-- **`TAI_KHOAN_LOYALTY`** (`MaTK` [PK], `MaHV` [FK, UK], `MaHang` [FK], `DiemHienTai` [DER], `TongChiTieu12Thang` [DER])
+- **`TAI_KHOAN_LOYALTY`** (`MaTK` [PK], `MaHV` [FK], `MaHang` [FK], `DiemHienTai` [DER], `TongChiTieu12Thang` [DER])
 - **`LICH_SU_TICH_DIEM`** (`MaLSTD` [PK], `MaTK` [FK], `LoaiBienDong`, `SoDiem` [DER], `MaHD` [FK], `MaDoi` [FK], `ThoiGian`)
 - **`LICH_SU_THAY_DOI_HANG`** (`MaLSH` [PK], `MaTK` [FK], `MaHangCu` [FK], `MaHangMoi` [FK], `NgayDoiHang`, `MaHD` [FK])
 - **`UU_DAI_VOUCHER`** (`MaUuDai` [PK], `TenUuDai`, `DiemCanDoi`, `GiaTriGiam`, `SoNgayHieuLuc`, `TrangThai`)
@@ -454,8 +452,8 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **`THIET_BI`** (`MaThietBi` [PK], `MaCN` [FK], `TenThietBi`, `Loai`, `TrangThai`, `NgayBaoTriGanNhat`, `HanBaoTriTiepTheo`)
 - **`NHAN_SU`** (`MaNV` [PK], `HoTen`, `Sdt`, `Email`, `CCCD`, `MaChucVu` [FK], `MaCN_HienTai` [FK], `LuongCoBan`, `NgayVaoLam`)
 - **`CHUC_VU`** (`MaChucVu` [PK], `TenCV`, `HeSoLuong`)
-- **`LICH_SU_DIEU_CHUYEN`** (`MaDieuChuyen` [PK], `MaNV` [FK], `MaCN` [FK], `NgayBatDau`, `NgayKetThuc`, `MaNV_Duyet` [FK -> NHAN_SU])
-- **`CHINH_SACH_HOA_HONG`** (`MaChinhSach` [PK], `MaCN` [FK], `LoaiGoi`, `DonGia`, `TyLeHoaHong`, `NgayHieuLuc`, `NgayHetHieuLuc`, `MaNV_Duyet` [FK -> NHAN_SU], `TrangThai`)
+- **`LICH_SU_DIEU_CHUYEN`** (`MaDieuChuyen` [PK], `MaNV` [FK], `MaCN` [FK], `NgayBatDau`, `NgayKetThuc`, `MaNV_Duyet` [FK])
+- **`CHINH_SACH_HOA_HONG`** (`MaChinhSach` [PK], `MaCN` [FK], `LoaiGoi`, `DonGia`, `TyLeHoaHong`, `NgayHieuLuc`, `NgayHetHieuLuc`, `MaNV_Duyet` [FK], `TrangThai`)
 
 ---
 
