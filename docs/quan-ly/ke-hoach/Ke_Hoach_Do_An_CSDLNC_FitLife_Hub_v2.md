@@ -498,7 +498,7 @@ Huy \- ERD Hội viên, Dịch vụ, Check-in và Spa:
 - Không tạo thực thể NHAT\_KY\_SU\_DUNG: nhật ký sử dụng chính là tra cứu LICH\_SU\_CHECKIN, tạo riêng sẽ trùng lặp dữ liệu.  
 - Xác định thuộc tính: khóa chính, thuộc tính đơn, đa trị, phức hợp, suy diễn (ví dụ ngày hết hạn, số buổi PT còn lại).  
 - Thiết lập mối kết hợp và bản số: Hội viên và Gói qua DANG\_KY\_GOI (N-N), Hội viên và check-in (1-N), Hội viên và lịch hẹn Spa (1-N), kỹ thuật viên và lịch hẹn Spa (1-N).  
-- Mức quan niệm cho Bài toán 1: mô hình LICH\_SU\_CHECKIN gồm hội viên, chi nhánh, thiết bị cổng, giờ vào, giờ ra. Ghi chú định hướng cho Giai đoạn 2 (chỉ mục, phân vùng); chưa quyết định kỹ thuật tại bước này.  
+- Mức quan niệm cho Bài toán 1: mô hình LICH\_SU\_CHECKIN gồm hội viên, chi nhánh, thiết bị cổng, giờ vào (chỉ ghi nhận một chiều theo BR-CHK04). Ghi chú định hướng cho Giai đoạn 2 (chỉ mục, phân vùng); chưa quyết định kỹ thuật tại bước này.  
 - Mức quan niệm cho lịch hẹn Spa: ràng buộc ngữ nghĩa "một kỹ thuật viên trong một ngày và một ca chỉ có tối đa một lịch hẹn Spa chưa hủy"; LICH\_HEN\_SPA gắn với đăng ký gói hoặc vé Spa lẻ của hội viên và dùng chung CA\_DAY với lịch PT.  
 - Xuất ERD nhánh phân hệ 1 lên Draw.io.
 
@@ -598,7 +598,7 @@ Huy \- Phân hệ Hội viên, Gói, Check-in, Spa:
 - Lập luận phi chuẩn hóa:  
   - Ngày hết hạn của đăng ký gói suy ra được từ ngày bắt đầu và thời hạn gói. Nếu lưu NgayHetHan trực tiếp để kiểm tra nhanh ở cổng (Bài toán 1\) thì ghi vào nhật ký phi chuẩn hóa. Tương tự với số buổi PT còn lại.  
   - Nếu thiết bị cổng xác định chi nhánh thì giữ thêm MaCN trong LICH\_SU\_CHECKIN là phụ thuộc bắc cầu (vi phạm 3NF). Giữ hay bỏ phải được giải trình (giữ để báo cáo theo chi nhánh nhanh và để phân vùng).  
-- Ràng buộc: giờ ra không nhỏ hơn giờ vào; ngày hết hạn sau ngày bắt đầu; trạng thái gói thuộc miền cho phép; hội viên chỉ check-in khi có đăng ký còn hiệu lực (liên quan hệ, xử lý bằng thủ tục ở Giai đoạn 2); một kỹ thuật viên Spa không nhận hai lịch hẹn chưa hủy trong cùng ngày và ca (ràng buộc cùng loại với Overbooking PT; ở SQL Server xử lý bằng chỉ mục duy nhất có điều kiện cùng cơ chế khóa trong stored procedure).
+- Ràng buộc: ngày hết hạn sau ngày bắt đầu; trạng thái gói thuộc miền cho phép; hội viên chỉ check-in khi có đăng ký còn hiệu lực (liên quan hệ, xử lý bằng thủ tục ở Giai đoạn 2); một kỹ thuật viên Spa không nhận hai lịch hẹn chưa hủy trong cùng ngày và ca (ràng buộc cùng loại với Overbooking PT; ở SQL Server xử lý bằng chỉ mục duy nhất có điều kiện cùng cơ chế khóa trong stored procedure).
 
 Vỹ \- Phân hệ PT và Lịch tập:
 
