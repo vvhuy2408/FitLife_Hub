@@ -492,7 +492,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 | :---- | :---- |
 | HOI\_VIEN | MaHV (PK), HoTen, MaCN (FK, chi nhánh đăng ký) |
 | THE\_HOI\_VIEN | MaThe (PK), MaQR, MaHV (FK), TrangThai |
-| DANG\_KY\_GOI | MaDangKy (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
+| DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
 | LICH\_SU\_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), MaThietBi (FK), GioVao |
 | THIET\_BI | MaThietBi (PK), MaCN (FK), Loai |
 
@@ -623,10 +623,10 @@ Nhóm 6. Báo cáo của Ban quản lý
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
 | HOI\_VIEN | MaHV (PK), HoTen, TrangThai, MaCN (FK, chi nhánh đăng ký) |
-| DANG\_KY\_GOI | MaDangKy (PK), MaHV (FK), MaGoi (FK), SoBuoiPTConLai (NULL cho gói Trọn gói), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), TrangThai |
+| DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), SoBuoiPTConLai (NULL cho gói Trọn gói), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), TrangThai |
 | HUAN\_LUYEN\_VIEN | MaHLV (PK, FK → NHAN\_SU), TrangThai |
 | CA\_DAY | MaCa (PK), GioBatDau, GioKetThuc, ThoiLuongPhut |
-| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDangKy (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
+| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDK (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
 | CHI\_NHANH | MaCN (PK), TenCN, TrangThai |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
@@ -817,7 +817,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 | GOI\_DICH\_VU | MaGoi (PK), TenGoi, GiaTien, LoaiGoi |
 | SAN\_PHAM | MaSP (PK), TenSP, MaDM (FK), GiaBan |
 | TON\_KHO | MaCN (PK, FK), MaSP (PK, FK), SoLuongTon |
-| DANG\_KY\_GOI | MaDangKy (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
+| DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
 | DANH\_MUC\_SP | MaDM (PK), TenDM |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
@@ -965,7 +965,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 | CHI\_NHANH | MaCN (PK), TenCN, DiaChi, SucChua |
 | CHINH\_SACH\_HOA\_HONG | MaChinhSach (PK), MaCN (FK), LoaiGoi, DonGia, TyLeHoaHong, TrangThai |
 | HUAN\_LUYEN\_VIEN | MaHLV (PK, FK → NHAN\_SU), TrinhDo, ChungChi |
-| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDangKy (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
+| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDK (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
 | CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK → LICH\_HEN\_PT), ThoiDiemHoanThanh, GhiChuTienDo, NoiDungTap, TrangThai |
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
@@ -1208,12 +1208,12 @@ Nhóm 6. Báo cáo của Ban quản lý
 | Thực thể | Thuộc tính then chốt |
 | :---- | :---- |
 | HUAN\_LUYEN\_VIEN | MaHLV (PK, FK → NHAN\_SU), TrangThai |
-| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDangKy (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
+| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDK (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
 | CA\_DAY | MaCa (PK), GioBatDau, GioKetThuc, ThoiLuongPhut |
 | CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK → LICH\_HEN\_PT), ThoiDiemHoanThanh, GhiChuTienDo, NoiDungTap, TrangThai |
 | CHI\_SO\_THE\_HINH | MaChiSo (PK), MaHV (FK), MaHLV (FK), MaBuoiTap (FK → CHI\_TIET\_BUOI\_TAP, rỗng được), NgayDo, CanNang, TyLeMo, KhoiLuongCo, GhiChu |
 | HOI\_VIEN | MaHV (PK), HoTen, TrangThai, MaCN (FK, chi nhánh đăng ký) |
-| DANG\_KY\_GOI | MaDangKy (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
+| DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
 
 
 #### 10\. Ràng buộc ngữ nghĩa phát sinh
@@ -1353,8 +1353,8 @@ Nhóm 6. Báo cáo của Ban quản lý
 | :---- | :---- |
 | HOI\_VIEN | MaHV (PK), HoTen, SoDienThoai, MaCN (FK, chi nhánh đăng ký) |
 | LICH\_SU\_CHECKIN | MaCheckIn (PK), MaHV (FK), MaCN (FK), MaThietBi (FK), GioVao |
-| DANG\_KY\_GOI | MaDangKy (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
-| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDangKy (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
+| DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
+| LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDK (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
 | CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK → LICH\_HEN\_PT), ThoiDiemHoanThanh, GhiChuTienDo, NoiDungTap, TrangThai |
 | DANH\_GIA\_PT | MaDanhGia (PK), MaBuoiTap (FK, Unique), SoSao, NhanXet, NgayDanhGia |
 | CHI\_SO\_THE\_HINH | MaChiSo (PK), MaHV (FK), MaHLV (FK), MaBuoiTap (FK → CHI\_TIET\_BUOI\_TAP, rỗng được), NgayDo, CanNang, TyLeMo, KhoiLuongCo, GhiChu |
