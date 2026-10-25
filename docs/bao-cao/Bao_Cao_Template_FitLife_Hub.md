@@ -235,7 +235,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | :--- | :---: | :--- |
 | **Ban Giám đốc** | `Director` | Toàn quyền tra cứu báo cáo tổng hợp toàn chuỗi, so sánh doanh thu 12 chi nhánh, phê duyệt quyết định điều chuyển nhân sự và cấu hình chính sách dịch vụ toàn hệ thống. |
 | **Quản lý Chi nhánh** | `Branch Manager` | Quản lý toàn bộ vận hành nội bộ tại chi nhánh phụ trách; phân ca trực; giám sát tỷ lệ lấp đầy phòng tập real-time; xem danh sách check-in; xem báo cáo doanh thu cơ sở. |
-| **Lễ tân / Thu ngân** | `Receptionist` | Tiếp đón khách hàng tại quầy; đăng ký hội viên mới; quét mã check-in cổng; lập hóa đơn bán gói/sản phẩm; xử lý gia hạn gói; tra cứu nhanh tình trạng thẻ hội viên. |
+| **Lễ tân / Thu ngân** | `Receptionist` | Tiếp đón khách hàng tại quầy; đăng ký hội viên mới; quét mã check-in cổng; lập hóa đơn bán gói/vé Spa lẻ; xử lý gia hạn gói; tra cứu nhanh tình trạng thẻ hội viên. |
 | **Nhân viên bán hàng** | `Sales Staff` | Tra cứu tồn kho sản phẩm tại quầy; lập hóa đơn bán lẻ thực phẩm bổ sung/phụ kiện; tiếp nhận nhập kho và lập phiếu kiểm kê điều chỉnh tồn kho tại chi nhánh. |
 | **Huấn luyện viên / KTV** | `PT / Spa Staff` | Tra cứu lịch dạy/lịch hẹn cá nhân theo ngày; xác nhận hoàn thành buổi tập; nhập và cập nhật chỉ số InBody học viên; theo dõi bảng hoa hồng giảng dạy tạm tính. |
 | **Hội viên / Khách hàng** | `Customer` | Mở mã QR động để check-in cổng; tự đặt/hủy lịch tập PT và lịch hẹn Spa; theo dõi lịch sử tập luyện và biểu đồ InBody; đổi điểm voucher; đánh giá chất lượng HLV. |
@@ -343,7 +343,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-BILL07:** TongTien của hóa đơn bằng tổng SoLuong × DonGia của các dòng chi tiết thuộc hóa đơn đó, trước giảm giá. Số tiền hội viên phải trả: ThanhTien = TongTien − GiamGia; ThanhTien là cơ sở tính điểm Loyalty và chi tiêu xét hạng.
 - **BR-BILL08:** Mỗi hóa đơn dùng tối đa một voucher; mỗi lượt đổi voucher dùng cho tối đa một hóa đơn. Voucher chỉ hợp lệ khi thuộc chính hội viên của hóa đơn, còn hạn sử dụng và chưa dùng cho hóa đơn khác. GiamGia ≥ 0, không vượt quá TongTien và chỉ khác 0 khi có voucher.
 - **BR-BILL09:** Hóa đơn chỉ chấp nhận thanh toán bằng một phương thức trong ba phương thức hợp lệ: tiền mặt, thẻ, VNPay. Hóa đơn thanh toán trực tuyến chỉ dùng thẻ hoặc VNPay. Hệ thống không lưu thông tin thẻ thanh toán của hội viên. 
-- **BR-BILL10:** Hóa đơn chỉ được lập và in khi thanh toán thành công. Nếu một bước bất kỳ của giao dịch thất bại (thanh toán, trừ tồn, ghi điểm hoặc cập nhật hạng), toàn bộ giao dịch được ROLLBACK và không bảng nào thay đổi.
+- **BR-BILL10:** Hóa đơn chỉ được lập và in khi thanh toán thành công. Nếu một bước trong các bước thanh toán hoặc trừ tồn của giao dịch thất bại, toàn bộ giao dịch được ROLLBACK và không bảng nào thay đổi.
 - **BR-BILL11:** Hóa đơn gia hạn gói thì mỗi lần gia hạn tạo một đăng ký mới, không sửa đăng ký cũ.
 - **BR-BILL12:** Hội viên chỉ gia hạn trực tuyến khi thẻ đang ở trạng thái hoạt động, mỗi lần gia hạn một gói. Đăng ký gói mới chỉ có hiệu lực sau khi hóa đơn thanh toán trực tuyến được tạo thành công.
 - **BR-BILL13:** Mỗi đăng ký gói do đúng một hóa đơn gói tạo ra. Một hóa đơn gói tại quầy tạo một hoặc nhiều đăng ký (mỗi dòng gói tạo một đăng ký); hóa đơn gia hạn trực tuyến tạo đúng một đăng ký. Hóa đơn vé Spa lẻ và hóa đơn bán lẻ không tạo đăng ký nào.
@@ -448,7 +448,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **`CHI_TIET_PHIEU_KHO`** (`MaPhieu` [PK, FK], `MaSP` [PK, FK], `SoLuong`)
 - **`HANG_HOI_VIEN`** (`MaHang` [PK], `TenHang`, `ChiTieuTu`, `ChiTieuDen`)
 - **`TAI_KHOAN_LOYALTY`** (`MaTK` [PK], `MaHV` [FK], `MaHang` [FK], `DiemHienTai` [DER], `TongChiTieu12Thang` [DER])
-- **`LICH_SU_TICH_DIEM`** (`MaLSTD` [PK], `MaTK` [FK], `LoaiBienDong`, `SoDiem` [DER], `MaHD` [FK], `MaDoi` [FK], `ThoiGian`)
+- **`LICH_SU_TICH_DIEM`** (`MaLSTD` [PK], `MaTK` [FK], `LoaiBienDong`, `SoDiem`, `MaHD` [FK], `MaDoi` [FK], `ThoiGian`)
 - **`LICH_SU_THAY_DOI_HANG`** (`MaLSH` [PK], `MaTK` [FK], `MaHangCu` [FK], `MaHangMoi` [FK], `NgayDoiHang`, `MaHD` [FK])
 - **`UU_DAI_VOUCHER`** (`MaUuDai` [PK], `TenUuDai`, `DiemCanDoi`, `GiaTriGiam`, `SoNgayHieuLuc`, `TrangThai`)
 - **`DOI_VOUCHER`** (`MaDoi` [PK], `MaTK` [FK], `MaUuDai` [FK], `NgayDoi`, `HanSuDung` [DER])
@@ -529,7 +529,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | 60 | `TAI_KHOAN_LOYALTY` | Có lịch sử | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một tài khoản có thể có nhiều lần thay đổi hạng; mỗi bản ghi thay đổi thuộc về một tài khoản | `NgayDoiHang` |
 | 61 | `HANG_HOI_VIEN` (hạng cũ) | Được ghi là hạng cũ trong | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một hạng có thể là hạng cũ trong nhiều lần thay đổi của các tài khoản | `NgayDoiHang` |
 | 62 | `HANG_HOI_VIEN` (hạng mới) | Được ghi là hạng mới trong | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một hạng có thể là hạng mới trong nhiều lần thay đổi của các tài khoản | `NgayDoiHang` |
-| 63 | `HOA_DON` | Làm phát sinh | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một hóa đơn có thể được ghi nhận là nguyên nhân thay đổi hạng; mỗi bản ghi thay đổi tham chiếu hóa đơn liên quan | `NgayDoiHang` |
+| 63 | `HOA_DON` | Làm phát sinh | `LICH_SU_THAY_DOI_HANG` | 1 - 1 | Một hóa đơn có thể được ghi nhận là nguyên nhân thay đổi hạng; mỗi bản ghi thay đổi tham chiếu hóa đơn liên quan | `NgayDoiHang` |
 
 **Ghi chú bản số:** Các quan hệ N-N trong nghiệp vụ được triển khai qua thực thể kết hợp, nên các đường nối trực tiếp đến thực thể kết hợp trong bảng trên có bản số 1-N. Các cặp N-N tiêu biểu là `HOI_VIEN`–`GOI_DICH_VU` qua `DANG_KY_GOI` (có ngày đăng ký, thời hạn và số buổi), `CHI_NHANH`–`SAN_PHAM` qua `TON_KHO` (`SoLuongTon`), `HOA_DON`–`GOI_DICH_VU`/`SAN_PHAM` qua `CHI_TIET_HOA_DON` (`SoLuong`, `DonGia`), `PHIEU_KHO`–`SAN_PHAM` qua `CHI_TIET_PHIEU_KHO` (`SoLuong`), `NHAN_SU`–`CHI_NHANH` theo lịch sử qua `LICH_SU_DIEU_CHUYEN` (`NgayBatDau`, `NgayKetThuc`), và `TAI_KHOAN_LOYALTY`–`UU_DAI_VOUCHER` qua `DOI_VOUCHER` (`NgayDoi`, `HanSuDung`). Các khóa ngoại tùy chọn được phản ánh trong ý nghĩa nghiệp vụ, như hóa đơn khách vãng lai không gắn hội viên và đăng ký gói toàn chuỗi không gắn chi nhánh.
 
