@@ -255,7 +255,8 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-MBR03 (Mã định danh duy nhất dùng chung):** Mỗi hội viên được cấp đúng một mã định danh duy nhất trên toàn hệ thống dùng chung cho cả thẻ vật lý và mã QR động trên ứng dụng di động; mỗi mã định danh gắn liền với đúng một hội viên xác định.  
 - **BR-MBR04 (Điều kiện cấp thẻ và giới hạn kích hoạt):** Thẻ hoặc mã QR chỉ được hệ thống kích hoạt và bàn giao cho hội viên sau khi hội viên hoàn tất thanh toán thành công ít nhất một đăng ký gói dịch vụ. Tại một thời điểm, mỗi hội viên chỉ có tối đa một thẻ ở trạng thái hoạt động; mỗi thẻ thuộc về đúng một hội viên.  
 - **BR-MBR05 (Vòng đời trạng thái thẻ và quyền truy cập):** Trạng thái của thẻ hội viên chỉ nhận một trong hai giá trị hợp lệ: `hoạt động` hoặc `khóa`. Thẻ ở trạng thái `khóa` bị hệ thống từ chối mọi quyền quét mã check-in qua cổng kiểm soát và không được phép thực hiện gia hạn gói trực tuyến qua ứng dụng di động.  
-- **BR-MBR06 (Tiêu chí nhận diện hội viên lâu ngày chưa quay lại):** Một hội viên đang có gói tập còn hiệu lực bị hệ thống xếp vào diện "lâu ngày chưa quay lại" phục vụ chăm sóc khách hàng khi thỏa mãn một trong hai điều kiện: (1) Đã từng check-in và khoảng cách từ lần check-in gần nhất đến ngày hiện tại từ 30 ngày trở lên; HOẶC (2) Gói tập đã kích hoạt trên 30 ngày nhưng chưa phát sinh bất kỳ lượt check-in nào trong hệ thống.
+  *(Nguồn trích xuất: Chính sách nền mục 1.5.1.2; Kịch bản KB1 quy tắc `BR1-02`; Chức năng CN03 quy tắc `BR-CN03-05`)*
+- **BR-MBR06 (Tiêu chí nhận diện hội viên lâu ngày chưa quay lại):** Một hội viên đang có gói tập còn hiệu lực bị hệ thống xếp vào diện "lâu ngày chưa quay lại" phục vụ chăm sóc khách hàng khi thỏa mãn một trong hai điều kiện: (1) Đã từng check-in và khoảng cách từ lần check-in gần nhất đến ngày hiện tại từ 30 ngày trở lên; HOẶC (2) Gói tập đã kích hoạt trên 30 ngày nhưng chưa phát sinh bất kỳ lượt check-in nào trong hệ thống.  
 - **BR-MBR07 (Phân quyền và phương thức tra cứu thông tin tại quầy):** Lễ tân tại bất kỳ chi nhánh nào cũng có quyền tra cứu thông tin hội viên và tình trạng gói trên phạm vi toàn chuỗi hệ thống. Tra cứu chi tiết bắt buộc dựa trên một thông tin định danh duy nhất (Mã thẻ/QR, SĐT, CCCD hoặc Mã hội viên). Tìm kiếm theo họ tên chỉ trả về danh sách kết quả sơ bộ để lễ tân chọn. Thao tác tra cứu là tác vụ chỉ đọc dữ liệu.  
 
 ##### 2.1.1.2. Quy tắc Kiểm soát Check-in cổng (BR-CHK)
@@ -341,34 +342,37 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-BILL06:** Một sản phẩm có thể xuất hiện trên nhiều dòng chi tiết. Dòng sản phẩm tham chiếu đúng một sản phẩm, có SoLuong > 0 và DonGia là giá bán tại thời điểm bán.
 - **BR-BILL07:** TongTien của hóa đơn bằng tổng SoLuong × DonGia của các dòng chi tiết thuộc hóa đơn đó, trước giảm giá. Số tiền hội viên phải trả: ThanhTien = TongTien − GiamGia; ThanhTien là cơ sở tính điểm Loyalty và chi tiêu xét hạng.
 - **BR-BILL08:** Mỗi hóa đơn dùng tối đa một voucher; mỗi lượt đổi voucher dùng cho tối đa một hóa đơn. Voucher chỉ hợp lệ khi thuộc chính hội viên của hóa đơn, còn hạn sử dụng và chưa dùng cho hóa đơn khác. GiamGia ≥ 0, không vượt quá TongTien và chỉ khác 0 khi có voucher.
-- **BR-BILL09:** Mỗi hóa đơn thanh toán bằng đúng một phương thức trong ba phương thức hợp lệ: tiền mặt, thẻ, VNPay; một phương thức có thể dùng cho nhiều hóa đơn. Hóa đơn thanh toán trực tuyến chỉ dùng thẻ hoặc VNPay. Hệ thống không lưu thông tin thẻ thanh toán của hội viên. 
+- **BR-BILL09:** Hóa đơn chỉ chấp nhận thanh toán bằng một phương thức trong ba phương thức hợp lệ: tiền mặt, thẻ, VNPay. Hóa đơn thanh toán trực tuyến chỉ dùng thẻ hoặc VNPay. Hệ thống không lưu thông tin thẻ thanh toán của hội viên. 
 - **BR-BILL10:** Hóa đơn chỉ được lập và in khi thanh toán thành công. Nếu một bước bất kỳ của giao dịch thất bại (thanh toán, trừ tồn, ghi điểm hoặc cập nhật hạng), toàn bộ giao dịch được ROLLBACK và không bảng nào thay đổi.
-- **BR-BILL11:** Hóa đơn gia hạn gói thì mỗi lần gia hạn tạo một đăng ký mới, không sửa đăng ký cũ. Vé Spa lẻ không tạo đăng ký.
+- **BR-BILL11:** Hóa đơn gia hạn gói thì mỗi lần gia hạn tạo một đăng ký mới, không sửa đăng ký cũ.
 - **BR-BILL12:** Hội viên chỉ gia hạn trực tuyến khi thẻ đang ở trạng thái hoạt động, mỗi lần gia hạn một gói. Đăng ký gói mới chỉ có hiệu lực sau khi hóa đơn thanh toán trực tuyến được tạo thành công.
+- **BR-BILL13:** Mỗi đăng ký gói do đúng một hóa đơn gói tạo ra. Một hóa đơn gói tại quầy tạo một hoặc nhiều đăng ký (mỗi dòng gói tạo một đăng ký); hóa đơn gia hạn trực tuyến tạo đúng một đăng ký. Hóa đơn vé Spa lẻ và hóa đơn bán lẻ không tạo đăng ký nào.
 
 ##### 2.1.3.2. Quy tắc Quản lý Kho (BR-INV)
 
-- **BR-INV01:** Một danh mục gồm nhiều sản phẩm; mỗi sản phẩm thuộc đúng một danh mục. Nhân viên bán hàng có thể lọc sản phẩm theo danh mục khi tra cứu.
+- **BR-INV01:** Một danh mục gồm nhiều sản phẩm và có thể chưa có sản phẩm nào; mỗi sản phẩm thuộc đúng một danh mục. Nhân viên bán hàng có thể lọc sản phẩm theo danh mục khi tra cứu.
 - **BR-INV02:** Danh mục sản phẩm dùng chung toàn chuỗi: mã MaSP duy nhất trên toàn chuỗi và mỗi sản phẩm có một giá bán hiện hành áp dụng chung cho 12 chi nhánh.
-- **BR-INV03:** Mỗi chi nhánh có kho riêng và ghi nhận tồn kho độc lập. Một chi nhánh có tồn kho của nhiều sản phẩm, một sản phẩm có tồn kho tại nhiều chi nhánh; mỗi cặp (chi nhánh, sản phẩm) có tối đa một dòng tồn kho.
-- **BR-INV04:** Mỗi dòng chi tiết bán sản phẩm trừ đúng một dòng tồn kho, là dòng tồn của chi nhánh lập hóa đơn và đúng sản phẩm của dòng đó. Một dòng tồn kho có thể bị trừ bởi nhiều dòng chi tiết.
-- **BR-INV05:** Một chi nhánh có nhiều phiếu kho; mỗi phiếu thuộc đúng một chi nhánh. Phiếu loại Nhập làm tăng tồn của đúng chi nhánh lập phiếu, phiếu loại Điều chỉnh có thể làm tăng hoặc giảm tồn và bắt buộc phải ghi lí do.
-- **BR-INV06:** Một nhân viên bán hàng có thể lập nhiều phiếu kho; mỗi phiếu do đúng một nhân viên bán hàng lập, và nhân viên đó phải đang công tác tại chi nhánh của phiếu.
-- **BR-INV07:** Một phiếu gồm ít nhất một dòng phiếu; mỗi dòng thuộc đúng một sản phẩm và không lặp sản phẩm trong cùng một phiếu. Một sản phẩm có thể xuất hiện trên nhiều phiếu.
-- **BR-INV08:** Nhân viên bán hàng chỉ tra cứu tồn kho của chi nhánh mình công tác; Quản lý chi nhánh chỉ xem báo cáo tồn kho của chi nhánh mình phụ trách. Tra cứu và báo cáo chỉ đọc, không thay đổi dữ liệu.
+- **BR-INV03:** Mỗi chi nhánh có kho riêng và ghi nhận tồn kho độc lập. Một chi nhánh có tồn kho của nhiều sản phẩm, một sản phẩm có tồn kho tại nhiều chi nhánh; mỗi cặp (chi nhánh, sản phẩm) có tối đa một dòng tồn kho và số lượng tồn không âm.
+- **BR-INV04:** Một chi nhánh có nhiều phiếu kho; mỗi phiếu thuộc đúng một chi nhánh. Phiếu loại Nhập làm tăng tồn của đúng chi nhánh lập phiếu, phiếu loại Điều chỉnh có thể làm tăng hoặc giảm tồn và bắt buộc phải ghi lí do.
+- **BR-INV05:** Một nhân viên bán hàng có thể lập nhiều phiếu kho; mỗi phiếu do đúng một nhân viên bán hàng lập, và nhân viên đó phải đang công tác tại chi nhánh của phiếu.
+- **BR-INV06:** Một phiếu gồm ít nhất một dòng phiếu; mỗi dòng thuộc đúng một sản phẩm và không lặp sản phẩm trong cùng một phiếu. Một sản phẩm có thể xuất hiện trên nhiều phiếu.
+- **BR-INV07:** Nhân viên bán hàng chỉ tra cứu tồn kho của chi nhánh mình công tác; Quản lý chi nhánh chỉ xem báo cáo tồn kho của chi nhánh mình phụ trách. Tra cứu và báo cáo chỉ đọc, không thay đổi dữ liệu.
+- **BR-INV08:** Khi lập hóa đơn có dòng bán sản phẩm, hệ thống trừ số lượng tồn của dòng tồn kho tương ứng với chi nhánh lập hóa đơn và sản phẩm của dòng đó.
 
 ##### 2.1.3.3. Quy tắc Khách hàng thân thiết Loyalty & Voucher (BR-LOY)
 
 - **BR-LOY01:** Mỗi hội viên có đúng một tài khoản Loyalty và mỗi tài khoản thuộc đúng một hội viên. Tài khoản được tạo khi đăng ký hội viên; hội viên mới bắt đầu ở hạng Silver với 0 điểm.
 - **BR-LOY02:** Mỗi hóa đơn gắn hội viên tạo đúng một dòng lịch sử tích điểm; mỗi dòng tích điểm do đúng một hóa đơn tạo ra. Hóa đơn không gắn hội viên không tích điểm.
-- **BR-LOY03:** Một tài khoản Loyalty có nhiều dòng lịch sử tích điểm, mỗi dòng thuộc đúng một tài khoản.
+- **BR-LOY03:** Một tài khoản Loyalty có thể có nhiều dòng lịch sử tích điểm hoặc chưa có dòng nào, mỗi dòng thuộc đúng một tài khoản.
 - **BR-LOY04:** Một hạng có nhiều tài khoản Loyalty; mỗi tài khoản thuộc đúng một hạng tại một thời điểm. Ngưỡng hạng theo chi tiêu 12 tháng: Silver từ 0 đến dưới 5.000.000 VNĐ; Gold từ 5.000.000 đến dưới 15.000.000 VNĐ; Platinum từ 15.000.000 VNĐ trở lên. Các khoảng ngưỡng liền nhau, không chồng lấn.
 - **BR-LOY05:** Chi tiêu tính hạng là tổng số tiền hội viên đã thanh toán trong 12 tháng gần nhất, tính cuộn theo thời gian (không theo năm dương lịch). Hạng được xét lại mỗi khi có hóa đơn mới của hội viên.
-- **BR-LOY06:** Một tài khoản có thể có nhiều lần thay đổi hạng; mỗi lần hạng tăng hoặc giảm ghi một bản ghi gồm tài khoản, hạng cũ, hạng mới và ngày đổi.
-- **BR-LOY07:** Một ưu đãi voucher có thể được nhiều tài khoản đổi nhiều lần; mỗi lượt đổi thuộc đúng một ưu đãi và đúng một tài khoản.
+- **BR-LOY06:** Một tài khoản có thể có nhiều lần thay đổi hạng; mỗi bản ghi thay đổi hạng thuộc đúng một tài khoản, ghi nhận một hạng cũ và một hạng mới, ngày đổi và hóa đơn gây ra. Một hạng có thể là hạng cũ hoặc hạng mới của nhiều lần thay đổi hạng và hạng mới phải khác hạng cũ
+- **BR-LOY07:** Một tài khoản có thể đổi nhiều lượt voucher hoặc chưa đổi lượt nào, mỗi lượt đổi thuộc đúng một tài khoản. Một ưu đãi voucher có thể được đổi nhiều lần hoặc chưa ai đổi, mỗi lượt đổi thuộc đúng một ưu đãi.
 - **BR-LOY08:** Mỗi lượt đổi voucher thành công trừ điểm của tài khoản và tạo đúng một dòng lịch sử loại Đổi; mỗi dòng loại Đổi do đúng một lượt đổi tạo ra.
-- **BR-LOY09:** Mỗi lượt đổi tạo một voucher có mã riêng và hạn sử dụng. Voucher chỉ dùng một lần, cho một hóa đơn của chính hội viên đã đổi, trước hạn sử dụng.
+- **BR-LOY09:** Mỗi lượt đổi tạo một voucher có mã riêng, hạn sử dụng bằng ngày đổi cộng số ngày hiệu lực của ưu đãi. Voucher chỉ dùng một lần, cho một hóa đơn của chính hội viên đã đổi, trước hạn sử dụng.
 - **BR-LOY10:** Hội viên chỉ xem được tài khoản và hóa đơn của chính mình; chức năng chỉ đọc. Màn hình hiển thị điểm hiện tại, hạng hiện tại, tổng chi tiêu 12 tháng gần nhất, số tiền còn thiếu để lên hạng kế tiếp, cùng lịch sử tích điểm/đổi điểm, lịch sử thay đổi hạng và lịch sử chi tiêu.
+- **BR-LOY11:** Mỗi lần thay đổi hạng do đúng một hóa đơn kích hoạt. Một hóa đơn kích hoạt tối đa một lần thay đổi hạng (hóa đơn không làm đổi hạng thì không có bản ghi).
+
 
 ---
 
@@ -463,19 +467,71 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ### 2.4. Mối quan hệ giữa các thực thể (Relationships)
 | STT | Thực thể 1 | Động từ quan hệ | Thực thể 2 | Bản số (Card.) | Ý nghĩa nghiệp vụ thực tế | Thuộc tính quan hệ |
 | :--: | :--- | :---: | :--- | :---: | :--- | :--- |
-| 1 | `CHI_NHANH` | Có | `PHONG_TAP` | 1 - N | Mỗi chi nhánh gồm nhiều phòng chức năng chuyên biệt | - |
-| 2 | `CHI_NHANH` | Đặt | `THIET_BI` | 1 - N | Máy tập và cổng kiểm soát phân bổ tại các chi nhánh | - |
-| 3 | `CHI_NHANH` | Làm việc tại | `NHAN_SU` | 1 - N | Nhân viên thuộc biên chế làm việc của một chi nhánh | `NgayBatDauLam` |
-| 4 | `HOI_VIEN` | Sở hữu | `THE_HOI_VIEN` | 1 - N | Hội viên sở hữu mã định danh (thẻ/QR) để vào phòng tập | - |
-| 5 | `THE_HOI_VIEN`| Quét qua | `LICH_SU_CHECKIN`| 1 - N | Mỗi lần quét mã hợp lệ ghi nhận 1 bản ghi vào cổng | - |
-| 6 | `HOI_VIEN` | Mua gói | `DANG_KY_GOI` | 1 - N | Hội viên có thể đăng ký nhiều gói tập khác nhau | - |
-| 7 | `DANG_KY_GOI` | Phát sinh | `LICH_HEN_PT` | 1 - N | Gói PT 1-1 cho phép đặt các buổi học với huấn luyện viên | - |
-| 8 | `NHAN_SU` (PT)| Dạy ca | `LICH_HEN_PT` | 1 - N | Huấn luyện viên phụ trách các lịch hẹn tập cá nhân | - |
-| 9 | `HOI_VIEN` | Đo chỉ số | `CHI_SO_THE_HINH`| 1 - N | Hội viên đo chỉ số InBody định kỳ để theo dõi cơ/mỡ | - |
-| 10 | `HOI_VIEN` | Thanh toán | `HOA_DON` | 1 - N | Hội viên thanh toán tiền mua gói hoặc mua lẻ F&B | - |
-| 11 | `HOA_DON` | Gồm có | `CHI_TIET_HOA_DON`| 1 - N | Hóa đơn gồm nhiều dòng sản phẩm hoặc dịch vụ | - |
-| 12 | `CHI_NHANH` | Quản lý kho | `TON_KHO` | 1 - N | Ghi nhận số lượng tồn kho của từng sản phẩm tại chi nhánh | `SoLuongTon` |
-| 13 | `NHAN_SU` | Ghi nhận | `LICH_SU_DIEU_CHUYEN`| 1 - N | Lưu lịch sử công tác theo mốc thời gian để tính hoa hồng | `NgayHieuLuc` |
+| 1 | `CHI_NHANH` | Cấu hình | `DICH_VU_CHI_NHANH` | 1 - N | Một chi nhánh cấu hình nhiều dịch vụ hoặc tiện ích; mỗi cấu hình dịch vụ thuộc một chi nhánh | - |
+| 2 | `CHI_NHANH` | Quản lý | `THIET_BI` | 1 - N | Một chi nhánh quản lý nhiều thiết bị; mỗi thiết bị được bố trí tại một chi nhánh | - |
+| 3 | `CHI_NHANH` | Áp dụng | `CHINH_SACH_HOA_HONG` | 1 - N | Một chi nhánh có thể áp dụng nhiều chính sách hoa hồng theo loại gói và thời gian hiệu lực | `LoaiGoi`, `DonGia`, `TyLeHoaHong`, `NgayHieuLuc`, `NgayHetHieuLuc` |
+| 4 | `NHAN_SU` (người duyệt) | Phê duyệt | `CHINH_SACH_HOA_HONG` | 1 - N | Một nhân sự có thẩm quyền có thể phê duyệt nhiều chính sách; mỗi chính sách được ghi nhận người duyệt | - |
+| 5 | `CHI_NHANH` | Ghi nhận nơi đến | `LICH_SU_DIEU_CHUYEN` | 1 - N | Một chi nhánh có thể nhận nhiều lượt điều chuyển nhân sự; mỗi lượt điều chuyển ghi nhận một chi nhánh | `NgayBatDau`, `NgayKetThuc` |
+| 6 | `NHAN_SU` (người được điều chuyển) | Có lịch sử | `LICH_SU_DIEU_CHUYEN` | 1 - N | Một nhân sự có thể có nhiều lần điều chuyển giữa các chi nhánh | `NgayBatDau`, `NgayKetThuc` |
+| 7 | `NHAN_SU` (người duyệt) | Phê duyệt | `LICH_SU_DIEU_CHUYEN` | 1 - N | Một nhân sự có thể duyệt nhiều lượt điều chuyển; mỗi lượt điều chuyển lưu nhân sự phê duyệt | - |
+| 8 | `CHI_NHANH` | Quản lý tồn | `TON_KHO` | 1 - N | Một chi nhánh có tồn kho của nhiều sản phẩm; mỗi bản ghi tồn kho thuộc một chi nhánh | `SoLuongTon` |
+| 9 | `SAN_PHAM` | Có bản ghi tồn | `TON_KHO` | 1 - N | Một sản phẩm có thể có bản ghi tồn kho tại nhiều chi nhánh | `SoLuongTon` |
+| 10 | `CHI_NHANH` | Là chi nhánh đăng ký của | `HOI_VIEN` | 1 - N | Một chi nhánh tiếp nhận nhiều hội viên; mỗi hội viên được gắn với một chi nhánh đăng ký | - |
+| 11 | `NHAN_SU` | Tiếp nhận | `HOI_VIEN` | 1 - N | Một nhân sự có thể tiếp nhận nhiều hội viên; mỗi hồ sơ hội viên ghi nhận nhân sự tiếp nhận | - |
+| 12 | `CHI_NHANH` | Là nơi công tác hiện tại của | `NHAN_SU` | 1 - N | Một chi nhánh có nhiều nhân sự đang công tác; mỗi nhân sự có một chi nhánh hiện tại | - |
+| 13 | `CHUC_VU` | Được đảm nhận bởi | `NHAN_SU` | 1 - N | Một chức vụ có thể được nhiều nhân sự đảm nhận; mỗi nhân sự thuộc một chức vụ chính | - |
+| 14 | `NHAN_SU` | Là hồ sơ nhân sự của | `KY_THUAT_VIEN` | 1 - 1 | Một nhân sự có thể không phải kỹ thuật viên hoặc có một hồ sơ kỹ thuật viên; mỗi kỹ thuật viên ứng với đúng một nhân sự | - |
+| 15 | `NHAN_SU` | Là hồ sơ nhân sự của | `HUAN_LUYEN_VIEN` | 1 - 1 | Một nhân sự có thể không phải HLV hoặc có một hồ sơ HLV; mỗi HLV ứng với đúng một nhân sự | - |
+| 16 | `THIET_BI` | Ghi nhận | `LICH_SU_CHECKIN` | 1 - N | Một thiết bị cổng có thể ghi nhận nhiều lượt check-in; mỗi bản ghi check-in gắn với thiết bị ghi nhận | - |
+| 17 | `CHI_NHANH` | Ghi nhận lượt vào tại | `LICH_SU_CHECKIN` | 1 - N | Một chi nhánh có nhiều lượt check-in; mỗi lượt check-in được ghi nhận tại một chi nhánh | - |
+| 18 | `HOI_VIEN` | Vào cổng | `LICH_SU_CHECKIN` | 1 - N | Một hội viên có nhiều lượt check-in; mỗi lượt check-in thuộc về một hội viên | `GioVao` |
+| 19 | `THE_HOI_VIEN` | Được quét trong | `LICH_SU_CHECKIN` | 1 - N | Một thẻ có thể được dùng cho nhiều lượt check-in; mỗi lượt quét hợp lệ ghi nhận một sự kiện check-in | `GioVao` |
+| 20 | `HOI_VIEN` | Sở hữu | `THE_HOI_VIEN` | 1 - N | Một hội viên có thể được cấp nhiều thẻ hoặc mã QR theo lịch sử; mỗi thẻ thuộc về một hội viên | - |
+| 21 | `HOI_VIEN` | Đăng ký | `DANG_KY_GOI` | 1 - N | Một hội viên có thể đăng ký nhiều gói; mỗi đăng ký gói thuộc về một hội viên | `NgayDangKy`, `NgayBatDau`, `NgayHetHan`, `SoBuoiTong`, `SoBuoiConLai` |
+| 22 | `GOI_DICH_VU` | Được đăng ký trong | `DANG_KY_GOI` | 1 - N | Một gói dịch vụ có thể xuất hiện trong nhiều đăng ký của các hội viên | `NgayDangKy`, `NgayBatDau`, `NgayHetHan`, `SoBuoiTong`, `SoBuoiConLai` |
+| 23 | `CHI_NHANH` | Áp dụng tại | `DANG_KY_GOI` | 1 - N | Một chi nhánh có nhiều đăng ký gói tại chỗ; đăng ký gói toàn chuỗi có thể không gắn chi nhánh | - |
+| 24 | `HOA_DON` | Phát sinh | `DANG_KY_GOI` | 1 - N | Một hóa đơn có thể phát sinh nhiều đăng ký gói; mỗi đăng ký gói được ghi nhận từ một hóa đơn | - |
+| 25 | `HOI_VIEN` | Thanh toán | `HOA_DON` | 1 - N | Một hội viên có thể có nhiều hóa đơn; hóa đơn khách vãng lai có thể không gắn hội viên | - |
+| 26 | `NHAN_SU` | Lập | `HOA_DON` | 1 - N | Một nhân sự có thể lập nhiều hóa đơn; mỗi hóa đơn do một nhân sự lập | - |
+| 27 | `CHI_NHANH` | Phát sinh | `HOA_DON` | 1 - N | Một chi nhánh phát sinh nhiều hóa đơn; mỗi hóa đơn được ghi nhận tại một chi nhánh | - |
+| 28 | `HOA_DON` | Gồm | `CHI_TIET_HOA_DON` | 1 - N | Một hóa đơn có nhiều dòng chi tiết; mỗi dòng chi tiết thuộc một hóa đơn | `SoLuong`, `DonGia` |
+| 29 | `GOI_DICH_VU` | Được bán trong | `CHI_TIET_HOA_DON` | 1 - N | Một gói dịch vụ có thể được bán trên nhiều dòng hóa đơn; mỗi dòng có thể tham chiếu tối đa một gói | `SoLuong`, `DonGia` |
+| 30 | `SAN_PHAM` | Được bán trong | `CHI_TIET_HOA_DON` | 1 - N | Một sản phẩm có thể xuất hiện trên nhiều dòng hóa đơn; mỗi dòng có thể tham chiếu tối đa một sản phẩm | `SoLuong`, `DonGia` |
+| 31 | `DANH_MUC_SP` | Phân loại | `SAN_PHAM` | 1 - N | Một danh mục có nhiều sản phẩm; mỗi sản phẩm thuộc một danh mục | - |
+| 32 | `CHI_NHANH` | Lập tại | `PHIEU_KHO` | 1 - N | Một chi nhánh có thể lập nhiều phiếu kho; mỗi phiếu kho thuộc một chi nhánh | - |
+| 33 | `NHAN_SU` | Lập | `PHIEU_KHO` | 1 - N | Một nhân sự có thể lập nhiều phiếu kho; mỗi phiếu kho do một nhân sự lập | - |
+| 34 | `PHIEU_KHO` | Gồm | `CHI_TIET_PHIEU_KHO` | 1 - N | Một phiếu kho có nhiều dòng sản phẩm; mỗi dòng chi tiết thuộc một phiếu kho | `SoLuong` |
+| 35 | `SAN_PHAM` | Được ghi trên | `CHI_TIET_PHIEU_KHO` | 1 - N | Một sản phẩm có thể xuất hiện trên nhiều dòng phiếu kho; mỗi dòng ghi nhận một sản phẩm | `SoLuong` |
+| 36 | `HOI_VIEN` | Đặt lịch | `LICH_HEN_SPA` | 1 - N | Một hội viên có thể đặt nhiều lịch Spa; mỗi lịch hẹn Spa thuộc về một hội viên | - |
+| 37 | `KY_THUAT_VIEN` | Thực hiện | `LICH_HEN_SPA` | 1 - N | Một kỹ thuật viên có thể thực hiện nhiều lịch hẹn; mỗi lịch hẹn do một kỹ thuật viên phụ trách | - |
+| 38 | `CA_DAY` | Xếp vào ca | `LICH_HEN_SPA` | 1 - N | Một ca có thể có nhiều lịch hẹn Spa; mỗi lịch hẹn được xếp vào một ca | - |
+| 39 | `CHI_NHANH` | Tổ chức | `LICH_HEN_SPA` | 1 - N | Một chi nhánh tổ chức nhiều lịch hẹn Spa; mỗi lịch hẹn diễn ra tại một chi nhánh | - |
+| 40 | `HOA_DON` | Thanh toán cho | `LICH_HEN_SPA` | 1 - N | Một hóa đơn có thể thanh toán cho lịch hẹn Spa; mỗi lịch hẹn gắn với hóa đơn thanh toán tương ứng | - |
+| 41 | `HOI_VIEN` | Đặt | `LICH_HEN_PT` | 1 - N | Một hội viên có thể đặt nhiều lịch tập PT; mỗi lịch hẹn PT thuộc về một hội viên | - |
+| 42 | `HUAN_LUYEN_VIEN` | Phụ trách | `LICH_HEN_PT` | 1 - N | Một HLV phụ trách nhiều lịch tập; mỗi lịch hẹn PT do một HLV phụ trách | - |
+| 43 | `DANG_KY_GOI` | Gắn với | `LICH_HEN_PT` | 1 - N | Một đăng ký gói PT có thể phát sinh nhiều lịch hẹn; mỗi lịch hẹn sử dụng một đăng ký gói | - |
+| 44 | `CA_DAY` | Xếp | `LICH_HEN_PT` | 1 - N | Một ca dạy có thể có nhiều lịch hẹn PT; mỗi lịch hẹn được xếp vào một ca | - |
+| 45 | `CHI_NHANH` | Tổ chức | `LICH_HEN_PT` | 1 - N | Một chi nhánh tổ chức nhiều lịch PT; mỗi lịch hẹn diễn ra tại một chi nhánh | - |
+| 46 | `LICH_HEN_PT` | Có chi tiết | `CHI_TIET_BUOI_TAP` | 1 - 1 | Một lịch hẹn có thể chưa có hoặc có tối đa một chi tiết buổi tập; mỗi chi tiết gắn với đúng một lịch hẹn | - |
+| 47 | `HOI_VIEN` | Được đo chỉ số | `CHI_SO_THE_HINH` | 1 - N | Một hội viên có nhiều lần đo InBody; mỗi bản ghi chỉ số thuộc về một hội viên | - |
+| 48 | `HUAN_LUYEN_VIEN` | Ghi nhận | `CHI_SO_THE_HINH` | 1 - N | Một HLV có thể ghi nhận nhiều lần đo; mỗi bản ghi chỉ số được ghi nhận bởi một HLV | - |
+| 49 | `CHI_TIET_BUOI_TAP` | Liên kết với | `CHI_SO_THE_HINH` | 1 - N | Một buổi tập có thể liên kết với nhiều lần đo; mỗi lần đo có thể không gắn với buổi tập cụ thể | - |
+| 50 | `CHI_TIET_BUOI_TAP` | Được đánh giá bằng | `DANH_GIA_PT` | 1 - 1 | Một buổi tập hoàn thành có thể chưa được đánh giá hoặc nhận tối đa một đánh giá; mỗi đánh giá thuộc về một buổi tập | - |
+| 51 | `HOI_VIEN` | Đề ra | `MUC_TIEU_TAP_LUYEN` | 1 - N | Một hội viên có thể đặt nhiều mục tiêu tập luyện; mỗi mục tiêu thuộc về một hội viên | - |
+| 52 | `HOI_VIEN` | Có | `TAI_KHOAN_LOYALTY` | 1 - 1 | Mỗi hội viên có một tài khoản Loyalty và mỗi tài khoản Loyalty thuộc về đúng một hội viên | - |
+| 53 | `HANG_HOI_VIEN` | Xếp hạng cho | `TAI_KHOAN_LOYALTY` | 1 - N | Một hạng có thể được gán cho nhiều tài khoản; mỗi tài khoản có một hạng hiện tại | - |
+| 54 | `TAI_KHOAN_LOYALTY` | Ghi nhận | `LICH_SU_TICH_DIEM` | 1 - N | Một tài khoản có nhiều giao dịch biến động điểm; mỗi giao dịch điểm thuộc về một tài khoản | `LoaiBienDong`, `SoDiem`, `ThoiGian` |
+| 55 | `HOA_DON` | Cộng điểm qua | `LICH_SU_TICH_DIEM` | 1 - 1 | Hóa đơn đủ điều kiện phát sinh một ghi nhận cộng điểm; ghi nhận này tham chiếu hóa đơn tương ứng | `LoaiBienDong`, `SoDiem`, `ThoiGian` |
+| 56 | `DOI_VOUCHER` | Trừ điểm qua | `LICH_SU_TICH_DIEM` | 1 - 1 | Lượt đổi voucher có thể phát sinh ghi nhận trừ điểm; giao dịch điểm lưu số điểm và thời điểm biến động | `LoaiBienDong`, `SoDiem`, `ThoiGian` |
+| 57 | `TAI_KHOAN_LOYALTY` | Đổi | `DOI_VOUCHER` | 1 - N | Một tài khoản có thể đổi nhiều voucher; mỗi lượt đổi thuộc về một tài khoản | `NgayDoi`, `HanSuDung` |
+| 58 | `UU_DAI_VOUCHER` | Được đổi thành | `DOI_VOUCHER` | 1 - N | Một ưu đãi có thể được nhiều tài khoản đổi; mỗi lượt đổi áp dụng một ưu đãi | `NgayDoi`, `HanSuDung` |
+| 59 | `DOI_VOUCHER` | Được áp dụng cho | `HOA_DON` | 1 - 1 | Một lượt đổi voucher có thể chưa được sử dụng hoặc áp dụng cho một hóa đơn; mỗi hóa đơn dùng tối đa một voucher | - |
+| 60 | `TAI_KHOAN_LOYALTY` | Có lịch sử | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một tài khoản có thể có nhiều lần thay đổi hạng; mỗi bản ghi thay đổi thuộc về một tài khoản | `NgayDoiHang` |
+| 61 | `HANG_HOI_VIEN` (hạng cũ) | Được ghi là hạng cũ trong | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một hạng có thể là hạng cũ trong nhiều lần thay đổi của các tài khoản | `NgayDoiHang` |
+| 62 | `HANG_HOI_VIEN` (hạng mới) | Được ghi là hạng mới trong | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một hạng có thể là hạng mới trong nhiều lần thay đổi của các tài khoản | `NgayDoiHang` |
+| 63 | `HOA_DON` | Làm phát sinh | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một hóa đơn có thể được ghi nhận là nguyên nhân thay đổi hạng; mỗi bản ghi thay đổi tham chiếu hóa đơn liên quan | `NgayDoiHang` |
+
+**Ghi chú bản số:** Các quan hệ N-N trong nghiệp vụ được triển khai qua thực thể kết hợp, nên các đường nối trực tiếp đến thực thể kết hợp trong bảng trên có bản số 1-N. Các cặp N-N tiêu biểu là `HOI_VIEN`–`GOI_DICH_VU` qua `DANG_KY_GOI` (có ngày đăng ký, thời hạn và số buổi), `CHI_NHANH`–`SAN_PHAM` qua `TON_KHO` (`SoLuongTon`), `HOA_DON`–`GOI_DICH_VU`/`SAN_PHAM` qua `CHI_TIET_HOA_DON` (`SoLuong`, `DonGia`), `PHIEU_KHO`–`SAN_PHAM` qua `CHI_TIET_PHIEU_KHO` (`SoLuong`), `NHAN_SU`–`CHI_NHANH` theo lịch sử qua `LICH_SU_DIEU_CHUYEN` (`NgayBatDau`, `NgayKetThuc`), và `TAI_KHOAN_LOYALTY`–`UU_DAI_VOUCHER` qua `DOI_VOUCHER` (`NgayDoi`, `HanSuDung`). Các khóa ngoại tùy chọn được phản ánh trong ý nghĩa nghiệp vụ, như hóa đơn khách vãng lai không gắn hội viên và đăng ký gói toàn chuỗi không gắn chi nhánh.
 
 ---
 
@@ -491,15 +547,15 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | **KB07** | Tra cứu lịch sử tập, đánh giá PT và kiểm tra số buổi | `LICH_SU_CHECKIN` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (W) | Đọc nhiều / Read Heavy | **~7.200 - 14.400 lượt tra cứu/ngày**; ~620 lượt đánh giá/ngày | Hội viên xem lịch sử các buổi đã tập, số buổi PT còn lại trong gói và chấm điểm 1-5 sao kèm nhận xét cho HLV. |
 | **CN03** | Hội viên gia hạn gói trực tuyến | `DANG_KY_GOI` (W), `HOA_DON` (W), `TAI_KHOAN_LOYALTY` (R/W) | Giao dịch / Transaction | **~40 giao dịch/ngày** | Hội viên mua tiếp gói tập qua ứng dụng di động, thanh toán trực tuyến và tự động cộng điểm tích lũy. |
 | **CN06** | Đặt và hủy lịch hẹn Spa | `LICH_HEN_SPA` (R/W), `KY_THUAT_VIEN` (R), `CA_DAY` (R), `HOA_DON` (R) | Ghi / Update | **~180 - 240 lịch/ngày**; ~20-24 lượt hủy/ngày | Đặt giường và chọn KTV Spa theo ca trực; kiểm tra hóa đơn vé Spa lẻ chưa sử dụng; ràng buộc 1 KTV chỉ nhận tối đa 1 khách/ca; cho phép hủy trước tối thiểu 2 giờ. |
-| **CN12** | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | `TAI_KHOAN_LOYALTY` (R), `LICH_SU_TICH_DIEM` (R), `HANG_HOI_VIEN` (R) | Đọc / Read | **7.200 - 14.400 lượt/ngày** (khoảng 20% hội viên mở app, 1-2 lượt/ngày) | Hiển thị hạng thẻ hiện tại (Silver/Gold/Platinum), tổng chi tiêu trong 12 tháng qua và số điểm có thể đổi. |
-| **CN13** | Hội viên đổi điểm lấy voucher ưu đãi | `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (W), `TAI_KHOAN_LOYALTY` (W), `LICH_SU_TICH_DIEM` (W) | Giao dịch / Transaction | **~40 lượt đổi/ngày** | Trừ điểm Loyalty tích lũy của hội viên và sinh mã Voucher giảm giá áp dụng cho lần thanh toán tiếp theo. |
+| **CN12** | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | `TAI_KHOAN_LOYALTY` (R), `LICH_SU_TICH_DIEM` (R), `HANG_HOI_VIEN` (R), `LICH_SU_THAY_DOI_HANG` (R), `HOA_DON` (R), `HOI_VIEN` (R) | Đọc / Read | **7.200 - 14.400 lượt/ngày** (khoảng 20% hội viên mở app, 1-2 lượt/ngày) | Hiển thị hạng thẻ hiện tại (Silver/Gold/Platinum), tổng chi tiêu trong 12 tháng qua và số điểm có thể đổi. |
+| **CN13** | Hội viên đổi điểm lấy voucher ưu đãi | `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (W), `TAI_KHOAN_LOYALTY` (W), `LICH_SU_TICH_DIEM` (W), `HOI_VIEN` (R) | Giao dịch / Transaction | **~40 lượt đổi/ngày** | Trừ điểm Loyalty tích lũy của hội viên và sinh mã Voucher giảm giá áp dụng cho lần thanh toán tiếp theo. |
 
 ##### 2.5.1.2. Cấp Huấn luyện viên PT & Kỹ thuật viên Spa (Vỹ)
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **KB06** | HLV xem lịch dạy & Cập nhật chỉ số InBody | `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (W), `CHI_SO_THE_HINH` (W) | Đọc & Ghi / OLTP | Tra cứu: **~1.150 lượt/ngày**; Nhập InBody: **~617 lượt/ngày** | HLV tra cứu danh sách học viên trong ngày, bấm xác nhận hoàn thành ca dạy và nhập kết quả đo chỉ số cơ/mỡ. |
-| **CN09** | PT xem hiệu suất cá nhân và hoa hồng tạm tính | `CHI_TIET_BUOI_TAP` (R), `LICH_SU_DIEU_CHUYEN` (R), `NHAN_SU` (R) | Đọc tổng hợp / Aggregation | **~55 lượt/ngày** (mỗi PT xem ~1 lần/tuần) | Thống kê số buổi đã dạy trong tháng tại từng chi nhánh và tính hoa hồng tạm tính dựa trên chính sách chiết khấu. |
-| **CN10** | PT xem danh sách học viên phụ trách & số buổi còn lại | `DANG_KY_GOI` (R), `HOI_VIEN` (R), `LICH_HEN_PT` (R) | Đọc / Read | **~770 lượt/ngày** (mỗi PT xem ~2 lần/ngày) | HLV theo dõi tiến độ của từng học viên được phân công, phát hiện học viên sắp hết hạn gói để nhắc nhở. |
+| **KB06** | PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ/InBody | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R/W), `CA_DAY` (R), `HOI_VIEN` (R), `DANG_KY_GOI` (R/W), `CHI_TIET_BUOI_TAP` (R/W), `CHI_SO_THE_HINH` (R/W) | Đọc/Ghi / OLTP | Xác nhận hoàn thành: **~1.540 lượt/ngày**; tra cứu lịch: **384 PT × 3 = ~1.150 lượt/ngày**; đo InBody: **~617 lượt/ngày** (4.320 hội viên có gói PT / 7 ngày) | PT xem lịch theo ngày/tuần và chỉ xử lý buổi tập của mình. Khi xác nhận hoàn thành, hệ thống trừ một buổi trong gói, ghi nội dung và ghi chú tiến độ; PT có thể nhập hoặc cập nhật chỉ số thể hình cho buổi đã hoàn thành. |
+| **CN09** | PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `LICH_SU_DIEU_CHUYEN` (R), `CHINH_SACH_HOA_HONG` (R), `CHI_NHANH` (R) | Đọc tổng hợp / Aggregation | **~55 lượt xem/ngày** (384 PT × 1 lượt/tuần / 7); tổng hợp khoảng **46.200 buổi hoàn thành/tháng** (1.540 × 30 ngày) | Mỗi PT chỉ xem hiệu suất của chính mình: số buổi hoàn thành và điểm đánh giá trung bình trong tháng được chọn. Hệ thống tính hoa hồng tạm tính theo chính sách có hiệu lực tại chi nhánh nơi PT làm việc khi buổi tập diễn ra; lịch hủy hoặc chưa hoàn thành không được tính. |
+| **CN10** | PT xem danh sách học viên đang phụ trách và số buổi còn lại | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `DANG_KY_GOI` (R), `HOI_VIEN` (R), `CHI_TIET_BUOI_TAP` (R) | Đọc / Read | **~770 lượt/ngày** (384 PT × 2 lượt/ngày = 768, làm tròn); **384 PT** phát sinh truy vấn | PT chỉ xem học viên do mình phụ trách có gói PT còn hiệu lực và còn buổi khả dụng; theo dõi số buổi còn lại và tiến độ gần nhất để nhắc học viên. Gói đã hết hạn, bị hủy hoặc dùng hết buổi không thuộc danh sách chính. |
 
 ##### 2.5.1.3. Cấp Nghiệp vụ tại quầy: Lễ tân & Bán lẻ (Quyên)
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
@@ -612,7 +668,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 > - Mọi số liệu về tần suất thực thi và thời gian mục tiêu phải tính toán trực tiếp từ **Bảng giả định chung (Chương 1)**.
 
 | Mã KB | Tên kịch bản / Truy vấn chính | Tần suất thực thi (Bảng giả định) | Thời gian mục tiêu | Bảng 1 | Bảng 2 | Bảng 3 | Bảng 4 | Bảng ... | Ghi chú loại truy vấn |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| :---: | :--- | :---: | :---: | :---: | :--- | :--- | :--- | :--- | :--- |
 | **KB1** | Check-in QR giờ cao điểm | 18.000/ngày (1,08 - 5,4/giây) | < 50ms | `R` | `R` | `C` | | | OLTP Ghi nhanh |
 | **KB2** | Đặt lịch PT chống Overbooking | ~1.540 lượt/ngày (đỉnh tối) | < 100ms | | `R` | | `R/W` | | Concurrency Ghi đồng thời |
 | **...** | ... | ... | ... | ... | ... | ... | ... | ... | ... |
