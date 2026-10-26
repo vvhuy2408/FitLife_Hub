@@ -427,10 +427,11 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **`GOI_DICH_VU`** (`MaGoi` [PK], `TenGoi`, `LoaiGoi`, `ThoiHanThang`, `SoBuoiPT`, `GiaTien`)
 - **`LICH_SU_CHECKIN`** (`MaCheckIn` [PK], `MaHV` [FK], `MaCN` [FK], `MaThietBi` [FK], `GioVao`)
 - **`LICH_HEN_SPA`** (`MaLichSpa` [PK], `MaHV` [FK], `MaKTV` [FK], `MaCN` [FK], `MaCa` [FK], `MaHD` [FK], `NgayHen`, `TrangThai`)
-- **`KY_THUAT_VIEN`** (`MaKTV` [PK, FK], `ChuyenMon`, `TrangThai`)
+- **`KY_THUAT_VIEN`** (`MaKTV` [PK, FK], `TrangThai`)
 
 #### 2.3.2. Phân hệ Huấn luyện viên (PT), Lịch tập & InBody (Vỹ)
 - **`HUAN_LUYEN_VIEN`** (`MaHLV` [PK, FK], `HangHLV`, `TrangThai`)
+- **`CHUYEN_MON`** (`MaChuyenMon` [PK], `TenChuyenMon`, `LoaiChuyenMon`)
 - **`CA_DAY`** (`MaCa` [PK], `TenCa`, `GioBatDau`, `GioKetThuc`)
 - **`LICH_HEN_PT`** (`MaLichHen` [PK], `MaHV` [FK], `MaHLV` [FK], `MaDK` [FK], `MaCa` [FK], `MaCN` [FK], `NgayTap`, `TrangThai`, `ThoiDiemHuy`)
 - **`CHI_TIET_BUOI_TAP`** (`MaBuoiTap` [PK], `MaLichHen` [FK, UK], `ThoiDiemHoanThanh`, `NoiDungTap`, `GhiChuTienDo`)
@@ -485,53 +486,54 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | 16 | `THIET_BI` | Ghi nhận | `LICH_SU_CHECKIN` | 1 - N | Một thiết bị cổng có thể ghi nhận nhiều lượt check-in; mỗi bản ghi check-in gắn với thiết bị ghi nhận | - |
 | 17 | `CHI_NHANH` | Ghi nhận lượt vào tại | `LICH_SU_CHECKIN` | 1 - N | Một chi nhánh có nhiều lượt check-in; mỗi lượt check-in được ghi nhận tại một chi nhánh | - |
 | 18 | `HOI_VIEN` | Vào cổng | `LICH_SU_CHECKIN` | 1 - N | Một hội viên có nhiều lượt check-in; mỗi lượt check-in thuộc về một hội viên | `GioVao` |
-| 19 | `THE_HOI_VIEN` | Được quét trong | `LICH_SU_CHECKIN` | 1 - N | Một thẻ có thể được dùng cho nhiều lượt check-in; mỗi lượt quét hợp lệ ghi nhận một sự kiện check-in | `GioVao` |
-| 20 | `HOI_VIEN` | Sở hữu | `THE_HOI_VIEN` | 1 - N | Một hội viên có thể được cấp nhiều thẻ hoặc mã QR theo lịch sử; mỗi thẻ thuộc về một hội viên | - |
-| 21 | `HOI_VIEN` | Đăng ký | `DANG_KY_GOI` | 1 - N | Một hội viên có thể đăng ký nhiều gói; mỗi đăng ký gói thuộc về một hội viên | `NgayDangKy`, `NgayBatDau`, `NgayHetHan`, `SoBuoiTong`, `SoBuoiConLai` |
-| 22 | `GOI_DICH_VU` | Được đăng ký trong | `DANG_KY_GOI` | 1 - N | Một gói dịch vụ có thể xuất hiện trong nhiều đăng ký của các hội viên | `NgayDangKy`, `NgayBatDau`, `NgayHetHan`, `SoBuoiTong`, `SoBuoiConLai` |
-| 23 | `CHI_NHANH` | Áp dụng tại | `DANG_KY_GOI` | 1 - N | Một chi nhánh có nhiều đăng ký gói tại chỗ; đăng ký gói toàn chuỗi có thể không gắn chi nhánh | - |
-| 24 | `HOA_DON` | Phát sinh | `DANG_KY_GOI` | 1 - N | Một hóa đơn có thể phát sinh nhiều đăng ký gói; mỗi đăng ký gói được ghi nhận từ một hóa đơn | - |
-| 25 | `HOI_VIEN` | Thanh toán | `HOA_DON` | 1 - N | Một hội viên có thể có nhiều hóa đơn; hóa đơn khách vãng lai có thể không gắn hội viên | - |
-| 26 | `NHAN_SU` | Lập | `HOA_DON` | 1 - N | Một nhân sự có thể lập nhiều hóa đơn; mỗi hóa đơn do một nhân sự lập | - |
-| 27 | `CHI_NHANH` | Phát sinh | `HOA_DON` | 1 - N | Một chi nhánh phát sinh nhiều hóa đơn; mỗi hóa đơn được ghi nhận tại một chi nhánh | - |
-| 28 | `HOA_DON` | Gồm | `CHI_TIET_HOA_DON` | 1 - N | Một hóa đơn có nhiều dòng chi tiết; mỗi dòng chi tiết thuộc một hóa đơn | `SoLuong`, `DonGia` |
-| 29 | `GOI_DICH_VU` | Được bán trong | `CHI_TIET_HOA_DON` | 1 - N | Một gói dịch vụ có thể được bán trên nhiều dòng hóa đơn; mỗi dòng có thể tham chiếu tối đa một gói | `SoLuong`, `DonGia` |
-| 30 | `SAN_PHAM` | Được bán trong | `CHI_TIET_HOA_DON` | 1 - N | Một sản phẩm có thể xuất hiện trên nhiều dòng hóa đơn; mỗi dòng có thể tham chiếu tối đa một sản phẩm | `SoLuong`, `DonGia` |
-| 31 | `DANH_MUC_SP` | Phân loại | `SAN_PHAM` | 1 - N | Một danh mục có nhiều sản phẩm; mỗi sản phẩm thuộc một danh mục | - |
-| 32 | `CHI_NHANH` | Lập tại | `PHIEU_KHO` | 1 - N | Một chi nhánh có thể lập nhiều phiếu kho; mỗi phiếu kho thuộc một chi nhánh | - |
-| 33 | `NHAN_SU` | Lập | `PHIEU_KHO` | 1 - N | Một nhân sự có thể lập nhiều phiếu kho; mỗi phiếu kho do một nhân sự lập | - |
-| 34 | `PHIEU_KHO` | Gồm | `CHI_TIET_PHIEU_KHO` | 1 - N | Một phiếu kho có nhiều dòng sản phẩm; mỗi dòng chi tiết thuộc một phiếu kho | `SoLuong` |
-| 35 | `SAN_PHAM` | Được ghi trên | `CHI_TIET_PHIEU_KHO` | 1 - N | Một sản phẩm có thể xuất hiện trên nhiều dòng phiếu kho; mỗi dòng ghi nhận một sản phẩm | `SoLuong` |
-| 36 | `HOI_VIEN` | Đặt lịch | `LICH_HEN_SPA` | 1 - N | Một hội viên có thể đặt nhiều lịch Spa; mỗi lịch hẹn Spa thuộc về một hội viên | - |
-| 37 | `KY_THUAT_VIEN` | Thực hiện | `LICH_HEN_SPA` | 1 - N | Một kỹ thuật viên có thể thực hiện nhiều lịch hẹn; mỗi lịch hẹn do một kỹ thuật viên phụ trách | - |
-| 38 | `CA_DAY` | Xếp vào ca | `LICH_HEN_SPA` | 1 - N | Một ca có thể có nhiều lịch hẹn Spa; mỗi lịch hẹn được xếp vào một ca | - |
-| 39 | `CHI_NHANH` | Tổ chức | `LICH_HEN_SPA` | 1 - N | Một chi nhánh tổ chức nhiều lịch hẹn Spa; mỗi lịch hẹn diễn ra tại một chi nhánh | - |
-| 40 | `HOA_DON` | Thanh toán cho | `LICH_HEN_SPA` | 1 - N | Một hóa đơn có thể thanh toán cho lịch hẹn Spa; mỗi lịch hẹn gắn với hóa đơn thanh toán tương ứng | - |
-| 41 | `HOI_VIEN` | Đặt | `LICH_HEN_PT` | 1 - N | Một hội viên có thể đặt nhiều lịch tập PT; mỗi lịch hẹn PT thuộc về một hội viên | - |
-| 42 | `HUAN_LUYEN_VIEN` | Phụ trách | `LICH_HEN_PT` | 1 - N | Một HLV phụ trách nhiều lịch tập; mỗi lịch hẹn PT do một HLV phụ trách | - |
-| 43 | `DANG_KY_GOI` | Gắn với | `LICH_HEN_PT` | 1 - N | Một đăng ký gói PT có thể phát sinh nhiều lịch hẹn; mỗi lịch hẹn sử dụng một đăng ký gói | - |
-| 44 | `CA_DAY` | Xếp | `LICH_HEN_PT` | 1 - N | Một ca dạy có thể có nhiều lịch hẹn PT; mỗi lịch hẹn được xếp vào một ca | - |
-| 45 | `CHI_NHANH` | Tổ chức | `LICH_HEN_PT` | 1 - N | Một chi nhánh tổ chức nhiều lịch PT; mỗi lịch hẹn diễn ra tại một chi nhánh | - |
-| 46 | `LICH_HEN_PT` | Có chi tiết | `CHI_TIET_BUOI_TAP` | 1 - 1 | Một lịch hẹn có thể chưa có hoặc có tối đa một chi tiết buổi tập; mỗi chi tiết gắn với đúng một lịch hẹn | - |
-| 47 | `HOI_VIEN` | Được đo chỉ số | `CHI_SO_THE_HINH` | 1 - N | Một hội viên có nhiều lần đo InBody; mỗi bản ghi chỉ số thuộc về một hội viên | - |
-| 48 | `HUAN_LUYEN_VIEN` | Ghi nhận | `CHI_SO_THE_HINH` | 1 - N | Một HLV có thể ghi nhận nhiều lần đo; mỗi bản ghi chỉ số được ghi nhận bởi một HLV | - |
-| 49 | `CHI_TIET_BUOI_TAP` | Liên kết với | `CHI_SO_THE_HINH` | 1 - N | Một buổi tập có thể liên kết với nhiều lần đo; mỗi lần đo có thể không gắn với buổi tập cụ thể | - |
-| 50 | `CHI_TIET_BUOI_TAP` | Được đánh giá bằng | `DANH_GIA_PT` | 1 - 1 | Một buổi tập hoàn thành có thể chưa được đánh giá hoặc nhận tối đa một đánh giá; mỗi đánh giá thuộc về một buổi tập | - |
-| 51 | `HOI_VIEN` | Đề ra | `MUC_TIEU_TAP_LUYEN` | 1 - N | Một hội viên có thể đặt nhiều mục tiêu tập luyện; mỗi mục tiêu thuộc về một hội viên | - |
-| 52 | `HOI_VIEN` | Có | `TAI_KHOAN_LOYALTY` | 1 - 1 | Mỗi hội viên có một tài khoản Loyalty và mỗi tài khoản Loyalty thuộc về đúng một hội viên | - |
-| 53 | `HANG_HOI_VIEN` | Xếp hạng cho | `TAI_KHOAN_LOYALTY` | 1 - N | Một hạng có thể được gán cho nhiều tài khoản; mỗi tài khoản có một hạng hiện tại | - |
-| 54 | `TAI_KHOAN_LOYALTY` | Ghi nhận | `LICH_SU_TICH_DIEM` | 1 - N | Một tài khoản có nhiều giao dịch biến động điểm; mỗi giao dịch điểm thuộc về một tài khoản | `LoaiBienDong`, `SoDiem`, `ThoiGian` |
-| 55 | `HOA_DON` | Cộng điểm qua | `LICH_SU_TICH_DIEM` | 1 - 1 | Hóa đơn đủ điều kiện phát sinh một ghi nhận cộng điểm; ghi nhận này tham chiếu hóa đơn tương ứng | `LoaiBienDong`, `SoDiem`, `ThoiGian` |
-| 56 | `DOI_VOUCHER` | Trừ điểm qua | `LICH_SU_TICH_DIEM` | 1 - 1 | Lượt đổi voucher có thể phát sinh ghi nhận trừ điểm; giao dịch điểm lưu số điểm và thời điểm biến động | `LoaiBienDong`, `SoDiem`, `ThoiGian` |
-| 57 | `TAI_KHOAN_LOYALTY` | Đổi | `DOI_VOUCHER` | 1 - N | Một tài khoản có thể đổi nhiều voucher; mỗi lượt đổi thuộc về một tài khoản | `NgayDoi`, `HanSuDung` |
-| 58 | `UU_DAI_VOUCHER` | Được đổi thành | `DOI_VOUCHER` | 1 - N | Một ưu đãi có thể được nhiều tài khoản đổi; mỗi lượt đổi áp dụng một ưu đãi | `NgayDoi`, `HanSuDung` |
-| 59 | `DOI_VOUCHER` | Được áp dụng cho | `HOA_DON` | 1 - 1 | Một lượt đổi voucher có thể chưa được sử dụng hoặc áp dụng cho một hóa đơn; mỗi hóa đơn dùng tối đa một voucher | - |
-| 60 | `TAI_KHOAN_LOYALTY` | Có lịch sử | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một tài khoản có thể có nhiều lần thay đổi hạng; mỗi bản ghi thay đổi thuộc về một tài khoản | `NgayDoiHang` |
-| 61 | `HANG_HOI_VIEN` (hạng cũ) | Được ghi là hạng cũ trong | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một hạng có thể là hạng cũ trong nhiều lần thay đổi của các tài khoản | `NgayDoiHang` |
-| 62 | `HANG_HOI_VIEN` (hạng mới) | Được ghi là hạng mới trong | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một hạng có thể là hạng mới trong nhiều lần thay đổi của các tài khoản | `NgayDoiHang` |
-| 63 | `HOA_DON` | Làm phát sinh | `LICH_SU_THAY_DOI_HANG` | 1 - 1 | Một hóa đơn có thể được ghi nhận là nguyên nhân thay đổi hạng; mỗi bản ghi thay đổi tham chiếu hóa đơn liên quan | `NgayDoiHang` |
+| 19 | `HOI_VIEN` | Sở hữu | `THE_HOI_VIEN` | 1 - N | Một hội viên có thể được cấp nhiều thẻ hoặc mã QR theo lịch sử; mỗi thẻ thuộc về một hội viên | - |
+| 20 | `HOI_VIEN` | Đăng ký | `DANG_KY_GOI` | 1 - N | Một hội viên có thể đăng ký nhiều gói; mỗi đăng ký gói thuộc về một hội viên | `NgayDangKy`, `NgayBatDau`, `NgayHetHan`, `SoBuoiTong`, `SoBuoiConLai` |
+| 21 | `GOI_DICH_VU` | Được đăng ký trong | `DANG_KY_GOI` | 1 - N | Một gói dịch vụ có thể xuất hiện trong nhiều đăng ký của các hội viên | `NgayDangKy`, `NgayBatDau`, `NgayHetHan`, `SoBuoiTong`, `SoBuoiConLai` |
+| 22 | `CHI_NHANH` | Áp dụng tại | `DANG_KY_GOI` | 1 - N | Một chi nhánh có nhiều đăng ký gói tại chỗ; đăng ký gói toàn chuỗi có thể không gắn chi nhánh | - |
+| 23 | `HOA_DON` | Phát sinh | `DANG_KY_GOI` | 1 - N | Một hóa đơn có thể phát sinh nhiều đăng ký gói; mỗi đăng ký gói được ghi nhận từ một hóa đơn | - |
+| 24 | `HOI_VIEN` | Thanh toán | `HOA_DON` | 1 - N | Một hội viên có thể có nhiều hóa đơn; hóa đơn khách vãng lai có thể không gắn hội viên | - |
+| 25 | `NHAN_SU` | Lập | `HOA_DON` | 1 - N | Một nhân sự có thể lập nhiều hóa đơn; mỗi hóa đơn do một nhân sự lập | - |
+| 26 | `CHI_NHANH` | Phát sinh | `HOA_DON` | 1 - N | Một chi nhánh phát sinh nhiều hóa đơn; mỗi hóa đơn được ghi nhận tại một chi nhánh | - |
+| 27 | `HOA_DON` | Gồm | `CHI_TIET_HOA_DON` | 1 - N | Một hóa đơn có nhiều dòng chi tiết; mỗi dòng chi tiết thuộc một hóa đơn | `SoLuong`, `DonGia` |
+| 28 | `GOI_DICH_VU` | Được bán trong | `CHI_TIET_HOA_DON` | 1 - N | Một gói dịch vụ có thể được bán trên nhiều dòng hóa đơn; mỗi dòng có thể tham chiếu tối đa một gói | `SoLuong`, `DonGia` |
+| 29 | `SAN_PHAM` | Được bán trong | `CHI_TIET_HOA_DON` | 1 - N | Một sản phẩm có thể xuất hiện trên nhiều dòng hóa đơn; mỗi dòng có thể tham chiếu tối đa một sản phẩm | `SoLuong`, `DonGia` |
+| 30 | `DANH_MUC_SP` | Phân loại | `SAN_PHAM` | 1 - N | Một danh mục có nhiều sản phẩm; mỗi sản phẩm thuộc một danh mục | - |
+| 31 | `CHI_NHANH` | Lập tại | `PHIEU_KHO` | 1 - N | Một chi nhánh có thể lập nhiều phiếu kho; mỗi phiếu kho thuộc một chi nhánh | - |
+| 32 | `NHAN_SU` | Lập | `PHIEU_KHO` | 1 - N | Một nhân sự có thể lập nhiều phiếu kho; mỗi phiếu kho do một nhân sự lập | - |
+| 33 | `PHIEU_KHO` | Gồm | `CHI_TIET_PHIEU_KHO` | 1 - N | Một phiếu kho có nhiều dòng sản phẩm; mỗi dòng chi tiết thuộc một phiếu kho | `SoLuong` |
+| 34 | `SAN_PHAM` | Được ghi trên | `CHI_TIET_PHIEU_KHO` | 1 - N | Một sản phẩm có thể xuất hiện trên nhiều dòng phiếu kho; mỗi dòng ghi nhận một sản phẩm | `SoLuong` |
+| 35 | `HOI_VIEN` | Đặt lịch | `LICH_HEN_SPA` | 1 - N | Một hội viên có thể đặt nhiều lịch Spa; mỗi lịch hẹn Spa thuộc về một hội viên | - |
+| 36 | `KY_THUAT_VIEN` | Thực hiện | `LICH_HEN_SPA` | 1 - N | Một kỹ thuật viên có thể thực hiện nhiều lịch hẹn; mỗi lịch hẹn do một kỹ thuật viên phụ trách | - |
+| 37 | `CA_DAY` | Xếp vào ca | `LICH_HEN_SPA` | 1 - N | Một ca có thể có nhiều lịch hẹn Spa; mỗi lịch hẹn được xếp vào một ca | - |
+| 38 | `CHI_NHANH` | Tổ chức | `LICH_HEN_SPA` | 1 - N | Một chi nhánh tổ chức nhiều lịch hẹn Spa; mỗi lịch hẹn diễn ra tại một chi nhánh | - |
+| 39 | `HOA_DON` | Thanh toán cho | `LICH_HEN_SPA` | 1 - N | Một hóa đơn có thể thanh toán cho lịch hẹn Spa; mỗi lịch hẹn gắn với hóa đơn thanh toán tương ứng | - |
+| 40 | `HOI_VIEN` | Đặt | `LICH_HEN_PT` | 1 - N | Một hội viên có thể đặt nhiều lịch tập PT; mỗi lịch hẹn PT thuộc về một hội viên | - |
+| 41 | `HUAN_LUYEN_VIEN` | Phụ trách | `LICH_HEN_PT` | 1 - N | Một HLV phụ trách nhiều lịch tập; mỗi lịch hẹn PT do một HLV phụ trách | - |
+| 42 | `DANG_KY_GOI` | Gắn với | `LICH_HEN_PT` | 1 - N | Một đăng ký gói PT có thể phát sinh nhiều lịch hẹn; mỗi lịch hẹn sử dụng một đăng ký gói | - |
+| 43 | `CA_DAY` | Xếp | `LICH_HEN_PT` | 1 - N | Một ca dạy có thể có nhiều lịch hẹn PT; mỗi lịch hẹn được xếp vào một ca | - |
+| 44 | `CHI_NHANH` | Tổ chức | `LICH_HEN_PT` | 1 - N | Một chi nhánh tổ chức nhiều lịch PT; mỗi lịch hẹn diễn ra tại một chi nhánh | - |
+| 45 | `LICH_HEN_PT` | Có chi tiết | `CHI_TIET_BUOI_TAP` | 1 - 1 | Một lịch hẹn có thể chưa có hoặc có tối đa một chi tiết buổi tập; mỗi chi tiết gắn với đúng một lịch hẹn | - |
+| 46 | `HOI_VIEN` | Được đo chỉ số | `CHI_SO_THE_HINH` | 1 - N | Một hội viên có nhiều lần đo InBody; mỗi bản ghi chỉ số thuộc về một hội viên | - |
+| 47 | `HUAN_LUYEN_VIEN` | Ghi nhận | `CHI_SO_THE_HINH` | 1 - N | Một HLV có thể ghi nhận nhiều lần đo; mỗi bản ghi chỉ số được ghi nhận bởi một HLV | - |
+| 48 | `CHI_TIET_BUOI_TAP` | Liên kết với | `CHI_SO_THE_HINH` | 1 - N | Một buổi tập có thể liên kết với nhiều lần đo; mỗi lần đo có thể không gắn với buổi tập cụ thể | - |
+| 49 | `CHI_TIET_BUOI_TAP` | Được đánh giá bằng | `DANH_GIA_PT` | 1 - 1 | Một buổi tập hoàn thành có thể chưa được đánh giá hoặc nhận tối đa một đánh giá; mỗi đánh giá thuộc về một buổi tập | - |
+| 50 | `HOI_VIEN` | Đề ra | `MUC_TIEU_TAP_LUYEN` | 1 - N | Một hội viên có thể đặt nhiều mục tiêu tập luyện; mỗi mục tiêu thuộc về một hội viên | - |
+| 51 | `HOI_VIEN` | Có | `TAI_KHOAN_LOYALTY` | 1 - 1 | Mỗi hội viên có một tài khoản Loyalty và mỗi tài khoản Loyalty thuộc về đúng một hội viên | - |
+| 52 | `HANG_HOI_VIEN` | Xếp hạng cho | `TAI_KHOAN_LOYALTY` | 1 - N | Một hạng có thể được gán cho nhiều tài khoản; mỗi tài khoản có một hạng hiện tại | - |
+| 53 | `TAI_KHOAN_LOYALTY` | Ghi nhận | `LICH_SU_TICH_DIEM` | 1 - N | Một tài khoản có nhiều giao dịch biến động điểm; mỗi giao dịch điểm thuộc về một tài khoản | `LoaiBienDong`, `SoDiem`, `ThoiGian` |
+| 54 | `HOA_DON` | Cộng điểm qua | `LICH_SU_TICH_DIEM` | 1 - 1 | Hóa đơn đủ điều kiện phát sinh một ghi nhận cộng điểm; ghi nhận này tham chiếu hóa đơn tương ứng | `LoaiBienDong`, `SoDiem`, `ThoiGian` |
+| 55 | `DOI_VOUCHER` | Trừ điểm qua | `LICH_SU_TICH_DIEM` | 1 - 1 | Lượt đổi voucher có thể phát sinh ghi nhận trừ điểm; giao dịch điểm lưu số điểm và thời điểm biến động | `LoaiBienDong`, `SoDiem`, `ThoiGian` |
+| 56 | `TAI_KHOAN_LOYALTY` | Đổi | `DOI_VOUCHER` | 1 - N | Một tài khoản có thể đổi nhiều voucher; mỗi lượt đổi thuộc về một tài khoản | `NgayDoi`, `HanSuDung` |
+| 57 | `UU_DAI_VOUCHER` | Được đổi thành | `DOI_VOUCHER` | 1 - N | Một ưu đãi có thể được nhiều tài khoản đổi; mỗi lượt đổi áp dụng một ưu đãi | `NgayDoi`, `HanSuDung` |
+| 58 | `DOI_VOUCHER` | Được áp dụng cho | `HOA_DON` | 1 - 1 | Một lượt đổi voucher có thể chưa được sử dụng hoặc áp dụng cho một hóa đơn; mỗi hóa đơn dùng tối đa một voucher | - |
+| 59 | `TAI_KHOAN_LOYALTY` | Có lịch sử | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một tài khoản có thể có nhiều lần thay đổi hạng; mỗi bản ghi thay đổi thuộc về một tài khoản | `NgayDoiHang` |
+| 60 | `HANG_HOI_VIEN` (hạng cũ) | Được ghi là hạng cũ trong | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một hạng có thể là hạng cũ trong nhiều lần thay đổi của các tài khoản | `NgayDoiHang` |
+| 61 | `HANG_HOI_VIEN` (hạng mới) | Được ghi là hạng mới trong | `LICH_SU_THAY_DOI_HANG` | 1 - N | Một hạng có thể là hạng mới trong nhiều lần thay đổi của các tài khoản | `NgayDoiHang` |
+| 62 | `HOA_DON` | Làm phát sinh | `LICH_SU_THAY_DOI_HANG` | 1 - 1 | Một hóa đơn có thể được ghi nhận là nguyên nhân thay đổi hạng; mỗi bản ghi thay đổi tham chiếu hóa đơn liên quan | `NgayDoiHang` |
+| 63 | `HUAN_LUYEN_VIEN` | Có chuyên môn | `CHUYEN_MON` | N - N | Một huấn luyện viên có thể có nhiều chuyên môn và chứng chỉ hành nghề; mỗi chuyên môn có thể được phụ trách bởi nhiều huấn luyện viên | `ChungChi`, `NgayCap` |
+| 64 | `KY_THUAT_VIEN` | Thực hiện | `CHUYEN_MON` | N - N | Một kỹ thuật viên có thể thực hiện nhiều chuyên môn dịch vụ Spa; mỗi chuyên môn dịch vụ có thể được đảm nhận bởi nhiều kỹ thuật viên | - |
 
-**Ghi chú bản số:** Các quan hệ N-N trong nghiệp vụ được triển khai qua thực thể kết hợp, nên các đường nối trực tiếp đến thực thể kết hợp trong bảng trên có bản số 1-N. Các cặp N-N tiêu biểu là `HOI_VIEN`–`GOI_DICH_VU` qua `DANG_KY_GOI` (có ngày đăng ký, thời hạn và số buổi), `CHI_NHANH`–`SAN_PHAM` qua `TON_KHO` (`SoLuongTon`), `HOA_DON`–`GOI_DICH_VU`/`SAN_PHAM` qua `CHI_TIET_HOA_DON` (`SoLuong`, `DonGia`), `PHIEU_KHO`–`SAN_PHAM` qua `CHI_TIET_PHIEU_KHO` (`SoLuong`), `NHAN_SU`–`CHI_NHANH` theo lịch sử qua `LICH_SU_DIEU_CHUYEN` (`NgayBatDau`, `NgayKetThuc`), và `TAI_KHOAN_LOYALTY`–`UU_DAI_VOUCHER` qua `DOI_VOUCHER` (`NgayDoi`, `HanSuDung`). Các khóa ngoại tùy chọn được phản ánh trong ý nghĩa nghiệp vụ, như hóa đơn khách vãng lai không gắn hội viên và đăng ký gói toàn chuỗi không gắn chi nhánh.
+**Ghi chú bản số:** Các quan hệ N-N trong nghiệp vụ được triển khai qua thực thể kết hợp, nên các đường nối trực tiếp đến thực thể kết hợp trong bảng trên có bản số 1-N. Các cặp N-N tiêu biểu là `HOI_VIEN`–`GOI_DICH_VU` qua `DANG_KY_GOI` (có ngày đăng ký, thời hạn và số buổi), `CHI_NHANH`–`SAN_PHAM` qua `TON_KHO` (`SoLuongTon`), `HOA_DON`–`GOI_DICH_VU`/`SAN_PHAM` qua `CHI_TIET_HOA_DON` (`SoLuong`, `DonGia`), `PHIEU_KHO`–`SAN_PHAM` qua `CHI_TIET_PHIEU_KHO` (`SoLuong`), `NHAN_SU`–`CHI_NHANH` theo lịch sử qua `LICH_SU_DIEU_CHUYEN` (`NgayBatDau`, `NgayKetThuc`), và `TAI_KHOAN_LOYALTY`–`UU_DAI_VOUCHER` qua `DOI_VOUCHER` (`NgayDoi`, `HanSuDung`). Các khóa ngoại tùy chọn được phản ánh trong ý nghĩa nghiệp vụ, như hóa đơn khách vãng lai không gắn hội viên và đăng ký gói toàn chuỗi không gắn chi nhánh. Đối với thực thể danh mục `CHUYEN_MON`, quan hệ giữa `HUAN_LUYEN_VIEN` / `KY_THUAT_VIEN` với `CHUYEN_MON` là quan hệ N-N ở mức quan niệm (kèm thuộc tính quan hệ chứng chỉ nghề nghiệp của HLV); khi chuyển sang mức logic sẽ được phân rã thành các bảng kết hợp trung gian (`HLV_CHUYEN_MON` và `KTV_CHUYEN_MON`).
 
 ---
 
