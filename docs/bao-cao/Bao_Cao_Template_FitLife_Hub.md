@@ -843,38 +843,49 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 31. **Bảng `CHUC_VU`:**
    - **Khóa chính:** `MaChucVu`. Khóa ứng viên: `TenCV`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaChucVu} \rightarrow \text{TenCV, HeSoLuong}$   
+     + $F_2: \text{TenCV} \rightarrow \text{MaChucVu, HeSoLuong}$   
+   - **Đánh giá dạng chuẩn:** Đạt BCNF. Tồn tại hai khóa ứng viên là `MaChucVu` và `TenCV`, mọi vế trái của các phụ thuộc hàm đều là siêu khóa.
 
 32. **Bảng `CHI_NHANH`:**
    - **Khóa chính:** `MaCN`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaCN} \rightarrow \text{TenCN, DiaChi, Sdt, GioMoCua, GioDongCua, SucChua, TrangThai}$
+   - **Đánh giá dạng chuẩn:** Đạt BCNF. Khóa duy nhất là `MaCN` và mọi phụ thuộc hàm đều có vế trái là siêu khóa.
 
 33. **Bảng `DICH_VU_CHI_NHANH`:**
    - **Khóa chính:** `MaDVCN`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaDVCN} \rightarrow \text{MaCN, TenDichVu, TrangThai}$
+   - **Đánh giá dạng chuẩn:** Đạt BCNF. Vế trái của phụ thuộc hàm là khóa chính `MaDVCN`, các thuộc tính còn lại phụ thuộc trực tiếp và đầy đủ vào khóa.
 
 34. **Bảng `THIET_BI`:**
    - **Khóa chính:** `MaThietBi`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaThietBi} \rightarrow \text{MaCN, TenThietBi, Loai, TrangThai, NgayBaoTriGanNhat, HanBaoTriTiepTheo}$
+   - **Đánh giá dạng chuẩn:** Đạt BCNF. Mỗi thiết bị (bao gồm thiết bị tập và thiết bị cổng) gắn cố định với một chi nhánh. Mọi thuộc tính không khóa đều phụ thuộc trực tiếp vào khóa chính `MaThietBi`.
 
 35. **Bảng `NHAN_SU`:**
-   - **Khóa chính:** `MaNV`. Khóa ứng viên: `CCCD`, `Sdt`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính:** `MaNV`. Khóa ứng viên: `CCCD`.
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaNV} \rightarrow \text{HoTen, Sdt, Email, CCCD, MaChucVu, LuongCoBan, NgayVaoLam}$
+     + $F_2: \text{CCCD} \rightarrow \text{MaNV, HoTen, Sdt, Email, MaChucVu, LuongCoBan, NgayVaoLam}$
+   - **Đánh giá dạng chuẩn:** Đạt BCNF. Tồn tại hai khóa ứng viên là `MaNV` và `CCCD`. Mọi vế trái của các phụ thuộc hàm đều là siêu khóa.
 
 36. **Bảng `LICH_SU_DIEU_CHUYEN`:**
-   - **Khóa chính:** `MaDieuChuyen`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính:** `MaDieuChuyen`. Khóa ứng viên: `{MaNV, NgayBatDau}`.
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaDieuChuyen} \rightarrow \text{MaNV, MaCN, NgayBatDau, NgayKetThuc, MaNV\_Duyet}$
+     + $F_2: \text{MaNV, NgayBatDau} \rightarrow \text{MaDieuChuyen, MaCN, NgayKetThuc, MaNV\_Duyet}$
+   - **Đánh giá dạng chuẩn:** Đạt BCNF. Tồn tại hai khóa ứng viên là `MaDieuChuyen` và `MaNV, NgayBatDau`, mọi vế trái của các phụ thuộc hàm đều là siêu khóa.
 
 37. **Bảng `CHINH_SACH_HOA_HONG`:**
-   - **Khóa chính:** `MaChinhSach`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính:** `MaChinhSach`. Khóa ứng viên: `{MaCN, LoaiGoi, NgayHieuLuc}`.
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaChinhSach} \rightarrow \text{MaCN, LoaiGoi, DonGia, TyLeHoaHong, NgayHieuLuc, NgayHetHieuLuc, MaNV\_Duyet, TrangThai}$
+     + $F_2: \text{MaCN, LoaiGoi, NgayHieuLuc} \rightarrow \text{MaChinhSach, DonGia, TyLeHoaHong, NgayHetHieuLuc, MaNV\_Duyet, TrangThai}$
+   - **Đánh giá dạng chuẩn:** Đạt BCNF. Mọi thuộc tính không khóa đều phụ thuộc trực tiếp vào khóa chính `MaChinhSach`.
 
 ---
 
