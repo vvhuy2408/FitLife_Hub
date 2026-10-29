@@ -467,7 +467,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **`CHI_NHANH`** (`MaCN` [PK], `TenCN`, `DiaChi`, `Sdt`, `GioMoCua`, `GioDongCua`, `SucChua`, `TrangThai`)
 - **`DICH_VU_CHI_NHANH`** (`MaDVCN` [PK], `MaCN` [FK], `TenDichVu`, `TrangThai`)
 - **`THIET_BI`** (`MaThietBi` [PK], `MaCN` [FK], `TenThietBi`, `Loai`, `TrangThai`, `NgayBaoTriGanNhat`, `HanBaoTriTiepTheo`)
-- **`NHAN_SU`** (`MaNV` [PK], `HoTen`, `Sdt`, `Email`, `CCCD`, `MaChucVu` [FK], `LuongCoBan`, `NgayVaoLam`)
+- **`NHAN_SU`** (`MaNV` [PK], `HoTen`, `NgaySinh`, `GioiTinh`, `Sdt`, `Email`, `CCCD`, `MaChucVu` [FK], `MaCN_HienTai` [FK], `LuongCoBan`, `NgayVaoLam`)
 - **`CHUC_VU`** (`MaChucVu` [PK], `TenCV`, `HeSoLuong`)
 - **`LICH_SU_DIEU_CHUYEN`** (`MaDieuChuyen` [PK], `MaNV` [FK], `MaCN` [FK], `NgayBatDau`, `NgayKetThuc`, `MaNV_Duyet` [FK])
 - **`CHINH_SACH_HOA_HONG`** (`MaChinhSach` [PK], `MaCN` [FK], `LoaiGoi`, `DonGia`, `TyLeHoaHong`, `NgayHieuLuc`, `NgayHetHieuLuc`, `MaNV_Duyet` [FK], `TrangThai`)
@@ -652,7 +652,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 32. CHI_NHANH (MaCN, TenCN, DiaChi, Sdt, GioMoCua, GioDongCua, SucChua, TrangThai)
 33. DICH_VU_CHI_NHANH (MaDVCN, MaCN*, TenDichVu, TrangThai)
 34. THIET_BI (MaThietBi, MaCN*, TenThietBi, Loai, TrangThai, NgayBaoTriGanNhat, HanBaoTriTiepTheo)
-35. NHAN_SU (MaNV, HoTen, Sdt, Email, CCCD, MaChucVu*, LuongCoBan, NgayVaoLam)
+35. NHAN_SU (MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu*, MaCN_HienTai*, LuongCoBan, NgayVaoLam)
 36. LICH_SU_DIEU_CHUYEN (MaDieuChuyen, MaNV*, MaCN*, NgayBatDau, NgayKetThuc, MaNV_Duyet*)
 37. CHINH_SACH_HOA_HONG (MaChinhSach, MaCN*, LoaiGoi, DonGia, TyLeHoaHong, NgayHieuLuc, NgayHetHieuLuc, MaNV_Duyet*, TrangThai)
 ```
@@ -869,8 +869,8 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 35. **Bảng `NHAN_SU`:**
    - **Khóa chính:** `MaNV`. Khóa ứng viên: `CCCD`.
    - **Tập phụ thuộc hàm:**
-     + $F_1: \text{MaNV} \rightarrow \text{HoTen, Sdt, Email, CCCD, MaChucVu, LuongCoBan, NgayVaoLam}$
-     + $F_2: \text{CCCD} \rightarrow \text{MaNV, HoTen, Sdt, Email, MaChucVu, LuongCoBan, NgayVaoLam}$
+     + $F_1: \text{MaNV} \rightarrow \text{HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu, LuongCoBan, NgayVaoLam}$
+     + $F_2: \text{CCCD} \rightarrow \text{MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, MaChucVu, LuongCoBan, NgayVaoLam}$
    - **Đánh giá dạng chuẩn:** Đạt BCNF. Tồn tại hai khóa ứng viên là `MaNV` và `CCCD`. Mọi vế trái của các phụ thuộc hàm đều là siêu khóa.
 
 36. **Bảng `LICH_SU_DIEU_CHUYEN`:**
@@ -1495,12 +1495,15 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaNV` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã số định danh nhân sự |
 | 2 | `HoTen` | `NVARCHAR(100)` | NOT NULL | | | Họ và tên nhân viên |
-| 3 | `Sdt` | `VARCHAR(15)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Số điện thoại cá nhân |
-| 4 | `Email` | `VARCHAR(100)` | NULL | | | Email công vụ nhận thông báo |
-| 5 | `CCCD` | `VARCHAR(20)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Căn cước công dân |
-| 6 | `MaChucVu` | `INT` | NOT NULL | **FK** | Tham chiếu `CHUC_VU(MaChucVu)` | Chức vụ đảm nhiệm |
-| 7 | `LuongCoBan`| `DECIMAL(18,2)` | NOT NULL | | `CHECK (LuongCoBan > 0)` | Mức lương cơ bản theo hợp đồng |
-| 8 | `NgayVaoLam` | `DATE` | NOT NULL | | | Ngày bắt đầu ký hợp đồng làm việc |
+| 3 | `NgaySinh` | `DATE` | NOT NULL | | | Ngày sinh nhân viên |
+| 4 | `GioiTinh` | `NVARCHAR(100)` | NOT NULL | | | Giới tính nhân viên |
+| 5 | `Sdt` | `VARCHAR(15)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Số điện thoại cá nhân |
+| 6 | `Email` | `VARCHAR(100)` | NULL | | | Email công vụ nhận thông báo |
+| 7 | `CCCD` | `VARCHAR(20)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Căn cước công dân |
+| 8 | `MaChucVu` | `INT` | NOT NULL | **FK** | Tham chiếu `CHUC_VU(MaChucVu)` | Chức vụ đảm nhiệm |
+| 9 | `MaCN_HienTai` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh hiện tại |
+| 10 | `LuongCoBan`| `DECIMAL(18,2)` | NOT NULL | | `CHECK (LuongCoBan > 0)` | Mức lương cơ bản theo hợp đồng |
+| 11 | `NgayVaoLam` | `DATE` | NOT NULL | | | Ngày bắt đầu ký hợp đồng làm việc |
 
 ##### 36. Bảng `LICH_SU_DIEU_CHUYEN` (Lịch sử công tác điều chuyển SCD Type 2)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
