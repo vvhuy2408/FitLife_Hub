@@ -1533,27 +1533,31 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 | STT | Bảng nguồn (Chứa FK) | Cột khóa ngoại (FK) | Kiểu dữ liệu | Bảng đích (Chứa PK) | Cột khóa chính (PK) | Phân hệ nguồn | Phân hệ đích |
 | :--: | :--- | :--- | :---: | :--- | :---: | :--- | :---: |
-| **1** | `LICH_HEN_PT` | `MaDK` | `INT` | `DANG_KY_GOI` | `MaDK` | PT & Lịch tập | Hội viên & Gói |
-| **2** | `LICH_HEN_SPA` | `MaCa` | `INT` | `CA_DAY` | `MaCa` | Spa & Dịch vụ | PT & Lịch tập |
-| **3** | `HOI_VIEN` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Hội viên | Chi nhánh |
-| **4** | `HOI_VIEN` | `MaNV` | `INT` | `NHAN_SU` | `MaNV` | Hội viên | Nhân sự |
-| **5** | `DANG_KY_GOI` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Gói dịch vụ | Chi nhánh |
-| **6** | `LICH_SU_CHECKIN` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Check-in | Chi nhánh |
-| **7** | `LICH_SU_CHECKIN` | `MaThietBi` | `INT` | `THIET_BI` | `MaThietBi` | Check-in | Chi nhánh / Thiết bị |
-| **8** | `KY_THUAT_VIEN` | `MaKTV` | `INT` | `NHAN_SU` | `MaNV` | Spa (Chuyên biệt) | Nhân sự (Bảng cha) |
-| **9** | `LICH_HEN_SPA` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Spa | Chi nhánh |
-| **10** | `HUAN_LUYEN_VIEN` | `MaHLV` | `INT` | `NHAN_SU` | `MaNV` | PT (Chuyên biệt) | Nhân sự (Bảng cha) |
-| **11** | `LICH_HEN_PT` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | PT & Lịch tập | Chi nhánh |
-| **12** | `HOA_DON` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | Hóa đơn | Hội viên |
-| **13** | `HOA_DON` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Hóa đơn | Chi nhánh |
-| **14** | `HOA_DON` | `MaNV` | `INT` | `NHAN_SU` | `MaNV` | Hóa đơn | Nhân sự |
-| **15** | `CHI_TIET_HOA_DON` | `MaGoi` | `INT` | `GOI_DICH_VU` | `MaGoi` | Hóa đơn | Gói dịch vụ |
-| **16** | `DANG_KY_GOI` | `MaHD` | `INT` | `HOA_DON` | `MaHD` | Gói dịch vụ | Hóa đơn |
-| **17** | `TON_KHO` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Bán lẻ & Kho | Chi nhánh |
-| **18** | `PHIEU_KHO` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Bán lẻ & Kho | Chi nhánh |
-| **19** | `PHIEU_KHO` | `MaNV` | `INT` | `NHAN_SU` | `MaNV` | Bán lẻ & Kho | Nhân sự |
-| **20** | `TAI_KHOAN_LOYALTY` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | Loyalty | Hội viên |
-| **21** | `CHI_TIEU_THANG_HOI_VIEN` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | Loyalty (Phi chuẩn) | Hội viên |
+| **1** | `HOI_VIEN` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Hội viên & Gói | Chi nhánh & Nhân sự |
+| **2** | `HOI_VIEN` | `MaNV` | `INT` | `NHAN_SU` | `MaNV` | Hội viên & Gói | Chi nhánh & Nhân sự |
+| **3** | `DANG_KY_GOI` | `MaHD` | `INT` | `HOA_DON` | `MaHD` | Hội viên & Gói | Hóa đơn & Loyalty |
+| **4** | `DANG_KY_GOI` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` |Hội viên & Gói | Chi nhánh & Nhân sự |
+| **5** | `LICH_SU_CHECKIN` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Hội viên & Check-in | Chi nhánh & Nhân sự |
+| **6** | `LICH_SU_CHECKIN` | `MaThietBi` | `INT` | `THIET_BI` | `MaThietBi` | Hội viên & Check-in | Chi nhánh & Thiết bị |
+| **7** | `LICH_HEN_SPA` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Spa & Dịch vụ | Chi nhánh & Nhân sự |
+| **8** | `LICH_HEN_SPA` | `MaCa` | `INT` | `CA_DAY` | `MaCa` | Spa & Dịch vụ | PT & Lịch tập |
+| **9** | `LICH_HEN_SPA` | `MaHD` | `INT` | `HOA_DON` | `MaHD` | Spa & Dịch vụ | Hóa đơn & Loyalty |
+| **10** | `KY_THUAT_VIEN` | `MaKTV` | `INT` | `NHAN_SU` | `MaNV` | Spa (Chuyên biệt) | Chi nhánh & Nhân sự |
+| **11** | `HUAN_LUYEN_VIEN` | `MaHLV` | `INT` | `NHAN_SU` | `MaNV` | PT (Chuyên biệt) | Chi nhánh & Nhân sự |
+| **12** | `LICH_HEN_PT` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | PT & Lịch tập | Hội viên & Gói |
+| **13** | `LICH_HEN_PT` | `MaDK` | `INT` | `DANG_KY_GOI` | `MaDK` | PT & Lịch tập | Hội viên & Gói |
+| **14** | `LICH_HEN_PT` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | PT & Lịch tập | Chi nhánh & Nhân sự |
+| **15** | `CHI_SO_THE_HINH` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | PT & Lịch tập | Hội viên & Gói |
+| **16** | `MUC_TIEU_TAP_LUYEN` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | PT & Lịch tập | Hội viên & Gói |
+| **17** | `HOA_DON` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | Hóa đơn & Bán lẻ | Hội viên & Gói |
+| **18** | `HOA_DON` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Hóa đơn & Bán lẻ | Chi nhánh & Nhân sự |
+| **19** | `HOA_DON` | `MaNV` | `INT` | `NHAN_SU` | `MaNV` | Hóa đơn & Bán lẻ | Chi nhánh & Nhân sự |
+| **20** | `CHI_TIET_HOA_DON` | `MaGoi` | `INT` | `GOI_DICH_VU` | `MaGoi` | Hóa đơn & Bán lẻ | Hội viên & Gói |
+| **21** | `TON_KHO` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Bán lẻ & Kho | Chi nhánh & Nhân sự |
+| **22** | `PHIEU_KHO` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Bán lẻ & Kho | Chi nhánh & Nhân sự |
+| **23** | `PHIEU_KHO` | `MaNV` | `INT` | `NHAN_SU` | `MaNV` | Bán lẻ & Kho | Chi nhánh & Nhân sự |
+| **24** | `TAI_KHOAN_LOYALTY` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | Loyalty | Hội viên & Gói |
+| **25** | `CHI_TIEU_THANG_HOI_VIEN` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | Loyalty (Phi chuẩn) | Hội viên & Gói |
 
 ---
 
