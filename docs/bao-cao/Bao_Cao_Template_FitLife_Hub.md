@@ -736,49 +736,59 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 *Phụ trách 9 bảng: `CHUYEN_MON`, `HUAN_LUYEN_VIEN`, `HLV_CHUYEN_MON`, `CA_DAY`, `LICH_HEN_PT`, `CHI_TIET_BUOI_TAP`, `CHI_SO_THE_HINH`, `DANH_GIA_PT`, `MUC_TIEU_TAP_LUYEN`.*
 
 9. **Bảng `CHUYEN_MON`:**
-   - **Khóa chính:** `MaChuyenMon`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính / khóa ứng viên:** `MaChuyenMon`.
+   - **Tập phụ thuộc hàm:** $F_1: \text{MaChuyenMon} \rightarrow \text{TenChuyenMon, LoaiChuyenMon}$.
+   - **Đánh giá chuẩn:** *1NF:* thuộc tính nguyên tố, không lặp nhóm. *2NF:* khóa đơn nên không có phụ thuộc bộ phận. *3NF:* không có phụ thuộc bắc cầu được mô hình hóa. *BCNF:* vế trái duy nhất là khóa, nên đạt BCNF.
 
 10. **Bảng `HUAN_LUYEN_VIEN`:**
-   - **Khóa chính:** `MaHLV`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính / khóa ứng viên:** `MaHLV` (đồng thời là FK kế thừa từ `NHAN_SU`).
+   - **Tập phụ thuộc hàm:** $F_1: \text{MaHLV} \rightarrow \text{HangHLV, TrangThai}$.
+   - **Đánh giá chuẩn:** *1NF:* thuộc tính nguyên tố. *2NF:* khóa đơn nên không có phụ thuộc bộ phận. *3NF:* không có phụ thuộc bắc cầu giữa các thuộc tính của bảng. *BCNF:* mọi phụ thuộc hàm không tầm thường có vế trái là khóa, nên đạt BCNF.
 
 11. **Bảng `HLV_CHUYEN_MON`:**
-   - **Khóa chính:** `(MaHLV, MaChuyenMon)`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính / khóa ứng viên:** `(MaHLV, MaChuyenMon)`.
+   - **Tập phụ thuộc hàm:** $F_1: (\text{MaHLV, MaChuyenMon}) \rightarrow \text{ChungChi, NgayCap}$.
+   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* `ChungChi`, `NgayCap` phụ thuộc đầy đủ vào cả hai thành phần của khóa, không phụ thuộc riêng `MaHLV` hoặc `MaChuyenMon`. *3NF:* không có phụ thuộc bắc cầu. *BCNF:* vế trái của phụ thuộc không tầm thường là khóa, nên đạt BCNF.
 
 12. **Bảng `CA_DAY`:**
-   - **Khóa chính:** `MaCa`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính / khóa ứng viên:** `MaCa`.
+   - **Tập phụ thuộc hàm:** $F_1: \text{MaCa} \rightarrow \text{TenCa, GioBatDau, GioKetThuc}$.
+   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* khóa đơn nên không có phụ thuộc bộ phận. *3NF:* không có phụ thuộc bắc cầu được mô hình hóa. *BCNF:* `MaCa` là siêu khóa của phụ thuộc hàm, nên đạt BCNF.
 
 13. **Bảng `LICH_HEN_PT`:**
-   - **Khóa chính:** `MaLichHen`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính và khóa ứng viên theo mục 9.3 kế hoạch:** `MaLichHen` và `(MaHLV, NgayTap, MaCa)` đối với tập lịch chưa hủy.
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaLichHen} \rightarrow \text{MaHV, MaHLV, MaDK, MaCa, MaCN, NgayTap, TrangThai, ThoiDiemHuy}$.
+     + $F_2: (\text{MaHLV, NgayTap, MaCa}) \rightarrow \text{MaLichHen, MaHV, MaDK, MaCN, TrangThai, ThoiDiemHuy}$ (theo quy tắc chống Overbooking đối với lịch chưa hủy).
+     + $F_3: \text{MaDK} \rightarrow \text{MaHV}$, vì mỗi `MaDK` xác định một hội viên trong `DANG_KY_GOI` và lịch phải dùng gói của chính hội viên đó.
+   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* theo hai khóa của mục 9.3 không có phụ thuộc bộ phận. *3NF/BCNF:* theo riêng $F_1$ và $F_2$, cả hai vế trái đều là khóa ứng viên nên quan hệ đạt BCNF. Tuy nhiên, với lược đồ hiện tại có cả `MaDK` và `MaHV`, $F_3$ có vế trái không phải siêu khóa và vế phải `MaHV` không phải thuộc tính khóa; do đó bảng **không đạt 3NF/BCNF**. Muốn chuẩn hóa, bỏ `MaHV` khỏi `LICH_HEN_PT` và lấy hội viên qua `DANG_KY_GOI` bằng `MaDK`.
+   - **Phạm vi khóa ghép:** `(MaHLV, NgayTap, MaCa)` chỉ duy nhất trên lịch chưa hủy theo BR-PT03 và chỉ mục duy nhất có điều kiện. Nếu lưu lịch đã hủy để cho phép đặt lại cùng ca, bộ ba này không phải khóa ứng viên của toàn bộ bảng lịch sử; cần hiểu nó là khóa của tập lịch đang hiệu lực.
 
 14. **Bảng `CHI_TIET_BUOI_TAP`:**
-   - **Khóa chính:** `MaBuoiTap`. Khóa ứng viên: `MaLichHen`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính / khóa ứng viên:** `MaBuoiTap` và `MaLichHen` (BR-SES05: mỗi lịch hoàn thành có tối đa một chi tiết buổi tập).
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaBuoiTap} \rightarrow \text{MaLichHen, ThoiDiemHoanThanh, NoiDungTap, GhiChuTienDo}$.
+     + $F_2: \text{MaLichHen} \rightarrow \text{MaBuoiTap, ThoiDiemHoanThanh, NoiDungTap, GhiChuTienDo}$.
+   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* hai khóa ứng viên đều đơn, không có phụ thuộc bộ phận. *3NF:* không có phụ thuộc bắc cầu giữa thuộc tính không khóa. *BCNF:* cả hai vế trái đều là khóa ứng viên, nên đạt BCNF.
 
 15. **Bảng `CHI_SO_THE_HINH`:**
-   - **Khóa chính:** `MaInBody`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính / khóa ứng viên:** `MaInBody`. `MaBuoiTap` không phải khóa vì lược đồ chưa quy định mỗi buổi chỉ có tối đa một bản ghi InBody.
+   - **Tập phụ thuộc hàm:**
+      + $F_1: \mathrm{MaInBody} \rightarrow \{\mathrm{MaHV}, \mathrm{MaHLV}, \mathrm{MaBuoiTap}, \mathrm{NgayDo}, \mathrm{ChieuCao}, \mathrm{CanNang}, \mathrm{TyLeMo\_PBF}, \mathrm{KhoiLuongCo\_SMM}, \mathrm{BMI}, \mathrm{GhiChu}\}$
+     + $F_2: \text{MaBuoiTap} \rightarrow \text{MaHV, MaHLV}$, vì một buổi tập xác định đúng hội viên và PT phụ trách qua `CHI_TIET_BUOI_TAP` và `LICH_HEN_PT`.
+   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* khóa đơn `MaInBody` nên không có phụ thuộc bộ phận. *3NF/BCNF:* $F_2$ có vế trái không phải siêu khóa của `CHI_SO_THE_HINH`, còn `MaHV`, `MaHLV` không phải thuộc tính khóa; bảng **không đạt 3NF/BCNF**. Muốn đạt BCNF, bỏ `MaHV` và `MaHLV` khỏi bảng đo, truy xuất hai giá trị này qua `MaBuoiTap`.
 
 16. **Bảng `DANH_GIA_PT`:**
-   - **Khóa chính:** `MaDanhGia`. Khóa ứng viên: `MaBuoiTap`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính / khóa ứng viên:** `MaDanhGia` và `MaBuoiTap` (BR-REV03: mỗi buổi hoàn thành được đánh giá tối đa một lần).
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaDanhGia} \rightarrow \text{MaBuoiTap, SoSao, NhanXet, NgayDanhGia}$.
+     + $F_2: \text{MaBuoiTap} \rightarrow \text{MaDanhGia, SoSao, NhanXet, NgayDanhGia}$.
+   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* hai khóa ứng viên đều đơn. *3NF:* không có phụ thuộc bắc cầu. *BCNF:* cả hai vế trái đều là khóa ứng viên, nên đạt BCNF.
 
 17. **Bảng `MUC_TIEU_TAP_LUYEN`:**
-   - **Khóa chính:** `MaMucTieu`.
-   - **Tập phụ thuộc hàm (FDs):** [Xác định FDs...]
-   - **Đánh giá dạng chuẩn:** [Chứng minh thỏa BCNF...]
+   - **Khóa chính / khóa ứng viên:** `MaMucTieu`.
+   - **Tập phụ thuộc hàm:** $F_1: \text{MaMucTieu} \rightarrow \text{MaHV, LoaiMucTieu, CanNangMucTieu, HanHoanThanh, TrangThai}$.
+   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* khóa đơn nên không có phụ thuộc bộ phận. *3NF:* không có phụ thuộc bắc cầu được mô hình hóa. *BCNF:* vế trái của phụ thuộc không tầm thường là khóa, nên đạt BCNF.
 
 ---
 
