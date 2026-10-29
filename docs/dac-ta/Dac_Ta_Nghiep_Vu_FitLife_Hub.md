@@ -1134,7 +1134,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 * **BR6-04**
   * Mỗi lịch hẹn đã hoàn thành có tối đa một dòng `CHI_TIET_BUOI_TAP` ghi nội dung buổi tập và ghi chú tiến độ.
 * **BR6-05**
-  * Chỉ số thể hình chỉ được thêm/cập nhật cho hội viên của buổi tập đã hoàn thành; các chỉ số định lượng phải nằm trong miền giá trị hợp lệ do nhóm chốt ở lược đồ logic.
+  * Chỉ số thể hình chỉ được thêm/cập nhật cho hội viên của buổi tập đã hoàn thành; bản ghi chỉ số bắt buộc tham chiếu `MaBuoiTap` của buổi đó và các chỉ số định lượng phải nằm trong miền giá trị hợp lệ do nhóm chốt ở lược đồ logic.
 
 #### 5\. Luồng thao tác dữ liệu chính (Main Data Flow)
 
@@ -1147,7 +1147,7 @@ Nhóm 6. Báo cáo của Ban quản lý
   5. SELECT/UPDATE `DANG_KY_GOI`: kiểm tra số buổi PT còn lại và trừ 1 buổi theo BR6-03.
   6. UPDATE `LICH_HEN_PT`: chuyển trạng thái sang "Đã hoàn thành", ghi thời điểm xác nhận.
   7. INSERT `CHI_TIET_BUOI_TAP` (MaLichPT, MaHV, MaHLV, ThoiDiemHoanThanh, GhiChuTienDo, NoiDungTap) theo BR6-04.
-  8. Nếu PT nhập chỉ số thể hình, INSERT `CHI_SO_THE_HINH` (MaHV, MaHLV, MaLichPT/MaBuoiTap, NgayDo, các chỉ số đo, GhiChu) theo BR6-05.
+  8. Nếu PT nhập chỉ số thể hình, INSERT `CHI_SO_THE_HINH` (MaHV, MaHLV, MaBuoiTap, NgayDo, các chỉ số đo, GhiChu) theo BR6-05; `MaBuoiTap` phải là buổi vừa hoàn thành và thuộc đúng hội viên.
   9. COMMIT. Hệ thống trả kết quả và cập nhật lại lịch dạy cho PT.
   10. Nghiệp vụ kết thúc.
 
@@ -1211,7 +1211,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 | LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDK (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
 | CA\_DAY | MaCa (PK), GioBatDau, GioKetThuc, ThoiLuongPhut |
 | CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK → LICH\_HEN\_PT), ThoiDiemHoanThanh, GhiChuTienDo, NoiDungTap, TrangThai |
-| CHI\_SO\_THE\_HINH | MaChiSo (PK), MaHV (FK), MaHLV (FK), MaBuoiTap (FK → CHI\_TIET\_BUOI\_TAP, rỗng được), NgayDo, CanNang, TyLeMo, KhoiLuongCo, GhiChu |
+| CHI\_SO\_THE\_HINH | MaChiSo (PK), MaHV (FK), MaHLV (FK), MaBuoiTap (FK → CHI\_TIET\_BUOI\_TAP, bắt buộc), NgayDo, CanNang, TyLeMo, KhoiLuongCo, GhiChu |
 | HOI\_VIEN | MaHV (PK), HoTen, TrangThai, MaCN (FK, chi nhánh đăng ký) |
 | DANG\_KY\_GOI | MaDK (PK), MaHV (FK), MaGoi (FK), NgayBatDau, NgayHetHan (NULL cho gói PT 1-1), SoBuoiPTConLai (NULL cho gói Trọn gói), TrangThai |
 
@@ -1357,7 +1357,7 @@ Nhóm 6. Báo cáo của Ban quản lý
 | LICH\_HEN\_PT | MaLichHen (PK), MaHV (FK), MaHLV (FK → HUAN\_LUYEN\_VIEN), MaDK (FK → DANG\_KY\_GOI), MaCa (FK), NgayTap, MaCN (FK), TrangThai, ThoiDiemHuy |
 | CHI\_TIET\_BUOI\_TAP | MaBuoiTap (PK), MaLichHen (FK → LICH\_HEN\_PT), ThoiDiemHoanThanh, GhiChuTienDo, NoiDungTap, TrangThai |
 | DANH\_GIA\_PT | MaDanhGia (PK), MaBuoiTap (FK, Unique), SoSao, NhanXet, NgayDanhGia |
-| CHI\_SO\_THE\_HINH | MaChiSo (PK), MaHV (FK), MaHLV (FK), MaBuoiTap (FK → CHI\_TIET\_BUOI\_TAP, rỗng được), NgayDo, CanNang, TyLeMo, KhoiLuongCo, GhiChu |
+| CHI\_SO\_THE\_HINH | MaChiSo (PK), MaHV (FK), MaHLV (FK), MaBuoiTap (FK → CHI\_TIET\_BUOI\_TAP, bắt buộc), NgayDo, CanNang, TyLeMo, KhoiLuongCo, GhiChu |
 
 #### 10. Ràng buộc ngữ nghĩa phát sinh
 

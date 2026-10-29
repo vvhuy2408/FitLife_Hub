@@ -83,6 +83,7 @@
         - [2.1.2.1. Quy tắc Lịch hẹn PT 1-1 & Chống Overbooking (BR-PT)](#2121-quy-tắc-lịch-hẹn-pt-1-1--chống-overbooking-br-pt)
         - [2.1.2.2. Quy tắc Hoàn thành buổi tập và Giáo án (BR-SES)](#2122-quy-tắc-hoàn-thành-buổi-tập-và-giáo-án-br-ses)
         - [2.1.2.3. Quy tắc Chỉ số InBody & Đánh giá HLV (BR-INB / BR-REV)](#2123-quy-tắc-chỉ-số-inbody--đánh-giá-hlv-br-inb--br-rev)
+        - [2.1.2.4. Quy tắc Mục tiêu tập luyện (BR-GOAL)](#2124-quy-tắc-mục-tiêu-tập-luyện-br-goal)
       - [2.1.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)](#213-phân-hệ-hóa-đơn-bán-lẻ--loyalty-quyên)
         - [2.1.3.1. Quy tắc Lập hóa đơn và Thanh toán (BR-BILL)](#2131-quy-tắc-lập-hóa-đơn-và-thanh-toán-br-bill)
         - [2.1.3.2. Quy tắc Quản lý Kho và Hạn dùng FEFO (BR-INV)](#2132-quy-tắc-quản-lý-kho-và-hạn-dùng-fefo-br-inv)
@@ -336,10 +337,16 @@ Mọi giao dịch mua gói hoặc sản phẩm đều lập hóa đơn thanh to�
 - **BR-SES04:** Bản ghi buổi tập hoàn thành là căn cứ pháp lý duy nhất để đối chiếu và tính toán tiền hoa hồng giảng dạy cho PT vào cuối tháng.
 
 ##### 2.1.2.3. Quy tắc Chỉ số InBody & Đánh giá HLV (BR-INB / BR-REV)
-- **BR-INB01:** Mỗi lần đo InBody ghi nhận đầy đủ các chỉ số sinh trắc học bắt buộc: Chiều cao, Cân nặng, Tỷ lệ mỡ (PBF), Khối lượng cơ xương (SMM), Chỉ số khối cơ thể (BMI) và Ngày giờ đo.
-- **BR-INB02:** Chỉ Huấn luyện viên phụ trách hoặc nhân viên y tế tại chi nhánh mới có quyền nhập và cập nhật kết quả đo chỉ số InBody vào hồ sơ hội viên.
+- **BR-INB01:** Mỗi lần đo InBody ghi nhận đầy đủ các chỉ số sinh trắc học bắt buộc: Chiều cao, Cân nặng, Tỷ lệ mỡ (PBF), Khối lượng cơ xương (SMM), Chỉ số khối cơ thể (BMI) và Ngày giờ đo; bản ghi phải gắn với đúng buổi PT đã hoàn thành và đúng hội viên của buổi đó.
+- **BR-INB02:** Chỉ Huấn luyện viên phụ trách hoặc nhân viên y tế tại chi nhánh mới có quyền nhập và cập nhật kết quả đo chỉ số InBody vào hồ sơ hội viên. Việc bổ sung chỉ số sau buổi hoàn thành không trừ thêm buổi PT.
 - **BR-REV01:** Sau mỗi ca tập PT hoàn thành, ứng dụng tự động kích hoạt thông báo mời hội viên chấm điểm từ 1 đến 5 sao và để lại nhận xét bằng văn bản cho HLV.
 - **BR-REV02:** Điểm đánh giá trung bình của HLV được tính trên toàn bộ các lượt đánh giá hợp lệ trong 90 ngày gần nhất và là tiêu chí bắt buộc để xét thưởng KPI tháng.
+
+##### 2.1.2.4. Quy tắc Mục tiêu tập luyện (BR-GOAL)
+- **BR-GOAL01:** Mỗi mục tiêu tập luyện thuộc về đúng một hội viên; một hội viên có thể chưa có hoặc có nhiều mục tiêu. Hội viên chỉ được xem, tạo và cập nhật mục tiêu thuộc hồ sơ của mình.
+- **BR-GOAL02:** Loại mục tiêu phải là một trong các giá trị `Giảm mỡ`, `Tăng cơ` hoặc `Giữ dáng`. Cân nặng mục tiêu và hạn hoàn thành là thông tin tùy chọn; nếu có cân nặng mục tiêu thì giá trị phải lớn hơn 0.
+- **BR-GOAL03:** Mục tiêu mới có trạng thái `DangThucHien`; trạng thái chỉ nhận một trong các giá trị `DangThucHien`, `DatDuoc` hoặc `Huy`. Hội viên chủ động cập nhật trạng thái; hệ thống không tự đánh dấu đạt chỉ dựa trên một lần đo InBody.
+- **BR-GOAL04:** Hội viên có thể đối chiếu mục tiêu với các chỉ số InBody đã ghi nhận để theo dõi tiến độ. Việc xem mục tiêu và chỉ số không làm thay đổi số buổi PT còn lại.
 
 ---
 
@@ -423,7 +430,7 @@ Mọi giao dịch mua gói hoặc sản phẩm đều lập hóa đơn thanh to�
 #### 2.3.2. Phân hệ Huấn luyện viên (PT), Lịch tập & InBody (Vỹ)
 - **`LICH_HEN_PT`** (`MaLichHen` [PK], `MaDK` [FK], `MaHV` [FK], `MaHLV` [FK], `MaCN` [FK], `NgayTap`, `KhungGioBatDau`, `KhungGioKetThuc`, `TrangThai`)
 - **`CHI_TIET_BUOI_TAP`** (`MaBuoiTap` [PK], `MaLichHen` [FK], `GioBatDauThucTe`, `GioKetThucThucTe`, `GhiChuGiaoAn`)
-- **`CHI_SO_THE_HINH`** (`MaInBody` [PK], `MaHV` [FK], `MaPT_Do` [FK], `NgayDo`, `ChieuCao`, `CanNang`, `TyLeMo_PBF`, `KhoiLuongCo_SMM`, `BMI`)
+- **`CHI_SO_THE_HINH`** (`MaInBody` [PK], `MaHV` [FK], `MaPT_Do` [FK], `MaBuoiTap` [FK, NOT NULL], `NgayDo`, `ChieuCao`, `CanNang`, `TyLeMo_PBF`, `KhoiLuongCo_SMM`, `BMI`)
 - **`DANH_GIA_PT`** (`MaDanhGia` [PK], `MaBuoiTap` [FK], `MaHV` [FK], `MaHLV` [FK], `SoSao`, `NhanXet`, `NgayDanhGia`)
 - **`MUC_TIEU_TAP_LUYEN`** (`MaMucTieu` [PK], `MaHV` [FK], `LoaiMucTieu`, `CanNangMucTieu`, `HanHoanThanh`, `TrangThai`)
 
@@ -465,6 +472,8 @@ Mọi giao dịch mua gói hoặc sản phẩm đều lập hóa đơn thanh to�
 | 12 | `SAN_PHAM` | Đóng theo | `LO_HANG` | 1 - N | Sản phẩm quản lý theo từng lô sản xuất và hạn dùng | - |
 | 13 | `CHI_NHANH` | Tồn trữ | `TON_KHO` | 1 - N | Ghi nhận số lượng tồn kho từng lô hàng tại chi nhánh | `SoLuongTon` |
 | 14 | `NHAN_SU` | Ghi nhận | `LICH_SU_DIEU_CHUYEN`| 1 - N | Lưu lịch sử công tác theo mốc thời gian để tính hoa hồng | `NgayHieuLuc` |
+| 15 | `CHI_TIET_BUOI_TAP` | Ghi nhận lần đo | `CHI_SO_THE_HINH` | 1 - 0..N | Mỗi bản ghi InBody phải thuộc một buổi tập đã hoàn thành; một buổi có thể chưa có hoặc có bản ghi đo | `MaBuoiTap` |
+| 16 | `HOI_VIEN` | Đề ra | `MUC_TIEU_TAP_LUYEN` | 1 - N | Hội viên có thể tạo nhiều mục tiêu tập luyện; mỗi mục tiêu thuộc về đúng một hội viên | - |
 
 ---
 
@@ -477,7 +486,8 @@ Mọi giao dịch mua gói hoặc sản phẩm đều lập hóa đơn thanh to�
 | :---: | :--- | :--- | :---: | :--- | :--- |
 | **KB01** | Check-in bằng mã QR tại cổng kiểm soát | `THE_HOI_VIEN` (R), `THIET_BI` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (W) | Ghi nhanh / OLTP | **18.000 lượt/ngày** (~1.500/ngày/CN). Cao điểm 17h-20h: 3-5,4 lượt/giây | Quét QR tại cổng, kiểm tra hiệu lực gói tập và ghi nhận giờ vào; yêu cầu xác thực cực nhanh (< 50ms). |
 | **KB02** | Đặt lịch tập 1-1 với PT & Chống Overbooking | `LICH_HEN_PT` (R/W), `DANG_KY_GOI` (R), `NHAN_SU` (R) | Ghi đồng thời / Concurrency | **~1.540 lượt đặt/ngày**, tập trung cao điểm buổi tối | Kiểm tra HLV còn trống ca và hội viên còn buổi; kích hoạt cơ chế khóa để ngăn 2 người đặt trùng lịch. |
-| **KB07** | Tra cứu lịch sử tập, đánh giá PT và kiểm tra số buổi | `LICH_SU_CHECKIN` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (W) | Đọc nhiều / Read Heavy | **~7.200 - 14.400 lượt tra cứu/ngày**; ~620 lượt đánh giá/ngày | Hội viên xem lịch sử các buổi đã tập, số buổi PT còn lại trong gói và chấm điểm 1-5 sao kèm nhận xét cho HLV. |
+| **KB07** | Tra cứu lịch sử tập, InBody, đánh giá PT và kiểm tra số buổi | `LICH_SU_CHECKIN` (R), `CHI_TIET_BUOI_TAP` (R), `CHI_SO_THE_HINH` (R), `DANH_GIA_PT` (W) | Đọc nhiều / Read Heavy | **~7.200 - 14.400 lượt tra cứu/ngày**; ~620 lượt đánh giá/ngày | Hội viên xem lịch sử buổi tập và InBody, số buổi PT còn lại trong gói và chấm điểm 1-5 sao kèm nhận xét cho HLV. |
+| **CN20** | Hội viên thiết lập và theo dõi mục tiêu tập luyện | `MUC_TIEU_TAP_LUYEN` (R/W), `CHI_SO_THE_HINH` (R), `HOI_VIEN` (R) | Đọc/Ghi / OLTP | Tra cứu thuộc khoảng **~7.200 - 14.400 lượt mở ứng dụng/ngày**; số lượt tạo/cập nhật chưa có giả định riêng | Theo BR-GOAL01–04, hội viên tạo, cập nhật hoặc hủy mục tiêu của mình, xem trạng thái và đối chiếu với lần đo InBody gần nhất để theo dõi tiến độ. |
 | **CN03** | Hội viên gia hạn gói trực tuyến | `DANG_KY_GOI` (W), `HOA_DON` (W), `TAI_KHOAN_LOYALTY` (R/W) | Giao dịch / Transaction | **~40 giao dịch/ngày** | Hội viên mua tiếp gói tập qua ứng dụng di động, thanh toán trực tuyến và tự động cộng điểm tích lũy. |
 | **CN06** | Đặt và hủy lịch hẹn Spa | `LICH_HEN_SPA` (R/W), `KY_THUAT_VIEN` (R) | Ghi / Update | **~180 - 240 lịch/ngày**; ~20-24 lượt hủy/ngày | Đặt giường và chọn KTV Spa; ràng buộc 1 KTV chỉ nhận tối đa 1 khách/ca; cho phép hủy trước tối thiểu 2 giờ. |
 | **CN12** | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | `TAI_KHOAN_LOYALTY` (R), `LICH_SU_TICH_DIEM` (R), `HANG_HOI_VIEN` (R) | Đọc / Read | **~7.200 lượt/ngày** (khoảng 20% hội viên mở app) | Hiển thị hạng thẻ hiện tại (Silver/Gold/Platinum), tổng chi tiêu trong 12 tháng qua và số điểm có thể đổi. |
@@ -547,7 +557,7 @@ CHI_TIET_HOA_DON (MaChiTiet, MaHD*, LoaiItem, MaItemRef, SoLuong, DonGia)
 DANG_KY_GOI (MaDK, MaHV*, MaGoi*, MaHD*, MaCN*, NgayDangKy, NgayBatDau, NgayHetHan, SoBuoiTong, SoBuoiConLai, TrangThai)
 LICH_HEN_PT (MaLichHen, MaDK*, MaHV*, MaHLV*, MaCN*, NgayTap, KhungGioBatDau, KhungGioKetThuc, TrangThai)
 CHI_TIET_BUOI_TAP (MaBuoiTap, MaLichHen*, GioBatDauThucTe, GioKetThucThucTe, GhiChuGiaoAn)
-CHI_SO_THE_HINH (MaInBody, MaHV*, MaPT_Do*, NgayDo, ChieuCao, CanNang, TyLeMo_PBF, KhoiLuongCo_SMM, BMI)
+CHI_SO_THE_HINH (MaInBody, MaHV*, MaPT_Do*, MaBuoiTap* [NOT NULL], NgayDo, ChieuCao, CanNang, TyLeMo_PBF, KhoiLuongCo_SMM, BMI)
 DANH_GIA_PT (MaDanhGia, MaBuoiTap*, MaHV*, MaHLV*, SoSao, NhanXet, NgayDanhGia)
 MUC_TIEU_TAP_LUYEN (MaMucTieu, MaHV*, LoaiMucTieu, CanNangMucTieu, HanHoanThanh, TrangThai)
 SAN_PHAM (MaSP, TenSP, LoaiSP, DonViTinh, GiaBan, TrangThai)
@@ -1315,10 +1325,10 @@ KY_THUAT_VIEN (MaKTV*, ChungChi, TrangThai)
 ---
 
 ##### 20. Ràng buộc điều kiện ghi nhận InBody và Đánh giá sao PT (`RB-REL-09`)
-- **Nội dung:** Chỉ những buổi tập PT có trạng thái `DaHoanThanh` (đã phát sinh bản ghi trong `CHI_TIET_BUOI_TAP`) mới được phép nhập kết quả đo InBody và gửi đánh giá chất lượng HLV.
+- **Nội dung:** Chỉ buổi PT đã hoàn thành mới được gắn với kết quả đo InBody hoặc đánh giá; mỗi bản ghi InBody bắt buộc có `MaBuoiTap` và thuộc đúng hội viên của buổi đó.
 - **Bối cảnh:** `CHI_SO_THE_HINH`, `DANH_GIA_PT`, `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`
 - **Biểu thức vị từ logic:**
-  $$\forall ctbt \in \text{CHI\_TIET\_BUOI\_TAP}, \exists lh \in \text{LICH\_HEN\_PT} \big( lh.\text{MaLich} = ctbt.\text{MaLich} \;\wedge\; lh.\text{TrangThai} = \text{'DaHoanThanh'} \big) \;\wedge\; (\forall inb \in \text{CHI\_SO\_THE\_HINH} (inb.\text{MaBuoiTap} \neq \text{NULL} \rightarrow \exists ctbt' \in \text{CHI\_TIET\_BUOI\_TAP} (ctbt'.\text{MaBuoiTap} = inb.\text{MaBuoiTap}))) \;\wedge\; (\forall dg \in \text{DANH\_GIA\_PT} (\exists ctbt'' \in \text{CHI\_TIET\_BUOI\_TAP} (ctbt''.\text{MaBuoiTap} = dg.\text{MaBuoiTap})))$$
+  $$\forall inb \in \text{CHI\_SO\_THE\_HINH}, \exists ctbt \in \text{CHI\_TIET\_BUOI\_TAP}, \exists lh \in \text{LICH\_HEN\_PT} \big( inb.\text{MaBuoiTap} = ctbt.\text{MaBuoiTap} \;\wedge\; ctbt.\text{MaLichHen} = lh.\text{MaLichHen} \;\wedge\; lh.\text{MaHV} = inb.\text{MaHV} \;\wedge\; lh.\text{TrangThai} = \text{'DaHoanThanh'} \big) \;\wedge\; (\forall dg \in \text{DANH\_GIA\_PT} (\exists ctbt' \in \text{CHI\_TIET\_BUOI\_TAP} (ctbt'.\text{MaBuoiTap} = dg.\text{MaBuoiTap})))$$
 - **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
@@ -1329,7 +1339,7 @@ KY_THUAT_VIEN (MaKTV*, ChungChi, TrangThai)
 | `LICH_HEN_PT` | $-$ | $-$ | $+$ (`TrangThai`) |
 
 - **Hướng xử lý mức vật lý (SQL Server):**
-  Ràng buộc khóa ngoại `FOREIGN KEY (MaBuoiTap) REFERENCES CHI_TIET_BUOI_TAP(MaBuoiTap)`.
+  Khai báo `MaBuoiTap` là `NOT NULL` và tạo khóa ngoại tới `CHI_TIET_BUOI_TAP`; dùng trigger hoặc stored procedure để kiểm tra buổi đã hoàn thành và `MaHV` khớp với hội viên của buổi tập.
 
 ---
 

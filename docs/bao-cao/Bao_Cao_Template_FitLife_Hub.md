@@ -84,6 +84,7 @@
         - [2.1.2.1. Quy tắc Lịch hẹn PT 1-1 & Chống Overbooking (BR-PT)](#2121-quy-tắc-lịch-hẹn-pt-1-1--chống-overbooking-br-pt)
         - [2.1.2.2. Quy tắc Hoàn thành buổi tập và Giáo án (BR-SES)](#2122-quy-tắc-hoàn-thành-buổi-tập-và-giáo-án-br-ses)
         - [2.1.2.3. Quy tắc Chỉ số InBody & Đánh giá HLV (BR-INB / BR-REV)](#2123-quy-tắc-chỉ-số-inbody--đánh-giá-hlv-br-inb--br-rev)
+        - [2.1.2.4. Quy tắc Mục tiêu tập luyện (BR-GOAL)](#2124-quy-tắc-mục-tiêu-tập-luyện-br-goal)
       - [2.1.3. Phân hệ Hóa đơn, Bán lẻ & Loyalty (Quyên)](#213-phân-hệ-hóa-đơn-bán-lẻ--loyalty-quyên)
         - [2.1.3.1. Quy tắc Lập hóa đơn và Thanh toán (BR-BILL)](#2131-quy-tắc-lập-hóa-đơn-và-thanh-toán-br-bill)
         - [2.1.3.2. Quy tắc Quản lý Kho (BR-INV)](#2132-quy-tắc-quản-lý-kho-br-inv)
@@ -333,14 +334,21 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 
 ##### 2.1.2.3. Quy tắc Chỉ số InBody & Đánh giá HLV (BR-INB / BR-REV)
 
-- **BR-INB01:** Chỉ số InBody chỉ được thêm hoặc cập nhật cho đúng hội viên của buổi tập đã hoàn thành; các chỉ số định lượng phải nằm trong miền giá trị hợp lệ của lược đồ.
-- **BR-INB02:** Kết quả đo InBody gắn với hội viên, PT ghi nhận, ngày đo và buổi tập tương ứng nếu có. PT có thể bổ sung chỉ số hoặc cập nhật ghi chú tiến độ cho buổi đã hoàn thành mà không trừ thêm số buổi PT.
+- **BR-INB01:** Mỗi bản ghi InBody phải gắn với đúng một buổi tập đã hoàn thành và đúng hội viên của buổi đó; các chỉ số định lượng phải nằm trong miền giá trị hợp lệ của lược đồ.
+- **BR-INB02:** PT phụ trách buổi tập hoặc nhân viên y tế được phân quyền tại chi nhánh mới được thêm hoặc cập nhật kết quả InBody. Kết quả vẫn phải gắn với buổi tập đã hoàn thành và đúng hội viên; việc bổ sung sau buổi tập không trừ thêm số buổi PT.
 - **BR-REV01:** Hội viên chỉ được tra cứu lịch sử check-in, gói tập, lịch PT và chỉ số InBody thuộc chính hồ sơ của mình.
 - **BR-REV02:** Một đánh giá phải gắn với đúng buổi tập đã hoàn thành, do đúng PT hướng dẫn và do đúng hội viên tham gia gửi.
 - **BR-REV03:** Mỗi buổi tập đã hoàn thành được đánh giá tối đa một lần; điểm sao là số nguyên từ 1 đến 5 và nhận xét là tùy chọn.
 - **BR-REV04:** Trạng thái “đã đánh giá” được suy ra từ bản ghi đánh giá tồn tại; hệ thống không cập nhật lại trạng thái của chi tiết buổi tập.
 - **BR-REV05:** Quản lý chi nhánh chỉ xem hiệu suất HLV thuộc chi nhánh mình trong khoảng thời gian chọn; số buổi dạy chỉ tính từ các buổi đã hoàn thành, còn điểm đánh giá là trung bình của các đánh giá hợp lệ.
 - **BR-REV06:** PT chỉ xem hiệu suất, điểm đánh giá và hoa hồng tạm tính của chính mình. Hoa hồng chỉ là số theo dõi trong tháng, tính theo chính sách có hiệu lực tại chi nhánh nơi buổi tập diễn ra và chưa phải số chốt lương.
+
+##### 2.1.2.4. Quy tắc Mục tiêu tập luyện (BR-GOAL)
+
+- **BR-GOAL01:** Mỗi mục tiêu tập luyện thuộc về đúng một hội viên; một hội viên có thể chưa có hoặc có nhiều mục tiêu. Hội viên chỉ được xem, tạo và cập nhật mục tiêu thuộc hồ sơ của mình.
+- **BR-GOAL02:** Loại mục tiêu phải là một trong các giá trị `Giảm mỡ`, `Tăng cơ` hoặc `Giữ dáng`. Cân nặng mục tiêu và hạn hoàn thành là thông tin tùy chọn; nếu có cân nặng mục tiêu thì giá trị phải lớn hơn 0.
+- **BR-GOAL03:** Mục tiêu mới có trạng thái `DangThucHien`; trạng thái chỉ nhận một trong các giá trị `DangThucHien`, `DatDuoc` hoặc `Huy`. Hội viên chủ động cập nhật trạng thái; hệ thống không tự đánh dấu đạt chỉ dựa trên một lần đo InBody.
+- **BR-GOAL04:** Hội viên có thể đối chiếu mục tiêu với các chỉ số InBody đã ghi nhận để theo dõi tiến độ. Việc xem mục tiêu và chỉ số không làm thay đổi số buổi PT còn lại.
 
 ---
 
@@ -559,6 +567,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | **KB01** | Check-in bằng mã QR tại cổng kiểm soát | `THE_HOI_VIEN` (R), `THIET_BI` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (W) | Ghi nhanh / OLTP | **18.000 lượt/ngày** (~1.500/ngày/CN). Cao điểm 17h-20h: 3-5,4 lượt/giây | Quét QR tại cổng, kiểm tra hiệu lực gói tập và ghi nhận giờ vào; yêu cầu xác thực cực nhanh (< 50ms). |
 | **KB02** | Đặt lịch tập 1-1 với PT & Chống Overbooking | `LICH_HEN_PT` (R/W), `DANG_KY_GOI` (R), `NHAN_SU` (R) | Ghi đồng thời / Concurrency | **~1.540 lượt đặt/ngày**, tập trung cao điểm buổi tối | Kiểm tra HLV còn trống ca và hội viên còn buổi; kích hoạt cơ chế khóa để ngăn 2 người đặt trùng lịch. |
 | **KB07** | Tra cứu lịch sử tập, đánh giá PT và kiểm tra số buổi | `LICH_SU_CHECKIN` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (W) | Đọc nhiều / Read Heavy | **~7.200 - 14.400 lượt tra cứu/ngày**; ~620 lượt đánh giá/ngày | Hội viên xem lịch sử các buổi đã tập, số buổi PT còn lại trong gói và chấm điểm 1-5 sao kèm nhận xét cho HLV. |
+| **CN20** | Hội viên thiết lập và theo dõi mục tiêu tập luyện | `MUC_TIEU_TAP_LUYEN` (R/W), `CHI_SO_THE_HINH` (R), `HOI_VIEN` (R) | Đọc/Ghi / OLTP | Tra cứu thuộc khoảng **~7.200 - 14.400 lượt mở ứng dụng/ngày**; số lượt tạo/cập nhật chưa có giả định riêng | Theo BR-GOAL01–04, hội viên tạo, cập nhật hoặc hủy mục tiêu của mình, xem trạng thái và đối chiếu với lần đo InBody gần nhất để theo dõi tiến độ. |
 | **CN03** | Hội viên gia hạn gói trực tuyến | `DANG_KY_GOI` (W), `HOA_DON` (W), `TAI_KHOAN_LOYALTY` (R/W) | Giao dịch / Transaction | **~40 giao dịch/ngày** | Hội viên mua tiếp gói tập qua ứng dụng di động, thanh toán trực tuyến và tự động cộng điểm tích lũy. |
 | **CN06** | Đặt và hủy lịch hẹn Spa | `LICH_HEN_SPA` (R/W), `KY_THUAT_VIEN` (R), `CA_DAY` (R), `HOA_DON` (R) | Ghi / Update | **~180 - 240 lịch/ngày**; ~20-24 lượt hủy/ngày | Đặt giường và chọn KTV Spa theo ca trực; kiểm tra hóa đơn vé Spa lẻ chưa sử dụng; ràng buộc 1 KTV chỉ nhận tối đa 1 khách/ca; cho phép hủy trước tối thiểu 2 giờ. |
 | **CN12** | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | `TAI_KHOAN_LOYALTY` (R), `LICH_SU_TICH_DIEM` (R), `HANG_HOI_VIEN` (R), `LICH_SU_THAY_DOI_HANG` (R), `HOA_DON` (R), `HOI_VIEN` (R) | Đọc / Read | **7.200 - 14.400 lượt/ngày** (khoảng 20% hội viên mở app, 1-2 lượt/ngày) | Hiển thị hạng thẻ hiện tại (Silver/Gold/Platinum), tổng chi tiêu trong 12 tháng qua và số điểm có thể đổi. |
@@ -1730,8 +1739,8 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaInBody` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã bản ghi đo InBody |
 | 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên được đo chỉ số |
-| 3 | `MaHLV` | `INT` | NOT NULL | **FK** | Tham chiếu `HUAN_LUYEN_VIEN(MaHLV)` | Huấn luyện viên thực hiện đo |
-| 4 | `MaBuoiTap` | `INT` | NULL | **FK** | Tham chiếu `CHI_TIET_BUOI_TAP` (RB-REL-04) | Gắn với buổi tập cụ thể (nếu có) |
+| 3 | `MaHLV` | `INT` | NOT NULL | **FK** | Tham chiếu `HUAN_LUYEN_VIEN(MaHLV)` | PT phụ trách buổi tập gắn với lần đo |
+| 4 | `MaBuoiTap` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_TIET_BUOI_TAP` (RB-REL-04); buổi tập phải hoàn thành | Buổi tập đã hoàn thành gắn với lần đo |
 | 5 | `NgayDo` | `DATE` | NOT NULL | | | Ngày thực hiện đo sinh trắc |
 | 6 | `ChieuCao` | `DECIMAL(5,2)` | NOT NULL | | Đơn vị cm | Chiều cao đo được |
 | 7 | `CanNang` | `DECIMAL(5,2)` | NOT NULL | | Đơn vị kg | Cân nặng đo được |
@@ -1754,10 +1763,10 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaMucTieu` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã mục tiêu tập luyện |
 | 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên thiết lập mục tiêu |
-| 3 | `LoaiMucTieu`| `NVARCHAR(50)` | NOT NULL | | Giảm mỡ / Tăng cơ / Giữ dáng | Loại hình mục tiêu tập luyện |
-| 4 | `CanNangMucTieu`| `DECIMAL(5,2)` | NULL | | Đơn vị kg | Cân nặng đích mong muốn |
+| 3 | `LoaiMucTieu`| `NVARCHAR(50)` | NOT NULL | | `CHECK (LoaiMucTieu IN (N'Giảm mỡ', N'Tăng cơ', N'Giữ dáng'))` (BR-GOAL02) | Loại hình mục tiêu tập luyện |
+| 4 | `CanNangMucTieu`| `DECIMAL(5,2)` | NULL | | Đơn vị kg; `CHECK (CanNangMucTieu IS NULL OR CanNangMucTieu > 0)` (BR-GOAL02) | Cân nặng đích mong muốn |
 | 5 | `HanHoanThanh`| `DATE` | NULL | | | Hạn hoàn thành mục tiêu |
-| 6 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangThucHien'` | Trạng thái: `DangThucHien`, `DatDuoc`, `Huy` |
+| 6 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangThucHien'`, `CHECK (TrangThai IN (N'DangThucHien', N'DatDuoc', N'Huy'))` (BR-GOAL03) | Trạng thái: `DangThucHien`, `DatDuoc`, `Huy` |
 
 ---
 
