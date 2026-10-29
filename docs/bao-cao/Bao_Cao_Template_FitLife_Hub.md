@@ -871,7 +871,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
    - **Tập phụ thuộc hàm:**
      + $F_1: \text{MaNV} \rightarrow \text{HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
      + $F_2: \text{CCCD} \rightarrow \text{MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
-   - **Đánh giá dạng chuẩn:** Đạt BCNF. Tồn tại hai khóa ứng viên là `MaNV` và `CCCD`. Mọi vế trái của các phụ thuộc hàm đều là siêu khóa.
+   - **Đánh giá dạng chuẩn:** Đạt BCNF. Tồn tại hai khóa ứng viên là `MaNV` và `CCCD`. Mọi vế trái của các phụ thuộc hàm đều là siêu khóa. (Ghi chú: Thuộc tính `MaCN_HienTai` là thuộc tính dư thừa có chủ đích được lưu giữ lại nhằm tối ưu tốc độ đọc phân quyền chi nhánh; chi tiết giải trình và cơ chế đồng bộ được đăng ký tại Mục 3.4 Nhật ký phi chuẩn hóa).
 
 36. **Bảng `LICH_SU_DIEU_CHUYEN`:**
    - **Khóa chính:** `MaDieuChuyen`. Khóa ứng viên: `{MaNV, NgayBatDau}`.
