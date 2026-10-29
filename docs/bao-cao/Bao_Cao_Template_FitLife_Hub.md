@@ -1617,29 +1617,60 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 ### 3.6. Ma trận truy vấn x Bảng dữ liệu (CRUD / Access Matrix)
 
 > [!NOTE]
-> **HƯỚNG DẪN ĐIỀN MỤC 3.6:**
-> - Ma trận 2 chiều ánh xạ giữa các kịch bản trọng điểm (KB1 đến KB8, cộng các chức năng thường xuyên) với các bảng dữ liệu trong CSDL.
-> - Ký hiệu thao tác truy xuất:
->   - **`C` (Create):** Thao tác thêm mới bản ghi (`INSERT`).
->   - **`R` (Read):** Thao tác đọc/tra cứu bản ghi (`SELECT`).
->   - **`U` (Update):** Thao tác chỉnh sửa/cập nhật bản ghi (`UPDATE`).
->   - **`D` (Delete):** Thao tác xóa bản ghi (`DELETE` hoặc Soft Delete).
-> - Mọi số liệu về tần suất thực thi và thời gian mục tiêu phải tính toán trực tiếp từ **Bảng giả định chung (Chương 1)**.
+> **QUY ƯỚC VÀ PHẠM VI ĐỐI SOÁT:**
+> - `C`: INSERT; `R`: SELECT; `U`: UPDATE; `D`: DELETE vật lý. Hủy lịch bằng cập nhật trạng thái được ghi `U`, không ghi `D`.
+> - Tần suất phải truy được về giả định/công thức ở mục 2.5 và mục 5; thời gian mục tiêu là yêu cầu hoặc mục tiêu thiết kế, chưa phải kết quả đo. Không suy ra thời gian hoàn tất job từ số lượt chạy mỗi đêm.
+> - Mỗi cột dùng đúng tên một bảng ở mục 3.1. `TAI_KHOAN_LOYALTY` chỉ là bảng tài khoản, không đại diện cho lịch sử điểm, chi tiêu tháng hay lịch sử hạng.
+> - Ba ma trận bổ sung cho nhau để tránh gộp toàn bộ 38 bảng vào một bảng quá rộng. Thao tác lặp giữa các ma trận mô tả cùng nghiệp vụ, không được cộng lại tần suất hoặc số lần ghi.
+> - Đây là vòng sửa sơ bộ ngày 29/10/2026 cho các điểm đã có căn cứ. Còn cần đối soát đầy đủ các dòng khác và độ phủ bảng/chức năng khi 3.1, 3.3–3.4 và 4.1 ổn định. Bảng chưa có cột không được hiểu là chắc chắn không bị truy cập.
 
-*Ma trận ánh xạ giữa 8 kịch bản trọng điểm (KB1 đến KB8) cùng các chức năng chính với các bảng dữ liệu trong hệ thống:*
+**A. Ma trận tổng quan các bảng đang theo dõi**
 
-| Mã KB / Chức năng | Tên tác vụ nghiệp vụ | Tần suất thực thi (Bảng giả định) | Thời gian mục tiêu | HOI_VIEN | THE_HV | DK_GOI | CHECKIN | THIET_BI | LICH_PT | CT_BUOI | INBODY | DANHGIA | HOA_DON | CT_HD | TON_KHO | LOYALTY | DIEU_CHUYEN | NHAN_SU |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **KB1** | Quét QR check-in vào cổng | 18.000 lượt/ngày (1,08-5,4/s) | < 50ms | | R | R | **C** | R | | | | | | | | | | |
-| **KB2** | Đặt lịch PT chống Overbooking | ~1.540 lượt/ngày (đỉnh tối) | < 100ms | R | | R/U | | | **C** | | | | | | | | | R |
-| **KB3** | Lập HĐ, trừ Voucher, tính Loyalty | 1.100 HĐ/ngày (~0,07 HĐ/s) | < 100ms | R | | C | | | | | | | **C** | **C** | U | **U** | | R |
-| **KB4** | Điều chuyển PT & tính hoa hồng | 4-8 lượt điều chuyển; chốt tháng | < 2s | | | | | | | R | | | | | | | **C/U/R** | R |
-| **KB5** | Báo cáo tỷ lệ lấp đầy & doanh thu | 24 lần đóng ca + 40-60 ad-hoc | < 200ms | | | | **R** | | | | | | **R** | R | | | | |
-| **KB6** | PT xem lịch dạy & xác nhận ca | 1.150 tra cứu + 1.540 xác nhận | < 100ms | R | | U | | | R/U | **C** | **C** | | | | | | | R |
-| **KB7** | HV xem lịch sử, chấm sao PT | 7.200 - 14.400 tra cứu; 620 sao | < 150ms | R | | R | **R** | | R | R | R | **C** | | | | R | | R |
-| **KB8** | Báo cáo doanh thu chuỗi 6 tháng | 1 lần/ngày + 5-10 lượt đầu tháng | < 1s | | | R | | | | | | | | **R** | **R** | | | | |
-| **CN06** | Đặt / hủy lịch hẹn Spa | 180-240 lịch/ngày; 20-24 hủy | < 100ms | R | | R | | | | | | | R | | | | | R |
-| **CN11** | Bán lẻ F&B và trừ tồn kho quầy | 600-750 HĐ/ngày; 1.000 tra kho | < 100ms | R | | | | | | | | | **C** | **C** | **R/U** | U | | R |
+| Mã KB / Chức năng | Tên tác vụ nghiệp vụ | Tần suất thực thi | Thời gian mục tiêu | `HOI_VIEN` | `THE_HOI_VIEN` | `DANG_KY_GOI` | `GOI_DICH_VU` | `LICH_SU_CHECKIN` | `THIET_BI` | `LICH_HEN_PT` | `CHI_TIET_BUOI_TAP` | `CHI_SO_THE_HINH` | `DANH_GIA_PT` | `HOA_DON` | `CHI_TIET_HOA_DON` | `TON_KHO` | `TAI_KHOAN_LOYALTY` | `LICH_SU_DIEU_CHUYEN` | `NHAN_SU` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KB1 | Quét QR check-in vào cổng | 18.000 lượt/ngày (1,08-5,4/s) | < 50ms |  | R | R | R | C | R |  |  |  |  |  |  |  |  |  |  |
+| KB2 | Đặt/hủy lịch PT và chống Overbooking | ~1.540 lượt đặt/ngày; ~150 lượt hủy/ngày | < 100ms | R |  | R |  |  |  | R/C/U |  |  |  |  |  |  |  |  | R |
+| KB3 | Lập HĐ, trừ Voucher, tính Loyalty | 1.100 HĐ/ngày (~0,07 HĐ/s) | < 100ms | R |  | C | R |  |  |  |  |  |  | C | C | U | R/U |  | R |
+| KB4 | Điều chuyển PT & tính hoa hồng | 4-8 lượt điều chuyển; chốt tháng | < 2s |  |  |  |  |  |  |  | R |  |  |  |  |  |  | C/U/R | R |
+| KB5 | Báo cáo tỷ lệ lấp đầy & doanh thu | 24 lần đóng ca + 40-60 ad-hoc | < 200ms |  |  |  |  | R |  |  |  |  |  | R | R |  |  |  |  |
+| KB6 | PT xem lịch dạy & xác nhận ca | 1.150 tra cứu + 1.540 xác nhận | < 100ms | R |  | U |  |  |  | R/U | C | C |  |  |  |  |  |  | R |
+| KB7 | HV xem lịch sử, chấm sao PT | 7.200 - 14.400 tra cứu; 620 sao | < 150ms | R |  | R |  | R |  | R | R | R | C |  |  |  | R |  | R |
+| KB8 | Báo cáo doanh thu chuỗi 6 tháng | 1 lần/ngày + 5-10 lượt đầu tháng | < 1s |  |  |  | R |  |  |  |  |  |  | R | R |  |  |  |  |
+| CN06 | Đặt / hủy lịch hẹn Spa | 180-240 lịch/ngày; 20-24 hủy | < 100ms | R |  |  | R |  |  |  |  |  |  | R |  |  |  |  | R |
+| CN11 | Bán lẻ F&B và trừ tồn kho quầy | 600-750 HĐ/ngày; 1.000 tra kho | < 100ms | R |  |  |  |  |  |  |  |  |  | C | C | R/U | R/U |  | R |
+| CN21 | Job xét hạng Loyalty hằng đêm | 1 lần/đêm (00:00), tối đa ~36.000 tài khoản | Chưa chốt thời gian hoàn tất batch |  |  |  |  |  |  |  |  |  |  |  |  |  | R/U |  |  |
+
+- KB1 đọc `GOI_DICH_VU` để phân biệt Trọn gói và PT theo RB-REL-01; check-in chỉ đọc đăng ký, không trừ buổi.
+- KB2 chỉ đọc `DANG_KY_GOI`; việc lấy khóa chống tranh chấp không phải thao tác `U`. Đặt/hủy đọc, tạo hoặc cập nhật `LICH_HEN_PT`; số buổi chỉ giảm khi hoàn thành ở KB6 (BR-PT06).
+- KB8 đã sửa dòng bị dư ô: trong nhóm bảng đang theo dõi, báo cáo đọc `HOA_DON`, `CHI_TIET_HOA_DON`, `GOI_DICH_VU`; không đánh dấu đọc đăng ký gói/tồn kho thay cho hóa đơn do lệch cột. Các bảng báo cáo khác ở mục 2.5.2.2 còn cần đối soát độ phủ.
+- CN06 dùng hóa đơn vé đã thanh toán trước; đặt/hủy chỉ đọc hóa đơn, không tạo hóa đơn mới và không cần đọc/ghi đăng ký gói để kiểm tra vé. Các bảng đặc thù Spa được thể hiện ở ma trận C.
+- CN21 đọc chi tiêu của tháng hiện tại và 11 tháng trước, cập nhật tổng chi tiêu/hạng trong tài khoản; không cộng/trừ điểm hoặc tạo hóa đơn. Job chạy trước CN16 và các báo cáo 00:00 theo mục 2.5.2.2.
+
+**B. Chi tiết các bảng Loyalty trong những dòng liên quan**
+
+| Mã KB / Chức năng | `TAI_KHOAN_LOYALTY` | `LICH_SU_TICH_DIEM` | `CHI_TIEU_THANG_HOI_VIEN` | `HANG_HOI_VIEN` | `LICH_SU_THAY_DOI_HANG` | `DOI_VOUCHER` | `UU_DAI_VOUCHER` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KB3 | R/U | C | R/C/U |  |  | R | R |
+| KB7 | R |  |  |  |  |  |  |
+| CN11 | R/U | C | R/C/U |  |  | R | R |
+| CN21 | R/U |  | R | R | C |  |  |
+
+- Với KB3/CN11, thao tác điểm và chi tiêu chỉ áp dụng khi hóa đơn gắn hội viên; khách vãng lai không phát sinh các ghi này. Nhánh chỉ tra cứu tồn kho của CN11 không ghi dữ liệu.
+- `CHI_TIEU_THANG_HOI_VIEN` có `R/C/U`: kiểm tra dòng tháng, tạo nếu chưa có hoặc cộng dồn nếu đã có, trong cùng transaction thanh toán. Không phải mỗi hóa đơn đều thực hiện cả INSERT và UPDATE.
+- `DOI_VOUCHER`, `UU_DAI_VOUCHER` chỉ đọc ở nhánh hóa đơn dùng voucher. Áp dụng voucher không phải nghiệp vụ đổi điểm lấy voucher CN13; việc chống dùng lại voucher được kiểm tra qua hóa đơn và mã lượt đổi.
+- KB3/CN11 không ghi `LICH_SU_THAY_DOI_HANG`. CN21 chỉ tạo một dòng lịch sử khi hạng mới khác hạng cũ, không sửa lịch sử cũ và không tạo lịch sử điểm.
+- Dòng KB7 giữ phạm vi đọc tài khoản đã có trong ma trận tổng quan; chưa nhập toàn bộ nghiệp vụ tra cứu Loyalty CN12 vào KB7.
+
+**C. Chi tiết đặt/hủy lịch Spa (CN06)**
+
+| Mã chức năng | `LICH_HEN_SPA` | `KY_THUAT_VIEN` | `KTV_CHUYEN_MON` | `CHUYEN_MON` | `CA_DAY` | `LICH_SU_DIEU_CHUYEN` | `HOA_DON` | `CHI_TIET_HOA_DON` | `GOI_DICH_VU` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| CN06 | R/C/U | R | R | R | R | R | R | R | R |
+
+- Khi đặt: đọc lịch để kiểm tra trống KTV/ca và hóa đơn chưa dùng, đọc hồ sơ/chuyên môn khi chọn KTV, đọc `CA_DAY` và lịch sử công tác để kiểm tra ca/chi nhánh hợp lệ; tạo lịch bằng `C`.
+- Đọc `HOA_DON`, `CHI_TIET_HOA_DON`, `GOI_DICH_VU` để xác nhận vé `VeSpaLe`, đúng hội viên và chi nhánh lập hóa đơn theo BR-SPA04/RB-REL-05. Các bảng chung được thể hiện thêm ở ma trận A.
+- Khi hủy hợp lệ: đọc lịch/ca, kiểm tra trước giờ bắt đầu tối thiểu 2 giờ, rồi `U` trạng thái sang `DaHuy`. Không xóa lịch, không cập nhật hóa đơn để giải phóng vé; quyền dùng lại suy ra từ việc không còn lịch chưa hủy, có unique filtered index bảo vệ.
+- `R/C/U` là hợp các nhánh: tra cứu chỉ đọc, đặt tạo dòng, hủy cập nhật dòng. Không hiểu mỗi lần gọi đều thực hiện mọi thao tác trong ô.
 
 ---
 

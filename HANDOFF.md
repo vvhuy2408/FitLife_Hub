@@ -2,7 +2,7 @@
 
 ## Thông tin bản bàn giao
 
-- Phiên bản: 1.1, cập nhật ngày 29/10/2026, múi giờ Việt Nam (UTC+7). Mốc 1.0 là khảo sát ban đầu; mục cập nhật 1.1 bên dưới ghi các thay đổi đã thực hiện sau đó.
+- Phiên bản: 1.2, cập nhật ngày 29/10/2026, múi giờ Việt Nam (UTC+7). Mốc 1.0 là khảo sát ban đầu; các mục cập nhật 1.1/1.2 ghi thay đổi sau đó.
 - Đây là trạng thái đọc từ working tree local, gồm cả nội dung chưa commit, kết hợp chỉ dẫn trực tiếp của Huy trong chat. Đọc [AGENTS.md](AGENTS.md) trước khi tiếp tục.
 - HEAD tại thời điểm khảo sát: `add645a`, nhánh `main`; Git local hiển thị `main...origin/main`. Chưa fetch hay kiểm chứng trạng thái GitHub trực tiếp.
 - Trọng tâm hiện tại: nhóm đang hoàn thiện báo cáo giai đoạn 1, đặc biệt thiết kế logic và tính nhất quán giữa các mục. Không có bằng chứng trong repo rằng phần cài đặt và thực nghiệm đã hoàn tất.
@@ -17,6 +17,14 @@
 - Huy xác nhận thêm ngày 29/10/2026: ERD và lược đồ quan hệ chính thức nằm trên Google Drive. Các file `.drawio` trong repo chỉ là bản đưa vào cho AI check hoặc format khi cần.
 - Chưa có URL bản sơ đồ chính thức được cung cấp trong tác vụ này; phần liên kết Drive của báo cáo còn là placeholder. Chưa kiểm tra nội dung Drive hoặc Jira.
 - Sau phiên tạo context, Huy đã yêu cầu sửa báo cáo và chốt hai chính sách: đổi thời hạn/định mức của mã gói đã phát sinh đăng ký phải tạo mã mới; vé Spa chỉ dùng tại chi nhánh lập hóa đơn. Chỉ các vấn đề ghi đã sửa trong bản 1.1 là hoàn tất ở mức tài liệu; không suy ra đã cài đặt hoặc kiểm thử SQL.
+
+## Cập nhật v1.2 ngày 29/10/2026
+
+- Theo yêu cầu Huy, sửa sơ bộ mục 3.6: KB2 chỉ đọc đăng ký gói, KB1 đọc thêm GOI_DICH_VU, CN06 có ma trận riêng cho lịch/ca/KTV/hóa đơn vé, thêm dòng CN21 xét hạng đêm.
+- Đổi cột viết tắt thành đúng tên bảng; tách ma trận Loyalty để rõ tài khoản, lịch sử điểm, chi tiêu tháng, ngưỡng hạng, lịch sử hạng và voucher. Thanh toán không ghi lịch sử hạng; CN21 chỉ tạo lịch sử khi hạng đổi.
+- Sửa dòng KB8 dư một ô làm lệch cột; ánh xạ lại các bảng hóa đơn/chi tiết/gói theo nguồn báo cáo. Không đánh dấu tồn kho hoặc đăng ký gói do lệch cột.
+- Mục 3.6 có ba ma trận bổ sung nhau, 11 dòng ở ma trận tổng quan. Là vòng sửa sơ bộ, chưa xác nhận đủ mọi bảng/chức năng; cần review tổng thể khi thiết kế logic/từ điển ổn định. Chưa chốt thời gian hoàn tất batch CN21.
+- Chưa triển khai/kiểm thử SQL. Commit trước phiên v1.2 là 646835f, chứa AGENTS, HANDOFF v1.1 và sửa phần Huy; kiểm tra Git để biết trạng thái commit/push hiện tại.
 
 ## Cập nhật v1.1 ngày 29/10/2026
 
@@ -122,7 +130,7 @@
 - Mục 3.3: có 7 dòng giải trình; đã sửa dòng check-in, quyền lợi/số buổi đăng ký và thêm dòng giữ hội viên/chi nhánh trong lịch Spa. Cơ chế và chỉ số hiệu năng vẫn là dự kiến cho giai đoạn 2.
 - Mục 3.4: danh mục có 55 RBTV: 17 DOM, 13 ATT, 11 TUP, 14 REL; có đặc tả chi tiết 25 RB trọng yếu. Có nội dung toán/SQL cần rà soát tên cột và ngữ nghĩa.
 - Mục 3.5: đã có bảng 22 FK liên phân hệ; cần đối soát độ phủ, không coi danh sách là đã đầy đủ mọi FK.
-- Mục 3.6: đã có 8 KB cùng CN06/CN11 trong ma trận truy vấn; chưa bao phủ toàn bộ bảng và các chức năng mới.
+- Mục 3.6: đã sửa sơ bộ ở v1.2, gồm 8 KB cùng CN06/CN11/CN21 và các ma trận Loyalty/Spa; chưa xác nhận đủ toàn bộ bảng/chức năng.
 - Mục 4.1: có từ điển cho 37 bảng; thiếu `CHI_TIEU_THANG_HOI_VIEN` so với 38 bảng ở mục 3.1. Phân hệ Quyên vẫn ghi 13 bảng ở tiêu đề phần này.
 - Mục 4.2: có 9 dòng; đã sửa quy tắc số buổi, thêm ngày hết hạn và tổng buổi của đăng ký, sửa ký tự LaTeX hỏng. Các dòng Loyalty/tên thuộc tính của phân hệ khác còn cần đối soát.
 - Mục 5: đã có bảng phân tích tải cho 8 KB, khung SQL và các mục execution plan/giải pháp/thực nghiệm; chưa có kết quả benchmark, ảnh plan hoặc cấu hình máy thử nghiệm đã xác nhận.
