@@ -114,6 +114,11 @@
       - [3.2.5. Đánh giá tổng kết các dạng chuẩn toàn hệ thống](#325-đánh-giá-tổng-kết-các-dạng-chuẩn-toàn-hệ-thống)
     - [3.3. Nhật ký các quyết định phi chuẩn hóa (Denormalization Log)](#33-nhật-ký-các-quyết-định-phi-chuẩn-hóa-denormalization-log)
     - [3.4. Danh mục ràng buộc toàn vẹn hệ thống (Integrity Constraints)](#34-danh-mục-ràng-buộc-toàn-vẹn-hệ-thống-integrity-constraints)
+      - [3.4.1. Đặc tả chi tiết 25 ràng buộc toàn vẹn trọng yếu](#341-đặc-tả-chi-tiết-25-ràng-buộc-toàn-vẹn-trọng-yếu-chuẩn-học-thuật-khtn)
+        - [3.4.1.1. Phân hệ 1: Hội viên, Gói dịch vụ, Check-in & Spa (Huy)](#3411-phân-hệ-1-hội-viên-gói-dịch-vụ-check-in--spa-huy)
+        - [3.4.1.2. Phân hệ 2: Huấn luyện viên PT, Lịch tập & InBody (Vỹ)](#3412-phân-hệ-2-huấn-luyện-viên-pt-lịch-tập--inbody-vỹ)
+        - [3.4.1.3. Phân hệ 3: Hóa đơn, Bán lẻ & Loyalty (Quyên)](#3413-phân-hệ-3-hóa-đơn-bán-lẻ--loyalty-quyên)
+        - [3.4.1.4. Phân hệ 4: Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)](#3414-phân-hệ-4-cơ-cấu-chi-nhánh-nhân-sự--báo-cáo-mỹ)
     - [3.5. Bảng khóa ngoại liên phân hệ (Cross-Module Foreign Keys)](#35-bảng-khóa-ngoại-liên-phân-hệ-cross-module-foreign-keys)
     - [3.6. Ma trận truy vấn x Bảng dữ liệu (CRUD / Access Matrix)](#36-ma-trận-truy-vấn-x-bảng-dữ-liệu-crud--access-matrix)
   - [4. Thiết kế cơ sở dữ liệu](#4-thiết-kế-cơ-sở-dữ-liệu)
@@ -917,159 +922,599 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 ### 3.4. Danh mục ràng buộc toàn vẹn hệ thống (Integrity Constraints)
 
 > [!NOTE]
-> **HƯỚNG DẪN ĐIỀN MỤC 3.4:**
-> - Chuyển hóa toàn bộ Quy tắc nghiệp vụ (Business Rules - Chương 2) thành danh mục ràng buộc CSDL tường minh ở mức logic.
-> - Phân loại ràng buộc theo 4 nhóm chuẩn học thuật:
->   1. **Ràng buộc miền giá trị (Domain Constraints):** Điều kiện hợp lệ trên từng cột riêng lẻ (dùng `CHECK`, tập giá trị cho phép).
->   2. **Ràng buộc liên thuộc tính trong cùng một bảng (Inter-attribute Constraints):** Mối quan hệ giữa 2 hoặc nhiều cột trong cùng 1 dòng (ví dụ: `NgayKetThuc >= NgayBatDau`, `GiamGia <= TongTien`).
->   3. **Ràng buộc liên bộ trong cùng một bảng (Inter-tuple Constraints):** Ràng buộc duy nhất có điều kiện giữa các dòng (ví dụ: `Filtered Unique Index` chống Overbooking ca tập khi chưa hủy, mỗi nhân sự chỉ 1 bản ghi điều chuyển đang mở).
->   4. **Ràng buộc liên quan hệ (Inter-relational Constraints):** Ràng buộc phụ thuộc dữ liệu qua lại giữa nhiều bảng khác nhau $\rightarrow$ Cần ghi rõ cơ chế xử lý ở Giai đoạn 2 bằng Stored Procedure hoặc Trigger.
-> - **Tài liệu tham khảo:** Xem danh mục 55 ràng buộc toàn vẹn mẫu chi tiết tại file [`docs/bao-cao/Tham_Khao.md`](Tham_Khao.md#34-danh-mục-ràng-buộc-toàn-vẹn-hệ-thống-integrity-constraints).
+> **HƯỚNG DẪN VÀ TỔNG HỢP DANH MỤC RÀNG BUỘC TOÀN VẸN:**
+> - Toàn bộ các Quy tắc nghiệp vụ (Business Rules - Chương 2) và các ràng buộc vận hành chuỗi phòng tập FitLife Hub được chuyển hóa thành danh mục ràng buộc CSDL ở mức logic.
+> - Phân loại theo 4 nhóm chuẩn học thuật của Khoa Hệ thống Thông tin - Trường ĐH Khoa học Tự nhiên:
+>   1. **Ràng buộc miền giá trị (Domain Constraints):** Điều kiện hợp lệ trên từng thuộc tính đơn lẻ (dùng `CHECK`, `DEFAULT`).
+>   2. **Ràng buộc liên thuộc tính trong cùng một bảng (Inter-attribute Constraints):** Mối quan hệ so sánh giữa các cột trong cùng 1 bộ/dòng dữ liệu (dùng `CHECK` đa thuộc tính).
+>   3. **Ràng buộc liên bộ trong cùng một bảng (Inter-tuple Constraints):** Ràng buộc duy nhất có điều kiện giữa các dòng (dùng `Filtered Unique Index`, `Trigger`).
+>   4. **Ràng buộc liên quan hệ (Inter-relational Constraints):** Ràng buộc toàn vẹn dữ liệu phụ thuộc qua lại giữa nhiều bảng khác nhau (cài đặt ở Giai đoạn 2 bằng `Trigger` hoặc `Stored Procedure` với Transaction).
+> - Bảng danh mục dưới đây liệt kê đầy đủ **55 ràng buộc toàn vẹn** hệ thống được phân định rõ theo từng phân hệ nghiệp vụ.
+
+*Bảng tổng hợp danh mục 55 ràng buộc toàn vẹn hệ thống FitLife Hub:*
 
 | Mã RB | Tên ràng buộc toàn vẹn | Bảng dữ liệu tác động | Loại ràng buộc | Phân hệ |
 | :---: | :--- | :--- | :---: | :--- |
-| `RB-DOM-01` | [Tên ràng buộc miền giá trị] | [Tên bảng] | Miền giá trị | Hội viên & Dịch vụ |
-| `RB-ATT-01` | [Tên ràng buộc liên thuộc tính] | [Tên bảng] | Liên thuộc tính | PT & Lịch tập |
-| `RB-TUP-01` | [Tên ràng buộc liên bộ] | [Tên bảng] | Liên bộ | Hóa đơn & Bán lẻ |
-| `RB-REL-01` | [Tên ràng buộc liên quan hệ] | [Bảng 1], [Bảng 2] | Liên quan hệ | Chi nhánh & Nhân sự |
-| ... | ... | ... | ... | ... |
+| `RB-DOM-01` | Độ tuổi đăng ký hội viên từ 16 tuổi trở lên | `HOI_VIEN` | Miền giá trị | Hội viên & Dịch vụ |
+| `RB-DOM-02` | Giới tính hội viên hợp lệ ('Nam', 'Nu', 'Khac') | `HOI_VIEN` | Miền giá trị | Hội viên & Dịch vụ |
+| `RB-DOM-03` | Trạng thái thẻ hội viên hợp lệ ('ChuaKichHoat', 'DangHoatDong', 'Khoa', 'HetHan') | `THE_HOI_VIEN` | Miền giá trị | Hội viên & Dịch vụ |
+| `RB-DOM-04` | Đơn giá gói dịch vụ và giá bán sản phẩm phải lớn hơn 0 | `GOI_DICH_VU`, `SAN_PHAM` | Miền giá trị | Hội viên & Dịch vụ, Hóa đơn & Bán lẻ |
+| `RB-DOM-05` | Thời hạn (tháng) và số buổi PT của gói không âm ($\ge 0$) | `GOI_DICH_VU` | Miền giá trị | Hội viên & Dịch vụ |
+| `RB-DOM-06` | Thang điểm đánh giá chất lượng HLV là số nguyên từ 1 đến 5 sao | `DANH_GIA_PT` | Miền giá trị | PT & Lịch tập |
+| `RB-DOM-07` | Phương thức thanh toán hóa đơn hợp lệ ('TienMat', 'The', 'VNPay') | `HOA_DON` | Miền giá trị | Hóa đơn & Bán lẻ |
+| `RB-DOM-08` | Kênh bán hóa đơn hợp lệ ('TaiQuay', 'Online') | `HOA_DON` | Miền giá trị | Hóa đơn & Bán lẻ |
+| `RB-DOM-09` | Số lượng tồn kho sản phẩm không âm ($\ge 0$) | `TON_KHO` | Miền giá trị | Hóa đơn & Bán lẻ |
+| `RB-DOM-10` | Số lượng mua sản phẩm và xuất/nhập kho phải lớn hơn 0 | `CHI_TIET_HOA_DON`, `CHI_TIET_PHIEU_KHO` | Miền giá trị | Hóa đơn & Bán lẻ |
+| `RB-DOM-11` | Loại phiếu kho hợp lệ ('Nhap', 'DieuChinh') | `PHIEU_KHO` | Miền giá trị | Hóa đơn & Bán lẻ |
+| `RB-DOM-12` | Trạng thái vận hành của thiết bị ('DangHoatDong', 'BaoTri', 'Hong') | `THIET_BI` | Miền giá trị | Chi nhánh & Nhân sự |
+| `RB-DOM-13` | Sức chứa tối đa của chi nhánh phải lớn hơn 0 | `CHI_NHANH` | Miền giá trị | Chi nhánh & Nhân sự |
+| `RB-DOM-14` | Lương cơ bản của nhân sự phải lớn hơn 0 | `NHAN_SU` | Miền giá trị | Chi nhánh & Nhân sự |
+| `RB-DOM-15` | Các chỉ số sinh trắc học InBody (Chiều cao, Cân nặng, PBF, SMM, BMI) phải dương | `CHI_SO_THE_HINH` | Miền giá trị | PT & Lịch tập |
+| `RB-DOM-16` | Trạng thái lịch hẹn PT và Spa hợp lệ ('DaDat', 'DaHoanThanh', 'DaHuy') | `LICH_HEN_PT`, `LICH_HEN_SPA` | Miền giá trị | PT & Lịch tập, Hội viên & Dịch vụ |
+| `RB-DOM-17` | Trạng thái đăng ký gói hợp lệ ('DangHoatDong', 'HetHan', 'DaHuy') | `DANG_KY_GOI` | Miền giá trị | Hội viên & Dịch vụ |
+| `RB-ATT-01` | Ngày hết hạn gói tập phải sau hoặc bằng ngày bắt đầu hiệu lực | `DANG_KY_GOI` | Liên thuộc tính | Hội viên & Dịch vụ |
+| `RB-ATT-02` | Số tiền giảm giá không âm và không vượt quá tổng tiền hóa đơn | `HOA_DON` | Liên thuộc tính | Hóa đơn & Bán lẻ |
+| `RB-ATT-03` | Thành tiền hóa đơn phải bằng Tổng tiền trừ đi Giảm giá | `HOA_DON` | Liên thuộc tính | Hóa đơn & Bán lẻ |
+| `RB-ATT-04` | Giờ mở cửa cơ sở phải diễn ra trước giờ đóng cửa chi nhánh | `CHI_NHANH` | Liên thuộc tính | Chi nhánh & Nhân sự |
+| `RB-ATT-05` | Giờ bắt đầu ca tập phải diễn ra trước giờ kết thúc ca tập | `CA_DAY` | Liên thuộc tính | PT & Lịch tập |
+| `RB-ATT-06` | Thời gian kết thúc điều chuyển nhân sự phải sau hoặc bằng ngày bắt đầu | `LICH_SU_DIEU_CHUYEN` | Liên thuộc tính | Chi nhánh & Nhân sự |
+| `RB-ATT-07` | Thời gian hết hiệu lực của chính sách hoa hồng phải sau ngày có hiệu lực | `CHINH_SACH_HOA_HONG` | Liên thuộc tính | Chi nhánh & Nhân sự |
+| `RB-ATT-08` | Dòng chi tiết hóa đơn phân định rõ hoặc bán gói dịch vụ, hoặc bán lẻ sản phẩm | `CHI_TIET_HOA_DON` | Liên thuộc tính | Hóa đơn & Bán lẻ |
+| `RB-ATT-09` | Phiếu kho loại Điều chỉnh bắt buộc phải ghi nhận lý do điều chỉnh | `PHIEU_KHO` | Liên thuộc tính | Hóa đơn & Bán lẻ |
+| `RB-ATT-10` | Hạn hủy lịch hẹn PT tối thiểu trước giờ bắt đầu ca tập 2 giờ | `LICH_HEN_PT` | Liên thuộc tính | PT & Lịch tập |
+| `RB-ATT-11` | Hạn hủy lịch hẹn Spa tối thiểu trước giờ bắt đầu ca dịch vụ 2 giờ | `LICH_HEN_SPA` | Liên thuộc tính | Hội viên & Dịch vụ |
+| `RB-ATT-12` | Ngưỡng chi tiêu trần của hạng hội viên phải lớn hơn ngưỡng sàn | `HANG_HOI_VIEN` | Liên thuộc tính | Hóa đơn & Bán lẻ |
+| `RB-ATT-13` | Hóa đơn trực tuyến không có nhân viên lập, hóa đơn tại quầy bắt buộc có nhân viên | `HOA_DON` | Liên thuộc tính | Hóa đơn & Bán lẻ |
+| `RB-TUP-01` | Chống Overbooking lịch PT (Mỗi HLV trong cùng 1 ngày và ca chỉ nhận tối đa 1 lịch chưa hủy) | `LICH_HEN_PT` | Liên bộ | PT & Lịch tập |
+| `RB-TUP-02` | Chống Overbooking lịch Spa (Mỗi KTV trong cùng 1 ngày và ca chỉ nhận tối đa 1 lịch chưa hủy) | `LICH_HEN_SPA` | Liên bộ | Hội viên & Dịch vụ |
+| `RB-TUP-03` | Duy nhất một cơ sở công tác hiện tại cho mỗi nhân sự (NgayKetThuc IS NULL) | `LICH_SU_DIEU_CHUYEN` | Liên bộ | Chi nhánh & Nhân sự |
+| `RB-TUP-04` | Không chồng lấn thời gian điều chuyển công tác của cùng một nhân viên | `LICH_SU_DIEU_CHUYEN` | Liên bộ | Chi nhánh & Nhân sự |
+| `RB-TUP-05` | Mỗi hội viên tại một thời điểm chỉ có tối đa một thẻ ở trạng thái hoạt động | `THE_HOI_VIEN` | Liên bộ | Hội viên & Dịch vụ |
+| `RB-TUP-06` | Mỗi buổi tập đã hoàn thành chỉ được gửi đánh giá chất lượng HLV tối đa một lần | `DANH_GIA_PT` | Liên bộ | PT & Lịch tập |
+| `RB-TUP-07` | Chính sách hoa hồng không chồng lấn thời gian hiệu lực theo chi nhánh và loại gói | `CHINH_SACH_HOA_HONG` | Liên bộ | Chi nhánh & Nhân sự |
+| `RB-TUP-08` | Mỗi sản phẩm chỉ xuất hiện tối đa một dòng trong cùng một phiếu kho | `CHI_TIET_PHIEU_KHO` | Liên bộ | Hóa đơn & Bán lẻ |
+| `RB-TUP-09` | Mỗi cặp (Chi nhánh, Sản phẩm) chỉ tồn tại tối đa một dòng quản lý tồn kho | `TON_KHO` | Liên bộ | Hóa đơn & Bán lẻ |
+| `RB-TUP-10` | Chống spam lịch (Một hội viên trong cùng 1 ngày và ca chỉ nhận tối đa 1 lịch PT chưa hủy) | `LICH_HEN_PT` | Liên bộ | PT & Lịch tập |
+| `RB-TUP-11` | Khung giờ các ca tập trong ngày không được chồng lấn nhau | `CA_DAY` | Liên bộ | PT & Lịch tập |
+| `RB-REL-01` | Điều kiện xác thực mở cổng Check-in tự động (Thẻ hoạt động và gói còn hạn/buổi) | `LICH_SU_CHECKIN`, `THE_HOI_VIEN`, `DANG_KY_GOI` | Liên quan hệ | Hội viên & Dịch vụ |
+| `RB-REL-02` | Điều kiện đặt lịch hẹn PT 1-1 (Gói PT còn hạn và số buổi còn lại khả dụng) | `LICH_HEN_PT`, `DANG_KY_GOI` | Liên quan hệ | PT & Lịch tập |
+| `RB-REL-03` | HLV chỉ được nhận lịch dạy tại chi nhánh mà mình đang công tác vào ngày tập | `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | PT & Lịch tập, Chi nhánh & Nhân sự |
+| `RB-REL-04` | KTV Spa chỉ được nhận lịch hẹn tại chi nhánh mà mình đang công tác vào ngày hẹn | `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hội viên & Dịch vụ, Chi nhánh & Nhân sự |
+| `RB-REL-05` | Liên kết hóa đơn vé Spa lẻ (Thanh toán trước và chống tái sử dụng vé đang mở) | `LICH_HEN_SPA`, `HOA_DON`, `CHI_TIET_HOA_DON` | Liên quan hệ | Hội viên & Dịch vụ, Hóa đơn & Bán lẻ |
+| `RB-REL-06` | Kiểm soát Tồn kho khi lập hóa đơn bán lẻ sản phẩm (Số lượng bán $\le$ Tồn kho) | `CHI_TIET_HOA_DON`, `HOA_DON`, `TON_KHO` | Liên quan hệ | Hóa đơn & Bán lẻ |
+| `RB-REL-07` | Điều kiện điểm tích lũy khi đổi quà Voucher Loyalty (DiemHienTai >= DiemCanDoi) | `DOI_VOUCHER`, `TAI_KHOAN_LOYALTY`, `UU_DAI_VOUCHER` | Liên quan hệ | Hóa đơn & Bán lẻ |
+| `RB-REL-08` | Điều kiện áp dụng Voucher trên hóa đơn (Đúng chủ sở hữu, còn hạn, chưa dùng) | `HOA_DON`, `DOI_VOUCHER`, `UU_DAI_VOUCHER` | Liên quan hệ | Hóa đơn & Bán lẻ |
+| `RB-REL-09` | Điều kiện ghi nhận InBody và Đánh giá sao (Chỉ áp dụng cho ca tập đã hoàn thành) | `CHI_SO_THE_HINH`, `DANH_GIA_PT`, `CHI_TIET_BUOI_TAP` | Liên quan hệ | PT & Lịch tập |
+| `RB-REL-10` | Trừ số buổi PT khả dụng khi ca tập được xác nhận hoàn thành | `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `DANG_KY_GOI` | Liên quan hệ | PT & Lịch tập, Hội viên & Dịch vụ |
+| `RB-REL-11` | Phân loại hóa đơn (Hóa đơn mua Gói hoặc Spa bắt buộc phải có thông tin Hội viên) | `HOA_DON`, `CHI_TIET_HOA_DON` | Liên quan hệ | Hóa đơn & Bán lẻ, Hội viên & Dịch vụ |
+| `RB-REL-12` | Nhân viên lập hóa đơn tại quầy phải đang công tác tại chi nhánh phát sinh hóa đơn | `HOA_DON`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hóa đơn & Bán lẻ, Chi nhánh & Nhân sự |
+| `RB-REL-13` | Nhân viên lập phiếu kho phải đang công tác tại chi nhánh quản lý kho tương ứng | `PHIEU_KHO`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hóa đơn & Bán lẻ, Chi nhánh & Nhân sự |
+| `RB-REL-14` | Tính hoa hồng PT theo chính sách có hiệu lực tại cơ sở dạy vào ngày diễn ra ca tập | `HOA_HONG_BUOI_TAP`, `LICH_HEN_PT`, `CHINH_SACH_HOA_HONG` | Liên quan hệ | Chi nhánh & Nhân sự, PT & Lịch tập |
 
 ---
 
-#### 3.4.1. Đặc tả chi tiết các ràng buộc toàn vẹn trọng yếu (Chuẩn học thuật KHTN)
+#### 3.4.1. Đặc tả chi tiết 25 ràng buộc toàn vẹn trọng yếu (Chuẩn học thuật KHTN)
 
-> [!TIP]
-> **HƯỚNG DẪN ĐIỀN MỤC 3.4.1:**
-> - Mục này dành cho việc đặc tả hình thức các ràng buộc toàn vẹn phức tạp (thuộc nhóm **Liên bộ** hoặc **Liên quan hệ**). Các ràng buộc Miền giá trị (`CHECK`) hoặc Liên thuộc tính đơn giản không bắt buộc phải viết phần này.
-> - Mỗi thành viên phụ trách lựa chọn từ **3 đến 5 ràng buộc trọng yếu nhất** của phân hệ mình để trình bày chi tiết theo đúng cấu trúc chuẩn của Khoa HTTT - ĐH KHTN (tham chiếu báo cáo mẫu `N03.pdf` của TS. Nguyễn Trần Minh Thư & ThS. Hồ Thị Hoàng Vy):
->   1. **Nội dung:** Phát biểu quy tắc nghiệp vụ ngắn gọn, tường minh.
->   2. **Bối cảnh:** Danh sách các quan hệ (bảng dữ liệu) tham gia vào ràng buộc.
->   3. **Biểu thức vị từ logic:** Biểu diễn hình thức bằng công thức logic toán học ($\forall, \exists, \wedge, \vee, \longrightarrow$).
->   4. **Bảng tầm ảnh hưởng:** Đánh dấu dấu cộng ($+$), dấu trừ ($-$) chi tiết cho các thao tác Thêm, Xóa, Sửa từng thuộc tính.
->   5. **Hướng xử lý mức vật lý (SQL Server):** Nêu rõ cơ chế cài đặt (`Filtered Unique Index`, `Trigger AFTER INSERT, UPDATE`, hoặc `Stored Procedure` với Transaction).
-> - **Tài liệu tham khảo đối chiếu:** Xem toàn bộ 25 ràng buộc liên bộ và liên quan hệ đã được giải chi tiết trọn vẹn tại file [`docs/bao-cao/Tham_Khao.md`](Tham_Khao.md#341-đặc-tả-chi-tiết-25-ràng-buộc-toàn-vẹn-trọng-yếu-chuẩn-học-thuật-khtn).
+> [!NOTE]
+> **ĐẶC TẢ CHI TIẾT CÁC RÀNG BUỘC TOÀN VẸN THEO PHÂN HỆ:**
+> - Toàn bộ 25 ràng buộc thuộc 2 nhóm phức tạp (**11 Ràng buộc liên bộ** và **14 Ràng buộc liên quan hệ**) được đặc tả chi tiết dưới đây theo từng phân hệ phụ trách của 4 thành viên theo đúng chuẩn học thuật của Khoa HTTT - ĐH Khoa học Tự nhiên (tham chiếu từ báo cáo mẫu `N03.pdf` của TS. Nguyễn Trần Minh Thư & ThS. Hồ Thị Hoàng Vy).
+> - Mỗi ràng buộc bao gồm đầy đủ 5 thành phần: **Nội dung**, **Bối cảnh**, **Biểu thức vị từ logic toán học** ($\forall, \exists, \wedge, \vee, \longrightarrow$), **Bảng tầm ảnh hưởng** (Thêm, Xóa, Sửa từng thuộc tính), và **Hướng xử lý mức vật lý trên SQL Server** (`Filtered Unique Index`, `Trigger`, `Stored Procedure`).
 
 ##### 3.4.1.1. Phân hệ 1: Hội viên, Gói dịch vụ, Check-in & Spa (Huy)
-*(Gợi ý các ràng buộc trọng yếu: `RB-REL-01` Điều kiện check-in, `RB-TUP-05` Duy nhất thẻ hoạt động, `RB-TUP-02` Chống Overbooking Spa, `RB-REL-05` Liên kết vé Spa lẻ)*
+*(Phân hệ 1 đảm nhiệm 5 ràng buộc trọng yếu: `RB-REL-01`, `RB-TUP-05`, `RB-TUP-02`, `RB-REL-04`, `RB-REL-05`)*
 
-1. **Ràng buộc `[Mã RB]` — `[Tên ràng buộc]`:**
-   - **Nội dung:** [Mô tả quy tắc nghiệp vụ ngắn gọn, tường minh]
-   - **Bối cảnh:** `[Tên các bảng liên quan]`
-   - **Biểu thức vị từ logic:**
-     $$\forall \dots$$
-   - **Bảng tầm ảnh hưởng:**
-
-| Quan hệ | Thêm | Xóa | Sửa |
-| :--- | :---: | :---: | :--- |
-| `[Bảng 1]` | $+$ / $-$ | $+$ / $-$ | $+$ (`[Thuộc tính]`) / $-$ |
-
-   - **Hướng xử lý mức vật lý (SQL Server):** [Cài đặt bằng Filtered Unique Index / Trigger / Stored Procedure]
-
-2. **Ràng buộc `[Mã RB]` — `[Tên ràng buộc]`:**
-   - **Nội dung:** [Mô tả quy tắc nghiệp vụ ngắn gọn, tường minh]
-   - **Bối cảnh:** `[Tên các bảng liên quan]`
-   - **Biểu thức vị từ logic:**
-     $$\forall \dots$$
-   - **Bảng tầm ảnh hưởng:**
+###### 1. Ràng buộc điều kiện xác thực mở cổng Check-in tự động (`RB-REL-01`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Hội viên chỉ được mở cổng check-in qua thiết bị quét mã khi thẻ ở trạng thái `DangHoatDong` VÀ hội viên sở hữu ít nhất một gói Trọn gói còn hạn sử dụng HOẶC gói PT tại chi nhánh đó còn số buổi khả dụng $> 0$.
+- **Bối cảnh:** `LICH_SU_CHECKIN`, `THE_HOI_VIEN`, `DANG_KY_GOI`
+- **Biểu thức vị từ logic:**
+  $$\forall ci \in \text{LICH\_SU\_CHECKIN}, \exists thv \in \text{THE\_HOI\_VIEN} \Big( thv.\text{MaThe} = ci.\text{MaThe} \;\wedge\; thv.\text{TrangThai} = \text{'DangHoatDong'} \;\wedge\; \exists dk \in \text{DANG\_KY\_GOI} (dk.\text{MaHV} = thv.\text{MaHV} \;\wedge\; dk.\text{NgayHetHan} \ge \text{CAST}(ci.\text{ThoiGianVao AS DATE}) \;\wedge\; (dk.\text{LoaiGoi} = \text{'TronGoi'} \;\vee\; (dk.\text{LoaiGoi} = \text{'PT'} \;\wedge\; dk.\text{SoBuoiConLai} > 0 \;\wedge\; dk.\text{MaCN} = ci.\text{MaCN}))) \Big)$$
+- **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `[Bảng 1]` | $+$ / $-$ | $+$ / $-$ | $+$ (`[Thuộc tính]`) / $-$ |
+| `LICH_SU_CHECKIN` | $+$ | $-$ | $-$ |
+| `THE_HOI_VIEN` | $-$ | $-$ | $+$ (`TrangThai`) |
+| `DANG_KY_GOI` | $-$ | $+$ | $+$ (`NgayHetHan`, `SoBuoiConLai`, `TrangThai`) |
 
-   - **Hướng xử lý mức vật lý (SQL Server):** [Cài đặt bằng Filtered Unique Index / Trigger / Stored Procedure]
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Cài đặt trong Stored Procedure kiểm tra phân luồng cổng tự động `sp_KiemTraCheckIn` (tối ưu hóa dưới 50ms) kết hợp kiểm tra khóa ngoại logic.
+
+---
+
+###### 2. Ràng buộc duy nhất một thẻ hoạt động cho mỗi hội viên (`RB-TUP-05`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Tại một thời điểm, mỗi hội viên chỉ có tối đa một thẻ ở trạng thái `DangHoatDong`.
+- **Bối cảnh:** `THE_HOI_VIEN`
+- **Biểu thức vị từ logic:**
+  $$\forall thv_1, thv_2 \in \text{THE\_HOI\_VIEN} \Big( (thv_1.\text{MaHV} = thv_2.\text{MaHV} \;\wedge\; thv_1.\text{TrangThai} = \text{'DangHoatDong'} \;\wedge\; thv_2.\text{TrangThai} = \text{'DangHoatDong'}) \longrightarrow thv_1.\text{MaThe} = thv_2.\text{MaThe} \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `THE_HOI_VIEN` | $+$ | $-$ | $+$ (`MaHV`, `TrangThai`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  ```sql
+  CREATE UNIQUE NONCLUSTERED INDEX UQ_Member_ActiveCard 
+  ON THE_HOI_VIEN (MaHV) 
+  WHERE TrangThai = 'DangHoatDong';
+  ```
+
+---
+
+###### 3. Ràng buộc chống Overbooking lịch hẹn Spa (`RB-TUP-02`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Đối với mỗi Kỹ thuật viên Spa, tại cùng một ngày hẹn và một ca làm việc chỉ tồn tại tối đa một lịch hẹn chưa hủy (`TrangThai <> 'DaHuy'`).
+- **Bối cảnh:** `LICH_HEN_SPA`
+- **Biểu thức vị từ logic:**
+  $$\forall sh_1, sh_2 \in \text{LICH\_HEN\_SPA} \Big( (sh_1.\text{MaKTV} = sh_2.\text{MaKTV} \;\wedge\; sh_1.\text{NgayHen} = sh_2.\text{NgayHen} \;\wedge\; sh_1.\text{MaCa} = sh_2.\text{MaCa} \;\wedge\; sh_1.\text{TrangThai} \neq \text{'DaHuy'} \;\wedge\; sh_2.\text{TrangThai} \neq \text{'DaHuy'}) \longrightarrow sh_1.\text{MaLichSpa} = sh_2.\text{MaLichSpa} \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `LICH_HEN_SPA` | $+$ | $-$ | $+$ (`MaKTV`, `NgayHen`, `MaCa`, `TrangThai`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Sử dụng chỉ mục lọc duy nhất (`Filtered Unique Index`):
+  ```sql
+  CREATE UNIQUE NONCLUSTERED INDEX UQ_SPA_NoOverbooking 
+  ON LICH_HEN_SPA (MaKTV, NgayHen, MaCa) 
+  WHERE TrangThai <> 'DaHuy';
+  ```
+
+---
+
+###### 4. Ràng buộc KTV Spa phải đang công tác tại chi nhánh vào ngày hẹn (`RB-REL-04`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Kỹ thuật viên Spa chỉ được tiếp nhận lịch hẹn Spa tại chi nhánh mà mình đang công tác hợp lệ vào đúng ngày hẹn dịch vụ.
+- **Bối cảnh:** `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN`
+- **Biểu thức vị từ logic:**
+  $$\forall sh \in \text{LICH\_HEN\_SPA} \Big( \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN} \big( dc.\text{MaNV} = sh.\text{MaKTV} \;\wedge\; dc.\text{MaCN} = sh.\text{MaCN} \;\wedge\; dc.\text{NgayBatDau} \le sh.\text{NgayHen} \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge sh.\text{NgayHen}) \big) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `LICH_HEN_SPA` | $+$ | $-$ | $+$ (`MaKTV`, `MaCN`, `NgayHen`) |
+| `LICH_SU_DIEU_CHUYEN` | $-$ | $+$ | $+$ (`MaNV`, `MaCN`, `NgayBatDau`, `NgayKetThuc`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Trigger `trg_Check_KTV_ChiNhanh` trên `LICH_HEN_SPA`.
+
+---
+
+###### 5. Ràng buộc liên kết hóa đơn vé Spa lẻ - Thanh toán trước và Chống dùng lại (`RB-REL-05`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Mỗi lịch hẹn Spa bắt buộc phải liên kết với một hóa đơn hợp lệ có dòng mua vé Spa lẻ đã thanh toán thuộc chính hội viên đó; tại một thời điểm mỗi hóa đơn vé Spa lẻ chỉ được dùng cho tối đa 1 lịch hẹn chưa hủy.
+- **Bối cảnh:** `LICH_HEN_SPA`, `HOA_DON`, `CHI_TIET_HOA_DON`, `GOI_DICH_VU`
+- **Biểu thức vị từ logic:**
+  $$\forall sh \in \text{LICH\_HEN\_SPA} \Big( \exists hd \in \text{HOA\_DON}, \exists ct \in \text{CHI\_TIET\_HOA\_DON}, \exists gdv \in \text{GOI\_DICH\_VU} \big( hd.\text{MaHD} = sh.\text{MaHD} \;\wedge\; hd.\text{MaHV} = sh.\text{MaHV} \;\wedge\; ct.\text{MaHD} = hd.\text{MaHD} \;\wedge\; ct.\text{MaGoi} = gdv.\text{MaGoi} \;\wedge\; gdv.\text{LoaiGoi} = \text{'Spa'} \big) \;\wedge\; \forall sh_2 \in \text{LICH\_HEN\_SPA} \big( (sh_2.\text{MaHD} = sh.\text{MaHD} \;\wedge\; sh_2.\text{TrangThai} \neq \text{'DaHuy'} \;\wedge\; sh.\text{TrangThai} \neq \text{'DaHuy'}) \longrightarrow sh_2.\text{MaLichSpa} = sh.\text{MaLichSpa} \big) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `LICH_HEN_SPA` | $+$ | $-$ | $+$ (`MaHD`, `MaHV`, `TrangThai`) |
+| `HOA_DON` | $-$ | $+$ | $+$ (`MaHD`, `MaHV`) |
+| `CHI_TIET_HOA_DON` | $-$ | $+$ | $+$ (`MaHD`, `MaGoi`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Cài đặt trong Trigger `trg_Check_HoaDon_Spa` kết hợp Stored Procedure `sp_DatLichHenSpa`.
+
 
 ---
 
 ##### 3.4.1.2. Phân hệ 2: Huấn luyện viên PT, Lịch tập & InBody (Vỹ)
-*(Gợi ý các ràng buộc trọng yếu: `RB-TUP-01` Chống Overbooking PT, `RB-REL-02` Điều kiện đặt lịch PT, `RB-REL-10` Trừ số buổi hoàn thành, `RB-REL-09` Ghi nhận InBody & Đánh giá)*
+*(Phân hệ 2 đảm nhiệm 7 ràng buộc trọng yếu: `RB-TUP-01`, `RB-REL-02`, `RB-REL-10`, `RB-REL-09`, `RB-TUP-06`, `RB-TUP-10`, `RB-TUP-11`)*
 
-1. **Ràng buộc `[Mã RB]` — `[Tên ràng buộc]`:**
-   - **Nội dung:** [Mô tả quy tắc nghiệp vụ ngắn gọn, tường minh]
-   - **Bối cảnh:** `[Tên các bảng liên quan]`
-   - **Biểu thức vị từ logic:**
-     $$\forall \dots$$
-   - **Bảng tầm ảnh hưởng:**
-
-| Quan hệ | Thêm | Xóa | Sửa |
-| :--- | :---: | :---: | :--- |
-| `[Bảng 1]` | $+$ / $-$ | $+$ / $-$ | $+$ (`[Thuộc tính]`) / $-$ |
-
-   - **Hướng xử lý mức vật lý (SQL Server):** [Cài đặt bằng Filtered Unique Index / Trigger / Stored Procedure]
-
-2. **Ràng buộc `[Mã RB]` — `[Tên ràng buộc]`:**
-   - **Nội dung:** [Mô tả quy tắc nghiệp vụ ngắn gọn, tường minh]
-   - **Bối cảnh:** `[Tên các bảng liên quan]`
-   - **Biểu thức vị từ logic:**
-     $$\forall \dots$$
-   - **Bảng tầm ảnh hưởng:**
+###### 1. Ràng buộc chống Overbooking lịch tập PT (`RB-TUP-01`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Đối với mỗi Huấn luyện viên, tại cùng một ngày tập và một ca tập chỉ tồn tại tối đa một lịch hẹn chưa hủy (lịch hẹn ở trạng thái `DaDat` hoặc `DaHoanThanh`).
+- **Bối cảnh:** `LICH_HEN_PT`
+- **Biểu thức vị từ logic:**
+  $$\forall lh_1, lh_2 \in \text{LICH\_HEN\_PT} \Big( (lh_1.\text{MaHLV} = lh_2.\text{MaHLV} \;\wedge\; lh_1.\text{NgayTap} = lh_2.\text{NgayTap} \;\wedge\; lh_1.\text{MaCa} = lh_2.\text{MaCa} \;\wedge\; lh_1.\text{TrangThai} \neq \text{'DaHuy'} \;\wedge\; lh_2.\text{TrangThai} \neq \text{'DaHuy'}) \longrightarrow lh_1.\text{MaLich} = lh_2.\text{MaLich} \Big)$$
+- **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `[Bảng 1]` | $+$ / $-$ | $+$ / $-$ | $+$ (`[Thuộc tính]`) / $-$ |
+| `LICH_HEN_PT` | $+$ | $-$ | $+$ (`MaHLV`, `NgayTap`, `MaCa`, `TrangThai`) |
 
-   - **Hướng xử lý mức vật lý (SQL Server):** [Cài đặt bằng Filtered Unique Index / Trigger / Stored Procedure]
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Sử dụng chỉ mục lọc duy nhất (`Filtered Unique Index`):
+  ```sql
+  CREATE UNIQUE NONCLUSTERED INDEX UQ_PT_NoOverbooking 
+  ON LICH_HEN_PT (MaHLV, NgayTap, MaCa) 
+  WHERE TrangThai <> 'DaHuy';
+  ```
+
+---
+
+###### 2. Ràng buộc điều kiện đặt lịch hẹn PT 1-1 (`RB-REL-02`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Hội viên chỉ được đặt lịch khi có gói PT tương ứng còn hiệu lực và số buổi PT còn lại lớn hơn số lịch hẹn của chính gói đó đang ở trạng thái `DaDat`.
+- **Bối cảnh:** `LICH_HEN_PT`, `DANG_KY_GOI`
+- **Biểu thức vị từ logic:**
+  $$\forall lh \in \text{LICH\_HEN\_PT} \Big( lh.\text{TrangThai} = \text{'DaDat'} \longrightarrow \exists dk \in \text{DANG\_KY\_GOI} \big( dk.\text{MaDK} = lh.\text{MaDK} \;\wedge\; dk.\text{NgayHetHan} \ge lh.\text{NgayTap} \;\wedge\; dk.\text{SoBuoiConLai} \ge \text{COUNT}(\{lh' \in \text{LICH\_HEN\_PT} \mid lh'.\text{MaDK} = dk.\text{MaDK} \;\wedge\; lh'.\text{TrangThai} = \text{'DaDat'}\}) \big) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `LICH_HEN_PT` | $+$ | $-$ | $+$ (`MaDK`, `NgayTap`, `TrangThai`) |
+| `DANG_KY_GOI` | $-$ | $+$ | $+$ (`NgayHetHan`, `SoBuoiConLai`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Xử lý kiểm tra số buổi khả dụng trong Stored Procedure `sp_DatLichHenPT` sử dụng mức cô lập giao dịch và khóa dòng `WITH (UPDLOCK, HOLDLOCK)`.
+
+---
+
+###### 3. Ràng buộc giảm trừ số buổi PT khi hoàn thành ca tập (`RB-REL-10`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Khi một buổi tập PT được xác nhận hoàn thành (chuyển trạng thái lịch hẹn sang `DaHoanThanh` và tạo chi tiết buổi tập), số buổi còn lại trong gói dịch vụ tương ứng (`DANG_KY_GOI.SoBuoiConLai`) tự động giảm đi 1 và không được phép âm.
+- **Bối cảnh:** `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `DANG_KY_GOI`
+- **Biểu thức vị từ logic:**
+  $$\forall ct \in \text{CHI\_TIET\_BUOI\_TAP}, \exists lh \in \text{LICH\_HEN\_PT}, \exists dk \in \text{DANG\_KY\_GOI} \Big( lh.\text{MaLich} = ct.\text{MaLich} \;\wedge\; lh.\text{TrangThai} = \text{'DaHoanThanh'} \;\wedge\; dk.\text{MaDK} = lh.\text{MaDK} \;\wedge\; dk.\text{SoBuoiConLai} \ge 0 \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `CHI_TIET_BUOI_TAP` | $+$ | $-$ | $-$ |
+| `LICH_HEN_PT` | $-$ | $-$ | $+$ (`TrangThai`) |
+| `DANG_KY_GOI` | $-$ | $-$ | $+$ (`SoBuoiConLai`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Cài đặt qua Trigger `AFTER INSERT` trên `CHI_TIET_BUOI_TAP` tự động cập nhật giảm `SoBuoiConLai` của bảng `DANG_KY_GOI`, hoặc xử lý trong thủ tục nghiệp vụ `sp_XacNhanHoanThanhBuoiTap` có Transaction bảo đảm tính toàn vẹn.
+
+---
+
+###### 4. Ràng buộc điều kiện ghi nhận InBody và Đánh giá sao PT (`RB-REL-09`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Chỉ những buổi tập PT có trạng thái `DaHoanThanh` (đã phát sinh bản ghi trong `CHI_TIET_BUOI_TAP`) mới được phép nhập kết quả đo InBody và gửi đánh giá chất lượng HLV.
+- **Bối cảnh:** `CHI_SO_THE_HINH`, `DANH_GIA_PT`, `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`
+- **Biểu thức vị từ logic:**
+  $$\forall ctbt \in \text{CHI\_TIET\_BUOI\_TAP}, \exists lh \in \text{LICH\_HEN\_PT} \big( lh.\text{MaLich} = ctbt.\text{MaLich} \;\wedge\; lh.\text{TrangThai} = \text{'DaHoanThanh'} \big) \;\wedge\; (\forall inb \in \text{CHI\_SO\_THE\_HINH} (inb.\text{MaBuoiTap} \neq \text{NULL} \rightarrow \exists ctbt' \in \text{CHI\_TIET\_BUOI\_TAP} (ctbt'.\text{MaBuoiTap} = inb.\text{MaBuoiTap}))) \;\wedge\; (\forall dg \in \text{DANH\_GIA\_PT} (\exists ctbt'' \in \text{CHI\_TIET\_BUOI\_TAP} (ctbt''.\text{MaBuoiTap} = dg.\text{MaBuoiTap})))$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `CHI_TIET_BUOI_TAP` | $+$ | $-$ | $-$ |
+| `CHI_SO_THE_HINH` | $+$ | $-$ | $+$ (`MaBuoiTap`) |
+| `DANH_GIA_PT` | $+$ | $-$ | $+$ (`MaBuoiTap`) |
+| `LICH_HEN_PT` | $-$ | $-$ | $+$ (`TrangThai`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Ràng buộc khóa ngoại `FOREIGN KEY (MaBuoiTap) REFERENCES CHI_TIET_BUOI_TAP(MaBuoiTap)`.
+
+---
+
+###### 5. Ràng buộc mỗi buổi tập hoàn thành chỉ đánh giá sao tối đa 1 lần (`RB-TUP-06`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Mỗi buổi tập đã hoàn thành (`MaBuoiTap`) chỉ được ghi nhận tối đa một bản ghi đánh giá chất lượng HLV từ hội viên.
+- **Bối cảnh:** `DANH_GIA_PT`
+- **Biểu thức vị từ logic:**
+  $$\forall dg_1, dg_2 \in \text{DANH\_GIA\_PT} \Big( dg_1.\text{MaBuoiTap} = dg_2.\text{MaBuoiTap} \longrightarrow dg_1.\text{MaDG} = dg_2.\text{MaDG} \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `DANH_GIA_PT` | $+$ | $-$ | $+$ (`MaBuoiTap`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  ```sql
+  CREATE UNIQUE NONCLUSTERED INDEX UQ_DanhGia_BuoiTap 
+  ON DANH_GIA_PT (MaBuoiTap);
+  ```
+
+---
+
+###### 6. Ràng buộc chống đặt trùng ca PT của hội viên (`RB-TUP-10`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Trong cùng một ngày và cùng một ca tập, một hội viên chỉ được có tối đa một lịch hẹn PT chưa hủy (chống việc một hội viên spam đặt cùng lúc nhiều HLV khác nhau trong cùng 1 khung giờ).
+- **Bối cảnh:** `LICH_HEN_PT`
+- **Biểu thức vị từ logic:**
+  $$\forall lh_1, lh_2 \in \text{LICH\_HEN\_PT} \Big( (lh_1.\text{MaHV} = lh_2.\text{MaHV} \;\wedge\; lh_1.\text{NgayTap} = lh_2.\text{NgayTap} \;\wedge\; lh_1.\text{MaCa} = lh_2.\text{MaCa} \;\wedge\; lh_1.\text{TrangThai} \neq \text{'DaHuy'} \;\wedge\; lh_2.\text{TrangThai} \neq \text{'DaHuy'}) \longrightarrow lh_1.\text{MaLich} = lh_2.\text{MaLich} \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `LICH_HEN_PT` | $+$ | $-$ | $+$ (`MaHV`, `NgayTap`, `MaCa`, `TrangThai`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  ```sql
+  CREATE UNIQUE NONCLUSTERED INDEX UQ_HV_NoOverbooking 
+  ON LICH_HEN_PT (MaHV, NgayTap, MaCa) 
+  WHERE TrangThai <> 'DaHuy';
+  ```
+
+---
+
+###### 7. Ràng buộc khung giờ các ca tập không chồng lấn (`RB-TUP-11`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Trong danh mục ca tập (`CA_DAY`), các khoảng thời gian $[\text{GioBatDau}, \text{GioKetThuc}]$ của các ca không được giao nhau.
+- **Bối cảnh:** `CA_DAY`
+- **Biểu thức vị từ logic:**
+  $$\forall c_1, c_2 \in \text{CA\_DAY} \Big( c_1.\text{MaCa} \neq c_2.\text{MaCa} \longrightarrow (c_1.\text{GioKetThuc} \le c_2.\text{GioBatDau} \;\vee\; c_2.\text{GioKetThuc} \le c_1.\text{GioBatDau}) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `CA_DAY` | $+$ | $-$ | $+$ (`GioBatDau`, `GioKetThuc`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Cài đặt Trigger kiểm tra `trg_CheckOverlap_CaDay` trên bảng `CA_DAY`.
+
 
 ---
 
 ##### 3.4.1.3. Phân hệ 3: Hóa đơn, Bán lẻ & Loyalty (Quyên)
-*(Gợi ý các ràng buộc trọng yếu: `RB-REL-06` Tồn kho bán lẻ, `RB-REL-07` Đổi voucher Loyalty, `RB-REL-08` Áp dụng voucher hóa đơn, `RB-REL-11` Phân loại hóa đơn)*
+*(Phân hệ 3 đảm nhiệm 7 ràng buộc trọng yếu: `RB-REL-06`, `RB-REL-07`, `RB-REL-08`, `RB-REL-11`, `RB-TUP-08`, `RB-TUP-09`, `RB-REL-13`)*
 
-1. **Ràng buộc `[Mã RB]` — `[Tên ràng buộc]`:**
-   - **Nội dung:** [Mô tả quy tắc nghiệp vụ ngắn gọn, tường minh]
-   - **Bối cảnh:** `[Tên các bảng liên quan]`
-   - **Biểu thức vị từ logic:**
-     $$\forall \dots$$
-   - **Bảng tầm ảnh hưởng:**
-
-| Quan hệ | Thêm | Xóa | Sửa |
-| :--- | :---: | :---: | :--- |
-| `[Bảng 1]` | $+$ / $-$ | $+$ / $-$ | $+$ (`[Thuộc tính]`) / $-$ |
-
-   - **Hướng xử lý mức vật lý (SQL Server):** [Cài đặt bằng Filtered Unique Index / Trigger / Stored Procedure]
-
-2. **Ràng buộc `[Mã RB]` — `[Tên ràng buộc]`:**
-   - **Nội dung:** [Mô tả quy tắc nghiệp vụ ngắn gọn, tường minh]
-   - **Bối cảnh:** `[Tên các bảng liên quan]`
-   - **Biểu thức vị từ logic:**
-     $$\forall \dots$$
-   - **Bảng tầm ảnh hưởng:**
+###### 1. Ràng buộc kiểm soát Tồn kho khả dụng khi lập hóa đơn bán lẻ (`RB-REL-06`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Khi lập hóa đơn có dòng bán sản phẩm tại một chi nhánh, số lượng sản phẩm bán ra không được vượt quá số lượng tồn kho thực tế của mặt hàng đó tại chi nhánh tương ứng.
+- **Bối cảnh:** `HOA_DON`, `CHI_TIET_HOA_DON`, `TON_KHO`
+- **Biểu thức vị từ logic:**
+  $$\forall ct \in \text{CHI\_TIET\_HOA\_DON} \Big( ct.\text{MaSP} \neq \text{NULL} \longrightarrow \exists hd \in \text{HOA\_DON}, \exists tk \in \text{TON\_KHO} \big( hd.\text{MaHD} = ct.\text{MaHD} \;\wedge\; tk.\text{MaCN} = hd.\text{MaCN} \;\wedge\; tk.\text{MaSP} = ct.\text{MaSP} \;\wedge\; ct.\text{SoLuong} \le tk.\text{SoLuongTon} \big) \Big)$$
+- **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `[Bảng 1]` | $+$ / $-$ | $+$ / $-$ | $+$ (`[Thuộc tính]`) / $-$ |
+| `CHI_TIET_HOA_DON` | $+$ | $-$ | $+$ (`SoLuong`, `MaSP`) |
+| `HOA_DON` | $-$ | $-$ | $+$ (`MaCN`) |
+| `TON_KHO` | $-$ | $+$ | $+$ (`SoLuongTon`) |
 
-   - **Hướng xử lý mức vật lý (SQL Server):** [Cài đặt bằng Filtered Unique Index / Trigger / Stored Procedure]
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Cài đặt trong Trigger `trg_Check_TruTonKho` trên `CHI_TIET_HOA_DON` hoặc thực hiện kiểm soát qua Transaction ACID trong Stored Procedure bán hàng tại quầy `sp_LapHoaDonBanLe`.
+
+---
+
+###### 2. Ràng buộc điều kiện điểm tích lũy khi đổi quà Voucher Loyalty (`RB-REL-07`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Tài khoản Loyalty của hội viên phải có số điểm hiện tại lớn hơn hoặc bằng số điểm yêu cầu đổi (`DiemCanDoi`) của Voucher ưu đãi.
+- **Bối cảnh:** `DOI_VOUCHER`, `TAI_KHOAN_LOYALTY`, `UU_DAI_VOUCHER`
+- **Biểu thức vị từ logic:**
+  $$\forall dv \in \text{DOI\_VOUCHER}, \exists tk \in \text{TAI\_KHOAN\_LOYALTY}, \exists ud \in \text{UU\_DAI\_VOUCHER} \Big( tk.\text{MaHV} = dv.\text{MaHV} \;\wedge\; ud.\text{MaUuDai} = dv.\text{MaUuDai} \longrightarrow tk.\text{DiemHienTai} \ge ud.\text{DiemCanDoi} \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `DOI_VOUCHER` | $+$ | $-$ | $-$ |
+| `TAI_KHOAN_LOYALTY` | $-$ | $-$ | $+$ (`DiemHienTai`) |
+| `UU_DAI_VOUCHER` | $-$ | $-$ | $+$ (`DiemCanDoi`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Xử lý kiểm tra và trừ điểm trong Transaction của Stored Procedure `sp_DoiVoucherLoyalty`.
+
+---
+
+###### 3. Ràng buộc áp dụng Voucher Loyalty trên hóa đơn (`RB-REL-08`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Voucher áp dụng trên hóa đơn phải thuộc về chính hội viên của hóa đơn đó, ngày lập hóa đơn phải nằm trong hạn sử dụng của voucher, và mỗi voucher chỉ được dùng tối đa một lần (không trùng lặp giữa các hóa đơn).
+- **Bối cảnh:** `HOA_DON`, `DOI_VOUCHER`
+- **Biểu thức vị từ logic:**
+  $$\forall hd \in \text{HOA\_DON} \Big( hd.\text{MaVoucher} \neq \text{NULL} \longrightarrow \exists dv \in \text{DOI\_VOUCHER} \big( dv.\text{MaVoucher} = hd.\text{MaVoucher} \;\wedge\; dv.\text{MaHV} = hd.\text{MaHV} \;\wedge\; \text{CAST}(hd.\text{NgayLap AS DATE}) \le dv.\text{HanSuDung} \;\wedge\; \forall hd_2 \in \text{HOA\_DON} (hd_2.\text{MaVoucher} = hd.\text{MaVoucher} \rightarrow hd_2.\text{MaHD} = hd.\text{MaHD}) \big) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `HOA_DON` | $+$ | $-$ | $+$ (`MaHV`, `MaVoucher`, `NgayLap`) |
+| `DOI_VOUCHER` | $-$ | $+$ | $+$ (`MaHV`, `HanSuDung`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Chống tái sử dụng voucher qua `Filtered Unique Index` trên `HOA_DON(MaVoucher) WHERE MaVoucher IS NOT NULL` kết hợp Trigger kiểm tra sở hữu hội viên và thời hạn voucher.
+
+---
+
+###### 4. Ràng buộc phân loại hóa đơn mua Gói / Spa bắt buộc có Mã hội viên (`RB-REL-11`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Nếu hóa đơn có ít nhất một dòng chi tiết là Gói dịch vụ hoặc Vé Spa (`MaGoi IS NOT NULL`) thì bắt buộc `HOA_DON.MaHV IS NOT NULL`; chỉ hóa đơn bán lẻ sản phẩm mới cho phép khách vãng lai (`MaHV IS NULL`).
+- **Bối cảnh:** `HOA_DON`, `CHI_TIET_HOA_DON`
+- **Biểu thức vị từ logic:**
+  $$\forall hd \in \text{HOA\_DON} \Big( \exists ct \in \text{CHI\_TIET\_HOA\_DON} (ct.\text{MaHD} = hd.\text{MaHD} \;\wedge\; ct.\text{MaGoi} \neq \text{NULL}) \longrightarrow hd.\text{MaHV} \neq \text{NULL} \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `HOA_DON` | $+$ | $-$ | $+$ (`MaHV`) |
+| `CHI_TIET_HOA_DON` | $+$ | $-$ | $+$ (`MaGoi`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Trigger `trg_Check_HoaDon_HoiVien` trên `CHI_TIET_HOA_DON` và `HOA_DON`.
+
+---
+
+###### 5. Ràng buộc không trùng sản phẩm trong cùng một phiếu kho (`RB-TUP-08`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Trong một phiếu kho, mỗi mặt hàng sản phẩm chỉ được xuất hiện tối đa một dòng chi tiết.
+- **Bối cảnh:** `CHI_TIET_PHIEU_KHO`
+- **Biểu thức vị từ logic:**
+  $$\forall ctk_1, ctk_2 \in \text{CHI\_TIET\_PHIEU\_KHO} \Big( (ctk_1.\text{MaPhieuKho} = ctk_2.\text{MaPhieuKho} \;\wedge\; ctk_1.\text{MaSP} = ctk_2.\text{MaSP}) \longrightarrow ctk_1 = ctk_2 \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `CHI_TIET_PHIEU_KHO` | $+$ | $-$ | $+$ (`MaPhieuKho`, `MaSP`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Khai báo Khóa chính phức hợp:
+  ```sql
+  ALTER TABLE CHI_TIET_PHIEU_KHO 
+  ADD CONSTRAINT PK_ChiTietPhieuKho PRIMARY KEY (MaPhieuKho, MaSP);
+  ```
+
+---
+
+###### 6. Ràng buộc duy nhất một dòng tồn kho cho mỗi cặp (Chi nhánh, Sản phẩm) (`RB-TUP-09`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Mỗi chi nhánh chỉ có tối đa một bản ghi quản lý số lượng tồn cho một sản phẩm xác định.
+- **Bối cảnh:** `TON_KHO`
+- **Biểu thức vị từ logic:**
+  $$\forall tk_1, tk_2 \in \text{TON\_KHO} \Big( (tk_1.\text{MaCN} = tk_2.\text{MaCN} \;\wedge\; tk_1.\text{MaSP} = tk_2.\text{MaSP}) \longrightarrow tk_1 = tk_2 \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `TON_KHO` | $+$ | $-$ | $+$ (`MaCN`, `MaSP`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Khai báo Khóa chính phức hợp:
+  ```sql
+  ALTER TABLE TON_KHO 
+  ADD CONSTRAINT PK_TonKho PRIMARY KEY (MaCN, MaSP);
+  ```
+
+---
+
+###### 7. Ràng buộc nhân viên lập phiếu kho phải thuộc chi nhánh (`RB-REL-13`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Nhân viên bán hàng lập phiếu kho (`PHIEU_KHO.MaNV`) phải đang làm việc tại chi nhánh của phiếu kho (`PHIEU_KHO.MaCN`) vào ngày lập.
+- **Bối cảnh:** `PHIEU_KHO`, `LICH_SU_DIEU_CHUYEN`
+- **Biểu thức vị từ logic:**
+  $$\forall pk \in \text{PHIEU\_KHO} \Big( \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN} \big( dc.\text{MaNV} = pk.\text{MaNV} \;\wedge\; dc.\text{MaCN} = pk.\text{MaCN} \;\wedge\; dc.\text{NgayBatDau} \le \text{CAST}(pk.\text{NgayLap AS DATE}) \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge \text{CAST}(pk.\text{NgayLap AS DATE})) \big) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `PHIEU_KHO` | $+$ | $-$ | $+$ (`MaNV`, `MaCN`, `NgayLap`) |
+| `LICH_SU_DIEU_CHUYEN` | $-$ | $+$ | $+$ (`MaNV`, `MaCN`, `NgayBatDau`, `NgayKetThuc`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Trigger `trg_Check_NhanVien_PhieuKho` trên `PHIEU_KHO`.
+
 
 ---
 
 ##### 3.4.1.4. Phân hệ 4: Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)
-*(Gợi ý các ràng buộc trọng yếu: `RB-TUP-03` & `RB-TUP-04` Điều chuyển nhân sự, `RB-REL-03` PT công tác chi nhánh, `RB-REL-12` Nhân viên lập hóa đơn tại quầy, `RB-REL-14` Hoa hồng theo chi nhánh dạy)*
+*(Phân hệ 4 đảm nhiệm 6 ràng buộc trọng yếu: `RB-TUP-03`, `RB-TUP-04`, `RB-REL-03`, `RB-REL-12`, `RB-REL-14`, `RB-TUP-07`)*
 
-1. **Ràng buộc `[Mã RB]` — `[Tên ràng buộc]`:**
-   - **Nội dung:** [Mô tả quy tắc nghiệp vụ ngắn gọn, tường minh]
-   - **Bối cảnh:** `[Tên các bảng liên quan]`
-   - **Biểu thức vị từ logic:**
-     $$\forall \dots$$
-   - **Bảng tầm ảnh hưởng:**
-
-| Quan hệ | Thêm | Xóa | Sửa |
-| :--- | :---: | :---: | :--- |
-| `[Bảng 1]` | $+$ / $-$ | $+$ / $-$ | $+$ (`[Thuộc tính]`) / $-$ |
-
-   - **Hướng xử lý mức vật lý (SQL Server):** [Cài đặt bằng Filtered Unique Index / Trigger / Stored Procedure]
-
-2. **Ràng buộc `[Mã RB]` — `[Tên ràng buộc]`:**
-   - **Nội dung:** [Mô tả quy tắc nghiệp vụ ngắn gọn, tường minh]
-   - **Bối cảnh:** `[Tên các bảng liên quan]`
-   - **Biểu thức vị từ logic:**
-     $$\forall \dots$$
-   - **Bảng tầm ảnh hưởng:**
+###### 1. Ràng buộc duy nhất một cơ sở công tác hiện tại cho mỗi nhân sự (`RB-TUP-03`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Tại mọi thời điểm, mỗi nhân sự chỉ có tối đa một bản ghi điều chuyển đang mở (`NgayKetThuc IS NULL`), đại diện cho chi nhánh công tác hiện tại.
+- **Bối cảnh:** `LICH_SU_DIEU_CHUYEN`
+- **Biểu thức vị từ logic:**
+  $$\forall dc_1, dc_2 \in \text{LICH\_SU\_DIEU\_CHUYEN} \Big( (dc_1.\text{MaNV} = dc_2.\text{MaNV} \;\wedge\; dc_1.\text{NgayKetThuc} \text{ IS NULL} \;\wedge\; dc_2.\text{NgayKetThuc} \text{ IS NULL}) \longrightarrow dc_1.\text{MaLSDC} = dc_2.\text{MaLSDC} \Big)$$
+- **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `[Bảng 1]` | $+$ / $-$ | $+$ / $-$ | $+$ (`[Thuộc tính]`) / $-$ |
+| `LICH_SU_DIEU_CHUYEN` | $+$ | $-$ | $+$ (`MaNV`, `NgayKetThuc`) |
 
-   - **Hướng xử lý mức vật lý (SQL Server):** [Cài đặt bằng Filtered Unique Index / Trigger / Stored Procedure]
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Sử dụng chỉ mục lọc duy nhất (`Filtered Unique Index`):
+  ```sql
+  CREATE UNIQUE NONCLUSTERED INDEX UQ_Staff_ActiveBranch 
+  ON LICH_SU_DIEU_CHUYEN (MaNV) 
+  WHERE NgayKetThuc IS NULL;
+  ```
+
+---
+
+###### 2. Ràng buộc không chồng lấn thời gian điều chuyển công tác (`RB-TUP-04`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Các khoảng thời gian công tác $[\text{NgayBatDau}, \text{NgayKetThuc}]$ của cùng một nhân viên tuyệt đối không được giao nhau.
+- **Bối cảnh:** `LICH_SU_DIEU_CHUYEN`
+- **Biểu thức vị từ logic:**
+  $$\forall dc_1, dc_2 \in \text{LICH\_SU\_DIEU\_CHUYEN} \Big( (dc_1.\text{MaNV} = dc_2.\text{MaNV} \;\wedge\; dc_1.\text{MaLSDC} \neq dc_2.\text{MaLSDC}) \longrightarrow (dc_1.\text{NgayKetThuc} < dc_2.\text{NgayBatDau} \;\vee\; dc_2.\text{NgayKetThuc} < dc_1.\text{NgayBatDau}) \Big)$$
+  *(Quy ước: nếu $\text{NgayKetThuc}$ mang giá trị $\text{NULL}$ thì xem như $+\infty$)*
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `LICH_SU_DIEU_CHUYEN` | $+$ | $-$ | $+$ (`MaNV`, `NgayBatDau`, `NgayKetThuc`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Cài đặt Trigger kiểm tra chống chồng lấn thời gian:
+  ```sql
+  CREATE TRIGGER trg_CheckOverlap_DieuChuyen
+  ON LICH_SU_DIEU_CHUYEN
+  AFTER INSERT, UPDATE
+  AS
+  BEGIN
+      SET NOCOUNT ON;
+      IF EXISTS (
+          SELECT 1 
+          FROM LICH_SU_DIEU_CHUYEN a
+          JOIN inserted i ON a.MaNV = i.MaNV AND a.MaLSDC <> i.MaLSDC
+          WHERE (i.NgayBatDau <= ISNULL(a.NgayKetThuc, '9999-12-31'))
+            AND (ISNULL(i.NgayKetThuc, '9999-12-31') >= a.NgayBatDau)
+      )
+      BEGIN
+          RAISERROR(N'Khoảng thời gian điều chuyển của nhân sự bị chồng lấn!', 16, 1);
+          ROLLBACK TRANSACTION;
+      END
+  END;
+  ```
+
+---
+
+###### 3. Ràng buộc HLV PT phải đang công tác tại chi nhánh vào ngày tập (`RB-REL-03`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Huấn luyện viên chỉ được tiếp nhận lịch hẹn PT tại chi nhánh mà mình đang công tác hợp lệ vào đúng ngày diễn ra ca tập.
+- **Bối cảnh:** `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`
+- **Biểu thức vị từ logic:**
+  $$\forall lh \in \text{LICH\_HEN\_PT} \Big( \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN} \big( dc.\text{MaNV} = lh.\text{MaHLV} \;\wedge\; dc.\text{MaCN} = lh.\text{MaCN} \;\wedge\; dc.\text{NgayBatDau} \le lh.\text{NgayTap} \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge lh.\text{NgayTap}) \big) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `LICH_HEN_PT` | $+$ | $-$ | $+$ (`MaHLV`, `MaCN`, `NgayTap`) |
+| `LICH_SU_DIEU_CHUYEN` | $-$ | $+$ | $+$ (`MaNV`, `MaCN`, `NgayBatDau`, `NgayKetThuc`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Trigger `trg_Check_PT_ChiNhanh` trên `LICH_HEN_PT` và `LICH_SU_DIEU_CHUYEN`.
+
+---
+
+###### 4. Ràng buộc nhân viên lập hóa đơn tại quầy phải thuộc chi nhánh (`RB-REL-12`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Nhân sự lập hóa đơn tại quầy (`HOA_DON.MaNV`) phải đang có bản ghi điều chuyển công tác hợp lệ tại chính chi nhánh phát sinh hóa đơn (`HOA_DON.MaCN`) vào thời điểm lập `NgayLap`.
+- **Bối cảnh:** `HOA_DON`, `LICH_SU_DIEU_CHUYEN`
+- **Biểu thức vị từ logic:**
+  $$\forall hd \in \text{HOA\_DON} \Big( (hd.\text{KenhBan} = \text{'TaiQuay'} \;\wedge\; hd.\text{MaNV} \neq \text{NULL}) \longrightarrow \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN} \big( dc.\text{MaNV} = hd.\text{MaNV} \;\wedge\; dc.\text{MaCN} = hd.\text{MaCN} \;\wedge\; dc.\text{NgayBatDau} \le \text{CAST}(hd.\text{NgayLap AS DATE}) \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge \text{CAST}(hd.\text{NgayLap AS DATE})) \big) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `HOA_DON` | $+$ | $-$ | $+$ (`MaNV`, `MaCN`, `NgayLap`, `KenhBan`) |
+| `LICH_SU_DIEU_CHUYEN` | $-$ | $+$ | $+$ (`MaNV`, `MaCN`, `NgayBatDau`, `NgayKetThuc`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Trigger `trg_Check_NhanVien_LapHoaDon` trên `HOA_DON`.
+
+---
+
+###### 5. Ràng buộc tính hoa hồng PT theo chính sách tại cơ sở nơi buổi tập diễn ra (`RB-REL-14`)
+- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
+- **Nội dung:** Mức hoa hồng ghi nhận cho mỗi buổi tập của PT phải được áp dụng theo chính sách hoa hồng có hiệu lực tại chi nhánh nơi buổi tập diễn ra vào đúng ngày dạy `NgayTap` (không căn cứ vào chi nhánh quản lý nhân sự tại thời điểm chốt sổ cuối tháng).
+- **Bối cảnh:** `HOA_HONG_BUOI_TAP`, `LICH_HEN_PT`, `CHINH_SACH_HOA_HONG`
+- **Biểu thức vị từ logic:**
+  $$\forall hh \in \text{HOA\_HONG\_BUOI\_TAP}, \exists lh \in \text{LICH\_HEN\_PT}, \exists cs \in \text{CHINH\_SACH\_HOA\_HONG} \Big( lh.\text{MaLich} = hh.\text{MaLich} \;\wedge\; cs.\text{MaCN} = lh.\text{MaCN} \;\wedge\; cs.\text{NgayHieuLuc} \le lh.\text{NgayTap} \;\wedge\; (cs.\text{NgayHetHieuLuc} \text{ IS NULL} \;\vee\; cs.\text{NgayHetHieuLuc} \ge lh.\text{NgayTap}) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `HOA_HONG_BUOI_TAP` | $+$ | $-$ | $+$ (`MaLich`, `SoTienHoaHong`) |
+| `LICH_HEN_PT` | $-$ | $-$ | $+$ (`MaCN`, `NgayTap`) |
+| `CHINH_SACH_HOA_HONG` | $-$ | $+$ | $+$ (`MaCN`, `NgayHieuLuc`, `NgayHetHieuLuc`, `MucHoaHong`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Xử lý trong Stored Procedure tính toán hoa hồng `sp_TinhHoaHongBuoiTap`.
+
+---
+
+###### 6. Ràng buộc chính sách hoa hồng không chồng lấn hiệu lực (`RB-TUP-07`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Tại cùng một chi nhánh và với cùng một loại gói tập, các khoảng thời gian hiệu lực $[\text{NgayHieuLuc}, \text{NgayHetHieuLuc}]$ của chính sách hoa hồng không được phép giao nhau.
+- **Bối cảnh:** `CHINH_SACH_HOA_HONG`
+- **Biểu thức vị từ logic:**
+  $$\forall cs_1, cs_2 \in \text{CHINH\_SACH\_HOA\_HONG} \Big( (cs_1.\text{MaCN} = cs_2.\text{MaCN} \;\wedge\; cs_1.\text{LoaiGoi} = cs_2.\text{LoaiGoi} \;\wedge\; cs_1.\text{MaCS} \neq cs_2.\text{MaCS}) \longrightarrow (cs_1.\text{NgayHetHieuLuc} < cs_2.\text{NgayHieuLuc} \;\vee\; cs_2.\text{NgayHetHieuLuc} < cs_1.\text{NgayHieuLuc}) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `CHINH_SACH_HOA_HONG` | $+$ | $-$ | $+$ (`MaCN`, `LoaiGoi`, `NgayHieuLuc`, `NgayHetHieuLuc`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Cài đặt qua Trigger `trg_CheckOverlap_ChinhSachHoaHong` trên `CHINH_SACH_HOA_HONG`.
+
 
 ---
 
