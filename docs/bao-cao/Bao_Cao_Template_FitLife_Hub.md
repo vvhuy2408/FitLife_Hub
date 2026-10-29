@@ -869,8 +869,8 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 35. **Bảng `NHAN_SU`:**
    - **Khóa chính:** `MaNV`. Khóa ứng viên: `CCCD`.
    - **Tập phụ thuộc hàm:**
-     + $F_1: \text{MaNV} \rightarrow \text{HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu, LuongCoBan, NgayVaoLam}$
-     + $F_2: \text{CCCD} \rightarrow \text{MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, MaChucVu, LuongCoBan, NgayVaoLam}$
+     + $F_1: \text{MaNV} \rightarrow \text{HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
+     + $F_2: \text{CCCD} \rightarrow \text{MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
    - **Đánh giá dạng chuẩn:** Đạt BCNF. Tồn tại hai khóa ứng viên là `MaNV` và `CCCD`. Mọi vế trái của các phụ thuộc hàm đều là siêu khóa.
 
 36. **Bảng `LICH_SU_DIEU_CHUYEN`:**
