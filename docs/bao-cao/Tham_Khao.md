@@ -414,7 +414,7 @@ Mọi giao dịch mua gói hoặc sản phẩm đều lập hóa đơn thanh to�
 #### 2.3.1. Phân hệ Hội viên, Gói tập, Check-in & Spa (Huy)
 - **`HOI_VIEN`** (`MaHV` [PK], `HoTen`, `SDT` [UK], `Email` [UK], `CCCD` [UK], `GioiTinh`, `NgaySinh`, `NgayDangKy`, `MaHang` [FK], `TrangThai`)
 - **`THE_HOI_VIEN`** (`MaThe` [PK], `MaHV` [FK], `LoaiThe`, `MaCN_Goc` [FK], `NgayKichHoat`, `NgayHetHan`, `TrangThai`, `MaQR`)
-- **`DANG_KY_GOI`** (`MaDK` [PK], `MaHV` [FK], `MaGoi` [FK], `MaHD` [FK], `NgayDangKy`, `NgayBatDau`, `NgayKetThuc`, `SoBuoiTong`, `SoBuoiConLai` [DER], `TrangThai`)
+- **`DANG_KY_GOI`** (`MaDK` [PK], `MaHV` [FK], `MaGoi` [FK], `MaHD` [FK], `MaCN` [FK], `NgayDangKy`, `NgayBatDau`, `NgayHetHan`, `SoBuoiTong`, `SoBuoiConLai` [DER], `TrangThai`)
 - **`GOI_DICH_VU`** (`MaGoi` [PK], `TenGoi`, `LoaiGoi`, `ThoiHanThang`, `SoBuoiPT`, `GiaTien`, `TrangThai`)
 - **`LICH_SU_CHECKIN`** (`MaCheckIn` [PK], `MaHV` [FK], `MaCN` [FK], `MaThietBi` [FK], `GioVao`, `HopLe`)
 - **`LICH_HEN_SPA`** (`MaLichSpa` [PK], `MaHV` [FK], `MaKTV` [FK], `MaCN` [FK], `NgayHen`, `GioBatDau`, `GioKetThuc`, `TrangThai`)
@@ -475,7 +475,7 @@ Mọi giao dịch mua gói hoặc sản phẩm đều lập hóa đơn thanh to�
 ##### 2.5.1.1. Cấp Hội viên / Khách hàng (Huy)
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính (Toàn chuỗi) | Mô tả phân tích nghiệp vụ |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **KB01** | Check-in bằng mã QR tại cổng kiểm soát | `THE_HOI_VIEN` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (W) | Ghi nhanh / OLTP | **18.000 lượt/ngày** (~1.500/ngày/CN). Cao điểm 17h-20h: 3-5,4 lượt/giây | Quét QR tại cổng, kiểm tra hiệu lực gói tập và ghi nhận giờ vào; yêu cầu xác thực cực nhanh (< 50ms). |
+| **KB01** | Check-in bằng mã QR tại cổng kiểm soát | `THE_HOI_VIEN` (R), `THIET_BI` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (W) | Ghi nhanh / OLTP | **18.000 lượt/ngày** (~1.500/ngày/CN). Cao điểm 17h-20h: 3-5,4 lượt/giây | Quét QR tại cổng, kiểm tra hiệu lực gói tập và ghi nhận giờ vào; yêu cầu xác thực cực nhanh (< 50ms). |
 | **KB02** | Đặt lịch tập 1-1 với PT & Chống Overbooking | `LICH_HEN_PT` (R/W), `DANG_KY_GOI` (R), `NHAN_SU` (R) | Ghi đồng thời / Concurrency | **~1.540 lượt đặt/ngày**, tập trung cao điểm buổi tối | Kiểm tra HLV còn trống ca và hội viên còn buổi; kích hoạt cơ chế khóa để ngăn 2 người đặt trùng lịch. |
 | **KB07** | Tra cứu lịch sử tập, đánh giá PT và kiểm tra số buổi | `LICH_SU_CHECKIN` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (W) | Đọc nhiều / Read Heavy | **~7.200 - 14.400 lượt tra cứu/ngày**; ~620 lượt đánh giá/ngày | Hội viên xem lịch sử các buổi đã tập, số buổi PT còn lại trong gói và chấm điểm 1-5 sao kèm nhận xét cho HLV. |
 | **CN03** | Hội viên gia hạn gói trực tuyến | `DANG_KY_GOI` (W), `HOA_DON` (W), `TAI_KHOAN_LOYALTY` (R/W) | Giao dịch / Transaction | **~40 giao dịch/ngày** | Hội viên mua tiếp gói tập qua ứng dụng di động, thanh toán trực tuyến và tự động cộng điểm tích lũy. |
@@ -544,7 +544,7 @@ LICH_SU_CHECKIN (MaCheckIn, MaHV*, MaCN*, MaThietBi*, GioVao, HopLe)
 GOI_DICH_VU (MaGoi, TenGoi, LoaiGoi, ThoiHanThang, SoBuoiPT, GiaTien, TrangThai)
 HOA_DON (MaHD, MaHV*, MaNV*, MaCN*, NgayLap, TongTienGoc, GiamGiaVoucher, GiamGiaDiem, HinhThucTT, TrangThai)
 CHI_TIET_HOA_DON (MaChiTiet, MaHD*, LoaiItem, MaItemRef, SoLuong, DonGia)
-DANG_KY_GOI (MaDK, MaHV*, MaGoi*, MaHD*, NgayDangKy, NgayBatDau, NgayKetThuc, SoBuoiTong, TrangThai)
+DANG_KY_GOI (MaDK, MaHV*, MaGoi*, MaHD*, MaCN*, NgayDangKy, NgayBatDau, NgayHetHan, SoBuoiTong, SoBuoiConLai, TrangThai)
 LICH_HEN_PT (MaLichHen, MaDK*, MaHV*, MaHLV*, MaCN*, NgayTap, KhungGioBatDau, KhungGioKetThuc, TrangThai)
 CHI_TIET_BUOI_TAP (MaBuoiTap, MaLichHen*, GioBatDauThucTe, GioKetThucThucTe, GhiChuGiaoAn)
 CHI_SO_THE_HINH (MaInBody, MaHV*, MaPT_Do*, NgayDo, ChieuCao, CanNang, TyLeMo_PBF, KhoiLuongCo_SMM, BMI)
@@ -601,7 +601,7 @@ KY_THUAT_VIEN (MaKTV*, ChungChi, TrangThai)
 4. **Bảng `DANG_KY_GOI`:**
    - **Khóa chính:** `MaDK`.
    - **Tập phụ thuộc hàm:**
-     + $F_1: \text{MaDK} \rightarrow \text{MaHV, MaGoi, MaHD, MaCN, NgayDangKy, NgayBatDau, NgayHetHan, SoBuoiTong, SoBuoiConLai}$
+     + $F_1: \text{MaDK} \rightarrow \text{MaHV, MaGoi, MaHD, MaCN, NgayDangKy, NgayBatDau, NgayHetHan, SoBuoiTong, SoBuoiConLai, TrangThai}$
    - **Đánh giá dạng chuẩn:** Khóa đơn, vế trái là siêu khóa $\rightarrow$ Đạt BCNF.
 
 5. **Bảng `LICH_SU_CHECKIN`:**
@@ -865,9 +865,9 @@ KY_THUAT_VIEN (MaKTV*, ChungChi, TrangThai)
 >   2. **Ràng buộc liên thuộc tính trong cùng một bảng (Inter-attribute Constraints):** Mối quan hệ so sánh giữa các cột trong cùng 1 bộ/dòng dữ liệu (CHECK đa thuộc tính).
 >   3. **Ràng buộc liên bộ trong cùng một bảng (Inter-tuple Constraints):** Ràng buộc giữa nhiều dòng trong cùng một bảng (Filtered Unique Index, Trigger).
 >   4. **Ràng buộc liên quan hệ (Inter-relational Constraints):** Ràng buộc toàn vẹn dữ liệu phụ thuộc qua lại giữa nhiều bảng khác nhau (Trigger, Stored Procedure).
-> - Bảng danh mục dưới đây liệt kê đầy đủ **54 ràng buộc toàn vẹn** hệ thống. Phía sau bảng là phần đặc tả chi tiết mẫu theo chuẩn học thuật (Bối cảnh, Biểu thức vị từ logic, Bảng tầm ảnh hưởng, Cài đặt mức vật lý trên SQL Server) theo phong cách của GVHD TS. Nguyễn Trần Minh Thư & ThS. Hồ Thị Hoàng Vy.
+> - Bảng danh mục dưới đây liệt kê đầy đủ **55 ràng buộc toàn vẹn** hệ thống. Phía sau bảng là phần đặc tả chi tiết mẫu theo chuẩn học thuật (Bối cảnh, Biểu thức vị từ logic, Bảng tầm ảnh hưởng, Cài đặt mức vật lý trên SQL Server) theo phong cách của GVHD TS. Nguyễn Trần Minh Thư & ThS. Hồ Thị Hoàng Vy.
 
-*Bảng tổng hợp danh mục 54 ràng buộc toàn vẹn hệ thống FitLife Hub:*
+*Bảng tổng hợp danh mục 55 ràng buộc toàn vẹn hệ thống FitLife Hub:*
 
 | Mã RB | Tên ràng buộc toàn vẹn | Bảng dữ liệu tác động | Loại ràng buộc | Phân hệ |
 | :---: | :--- | :--- | :---: | :--- |
@@ -887,6 +887,7 @@ KY_THUAT_VIEN (MaKTV*, ChungChi, TrangThai)
 | `RB-DOM-14` | Lương cơ bản của nhân sự phải lớn hơn 0 | `NHAN_SU` | Miền giá trị | Chi nhánh & Nhân sự |
 | `RB-DOM-15` | Các chỉ số sinh trắc học InBody (Chiều cao, Cân nặng, PBF, SMM, BMI) phải dương | `CHI_SO_THE_HINH` | Miền giá trị | PT & Lịch tập |
 | `RB-DOM-16` | Trạng thái lịch hẹn PT và Spa hợp lệ ('DaDat', 'DaHoanThanh', 'DaHuy') | `LICH_HEN_PT`, `LICH_HEN_SPA` | Miền giá trị | PT & Lịch tập, Hội viên & Dịch vụ |
+| `RB-DOM-17` | Trạng thái đăng ký gói hợp lệ ('DangHoatDong', 'HetHan', 'DaHuy') | `DANG_KY_GOI` | Miền giá trị | Hội viên & Dịch vụ |
 | `RB-ATT-01` | Ngày hết hạn gói tập phải sau hoặc bằng ngày bắt đầu hiệu lực | `DANG_KY_GOI` | Liên thuộc tính | Hội viên & Dịch vụ |
 | `RB-ATT-02` | Số tiền giảm giá không âm và không vượt quá tổng tiền hóa đơn | `HOA_DON` | Liên thuộc tính | Hóa đơn & Bán lẻ |
 | `RB-ATT-03` | Thành tiền hóa đơn phải bằng Tổng tiền trừ đi Giảm giá | `HOA_DON` | Liên thuộc tính | Hóa đơn & Bán lẻ |
@@ -1451,18 +1452,18 @@ KY_THUAT_VIEN (MaKTV*, ChungChi, TrangThai)
 ### 3.6. Ma trận truy vấn x Bảng dữ liệu (CRUD / Access Matrix)
 *Ma trận ánh xạ giữa 8 kịch bản trọng điểm (KB1 đến KB8) cùng các chức năng chính với các bảng dữ liệu trong hệ thống (Ký hiệu: **C** = Create, **R** = Read, **U** = Update, **D** = Delete):*
 
-| Mã KB / Chức năng | Tên tác vụ nghiệp vụ | Tần suất thực thi (Bảng giả định) | Thời gian mục tiêu | `HOI_VIEN` | `THE_HV` | `DK_GOI` | `CHECKIN` | `LICH_PT` | `CT_BUOI` | `INBODY` | `DANHGIA` | `HOA_DON` | `CT_HD` | `TON_KHO` | `LOYALTY` | `DIEU_CHUYEN` | `NHAN_SU` |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **KB1** | Quét QR check-in vào cổng | 18.000 lượt/ngày (1,08-5,4/s) | < 50ms | `R` | `R` | `R` | **C** | | | | | | | | | | |
-| **KB2** | Đặt lịch PT chống Overbooking | ~1.540 lượt/ngày (đỉnh tối) | < 100ms | `R` | | `R/U` | | **C** | | | | | | | | | `R` |
-| **KB3** | Lập HĐ, trừ Voucher, tính Loyalty | 1.100 HĐ/ngày (~0,07 HĐ/s) | < 100ms | `R` | | `C` | | | | | | **C** | **C** | `U` | **U** | | `R` |
-| **KB4** | Điều chuyển PT & tính hoa hồng | 4-8 lượt điều chuyển; chốt tháng | < 2s | | | | | | `R` | | | | | | | **C/U/R** | `R` |
-| **KB5** | Báo cáo tỷ lệ lấp đầy & doanh thu | 24 lần đóng ca + 40-60 ad-hoc | < 200ms | | | | **R** | | | | | **R** | `R` | | | | |
-| **KB6** | PT xem lịch dạy & xác nhận ca | 1.150 tra cứu + 1.540 xác nhận | < 100ms | `R` | | `U` | | `R/U` | **C** | **C** | | | | | | | `R` |
-| **KB7** | HV xem lịch sử, chấm sao PT | 7.200 - 14.400 tra cứu; 620 sao | < 150ms | `R` | | `R` | **R** | `R` | `R` | `R` | **C** | | | | `R` | | `R` |
-| **KB8** | Báo cáo doanh thu chuỗi 6 tháng | 1 lần/ngày + 5-10 lượt đầu tháng | < 1s | | | `R` | | | | | | **R** | **R** | | | | |
-| **CN06** | Đặt / hủy lịch hẹn Spa | 180-240 lịch/ngày; 20-24 hủy | < 100ms | `R` | | `R` | | | | | | `R` | | | | | `R` |
-| **CN11** | Bán lẻ F&B và trừ tồn kho quầy | 600-750 HĐ/ngày; 1.000 tra kho | < 100ms | `R` | | | | | | | | **C** | **C** | **R/U** | `U` | | `R` |
+| Mã KB / Chức năng | Tên tác vụ nghiệp vụ | Tần suất thực thi (Bảng giả định) | Thời gian mục tiêu | HOI_VIEN | THE_HV | DK_GOI | CHECKIN | THIET_BI | LICH_PT | CT_BUOI | INBODY | DANHGIA | HOA_DON | CT_HD | TON_KHO | LOYALTY | DIEU_CHUYEN | NHAN_SU |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **KB1** | Quét QR check-in vào cổng | 18.000 lượt/ngày (1,08-5,4/s) | < 50ms | | R | R | **C** | R | | | | | | | | | | |
+| **KB2** | Đặt lịch PT chống Overbooking | ~1.540 lượt/ngày (đỉnh tối) | < 100ms | R | | R/U | | | **C** | | | | | | | | | R |
+| **KB3** | Lập HĐ, trừ Voucher, tính Loyalty | 1.100 HĐ/ngày (~0,07 HĐ/s) | < 100ms | R | | C | | | | | | | **C** | **C** | U | **U** | | R |
+| **KB4** | Điều chuyển PT & tính hoa hồng | 4-8 lượt điều chuyển; chốt tháng | < 2s | | | | | | | R | | | | | | | **C/U/R** | R |
+| **KB5** | Báo cáo tỷ lệ lấp đầy & doanh thu | 24 lần đóng ca + 40-60 ad-hoc | < 200ms | | | | **R** | | | | | | **R** | R | | | | |
+| **KB6** | PT xem lịch dạy & xác nhận ca | 1.150 tra cứu + 1.540 xác nhận | < 100ms | R | | U | | | R/U | **C** | **C** | | | | | | | R |
+| **KB7** | HV xem lịch sử, chấm sao PT | 7.200 - 14.400 tra cứu; 620 sao | < 150ms | R | | R | **R** | | R | R | R | **C** | | | | R | | R |
+| **KB8** | Báo cáo doanh thu chuỗi 6 tháng | 1 lần/ngày + 5-10 lượt đầu tháng | < 1s | | | R | | | | | | | | **R** | **R** | | | | |
+| **CN06** | Đặt / hủy lịch hẹn Spa | 180-240 lịch/ngày; 20-24 hủy | < 100ms | R | | R | | | | | | | R | | | | | R |
+| **CN11** | Bán lẻ F&B và trừ tồn kho quầy | 600-750 HĐ/ngày; 1.000 tra kho | < 100ms | R | | | | | | | | | **C** | **C** | **R/U** | U | | R |
 
 ---
 
