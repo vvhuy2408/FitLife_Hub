@@ -1034,7 +1034,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 | `RB-REL-11` | Phân loại hóa đơn (Hóa đơn mua Gói hoặc Spa bắt buộc phải có thông tin Hội viên) | `HOA_DON`, `CHI_TIET_HOA_DON` | Liên quan hệ | Hóa đơn & Bán lẻ, Hội viên & Dịch vụ |
 | `RB-REL-12` | Nhân viên lập hóa đơn tại quầy phải đang công tác tại chi nhánh phát sinh hóa đơn | `HOA_DON`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hóa đơn & Bán lẻ, Chi nhánh & Nhân sự |
 | `RB-REL-13` | Nhân viên lập phiếu kho phải đang công tác tại chi nhánh quản lý kho tương ứng | `PHIEU_KHO`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hóa đơn & Bán lẻ, Chi nhánh & Nhân sự |
-| `RB-REL-14` | Tính hoa hồng PT theo chính sách có hiệu lực tại cơ sở dạy vào ngày diễn ra ca tập | `HOA_HONG_BUOI_TAP`, `LICH_HEN_PT`, `CHINH_SACH_HOA_HONG` | Liên quan hệ | Chi nhánh & Nhân sự, PT & Lịch tập |
+| `RB-REL-14` | Tính hoa hồng PT theo chính sách có hiệu lực tại cơ sở dạy vào ngày diễn ra ca tập | `CHI_TIET_BUOI_TAP`,`LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG` | Liên quan hệ | Chi nhánh & Nhân sự, PT & Lịch tập |
 
 ---
 
@@ -1458,7 +1458,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 ---
 
 ##### 3.4.1.4. Phân hệ 4: Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)
-*(Phân hệ 4 đảm nhiệm 6 ràng buộc trọng yếu: `RB-TUP-03`, `RB-TUP-04`, `RB-REL-03`, `RB-REL-12`, `RB-REL-14`, `RB-TUP-07`)*
+*(Phân hệ 4 đảm nhiệm 6 ràng buộc trọng yếu: `RB-TUP-03`, `RB-TUP-04`, `RB-TUP-07`, `RB-REL-03`, `RB-REL-12`, `RB-REL-14`)*
 
 ###### 1. Ràng buộc duy nhất một cơ sở công tác hiện tại cho mỗi nhân sự (`RB-TUP-03`)
 - **Loại ràng buộc:** Liên bộ (Inter-tuple)
@@ -1520,7 +1520,24 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 
 ---
 
-###### 3. Ràng buộc HLV PT phải đang công tác tại chi nhánh vào ngày tập (`RB-REL-03`)
+###### 3. Ràng buộc chính sách hoa hồng không chồng lấn hiệu lực (`RB-TUP-07`)
+- **Loại ràng buộc:** Liên bộ (Inter-tuple)
+- **Nội dung:** Tại cùng một chi nhánh và với cùng một loại gói tập, các khoảng thời gian hiệu lực $[\text{NgayHieuLuc}, \text{NgayHetHieuLuc}]$ của chính sách hoa hồng không được phép giao nhau.
+- **Bối cảnh:** `CHINH_SACH_HOA_HONG`
+- **Biểu thức vị từ logic:**
+  $$\forall cs_1, cs_2 \in \text{CHINH\_SACH\_HOA\_HONG} \Big( (cs_1.\text{MaCN} = cs_2.\text{MaCN} \;\wedge\; cs_1.\text{LoaiGoi} = cs_2.\text{LoaiGoi} \;\wedge\; cs_1.\text{MaCS} \neq cs_2.\text{MaCS}) \longrightarrow (cs_1.\text{NgayHetHieuLuc} < cs_2.\text{NgayHieuLuc} \;\vee\; cs_2.\text{NgayHetHieuLuc} < cs_1.\text{NgayHieuLuc}) \Big)$$
+- **Bảng tầm ảnh hưởng:**
+
+| Quan hệ | Thêm | Xóa | Sửa |
+| :--- | :---: | :---: | :--- |
+| `CHINH_SACH_HOA_HONG` | $+$ | $-$ | $+$ (`MaCN`, `LoaiGoi`, `NgayHieuLuc`, `NgayHetHieuLuc`) |
+
+- **Hướng xử lý mức vật lý (SQL Server):**
+  Cài đặt qua Trigger `trg_CheckOverlap_ChinhSachHoaHong` trên `CHINH_SACH_HOA_HONG`.
+
+---
+
+###### 4. Ràng buộc HLV PT phải đang công tác tại chi nhánh vào ngày tập (`RB-REL-03`)
 - **Loại ràng buộc:** Liên quan hệ (Inter-relational)
 - **Nội dung:** Huấn luyện viên chỉ được tiếp nhận lịch hẹn PT tại chi nhánh mà mình đang công tác hợp lệ vào đúng ngày diễn ra ca tập.
 - **Bối cảnh:** `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`
@@ -1538,7 +1555,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 
 ---
 
-###### 4. Ràng buộc nhân viên lập hóa đơn tại quầy phải thuộc chi nhánh (`RB-REL-12`)
+###### 5. Ràng buộc nhân viên lập hóa đơn tại quầy phải thuộc chi nhánh (`RB-REL-12`)
 - **Loại ràng buộc:** Liên quan hệ (Inter-relational)
 - **Nội dung:** Nhân sự lập hóa đơn tại quầy (`HOA_DON.MaNV`) phải đang có bản ghi điều chuyển công tác hợp lệ tại chính chi nhánh phát sinh hóa đơn (`HOA_DON.MaCN`) vào thời điểm lập `NgayLap`.
 - **Bối cảnh:** `HOA_DON`, `LICH_SU_DIEU_CHUYEN`
@@ -1556,40 +1573,26 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 
 ---
 
-###### 5. Ràng buộc tính hoa hồng PT theo chính sách tại cơ sở nơi buổi tập diễn ra (`RB-REL-14`)
+###### 6. Ràng buộc tính hoa hồng PT theo chính sách tại cơ sở nơi buổi tập diễn ra (`RB-REL-14`)
 - **Loại ràng buộc:** Liên quan hệ (Inter-relational)
-- **Nội dung:** Mức hoa hồng ghi nhận cho mỗi buổi tập của PT phải được áp dụng theo chính sách hoa hồng có hiệu lực tại chi nhánh nơi buổi tập diễn ra vào đúng ngày dạy `NgayTap` (không căn cứ vào chi nhánh quản lý nhân sự tại thời điểm chốt sổ cuối tháng).
-- **Bối cảnh:** `HOA_HONG_BUOI_TAP`, `LICH_HEN_PT`, `CHINH_SACH_HOA_HONG`
+- **Nội dung:** Mức hoa hồng ghi nhận cho mỗi buổi tập hoàn thành của PT phải được áp dụng theo chính sách hoa hồng có hiệu lực tại chi nhánh mà PT thực tế công tác tại thời điểm buổi tập diễn ra (không căn cứ vào chi nhánh quản lý nhân sự tại thời điểm chốt sổ cuối tháng).
+- **Bối cảnh:** `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG`
 - **Biểu thức vị từ logic:**
-  $$\forall hh \in \text{HOA\_HONG\_BUOI\_TAP}, \exists lh \in \text{LICH\_HEN\_PT}, \exists cs \in \text{CHINH\_SACH\_HOA\_HONG} \Big( lh.\text{MaLich} = hh.\text{MaLich} \;\wedge\; cs.\text{MaCN} = lh.\text{MaCN} \;\wedge\; cs.\text{NgayHieuLuc} \le lh.\text{NgayTap} \;\wedge\; (cs.\text{NgayHetHieuLuc} \text{ IS NULL} \;\vee\; cs.\text{NgayHetHieuLuc} \ge lh.\text{NgayTap}) \Big)$$
+$$\forall bt \in \text{CHI\_TIET\_BUOI\_TAP} \Big( bt.\text{TrangThai} = \text{'DaHoanThanh'} \longrightarrow \exists lh \in \text{LICH\_HEN\_PT} \big( lh.\text{MaLichHen} = bt.\text{MaLichHen} \big)$$
+$$\;\wedge\; \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN} \big( dc.\text{MaNV} = lh.\text{MaHLV} \;\wedge\; dc.\text{NgayBatDau} \le lh.\text{NgayTap} \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge lh.\text{NgayTap}) \big)$$
+$$\;\wedge\; \exists cs \in \text{CHINH\_SACH\_HOA\_HONG} \big( cs.\text{MaCN} = dc.\text{MaCN} \;\wedge\; cs.\text{NgayHieuLuc} \le lh.\text{NgayTap} \;\wedge\; (cs.\text{NgayHetHieuLuc} \text{ IS NULL} \;\vee\; cs.\text{NgayHetHieuLuc} \ge lh.\text{NgayTap}) \big) \Big)$$
+
 - **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `HOA_HONG_BUOI_TAP` | $+$ | $-$ | $+$ (`MaLich`, `SoTienHoaHong`) |
-| `LICH_HEN_PT` | $-$ | $-$ | $+$ (`MaCN`, `NgayTap`) |
-| `CHINH_SACH_HOA_HONG` | $-$ | $+$ | $+$ (`MaCN`, `NgayHieuLuc`, `NgayHetHieuLuc`, `MucHoaHong`) |
+| `CHI_TIET_BUOI_TAP` |	+ |	- |	+ (`TrangThai`, `MaLichHen`) |
+| `LICH_HEN_PT` |	- |	-	| + (`NgayTap`, `MaHLV`) |
+| `LICH_SU_DIEU_CHUYEN` | - | + | + (`MaCN`, `NgayBatDau`, `NgayKetThuc`) |
+| `CHINH_SACH_HOA_HONG` |	- |	+ |	+ (`MaCN`, `NgayHieuLuc`, `NgayHetHieuLuc`, `DonGia`, `TyLeHoaHong`) |
 
 - **Hướng xử lý mức vật lý (SQL Server):**
   Xử lý trong Stored Procedure tính toán hoa hồng `sp_TinhHoaHongBuoiTap`.
-
----
-
-###### 6. Ràng buộc chính sách hoa hồng không chồng lấn hiệu lực (`RB-TUP-07`)
-- **Loại ràng buộc:** Liên bộ (Inter-tuple)
-- **Nội dung:** Tại cùng một chi nhánh và với cùng một loại gói tập, các khoảng thời gian hiệu lực $[\text{NgayHieuLuc}, \text{NgayHetHieuLuc}]$ của chính sách hoa hồng không được phép giao nhau.
-- **Bối cảnh:** `CHINH_SACH_HOA_HONG`
-- **Biểu thức vị từ logic:**
-  $$\forall cs_1, cs_2 \in \text{CHINH\_SACH\_HOA\_HONG} \Big( (cs_1.\text{MaCN} = cs_2.\text{MaCN} \;\wedge\; cs_1.\text{LoaiGoi} = cs_2.\text{LoaiGoi} \;\wedge\; cs_1.\text{MaCS} \neq cs_2.\text{MaCS}) \longrightarrow (cs_1.\text{NgayHetHieuLuc} < cs_2.\text{NgayHieuLuc} \;\vee\; cs_2.\text{NgayHetHieuLuc} < cs_1.\text{NgayHieuLuc}) \Big)$$
-- **Bảng tầm ảnh hưởng:**
-
-| Quan hệ | Thêm | Xóa | Sửa |
-| :--- | :---: | :---: | :--- |
-| `CHINH_SACH_HOA_HONG` | $+$ | $-$ | $+$ (`MaCN`, `LoaiGoi`, `NgayHieuLuc`, `NgayHetHieuLuc`) |
-
-- **Hướng xử lý mức vật lý (SQL Server):**
-  Cài đặt qua Trigger `trg_CheckOverlap_ChinhSachHoaHong` trên `CHINH_SACH_HOA_HONG`.
-
 
 ---
 
@@ -1604,7 +1607,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 *Bảng danh mục các ràng buộc toàn vẹn tham chiếu vượt ranh giới giữa các phân hệ nghiệp vụ:*
 
 | STT | Bảng nguồn (Chứa FK) | Cột khóa ngoại (FK) | Kiểu dữ liệu | Bảng đích (Chứa PK) | Cột khóa chính (PK) | Phân hệ nguồn | Phân hệ đích |
-| :--: | :--- | :--- | :---: | :--- | :---: | :--- | :---: |
+| :--: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1** | `HOI_VIEN` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Hội viên & Gói | Chi nhánh & Nhân sự |
 | **2** | `HOI_VIEN` | `MaNV` | `INT` | `NHAN_SU` | `MaNV` | Hội viên & Gói | Chi nhánh & Nhân sự |
 | **3** | `DANG_KY_GOI` | `MaHD` | `INT` | `HOA_DON` | `MaHD` | Hội viên & Gói | Hóa đơn & Loyalty |
