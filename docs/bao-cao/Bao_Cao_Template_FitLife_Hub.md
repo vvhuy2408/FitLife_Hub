@@ -147,6 +147,11 @@
     - [6.2. Phân hệ Nhân viên & Huấn luyện viên](#62-phân-hệ-nhân-viên--huấn-luyện-viên)
     - [6.3. Phân hệ Quản lý & Ban Giám đốc (Admin Dashboard)](#63-phân-hệ-quản-lý--ban-giám-đốc-admin-dashboard)
     - [6.4. Kiến trúc hệ thống và Hướng dẫn triển khai](#64-kiến-trúc-hệ-thống-và-hướng-dẫn-triển-khai)
+- [PHỤ LỤC: NHẬT KÝ SỬ DỤNG AI](#phụ-lục-nhật-ký-sử-dụng-ai)
+  - [1. Mức quan niệm](#1-mức-quan-niệm)
+  - [2. Mức logic](#2-mức-logic)
+  - [3. Mức vật lí](#3-mức-vật-lí)
+  - [4. Cài đặt ứng dụng](#4-cài-đặt-ứng-dụng)
 
 ---
 
@@ -2307,4 +2312,178 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 - [Nêu các điểm hạn chế và hướng phát triển...]
 
 ---
+
+# PHỤ LỤC: NHẬT KÝ SỬ DỤNG AI
+
+Phần này là khung nhật ký để từng thành viên ghi nhận việc sử dụng AI thực tế, tham khảo cách khai báo tại mục 5 của tài liệu *AI Usage Guidelines*. Các ô trong ngoặc vuông là chỗ điền, chưa phải minh chứng sử dụng AI hoặc kết quả đã được kiểm chứng.
+
+- Nhật ký chia theo bốn mức; trong mỗi mức, từng thành viên ghi các lượt sử dụng theo thứ tự thời gian.
+- Mỗi lượt sử dụng gồm thời điểm truy cập, thông tin công cụ và bảng bốn cột bên dưới. Sao chép toàn bộ khối này khi thêm lượt mới; không gộp các lượt khác công cụ hoặc thời điểm vào cùng một dòng.
+- Ghi đúng tên công cụ, phiên bản/model và nền tảng thực tế; nếu không xác định được phiên bản/model thì ghi rõ "Không xác định", không tự suy đoán.
+- Lưu prompt nguyên văn và nội dung phản hồi. Nếu quá dài, ghi phần liên quan trong bảng và dẫn tới bản đầy đủ; ảnh chụp hoặc lịch sử hội thoại được dẫn tại cột "Đánh giá và Điều chỉnh".
+- Phân biệt phần AI tạo với phần thành viên tự làm; ghi nội dung đã sửa, giữ lại hoặc loại bỏ, vị trí áp dụng và cách kiểm chứng bằng nguồn đối chiếu hoặc ca kiểm thử cùng kết quả thực tế. Nếu chưa kiểm chứng, ghi rõ trạng thái đó.
+- Nếu không dùng AI ở một mức, thay khối mẫu của thành viên tại mức đó bằng xác nhận "Không sử dụng AI ở mức này" sau khi tự đối chiếu thực tế.
+
+## 1. Mức quan niệm
+
+Ghi các lượt AI hỗ trợ phân tích yêu cầu, quy tắc nghiệp vụ, thực thể, thuộc tính và mối kết hợp trong ERD.
+
+### 1.1. Vũ Việt Huy - 24127406
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 1.2. Trần Thái Vỹ - 24127264
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 1.3. Ngô Tuyết Quyên - 24127527
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 1.4. Châu Phụng Mỹ - 24127453
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+## 2. Mức logic
+
+Ghi các lượt AI hỗ trợ chuyển ERD sang lược đồ quan hệ, xác định khóa, phụ thuộc hàm, chuẩn hóa, ràng buộc toàn vẹn và ma trận CRUD.
+
+### 2.1. Vũ Việt Huy - 24127406
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 2.2. Trần Thái Vỹ - 24127264
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 2.3. Ngô Tuyết Quyên - 24127527
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 2.4. Châu Phụng Mỹ - 24127453
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+## 3. Mức vật lí
+
+Ghi các lượt AI hỗ trợ DDL, dữ liệu giả lập, chỉ mục, phân vùng, thủ tục, hàm, trigger, giao dịch và phân tích hiệu năng. Phân biệt giải pháp đề xuất với kết quả đã cài đặt, đo hoặc kiểm thử.
+
+### 3.1. Vũ Việt Huy - 24127406
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 3.2. Trần Thái Vỹ - 24127264
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 3.3. Ngô Tuyết Quyên - 24127527
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 3.4. Châu Phụng Mỹ - 24127453
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+## 4. Cài đặt ứng dụng
+
+Ghi các lượt AI hỗ trợ giao diện, API, kết nối CSDL, xử lý nghiệp vụ, sửa lỗi, kiểm thử và hướng dẫn triển khai ứng dụng.
+
+### 4.1. Vũ Việt Huy - 24127406
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 4.2. Trần Thái Vỹ - 24127264
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 4.3. Ngô Tuyết Quyên - 24127527
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+### 4.4. Châu Phụng Mỹ - 24127453
+
+- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
+- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+
+---
+
 *Báo cáo được hoàn thành bởi Nhóm sinh viên - Môn học Cơ sở dữ liệu Nâng cao.*
