@@ -123,10 +123,6 @@
     - [3.6. Ma trận truy vấn x Bảng dữ liệu (CRUD / Access Matrix)](#36-ma-trận-truy-vấn-x-bảng-dữ-liệu-crud--access-matrix)
   - [4. Thiết kế cơ sở dữ liệu](#4-thiết-kế-cơ-sở-dữ-liệu)
     - [4.1. Bảng từ điển dữ liệu (Data Dictionary / Schema Tables)](#41-bảng-từ-điển-dữ-liệu-data-dictionary--schema-tables)
-      - [4.1.1. Phân hệ 1: Hội viên, Gói tập, Check-in & Spa (Huy - 8 bảng)](#411-phân-hệ-1-hội-viên-gói-tập-check-in--spa-huy---8-bảng)
-      - [4.1.2. Phân hệ 2: Huấn luyện viên PT, Lịch tập & InBody (Vỹ - 9 bảng)](#412-phân-hệ-2-huấn-luyện-viên-pt-lịch-tập--inbody-vỹ---9-bảng)
-      - [4.1.3. Phân hệ 3: Hóa đơn, Bán lẻ, Kho & Loyalty (Quyên - 13 bảng)](#413-phân-hệ-3-hóa-đơn-bán-lẻ-kho--loyalty-quyên---13-bảng)
-      - [4.1.4. Phân hệ 4: Cơ cấu chi nhánh & Nhân sự (Mỹ - 7 bảng)](#414-phân-hệ-4-cơ-cấu-chi-nhánh--nhân-sự-mỹ---7-bảng)
     - [4.2. Danh mục các thuộc tính suy diễn (Derived Attributes)](#42-danh-mục-các-thuộc-tính-suy-diễn-derived-attributes)
   - [5. Thiết kế biểu diễn vật lý (Tối ưu hóa và Thực nghiệm)](#5-thiết-kế-biểu-diễn-vật-lý-tối-ưu-hóa-và-thực-nghiệm)
     - [5.0. Môi trường thực nghiệm và Kích thước dữ liệu giả lập](#50-môi-trường-thực-nghiệm-và-kích-thước-dữ-liệu-giả-lập)
@@ -1622,391 +1618,234 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 ### 4.1. Bảng từ điển dữ liệu (Data Dictionary / Schema Tables)
 
-> [!TIP]
-> **HƯỚNG DẪN MỤC 4.1:**
-> - Bảng từ điển dữ liệu mô tả chi tiết đặc tả mức vật lý trên Microsoft SQL Server 2022 cho 37 bảng dữ liệu toàn hệ thống.
-> - Cấu trúc gồm: **STT, Tên cột, Kiểu dữ liệu, Nullable (NULL / NOT NULL), Khóa (PK / FK / UK), Ràng buộc & Giá trị mặc định, Diễn giải ý nghĩa**.
-> - Được chia thành 4 phân hệ tương ứng 4 thành viên phụ trách để phân định rõ ràng trách nhiệm.
+> Bảng dưới đây hợp nhất các thuộc tính của 37 bảng phân hệ cùng hai bảng hỗ trợ thể hiện trong lược đồ (`CHI_TIEU_THANG_HOI_VIEN`, `HOA_HONG_BUOI_TAP`). Quy ước kiểu theo mục 9.2: mã dùng `INT` (log lớn dùng `BIGINT`), chuỗi dùng `NVARCHAR`, tiền tệ dùng `DECIMAL(18,0)`, ngày dùng `DATE`, ngày giờ dùng `DATETIME2`; cột giờ trong ngày dùng `TIME` theo quy ước ca. Mỗi dòng là một cột; cột khóa ghi PK/FK/UK, mặc định và ràng buộc được tách riêng.
 
-#### 4.1.1. Phân hệ 1: Hội viên, Gói tập, Check-in & Spa (Huy - 8 bảng)
+> Đối chiếu nguồn: bảng dưới đây theo các thuộc tính trong sơ đồ draw.io được gửi. LICH_SU_THAY_DOI_HANG.MaHD có trong lược đồ quan hệ văn bản của báo cáo nhưng không xuất hiện trên sơ đồ, nên chưa được đưa vào từ điển này. HOA_HONG_BUOI_TAP dùng MaBuoiTap theo sơ đồ, trong khi mục 3.4 hiện ghi MaLich.
 
-##### 1. Bảng `HOI_VIEN` (Hồ sơ thông tin hội viên)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaHV` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã định danh duy nhất của hội viên |
-| 2 | `HoTen` | `NVARCHAR(100)` | NOT NULL | | | Họ và tên đầy đủ |
-| 3 | `SDT` | `VARCHAR(15)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Số điện thoại liên hệ chính |
-| 4 | `Email` | `VARCHAR(100)` | NULL | | Định dạng email hợp lệ | Thư điện tử nhận thông báo / hóa đơn |
-| 5 | `CCCD` | `VARCHAR(20)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Căn cước công dân định danh cá nhân |
-| 6 | `GioiTinh` | `NVARCHAR(10)` | NOT NULL | | `CHECK IN (N'Nam', N'Nữ', N'Khác')` | Giới tính hội viên |
-| 7 | `NgaySinh` | `DATE` | NOT NULL | | `CHECK (Tuoi >= 16)` (RB-DOM-01) | Ngày tháng năm sinh (đủ từ 16 tuổi) |
-| 8 | `NgayDangKy` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm đăng ký hồ sơ hội viên |
-| 9 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh đăng ký cơ sở ban đầu |
-| 10 | `MaNV` | `INT` | NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` | Nhân sự tiếp nhận mở hồ sơ tại quầy |
-
-##### 2. Bảng `THE_HOI_VIEN` (Thẻ vật lý và mã QR check-in)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaThe` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã số thẻ tập định danh |
-| 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên sở hữu thẻ |
-| 3 | `MaQR` | `VARCHAR(255)` | NOT NULL | **UK** | Duy nhất, có Index Seek | Chuỗi mã QR động/tĩnh dùng quét cổng |
-| 4 | `NgayKichHoat` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm kích hoạt thẻ tập |
-| 5 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangHoatDong'` (RB-DOM-04) | Trạng thái thẻ: `DangHoatDong`, `Khoa`, `HetHan` |
-
-##### 3. Bảng `GOI_DICH_VU` (Danh mục gói dịch vụ)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaGoi` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã định danh gói dịch vụ |
-| 2 | `TenGoi` | `NVARCHAR(100)` | NOT NULL | | | Tên thương mại của gói tập / dịch vụ |
-| 3 | `LoaiGoi` | `NVARCHAR(50)` | NOT NULL | | `CHECK IN ('TronGoi', 'GoiPT', 'VeSpaLe')` | Phân loại gói tập |
-| 4 | `ThoiHanThang` | `INT` | NULL | | `CHECK (ThoiHanThang >= 0)` | Kỳ hạn tập (1, 3, 6, 12 tháng) nếu là trọn gói |
-| 5 | `SoBuoiPT` | `INT` | NULL | | `CHECK (SoBuoiPT >= 0)` | Số buổi tập PT (12, 24, 36) nếu là gói PT 1-1 |
-| 6 | `GiaTien` | `DECIMAL(18,2)` | NOT NULL | | `CHECK (GiaTien > 0)` (RB-DOM-06) | Đơn giá niêm yết của gói dịch vụ |
-
-##### 4. Bảng `DANG_KY_GOI` (Hợp đồng đăng ký gói của hội viên)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaDK` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã hợp đồng đăng ký gói |
-| 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên đăng ký sử dụng |
-| 3 | `MaGoi` | `INT` | NOT NULL | **FK** | Tham chiếu `GOI_DICH_VU(MaGoi)` | Gói dịch vụ đã mua |
-| 4 | `MaHD` | `INT` | NOT NULL | **FK** | Tham chiếu `HOA_DON(MaHD)` | Hóa đơn thanh toán tương ứng |
-| 5 | `MaCN` | `INT` | NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Cơ sở áp dụng (NULL nếu toàn chuỗi) |
-| 6 | `NgayDangKy` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm đăng ký hợp đồng |
-| 7 | `NgayBatDau` | `DATE` | NOT NULL | | | Ngày bắt đầu có hiệu lực tập |
-| 8 | `NgayHetHan` | `DATE` | NOT NULL | | `CHECK (NgayHetHan >= NgayBatDau)` (RB-ATT-01) | Ngày hết hạn quyền lợi gói |
-| 9 | `SoBuoiTong` | `INT` | NULL | | Khởi tạo từ `SoBuoiPT` của gói | Tổng số buổi PT được hưởng theo hợp đồng |
-| 10 | `SoBuoiConLai` | `INT` | NULL | | Phi chuẩn hóa / cập nhật có kiểm soát | Số buổi PT khả dụng còn lại |
-| 11 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangHoatDong'`, `CHECK IN ('DangHoatDong', 'HetHan', 'DaHuy')` (RB-DOM-17) | Trạng thái hợp đồng gói: `DangHoatDong`, `HetHan`, `DaHuy` (BR-PKG02) |
-
-##### 5. Bảng `LICH_SU_CHECKIN` (Log quét mã QR vào cổng)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaCheckIn` | `BIGINT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng, Partition Scheme theo tháng | Mã định danh lượt check-in |
-| 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên vào cổng |
-| 3 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh ghi nhận lượt vào |
-| 4 | `MaThietBi` | `INT` | NOT NULL | **FK** | Tham chiếu `THIET_BI(MaThietBi)` | Thiết bị cổng từ ghi nhận |
-| 5 | `GioVao` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Mốc thời gian chính xác quét mã |
-
-##### 6. Bảng `KY_THUAT_VIEN` (Kỹ thuật viên dịch vụ Spa)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaKTV` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `NHAN_SU(MaNV)` | Mã kỹ thuật viên Spa |
-| 2 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangLamViec'` | Trạng thái làm việc của KTV |
-
-##### 7. Bảng `KTV_CHUYEN_MON` (Chuyên môn dịch vụ của KTV Spa)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaKTV` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `KY_THUAT_VIEN(MaKTV)` | Kỹ thuật viên phụ trách |
-| 2 | `MaChuyenMon` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `CHUYEN_MON(MaChuyenMon)` | Kỹ thuật trị liệu / massage |
-
-##### 8. Bảng `LICH_HEN_SPA` (Lịch hẹn trị liệu Spa/Sauna)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaLichSpa` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã lịch hẹn Spa |
-| 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên đặt lịch |
-| 3 | `MaKTV` | `INT` | NOT NULL | **FK** | Tham chiếu `KY_THUAT_VIEN(MaKTV)` | Kỹ thuật viên thực hiện |
-| 4 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh diễn ra dịch vụ |
-| 5 | `MaCa` | `INT` | NOT NULL | **FK** | Tham chiếu `CA_DAY(MaCa)` | Khung giờ làm dịch vụ 60 phút |
-| 6 | `MaHD` | `INT` | NOT NULL | **FK** | Tham chiếu `HOA_DON(MaHD)` | Hóa đơn vé Spa lẻ đã thanh toán |
-| 7 | `NgayHen` | `DATE` | NOT NULL | | | Ngày thực hiện dịch vụ |
-| 8 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DaDat'` | Trạng thái: `DaDat`, `HoanThanh`, `DaHuy` |
-
----
-
-#### 4.1.2. Phân hệ 2: Huấn luyện viên PT, Lịch tập & InBody (Vỹ - 9 bảng)
-
-##### 9. Bảng `CHUYEN_MON` (Danh mục chuyên môn giảng dạy/dịch vụ)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaChuyenMon` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã chuyên môn |
-| 2 | `TenChuyenMon` | `NVARCHAR(100)` | NOT NULL | | | Tên chuyên môn (Gym, Boxing, Yoga, Spa) |
-| 3 | `LoaiChuyenMon`| `NVARCHAR(50)` | NOT NULL | | | Phân loại nhóm kỹ năng |
-
-##### 10. Bảng `HUAN_LUYEN_VIEN` (Hồ sơ huấn luyện viên cá nhân PT)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaHLV` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `NHAN_SU(MaNV)` | Mã huấn luyện viên PT |
-| 2 | `HangHLV` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'Junior'` | Hạng HLV (Junior, Senior, Master) |
-| 3 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangLamViec'` | Tình trạng công tác của PT |
-
-##### 11. Bảng `HLV_CHUYEN_MON` (Chứng chỉ & chuyên môn của HLV)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaHLV` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `HUAN_LUYEN_VIEN(MaHLV)` | Mã huấn luyện viên |
-| 2 | `MaChuyenMon`| `INT` | NOT NULL | **PK, FK**| Tham chiếu `CHUYEN_MON(MaChuyenMon)` | Mã chuyên môn phụ trách |
-| 3 | `ChungChi` | `NVARCHAR(150)`| NULL | | | Tên chứng chỉ chuyên môn quốc tế / quốc gia |
-| 4 | `NgayCap` | `DATE` | NULL | | | Ngày cấp chứng chỉ |
-
-##### 12. Bảng `CA_DAY` (Khung giờ ca tập chuẩn)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaCa` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã ca làm việc / khung giờ tập |
-| 2 | `TenCa` | `NVARCHAR(50)` | NOT NULL | | | Tên ca (Ca sáng 1, Ca tối 2,...) |
-| 3 | `GioBatDau` | `TIME(0)` | NOT NULL | | | Giờ bắt đầu (định mức chuẩn 60 phút) |
-| 4 | `GioKetThuc` | `TIME(0)` | NOT NULL | | | Giờ kết thúc ca |
-
-##### 13. Bảng `LICH_HEN_PT` (Lịch hẹn tập 1-1 với huấn luyện viên)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaLichHen` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã định danh lịch hẹn PT |
-| 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên đặt lịch |
-| 3 | `MaHLV` | `INT` | NOT NULL | **FK** | Tham chiếu `HUAN_LUYEN_VIEN(MaHLV)` | Huấn luyện viên phụ trách buổi tập |
-| 4 | `MaDK` | `INT` | NOT NULL | **FK** | Tham chiếu `DANG_KY_GOI(MaDK)` | Hợp đồng gói PT đang sử dụng |
-| 5 | `MaCa` | `INT` | NOT NULL | **FK** | Tham chiếu `CA_DAY(MaCa)` | Khung giờ ca tập |
-| 6 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh diễn ra buổi tập |
-| 7 | `NgayTap` | `DATE` | NOT NULL | | | Ngày diễn ra buổi tập |
-| 8 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DaDat'` (RB-TUP-01 Unique) | Trạng thái: `DaDat`, `XacNhan`, `HoanThanh`, `DaHuy` |
-| 9 | `ThoiDiemHuy`| `DATETIME2(0)` | NULL | | `CHECK (Huy >= 2h)` (RB-ATT-04) | Mốc thời gian hội viên hủy lịch hẹn |
-
-##### 14. Bảng `CHI_TIET_BUOI_TAP` (Nhật ký thực hiện buổi tập)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaBuoiTap` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã buổi tập hoàn thành |
-| 2 | `MaLichHen` | `INT` | NOT NULL | **UK, FK**| Tham chiếu `LICH_HEN_PT(MaLichHen)` | Lịch hẹn tương ứng (quan hệ 1-1) |
-| 3 | `ThoiDiemHoanThanh`| `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm PT bấm xác nhận hoàn thành |
-| 4 | `NoiDungTap` | `NVARCHAR(500)`| NULL | | | Giáo án các nhóm cơ đã tập trong ca |
-| 5 | `GhiChuTienDo`| `NVARCHAR(500)`| NULL | | | Nhận xét thể lực và dặn dò của PT |
-
-##### 15. Bảng `CHI_SO_THE_HINH` (Số đo sinh trắc học InBody)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaInBody` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã bản ghi đo InBody |
-| 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên được đo chỉ số |
-| 3 | `MaHLV` | `INT` | NOT NULL | **FK** | Tham chiếu `HUAN_LUYEN_VIEN(MaHLV)` | PT phụ trách buổi tập gắn với lần đo |
-| 4 | `MaBuoiTap` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_TIET_BUOI_TAP` (RB-REL-04); buổi tập phải hoàn thành | Buổi tập đã hoàn thành gắn với lần đo |
-| 5 | `NgayDo` | `DATE` | NOT NULL | | | Ngày thực hiện đo sinh trắc |
-| 6 | `ChieuCao` | `DECIMAL(5,2)` | NOT NULL | | Đơn vị cm | Chiều cao đo được |
-| 7 | `CanNang` | `DECIMAL(5,2)` | NOT NULL | | Đơn vị kg | Cân nặng đo được |
-| 8 | `TyLeMo_PBF` | `DECIMAL(5,2)` | NOT NULL | | Đơn vị % | Tỷ lệ mỡ cơ thể |
-| 9 | `KhoiLuongCo_SMM`| `DECIMAL(5,2)` | NOT NULL | | Đơn vị kg | Khối lượng cơ vân xương |
-| 10 | `BMI` | `DECIMAL(5,2)` | NOT NULL | | Chỉ số khối cơ thể | BMI tính toán |
-| 11 | `GhiChu` | `NVARCHAR(255)`| NULL | | | Lưu ý thể trạng học viên |
-
-##### 16. Bảng `DANH_GIA_PT` (Đánh giá chất lượng huấn luyện viên)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaDanhGia` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã bản ghi đánh giá |
-| 2 | `MaBuoiTap` | `INT` | NOT NULL | **UK, FK**| Tham chiếu `CHI_TIET_BUOI_TAP` (RB-REL-04) | Buổi tập được chấm sao (mỗi ca tối đa 1 đánh giá) |
-| 3 | `SoSao` | `INT` | NOT NULL | | `CHECK (SoSao BETWEEN 1 AND 5)` (RB-DOM-02) | Điểm chấm từ 1 đến 5 sao |
-| 4 | `NhanXet` | `NVARCHAR(500)`| NULL | | | Nhận xét phản hồi của hội viên |
-| 5 | `NgayDanhGia`| `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm gửi đánh giá |
-
-##### 17. Bảng `MUC_TIEU_TAP_LUYEN` (Mục tiêu thể hình của hội viên)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaMucTieu` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã mục tiêu tập luyện |
-| 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên thiết lập mục tiêu |
-| 3 | `LoaiMucTieu`| `NVARCHAR(50)` | NOT NULL | | `CHECK (LoaiMucTieu IN (N'Giảm mỡ', N'Tăng cơ', N'Giữ dáng'))` (BR-GOAL02) | Loại hình mục tiêu tập luyện |
-| 4 | `CanNangMucTieu`| `DECIMAL(5,2)` | NULL | | Đơn vị kg; `CHECK (CanNangMucTieu IS NULL OR CanNangMucTieu > 0)` (BR-GOAL02) | Cân nặng đích mong muốn |
-| 5 | `HanHoanThanh`| `DATE` | NULL | | | Hạn hoàn thành mục tiêu |
-| 6 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangThucHien'`, `CHECK (TrangThai IN (N'DangThucHien', N'DatDuoc', N'Huy'))` (BR-GOAL03) | Trạng thái: `DangThucHien`, `DatDuoc`, `Huy` |
-
----
-
-#### 4.1.3. Phân hệ 3: Hóa đơn, Bán lẻ, Kho & Loyalty (Quyên - 13 bảng)
-
-##### 18. Bảng `DANH_MUC_SP` (Danh mục phân loại sản phẩm bán lẻ)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaDM` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã danh mục sản phẩm |
-| 2 | `TenDM` | `NVARCHAR(100)` | NOT NULL | | | Tên nhóm hàng (Thực phẩm bổ sung, Phụ kiện, Nước) |
-
-##### 19. Bảng `SAN_PHAM` (Thông tin mặt hàng bán lẻ)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaSP` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã định danh sản phẩm |
-| 2 | `TenSP` | `NVARCHAR(150)` | NOT NULL | | | Tên thương mại của sản phẩm |
-| 3 | `MaDM` | `INT` | NOT NULL | **FK** | Tham chiếu `DANH_MUC_SP(MaDM)` | Thuộc danh mục phân loại |
-| 4 | `GiaBan` | `DECIMAL(18,2)` | NOT NULL | | `CHECK (GiaBan > 0)` (RB-DOM-06) | Đơn giá bán lẻ niêm yết tại quầy |
-
-##### 20. Bảng `TON_KHO` (Quản lý tồn kho sản phẩm theo chi nhánh)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaCN` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh sở hữu kho |
-| 2 | `MaSP` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `SAN_PHAM(MaSP)` | Mã sản phẩm lưu kho |
-| 3 | `SoLuongTon` | `INT` | NOT NULL | | `DEFAULT 0, CHECK (SoLuongTon >= 0)` (RB-DOM-05) | Số lượng tồn kho thực tế khả dụng |
-
-##### 21. Bảng `PHIEU_KHO` (Phiếu nhập / xuất / kiểm kê kho)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaPhieu` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã số phiếu kho |
-| 2 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Kho chi nhánh thực hiện |
-| 3 | `MaNV` | `INT` | NOT NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` | Nhân sự lập phiếu kho |
-| 4 | `LoaiPhieu` | `NVARCHAR(20)` | NOT NULL | | `CHECK IN ('Nhap', 'Xuat', 'KiemKe')` | Loại giao dịch kho hàng |
-| 5 | `NgayLap` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm lập phiếu kho |
-| 6 | `LyDo` | `NVARCHAR(255)`| NULL | | | Ghi chú lý do nhập/xuất/điều chỉnh |
-
-##### 22. Bảng `CHI_TIET_PHIEU_KHO` (Chi tiết dòng hàng phiếu kho)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaPhieu` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `PHIEU_KHO(MaPhieu)` | Thuộc phiếu kho nào |
-| 2 | `MaSP` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `SAN_PHAM(MaSP)` | Mặt hàng biến động |
-| 3 | `SoLuong` | `INT` | NOT NULL | | `CHECK (SoLuong > 0)` | Số lượng nhập / xuất |
-
-##### 23. Bảng `HANG_HOI_VIEN` (Bậc hạng thành viên Loyalty)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaHang` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã hạng hội viên |
-| 2 | `TenHang` | `NVARCHAR(50)` | NOT NULL | **UK** | Silver, Gold, Platinum | Tên hạng thành viên |
-| 3 | `ChiTieuTu` | `DECIMAL(18,2)` | NOT NULL | | | Ngưỡng chi tiêu tối thiểu 12 tháng |
-| 4 | `ChiTieuDen`| `DECIMAL(18,2)` | NULL | | NULL đối với hạng cao nhất (Platinum) | Ngưỡng chi tiêu tối đa |
-
-##### 24. Bảng `TAI_KHOAN_LOYALTY` (Tài khoản điểm thưởng hội viên)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaTK` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã tài khoản Loyalty |
-| 2 | `MaHV` | `INT` | NOT NULL | **UK, FK**| Tham chiếu `HOI_VIEN(MaHV)` (quan hệ 1-1) | Hội viên sở hữu tài khoản |
-| 3 | `MaHang` | `INT` | NOT NULL | **FK** | Tham chiếu `HANG_HOI_VIEN(MaHang)` | Hạng hội viên hiện tại |
-| 4 | `DiemHienTai`| `INT` | NOT NULL | | `DEFAULT 0` (DER - cập nhật qua Trigger) | Số điểm thưởng khả dụng để đổi voucher |
-| 5 | `TongChiTieu12Thang`| `DECIMAL(18,2)` | NOT NULL | | `DEFAULT 0` (DER - Rolling window) | Tổng tiền tích lũy 12 tháng để xét hạng |
-
-##### 25. Bảng `UU_DAI_VOUCHER` (Danh mục ưu đãi đổi điểm)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaUuDai` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã chính sách voucher ưu đãi |
-| 2 | `TenUuDai` | `NVARCHAR(150)` | NOT NULL | | | Tên ưu đãi hiển thị |
-| 3 | `DiemCanDoi`| `INT` | NOT NULL | | `CHECK (DiemCanDoi > 0)` (RB-REL-03) | Số điểm Loyalty cần tiêu tốn để đổi |
-| 4 | `GiaTriGiam`| `DECIMAL(18,2)` | NOT NULL | | `CHECK (GiaTriGiam > 0)` | Trị giá giảm trừ trực tiếp trên hóa đơn |
-| 5 | `SoNgayHieuLuc`| `INT` | NOT NULL | | `DEFAULT 30` | Hạn dùng tính từ ngày đổi (ngày) |
-| 6 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'KhaDung'` | Tình trạng áp dụng của ưu đãi |
-
-##### 26. Bảng `DOI_VOUCHER` (Voucher thực tế hội viên đã đổi)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaDoi` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã voucher thực tế được cấp |
-| 2 | `MaTK` | `INT` | NOT NULL | **FK** | Tham chiếu `TAI_KHOAN_LOYALTY(MaTK)` | Tài khoản hội viên sở hữu voucher |
-| 3 | `MaUuDai` | `INT` | NOT NULL | **FK** | Tham chiếu `UU_DAI_VOUCHER(MaUuDai)` | Thuộc chính sách ưu đãi nào |
-| 4 | `NgayDoi` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm thực hiện đổi điểm |
-| 5 | `HanSuDung` | `DATE` | NOT NULL | | `DATEADD(day, SoNgayHieuLuc, NgayDoi)` | Ngày hết hạn của mã voucher |
-
-##### 27. Bảng `HOA_DON` (Hóa đơn giao dịch thanh toán)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaHD` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã số hóa đơn duy nhất toàn chuỗi |
-| 2 | `NgayLap` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm lập hóa đơn |
-| 3 | `MaHV` | `INT` | NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` (NULL nếu vãng lai) | Hội viên thanh toán |
-| 4 | `MaNV` | `INT` | NOT NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` | Nhân sự thu ngân lập hóa đơn |
-| 5 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh phát sinh doanh thu |
-| 6 | `KenhBan` | `NVARCHAR(20)` | NOT NULL | | `CHECK IN ('TaiQuay', 'Online')` | Kênh giao dịch |
-| 7 | `PhuongThucTT`| `NVARCHAR(20)`| NOT NULL | | `CHECK IN ('TienMat', 'The', 'VNPay')` (RB-DOM-03) | Phương thức thanh toán |
-| 8 | `TongTien` | `DECIMAL(18,2)` | NOT NULL | | `DEFAULT 0` (Phi chuẩn hóa / Trigger) | Tổng tiền hàng trước chiết khấu |
-| 9 | `GiamGia` | `DECIMAL(18,2)` | NOT NULL | | `CHECK (GiamGia <= TongTien)` (RB-ATT-02) | Trị giá giảm trừ từ mã Voucher |
-| 10 | `ThanhTien` | `DECIMAL(18,2)` | NOT NULL | | `TongTien - GiamGia` (Thực thu) | Số tiền thực tế khách hàng thanh toán |
-| 11 | `MaDoi` | `INT` | NULL | **FK** | Tham chiếu `DOI_VOUCHER(MaDoi)` | Mã voucher đã áp dụng |
-
-##### 28. Bảng `CHI_TIET_HOA_DON` (Chi tiết gói / sản phẩm trên hóa đơn)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaCTHD` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã dòng chi tiết hóa đơn |
-| 2 | `MaHD` | `INT` | NOT NULL | **FK** | Tham chiếu `HOA_DON(MaHD)` | Thuộc hóa đơn thanh toán nào |
-| 3 | `MaGoi` | `INT` | NULL | **FK** | Tham chiếu `GOI_DICH_VU(MaGoi)` | Gói dịch vụ đã mua (nếu có) |
-| 4 | `MaSP` | `INT` | NULL | **FK** | Tham chiếu `SAN_PHAM(MaSP)` | Sản phẩm bán lẻ đã mua (nếu có) |
-| 5 | `SoLuong` | `INT` | NOT NULL | | `CHECK (SoLuong > 0)` | Số lượng mua |
-| 6 | `DonGia` | `DECIMAL(18,2)` | NOT NULL | | `CHECK (DonGia >= 0)` | Đơn giá thực tế tại thời điểm mua |
-| *Ghi chú RB* | | | | | `CHECK ((MaGoi IS NOT NULL AND MaSP IS NULL) OR ...)` (RB-ATT-05) | Phân định rõ dòng bán gói hay bán lẻ |
-
-##### 29. Bảng `LICH_SU_TICH_DIEM` (Nhật ký biến động điểm thưởng)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaLSTD` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã biến động điểm |
-| 2 | `MaTK` | `INT` | NOT NULL | **FK** | Tham chiếu `TAI_KHOAN_LOYALTY(MaTK)` | Tài khoản nhận biến động |
-| 3 | `LoaiBienDong`| `NVARCHAR(20)` | NOT NULL | | `CHECK IN ('CongDiem', 'TruDiem')` | Loại: `CongDiem` (mua hàng) hoặc `TruDiem` (đổi) |
-| 4 | `SoDiem` | `INT` | NOT NULL | | Số điểm cộng hoặc trừ | Số lượng điểm thay đổi |
-| 5 | `MaHD` | `INT` | NULL | **FK** | Tham chiếu `HOA_DON(MaHD)` | Hóa đơn làm phát sinh cộng điểm |
-| 6 | `MaDoi` | `INT` | NULL | **FK** | Tham chiếu `DOI_VOUCHER(MaDoi)` | Lượt đổi voucher làm trừ điểm |
-| 7 | `ThoiGian` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm phát sinh giao dịch điểm |
-
-##### 30. Bảng `LICH_SU_THAY_DOI_HANG` (Nhật ký nâng / hạ hạng hội viên)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaLSH` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã bản ghi đổi hạng |
-| 2 | `MaTK` | `INT` | NOT NULL | **FK** | Tham chiếu `TAI_KHOAN_LOYALTY(MaTK)` | Tài khoản thay đổi thứ hạng |
-| 3 | `MaHangCu` | `INT` | NULL | **FK** | Tham chiếu `HANG_HOI_VIEN(MaHang)` | Hạng trước khi chuyển đổi |
-| 4 | `MaHangMoi` | `INT` | NOT NULL | **FK** | Tham chiếu `HANG_HOI_VIEN(MaHang)` | Hạng mới được xét duyệt |
-| 5 | `NgayDoiHang`| `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm hệ thống xét đổi hạng |
-| 6 | `MaHD` | `INT` | NULL | **FK** | Tham chiếu `HOA_DON(MaHD)` | Hóa đơn kích hoạt đạt ngưỡng nâng hạng |
-
----
-
-#### 4.1.4. Phân hệ 4: Cơ cấu chi nhánh & Nhân sự (Mỹ - 7 bảng)
-
-##### 31. Bảng `CHUC_VU` (Danh mục chức vụ biên chế)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaChucVu` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã chức vụ |
-| 2 | `TenCV` | `NVARCHAR(50)` | NOT NULL | **UK** | PT, KTV, LeTan, QuanLy, GiamDoc | Tên chức danh công việc |
-| 3 | `HeSoLuong` | `DECIMAL(5,2)` | NOT NULL | | `DEFAULT 1.0` | Hệ số phụ cấp chức danh |
-
-##### 32. Bảng `CHI_NHANH` (Mạng lưới 12 cơ sở phòng tập)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaCN` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã số định danh chi nhánh |
-| 2 | `TenCN` | `NVARCHAR(100)` | NOT NULL | | | Tên gọi cơ sở phòng tập |
-| 3 | `DiaChi` | `NVARCHAR(255)` | NOT NULL | | | Địa chỉ mặt bằng phòng tập |
-| 4 | `Sdt` | `VARCHAR(15)` | NOT NULL | | | Đường dây nóng Hotline chi nhánh |
-| 5 | `GioMoCua` | `TIME(0)` | NOT NULL | | `DEFAULT '06:00'` | Giờ mở cửa đón khách hàng ngày |
-| 6 | `GioDongCua`| `TIME(0)` | NOT NULL | | `DEFAULT '22:00'` | Giờ đóng cửa ngừng hoạt động |
-| 7 | `SucChua` | `INT` | NOT NULL | | `DEFAULT 600` | Sức chứa tối đa đồng thời (người) |
-| 8 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'HoatDong'` | Tình trạng vận hành cơ sở |
-
-##### 33. Bảng `DICH_VU_CHI_NHANH` (Tiện ích bố trí tại từng chi nhánh)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaDVCN` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã tiện ích chi nhánh |
-| 2 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh bố trí tiện ích |
-| 3 | `TenDichVu` | `NVARCHAR(100)` | NOT NULL | | Gym, Sauna, Bể sục, Yoga Studio | Tên phân khu tiện ích |
-| 4 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'HoatDong'` | Trạng thái sẵn sàng phục vụ |
-
-##### 34. Bảng `THIET_BI` (Trang thiết bị máy tập và cổng kiểm soát)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaThietBi` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã số thiết bị |
-| 2 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Cơ sở đang đặt thiết bị |
-| 3 | `TenThietBi`| `NVARCHAR(100)` | NOT NULL | | | Tên máy tập hoặc cổng kiểm soát |
-| 4 | `Loai` | `NVARCHAR(50)` | NOT NULL | | `CHECK IN ('MayTap', 'ThietBiCong', 'Khac')` | Phân loại thiết bị |
-| 5 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `CHECK IN ('DangHoatDong', 'BaoTri', 'Hong')` (RB-DOM-07) | Tình trạng kỹ thuật thiết bị |
-| 6 | `NgayBaoTriGanNhat`| `DATE` | NULL | | | Lần bảo dưỡng gần nhất |
-| 7 | `HanBaoTriTiepTheo`| `DATE` | NULL | | Định kỳ tối thiểu 3 tháng/lần | Hạn bảo dưỡng kỹ thuật kế tiếp |
-
-##### 35. Bảng `NHAN_SU` (Hồ sơ cán bộ nhân viên toàn chuỗi)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaNV` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã số định danh nhân sự |
-| 2 | `HoTen` | `NVARCHAR(100)` | NOT NULL | | | Họ và tên nhân viên |
-| 3 | `Sdt` | `VARCHAR(15)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Số điện thoại cá nhân |
-| 4 | `Email` | `VARCHAR(100)` | NULL | | | Email công vụ nhận thông báo |
-| 5 | `CCCD` | `VARCHAR(20)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Căn cước công dân |
-| 6 | `MaChucVu` | `INT` | NOT NULL | **FK** | Tham chiếu `CHUC_VU(MaChucVu)` | Chức vụ đảm nhiệm |
-| 7 | `MaCN_HienTai`| `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` (Phi chuẩn) | Chi nhánh đang làm việc hiện tại |
-| 8 | `LuongCoBan`| `DECIMAL(18,2)` | NOT NULL | | `CHECK (LuongCoBan > 0)` | Mức lương cơ bản theo hợp đồng |
-| 9 | `NgayVaoLam` | `DATE` | NOT NULL | | | Ngày bắt đầu ký hợp đồng làm việc |
-
-##### 36. Bảng `LICH_SU_DIEU_CHUYEN` (Lịch sử công tác điều chuyển SCD Type 2)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaDieuChuyen`| `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã quyết định điều chuyển |
-| 2 | `MaNV` | `INT` | NOT NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` | Nhân sự được điều chuyển |
-| 3 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh nơi đến công tác |
-| 4 | `NgayBatDau` | `DATE` | NOT NULL | | | Ngày bắt đầu làm việc tại cơ sở mới |
-| 5 | `NgayKetThuc`| `DATE` | NULL | | `CHECK (KetThuc >= BatDau)` (RB-ATT-03) | Ngày kết thúc công tác (NULL nếu đang mở) |
-| 6 | `MaNV_Duyet` | `INT` | NOT NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` (Ban Giám đốc) | Lãnh đạo ký duyệt quyết định |
-| *Ghi chú RB* | | | | | Unique Index `WHERE NgayKetThuc IS NULL` (RB-TUP-03) | Mỗi nhân sự chỉ có 1 bản ghi đang mở |
-
-##### 37. Bảng `CHINH_SACH_HOA_HONG` (Khung hoa hồng giảng dạy theo chi nhánh)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaChinhSach`| `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã chính sách hoa hồng |
-| 2 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh ban hành chính sách |
-| 3 | `LoaiGoi` | `NVARCHAR(50)` | NOT NULL | | Gói PT 1-1 theo các mức | Loại gói áp dụng |
-| 4 | `DonGia` | `DECIMAL(18,2)` | NULL | | Đơn giá cố định VNĐ/ca hoàn thành | Đơn giá hoa hồng cố định |
-| 5 | `TyLeHoaHong`| `DECIMAL(5,2)` | NULL | | Tỷ lệ % trên giá trị gói | Phần trăm hoa hồng tính theo gói |
-| 6 | `NgayHieuLuc`| `DATE` | NOT NULL | | | Ngày chính sách bắt đầu có hiệu lực |
-| 7 | `NgayHetHieuLuc`| `DATE` | NULL | | NULL nếu còn hiệu lực vô thời hạn | Ngày hết hiệu lực chính sách |
-| 8 | `MaNV_Duyet` | `INT` | NOT NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` (Giám đốc) | Người phê duyệt chính sách |
-| 9 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'HieuLuc'` | Tình trạng chính sách hoa hồng |
-
----
-
+| Bảng | Cột | Kiểu | Cho phép rỗng | Khóa | Mặc định | Ràng buộc | Mô tả | Người phụ trách |
+| :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
+| HOI_VIEN | MaHV | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã định danh duy nhất của hội viên | Huy |
+| HOI_VIEN | HoTen | NVARCHAR(100) | NOT NULL |  |  |  | Họ và tên đầy đủ | Huy |
+| HOI_VIEN | SDT | NVARCHAR(15) | NOT NULL | UK |  | Duy nhất toàn chuỗi | Số điện thoại liên hệ chính | Huy |
+| HOI_VIEN | Email | NVARCHAR(100) | NULL |  |  | Định dạng email hợp lệ | Thư điện tử nhận thông báo / hóa đơn | Huy |
+| HOI_VIEN | CCCD | NVARCHAR(20) | NOT NULL | UK |  | Duy nhất toàn chuỗi | Căn cước công dân định danh cá nhân | Huy |
+| HOI_VIEN | GioiTinh | NVARCHAR(10) | NOT NULL |  |  | CHECK IN (N'Nam', N'Nữ', N'Khác') | Giới tính hội viên | Huy |
+| HOI_VIEN | NgaySinh | DATE | NOT NULL |  |  | CHECK (Tuoi >= 16) (RB-DOM-01) | Ngày tháng năm sinh (đủ từ 16 tuổi) | Huy |
+| HOI_VIEN | NgayDangKy | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm đăng ký hồ sơ hội viên | Huy |
+| HOI_VIEN | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Chi nhánh đăng ký cơ sở ban đầu | Huy |
+| HOI_VIEN | MaNV | INT | NULL | FK |  | Tham chiếu NHAN_SU(MaNV) | Nhân sự tiếp nhận mở hồ sơ tại quầy | Huy |
+| THE_HOI_VIEN | MaThe | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã số thẻ tập định danh | Huy |
+| THE_HOI_VIEN | MaHV | INT | NOT NULL | FK |  | Tham chiếu HOI_VIEN(MaHV) | Hội viên sở hữu thẻ | Huy |
+| THE_HOI_VIEN | MaQR | NVARCHAR(255) | NOT NULL | UK |  | Duy nhất, có Index Seek | Chuỗi mã QR động/tĩnh dùng quét cổng | Huy |
+| THE_HOI_VIEN | NgayKichHoat | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm kích hoạt thẻ tập | Huy |
+| THE_HOI_VIEN | TrangThai | NVARCHAR(20) | NOT NULL |  | N'DangHoatDong' | (RB-DOM-04) | Trạng thái thẻ: DangHoatDong, Khoa, HetHan | Huy |
+| GOI_DICH_VU | MaGoi | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã định danh gói dịch vụ | Huy |
+| GOI_DICH_VU | TenGoi | NVARCHAR(100) | NOT NULL |  |  |  | Tên thương mại của gói tập / dịch vụ | Huy |
+| GOI_DICH_VU | LoaiGoi | NVARCHAR(50) | NOT NULL |  |  | CHECK IN ('TronGoi', 'GoiPT', 'VeSpaLe') | Phân loại gói tập | Huy |
+| GOI_DICH_VU | ThoiHanThang | INT | NULL |  |  | CHECK (ThoiHanThang >= 0) | Kỳ hạn tập (1, 3, 6, 12 tháng) nếu là trọn gói | Huy |
+| GOI_DICH_VU | SoBuoiPT | INT | NULL |  |  | CHECK (SoBuoiPT >= 0) | Số buổi tập PT (12, 24, 36) nếu là gói PT 1-1 | Huy |
+| GOI_DICH_VU | GiaTien | DECIMAL(18,0) | NOT NULL |  |  | CHECK (GiaTien > 0) (RB-DOM-06) | Đơn giá niêm yết của gói dịch vụ | Huy |
+| DANG_KY_GOI | MaDK | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã hợp đồng đăng ký gói | Huy |
+| DANG_KY_GOI | MaHV | INT | NOT NULL | FK |  | Tham chiếu HOI_VIEN(MaHV) | Hội viên đăng ký sử dụng | Huy |
+| DANG_KY_GOI | MaGoi | INT | NOT NULL | FK |  | Tham chiếu GOI_DICH_VU(MaGoi) | Gói dịch vụ đã mua | Huy |
+| DANG_KY_GOI | MaHD | INT | NOT NULL | FK |  | Tham chiếu HOA_DON(MaHD) | Hóa đơn thanh toán tương ứng | Huy |
+| DANG_KY_GOI | MaCN | INT | NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Cơ sở áp dụng (NULL nếu toàn chuỗi) | Huy |
+| DANG_KY_GOI | NgayDangKy | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm đăng ký hợp đồng | Huy |
+| DANG_KY_GOI | NgayBatDau | DATE | NOT NULL |  |  |  | Ngày bắt đầu có hiệu lực tập | Huy |
+| DANG_KY_GOI | NgayHetHan | DATE | NOT NULL |  |  | CHECK (NgayHetHan >= NgayBatDau) (RB-ATT-01) | Ngày hết hạn quyền lợi gói | Huy |
+| DANG_KY_GOI | SoBuoiTong | INT | NULL |  |  | Khởi tạo từ SoBuoiPT của gói | Tổng số buổi PT được hưởng theo hợp đồng | Huy |
+| DANG_KY_GOI | SoBuoiConLai | INT | NULL |  |  | Phi chuẩn hóa / cập nhật có kiểm soát | Số buổi PT khả dụng còn lại | Huy |
+| DANG_KY_GOI | TrangThai | NVARCHAR(20) | NOT NULL |  | N'DangHoatDong' | CHECK IN ('DangHoatDong', 'HetHan', 'DaHuy') (RB-DOM-17) | Trạng thái hợp đồng gói: DangHoatDong, HetHan, DaHuy (BR-PKG02) | Huy |
+| LICH_SU_CHECKIN | MaCheckIn | BIGINT | NOT NULL | PK | IDENTITY(1,1) | Tự tăng, Partition Scheme theo tháng | Mã định danh lượt check-in | Huy |
+| LICH_SU_CHECKIN | MaHV | INT | NOT NULL | FK |  | Tham chiếu HOI_VIEN(MaHV) | Hội viên vào cổng | Huy |
+| LICH_SU_CHECKIN | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Chi nhánh ghi nhận lượt vào | Huy |
+| LICH_SU_CHECKIN | MaThietBi | INT | NOT NULL | FK |  | Tham chiếu THIET_BI(MaThietBi) | Thiết bị cổng từ ghi nhận | Huy |
+| LICH_SU_CHECKIN | GioVao | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Mốc thời gian chính xác quét mã | Huy |
+| KY_THUAT_VIEN | MaKTV | INT | NOT NULL | PK, FK |  | Tham chiếu NHAN_SU(MaNV) | Mã kỹ thuật viên Spa | Huy |
+| KY_THUAT_VIEN | TrangThai | NVARCHAR(20) | NOT NULL |  | N'DangLamViec' |  | Trạng thái làm việc của KTV | Huy |
+| KTV_CHUYEN_MON | MaKTV | INT | NOT NULL | PK, FK |  | Tham chiếu KY_THUAT_VIEN(MaKTV) | Kỹ thuật viên phụ trách | Huy |
+| KTV_CHUYEN_MON | MaChuyenMon | INT | NOT NULL | PK, FK |  | Tham chiếu CHUYEN_MON(MaChuyenMon) | Kỹ thuật trị liệu / massage | Huy |
+| LICH_HEN_SPA | MaLichSpa | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã lịch hẹn Spa | Huy |
+| LICH_HEN_SPA | MaHV | INT | NOT NULL | FK |  | Tham chiếu HOI_VIEN(MaHV) | Hội viên đặt lịch | Huy |
+| LICH_HEN_SPA | MaKTV | INT | NOT NULL | FK |  | Tham chiếu KY_THUAT_VIEN(MaKTV) | Kỹ thuật viên thực hiện | Huy |
+| LICH_HEN_SPA | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Chi nhánh diễn ra dịch vụ | Huy |
+| LICH_HEN_SPA | MaCa | INT | NOT NULL | FK |  | Tham chiếu CA_DAY(MaCa) | Khung giờ làm dịch vụ 60 phút | Huy |
+| LICH_HEN_SPA | MaHD | INT | NOT NULL | FK |  | Tham chiếu HOA_DON(MaHD) | Hóa đơn vé Spa lẻ đã thanh toán | Huy |
+| LICH_HEN_SPA | NgayHen | DATE | NOT NULL |  |  |  | Ngày thực hiện dịch vụ | Huy |
+| LICH_HEN_SPA | TrangThai | NVARCHAR(20) | NOT NULL |  | N'DaDat' |  | Trạng thái: DaDat, HoanThanh, DaHuy | Huy |
+| CHUYEN_MON | MaChuyenMon | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã chuyên môn | Vỹ |
+| CHUYEN_MON | TenChuyenMon | NVARCHAR(100) | NOT NULL |  |  |  | Tên chuyên môn (Gym, Boxing, Yoga, Spa) | Vỹ |
+| CHUYEN_MON | LoaiChuyenMon | NVARCHAR(50) | NOT NULL |  |  |  | Phân loại nhóm kỹ năng | Vỹ |
+| HUAN_LUYEN_VIEN | MaHLV | INT | NOT NULL | PK, FK |  | Tham chiếu NHAN_SU(MaNV) | Mã huấn luyện viên PT | Vỹ |
+| HUAN_LUYEN_VIEN | HangHLV | NVARCHAR(20) | NOT NULL |  | N'Junior' |  | Hạng HLV (Junior, Senior, Master) | Vỹ |
+| HUAN_LUYEN_VIEN | TrangThai | NVARCHAR(20) | NOT NULL |  | N'DangLamViec' |  | Tình trạng công tác của PT | Vỹ |
+| HLV_CHUYEN_MON | MaHLV | INT | NOT NULL | PK, FK |  | Tham chiếu HUAN_LUYEN_VIEN(MaHLV) | Mã huấn luyện viên | Vỹ |
+| HLV_CHUYEN_MON | MaChuyenMon | INT | NOT NULL | PK, FK |  | Tham chiếu CHUYEN_MON(MaChuyenMon) | Mã chuyên môn phụ trách | Vỹ |
+| HLV_CHUYEN_MON | ChungChi | NVARCHAR(150) | NULL |  |  |  | Tên chứng chỉ chuyên môn quốc tế / quốc gia | Vỹ |
+| HLV_CHUYEN_MON | NgayCap | DATE | NULL |  |  |  | Ngày cấp chứng chỉ | Vỹ |
+| CA_DAY | MaCa | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã ca làm việc / khung giờ tập | Vỹ |
+| CA_DAY | TenCa | NVARCHAR(50) | NOT NULL |  |  |  | Tên ca (Ca sáng 1, Ca tối 2,...) | Vỹ |
+| CA_DAY | GioBatDau | TIME(0) | NOT NULL |  |  |  | Giờ bắt đầu (định mức chuẩn 60 phút) | Vỹ |
+| CA_DAY | GioKetThuc | TIME(0) | NOT NULL |  |  |  | Giờ kết thúc ca | Vỹ |
+| LICH_HEN_PT | MaLichHen | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã định danh lịch hẹn PT | Vỹ |
+| LICH_HEN_PT | MaHV | INT | NOT NULL | FK |  | Tham chiếu HOI_VIEN(MaHV) | Hội viên đặt lịch | Vỹ |
+| LICH_HEN_PT | MaHLV | INT | NOT NULL | FK |  | Tham chiếu HUAN_LUYEN_VIEN(MaHLV) | Huấn luyện viên phụ trách buổi tập | Vỹ |
+| LICH_HEN_PT | MaDK | INT | NOT NULL | FK |  | Tham chiếu DANG_KY_GOI(MaDK) | Hợp đồng gói PT đang sử dụng | Vỹ |
+| LICH_HEN_PT | MaCa | INT | NOT NULL | FK |  | Tham chiếu CA_DAY(MaCa) | Khung giờ ca tập | Vỹ |
+| LICH_HEN_PT | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Chi nhánh diễn ra buổi tập | Vỹ |
+| LICH_HEN_PT | NgayTap | DATE | NOT NULL |  |  |  | Ngày diễn ra buổi tập | Vỹ |
+| LICH_HEN_PT | TrangThai | NVARCHAR(20) | NOT NULL |  | N'DaDat' | (RB-TUP-01 Unique) | Trạng thái: DaDat, XacNhan, HoanThanh, DaHuy | Vỹ |
+| LICH_HEN_PT | ThoiDiemHuy | DATETIME2(0) | NULL |  |  | CHECK (Huy >= 2h) (RB-ATT-04) | Mốc thời gian hội viên hủy lịch hẹn | Vỹ |
+| CHI_TIET_BUOI_TAP | MaBuoiTap | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã buổi tập hoàn thành | Vỹ |
+| CHI_TIET_BUOI_TAP | MaLichHen | INT | NOT NULL | UK, FK |  | Tham chiếu LICH_HEN_PT(MaLichHen) | Lịch hẹn tương ứng (quan hệ 1-1) | Vỹ |
+| CHI_TIET_BUOI_TAP | ThoiDiemHoanThanh | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm PT bấm xác nhận hoàn thành | Vỹ |
+| CHI_TIET_BUOI_TAP | NoiDungTap | NVARCHAR(500) | NULL |  |  |  | Giáo án các nhóm cơ đã tập trong ca | Vỹ |
+| CHI_TIET_BUOI_TAP | GhiChuTienDo | NVARCHAR(500) | NULL |  |  |  | Nhận xét thể lực và dặn dò của PT | Vỹ |
+| CHI_SO_THE_HINH | MaInBody | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã bản ghi đo InBody | Vỹ |
+| CHI_SO_THE_HINH | MaHV | INT | NOT NULL | FK |  | Tham chiếu HOI_VIEN(MaHV) | Hội viên được đo chỉ số | Vỹ |
+| CHI_SO_THE_HINH | MaHLV | INT | NOT NULL | FK |  | Tham chiếu HUAN_LUYEN_VIEN(MaHLV) | PT phụ trách buổi tập gắn với lần đo | Vỹ |
+| CHI_SO_THE_HINH | MaBuoiTap | INT | NOT NULL | FK |  | Tham chiếu CHI_TIET_BUOI_TAP (RB-REL-04); buổi tập phải hoàn thành | Buổi tập đã hoàn thành gắn với lần đo | Vỹ |
+| CHI_SO_THE_HINH | NgayDo | DATE | NOT NULL |  |  |  | Ngày thực hiện đo sinh trắc | Vỹ |
+| CHI_SO_THE_HINH | ChieuCao | DECIMAL(5,2) | NOT NULL |  |  | Đơn vị cm | Chiều cao đo được | Vỹ |
+| CHI_SO_THE_HINH | CanNang | DECIMAL(5,2) | NOT NULL |  |  | Đơn vị kg | Cân nặng đo được | Vỹ |
+| CHI_SO_THE_HINH | TyLeMo_PBF | DECIMAL(5,2) | NOT NULL |  |  | Đơn vị % | Tỷ lệ mỡ cơ thể | Vỹ |
+| CHI_SO_THE_HINH | KhoiLuongCo_SMM | DECIMAL(5,2) | NOT NULL |  |  | Đơn vị kg | Khối lượng cơ vân xương | Vỹ |
+| CHI_SO_THE_HINH | BMI | DECIMAL(5,2) | NOT NULL |  |  | Chỉ số khối cơ thể | BMI tính toán | Vỹ |
+| CHI_SO_THE_HINH | GhiChu | NVARCHAR(255) | NULL |  |  |  | Lưu ý thể trạng học viên | Vỹ |
+| DANH_GIA_PT | MaDanhGia | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã bản ghi đánh giá | Vỹ |
+| DANH_GIA_PT | MaBuoiTap | INT | NOT NULL | UK, FK |  | Tham chiếu CHI_TIET_BUOI_TAP (RB-REL-04) | Buổi tập được chấm sao (mỗi ca tối đa 1 đánh giá) | Vỹ |
+| DANH_GIA_PT | SoSao | INT | NOT NULL |  |  | CHECK (SoSao BETWEEN 1 AND 5) (RB-DOM-02) | Điểm chấm từ 1 đến 5 sao | Vỹ |
+| DANH_GIA_PT | NhanXet | NVARCHAR(500) | NULL |  |  |  | Nhận xét phản hồi của hội viên | Vỹ |
+| DANH_GIA_PT | NgayDanhGia | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm gửi đánh giá | Vỹ |
+| MUC_TIEU_TAP_LUYEN | MaMucTieu | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã mục tiêu tập luyện | Vỹ |
+| MUC_TIEU_TAP_LUYEN | MaHV | INT | NOT NULL | FK |  | Tham chiếu HOI_VIEN(MaHV) | Hội viên thiết lập mục tiêu | Vỹ |
+| MUC_TIEU_TAP_LUYEN | LoaiMucTieu | NVARCHAR(50) | NOT NULL |  |  | CHECK (LoaiMucTieu IN (N'Giảm mỡ', N'Tăng cơ', N'Giữ dáng')) (BR-GOAL02) | Loại hình mục tiêu tập luyện | Vỹ |
+| MUC_TIEU_TAP_LUYEN | CanNangMucTieu | DECIMAL(5,2) | NULL |  |  | Đơn vị kg; CHECK (CanNangMucTieu IS NULL OR CanNangMucTieu > 0) (BR-GOAL02) | Cân nặng đích mong muốn | Vỹ |
+| MUC_TIEU_TAP_LUYEN | HanHoanThanh | DATE | NULL |  |  |  | Hạn hoàn thành mục tiêu | Vỹ |
+| MUC_TIEU_TAP_LUYEN | TrangThai | NVARCHAR(20) | NOT NULL |  | N'DangThucHien' | CHECK (TrangThai IN (N'DangThucHien', N'DatDuoc', N'Huy')) (BR-GOAL03) | Trạng thái: DangThucHien, DatDuoc, Huy | Vỹ |
+| DANH_MUC_SP | MaDM | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã danh mục sản phẩm | Quyên |
+| DANH_MUC_SP | TenDM | NVARCHAR(100) | NOT NULL |  |  |  | Tên nhóm hàng (Thực phẩm bổ sung, Phụ kiện, Nước) | Quyên |
+| SAN_PHAM | MaSP | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã định danh sản phẩm | Quyên |
+| SAN_PHAM | TenSP | NVARCHAR(150) | NOT NULL |  |  |  | Tên thương mại của sản phẩm | Quyên |
+| SAN_PHAM | MaDM | INT | NOT NULL | FK |  | Tham chiếu DANH_MUC_SP(MaDM) | Thuộc danh mục phân loại | Quyên |
+| SAN_PHAM | GiaBan | DECIMAL(18,0) | NOT NULL |  |  | CHECK (GiaBan > 0) (RB-DOM-06) | Đơn giá bán lẻ niêm yết tại quầy | Quyên |
+| TON_KHO | MaCN | INT | NOT NULL | PK, FK |  | Tham chiếu CHI_NHANH(MaCN) | Chi nhánh sở hữu kho | Quyên |
+| TON_KHO | MaSP | INT | NOT NULL | PK, FK |  | Tham chiếu SAN_PHAM(MaSP) | Mã sản phẩm lưu kho | Quyên |
+| TON_KHO | SoLuongTon | INT | NOT NULL |  | 0 | CHECK (SoLuongTon >= 0) (RB-DOM-05) | Số lượng tồn kho thực tế khả dụng | Quyên |
+| PHIEU_KHO | MaPhieu | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã số phiếu kho | Quyên |
+| PHIEU_KHO | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Kho chi nhánh thực hiện | Quyên |
+| PHIEU_KHO | MaNV | INT | NOT NULL | FK |  | Tham chiếu NHAN_SU(MaNV) | Nhân sự lập phiếu kho | Quyên |
+| PHIEU_KHO | LoaiPhieu | NVARCHAR(20) | NOT NULL |  |  | CHECK IN ('Nhap', 'Xuat', 'KiemKe') | Loại giao dịch kho hàng | Quyên |
+| PHIEU_KHO | NgayLap | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm lập phiếu kho | Quyên |
+| PHIEU_KHO | LyDo | NVARCHAR(255) | NULL |  |  |  | Ghi chú lý do nhập/xuất/điều chỉnh | Quyên |
+| CHI_TIET_PHIEU_KHO | MaPhieu | INT | NOT NULL | PK, FK |  | Tham chiếu PHIEU_KHO(MaPhieu) | Thuộc phiếu kho nào | Quyên |
+| CHI_TIET_PHIEU_KHO | MaSP | INT | NOT NULL | PK, FK |  | Tham chiếu SAN_PHAM(MaSP) | Mặt hàng biến động | Quyên |
+| CHI_TIET_PHIEU_KHO | SoLuong | INT | NOT NULL |  |  | CHECK (SoLuong > 0) | Số lượng nhập / xuất | Quyên |
+| HANG_HOI_VIEN | MaHang | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã hạng hội viên | Quyên |
+| HANG_HOI_VIEN | TenHang | NVARCHAR(50) | NOT NULL | UK |  | Silver, Gold, Platinum | Tên hạng thành viên | Quyên |
+| HANG_HOI_VIEN | ChiTieuTu | DECIMAL(18,0) | NOT NULL |  |  |  | Ngưỡng chi tiêu tối thiểu 12 tháng | Quyên |
+| HANG_HOI_VIEN | ChiTieuDen | DECIMAL(18,0) | NULL |  |  | NULL đối với hạng cao nhất (Platinum) | Ngưỡng chi tiêu tối đa | Quyên |
+| TAI_KHOAN_LOYALTY | MaTK | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã tài khoản Loyalty | Quyên |
+| TAI_KHOAN_LOYALTY | MaHV | INT | NOT NULL | UK, FK |  | Tham chiếu HOI_VIEN(MaHV) (quan hệ 1-1) | Hội viên sở hữu tài khoản | Quyên |
+| TAI_KHOAN_LOYALTY | MaHang | INT | NOT NULL | FK |  | Tham chiếu HANG_HOI_VIEN(MaHang) | Hạng hội viên hiện tại | Quyên |
+| TAI_KHOAN_LOYALTY | DiemHienTai | INT | NOT NULL |  | 0 | (DER - cập nhật qua Trigger) | Số điểm thưởng khả dụng để đổi voucher | Quyên |
+| TAI_KHOAN_LOYALTY | TongChiTieu12Thang | DECIMAL(18,0) | NOT NULL |  | 0 | (DER - Rolling window) | Tổng tiền tích lũy 12 tháng để xét hạng | Quyên |
+| CHI_TIEU_THANG_HOI_VIEN | MaHV | INT | NOT NULL | PK, FK |  | Tham chiếu HOI_VIEN(MaHV); khóa chính ghép (MaHV, Nam, Thang). | Hội viên có phát sinh tổng chi tiêu theo tháng. | Quyên |
+| CHI_TIEU_THANG_HOI_VIEN | Nam | INT | NOT NULL | PK |  | Khóa chính ghép (MaHV, Nam, Thang). | Năm ghi nhận chi tiêu. | Quyên |
+| CHI_TIEU_THANG_HOI_VIEN | Thang | INT | NOT NULL | PK |  | CHECK (Thang BETWEEN 1 AND 12); khóa chính ghép (MaHV, Nam, Thang). | Tháng ghi nhận chi tiêu. | Quyên |
+| CHI_TIEU_THANG_HOI_VIEN | TongChiTieu | DECIMAL(18,0) | NOT NULL |  | 0 | CHECK (TongChiTieu >= 0); bảng phụ trợ tổng hợp theo tháng. | Tổng chi tiêu của hội viên trong tháng. | Quyên |
+| UU_DAI_VOUCHER | MaUuDai | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã chính sách voucher ưu đãi | Quyên |
+| UU_DAI_VOUCHER | TenUuDai | NVARCHAR(150) | NOT NULL |  |  |  | Tên ưu đãi hiển thị | Quyên |
+| UU_DAI_VOUCHER | DiemCanDoi | INT | NOT NULL |  |  | CHECK (DiemCanDoi > 0) (RB-REL-03) | Số điểm Loyalty cần tiêu tốn để đổi | Quyên |
+| UU_DAI_VOUCHER | GiaTriGiam | DECIMAL(18,0) | NOT NULL |  |  | CHECK (GiaTriGiam > 0) | Trị giá giảm trừ trực tiếp trên hóa đơn | Quyên |
+| UU_DAI_VOUCHER | SoNgayHieuLuc | INT | NOT NULL |  | 30 |  | Hạn dùng tính từ ngày đổi (ngày) | Quyên |
+| UU_DAI_VOUCHER | TrangThai | NVARCHAR(20) | NOT NULL |  | N'KhaDung' |  | Tình trạng áp dụng của ưu đãi | Quyên |
+| DOI_VOUCHER | MaDoi | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã voucher thực tế được cấp | Quyên |
+| DOI_VOUCHER | MaTK | INT | NOT NULL | FK |  | Tham chiếu TAI_KHOAN_LOYALTY(MaTK) | Tài khoản hội viên sở hữu voucher | Quyên |
+| DOI_VOUCHER | MaUuDai | INT | NOT NULL | FK |  | Tham chiếu UU_DAI_VOUCHER(MaUuDai) | Thuộc chính sách ưu đãi nào | Quyên |
+| DOI_VOUCHER | NgayDoi | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm thực hiện đổi điểm | Quyên |
+| DOI_VOUCHER | HanSuDung | DATE | NOT NULL |  |  | Tính từ NgayDoi + SoNgayHieuLuc ngày; giá trị được ghi nhận khi cấp voucher. | Ngày hết hạn của mã voucher | Quyên |
+| HOA_DON | MaHD | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã số hóa đơn duy nhất toàn chuỗi | Quyên |
+| HOA_DON | NgayLap | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm lập hóa đơn | Quyên |
+| HOA_DON | MaHV | INT | NULL | FK |  | Tham chiếu HOI_VIEN(MaHV) (NULL nếu vãng lai) | Hội viên thanh toán | Quyên |
+| HOA_DON | MaNV | INT | NOT NULL | FK |  | Tham chiếu NHAN_SU(MaNV) | Nhân sự thu ngân lập hóa đơn | Quyên |
+| HOA_DON | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Chi nhánh phát sinh doanh thu | Quyên |
+| HOA_DON | KenhBan | NVARCHAR(20) | NOT NULL |  |  | CHECK IN ('TaiQuay', 'Online') | Kênh giao dịch | Quyên |
+| HOA_DON | PhuongThucTT | NVARCHAR(20) | NOT NULL |  |  | CHECK IN ('TienMat', 'The', 'VNPay') (RB-DOM-03) | Phương thức thanh toán | Quyên |
+| HOA_DON | TongTien | DECIMAL(18,0) | NOT NULL |  | 0 | (Phi chuẩn hóa / Trigger) | Tổng tiền hàng trước chiết khấu | Quyên |
+| HOA_DON | GiamGia | DECIMAL(18,0) | NOT NULL |  |  | CHECK (GiamGia <= TongTien) (RB-ATT-02) | Trị giá giảm trừ từ mã Voucher | Quyên |
+| HOA_DON | ThanhTien | DECIMAL(18,0) | NOT NULL |  |  | TongTien - GiamGia (Thực thu) | Số tiền thực tế khách hàng thanh toán | Quyên |
+| HOA_DON | MaDoi | INT | NULL | FK |  | Tham chiếu DOI_VOUCHER(MaDoi) | Mã voucher đã áp dụng | Quyên |
+| CHI_TIET_HOA_DON | MaCTHD | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã dòng chi tiết hóa đơn | Quyên |
+| CHI_TIET_HOA_DON | MaHD | INT | NOT NULL | FK |  | Tham chiếu HOA_DON(MaHD) | Thuộc hóa đơn thanh toán nào | Quyên |
+| CHI_TIET_HOA_DON | MaGoi | INT | NULL | FK |  | Tham chiếu GOI_DICH_VU(MaGoi); CHECK ((MaGoi IS NOT NULL AND MaSP IS NULL) OR (MaGoi IS NULL AND MaSP IS NOT NULL)). | Gói dịch vụ đã mua (nếu có) | Quyên |
+| CHI_TIET_HOA_DON | MaSP | INT | NULL | FK |  | Tham chiếu SAN_PHAM(MaSP); CHECK ((MaGoi IS NOT NULL AND MaSP IS NULL) OR (MaGoi IS NULL AND MaSP IS NOT NULL)). | Sản phẩm bán lẻ đã mua (nếu có) | Quyên |
+| CHI_TIET_HOA_DON | SoLuong | INT | NOT NULL |  |  | CHECK (SoLuong > 0) | Số lượng mua | Quyên |
+| CHI_TIET_HOA_DON | DonGia | DECIMAL(18,0) | NOT NULL |  |  | CHECK (DonGia >= 0) | Đơn giá thực tế tại thời điểm mua | Quyên |
+| LICH_SU_TICH_DIEM | MaLSTD | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã biến động điểm | Quyên |
+| LICH_SU_TICH_DIEM | MaTK | INT | NOT NULL | FK |  | Tham chiếu TAI_KHOAN_LOYALTY(MaTK) | Tài khoản nhận biến động | Quyên |
+| LICH_SU_TICH_DIEM | LoaiBienDong | NVARCHAR(20) | NOT NULL |  |  | CHECK IN ('CongDiem', 'TruDiem') | Loại: CongDiem (mua hàng) hoặc TruDiem (đổi) | Quyên |
+| LICH_SU_TICH_DIEM | SoDiem | INT | NOT NULL |  |  | Số điểm cộng hoặc trừ | Số lượng điểm thay đổi | Quyên |
+| LICH_SU_TICH_DIEM | MaHD | INT | NULL | FK |  | Tham chiếu HOA_DON(MaHD) | Hóa đơn làm phát sinh cộng điểm | Quyên |
+| LICH_SU_TICH_DIEM | MaDoi | INT | NULL | FK |  | Tham chiếu DOI_VOUCHER(MaDoi) | Lượt đổi voucher làm trừ điểm | Quyên |
+| LICH_SU_TICH_DIEM | ThoiGian | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm phát sinh giao dịch điểm | Quyên |
+| LICH_SU_THAY_DOI_HANG | MaLSH | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã bản ghi đổi hạng | Quyên |
+| LICH_SU_THAY_DOI_HANG | MaTK | INT | NOT NULL | FK |  | Tham chiếu TAI_KHOAN_LOYALTY(MaTK) | Tài khoản thay đổi thứ hạng | Quyên |
+| LICH_SU_THAY_DOI_HANG | MaHangCu | INT | NULL | FK |  | Tham chiếu HANG_HOI_VIEN(MaHang) | Hạng trước khi chuyển đổi | Quyên |
+| LICH_SU_THAY_DOI_HANG | MaHangMoi | INT | NOT NULL | FK |  | Tham chiếu HANG_HOI_VIEN(MaHang) | Hạng mới được xét duyệt | Quyên |
+| LICH_SU_THAY_DOI_HANG | NgayDoiHang | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm hệ thống xét đổi hạng | Quyên |
+| CHUC_VU | MaChucVu | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã chức vụ | Mỹ |
+| CHUC_VU | TenCV | NVARCHAR(50) | NOT NULL | UK |  | PT, KTV, LeTan, QuanLy, GiamDoc | Tên chức danh công việc | Mỹ |
+| CHUC_VU | HeSoLuong | DECIMAL(5,2) | NOT NULL |  | 1.0 |  | Hệ số phụ cấp chức danh | Mỹ |
+| CHI_NHANH | MaCN | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã số định danh chi nhánh | Mỹ |
+| CHI_NHANH | TenCN | NVARCHAR(100) | NOT NULL |  |  |  | Tên gọi cơ sở phòng tập | Mỹ |
+| CHI_NHANH | DiaChi | NVARCHAR(255) | NOT NULL |  |  |  | Địa chỉ mặt bằng phòng tập | Mỹ |
+| CHI_NHANH | Sdt | NVARCHAR(15) | NOT NULL |  |  |  | Đường dây nóng Hotline chi nhánh | Mỹ |
+| CHI_NHANH | GioMoCua | TIME(0) | NOT NULL |  | '06:00' |  | Giờ mở cửa đón khách hàng ngày | Mỹ |
+| CHI_NHANH | GioDongCua | TIME(0) | NOT NULL |  | '22:00' |  | Giờ đóng cửa ngừng hoạt động | Mỹ |
+| CHI_NHANH | SucChua | INT | NOT NULL |  | 600 |  | Sức chứa tối đa đồng thời (người) | Mỹ |
+| CHI_NHANH | TrangThai | NVARCHAR(20) | NOT NULL |  | N'HoatDong' |  | Tình trạng vận hành cơ sở | Mỹ |
+| DICH_VU_CHI_NHANH | MaDVCN | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã tiện ích chi nhánh | Mỹ |
+| DICH_VU_CHI_NHANH | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Chi nhánh bố trí tiện ích | Mỹ |
+| DICH_VU_CHI_NHANH | TenDichVu | NVARCHAR(100) | NOT NULL |  |  | Gym, Sauna, Bể sục, Yoga Studio | Tên phân khu tiện ích | Mỹ |
+| DICH_VU_CHI_NHANH | TrangThai | NVARCHAR(20) | NOT NULL |  | N'HoatDong' |  | Trạng thái sẵn sàng phục vụ | Mỹ |
+| THIET_BI | MaThietBi | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã số thiết bị | Mỹ |
+| THIET_BI | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Cơ sở đang đặt thiết bị | Mỹ |
+| THIET_BI | TenThietBi | NVARCHAR(100) | NOT NULL |  |  |  | Tên máy tập hoặc cổng kiểm soát | Mỹ |
+| THIET_BI | Loai | NVARCHAR(50) | NOT NULL |  |  | CHECK IN ('MayTap', 'ThietBiCong', 'Khac') | Phân loại thiết bị | Mỹ |
+| THIET_BI | TrangThai | NVARCHAR(20) | NOT NULL |  |  | CHECK IN ('DangHoatDong', 'BaoTri', 'Hong') (RB-DOM-07) | Tình trạng kỹ thuật thiết bị | Mỹ |
+| THIET_BI | NgayBaoTriGanNhat | DATE | NULL |  |  |  | Lần bảo dưỡng gần nhất | Mỹ |
+| THIET_BI | HanBaoTriTiepTheo | DATE | NULL |  |  | Định kỳ tối thiểu 3 tháng/lần | Hạn bảo dưỡng kỹ thuật kế tiếp | Mỹ |
+| NHAN_SU | MaNV | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã số định danh nhân sự | Mỹ |
+| NHAN_SU | HoTen | NVARCHAR(100) | NOT NULL |  |  |  | Họ và tên nhân viên | Mỹ |
+| NHAN_SU | Sdt | NVARCHAR(15) | NOT NULL | UK |  | Duy nhất toàn chuỗi | Số điện thoại cá nhân | Mỹ |
+| NHAN_SU | Email | NVARCHAR(100) | NULL |  |  |  | Email công vụ nhận thông báo | Mỹ |
+| NHAN_SU | CCCD | NVARCHAR(20) | NOT NULL | UK |  | Duy nhất toàn chuỗi | Căn cước công dân | Mỹ |
+| NHAN_SU | MaChucVu | INT | NOT NULL | FK |  | Tham chiếu CHUC_VU(MaChucVu) | Chức vụ đảm nhiệm | Mỹ |
+| NHAN_SU | MaCN_HienTai | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) (Phi chuẩn) | Chi nhánh đang làm việc hiện tại | Mỹ |
+| NHAN_SU | LuongCoBan | DECIMAL(18,0) | NOT NULL |  |  | CHECK (LuongCoBan > 0) | Mức lương cơ bản theo hợp đồng | Mỹ |
+| NHAN_SU | NgayVaoLam | DATE | NOT NULL |  |  |  | Ngày bắt đầu ký hợp đồng làm việc | Mỹ |
+| LICH_SU_DIEU_CHUYEN | MaDieuChuyen | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã quyết định điều chuyển | Mỹ |
+| LICH_SU_DIEU_CHUYEN | MaNV | INT | NOT NULL | FK |  | Tham chiếu NHAN_SU(MaNV) | Nhân sự được điều chuyển | Mỹ |
+| LICH_SU_DIEU_CHUYEN | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Chi nhánh nơi đến công tác | Mỹ |
+| LICH_SU_DIEU_CHUYEN | NgayBatDau | DATE | NOT NULL |  |  |  | Ngày bắt đầu làm việc tại cơ sở mới | Mỹ |
+| LICH_SU_DIEU_CHUYEN | NgayKetThuc | DATE | NULL |  |  | CHECK (NgayKetThuc >= NgayBatDau) (RB-ATT-03); filtered unique index WHERE NgayKetThuc IS NULL: mỗi nhân sự có tối đa một bản ghi điều chuyển đang mở. | Ngày kết thúc công tác (NULL nếu đang mở) | Mỹ |
+| LICH_SU_DIEU_CHUYEN | MaNV_Duyet | INT | NOT NULL | FK |  | Tham chiếu NHAN_SU(MaNV) (Ban Giám đốc) | Lãnh đạo ký duyệt quyết định | Mỹ |
+| CHINH_SACH_HOA_HONG | MaChinhSach | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã chính sách hoa hồng | Mỹ |
+| CHINH_SACH_HOA_HONG | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN) | Chi nhánh ban hành chính sách | Mỹ |
+| CHINH_SACH_HOA_HONG | LoaiGoi | NVARCHAR(50) | NOT NULL |  |  | Gói PT 1-1 theo các mức | Loại gói áp dụng | Mỹ |
+| CHINH_SACH_HOA_HONG | DonGia | DECIMAL(18,0) | NULL |  |  | Đơn giá cố định VNĐ/ca hoàn thành | Đơn giá hoa hồng cố định | Mỹ |
+| CHINH_SACH_HOA_HONG | TyLeHoaHong | DECIMAL(5,2) | NULL |  |  | Tỷ lệ % trên giá trị gói | Phần trăm hoa hồng tính theo gói | Mỹ |
+| CHINH_SACH_HOA_HONG | NgayHieuLuc | DATE | NOT NULL |  |  |  | Ngày chính sách bắt đầu có hiệu lực | Mỹ |
+| CHINH_SACH_HOA_HONG | NgayHetHieuLuc | DATE | NULL |  |  | NULL nếu còn hiệu lực vô thời hạn | Ngày hết hiệu lực chính sách | Mỹ |
+| CHINH_SACH_HOA_HONG | MaNV_Duyet | INT | NOT NULL | FK |  | Tham chiếu NHAN_SU(MaNV) (Giám đốc) | Người phê duyệt chính sách | Mỹ |
+| CHINH_SACH_HOA_HONG | TrangThai | NVARCHAR(20) | NOT NULL |  | N'HieuLuc' |  | Tình trạng chính sách hoa hồng | Mỹ |
+| HOA_HONG_BUOI_TAP | MaHoaHong | INT | NOT NULL | PK | IDENTITY(1,1) |  | Mã bản ghi hoa hồng buổi tập. | Mỹ |
+| HOA_HONG_BUOI_TAP | MaCN | INT | NOT NULL | FK |  | Tham chiếu CHI_NHANH(MaCN). | Chi nhánh nơi diễn ra buổi tập. | Mỹ |
+| HOA_HONG_BUOI_TAP | SoTienHoaHong | DECIMAL(18,0) | NOT NULL |  |  | CHECK (SoTienHoaHong >= 0). | Tiền hoa hồng ghi nhận cho buổi tập. | Mỹ |
+| HOA_HONG_BUOI_TAP | MaBuoiTap | INT | NOT NULL | FK |  | Tham chiếu CHI_TIET_BUOI_TAP(MaBuoiTap). | Buổi tập làm phát sinh hoa hồng. | Mỹ |
+| HOA_HONG_BUOI_TAP | MaHLV | INT | NOT NULL | FK |  | Tham chiếu HUAN_LUYEN_VIEN(MaHLV). | Huấn luyện viên được ghi nhận hoa hồng. | Mỹ |
+| HOA_HONG_BUOI_TAP | ThoiGianGhiNhan | DATETIME2(0) | NOT NULL |  | SYSUTCDATETIME() |  | Thời điểm hệ thống ghi nhận hoa hồng. | Mỹ |
 ### 4.2. Danh mục các thuộc tính suy diễn (Derived Attributes)
 
 > [!NOTE]
