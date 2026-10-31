@@ -682,6 +682,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 35. NHAN_SU (MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu*, MaCN_HienTai*, LuongCoBan, NgayVaoLam)
 36. LICH_SU_DIEU_CHUYEN (MaDieuChuyen, MaNV*, MaCN*, NgayBatDau, NgayKetThuc, MaNV_Duyet*)
 37. CHINH_SACH_HOA_HONG (MaChinhSach, MaCN*, LoaiGoi, DonGia, TyLeHoaHong, NgayHieuLuc, NgayHetHieuLuc, MaNV_Duyet*, TrangThai)
+38. HOA_HONG_BUOI_TAP (MaHoaHong, MaBuoiTap*, MaHLV*, MaCN*, SoTienHoaHong, ThoiGianGhiNhan)
 ```
 
 ### 3.2. Phụ thuộc hàm & Đánh giá dạng chuẩn (Normalization)
@@ -887,7 +888,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 *Phụ trách 7 bảng: `CHUC_VU`, `CHI_NHANH`, `DICH_VU_CHI_NHANH`, `THIET_BI`, `NHAN_SU`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG`.*
 
 32. **Bảng `CHUC_VU`:**
-   - **Khóa chính:** `MaChucVu`. Khóa ứng viên: `TenCV`.
+   - **Khóa chính:** `MaChucVu`. Khóa ứng viên ngoài khóa chính: `TenCV`.
    - **Tập phụ thuộc hàm:**
      + $F_1: \text{MaChucVu} \rightarrow \text{TenCV, HeSoLuong}$   
      + $F_2: \text{TenCV} \rightarrow \text{MaChucVu, HeSoLuong}$   
@@ -912,25 +913,32 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
    - **Đánh giá dạng chuẩn:** Đạt BCNF. Mỗi thiết bị (bao gồm thiết bị tập và thiết bị cổng) gắn cố định với một chi nhánh. Mọi thuộc tính không khóa đều phụ thuộc trực tiếp vào khóa chính `MaThietBi`.
 
 35. **Bảng `NHAN_SU`:**
-   - **Khóa chính:** `MaNV`. Khóa ứng viên: `CCCD`.
+   - **Khóa chính:** `MaNV`. Khóa ứng viên ngoài khóa chính: `CCCD`.
    - **Tập phụ thuộc hàm:**
      + $F_1: \text{MaNV} \rightarrow \text{HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
      + $F_2: \text{CCCD} \rightarrow \text{MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
    - **Đánh giá dạng chuẩn:** Đạt BCNF. Tồn tại hai khóa ứng viên là `MaNV` và `CCCD`. Mọi vế trái của các phụ thuộc hàm đều là siêu khóa. (Ghi chú: Thuộc tính `MaCN_HienTai` là thuộc tính dư thừa có chủ đích được lưu giữ lại nhằm tối ưu tốc độ đọc phân quyền chi nhánh; chi tiết giải trình và cơ chế đồng bộ được đăng ký tại Mục 3.4 Nhật ký phi chuẩn hóa).
 
 36. **Bảng `LICH_SU_DIEU_CHUYEN`:**
-   - **Khóa chính:** `MaDieuChuyen`. Khóa ứng viên: `{MaNV, NgayBatDau}`.
+   - **Khóa chính:** `MaDieuChuyen`. Khóa ứng viên ngoài khóa chính: `{MaNV, NgayBatDau}`.
    - **Tập phụ thuộc hàm:**
      + $F_1: \text{MaDieuChuyen} \rightarrow \text{MaNV, MaCN, NgayBatDau, NgayKetThuc, MaNV\_Duyet}$
      + $F_2: \text{MaNV, NgayBatDau} \rightarrow \text{MaDieuChuyen, MaCN, NgayKetThuc, MaNV\_Duyet}$
    - **Đánh giá dạng chuẩn:** Đạt BCNF. Tồn tại hai khóa ứng viên là `MaDieuChuyen` và `MaNV, NgayBatDau`, mọi vế trái của các phụ thuộc hàm đều là siêu khóa.
 
 37. **Bảng `CHINH_SACH_HOA_HONG`:**
-   - **Khóa chính:** `MaChinhSach`. Khóa ứng viên: `{MaCN, LoaiGoi, NgayHieuLuc}`.
+   - **Khóa chính:** `MaChinhSach`. Khóa ứng viên ngoài khóa chính: `{MaCN, LoaiGoi, NgayHieuLuc}`.
    - **Tập phụ thuộc hàm:**
      + $F_1: \text{MaChinhSach} \rightarrow \text{MaCN, LoaiGoi, DonGia, TyLeHoaHong, NgayHieuLuc, NgayHetHieuLuc, MaNV\_Duyet, TrangThai}$
      + $F_2: \text{MaCN, LoaiGoi, NgayHieuLuc} \rightarrow \text{MaChinhSach, DonGia, TyLeHoaHong, NgayHetHieuLuc, MaNV\_Duyet, TrangThai}$
    - **Đánh giá dạng chuẩn:** Đạt BCNF. Mọi thuộc tính không khóa đều phụ thuộc trực tiếp vào khóa chính `MaChinhSach`.
+
+38. **Bảng `HOA_HONG_BUOI_TAP`:**
+   - **Khóa chính:** `MaHoaHong`. Khóa ứng viên ngoài khóa chính: `MaBuoiTap`.
+   - **Tập phụ thuộc hàm:**
+     + $F_1: \text{MaHoaHong} \rightarrow \text{MaBuoiTap, MaHLV, MaCN, SoTienHoaHong, ThoiGianGhiNhan}$
+     + $F_1: \text{MaBuoiTap} \rightarrow \text{MaHoaHong, MaHLV, MaCN, SoTienHoaHong, ThoiGianGhiNhan}$
+   - **Đánh giá dạng chuẩn:** Mọi phụ thuộc hàm trong $F$ đều có vế trái (`MaHoaHong`, `MaBuoiTap`) là một siêu khóa / khóa ứng viên. Không tồn tại phụ thuộc hàm từng phần hay phụ thuộc hàm bắc cầu. (Ghi chú: Các thuộc tính `SoTienHoaHong`, `MaHLV`, `MaCN` là dữ liệu dẫn xuất và dư thừa có chủ đích được lưu giữ lại nhằm lưu lại lịch sử thu nhập và tối ưu tốc độ truy vấn chốt sổ hoa hồng PT (Bài toán 5); chi tiết giải trình và cơ chế đồng bộ được đăng ký tại Mục 3.4 Nhật ký phi chuẩn hóa).
 
 ---
 
@@ -961,7 +969,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 | **5** | Cột `TongTien`, `ThanhTien` trong bảng `HOA_DON` | Hóa đơn & Bán lẻ | Báo cáo doanh thu theo chi nhánh, đóng ca và so sánh toàn chuỗi không cần `SUM()` quét qua hàng triệu dòng `CHI_TIET_HOA_DON`. | Dư thừa dữ liệu giữa bảng cha và bảng con chi tiết. | `ThanhTien` trên hóa đơn là **Computed Column**; `TongTien` trên hóa đơn cập nhật qua Trigger sau khi ghi nhận các dòng chi tiết. | Báo cáo doanh thu đóng ca chi nhánh chạy tức thời **< 50ms**. |
 | **6** | Bảng tổng hợp `TONG_HOP_DOANH_THU_NGAY` và `TONG_HOP_CHECKIN_GIO` | Nhân sự & Báo cáo | Tính toán sẵn (pre-aggregation) dữ liệu doanh thu ngày và lượt khách theo khung giờ để phục vụ Dashboard giám đốc (KB8, KB5) tức thời. | Bảng dữ liệu dẫn xuất, tốn tài nguyên chạy batch job định kỳ. | **SQL Server Agent Job** kích hoạt tự động lúc 00:00 hàng ngày (hoặc lúc đóng ca) để tổng hợp dữ liệu. | Thời gian hiển thị Dashboard phân tích 12 chi nhánh từ 15-30 giây giảm xuống **< 200ms**. |
 | **7** | Các cột `MaHV`, `MaCN` trong `LICH_HEN_SPA` | Hội viên & Spa | Hỗ trợ lọc lịch theo hội viên hoặc chi nhánh trực tiếp, không phải nối hóa đơn chỉ để lấy hai thông tin này. | Không đạt 3NF/BCNF do `MaHD -> MaHV, MaCN`; có nguy cơ lịch lệch chủ vé hoặc cơ sở sử dụng. | Thủ tục đặt/sửa lịch lấy và kiểm tra hội viên, chi nhánh từ hóa đơn trong cùng transaction; trigger bảo vệ RB-REL-05. Không cho sửa/xóa hóa đơn hoặc dòng vé làm mất tính hợp lệ của lịch đã liên kết. Unique filtered index giới hạn một lịch chưa hủy cho mỗi hóa đơn. | Kiểm tra trường hợp sai hội viên, sai chi nhánh, đặt trùng vé và hủy/đặt lại; đo chi phí lọc lịch ở giai đoạn 2. |
-
+| **8** | Các cột `MaBuoiTap`, `MaHLV`, `MaCN`, `SoTienHoaHong` trong `HOA_HONG_BUOI_TAP` | PT & Lịch tập, Chi nhánh & Nhân sự | Chốt giữ cố định mốc hoa hồng và hỗ trợ tổng kết thu nhập PT trực tiếp, không phải JOIN 4 bảng (`CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG`) trên tập dữ liệu ~46.200 ca/tháng. | Không đạt 3NF/BCNF do lưu thuộc tính dẫn xuất; tốn không gian lưu trữ (~550.000 dòng/năm) và có nguy cơ mất đồng bộ khi ca dạy thay đổi trạng thái. | Thủ tục chốt sổ `sp_TinhHoaHongBuoiTap` hoặc trigger AFTER UPDATE trên `CHI_TIET_BUOI_TAP` tự động tính toán và chèn dữ liệu vào `HOA_HONG_BUOI_TAP` khi ca dạy chuyển TrangThai = 'DaHoanThanh' trong cùng transaction; bảo vệ theo RB-REL-14. | Kiểm tra trường hợp tính sai đơn giá, lệch chi nhánh công tác, tính trùng ca dạy; đo thời gian chốt sổ (mục tiêu < 5 giây) và giảm chỉ số đọc logic ở giai đoạn 2. |
 ---
 
 ### 3.4. Danh mục ràng buộc toàn vẹn hệ thống (Integrity Constraints)
@@ -1034,7 +1042,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 | `RB-REL-11` | Phân loại hóa đơn (Hóa đơn mua Gói hoặc Spa bắt buộc phải có thông tin Hội viên) | `HOA_DON`, `CHI_TIET_HOA_DON` | Liên quan hệ | Hóa đơn & Bán lẻ, Hội viên & Dịch vụ |
 | `RB-REL-12` | Nhân viên lập hóa đơn tại quầy phải đang công tác tại chi nhánh phát sinh hóa đơn | `HOA_DON`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hóa đơn & Bán lẻ, Chi nhánh & Nhân sự |
 | `RB-REL-13` | Nhân viên lập phiếu kho phải đang công tác tại chi nhánh quản lý kho tương ứng | `PHIEU_KHO`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hóa đơn & Bán lẻ, Chi nhánh & Nhân sự |
-| `RB-REL-14` | Tính hoa hồng PT theo chính sách có hiệu lực tại cơ sở dạy vào ngày diễn ra ca tập | `CHI_TIET_BUOI_TAP`,`LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG` | Liên quan hệ | Chi nhánh & Nhân sự, PT & Lịch tập |
+| `RB-REL-14` | Số tiền hoa hồng ghi nhận vào bảng `HOA_HONG_BUOI_TAP` phải khớp với chính sách có hiệu lực tại chi nhánh mà PT thực tế công tác vào ngày diễn ra ca tập | `HOA_HONG_BUOI_TAP`, `CHI_TIET_BUOI_TAP`,`LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG` | Liên quan hệ | Chi nhánh & Nhân sự, PT & Lịch tập |
 
 ---
 
@@ -1575,24 +1583,26 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 
 ###### 6. Ràng buộc tính hoa hồng PT theo chính sách tại cơ sở nơi buổi tập diễn ra (`RB-REL-14`)
 - **Loại ràng buộc:** Liên quan hệ (Inter-relational)
-- **Nội dung:** Mức hoa hồng ghi nhận cho mỗi buổi tập hoàn thành của PT phải được áp dụng theo chính sách hoa hồng có hiệu lực tại chi nhánh mà PT thực tế công tác tại thời điểm buổi tập diễn ra (không căn cứ vào chi nhánh quản lý nhân sự tại thời điểm chốt sổ cuối tháng).
-- **Bối cảnh:** `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG`
+- **Nội dung:** Số tiền hoa hồng ghi nhận cho mỗi buổi tập hoàn thành của PT phải khớp với đơn giá/tỷ lệ trong chính sách hoa hồng có hiệu lực tại chi nhánh mà PT thực tế công tác tại thời điểm buổi tập diễn ra (không căn cứ vào chi nhánh quản lý nhân sự tại thời điểm chốt sổ cuối tháng).
+- **Bối cảnh:** `HOA_HONG_BUOI_TAP`, `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG`
 - **Biểu thức vị từ logic:**
-$$\forall bt \in \text{CHI\_TIET\_BUOI\_TAP} \Big( bt.\text{TrangThai} = \text{'DaHoanThanh'} \longrightarrow \exists lh \in \text{LICH\_HEN\_PT} \big( lh.\text{MaLichHen} = bt.\text{MaLichHen} \big)$$
-$$\;\wedge\; \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN} \big( dc.\text{MaNV} = lh.\text{MaHLV} \;\wedge\; dc.\text{NgayBatDau} \le lh.\text{NgayTap} \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge lh.\text{NgayTap}) \big)$$
-$$\;\wedge\; \exists cs \in \text{CHINH\_SACH\_HOA\_HONG} \big( cs.\text{MaCN} = dc.\text{MaCN} \;\wedge\; cs.\text{NgayHieuLuc} \le lh.\text{NgayTap} \;\wedge\; (cs.\text{NgayHetHieuLuc} \text{ IS NULL} \;\vee\; cs.\text{NgayHetHieuLuc} \ge lh.\text{NgayTap}) \big) \Big)$$
-
+$$\forall hh \in \text{HOA\_HONG\_BUOI\_TAP}, \exists bt \in \text{CHI\_TIET\_BUOI\_TAP}, \exists lh \in \text{LICH\_HEN\_PT}, \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN}, \exists cs \in \text{CHINH\_SACH\_HOA\_HONG}$$
+$$\Big( hh.\text{MaBuoiTap} = bt.\text{MaBuoiTap} \;\wedge\; bt.\text{TrangThai} = \text{'DaHoanThanh'} \;\wedge\; lh.\text{MaLichHen} = bt.\text{MaLichHen}$$
+$$\;\wedge\; dc.\text{MaNV} = lh.\text{MaHLV} \;\wedge\; dc.\text{NgayBatDau} \le lh.\text{NgayTap} \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge lh.\text{NgayTap})$$
+$$\;\wedge\; cs.\text{MaCN} = dc.\text{MaCN} \;\wedge\; cs.\text{NgayHieuLuc} \le lh.\text{NgayTap} \;\wedge\; (cs.\text{NgayHetHieuLuc} \text{ IS NULL} \;\vee\; cs.\text{NgayHetHieuLuc} \ge lh.\text{NgayTap})$$
+$$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\text{MaHLV} \Big)$$
 - **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
+| `HOA_HONG_BUOI_TAP` | + | - | + (SoTienHoaHong, MaCN, MaHLV) |
 | `CHI_TIET_BUOI_TAP` |	+ |	- |	+ (`TrangThai`, `MaLichHen`) |
 | `LICH_HEN_PT` |	- |	-	| + (`NgayTap`, `MaHLV`) |
 | `LICH_SU_DIEU_CHUYEN` | - | + | + (`MaCN`, `NgayBatDau`, `NgayKetThuc`) |
 | `CHINH_SACH_HOA_HONG` |	- |	+ |	+ (`MaCN`, `NgayHieuLuc`, `NgayHetHieuLuc`, `DonGia`, `TyLeHoaHong`) |
 
 - **Hướng xử lý mức vật lý (SQL Server):**
-  Xử lý trong Stored Procedure tính toán hoa hồng `sp_TinhHoaHongBuoiTap`.
+  Xử lý tự động tính toán và INSERT dữ liệu vào `HOA_HONG_BUOI_TAP` trong Stored Procedure chốt sổ định kỳ `sp_TinhHoaHongBuoiTap` (hoặc Trigger AFTER UPDATE trên CHI_TIET_BUOI_TAP khi ca dạy chuyển TrangThai = 'DaHoanThanh').
 
 ---
 
@@ -1634,6 +1644,8 @@ $$\;\wedge\; \exists cs \in \text{CHINH\_SACH\_HOA\_HONG} \big( cs.\text{MaCN} =
 | **24** | `TAI_KHOAN_LOYALTY` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | Loyalty | Hội viên & Gói |
 | **25** | `CHI_TIEU_THANG_HOI_VIEN` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | Loyalty (Phi chuẩn) | Hội viên & Gói |
 | **26** | `KTV_CHUYEN_MON` | `MaChuyenMon` | `INT` | `CHUYEN_MON` | `MaChuyenMon` | Spa & Dịch vụ | PT & Lịch tập |
+| **27** | `HOA_HONG_BUOI_TAP` | `MaBuoiTap` | `INT` | `CHI_TIET_BUOI_TAP` | `MaBuoiTap` | Chi nhánh & Báo cáo | PT & Lịch tập |
+| **28** | `HOA_HONG_BUOI_TAP` | `MaHLV` | `INT` | `HUAN_LUYEN_VIEN` | `MaHLV` | Chi nhánh & Báo cáo | PT & Lịch tập |
 
 ---
 
