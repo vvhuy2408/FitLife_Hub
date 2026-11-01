@@ -819,9 +819,9 @@ KY_THUAT_VIEN (MaKTV*, ChungChi, TrangThai)
 35. **Bảng `NHAN_SU`:**
    - **Khóa chính:** `MaNV`. Khóa ứng viên: `CCCD`, `Sdt`.
    - **Tập phụ thuộc hàm:**
-     + $F_1: \text{MaNV} \rightarrow \text{HoTen, Sdt, Email, CCCD, MaChucVu, MaCN_HienTai, LuongCoBan, NgayVaoLam}$
-     + $F_2: \text{CCCD} \rightarrow \text{MaNV, HoTen, Sdt, Email, MaChucVu, MaCN_HienTai, LuongCoBan, NgayVaoLam}$
-     + $F_3: \text{Sdt} \rightarrow \text{MaNV, HoTen, Email, CCCD, MaChucVu, MaCN_HienTai, LuongCoBan, NgayVaoLam}$
+     + $F_1: \text{MaNV} \rightarrow \text{HoTen, Sdt, Email, CCCD, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
+     + $F_2: \text{CCCD} \rightarrow \text{MaNV, HoTen, Sdt, Email, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
+     + $F_3: \text{Sdt} \rightarrow \text{MaNV, HoTen, Email, CCCD, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
    - **Đánh giá dạng chuẩn:** Đạt BCNF (Lưu ý: `MaCN_HienTai` là trường phi chuẩn hóa có kiểm soát để truy xuất tức thời cơ sở làm việc mà không cần truy vấn bảng điều chuyển).
 
 36. **Bảng `LICH_SU_DIEU_CHUYEN`:**
