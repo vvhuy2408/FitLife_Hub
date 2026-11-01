@@ -366,42 +366,32 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 
 - **BR-BILL01:** Một hội viên có thể có nhiều hóa đơn; mỗi hóa đơn gắn tối đa một hội viên. Hóa đơn có dòng gói hoặc vé Spa lẻ bắt buộc gắn hội viên; hóa đơn bán lẻ chỉ gồm sản phẩm có thể không gắn hội viên (khách vãng lai) và khi đó không tích điểm.
 - **BR-BILL02:** Một nhân viên có thể lập nhiều hóa đơn; mỗi hóa đơn lập tại quầy do đúng một nhân viên lập. Lễ tân lập hóa đơn gói và vé Spa lẻ, Nhân viên bán hàng lập hóa đơn bán lẻ. Hóa đơn gia hạn trực tuyến do hệ thống tự lập nên không có nhân viên lập.
-- **BR-BILL03:** Một chi nhánh có nhiều hóa đơn; mỗi hóa đơn thuộc đúng một chi nhánh. Nhân viên lập hóa đơn tại quầy phải đang làm việc tại chi nhánh đó vào ngày lập; hóa đơn trực tuyến thuộc chi nhánh nơi hội viên đăng ký.
+- **BR-BILL03:** Một chi nhánh có nhiều hóa đơn; mỗi hóa đơn thuộc đúng một chi nhánh. Hóa đơn trực tuyến thuộc chi nhánh nơi hội viên đăng ký.
 - **BR-BILL04:** Một hóa đơn gồm ít nhất một dòng chi tiết; mỗi dòng chi tiết thuộc đúng một hóa đơn. Các dòng của một hóa đơn phải cùng loại: gói, vé Spa lẻ và sản phẩm không được gộp chung một hóa đơn, và mỗi vé Spa lẻ có hóa đơn riêng.
 - **BR-BILL05:** Một gói dịch vụ có thể xuất hiện trên nhiều dòng chi tiết. Dòng gói tham chiếu đúng một gói, có SoLuong > 0 và DonGia là đơn giá gói tại thời điểm bán.
 - **BR-BILL06:** Một sản phẩm có thể xuất hiện trên nhiều dòng chi tiết. Dòng sản phẩm tham chiếu đúng một sản phẩm, có SoLuong > 0 và DonGia là giá bán tại thời điểm bán.
-- **BR-BILL07:** TongTien của hóa đơn bằng tổng SoLuong × DonGia của các dòng chi tiết thuộc hóa đơn đó, trước giảm giá. Số tiền hội viên phải trả: ThanhTien = TongTien − GiamGia; ThanhTien là cơ sở tính điểm Loyalty và chi tiêu xét hạng.
-- **BR-BILL08:** Mỗi hóa đơn dùng tối đa một voucher; mỗi lượt đổi voucher dùng cho tối đa một hóa đơn. Voucher chỉ hợp lệ khi thuộc chính hội viên của hóa đơn, còn hạn sử dụng và chưa dùng cho hóa đơn khác. GiamGia ≥ 0, không vượt quá TongTien và chỉ khác 0 khi có voucher.
-- **BR-BILL09:** Hóa đơn chỉ chấp nhận thanh toán bằng một phương thức trong ba phương thức hợp lệ: tiền mặt, thẻ, VNPay. Hóa đơn thanh toán trực tuyến chỉ dùng thẻ hoặc VNPay. Hệ thống không lưu thông tin thẻ thanh toán của hội viên. 
-- **BR-BILL10:** Hóa đơn chỉ được lập và in khi thanh toán thành công. Nếu một bước trong các bước thanh toán hoặc trừ tồn của giao dịch thất bại, toàn bộ giao dịch được ROLLBACK và không bảng nào thay đổi.
-- **BR-BILL11:** Hóa đơn gia hạn gói thì mỗi lần gia hạn tạo một đăng ký mới, không sửa đăng ký cũ.
-- **BR-BILL12:** Hội viên chỉ gia hạn trực tuyến khi thẻ đang ở trạng thái hoạt động, mỗi lần gia hạn một gói. Đăng ký gói mới chỉ có hiệu lực sau khi hóa đơn thanh toán trực tuyến được tạo thành công.
-- **BR-BILL13:** Mỗi đăng ký gói do đúng một hóa đơn gói tạo ra. Một hóa đơn gói tại quầy tạo một hoặc nhiều đăng ký (mỗi dòng gói tạo một đăng ký); hóa đơn gia hạn trực tuyến tạo đúng một đăng ký. Hóa đơn vé Spa lẻ và hóa đơn bán lẻ không tạo đăng ký nào.
+- **BR-BILL07:** Mỗi hóa đơn dùng tối đa một voucher; mỗi lượt đổi voucher dùng cho tối đa một hóa đơn. Voucher chỉ hợp lệ khi thuộc chính hội viên của hóa đơn, còn hạn sử dụng và chưa dùng cho hóa đơn khác. 
+- **BR-BILL08:** Mỗi đăng ký gói do đúng một hóa đơn gói tạo ra. Một hóa đơn gói tại quầy tạo một hoặc nhiều đăng ký (mỗi dòng gói tạo một đăng ký); hóa đơn gia hạn trực tuyến tạo đúng một đăng ký. Hóa đơn vé Spa lẻ và hóa đơn bán lẻ không tạo đăng ký nào.
 
 ##### 2.1.3.2. Quy tắc Quản lý Kho (BR-INV)
 
 - **BR-INV01:** Một danh mục gồm nhiều sản phẩm và có thể chưa có sản phẩm nào; mỗi sản phẩm thuộc đúng một danh mục. Nhân viên bán hàng có thể lọc sản phẩm theo danh mục khi tra cứu.
-- **BR-INV02:** Danh mục sản phẩm dùng chung toàn chuỗi: mã MaSP duy nhất trên toàn chuỗi và mỗi sản phẩm có một giá bán hiện hành áp dụng chung cho 12 chi nhánh.
-- **BR-INV03:** Mỗi chi nhánh có kho riêng và ghi nhận tồn kho độc lập. Một chi nhánh có tồn kho của nhiều sản phẩm, một sản phẩm có tồn kho tại nhiều chi nhánh; mỗi cặp (chi nhánh, sản phẩm) có tối đa một dòng tồn kho và số lượng tồn không âm.
-- **BR-INV04:** Một chi nhánh có nhiều phiếu kho; mỗi phiếu thuộc đúng một chi nhánh. Phiếu loại Nhập làm tăng tồn của đúng chi nhánh lập phiếu, phiếu loại Điều chỉnh có thể làm tăng hoặc giảm tồn và bắt buộc phải ghi lí do.
-- **BR-INV05:** Một nhân viên bán hàng có thể lập nhiều phiếu kho; mỗi phiếu do đúng một nhân viên bán hàng lập, và nhân viên đó phải đang công tác tại chi nhánh của phiếu.
-- **BR-INV06:** Một phiếu gồm ít nhất một dòng phiếu; mỗi dòng thuộc đúng một sản phẩm và không lặp sản phẩm trong cùng một phiếu. Một sản phẩm có thể xuất hiện trên nhiều phiếu.
-- **BR-INV07:** Nhân viên bán hàng chỉ tra cứu tồn kho của chi nhánh mình công tác; Quản lý chi nhánh chỉ xem báo cáo tồn kho của chi nhánh mình phụ trách. Tra cứu và báo cáo chỉ đọc, không thay đổi dữ liệu.
-- **BR-INV08:** Khi lập hóa đơn có dòng bán sản phẩm, hệ thống trừ số lượng tồn của dòng tồn kho tương ứng với chi nhánh lập hóa đơn và sản phẩm của dòng đó.
+- **BR-INV02:** Mỗi chi nhánh có kho riêng và ghi nhận tồn kho độc lập. Một chi nhánh có tồn kho của nhiều sản phẩm, một sản phẩm có tồn kho tại nhiều chi nhánh; mỗi cặp (chi nhánh, sản phẩm) có tối đa một dòng tồn kho và số lượng tồn không âm.
+- **BR-INV03:** Một chi nhánh có nhiều phiếu kho; mỗi phiếu thuộc đúng một chi nhánh. Phiếu loại Nhập làm tăng tồn của đúng chi nhánh lập phiếu, phiếu loại Điều chỉnh có thể làm tăng hoặc giảm tồn và bắt buộc phải ghi lí do.
+- **BR-INV04:** Một nhân viên bán hàng có thể lập nhiều phiếu kho; mỗi phiếu do đúng một nhân viên bán hàng lập, và nhân viên đó phải đang công tác tại chi nhánh của phiếu.
+- **BR-INV05:** Một phiếu gồm ít nhất một dòng phiếu; mỗi dòng thuộc đúng một sản phẩm và không lặp sản phẩm trong cùng một phiếu. Một sản phẩm có thể xuất hiện trên nhiều phiếu.
 
 ##### 2.1.3.3. Quy tắc Khách hàng thân thiết Loyalty & Voucher (BR-LOY)
 
 - **BR-LOY01:** Mỗi hội viên có đúng một tài khoản Loyalty và mỗi tài khoản thuộc đúng một hội viên. Tài khoản được tạo khi đăng ký hội viên; hội viên mới bắt đầu ở hạng Silver với 0 điểm.
 - **BR-LOY02:** Mỗi hóa đơn gắn hội viên tạo đúng một dòng lịch sử tích điểm; mỗi dòng tích điểm do đúng một hóa đơn tạo ra. Hóa đơn không gắn hội viên không tích điểm.
 - **BR-LOY03:** Một tài khoản Loyalty có thể có nhiều dòng lịch sử tích điểm hoặc chưa có dòng nào, mỗi dòng thuộc đúng một tài khoản.
-- **BR-LOY04:** Một hạng có nhiều tài khoản Loyalty; mỗi tài khoản thuộc đúng một hạng tại một thời điểm. Ngưỡng hạng theo chi tiêu 12 tháng dương lịch gần nhất: Silver từ 0 đến dưới 5.000.000 VNĐ; Gold từ 5.000.000 đến dưới 15.000.000 VNĐ; Platinum từ 15.000.000 VNĐ trở lên. Các khoảng ngưỡng liền nhau, không chồng lấn.
-- **BR-LOY05:** Chi tiêu tính hạng là tổng số tiền hội viên đã thanh toán trong 12 tháng dương lịch gần nhất (tháng hiện tại và 11 tháng trước), cộng từ các dòng chi tiêu tháng của hội viên; hạng được hệ thống xét lại mỗi đêm.
+- **BR-LOY04:** Một hạng có nhiều tài khoản Loyalty; mỗi tài khoản thuộc đúng một hạng tại một thời điểm. Ngưỡng hạng theo chi tiêu 12 tháng dương lịch gần nhất (tháng hiện tại và 11 tháng trước): Silver từ 0 đến dưới 5.000.000 VNĐ; Gold từ 5.000.000 đến dưới 15.000.000 VNĐ; Platinum từ 15.000.000 VNĐ trở lên. Các khoảng ngưỡng liền nhau, không chồng lấn.
+- **BR-LOY05:** Một hội viên có thể chưa có hoặc có nhiều dòng chi tiêu tháng; mỗi dòng chi tiêu tháng thuộc đúng một hội viên. Mỗi hội viên có tối đa một dòng chi tiêu cho mỗi tháng của mỗi năm, và chỉ có dòng ở những tháng phát sinh hóa đơn gắn hội viên đó.
 - **BR-LOY06:** Một tài khoản có thể có nhiều lần thay đổi hạng; mỗi bản ghi thay đổi hạng thuộc đúng một tài khoản, ghi nhận một hạng cũ và một hạng mới, ngày đổi. Một hạng có thể là hạng cũ hoặc hạng mới của nhiều lần thay đổi hạng và hạng mới phải khác hạng cũ.
 - **BR-LOY07:** Một tài khoản có thể đổi nhiều lượt voucher hoặc chưa đổi lượt nào, mỗi lượt đổi thuộc đúng một tài khoản. Một ưu đãi voucher có thể được đổi nhiều lần hoặc chưa ai đổi, mỗi lượt đổi thuộc đúng một ưu đãi.
 - **BR-LOY08:** Mỗi lượt đổi voucher thành công trừ điểm của tài khoản và tạo đúng một dòng lịch sử loại Đổi; mỗi dòng loại Đổi do đúng một lượt đổi tạo ra.
-- **BR-LOY09:** Mỗi lượt đổi tạo một voucher có mã riêng, hạn sử dụng được chốt bằng ngày đổi cộng số ngày hiệu lực của ưu đãi. Voucher chỉ dùng một lần, cho một hóa đơn của chính hội viên đã đổi, trước hạn sử dụng.
-- **BR-LOY10:** Hội viên chỉ xem được tài khoản và hóa đơn của chính mình; chức năng chỉ đọc. Màn hình hiển thị điểm hiện tại, hạng hiện tại, tổng chi tiêu 12 tháng gần nhất (chỉ hiển thị tổng, không hiển thị chi tiêu từng tháng), cùng lịch sử tích điểm/đổi điểm, lịch sử thay đổi hạng và lịch sử hóa đơn.
-- **BR-LOY11:** Một hội viên có thể chưa có hoặc có nhiều dòng chi tiêu tháng; mỗi dòng chi tiêu tháng thuộc đúng một hội viên. Mỗi hội viên có tối đa một dòng chi tiêu cho mỗi tháng của mỗi năm, và chỉ có dòng ở những tháng phát sinh hóa đơn gắn hội viên đó.
+- **BR-LOY09:** Mỗi lượt đổi tạo một voucher, dùng cho tối đa một hóa đơn của chính hội viên đã đổi.
 
 ---
 
@@ -727,7 +717,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
    - **Khóa chính và khóa ứng viên hiện xác định:** `MaDK`.
    - **Tập phụ thuộc hàm:**
      + $F_1: \text{MaDK} \rightarrow \text{MaHV, MaGoi, MaHD, MaCN, NgayDangKy, NgayBatDau, NgayHetHan, SoBuoiTong, SoBuoiConLai, TrangThai}$.
-     + $F_2: \text{MaHD} \rightarrow \text{MaHV}$, do mỗi hóa đơn gói thuộc đúng một hội viên nhưng có thể tạo nhiều đăng ký theo BR-BILL13.
+     + $F_2: \text{MaHD} \rightarrow \text{MaHV}$, do mỗi hóa đơn gói thuộc đúng một hội viên nhưng có thể tạo nhiều đăng ký theo BR-BILL08.
    - **Phụ thuộc theo loại gói:** Trên các đăng ký PT, `MaGoi -> SoBuoiTong` do định mức của mã gói đã sử dụng không đổi theo BR-PKG07. Trên các đăng ký Trọn gói, `(MaGoi, NgayBatDau) -> NgayHetHan` theo thời hạn cố định của mã gói và công thức tại BR-PKG03. PT có `NgayHetHan = NULL`; các phụ thuộc này không được áp dụng đồng loạt cho mọi loại gói.
    - **Đánh giá dạng chuẩn:** Theo tập khóa hiện xác định, quan hệ đạt 1NF và 2NF. Không đạt 3NF/BCNF vì $F_2$ có vế trái `MaHD` không phải siêu khóa và vế phải `MaHV` là thuộc tính không khóa. Việc giữ hội viên cùng thông tin quyền lợi/số buổi được giải trình tại mục 3.3.
    - **Thuộc tính suy diễn:** `SoBuoiConLai = SoBuoiTong - số buổi PT đã hoàn thành của đăng ký`. Việc lưu sẵn giá trị tổng hợp cần kiểm soát nhất quán, nhưng riêng tính chất suy diễn không tự chứng minh một FD vi phạm BCNF trong quan hệ này.
@@ -1045,7 +1035,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 | `RB-REL-05` | Hóa đơn vé Spa đúng hội viên, đúng chi nhánh và tối đa một lịch chưa hủy | `LICH_HEN_SPA`, `HOA_DON`, `CHI_TIET_HOA_DON`, `GOI_DICH_VU` | Liên quan hệ, kèm điều kiện duy nhất liên bộ | Hội viên & Dịch vụ, Hóa đơn & Bán lẻ |
 | `RB-REL-06` | Kiểm soát Tồn kho khi lập hóa đơn bán lẻ sản phẩm (Số lượng bán $\le$ Tồn kho) | `CHI_TIET_HOA_DON`, `HOA_DON`, `TON_KHO` | Liên quan hệ | Hóa đơn & Bán lẻ |
 | `RB-REL-07` | Điều kiện điểm tích lũy khi đổi quà Voucher Loyalty (DiemHienTai >= DiemCanDoi) | `DOI_VOUCHER`, `TAI_KHOAN_LOYALTY`, `UU_DAI_VOUCHER` | Liên quan hệ | Hóa đơn & Bán lẻ |
-| `RB-REL-08` | Điều kiện áp dụng Voucher trên hóa đơn (Đúng chủ sở hữu, còn hạn, chưa dùng; mỗi lượt đổi chỉ dùng cho tối đa một hóa đơn theo BR-BILL08) | `HOA_DON`, `DOI_VOUCHER`, `TAI_KHOAN_LOYALTY` | Liên quan hệ | Hóa đơn & Bán lẻ |
+| `RB-REL-08` | Điều kiện áp dụng Voucher trên hóa đơn (Đúng chủ sở hữu, còn hạn, chưa dùng; mỗi lượt đổi chỉ dùng cho tối đa một hóa đơn theo BR-BILL07) | `HOA_DON`, `DOI_VOUCHER`, `TAI_KHOAN_LOYALTY` | Liên quan hệ | Hóa đơn & Bán lẻ |
 | `RB-REL-09` | Điều kiện ghi nhận InBody và Đánh giá sao (Chỉ áp dụng cho ca tập đã hoàn thành) | `CHI_SO_THE_HINH`, `DANH_GIA_PT`, `CHI_TIET_BUOI_TAP` | Liên quan hệ | PT & Lịch tập |
 | `RB-REL-10` | Trừ số buổi PT khả dụng khi ca tập được xác nhận hoàn thành | `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `DANG_KY_GOI` | Liên quan hệ | PT & Lịch tập, Hội viên & Dịch vụ |
 | `RB-REL-11` | Phân loại hóa đơn (Hóa đơn mua Gói hoặc Spa bắt buộc phải có thông tin Hội viên; các dòng của một hóa đơn cùng loại, vé Spa lẻ một dòng mỗi hóa đơn) | `HOA_DON`, `CHI_TIET_HOA_DON` | Liên quan hệ | Hóa đơn & Bán lẻ, Hội viên & Dịch vụ |
@@ -1158,7 +1148,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 
 ###### 5. Ràng buộc liên kết hóa đơn vé Spa lẻ - Thanh toán trước và Chống dùng lại (`RB-REL-05`)
 - **Loại ràng buộc:** Liên quan hệ, kèm điều kiện duy nhất liên bộ. Giữ một mã RB với hai điều kiện con để không thay đổi số lượng mã trong danh mục.
-- **Nội dung:** Lịch Spa phải liên kết hóa đơn vé Spa lẻ thuộc đúng hội viên và đúng chi nhánh lập hóa đơn. Theo BR-BILL10, `HOA_DON` chỉ được ghi sau khi thanh toán thành công; mô hình hiện tại không có cột trạng thái thanh toán. Khi đặt lịch, hóa đơn phải đã tồn tại trong trạng thái dữ liệu trước giao dịch đặt lịch. Mỗi hóa đơn chỉ có tối đa một lịch chưa hủy; lịch đã hoàn thành vẫn chiếm vé.
+- **Nội dung:** Lịch Spa phải liên kết hóa đơn vé Spa lẻ thuộc đúng hội viên và đúng chi nhánh lập hóa đơn. Theo quy trình thanh toán ở KB03, `HOA_DON` chỉ được ghi sau khi thanh toán thành công; mô hình hiện tại không có cột trạng thái thanh toán. Khi đặt lịch, hóa đơn phải đã tồn tại trong trạng thái dữ liệu trước giao dịch đặt lịch. Mỗi hóa đơn chỉ có tối đa một lịch chưa hủy; lịch đã hoàn thành vẫn chiếm vé.
 - **Bối cảnh:** `LICH_HEN_SPA`, `HOA_DON`, `CHI_TIET_HOA_DON`, `GOI_DICH_VU`.
 - **Biểu thức vị từ logic:**
 
@@ -1986,7 +1976,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 | 4 | `MaNV` | `INT` | NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)`; `CHECK ((KenhBan = 'Online' AND MaNV IS NULL) OR (KenhBan = 'TaiQuay' AND MaNV IS NOT NULL))` (BR-BILL02, RB-ATT-13) | Nhân sự lập hóa đơn tại quầy (NULL nếu hóa đơn gia hạn trực tuyến) |
 | 5 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh phát sinh doanh thu |
 | 6 | `KenhBan` | `NVARCHAR(20)` | NOT NULL | | `CHECK IN ('TaiQuay', 'Online')` | Kênh giao dịch |
-| 7 | `PhuongThucTT`| `NVARCHAR(20)`| NOT NULL | | `CHECK IN ('TienMat', 'The', 'VNPay')` (RB-DOM-07); `CHECK (KenhBan = 'TaiQuay' OR PhuongThucTT IN ('The', 'VNPay'))` (BR-BILL09) | Phương thức thanh toán |
+| 7 | `PhuongThucTT`| `NVARCHAR(20)`| NOT NULL | | `CHECK IN ('TienMat', 'The', 'VNPay')` (RB-DOM-07); `CHECK (KenhBan = 'TaiQuay' OR PhuongThucTT IN ('The', 'VNPay'))` (RB-ATT-13) | Phương thức thanh toán |
 | 8 | `TongTien` | `DECIMAL(18,2)` | NOT NULL | | `DEFAULT 0` (Phi chuẩn hóa - Stored Procedure lập hóa đơn ghi, không sửa trực tiếp) | Tổng tiền hàng trước chiết khấu |
 | 9 | `GiamGia` | `DECIMAL(18,2)` | NOT NULL | | `CHECK (GiamGia >= 0 AND GiamGia <= TongTien)` (RB-ATT-02) | Trị giá giảm trừ từ mã Voucher |
 | 10 | `ThanhTien` | `DECIMAL(18,2)` | NOT NULL | | Computed Column `AS (TongTien - GiamGia) PERSISTED` (RB-ATT-03) | Số tiền thực tế khách hàng thanh toán |
@@ -2031,7 +2021,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 | 1 | `MaHV` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `HOI_VIEN(MaHV)` | Hội viên phát sinh chi tiêu |
 | 2 | `Nam` | `SMALLINT` | NOT NULL | **PK** | | Năm dương lịch |
 | 3 | `Thang` | `TINYINT` | NOT NULL | **PK** | `CHECK (Thang BETWEEN 1 AND 12)` | Tháng dương lịch |
-| 4 | `TongChiTieu` | `DECIMAL(18,2)` | NOT NULL | | `DEFAULT 0, CHECK (TongChiTieu >= 0)` (DER - Stored Procedure thanh toán cộng dồn `ThanhTien` trong cùng transaction) | Tổng tiền hội viên đã thanh toán trong tháng; chỉ có dòng ở tháng phát sinh hóa đơn gắn hội viên (BR-LOY11) |
+| 4 | `TongChiTieu` | `DECIMAL(18,2)` | NOT NULL | | `DEFAULT 0, CHECK (TongChiTieu >= 0)` (DER - Stored Procedure thanh toán cộng dồn `ThanhTien` trong cùng transaction) | Tổng tiền hội viên đã thanh toán trong tháng; chỉ có dòng ở tháng phát sinh hóa đơn gắn hội viên (BR-LOY05) |
 
 ---
 
