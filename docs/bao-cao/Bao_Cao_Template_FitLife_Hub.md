@@ -18,7 +18,7 @@
 
 ### DANH SÁCH THÀNH VIÊN NHÓM
 | STT | Họ và Tên | MSSV | Email sinh viên | 
-| :--: | :--- | :---: | :--- | :--- |
+| :--: | :--- | :---: | :--- |
 | 1 | Vũ Việt Huy | 24127406 | [Email 1] | 
 | 2 | Trần Thái Vỹ | 24127264 | [Email 2] |
 | 3 | Ngô Tuyết Quyên | 24127527 | [Email 3] |
@@ -39,10 +39,10 @@
 #### Giai đoạn 2: Thiết kế Biểu diễn Vật lý và Tối ưu hóa Truy vấn (Tỉ lệ điểm: 40%)
 | STT | Thành viên | Kịch bản / Module tối ưu phụ trách | Kỹ thuật tối ưu đề xuất & áp dụng | Tỉ lệ hoàn thành (%) | Đánh giá |
 | :--: | :--- | :--- | :--- | :---: | :---: |
-| 1 | [Điền tên TV1] | KB1 (Nghẽn Check-in QR), KB7 (Lịch sử & Đánh giá) | Non-clustered Index, Covering Index, Partitioning Log | ...% | [Đánh giá] |
-| 2 | [Điền tên TV2] | KB2 (Xung đột PT - Overbooking), KB6 (Lịch dạy & InBody) | Filtered Unique Index, Transaction Isolation, Concurrency Locking | ...% | [Đánh giá] |
-| 3 | [Điền tên TV3] | KB3 (Thanh toán & tích điểm Loyalty quá tải) | Redesign Data Model (bảng chi tiêu tháng), Stored Procedure thanh toán, job xét hạng hằng đêm | ...% | [Đánh giá] |
-| 4 | [Điền tên TV4] | KB4 (Lịch sử điều chuyển & Hoa hồng), KB5, KB8 (Báo cáo lớn) | SCD Type 2, Table Partitioning theo tháng, Columnstore Index | ...% | [Đánh giá] |
+| 1 | Vũ Việt Huy | KB1 (Nghẽn Check-in QR), KB7 (Lịch sử & Đánh giá) | Non-clustered Index, Covering Index, Partitioning Log | ...% | [Đánh giá] |
+| 2 | Trần Thái Vỹ | KB2 (Xung đột PT - Overbooking), KB6 (Lịch dạy & InBody) | Filtered Unique Index, Transaction Isolation, Concurrency Locking | ...% | [Đánh giá] |
+| 3 | Ngô Tuyết Quyên | KB3 (Thanh toán & tích điểm Loyalty quá tải) | Redesign Data Model (bảng chi tiêu tháng), Stored Procedure thanh toán, job xét hạng hằng đêm | ...% | [Đánh giá] |
+| 4 | Châu Phụng Mỹ | KB4 (Lịch sử điều chuyển & Hoa hồng), KB5, KB8 (Báo cáo lớn) | SCD Type 2, Table Partitioning theo tháng, Columnstore Index | ...% | [Đánh giá] |
 
 #### Giai đoạn 3: Thiết kế Website Demo và Báo cáo tổng kết (Tỉ lệ điểm: 30%)
 | STT | Thành viên | Màn hình / Phân hệ chức năng Website | Công nghệ / Mã nguồn đóng góp | Tỉ lệ hoàn thành (%) | Đánh giá |
@@ -59,7 +59,6 @@
   - [1. Thiết kế mức quan niệm và mức logic](#1-thiết-kế-mức-quan-niệm-và-mức-logic)
   - [2. Thiết kế vật lý](#2-thiết-kế-vật-lý)
   - [3. Thiết kế website](#3-thiết-kế-website)
-  - [4. Một số lưu ý quan trọng](#4-một-số-lưu-ý-quan-trọng)
 - [B. LƯU Ý VÀ TÀI NGUYÊN DỰ ÁN](#b-lưu-ý-và-tài-nguyên-dự-án)
   - [1. Bảng quy ước ký hiệu viết tắt](#1-bảng-quy-ước-ký-hiệu-viết-tắt)
   - [2. Liên kết tài nguyên dự án](#2-liên-kết-tài-nguyên-dự-án)
@@ -91,7 +90,7 @@
         - [2.1.3.3. Quy tắc Khách hàng thân thiết Loyalty & Voucher (BR-LOY)](#2133-quy-tắc-khách-hàng-thân-thiết-loyalty--voucher-br-loy)
       - [2.1.4. Phân hệ Cơ cấu chi nhánh, Nhân sự & Báo cáo (Mỹ)](#214-phân-hệ-cơ-cấu-chi-nhánh-nhân-sự--báo-cáo-mỹ)
         - [2.1.4.1. Quy tắc Chi nhánh và Thiết bị phòng tập (BR-ORG)](#2141-quy-tắc-chi-nhánh-và-thiết-bị-phòng-tập-br-org)
-        - [2.1.4.2. Quy tắc Nhân sự, Ca trực & Điều chuyển công tác (BR-STAFF)](#2142-quy-tắc-nhân-sự-ca-trực--điều-chuyển-công-tác-br-staff)
+        - [2.1.4.2. Quy tắc Nhân sự & Điều chuyển công tác (BR-STAFF)](#2142-quy-tắc-nhân-sự--điều-chuyển-công-tác-br-staff)
         - [2.1.4.3. Quy tắc Giám sát Lấp đầy & Báo cáo định kỳ (BR-REP)](#2143-quy-tắc-giám-sát-lấp-đầy--báo-cáo-định-kỳ-br-rep)
     - [2.2. Mô hình Thực thể - Mối quan hệ (Conceptual ERD)](#22-mô-hình-thực-thể---mối-quan-hệ-conceptual-erd)
     - [2.3. Danh mục thực thể và thuộc tính theo phân hệ](#23-danh-mục-thực-thể-và-thuộc-tính-theo-phân-hệ)
@@ -123,6 +122,7 @@
     - [3.6. Ma trận truy vấn x Bảng dữ liệu (CRUD / Access Matrix)](#36-ma-trận-truy-vấn-x-bảng-dữ-liệu-crud--access-matrix)
   - [4. Thiết kế cơ sở dữ liệu](#4-thiết-kế-cơ-sở-dữ-liệu)
     - [4.1. Bảng từ điển dữ liệu (Data Dictionary / Schema Tables)](#41-bảng-từ-điển-dữ-liệu-data-dictionary--schema-tables)
+      - [4.1.5. Bảng tổng hợp phụ trợ vật lý (Mỹ - 2 bảng)](#415-bảng-tổng-hợp-phụ-trợ-vật-lý-mỹ---2-bảng)
     - [4.2. Danh mục các thuộc tính suy diễn (Derived Attributes)](#42-danh-mục-các-thuộc-tính-suy-diễn-derived-attributes)
   - [5. Thiết kế biểu diễn vật lý (Tối ưu hóa và Thực nghiệm)](#5-thiết-kế-biểu-diễn-vật-lý-tối-ưu-hóa-và-thực-nghiệm)
     - [5.0. Môi trường thực nghiệm và Kích thước dữ liệu giả lập](#50-môi-trường-thực-nghiệm-và-kích-thước-dữ-liệu-giả-lập)
@@ -345,7 +345,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-REV03:** Mỗi buổi tập đã hoàn thành được đánh giá tối đa một lần; điểm sao là số nguyên từ 1 đến 5 và nhận xét là tùy chọn.
 - **BR-REV04:** Trạng thái “đã đánh giá” được suy ra từ bản ghi đánh giá tồn tại; hệ thống không cập nhật lại trạng thái của chi tiết buổi tập.
 - **BR-REV05:** Quản lý chi nhánh chỉ xem hiệu suất HLV thuộc chi nhánh mình trong khoảng thời gian chọn; số buổi dạy chỉ tính từ các buổi đã hoàn thành, còn điểm đánh giá là trung bình của các đánh giá hợp lệ.
-- **BR-REV06:** PT chỉ xem hiệu suất, điểm đánh giá và hoa hồng tạm tính của chính mình. Hoa hồng chỉ là số theo dõi trong tháng, tính theo chính sách có hiệu lực tại chi nhánh nơi buổi tập diễn ra và chưa phải số chốt lương.
+- **BR-REV06:** PT chỉ xem hiệu suất, điểm đánh giá và hoa hồng tạm tính của chính mình. Hoa hồng được ghi khi hoàn thành từng buổi, phân bổ 10% giá gói lúc bán trước voucher theo tổng buổi bằng làm tròn lũy kế; tổng trong tháng là số theo dõi thu nhập, chưa phải số chốt lương.
 
 ##### 2.1.2.4. Quy tắc Mục tiêu tập luyện (BR-GOAL)
 
@@ -364,7 +364,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-BILL02:** Một nhân viên có thể lập nhiều hóa đơn; mỗi hóa đơn lập tại quầy do đúng một nhân viên lập. Lễ tân lập hóa đơn gói và vé Spa lẻ, Nhân viên bán hàng lập hóa đơn bán lẻ. Hóa đơn gia hạn trực tuyến do hệ thống tự lập nên không có nhân viên lập.
 - **BR-BILL03:** Một chi nhánh có nhiều hóa đơn; mỗi hóa đơn thuộc đúng một chi nhánh. Hóa đơn trực tuyến thuộc chi nhánh nơi hội viên đăng ký.
 - **BR-BILL04:** Một hóa đơn gồm ít nhất một dòng chi tiết; mỗi dòng chi tiết thuộc đúng một hóa đơn. Các dòng của một hóa đơn phải cùng loại: gói, vé Spa lẻ và sản phẩm không được gộp chung một hóa đơn, và mỗi vé Spa lẻ có hóa đơn riêng.
-- **BR-BILL05:** Một gói dịch vụ có thể xuất hiện trên nhiều dòng chi tiết. Dòng gói tham chiếu đúng một gói, có SoLuong > 0 và DonGia là đơn giá gói tại thời điểm bán.
+- **BR-BILL05:** Một gói dịch vụ có thể xuất hiện trên nhiều hóa đơn, nhưng mỗi mã gói chỉ xuất hiện tối đa một dòng trong cùng một hóa đơn. Mua nhiều đơn vị cùng gói và cùng giá thì tăng `SoLuong`; với Trọn gói/PT, mỗi đơn vị tạo một đăng ký theo BR-BILL08. Vé Spa lẻ vẫn bán từng vé bằng hóa đơn riêng và không tạo đăng ký gói. Nếu cùng mã gói nhưng khác đơn giá thì tách hóa đơn. `DonGia` là đơn giá một gói tại thời điểm bán trước voucher; cặp `(MaHD, MaGoi)` xác định duy nhất dòng gói để truy giá lịch sử cho đăng ký.
 - **BR-BILL06:** Một sản phẩm có thể xuất hiện trên nhiều dòng chi tiết. Dòng sản phẩm tham chiếu đúng một sản phẩm, có SoLuong > 0 và DonGia là giá bán tại thời điểm bán.
 - **BR-BILL07:** Mỗi hóa đơn dùng tối đa một voucher; mỗi lượt đổi voucher dùng cho tối đa một hóa đơn.
 - **BR-BILL08:** Mỗi đăng ký gói do đúng một hóa đơn gói tạo ra. Một hóa đơn gói tại quầy tạo một hoặc nhiều đăng ký; mỗi đơn vị số lượng của mỗi dòng gói tạo một đăng ký. Hóa đơn gia hạn trực tuyến tạo đúng một đăng ký. Hóa đơn gia hạn gói thì mỗi lần gia hạn tạo một đăng ký mới, không sửa đăng ký cũ. Hóa đơn vé Spa lẻ và hóa đơn bán lẻ không tạo đăng ký nào.
@@ -380,7 +380,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ##### 2.1.3.3. Quy tắc Khách hàng thân thiết Loyalty & Voucher (BR-LOY)
 
 - **BR-LOY01:** Mỗi hội viên có đúng một tài khoản Loyalty và mỗi tài khoản thuộc đúng một hội viên. Tài khoản được tạo khi đăng ký hội viên; hội viên mới bắt đầu ở hạng Silver với 0 điểm.
-- **BR-LOY02:** Mỗi hóa đơn gắn hội viên tạo đúng một dòng lịch sử tích điểm; mỗi dòng tích điểm do đúng một hóa đơn tạo ra. Hóa đơn không gắn hội viên không tích điểm.
+- **BR-LOY02:** Mỗi hóa đơn gắn hội viên tạo đúng một dòng lịch sử loại `CongDiem`, với số điểm bằng phần nguyên của `ThanhTien / 1.000`; nếu kết quả bằng 0 vẫn tạo dòng 0 điểm. Mỗi dòng cộng điểm thuộc đúng một hóa đơn. Hóa đơn không gắn hội viên không tích điểm và không tạo dòng lịch sử điểm.
 - **BR-LOY03:** Một tài khoản Loyalty có thể có nhiều dòng lịch sử tích điểm hoặc chưa có dòng nào, mỗi dòng thuộc đúng một tài khoản.
 - **BR-LOY04:** Một hạng có nhiều tài khoản Loyalty; mỗi tài khoản thuộc đúng một hạng tại một thời điểm. Ngưỡng hạng theo chi tiêu 12 tháng dương lịch gần nhất (tháng hiện tại và 11 tháng trước): Silver từ 0 đến dưới 5.000.000 VNĐ; Gold từ 5.000.000 đến dưới 15.000.000 VNĐ; Platinum từ 15.000.000 VNĐ trở lên. Các khoảng ngưỡng liền nhau, không chồng lấn.
 - **BR-LOY05:** Một tài khoản có thể có nhiều lần thay đổi hạng; mỗi bản ghi thay đổi hạng thuộc đúng một tài khoản, ghi nhận một hạng cũ và một hạng mới, ngày đổi. Một hạng có thể là hạng cũ hoặc hạng mới của nhiều lần thay đổi hạng và hạng mới phải khác hạng cũ.
@@ -408,8 +408,8 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-STAFF02:** Huấn luyện viên cá nhân và Kỹ thuật viên Spa là các tập con chuyên biệt kế thừa từ nhân sự. Khóa chính của bảng con đồng thời là khóa ngoại tham chiếu đến khóa định danh MaNV của bảng cha NHAN_SU, nhưng được đặt tên tương ứng là MaHLV và MaKTV để phân định rõ ràng vai trò nghiệp vụ.
 - **BR-STAFF03:** Một nhân sự có thể có nhiều bản ghi lịch sử điều chuyển công tác. Mỗi bản ghi ghi nhận chi nhánh làm việc theo từng giai đoạn [NgayBatDau, NgayKetThuc]. Tại mọi thời điểm, mỗi nhân sự chỉ có tối đa một bản ghi điều chuyển đang mở (chưa có ngày kết thúc), đại diện cho chi nhánh công tác hiện tại. Quản lý chi nhánh chỉ xem danh sách nhân sự đã hoặc đang làm việc tại chi nhánh do mình phụ trách.
 - **BR-STAFF04:** Trong bảng ghi lịch sử điều chuyển, thời gian kết thúc phải sau hoặc bằng ngày bắt đầu làm việc. Các khoảng thời gian điều chuyển công tác của cùng một nhân sự tuyệt đối không được chồng lấn lên nhau.
-- **BR-STAFF05:** Ban Quản lý từng chi nhánh lập đề xuất khung hoa hồng riêng theo đơn giá cố định (VNĐ/buổi) hoặc tỷ lệ phần trăm (%) tương ứng từng loại gói tập. Khung hoa hồng này chỉ có hiệu lực sau khi được Ban Giám đốc phê duyệt toàn hệ thống.
-- **BR-STAFF06:** Hoa hồng chỉ được tính đối với các buổi dạy đã xác nhận hoàn thành (buổi tập đã được xác nhận hoàn thành). Mức hoa hồng áp dụng cho mỗi buổi dạy được tra cứu theo chính sách có hiệu lực của chi nhánh nơi PT công tác tại chính thời điểm buổi tập diễn ra vào ngày diễn ra buổi tập, không dùng mức hoa hồng ở chi nhánh quản lý lúc chốt sổ cuối tháng.
+- **BR-STAFF05:** Chính sách hoa hồng PT áp dụng tỷ lệ 10% trên đơn giá một gói PT tại thời điểm bán, trước voucher; không lấy giá niêm yết hiện tại hoặc số tiền thực trả sau voucher. Tổng hoa hồng lý thuyết của một đăng ký bằng 10% đơn giá gói; phân bổ theo tổng số buổi được cấp và làm tròn lũy kế đến 1 VNĐ. Khoản của buổi hoàn thành thứ k bằng tổng lũy kế làm tròn sau k buổi trừ tổng lũy kế làm tròn sau k−1 buổi; k tính riêng cho từng đăng ký theo thứ tự xác nhận hoàn thành, không theo ngày tập. Khi hoàn thành đủ buổi, tổng khoản đã ghi bằng 10% giá gói đã làm tròn đến VNĐ. Chính sách theo chi nhánh/thời gian hiệu lực phải được Ban Giám đốc phê duyệt; không dùng tiền hoa hồng cố định mỗi buổi trong phạm vi hiện tại.
+- **BR-STAFF06:** Chỉ buổi PT hoàn thành mới phát sinh hoa hồng. Khi xác nhận hoàn thành, hệ thống đồng thời ghi đúng một dòng `HOA_HONG_BUOI_TAP`, giảm một buổi của đăng ký và ghi chi tiết buổi tập trong cùng transaction; cuối tháng chỉ tổng hợp các dòng đã ghi. Tỷ lệ/chính sách được đối chiếu tại chi nhánh diễn ra buổi tập và ngày tập, không theo chi nhánh hiện tại lúc chốt tháng. Gọi lại xác nhận không tạo thêm dòng hoặc trừ buổi lần nữa; dữ liệu đã ghi không tự tính lại theo thay đổi giá/chính sách về sau.
 - **BR-STAFF07:** Mỗi bản ghi điều chuyển ghi nhận nhân sự làm việc tại đúng một chi nhánh trong một giai đoạn. Quyết định điều chuyển nhân sự toàn chuỗi do Ban Giám đốc phê duyệt.
 
 ##### 2.1.4.3. Quy tắc Giám sát Lấp đầy & Báo cáo định kỳ (BR-REP)
@@ -442,7 +442,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **`DANG_KY_GOI`** (`MaDK` [PK], `MaHV` [FK], `MaGoi` [FK], `MaHD` [FK], `MaCN` [FK], `NgayDangKy`, `NgayBatDau`, `NgayHetHan`, `SoBuoiTong`, `SoBuoiConLai` [DER], `TrangThai`)
 - **`GOI_DICH_VU`** (`MaGoi` [PK], `TenGoi`, `LoaiGoi`, `ThoiHanThang`, `SoBuoiPT`, `GiaTien`)
 - **`LICH_SU_CHECKIN`** (`MaCheckIn` [PK], `MaHV` [FK], `MaCN` [FK], `MaThietBi` [FK], `GioVao`)
-- **`LICH_HEN_SPA`** (`MaLichSpa` [PK], `MaHV` [FK], `MaKTV` [FK], `MaCN` [FK], `MaCa` [FK], `MaHD` [FK], `NgayHen`, `TrangThai`)
+- **`LICH_HEN_SPA`** (`MaLichSpa` [PK], `MaHV` [FK], `MaKTV` [FK], `MaCN` [FK], `MaCa` [FK], `MaHD` [FK], `NgayHen`, `TrangThai`, `ThoiDiemHuy`)
 - **`KY_THUAT_VIEN`** (`MaKTV` [PK, FK], `TrangThai`)
 
 #### 2.3.2. Phân hệ Huấn luyện viên (PT), Lịch tập & InBody (Vỹ)
@@ -480,6 +480,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **`CHUC_VU`** (`MaChucVu` [PK], `TenCV`, `HeSoLuong`)
 - **`LICH_SU_DIEU_CHUYEN`** (`MaDieuChuyen` [PK], `MaNV` [FK], `MaCN` [FK], `NgayBatDau`, `NgayKetThuc`, `MaNV_Duyet` [FK])
 - **`CHINH_SACH_HOA_HONG`** (`MaChinhSach` [PK], `MaCN` [FK], `LoaiGoi`, `DonGia`, `TyLeHoaHong`, `NgayHieuLuc`, `NgayHetHieuLuc`, `MaNV_Duyet` [FK], `TrangThai`)
+- **`HOA_HONG_BUOI_TAP`** (`MaHoaHong` [PK], `MaBuoiTap` [FK, UK], `MaHLV` [FK], `MaCN` [FK], `SoTienHoaHong`, `ThoiGianGhiNhan`)
 
 ---
 
@@ -530,8 +531,8 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | 42 | `CHI_NHANH` | Tổ chức | `LICH_HEN_PT` | 1 - N | Một chi nhánh tổ chức nhiều lịch PT; mỗi lịch hẹn diễn ra tại một chi nhánh | - |
 | 43 | `LICH_HEN_PT` | Có chi tiết | `CHI_TIET_BUOI_TAP` | 1 - 1 | Một lịch hẹn có thể chưa có hoặc có tối đa một chi tiết buổi tập; mỗi chi tiết gắn với đúng một lịch hẹn | - |
 | 44 | `HOI_VIEN` | Được đo chỉ số | `CHI_SO_THE_HINH` | 1 - N | Một hội viên có nhiều lần đo InBody; mỗi bản ghi chỉ số thuộc về một hội viên | - |
-| 45 | `HUAN_LUYEN_VIEN` | Ghi nhận | `CHI_SO_THE_HINH` | 1 - N | Một HLV có thể ghi nhận nhiều lần đo; mỗi bản ghi chỉ số được ghi nhận bởi một HLV | - |
-| 46 | `CHI_TIET_BUOI_TAP` | Liên kết với | `CHI_SO_THE_HINH` | 1 - N | Một buổi tập có thể liên kết với nhiều lần đo; mỗi lần đo có thể không gắn với buổi tập cụ thể | - |
+| 45 | `HUAN_LUYEN_VIEN` | Phụ trách buổi tập gắn với | `CHI_SO_THE_HINH` | 1 - N | Một HLV có thể phụ trách các buổi tập gắn với nhiều lần đo; mỗi bản ghi xác định đúng HLV của buổi tập, không dùng cột này để suy ra người trực tiếp nhập kết quả | - |
+| 46 | `CHI_TIET_BUOI_TAP` | Liên kết với | `CHI_SO_THE_HINH` | 1 - N | Một buổi tập hoàn thành có thể liên kết với nhiều lần đo; mỗi lần đo bắt buộc gắn đúng một buổi tập đã hoàn thành theo BR-INB01 | - |
 | 47 | `CHI_TIET_BUOI_TAP` | Được đánh giá bằng | `DANH_GIA_PT` | 1 - 1 | Một buổi tập hoàn thành có thể chưa được đánh giá hoặc nhận tối đa một đánh giá; mỗi đánh giá thuộc về một buổi tập | - |
 | 48 | `HOI_VIEN` | Đề ra | `MUC_TIEU_TAP_LUYEN` | 1 - N | Một hội viên có thể đặt nhiều mục tiêu tập luyện; mỗi mục tiêu thuộc về một hội viên | - |
 | 49 | `HOI_VIEN` | Có | `TAI_KHOAN_LOYALTY` | 1 - 1 | Mỗi hội viên có một tài khoản Loyalty và mỗi tài khoản Loyalty thuộc về đúng một hội viên | - |
@@ -548,6 +549,9 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | 60 | `HUAN_LUYEN_VIEN` | Có chuyên môn | `CHUYEN_MON` | N - N | Một huấn luyện viên có thể có nhiều chuyên môn và chứng chỉ hành nghề; mỗi chuyên môn có thể được phụ trách bởi nhiều huấn luyện viên | `ChungChi`, `NgayCap` |
 | 61 | `KY_THUAT_VIEN` | Thực hiện | `CHUYEN_MON` | N - N | Một kỹ thuật viên có thể thực hiện nhiều chuyên môn dịch vụ Spa; mỗi chuyên môn dịch vụ có thể được đảm nhận bởi nhiều kỹ thuật viên | - |
 | 62 | `HOI_VIEN` | Phát sinh chi tiêu | `CHI_TIEU_THANG_HOI_VIEN` | 1 - N | Mỗi hội viên có tối đa một dòng chi tiêu cho mỗi tháng (tổng tiền đã thanh toán trong tháng đó); tháng không mua gì thì chưa có dòng. Mỗi dòng thuộc đúng một hội viên và là cơ sở xét hạng Loyalty hằng đêm | - |
+| 63 | `CHI_TIET_BUOI_TAP` | Phát sinh | `HOA_HONG_BUOI_TAP` | 1 - 1 | Mỗi buổi hoàn thành phát sinh đúng một dòng hoa hồng trong cùng transaction; mỗi dòng thuộc đúng một buổi | - |
+| 64 | `HUAN_LUYEN_VIEN` | Được ghi nhận | `HOA_HONG_BUOI_TAP` | 1 - N | Một HLV có nhiều khoản hoa hồng theo các buổi đã hoàn thành; mỗi khoản thuộc đúng HLV của buổi | - |
+| 65 | `CHI_NHANH` | Ghi nhận chi phí | `HOA_HONG_BUOI_TAP` | 1 - N | Một chi nhánh có nhiều khoản hoa hồng; mỗi khoản gắn đúng chi nhánh diễn ra buổi tập | - |
 
 
 **Ghi chú bản số:** Các quan hệ N-N trong nghiệp vụ được triển khai qua thực thể kết hợp, nên các đường nối trực tiếp đến thực thể kết hợp trong bảng trên có bản số 1-N. Các cặp N-N tiêu biểu là `HOI_VIEN`–`GOI_DICH_VU` qua `DANG_KY_GOI` (có ngày đăng ký, thời hạn và số buổi), `CHI_NHANH`–`SAN_PHAM` qua `TON_KHO` (`SoLuongTon`), `HOA_DON`–`GOI_DICH_VU`/`SAN_PHAM` qua `CHI_TIET_HOA_DON` (`SoLuong`, `DonGia`), `PHIEU_KHO`–`SAN_PHAM` qua `CHI_TIET_PHIEU_KHO` (`SoLuong`), `NHAN_SU`–`CHI_NHANH` theo lịch sử qua `LICH_SU_DIEU_CHUYEN` (`NgayBatDau`, `NgayKetThuc`), và `TAI_KHOAN_LOYALTY`–`UU_DAI_VOUCHER` qua `DOI_VOUCHER` (`NgayDoi`, `HanSuDung`). Các khóa ngoại tùy chọn được phản ánh trong ý nghĩa nghiệp vụ, như hóa đơn khách vãng lai không gắn hội viên và đăng ký gói toàn chuỗi không gắn chi nhánh. Đối với thực thể danh mục `CHUYEN_MON`, quan hệ giữa `HUAN_LUYEN_VIEN` / `KY_THUAT_VIEN` với `CHUYEN_MON` là quan hệ N-N ở mức quan niệm (kèm thuộc tính quan hệ chứng chỉ nghề nghiệp của HLV); khi chuyển sang mức logic sẽ được phân rã thành các bảng kết hợp trung gian (`HLV_CHUYEN_MON` và `KTV_CHUYEN_MON`).
@@ -573,8 +577,8 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ##### 2.5.1.2. Cấp Huấn luyện viên PT & Kỹ thuật viên Spa (Vỹ)
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **KB06** | PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ/InBody | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R/W), `CA_DAY` (R), `HOI_VIEN` (R), `DANG_KY_GOI` (R/W), `CHI_TIET_BUOI_TAP` (R/W), `CHI_SO_THE_HINH` (R/W) | Đọc/Ghi / OLTP | Xác nhận hoàn thành: **~1.540 lượt/ngày**; tra cứu lịch: **384 PT × 3 = ~1.150 lượt/ngày**; đo InBody: **~617 lượt/ngày** (4.320 hội viên có gói PT / 7 ngày) | PT xem lịch theo ngày/tuần và chỉ xử lý buổi tập của mình. Khi xác nhận hoàn thành, hệ thống trừ một buổi trong gói, ghi nội dung và ghi chú tiến độ; PT có thể nhập hoặc cập nhật chỉ số thể hình cho buổi đã hoàn thành. |
-| **CN09** | PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `LICH_SU_DIEU_CHUYEN` (R), `CHINH_SACH_HOA_HONG` (R), `CHI_NHANH` (R) | Đọc tổng hợp / Aggregation | **~55 lượt xem/ngày** (384 PT × 1 lượt/tuần / 7); tổng hợp khoảng **46.200 buổi hoàn thành/tháng** (1.540 × 30 ngày) | Mỗi PT chỉ xem hiệu suất của chính mình: số buổi hoàn thành và điểm đánh giá trung bình trong tháng được chọn. Hệ thống tính hoa hồng tạm tính theo chính sách có hiệu lực tại chi nhánh nơi PT làm việc khi buổi tập diễn ra; lịch hủy hoặc chưa hoàn thành không được tính. |
+| **KB06** | PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ/InBody | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R/W), `CA_DAY` (R), `HOI_VIEN` (R), `DANG_KY_GOI` (R/W), `CHI_TIET_BUOI_TAP` (R/W), `CHI_SO_THE_HINH` (R/W), `HOA_HONG_BUOI_TAP` (W), `GOI_DICH_VU` (R), `CHI_TIET_HOA_DON` (R), `LICH_SU_DIEU_CHUYEN` (R), `CHINH_SACH_HOA_HONG` (R) | Đọc/Ghi / OLTP | Xác nhận hoàn thành: **~1.540 lượt/ngày**; tra cứu lịch: **384 PT × 3 = ~1.150 lượt/ngày**; đo InBody: **~617 lượt/ngày** (4.320 hội viên có gói PT / 7 ngày) | PT chỉ xử lý buổi của mình. Xác nhận hoàn thành đồng thời trừ một buổi, ghi chi tiết và ghi hoa hồng phân bổ 10% giá gói lúc bán trước voucher bằng làm tròn lũy kế trong cùng transaction. PT có thể nhập/cập nhật InBody cho buổi đã hoàn thành. Giá lấy qua `(MaHD, MaGoi)` theo RB-TUP-15; khoản ghi dùng làm tròn lũy kế theo RB-REL-14. |
+| **CN09** | PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `HOA_HONG_BUOI_TAP` (R), `CHI_NHANH` (R) | Đọc tổng hợp / Aggregation | **~55 lượt xem/ngày** (384 PT × 1 lượt/tuần / 7); tổng hợp khoảng **46.200 buổi hoàn thành/tháng** (1.540 × 30 ngày) | Mỗi PT chỉ xem hiệu suất của chính mình: số buổi hoàn thành, điểm đánh giá trung bình và tổng hoa hồng đã ghi của các buổi trong tháng được chọn. Lọc tháng theo ngày tập; không tính lại các khoản đã ghi theo chính sách/giá hiện tại. Tổng trong tháng chưa phải số chốt lương. |
 | **CN10** | PT xem danh sách học viên đang phụ trách và số buổi còn lại | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `DANG_KY_GOI` (R), `HOI_VIEN` (R), `CHI_TIET_BUOI_TAP` (R) | Đọc / Read | **~770 lượt/ngày** (384 PT × 2 lượt/ngày = 768, làm tròn); **384 PT** phát sinh truy vấn | PT chỉ xem học viên do mình phụ trách có gói PT còn hiệu lực và còn buổi khả dụng; theo dõi số buổi còn lại và tiến độ gần nhất để nhắc học viên. Gói đã hết hạn, bị hủy hoặc dùng hết buổi không thuộc danh sách chính. |
 
 ##### 2.5.1.3. Cấp Nghiệp vụ tại quầy: Lễ tân & Bán lẻ (Quyên)
@@ -596,7 +600,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **KB05** | Báo cáo tỷ lệ lấp đầy & Doanh thu chi nhánh hôm nay | **Yêu cầu 1:** Doanh thu theo ngày/tháng/quý/năm (Gắn Bài toán 3) |  `LICH_SU_CHECKIN` (R), `HOA_DON` (R), `CHI_NHANH` (R) | **24 lần/ngày** (2 lần/ngày/chi nhánh lúc đóng ca) + **40 - 60 lượt/ngày** (Ad-hoc real-time) | Đếm số khách check-in trên sức chứa 600 người và tổng tiền thực thu từ đầu ca đến giờ. |
 | **CN04** | Danh sách hội viên check-in trong ngày theo khung giờ | **Yêu cầu 2:** Danh sách hội viên check-in trong ngày theo khung giờ | `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R), `CHI_NHANH` (R), `THIET_BI` (R) | **40 - 60 lượt/ngày** (Ad-hoc real-time) | Biểu đồ cột phân bố lượng khách theo các khung giờ (sáng, trưa, cao điểm chiều tối) tại chi nhánh. |
-| **CN14** | Thống kê gói tập & sản phẩm bán chạy nhất chi nhánh | **Yêu cầu 3:** Thống kê các gói tập/sản phẩm bán chạy nhất tại chi nhánh | `HOA_DON` (R),`CHI_TIET_HOA_DON` (R), `SAN_PHAM` (R), `GOI_DICH_VU` (R)`CHI_NHANH` (R),`NHAN_SU` (R), | Nằm trong nhóm Ad-hoc (40 - 60 lượt/ngày toàn chuỗi) | Bảng xếp hạng Top 5 gói tập và Top 10 sản phẩm F&B có doanh thu và sản lượng bán cao nhất cơ sở (nếu bằng nhau ưu tiên mặt hàng có doanh thu cao hơn). |
+| **CN14** | Thống kê gói tập & sản phẩm bán chạy nhất chi nhánh | **Yêu cầu 3:** Thống kê các gói tập/sản phẩm bán chạy nhất tại chi nhánh | `HOA_DON` (R),`CHI_TIET_HOA_DON` (R), `SAN_PHAM` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Nằm trong nhóm Ad-hoc (40 - 60 lượt/ngày toàn chuỗi) | Bảng xếp hạng Top 5 gói tập và Top 10 sản phẩm F&B có doanh thu và sản lượng bán cao nhất cơ sở (nếu bằng nhau ưu tiên mặt hàng có doanh thu cao hơn). |
 | **CN15** | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện | **Yêu cầu 4:** Báo cáo tồn kho thực phẩm bổ sung/phụ kiện | `TON_KHO` (R), `SAN_PHAM` (R), `DANH_MUC_SP` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | **12 lượt/ngày** (1 lượt/ngày/chi nhánh lúc đầu ca sáng) + Ad-hoc (nằm trong 40 - 60 lượt/ngày) | Báo cáo chi tiết số lượng tồn theo danh mục sản phẩm để quản lý tại chi nhánh phụ trách chủ động kế hoạch nhập kho. |
 | **CN17** | Nhập kho và điều chỉnh tồn kho chi nhánh | *(Chức năng nghiệp vụ bổ trợ cho Quản lý kho hàng)* | `PHIEU_KHO` (W), `CHI_TIET_PHIEU_KHO` (W), `TON_KHO` (R/W), `SAN_PHAM` (R), `NHAN_SU` (R), `CHI_NHANH` (R) | **12 phiếu/ngày** (1 phiếu/ngày/chi nhánh) | Tiếp nhận lô hàng mới từ nhà cung cấp hoặc điều chỉnh số lượng sau các đợt kiểm kê định kỳ tại chi nhánh. |
 | **CN08** | Quản lý xem hiệu suất làm việc của PT | **Yêu cầu 6:** Hiệu suất làm việc của HLV (Số buổi dạy, điểm đánh giá từ hội viên) |  `HUAN_LUYEN_VIEN` (R), `NHAN_SU` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `CHI_NHANH` (R) | Nằm trong nhóm Ad-hoc (40 - 60 lượt/ngày toàn chuỗi) | Đánh giá tổng số buổi dạy hoàn thành và điểm số hài lòng trung bình (1-5 sao) của từng PT trong cơ sở. |
@@ -610,7 +614,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **KB08** | Báo cáo so sánh doanh thu 12 chi nhánh & gói bán chạy 6 tháng | **Yêu cầu 1 & 2:** Doanh thu toàn hệ thống, so sánh giữa các chi nhánh & Gói dịch vụ doanh thu cao nhất 6 tháng | `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R), `SAN_PHAM` (R) | 5 - 10 lượt đầu tháng + 1 lượt/ngày (lúc 01:00) | Ban Giám đốc xuất báo cáo so sánh tổng doanh thu giữa 12 chi nhánh và xếp hạng các gói dịch vụ bán chạy nhất trên toàn hệ thống trong 6 tháng gần nhất. |
 | **CN16** | Thống kê tỷ lệ phân bổ hạng hội viên toàn chuỗi | **Yêu cầu 3:** Tỷ lệ phân bổ hạng hội viên (Silver / Gold / Platinum) | `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R) | Chạy trong Báo cáo chuỗi (1 lần/ngày lúc 01:00) + Báo cáo tháng (5 - 10 lượt nặng đầu tháng) | Biểu đồ tròn tỷ lệ phần trăm hội viên hạng Silver, Gold, Platinum trên tổng số 36.000 khách hàng toàn hệ thống. |
-| **KB04** | Điều chuyển PT giữa chi nhánh & Tính hoa hồng theo mốc thời gian | **Yêu cầu 4:** Quản lý nhân sự toàn hệ thống (điều chuyển, cập nhật lương, tính hoa hồng) *(Bài toán 5)* | `LICH_SU_DIEU_CHUYEN` (R/W), `HUAN_LUYEN_VIEN` (R), `CHI_TIET_BUOI_TAP` (R), `CHINH_SACH_HOA_HONG` (R/W), `CHI_NHANH` (R), `NHAN_SU` (R) | **4 - 8 lượt điều chuyển/tháng** + Chốt hoa hồng **ngày 01 hàng tháng** (nằm trong 5 - 10 báo cáo nặng đầu tháng) | Ban Giám đốc phê duyệt quyết định điều chuyển PT/nhân sự giữa các chi nhánh (mô hình SCD Type 2). Định kỳ ngày 01 hàng tháng tổng hợp các ca dạy hoàn thành và tính hoa hồng theo đúng chính sách hiệu lực tại thời điểm tập. |
+| **KB04** | Điều chuyển PT giữa chi nhánh & Tính hoa hồng theo mốc thời gian | **Yêu cầu 4:** Quản lý nhân sự toàn hệ thống (điều chuyển, cập nhật lương, tính hoa hồng) *(Bài toán 5)* | `LICH_SU_DIEU_CHUYEN` (R/W), `HUAN_LUYEN_VIEN` (R), `CHI_TIET_BUOI_TAP` (R), `CHINH_SACH_HOA_HONG` (R/W), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_HEN_PT` (R), `HOA_HONG_BUOI_TAP` (R) | **4 - 8 lượt điều chuyển/tháng** + Chốt hoa hồng **ngày 01 hàng tháng** (nằm trong 5 - 10 báo cáo nặng đầu tháng) | Ban Giám đốc phê duyệt quyết định điều chuyển PT/nhân sự giữa các chi nhánh (mô hình SCD Type 2). Định kỳ ngày 01 hàng tháng tổng hợp các khoản hoa hồng đã ghi khi hoàn thành buổi tập; không tính lại theo giá/chính sách hiện tại. |
 | **CN21** | Job xét hạng Loyalty hằng đêm | **Vấn đề 4 của đề bài:** Chi phí tính toán lại hạng hội viên bị quá tải | `CHI_TIEU_THANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `HANG_HOI_VIEN` (R), `LICH_SU_THAY_DOI_HANG` (W) | **1 lần/đêm** (00:00), xử lý tối đa ~36.000 tài khoản | Tác vụ hệ thống chạy theo lô: cộng chi tiêu theo tháng của 12 tháng dương lịch gần nhất của từng hội viên (tháng cũ nhất tự ra khỏi cửa sổ khi sang tháng mới), đối chiếu ngưỡng hạng, cập nhật hạng hiện tại và ghi lịch sử khi hạng thay đổi. Chạy vào lúc 00:00. |
 ---
 
@@ -621,7 +625,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 > Chuyển đổi từ mô hình ERD ở Mục 2 sang lược đồ quan hệ chuẩn. Ký hiệu rõ khóa chính (gạch chân / PK) và khóa ngoại (`*` / FK).
 
 * Sơ đồ trực quan thiết kế trên Draw.io: [`luoc_do_quan_he_fitlife_hub.drawio`](../../thiet-ke/logic/luoc_do_quan_he_fitlife_hub.drawio)
-* Quy ước ký hiệu: Tên thuộc tính viết hoa đầu mỗi từ, thuộc tính **đầu tiên** là Khóa chính (PK), dấu `*` là Khóa ngoại (FK), thuộc tính có cả hai là vừa làm PK vừa làm FK (Composite PK trong bảng kết hợp trung gian hoặc kế thừa ISA).
+* Quy ước ký hiệu: Tên thuộc tính viết hoa đầu mỗi từ; dấu `*` là Khóa ngoại (FK). Khóa chính đơn là thuộc tính đầu tiên; riêng `KTV_CHUYEN_MON`, `HLV_CHUYEN_MON`, `TON_KHO`, `CHI_TIET_PHIEU_KHO` có khóa chính ghép gồm hai thuộc tính đầu, còn `CHI_TIEU_THANG_HOI_VIEN` có khóa chính `(MaHV, Nam, Thang)`. `MaKTV` trong `KY_THUAT_VIEN` và `MaHLV` trong `HUAN_LUYEN_VIEN` đồng thời là PK và FK. Các khóa duy nhất khác được ghi trong mục 3.2 và từ điển mục 4.1.
 
 ```text
 PHÂN HỆ 1: HỘI VIÊN, GÓI TẬP, CHECK-IN & SPA (HUY)
@@ -672,16 +676,18 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 39. HOA_HONG_BUOI_TAP (MaHoaHong, MaBuoiTap*, MaHLV*, MaCN*, SoTienHoaHong, ThoiGianGhiNhan)
 ```
 
+Hai bảng tổng hợp dẫn xuất phục vụ báo cáo được đặc tả riêng ở mục 4.1.5 như cấu trúc phụ trợ vật lý, không bổ sung vào 39 quan hệ nghiệp vụ và ERD ở phần này.
+
 ### 3.2. Phụ thuộc hàm & Đánh giá dạng chuẩn (Normalization)
 
 > [!TIP]
 > **HƯỚNG DẪN THỰC HIỆN MỤC 3.2:**
-> - Mục này được chia thành 4 phân hệ tương ứng với sự phân công phụ trách của 4 thành viên (tổng cộng 38   bảng quan hệ đã xác định ở Mục 3.1).
+> - Mục này được chia thành 4 phân hệ tương ứng với sự phân công phụ trách của 4 thành viên (tổng cộng 39 bảng quan hệ đã xác định ở Mục 3.1).
 > - Mỗi thành viên chịu trách nhiệm:
 >   1. Xác định tập **Phụ thuộc hàm (Functional Dependencies - FDs)** không tầm thường trên từng bảng của phân hệ mình.
 >   2. Xác định Khóa chính (Primary Key - PK) và Khóa ứng viên (Candidate Keys).
 >   3. Đánh giá và chứng minh từng bảng thỏa mãn các dạng chuẩn: **1NF, 2NF, 3NF và BCNF** (Boyce-Codd Normal Form).
-> - **Tài liệu tham khảo đối chiếu:** Xem toàn bộ 37 bảng đã được phân tích và chứng minh dạng chuẩn mẫu chi tiết tại file [`docs/bao-cao/Tham_Khao.md`](Tham_Khao.md#32-phụ-thuộc-hàm--đánh-giá-dạng-chuẩn-normalization).
+> - **Tài liệu tham khảo đối chiếu:** Tham khảo phương pháp phân tích tại [`Tham_Khao.md`](Tham_Khao.md#32-phụ-thuộc-hàm--đánh-giá-dạng-chuẩn-normalization); nội dung mẫu có thể khác lược đồ 39 bảng hiện tại và không thay thế kết luận của từng phân hệ trong báo cáo.
 
 #### 3.2.1. Phân hệ 1: Hội viên, Gói tập, Check-in & Spa (Huy)
 *Phụ trách 8 bảng: `HOI_VIEN`, `THE_HOI_VIEN`, `GOI_DICH_VU`, `DANG_KY_GOI`, `LICH_SU_CHECKIN`, `KY_THUAT_VIEN`, `KTV_CHUYEN_MON`, `LICH_HEN_SPA`.*
@@ -717,7 +723,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
      + $F_1: \text{MaDK} \rightarrow \text{MaHV, MaGoi, MaHD, MaCN, NgayDangKy, NgayBatDau, NgayHetHan, SoBuoiTong, SoBuoiConLai, TrangThai}$.
      + $F_2: \text{MaHD} \rightarrow \text{MaHV}$, do mỗi hóa đơn gói thuộc đúng một hội viên nhưng có thể tạo nhiều đăng ký theo BR-BILL08.
    - **Phụ thuộc theo loại gói:** Trên các đăng ký PT, `MaGoi -> SoBuoiTong` do định mức của mã gói đã sử dụng không đổi theo BR-PKG07. Trên các đăng ký Trọn gói, `(MaGoi, NgayBatDau) -> NgayHetHan` theo thời hạn cố định của mã gói và công thức tại BR-PKG03. PT có `NgayHetHan = NULL`; các phụ thuộc này không được áp dụng đồng loạt cho mọi loại gói.
-   - **Đánh giá dạng chuẩn:** Theo tập khóa hiện xác định, quan hệ đạt 1NF và 2NF. Không đạt 3NF/BCNF vì $F_2$ có vế trái `MaHD` không phải siêu khóa và vế phải `MaHV` là thuộc tính không khóa. Việc giữ hội viên cùng thông tin quyền lợi/số buổi được giải trình tại mục 3.3.
+   - **Đánh giá dạng chuẩn:** Theo tập khóa hiện xác định, quan hệ đạt 1NF và 2NF. Không đạt 3NF/BCNF vì $F_2$ có vế trái `MaHD` không phải siêu khóa và vế phải `MaHV` là thuộc tính không khóa. Việc giữ hội viên cùng thông tin quyền lợi/số buổi được giải trình tại mục 3.3, dòng 4.
    - **Thuộc tính suy diễn:** `SoBuoiConLai = SoBuoiTong - số buổi PT đã hoàn thành của đăng ký`. Việc lưu sẵn giá trị tổng hợp cần kiểm soát nhất quán, nhưng riêng tính chất suy diễn không tự chứng minh một FD vi phạm BCNF trong quan hệ này.
 
 5. **Bảng `LICH_SU_CHECKIN`:**
@@ -770,12 +776,12 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
    - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* khóa đơn nên không có phụ thuộc bộ phận. *3NF:* không có phụ thuộc bắc cầu được mô hình hóa. *BCNF:* `MaCa` là siêu khóa của phụ thuộc hàm, nên đạt BCNF.
 
 13. **Bảng `LICH_HEN_PT`:**
-   - **Khóa chính và khóa ứng viên theo mục 9.3 kế hoạch:** `MaLichHen` và `(MaHLV, NgayTap, MaCa)` đối với tập lịch chưa hủy.
+   - **Khóa chính và khóa ứng viên hiện xác định của toàn quan hệ:** `MaLichHen`. Bộ `(MaHLV, NgayTap, MaCa)` chỉ duy nhất đối với tập lịch chưa hủy, không phải khóa ứng viên của toàn bộ lịch sử.
    - **Tập phụ thuộc hàm:**
      + $F_1: \text{MaLichHen} \rightarrow \text{MaHV, MaHLV, MaDK, MaCa, MaCN, NgayTap, TrangThai, ThoiDiemHuy}$.
      + $F_2: (\text{MaHLV, NgayTap, MaCa}) \rightarrow \text{MaLichHen, MaHV, MaDK, MaCN, TrangThai, ThoiDiemHuy}$ (theo quy tắc chống Overbooking đối với lịch chưa hủy).
      + $F_3: \text{MaDK} \rightarrow \text{MaHV}$, vì mỗi `MaDK` xác định một hội viên trong `DANG_KY_GOI` và lịch phải dùng gói của chính hội viên đó.
-   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* khóa `MaLichHen` là khóa đơn; trong tập chưa hủy, không có phụ thuộc bộ phận từ tập con thực sự của `(MaHLV, NgayTap, MaCa)` đến thuộc tính không khóa. *3NF/BCNF:* trong tập chưa hủy, $F_1$ và $F_2$ có vế trái là khóa. Tuy nhiên, với lược đồ hiện tại có cả `MaDK` và `MaHV`, $F_3$ có vế trái không phải siêu khóa và vế phải `MaHV` không phải thuộc tính khóa; do đó bảng **không đạt 3NF/BCNF**. Nguyên nhân là `MaHV` được lưu cùng `MaDK` dù `MaDK` đã xác định hội viên, tạo phụ thuộc hàm bắc cầu qua thuộc tính không khóa. Việc giữ `MaHV` để tra cứu lịch tập theo hội viên trực tiếp là phi chuẩn hóa có chủ đích; ghi nhận tại mục 3.3.
+   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* khóa `MaLichHen` là khóa đơn; trong tập chưa hủy, không có phụ thuộc bộ phận từ tập con thực sự của `(MaHLV, NgayTap, MaCa)` đến thuộc tính không khóa. *3NF/BCNF:* trong tập chưa hủy, $F_1$ và $F_2$ có vế trái là khóa. Tuy nhiên, với lược đồ hiện tại có cả `MaDK` và `MaHV`, $F_3$ có vế trái không phải siêu khóa và vế phải `MaHV` không phải thuộc tính khóa; do đó bảng **không đạt 3NF/BCNF**. Nguyên nhân là `MaHV` được lưu cùng `MaDK` dù `MaDK` đã xác định hội viên, tạo phụ thuộc hàm bắc cầu qua thuộc tính không khóa. Việc giữ `MaHV` để tra cứu lịch tập theo hội viên trực tiếp là phi chuẩn hóa có chủ đích; ghi nhận tại mục 3.3, dòng 11.
    - **Phạm vi khóa ghép:** `(MaHLV, NgayTap, MaCa)` chỉ duy nhất trên lịch chưa hủy theo BR-PT03 và chỉ mục duy nhất có điều kiện. Nếu lưu lịch đã hủy để cho phép đặt lại cùng ca, bộ ba này không phải khóa ứng viên của toàn bộ bảng lịch sử; vì vậy $F_2$ chỉ đúng trên tập lịch chưa hủy, không phải phụ thuộc hàm của toàn bộ lịch sử.
 
 14. **Bảng `CHI_TIET_BUOI_TAP`:**
@@ -790,7 +796,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
    - **Tập phụ thuộc hàm:**
       + $F_1: \mathrm{MaInBody} \rightarrow \{\mathrm{MaHV}, \mathrm{MaHLV}, \mathrm{MaBuoiTap}, \mathrm{NgayDo}, \mathrm{ChieuCao}, \mathrm{CanNang}, \mathrm{TyLeMo\_PBF}, \mathrm{KhoiLuongCo\_SMM}, \mathrm{BMI}, \mathrm{GhiChu}\}$
      + $F_2: \text{MaBuoiTap} \rightarrow \text{MaHV, MaHLV}$, vì một buổi tập xác định đúng hội viên và PT phụ trách qua `CHI_TIET_BUOI_TAP` và `LICH_HEN_PT`.
-   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* khóa đơn `MaInBody` nên không có phụ thuộc bộ phận. *3NF/BCNF:* theo quy tắc mỗi chỉ số thể hình gắn với buổi PT đã hoàn thành, `MaBuoiTap` xác định hội viên và HLV của buổi; do đó $F_2$ có vế trái không phải siêu khóa của `CHI_SO_THE_HINH`, còn `MaHV`, `MaHLV` không phải thuộc tính khóa. Bảng **không đạt 3NF/BCNF** vì tồn tại phụ thuộc hàm từ thuộc tính không khóa `MaBuoiTap` đến các thuộc tính không khóa `MaHV`, `MaHLV`. `MaHV` và `MaHLV` được giữ để tra cứu lịch sử InBody theo hội viên và HLV trực tiếp; mục đích phi chuẩn hóa được ghi tại mục 3.3.
+   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* khóa đơn `MaInBody` nên không có phụ thuộc bộ phận. *3NF/BCNF:* theo quy tắc mỗi chỉ số thể hình gắn với buổi PT đã hoàn thành, `MaBuoiTap` xác định hội viên và HLV của buổi; do đó $F_2$ có vế trái không phải siêu khóa của `CHI_SO_THE_HINH`, còn `MaHV`, `MaHLV` không phải thuộc tính khóa. Bảng **không đạt 3NF/BCNF** vì tồn tại phụ thuộc hàm từ thuộc tính không khóa `MaBuoiTap` đến các thuộc tính không khóa `MaHV`, `MaHLV`. `MaHV` và `MaHLV` được giữ để tra cứu lịch sử InBody theo hội viên và HLV trực tiếp; mục đích phi chuẩn hóa được ghi tại mục 3.3, dòng 12.
 
 16. **Bảng `DANH_GIA_PT`:**
    - **Khóa chính / khóa ứng viên:** `MaDanhGia` và `MaBuoiTap` (BR-REV03: mỗi buổi hoàn thành được đánh giá tối đa một lần).
@@ -881,6 +887,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
    - **Tập phụ thuộc hàm:**
      + $F_1: \text{MaCTHD} \rightarrow \text{MaHD, MaGoi, MaSP, SoLuong, DonGia}$
    - **Đánh giá dạng chuẩn:** Đạt BCNF vì vế trái `MaCTHD` là khóa. `DonGia` là giá chốt lúc bán nên không do `MaGoi` hay `MaSP` quyết định.
+   - **Duy nhất có điều kiện:** `(MaHD, MaGoi)` duy nhất trên tập dòng `MaGoi IS NOT NULL` theo BR-BILL05/RB-TUP-15; dùng unique filtered index. Đây không phải khóa ứng viên của toàn quan hệ vì các dòng sản phẩm có `MaGoi = NULL`.
    - **Quyết định giữ dữ liệu:** Lưu `DonGia` để hóa đơn cũ giữ đúng giá khi giá niêm yết đổi.
 
 29. **Bảng `LICH_SU_TICH_DIEM`:**
@@ -906,7 +913,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 ---
 
 #### 3.2.4. Phân hệ 4: Cơ cấu chi nhánh & Nhân sự (Mỹ)
-*Phụ trách 7 bảng: `CHUC_VU`, `CHI_NHANH`, `DICH_VU_CHI_NHANH`, `THIET_BI`, `NHAN_SU`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG`.*
+*Phụ trách 8 bảng: `CHUC_VU`, `CHI_NHANH`, `DICH_VU_CHI_NHANH`, `THIET_BI`, `NHAN_SU`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG`, `HOA_HONG_BUOI_TAP`.*
 
 32. **Bảng `CHUC_VU`:**
    - **Khóa chính:** `MaChucVu`. Khóa ứng viên ngoài khóa chính: `TenCV`.
@@ -939,7 +946,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
      + $F_1: \text{MaNV} \rightarrow \text{HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
      + $F_2: \text{CCCD} \rightarrow \text{MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
      + $F_3: \text{Sdt} \rightarrow \text{MaNV, HoTen, NgaySinh, GioiTinh, CCCD, Email, MaChucVu, MaCN\_HienTai, LuongCoBan, NgayVaoLam}$
-   - **Đánh giá dạng chuẩn:** Đạt BCNF. Tồn tại hai khóa ứng viên là `MaNV`, `CCCD` và `Sdt`. Mọi vế trái của các phụ thuộc hàm đều là siêu khóa. (Ghi chú: Thuộc tính `MaCN_HienTai` là thuộc tính dư thừa có chủ đích được lưu giữ lại nhằm tối ưu tốc độ đọc phân quyền chi nhánh; chi tiết giải trình và cơ chế đồng bộ được đăng ký tại Mục 3.3 Nhật ký phi chuẩn hóa).
+   - **Đánh giá dạng chuẩn:** Đạt BCNF theo tập FD đã xác định. Tồn tại ba khóa ứng viên là `MaNV`, `CCCD` và `Sdt`. Mọi vế trái của các phụ thuộc hàm đều là siêu khóa. (Ghi chú: Thuộc tính `MaCN_HienTai` là thuộc tính dư thừa có chủ đích được lưu giữ lại nhằm tối ưu tốc độ đọc phân quyền chi nhánh; chi tiết giải trình và cơ chế đồng bộ được đăng ký tại Mục 3.3 Nhật ký phi chuẩn hóa).
 
 37. **Bảng `LICH_SU_DIEU_CHUYEN`:**
    - **Khóa chính:** `MaDieuChuyen`. Khóa ứng viên ngoài khóa chính: `{MaNV, NgayBatDau}`.
@@ -965,9 +972,9 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 ---
 
 #### 3.2.5. Đánh giá tổng kết các dạng chuẩn toàn hệ thống
-- **Kiểm tra 1NF:** [Chứng minh toàn bộ 38 quan hệ thỏa mãn 1NF, các thuộc tính đều có giá trị nguyên tố, không có thuộc tính đa trị hay lặp nhóm...]
-- **Kiểm tra 2NF:** [Chứng minh toàn bộ 38 quan hệ thỏa mãn 2NF, các thuộc tính không khóa đều phụ thuộc hàm đầy đủ vào toàn bộ khóa chính...]
-- **Kiểm tra 3NF:** [Tổng hợp kết quả từng phân hệ sau khi hoàn thành phân tích FD; phân biệt quan hệ đạt chuẩn và ngoại lệ phi chuẩn hóa. Phân hệ 1 đã xác định `DANG_KY_GOI`, `LICH_SU_CHECKIN`, `LICH_HEN_SPA` không đạt 3NF theo mục 3.2.1; không kết luận toàn bộ 38 bảng đạt 3NF.]
+- **Kiểm tra 1NF:** [Đối soát toàn bộ 39 quan hệ: thuộc tính đơn trị, không có thuộc tính đa trị hay lặp nhóm...]
+- **Kiểm tra 2NF:** [Đối soát toàn bộ 39 quan hệ theo đầy đủ khóa ứng viên và phụ thuộc hàm; kiểm tra phụ thuộc bộ phận trên các khóa ghép...]
+- **Kiểm tra 3NF:** [Tổng hợp kết quả từng phân hệ sau khi hoàn thành phân tích FD; phân biệt quan hệ đạt chuẩn và ngoại lệ phi chuẩn hóa. Phân hệ 1 đã xác định `DANG_KY_GOI`, `LICH_SU_CHECKIN`, `LICH_HEN_SPA` không đạt 3NF theo mục 3.2.1; không kết luận toàn bộ 39 bảng đạt 3NF.]
 - **Kiểm tra BCNF:** [Liệt kê các quan hệ đạt BCNF theo tập FD đã xác định và các ngoại lệ có giải trình tại mục 3.3. Chưa kết luận các phân hệ còn để trống; không đồng nhất mọi trường hợp lưu dữ liệu suy diễn với vi phạm BCNF.]
 
 ---
@@ -980,31 +987,26 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 > - Mỗi thành viên rà soát phân hệ phụ trách và điền vào bảng mẫu theo các tiêu chí: nội dung phi chuẩn hóa, lý do gắn với bài toán, chi phí đánh đổi và cơ chế duy trì nhất quán.
 > - Cột *Cơ chế duy trì tính nhất quán* nêu rõ giải pháp kỹ thuật dự kiến áp dụng ở Giai đoạn 2 (Trigger, Stored Procedure, Transaction Locking, hoặc Job/Tác vụ nền định kỳ).
 
-*Bảng tổng hợp chi tiết các quyết định phi chuẩn hóa có chủ đích nhằm giải quyết triệt để 5 bài toán nút thắt cổ chai của hệ thống FitLife Hub:*
+*Bảng tổng hợp chi tiết các quyết định phi chuẩn hóa có chủ đích nhằm hỗ trợ giải quyết 5 bài toán nút thắt cổ chai của hệ thống FitLife Hub:*
+
+> Các cơ chế bên dưới là thiết kế dự kiến, chưa triển khai; chỉ tiêu thời gian là mục tiêu chưa đo. Dòng 6 là hai bảng phụ trợ vật lý đã được đặc tả ở 4.1.5, tách khỏi 39 bảng nghiệp vụ ở 3.1.
 
 | STT | Bảng / Thuộc tính phi chuẩn hóa | Phân hệ | Lý do kỹ thuật & Lợi ích truy vấn | Chi phí đánh đổi & Rủi ro dư thừa | Cơ chế duy trì tính nhất quán | Tiêu chí đo lường hiệu quả |
 | :--: | :--- | :---: | :--- | :--- | :--- | :--- |
-| 1 | `[Tên bảng hoặc Cột]` | Hội viên & Check-in | [Lý do: Giảm phép JOIN, tránh quét toàn bảng, tăng tốc dưới 50ms...] | [Chi phí: Tăng dung lượng lưu trữ, tốn chi phí cập nhật đồng thời...] | [Trigger / Stored Procedure / Job định kỳ hàng đêm...] | [Thời gian phản hồi (ms), Số trang đọc (Logical Reads)...] |
-| 2 | `LICH_HEN_PT.MaCN` | Huấn luyện viên PT & Lịch tập | Giữ mã chi nhánh gắn với lịch để xác định cơ sở phục vụ buổi tập và hỗ trợ tra cứu/báo cáo lịch sử. Cần Mỹ xác nhận `MaCN` là chi nhánh được ghi nhận tại thời điểm buổi tập hay phải khớp với lịch sử điều chuyển của HLV tại `NgayTap`. | Có thêm dữ liệu chi nhánh cần đối chiếu; nếu ngữ nghĩa lưu trữ không thống nhất với lịch sử công tác, báo cáo theo chi nhánh có thể sai. | Tạm giữ thuộc tính và FK như lược đồ hiện tại; sau khi Mỹ xác nhận, kiểm tra tính hợp lệ của chi nhánh và việc HLV được phân công tại đó ở `NgayTap` trong thủ tục đặt lịch. | Thời gian truy vấn lịch sử theo chi nhánh; số lỗi không khớp chi nhánh với lịch sử công tác. |
-| 3 | `DANG_KY_GOI.SoBuoiConLai` | Hội viên & Gói tập / Huấn luyện viên PT & Lịch tập | Lưu số buổi còn lại như bộ đếm dẫn xuất để kiểm tra nhanh điều kiện đặt lịch, không phải tổng hợp các buổi hoàn thành mỗi lần đặt/tra cứu. | Bộ đếm có thể lệch nếu cập nhật lặp, cập nhật thiếu hoặc đồng thời; bảng `DANG_KY_GOI` do Huy phụ trách nên thay đổi này cần phối hợp Huy. | Phối hợp Huy: chỉ giảm đúng một lần khi buổi chuyển sang hoàn thành, trong cùng transaction với cập nhật buổi; khóa dòng đăng ký gói, kiểm tra không âm và không giảm khi chỉ đặt/hủy lịch. | Thời gian kiểm tra số buổi khi đặt lịch; số lần phát hiện bộ đếm lệch hoặc cập nhật bị từ chối. |
-| 4 | `LICH_HEN_PT.MaHV` | Huấn luyện viên PT & Lịch tập | Lưu trực tiếp hội viên của lịch để tra cứu lịch tập/lịch sử theo hội viên và kiểm tra đặt trùng ca, tránh phải nối `DANG_KY_GOI` qua `MaDK` trên các truy vấn này. | `MaHV` bị lặp với `DANG_KY_GOI.MaHV`; dữ liệu có thể lệch nếu `MaDK` không thuộc hội viên ghi trên lịch. | Stored Procedure đặt lịch kiểm tra `LICH_HEN_PT.MaHV = DANG_KY_GOI.MaHV` theo `MaDK` và ghi trong cùng transaction; dùng cùng phép kiểm tra khi sửa lịch hoặc gói. | Thời gian truy vấn lịch theo hội viên, logical reads và số bản ghi bị từ chối do không khớp `MaHV`/`MaDK`. |
-| 5 | `CHI_SO_THE_HINH.MaHV`, `CHI_SO_THE_HINH.MaHLV` | Huấn luyện viên PT & Lịch tập | Lưu trực tiếp hội viên và HLV để tra cứu lịch sử InBody theo hội viên hoặc tổng hợp theo HLV mà không phải nối qua `CHI_TIET_BUOI_TAP` và `LICH_HEN_PT`. | Hai mã bị lặp với thông tin của buổi tập; dữ liệu có thể không khớp buổi được tham chiếu. | Stored Procedure ghi/cập nhật InBody kiểm tra buổi đã `HoanThanh` và hai mã khớp với lịch hẹn liên kết; thực hiện kiểm tra trong cùng transaction. | Thời gian và logical reads của truy vấn lịch sử InBody/hiệu suất HLV; số bản ghi InBody không khớp buổi. |
-| 6 | `[Tên bảng hoặc Cột]` | Hóa đơn & Loyalty | [Lý do kỹ thuật & Lợi ích truy vấn...] | [Chi phí đánh đổi & Rủi ro dư thừa...] | [Trigger / Computed Column / Job...] | [Thời gian phản hồi, Logical Reads...] |
-| 7 | `[Tên bảng hoặc Cột]` | Chi nhánh & Nhân sự | [Lý do kỹ thuật & Lợi ích truy vấn...] | [Chi phí đánh đổi & Rủi ro dư thừa...] | [Job định kỳ / Transaction / Trigger...] | [Thời gian phản hồi Dashboard...] |
-| ... | ... | ... | ... | ... | ... | ... |
 | **1** | Bảng `CHI_TIEU_THANG_HOI_VIEN` `(MaHV, Nam, Thang, TongChiTieu)` | Hóa đơn & Loyalty | Tính chi tiêu 12 tháng dương lịch chỉ cần đọc **tối đa 12 dòng** của hội viên, không quét lại hóa đơn. | Thêm bảng phụ (khoảng 432.000 dòng cho 36.000 hội viên trong 12 tháng); thêm một thao tác ghi mỗi khi lập hóa đơn gắn hội viên. | Stored Procedure lập hóa đơn cộng dồn `ThanhTien` vào dòng của tháng lập (tạo dòng mới nếu chưa có) trong cùng transaction với hóa đơn. Job hằng đêm đọc bảng này để tổng hợp chi tiêu 12 tháng gần nhất của từng hội viên; khi sang tháng mới, tháng cũ nhất tự ra khỏi cửa sổ vì chỉ lấy 12 tháng gần nhất. Tổng chi tiêu 12 tháng không lưu thành cột riêng mà được cộng từ tối đa 12 dòng của hội viên khi xem hoặc khi job xét hạng. | Bước cộng chi tiêu tháng < 5 trang logical reads; toàn giao dịch thanh toán < 100 ms (mục tiêu, chưa thực nghiệm). |
 | **2** | Cột `MaCN_HienTai` trong bảng `NHAN_SU` | Cơ cấu & Nhân sự | Truy xuất tức thời chi nhánh làm việc hiện tại của PT/nhân viên mà không cần phép `JOIN` với `LICH_SU_DIEU_CHUYEN` có lọc `NgayKetThuc IS NULL`. | Dư thừa dữ liệu với bản ghi mở trong bảng điều chuyển; nguy cơ lệch nếu cập nhật một phía. | Thủ tục điều chuyển `sp_DieuChuyenNhanSu` cập nhật đồng thời cả 2 bảng trong cùng **Transaction**; Trigger chặn sửa trực tiếp. | Giảm chi phí đọc khi phân quyền tại quầy và app di động của PT xuống **< 20ms**. |
 | **3** | Cột `MaCN` trong bảng `LICH_SU_CHECKIN` | Hội viên & Check-in | Lọc log và báo cáo theo chi nhánh trực tiếp, không cần nối `THIET_BI`; thiết kế phân vùng theo thời gian được đánh giá ở giai đoạn 2. | Không đạt 3NF/BCNF do `MaThietBi -> MaCN`; thêm dữ liệu cần giữ nhất quán. | `sp_KiemTraCheckIn` lấy `MaCN` từ thiết bị cổng đã xác thực và ghi log trong cùng giao dịch; không tin mã chi nhánh do phía khách tự gửi. Thiết bị không điều chuyển chi nhánh theo BR-ORG03. | Mục tiêu check-in < 50 ms; so sánh logical reads và thời gian truy vấn KB5 trước/sau tối ưu. Chưa có kết quả thực nghiệm. |
-| **4** | Các cột `MaHV`, `NgayHetHan`, `SoBuoiTong`, `SoBuoiConLai` trong `DANG_KY_GOI` | Hội viên & PT | Lưu hội viên và quyền lợi của đăng ký để kiểm tra hiệu lực/số buổi trực tiếp ở KB1, KB2, KB6; tránh tính lại số buổi hoàn thành mỗi lần tra cứu. | `MaHD -> MaHV` tạo dư thừa với hóa đơn; thời hạn/định mức lưu sẵn cần khớp loại gói. `SoBuoiConLai` có thể lệch lịch sử hoàn thành nếu cập nhật ngoài luồng. | Khi tạo đăng ký, lấy hội viên từ hóa đơn, chốt quyền lợi theo gói trong cùng transaction. BR-PKG07 yêu cầu mã gói mới khi đổi thời hạn/số buổi, không cập nhật quyền lợi đăng ký cũ. Chỉ trừ 1 buổi khi xác nhận hoàn thành thành công, có khóa và chống xác nhận lặp; đặt/hủy lịch không cộng hoặc trừ buổi. | Đối soát số buổi với lịch sử hoàn thành và đo logical reads/thời gian kiểm tra quyền trước/sau. Chưa có kết quả thực nghiệm. |
-| **5** | Cột `TongTien`, `ThanhTien` trong bảng `HOA_DON` | Hóa đơn & Bán lẻ | Báo cáo doanh thu theo chi nhánh, đóng ca và so sánh toàn chuỗi không cần `SUM()` quét qua hàng triệu dòng `CHI_TIET_HOA_DON`. | Dư thừa dữ liệu giữa bảng cha và bảng con chi tiết. | `ThanhTien` trên hóa đơn là **Computed Column**; `TongTien` trên hóa đơn cập nhật qua Trigger sau khi ghi nhận các dòng chi tiết. | Báo cáo doanh thu đóng ca chi nhánh chạy tức thời **< 50ms**. |
-| **6** | Bảng tổng hợp `TONG_HOP_DOANH_THU_NGAY` và `TONG_HOP_CHECKIN_GIO` | Nhân sự & Báo cáo | Tính toán sẵn (pre-aggregation) dữ liệu doanh thu ngày và lượt khách theo khung giờ để phục vụ Dashboard giám đốc (KB8, KB5) tức thời. | Bảng dữ liệu dẫn xuất, tốn tài nguyên chạy batch job định kỳ. | **SQL Server Agent Job** kích hoạt tự động lúc 00:00 hàng ngày (hoặc lúc đóng ca) để tổng hợp dữ liệu. | Thời gian hiển thị Dashboard phân tích 12 chi nhánh từ 15-30 giây giảm xuống **< 200ms**. |
-| **7** | Các cột `MaHV`, `MaCN` trong `LICH_HEN_SPA` | Hội viên & Spa | Hỗ trợ lọc lịch theo hội viên hoặc chi nhánh trực tiếp, không phải nối hóa đơn chỉ để lấy hai thông tin này. | Không đạt 3NF/BCNF do `MaHD -> MaHV, MaCN`; có nguy cơ lịch lệch chủ vé hoặc cơ sở sử dụng. | Thủ tục đặt/sửa lịch lấy và kiểm tra hội viên, chi nhánh từ hóa đơn trong cùng transaction; trigger bảo vệ RB-REL-05. Không cho sửa/xóa hóa đơn hoặc dòng vé làm mất tính hợp lệ của lịch đã liên kết. Unique filtered index giới hạn một lịch chưa hủy cho mỗi hóa đơn. | Kiểm tra trường hợp sai hội viên, sai chi nhánh, đặt trùng vé và hủy/đặt lại; đo chi phí lọc lịch ở giai đoạn 2. |
-| **8** | Các cột `MaBuoiTap`, `MaHLV`, `MaCN`, `SoTienHoaHong` trong `HOA_HONG_BUOI_TAP` | PT & Lịch tập, Chi nhánh & Nhân sự | Chốt giữ cố định mốc hoa hồng và hỗ trợ tổng kết thu nhập PT trực tiếp, không phải JOIN 4 bảng (`CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG`) trên tập dữ liệu ~46.200 ca/tháng. | Không đạt 3NF/BCNF do lưu thuộc tính dẫn xuất; tốn không gian lưu trữ (~550.000 dòng/năm) và có nguy cơ mất đồng bộ khi ca dạy thay đổi trạng thái. | Thủ tục chốt sổ `sp_TinhHoaHongBuoiTap` hoặc trigger AFTER UPDATE trên `CHI_TIET_BUOI_TAP` tự động tính toán và chèn dữ liệu vào `HOA_HONG_BUOI_TAP` khi ca dạy chuyển TrangThai = 'DaHoanThanh' trong cùng transaction; bảo vệ theo RB-REL-14. | Kiểm tra trường hợp tính sai đơn giá, lệch chi nhánh công tác, tính trùng ca dạy; đo thời gian chốt sổ (mục tiêu < 5 giây) và giảm chỉ số đọc logic ở giai đoạn 2. |
+| **4** | Các cột `MaHV`, `NgayHetHan`, `SoBuoiTong`, `SoBuoiConLai` trong `DANG_KY_GOI` | Hội viên & PT | Lưu hội viên và quyền lợi của đăng ký để kiểm tra hiệu lực/số buổi trực tiếp ở KB1, KB2, KB6; tránh tính lại số buổi hoàn thành mỗi lần tra cứu. | `MaHD -> MaHV` tạo dư thừa với hóa đơn; thời hạn/định mức lưu sẵn cần khớp loại gói. `SoBuoiConLai` có thể lệch lịch sử hoàn thành nếu cập nhật ngoài luồng. | Khi tạo đăng ký, lấy hội viên từ hóa đơn, chốt quyền lợi theo gói trong cùng transaction. BR-PKG07 yêu cầu mã gói mới khi đổi thời hạn/số buổi, không cập nhật quyền lợi đăng ký cũ. Chỉ trừ 1 buổi khi xác nhận hoàn thành thành công, khóa dòng đăng ký gói, chống xác nhận lặp và phối hợp giữa phân hệ Hội viên/PT; đặt/hủy lịch không cộng hoặc trừ buổi. | Đối soát số buổi với lịch sử hoàn thành và đo logical reads/thời gian kiểm tra quyền trước/sau. Chưa có kết quả thực nghiệm. |
 | **5** | Cột `TongTien`, `ThanhTien` trong bảng `HOA_DON` | Hóa đơn & Bán lẻ | Báo cáo doanh thu theo chi nhánh, đóng ca và toàn chuỗi dùng trực tiếp `ThanhTien`, không `SUM()` qua hàng triệu dòng `CHI_TIET_HOA_DON`. | Dư thừa dữ liệu giữa bảng cha và bảng con chi tiết. | Stored Procedure lập hóa đơn tính `TongTien` từ các dòng chi tiết rồi ghi cùng `HOA_DON` trong một transaction. `ThanhTien` là computed column PERSISTED (`TongTien` - `GiamGia`). Hóa đơn đã lập không được sửa; Trigger chặn sửa trực tiếp `TongTien`, `GiamGia`, `ThanhTien` và các dòng chi tiết. | Báo cáo doanh thu đóng ca chi nhánh chạy tức thời **< 50ms**. |
-| **6** | Bảng tổng hợp `TONG_HOP_DOANH_THU_NGAY` và `TONG_HOP_CHECKIN_GIO` | Nhân sự & Báo cáo | Pre-aggregation dữ liệu doanh thu ngày và lượt khách theo khung giờ để phục vụ Dashboard giám đốc (KB8, KB5) tức thời. | Bảng dữ liệu dẫn xuất, tốn tài nguyên chạy batch job định kỳ. | **SQL Server Agent Job** kích hoạt tự động lúc 01:00 hàng ngày (hoặc lúc đóng ca) để tổng hợp dữ liệu. | Thời gian hiển thị Dashboard phân tích 12 chi nhánh từ 15-30 giây giảm xuống **< 200ms**. |
+| **6** | Bảng phụ trợ vật lý `TONG_HOP_DOANH_THU_NGAY` và `TONG_HOP_CHECKIN_GIO` | Nhân sự & Báo cáo | Lưu sẵn doanh thu ngày từ `HOA_DON.ThanhTien` và lượt vào từng giờ từ `LICH_SU_CHECKIN.GioVao` để báo cáo lịch sử đọc lại. | Thêm dung lượng, chi phí làm mới và độ trễ đến lần chạy tiếp; không thay dữ liệu nguồn của báo cáo hôm nay/ước lượng lấp đầy tức thời. | Đặc tả riêng tại 4.1.5, ngoài 39 bảng nghiệp vụ. Tác vụ 01:00 UTC+7 tính lại ngày hôm trước, thay thế nguyên kỳ trong một transaction, có khóa theo kỳ; chạy lại không cộng dồn. Báo cáo 01:00 đợi tác vụ hoàn thành, nếu lỗi giữ kỳ hoàn chỉnh cũ và báo trạng thái. | Đo thời gian Dashboard, logical reads, độ trễ và chi phí làm mới; mục tiêu Dashboard < 200 ms, chưa thực nghiệm. |
 | **7** | Các cột `MaHV`, `MaCN` trong `LICH_HEN_SPA` | Hội viên & Spa | Hỗ trợ lọc lịch theo hội viên hoặc chi nhánh trực tiếp, không phải nối hóa đơn chỉ để lấy hai thông tin này. | Không đạt 3NF/BCNF do `MaHD -> MaHV, MaCN`; có nguy cơ lịch lệch chủ vé hoặc cơ sở sử dụng. | Thủ tục đặt/sửa lịch lấy và kiểm tra hội viên, chi nhánh từ hóa đơn trong cùng transaction; trigger bảo vệ RB-REL-05. Không cho sửa/xóa hóa đơn hoặc dòng vé làm mất tính hợp lệ của lịch đã liên kết. Unique filtered index giới hạn một lịch chưa hủy cho mỗi hóa đơn. | Kiểm tra trường hợp sai hội viên, sai chi nhánh, đặt trùng vé và hủy/đặt lại; đo chi phí lọc lịch ở giai đoạn 2. |
 | **8** | Cột `MaHang` trong `TAI_KHOAN_LOYALTY` | Hóa đơn & Loyalty | Đọc hạng hiện tại trực tiếp để hiển thị, thống kê phân bổ hạng và phát hiện đổi hạng, không đối chiếu ngưỡng từng tài khoản. | `MaHang` suy ra từ chi tiêu 12 tháng theo ngưỡng hạng nhưng chỉ được cập nhật mỗi đêm, nên trong ngày có thể chưa khớp với chi tiêu tháng vừa cộng khi thanh toán; lệch kéo dài nếu job lỗi hoặc bỏ lượt chạy. | Job hằng đêm chạy theo lô lúc 00:00: tổng hợp chi tiêu 12 tháng gần nhất của từng tài khoản, đối chiếu ngưỡng hạng, cập nhật `MaHang` và ghi lịch sử thay đổi hạng khi hạng đổi (lên hoặc xuống). Mỗi lô cập nhật và ghi lịch sử trong cùng transaction. Job chỉ ghi khi hạng thay đổi. | Đối soát sau mỗi lần chạy job: hạng đang lưu khớp hạng tính từ ngưỡng, kỳ vọng không có dòng nào lệch; đo thời gian chạy job cho khoảng 36.000 tài khoản (mục tiêu, chưa thực nghiệm). |
 | **9** | Cột `DiemHienTai` trong `TAI_KHOAN_LOYALTY` | Hóa đơn & Loyalty | Hiển thị điểm và kiểm tra đủ điểm đổi voucher mà không phải cộng lại `LICH_SU_TICH_DIEM`. | Dữ liệu tổng hợp liên bảng; lệch nếu cập nhật ngoài luồng hoặc một bước ghi thất bại. | Khi thanh toán, Stored Procedure ghi `LICH_SU_TICH_DIEM` và cộng `DiemHienTai` (điểm = `ThanhTien` / 1.000, làm tròn xuống) trong cùng transaction. Khi đổi voucher, thủ tục đổi trừ `DiemHienTai` và ghi lịch sử trừ điểm trong cùng transaction. Lỗi ở bước nào thì hủy toàn bộ giao dịch (ROLLBACK). Không cho sửa trực tiếp cột này. | Đối soát `DiemHienTai` với tổng `LICH_SU_TICH_DIEM`, kỳ vọng 0 dòng lệch (mục tiêu, chưa thực nghiệm). |
+| **10** | `LICH_HEN_PT.MaCN` | Huấn luyện viên PT & Lịch tập | Giữ chi nhánh diễn ra buổi tập để lọc lịch và báo cáo trực tiếp. Chi nhánh phải khớp đăng ký PT và nơi HLV công tác tại `NgayTap` theo BR-PT04, RB-REL-02/03. | Lưu lặp thông tin chi nhánh; nguy cơ lệch khi sửa lịch, đăng ký hoặc lịch sử công tác. | Thủ tục đặt/sửa lịch kiểm tra chi nhánh đăng ký PT và lịch sử công tác trong cùng transaction; thủ tục điều chuyển phải kiểm tra các lịch bị ảnh hưởng. Không thay chi nhánh của buổi cũ bằng chi nhánh hiện tại. | Thời gian truy vấn lịch theo chi nhánh; số bản ghi không khớp đăng ký hoặc công tác. |
+| **11** | `LICH_HEN_PT.MaHV` | Huấn luyện viên PT & Lịch tập | Lưu trực tiếp hội viên của lịch để tra cứu lịch tập/lịch sử theo hội viên và kiểm tra đặt trùng ca, tránh phải nối `DANG_KY_GOI` qua `MaDK` trên các truy vấn này. | `MaHV` bị lặp với `DANG_KY_GOI.MaHV`; dữ liệu có thể lệch nếu `MaDK` không thuộc hội viên ghi trên lịch. | Stored Procedure đặt lịch kiểm tra `LICH_HEN_PT.MaHV = DANG_KY_GOI.MaHV` theo `MaDK` và ghi trong cùng transaction; dùng cùng phép kiểm tra khi sửa lịch hoặc gói. | Thời gian truy vấn lịch theo hội viên, logical reads và số bản ghi bị từ chối do không khớp `MaHV`/`MaDK`. |
+| **12** | `CHI_SO_THE_HINH.MaHV`, `CHI_SO_THE_HINH.MaHLV` | Huấn luyện viên PT & Lịch tập | Lưu trực tiếp hội viên và HLV để tra cứu lịch sử InBody theo hội viên hoặc tổng hợp theo HLV mà không phải nối qua `CHI_TIET_BUOI_TAP` và `LICH_HEN_PT`. | Hai mã bị lặp với thông tin của buổi tập; dữ liệu có thể không khớp buổi được tham chiếu. | Stored Procedure ghi/cập nhật InBody kiểm tra buổi đã `HoanThanh` và hai mã khớp với lịch hẹn liên kết; thực hiện kiểm tra trong cùng transaction. | Thời gian và logical reads của truy vấn lịch sử InBody/hiệu suất HLV; số bản ghi InBody không khớp buổi. |
+| **13** | `MaBuoiTap`, `MaHLV`, `MaCN`, `SoTienHoaHong` trong `HOA_HONG_BUOI_TAP` | PT & Lịch tập, Chi nhánh & Nhân sự | Lưu hoa hồng khi hoàn thành để theo dõi thu nhập và tổng hợp cuối tháng. | Thêm dữ liệu suy diễn cần nhất quán; không tự kết luận vi phạm BCNF chỉ vì lưu dẫn xuất, xem 3.2.4. | Ghi cùng transaction hoàn thành, mỗi buổi tối đa một dòng. Lấy giá trước voucher từ dòng gói duy nhất theo `(MaHD, MaGoi)` của đăng ký (RB-TUP-15). Khoản buổi thứ k = lũy kế làm tròn sau k buổi trừ lũy kế sau k−1 buổi, với tổng lý thuyết bằng 10% đơn giá gói; không dùng giá hiện tại. | Đối soát từng bước lũy kế, tổng đủ buổi bằng 10% giá gói đã làm tròn, chi nhánh và chống ghi trùng; đo tổng hợp ~46.200 buổi/tháng, mục tiêu < 5 giây, chưa thực nghiệm. |
+
 ---
 
 ### 3.4. Danh mục ràng buộc toàn vẹn hệ thống (Integrity Constraints)
@@ -1017,12 +1019,12 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 >   2. **Ràng buộc liên thuộc tính trong cùng một bảng (Inter-attribute Constraints):** Mối quan hệ so sánh giữa các cột trong cùng 1 bộ/dòng dữ liệu (dùng `CHECK` đa thuộc tính).
 >   3. **Ràng buộc liên bộ trong cùng một bảng (Inter-tuple Constraints):** Ràng buộc duy nhất có điều kiện giữa các dòng (dùng `Filtered Unique Index`, `Trigger`).
 >   4. **Ràng buộc liên quan hệ (Inter-relational Constraints):** Ràng buộc toàn vẹn dữ liệu phụ thuộc qua lại giữa nhiều bảng khác nhau (cài đặt ở Giai đoạn 2 bằng `Trigger` hoặc `Stored Procedure` với Transaction).
-> - Bảng danh mục dưới đây liệt kê đầy đủ **64 ràng buộc toàn vẹn** hệ thống được phân định rõ theo từng phân hệ nghiệp vụ.
+> - Bảng danh mục dưới đây ghi nhận **66 mã ràng buộc toàn vẹn**: 21 miền giá trị, 13 liên thuộc tính, 15 liên bộ và 17 liên quan hệ. Số lượng này phản ánh danh mục hiện có, chưa chứng minh đã bao phủ mọi quy tắc nghiệp vụ.
 
 > [!WARNING]
 > **Chờ nhóm xác nhận về Ban Giám đốc:** `BR-STAFF01` có chức vụ cấp công ty, nhưng `NHAN_SU.MaCN_HienTai` hiện là `NOT NULL`. Chưa có quyết định trong báo cáo về việc gán Ban Giám đốc vào chi nhánh trụ sở hay cho phép nhân sự cấp công ty không có chi nhánh hiện tại. Giữ nguyên lược đồ hiện tại như một giả định chưa chốt; cần thống nhất cách hiểu lịch sử công tác trước khi đổi tính NULL. `LICH_SU_DIEU_CHUYEN.MaCN` hiện mô tả chi nhánh của một giai đoạn công tác thực tế nên đang bắt buộc.
 
-*Bảng tổng hợp danh mục 56 ràng buộc toàn vẹn hệ thống FitLife Hub:*
+*Bảng tổng hợp danh mục 66 mã ràng buộc toàn vẹn hệ thống FitLife Hub:*
 
 | Mã RB | Tên ràng buộc toàn vẹn | Bảng dữ liệu tác động | Loại ràng buộc | Phân hệ |
 | :---: | :--- | :--- | :---: | :--- |
@@ -1059,7 +1061,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 | `RB-ATT-12` | Ngưỡng chi tiêu trần của hạng hội viên phải lớn hơn ngưỡng sàn | `HANG_HOI_VIEN` | Liên thuộc tính | Hóa đơn & Bán lẻ |
 | `RB-ATT-13` | Hóa đơn trực tuyến không có nhân viên lập và chỉ thanh toán bằng thẻ hoặc VNPay, hóa đơn tại quầy bắt buộc có nhân viên | `HOA_DON` | Liên thuộc tính | Hóa đơn & Bán lẻ |
 | `RB-ATT-14` | Hạng mới trong một lần thay đổi hạng phải khác hạng cũ (BR-LOY05) | `LICH_SU_THAY_DOI_HANG` | Liên thuộc tính | Hóa đơn & Bán lẻ |
-| `RB-ATT-15` | Mỗi dòng lịch sử điểm có đúng một nguồn theo loại biến động: cộng điểm chỉ có `MaHD`, trừ điểm chỉ có `MaDoi` (BR-LOY02, BR-LOY07) | `LICH_SU_TICH_DIEM` | Liên thuộc tính | Hóa đơn & Bán lẻ |
+| `RB-ATT-15` | Lịch sử điểm có đúng một nguồn theo loại biến động: `CongDiem` chỉ có `MaHD` và `SoDiem >= 0`; `TruDiem` chỉ có `MaDoi` và `SoDiem > 0` (BR-LOY02, BR-LOY07) | `LICH_SU_TICH_DIEM` | Liên thuộc tính | Hóa đơn & Bán lẻ |
 | `RB-TUP-01` | Chống Overbooking lịch PT (Mỗi HLV trong cùng 1 ngày và ca chỉ nhận tối đa 1 lịch chưa hủy) | `LICH_HEN_PT` | Liên bộ | PT & Lịch tập |
 | `RB-TUP-02` | Chống Overbooking lịch Spa (Mỗi KTV trong cùng 1 ngày và ca chỉ nhận tối đa 1 lịch chưa hủy) | `LICH_HEN_SPA` | Liên bộ | Hội viên & Dịch vụ |
 | `RB-TUP-03` | Duy nhất một cơ sở công tác hiện tại cho mỗi nhân sự (NgayKetThuc IS NULL) | `LICH_SU_DIEU_CHUYEN` | Liên bộ | Chi nhánh & Nhân sự |
@@ -1074,8 +1076,9 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 | `RB-TUP-12` | Mỗi hóa đơn chỉ tạo tối đa một dòng cộng điểm và mỗi lượt đổi voucher chỉ tạo tối đa một dòng trừ điểm (BR-LOY02, BR-LOY07) | `LICH_SU_TICH_DIEM` | Liên bộ | Hóa đơn & Bán lẻ |
 | `RB-TUP-13` | Mỗi hội viên chỉ có tối đa một tài khoản Loyalty (BR-LOY01) | `TAI_KHOAN_LOYALTY` | Liên bộ | Hóa đơn & Bán lẻ |
 | `RB-TUP-14` | Các khoảng ngưỡng chi tiêu của hạng hội viên liền nhau, không chồng lấn (BR-LOY04) | `HANG_HOI_VIEN` | Liên bộ | Hóa đơn & Bán lẻ |
+| `RB-TUP-15` | Mỗi mã gói chỉ xuất hiện tối đa một dòng trong cùng một hóa đơn; nhiều đơn vị cùng giá dùng SoLuong, khác giá phải tách hóa đơn (BR-BILL05) | `CHI_TIET_HOA_DON` | Liên bộ | Hóa đơn & Bán lẻ |
 | `RB-REL-01` | Điều kiện xác thực khi thêm lượt Check-in (Thẻ hoạt động và gói hợp lệ tại thời điểm quét) | `LICH_SU_CHECKIN`, `THE_HOI_VIEN`, `DANG_KY_GOI`, `GOI_DICH_VU`, `THIET_BI` | Liên quan hệ | Hội viên & Dịch vụ |
-| `RB-REL-02` | Điều kiện đặt lịch hẹn PT 1-1 (Gói PT còn hạn và số buổi còn lại khả dụng) | `LICH_HEN_PT`, `DANG_KY_GOI` | Liên quan hệ | PT & Lịch tập |
+| `RB-REL-02` | Điều kiện đặt lịch PT: đăng ký đang hoạt động, đúng hội viên/chi nhánh, đã đến ngày bắt đầu vào ngày tập và còn buổi chưa được giữ chỗ; không kiểm tra hạn tháng | `LICH_HEN_PT`, `DANG_KY_GOI`, `GOI_DICH_VU` | Liên quan hệ | PT & Lịch tập |
 | `RB-REL-03` | HLV chỉ được nhận lịch dạy tại chi nhánh mà mình đang công tác vào ngày tập | `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | PT & Lịch tập, Chi nhánh & Nhân sự |
 | `RB-REL-04` | KTV Spa chỉ được nhận lịch hẹn tại chi nhánh mà mình đang công tác vào ngày hẹn | `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hội viên & Dịch vụ, Chi nhánh & Nhân sự |
 | `RB-REL-05` | Hóa đơn vé Spa đúng hội viên, đúng chi nhánh và tối đa một lịch chưa hủy | `LICH_HEN_SPA`, `HOA_DON`, `CHI_TIET_HOA_DON`, `GOI_DICH_VU` | Liên quan hệ, kèm điều kiện duy nhất liên bộ | Hội viên & Dịch vụ, Hóa đơn & Bán lẻ |
@@ -1087,8 +1090,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 | `RB-REL-11` | Phân loại hóa đơn (Hóa đơn mua Gói hoặc Spa bắt buộc phải có thông tin Hội viên; các dòng của một hóa đơn cùng loại, vé Spa lẻ một dòng mỗi hóa đơn) | `HOA_DON`, `CHI_TIET_HOA_DON` | Liên quan hệ | Hóa đơn & Bán lẻ, Hội viên & Dịch vụ |
 | `RB-REL-12` | Nhân viên lập hóa đơn tại quầy phải đang công tác tại chi nhánh phát sinh hóa đơn | `HOA_DON`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hóa đơn & Bán lẻ, Chi nhánh & Nhân sự |
 | `RB-REL-13` | Nhân viên lập phiếu kho phải đang công tác tại chi nhánh quản lý kho tương ứng | `PHIEU_KHO`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hóa đơn & Bán lẻ, Chi nhánh & Nhân sự |
-| `RB-REL-14` | Số tiền hoa hồng ghi nhận vào bảng `HOA_HONG_BUOI_TAP` phải khớp với chính sách có hiệu lực tại chi nhánh mà PT thực tế công tác vào ngày diễn ra ca tập | `HOA_HONG_BUOI_TAP`, `CHI_TIET_BUOI_TAP`,`LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG` | Liên quan hệ | Chi nhánh & Nhân sự, PT & Lịch tập |
-| `RB-REL-14` | Tính hoa hồng PT theo chính sách có hiệu lực tại cơ sở dạy vào ngày diễn ra ca tập | `HOA_HONG_BUOI_TAP`, `LICH_HEN_PT`, `CHINH_SACH_HOA_HONG` | Liên quan hệ | Chi nhánh & Nhân sự, PT & Lịch tập |
+| `RB-REL-14` | Hoa hồng ghi khi hoàn thành, đúng HLV/chi nhánh/ngày tập; lấy đơn giá trước voucher qua dòng gói duy nhất và phân bổ 10% bằng làm tròn lũy kế theo từng đăng ký | `HOA_HONG_BUOI_TAP`, `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `DANG_KY_GOI`, `GOI_DICH_VU`, `CHI_TIET_HOA_DON`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG` | Liên quan hệ | Chi nhánh & Nhân sự, PT & Lịch tập |
 | `RB-REL-15` | Hủy lịch PT trước giờ bắt đầu ca ít nhất 2 giờ; kiểm tra `CA_DAY.GioBatDau` khi xử lý giao dịch hủy | `LICH_HEN_PT`, `CA_DAY` | Liên quan hệ | PT & Lịch tập |
 | `RB-REL-16` | Hủy lịch Spa trước giờ bắt đầu ca ít nhất 2 giờ; kiểm tra `CA_DAY.GioBatDau` khi xử lý giao dịch hủy | `LICH_HEN_SPA`, `CA_DAY` | Liên quan hệ | Hội viên & Dịch vụ |
 | `RB-REL-17` | Mẫu ngày hết hạn, số buổi và chi nhánh của đăng ký phải tương ứng với `GOI_DICH_VU.LoaiGoi` | `DANG_KY_GOI`, `GOI_DICH_VU` | Liên quan hệ | Hội viên & Dịch vụ |
@@ -1292,20 +1294,27 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 ---
 
 ###### 2. Ràng buộc điều kiện đặt lịch hẹn PT 1-1 (`RB-REL-02`)
-- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
-- **Nội dung:** Hội viên chỉ được đặt lịch khi có gói PT tương ứng còn hiệu lực và số buổi PT còn lại lớn hơn số lịch hẹn của chính gói đó đang ở trạng thái `DaDat`.
-- **Bối cảnh:** `LICH_HEN_PT`, `DANG_KY_GOI`
-- **Biểu thức vị từ logic:**
-  $$\forall lh \in \text{LICH\_HEN\_PT} \Big( lh.\text{TrangThai} = \text{'DaDat'} \longrightarrow \exists dk \in \text{DANG\_KY\_GOI} \big( dk.\text{MaDK} = lh.\text{MaDK} \;\wedge\; dk.\text{NgayHetHan} \ge lh.\text{NgayTap} \;\wedge\; dk.\text{SoBuoiConLai} \ge \text{COUNT}(\{lh' \in \text{LICH\_HEN\_PT} \mid lh'.\text{MaDK} = dk.\text{MaDK} \;\wedge\; lh'.\text{TrangThai} = \text{'DaDat'}\}) \big) \Big)$$
-- **Bảng tầm ảnh hưởng:**
+- **Loại ràng buộc:** Liên quan hệ; điều kiện chấp nhận giao dịch đặt/sửa lịch.
+- **Nội dung:** Đăng ký phải thuộc đúng hội viên, thuộc loại `GoiPT`, đang `DangHoatDong`, có chi nhánh trùng lịch và ngày bắt đầu không sau ngày tập. Trước khi ghi lịch, số buổi còn lại phải lớn hơn số lịch `DaDat` của đăng ký, để còn một buổi giữ chỗ cho yêu cầu đang xét. Gói PT không có ngày hết hạn theo tháng; không dùng `NgayHetHan >= NgayTap`. Đặt/hủy không làm thay đổi bộ đếm số buổi.
+- **Bối cảnh:** `LICH_HEN_PT`, `DANG_KY_GOI`, `GOI_DICH_VU`.
+- **Biểu thức vị từ logic theo thời điểm:** Gọi $S^{-}$ là trạng thái trước giao dịch, $lh$ là lịch đề nghị ghi ở trạng thái `DaDat`, và $N^{-}(dk,lh)$ là số lịch `DaDat` của đăng ký trong $S^{-}$; nếu sửa lịch thì loại chính dòng đang sửa khỏi phép đếm. Điều kiện chấp nhận là:
+
+  $$\begin{aligned}
+  \exists dk\in\text{DANG\_KY\_GOI}(S^{-}),\ g\in\text{GOI\_DICH\_VU}(S^{-}):\quad &dk.\text{MaDK}=lh.\text{MaDK}\ \wedge\ dk.\text{MaGoi}=g.\text{MaGoi}\\
+  &\wedge\ g.\text{LoaiGoi}=\text{'GoiPT'}\ \wedge\ dk.\text{TrangThai}=\text{'DangHoatDong'}\\
+  &\wedge\ dk.\text{MaHV}=lh.\text{MaHV}\ \wedge\ dk.\text{MaCN}=lh.\text{MaCN}\\
+  &\wedge\ dk.\text{NgayBatDau}\le lh.\text{NgayTap}\ \wedge\ dk.\text{SoBuoiConLai}>N^{-}(dk,lh).
+  \end{aligned}$$
+
+- **Bảng tầm ảnh hưởng:** Xét điều kiện chấp nhận lịch mới/sửa; dấu $-$ ở bảng nguồn không bỏ qua ràng buộc FK hay việc bảo vệ các lịch tương lai khi đổi dữ liệu nguồn. Không áp điều kiện còn buổi vào lịch đã hoàn thành trong quá khứ.
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `LICH_HEN_PT` | $+$ | $-$ | $+$ (`MaDK`, `NgayTap`, `TrangThai`) |
-| `DANG_KY_GOI` | $-$ | $+$ | $+$ (`NgayHetHan`, `SoBuoiConLai`) |
+| `LICH_HEN_PT` | $+$ | $-$ | $+$ (`MaDK`, `MaHV`, `MaCN`, `NgayTap`, `TrangThai`) đối với nhánh đặt/sửa lịch `DaDat` |
+| `DANG_KY_GOI` | $-$ | $-$ | $-$; đọc `MaGoi`, `MaHV`, `MaCN`, `NgayBatDau`, `TrangThai`, `SoBuoiConLai` khi nhận yêu cầu |
+| `GOI_DICH_VU` | $-$ | $-$ | $-$; đọc `LoaiGoi` khi nhận yêu cầu |
 
-- **Hướng xử lý mức vật lý (SQL Server):**
-  Xử lý kiểm tra số buổi khả dụng trong Stored Procedure `sp_DatLichHenPT` sử dụng mức cô lập giao dịch và khóa dòng `WITH (UPDLOCK, HOLDLOCK)`.
+- **Hướng xử lý mức vật lý (SQL Server):** `sp_DatLichHenPT` khóa dòng đăng ký (`UPDLOCK, HOLDLOCK`), kiểm tra đúng chủ/chi nhánh/loại gói và đếm lịch giữ chỗ trong cùng transaction với ghi lịch. Các đường đặt/sửa/hoàn thành phải phối hợp khóa trên cùng đăng ký để tránh tranh chấp. Hủy lịch có điều kiện riêng tại RB-REL-15, không yêu cầu còn buổi để cho phép hủy. Chưa triển khai/kiểm thử SQL.
 
 ---
 
@@ -1325,7 +1334,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 | `DANG_KY_GOI` | $-$ | $-$ | $+$ (`SoBuoiConLai`) |
 
 - **Hướng xử lý mức vật lý (SQL Server):**
-  Đặt `CHECK (SoBuoiConLai >= 0)` trên `DANG_KY_GOI`. Do bảng đăng ký gói thuộc phân hệ của Huy, Vỹ phối hợp Huy thống nhất nơi cập nhật bộ đếm. Thực hiện đổi trạng thái, tạo chi tiết buổi tập và giảm bộ đếm trong cùng transaction của `sp_XacNhanHoanThanhBuoiTap`, khóa dòng đăng ký gói (`UPDLOCK, HOLDLOCK`), chỉ giảm khi lịch chưa được xác nhận hoàn thành và số buổi còn lại lớn hơn 0.
+  Đặt `CHECK (SoBuoiConLai >= 0)` trên `DANG_KY_GOI`. Do bảng đăng ký gói thuộc phân hệ của Huy, Vỹ phối hợp Huy thống nhất nơi cập nhật bộ đếm. Thực hiện đổi trạng thái, tạo chi tiết buổi tập và giảm bộ đếm trong cùng transaction của `sp_XacNhanHoanThanhBuoiTap`, khóa dòng đăng ký gói (`UPDLOCK, HOLDLOCK`), chỉ giảm khi lịch chưa được xác nhận hoàn thành và số buổi còn lại lớn hơn 0. Ghi hoa hồng buổi tập theo RB-REL-14 trong cùng transaction; nếu không xác định được giá nguồn hợp lệ thì rollback toàn bộ, không trừ buổi hoặc tạo buổi hoàn thành một phần.
 
 ---
 
@@ -1394,7 +1403,7 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 
 ###### 7. Ràng buộc khung giờ các ca tập không chồng lấn (`RB-TUP-11`)
 - **Loại ràng buộc:** Liên bộ (Inter-tuple)
-- **Nội dung:** Trong danh mục ca tập (`CA_DAY`), các khoảng thời gian $[\text{GioBatDau}, \text{GioKetThuc}]$ của các ca không được giao nhau.
+- **Nội dung:** Trong danh mục ca tập (`CA_DAY`), các khoảng thời gian $[\text{GioBatDau}, \text{GioKetThuc})$ của các ca không được giao nhau; hai ca được phép tiếp giáp tại giờ kết thúc/bắt đầu.
 - **Bối cảnh:** `CA_DAY`
 - **Biểu thức vị từ logic:**
   $$\forall c_1, c_2 \in \text{CA\_DAY} \Big( c_1.\text{MaCa} \neq c_2.\text{MaCa} \longrightarrow (c_1.\text{GioKetThuc} \le c_2.\text{GioBatDau} \;\vee\; c_2.\text{GioKetThuc} \le c_1.\text{GioBatDau}) \Big)$$
@@ -1683,27 +1692,40 @@ Các kết luận dưới đây dựa trên tập phụ thuộc hàm và khóa �
 ---
 
 ###### 6. Ràng buộc tính hoa hồng PT theo chính sách tại cơ sở nơi buổi tập diễn ra (`RB-REL-14`)
-- **Loại ràng buộc:** Liên quan hệ (Inter-relational)
-- **Nội dung:** Số tiền hoa hồng ghi nhận cho mỗi buổi tập hoàn thành của PT phải khớp với đơn giá/tỷ lệ trong chính sách hoa hồng có hiệu lực tại chi nhánh mà PT thực tế công tác tại thời điểm buổi tập diễn ra (không căn cứ vào chi nhánh quản lý nhân sự tại thời điểm chốt sổ cuối tháng).
-- **Bối cảnh:** `HOA_HONG_BUOI_TAP`, `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG`
-- **Biểu thức vị từ logic:**
-$$\forall hh \in \text{HOA\_HONG\_BUOI\_TAP}, \exists bt \in \text{CHI\_TIET\_BUOI\_TAP}, \exists lh \in \text{LICH\_HEN\_PT}, \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN}, \exists cs \in \text{CHINH\_SACH\_HOA\_HONG}$$
-$$\Big( hh.\text{MaBuoiTap} = bt.\text{MaBuoiTap} \;\wedge\; lh.\text{TrangThai} = \text{'DaHoanThanh'} \;\wedge\; lh.\text{MaLichHen} = bt.\text{MaLichHen}$$
-$$\;\wedge\; dc.\text{MaNV} = lh.\text{MaHLV} \;\wedge\; dc.\text{NgayBatDau} \le lh.\text{NgayTap} \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge lh.\text{NgayTap})$$
-$$\;\wedge\; cs.\text{MaCN} = dc.\text{MaCN} \;\wedge\; cs.\text{NgayHieuLuc} \le lh.\text{NgayTap} \;\wedge\; (cs.\text{NgayHetHieuLuc} \text{ IS NULL} \;\vee\; cs.\text{NgayHetHieuLuc} \ge lh.\text{NgayTap})$$
-$$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\text{MaHLV} \Big)$$
-- **Bảng tầm ảnh hưởng:**
+- **Loại ràng buộc:** Liên quan hệ, kèm điều kiện duy nhất theo buổi tập.
+- **Nội dung:** Hoa hồng được ghi trong giao dịch xác nhận hoàn thành, đúng HLV/chi nhánh của buổi. Mỗi buổi tối đa một dòng. Tổng lý thuyết của đăng ký bằng 10% đơn giá gói lúc bán trước voucher, phân bổ theo tổng buổi bằng làm tròn lũy kế. Chốt tháng chỉ tổng hợp khoản đã ghi; không ghi lại hoặc tính lại theo giá hiện tại.
+- **Bối cảnh:** `HOA_HONG_BUOI_TAP`, `CHI_TIET_BUOI_TAP`, `LICH_HEN_PT`, `DANG_KY_GOI`, `GOI_DICH_VU`, `CHI_TIET_HOA_DON`, `LICH_SU_DIEU_CHUYEN`, `CHINH_SACH_HOA_HONG`.
+- **Biểu thức nguyên tắc tại lần ghi mới:** Với đăng ký $dk$, đặt $n=dk.\text{SoBuoiTong}>0$; $ct$ là dòng `CHI_TIET_HOA_DON` duy nhất theo `(dk.MaHD, dk.MaGoi)`, và $p=ct.\text{DonGia}$ là đơn giá một gói trước voucher. Khi xác nhận, khóa đăng ký và đặt $k=n-\text{SoBuoiConLai}_{truoc}+1$, với $1\le k\le n$. Gọi $R(x)=\lfloor x+0{,}5\rfloor$ cho số tiền không âm (làm tròn gần nhất đến 1 VNĐ, phần lẻ từ 0,5 làm tròn lên), $C(k)=R(0{,}10\times p\times k/n)$ và $C(0)=0$. Khoản buổi này bằng $C(k)-C(k-1)$. Các ký hiệu n, k, p, C không phải cột mới; không suy k từ ngày tập hoặc thứ tự timestamp có thể trùng. Với dòng hoa hồng mới, các liên kết phải thỏa:
+
+  $$\begin{aligned}
+  &hh.\text{MaBuoiTap}=bt.\text{MaBuoiTap}\ \wedge\ bt.\text{MaLichHen}=lh.\text{MaLichHen}\ \wedge\ lh.\text{TrangThai}=\text{'HoanThanh'}\\
+  &\wedge\ ct.\text{MaHD}=dk.\text{MaHD}\ \wedge\ ct.\text{MaGoi}=dk.\text{MaGoi}\\
+  &\wedge\ lh.\text{MaDK}=dk.\text{MaDK}\ \wedge\ dk.\text{MaGoi}=g.\text{MaGoi}\ \wedge\ g.\text{LoaiGoi}=\text{'GoiPT'}\ \wedge\ dk.\text{SoBuoiTong}>0\\
+  &\wedge\ dc.\text{MaNV}=lh.\text{MaHLV}\ \wedge\ dc.\text{MaCN}=lh.\text{MaCN}\ \wedge\ dc.\text{NgayBatDau}\le lh.\text{NgayTap}\\
+  &\wedge\big(dc.\text{NgayKetThuc IS NULL}\ \vee\ dc.\text{NgayKetThuc}\ge lh.\text{NgayTap}\big)\\
+  &\wedge\ cs.\text{MaCN}=lh.\text{MaCN}\ \wedge\ cs.\text{LoaiGoi}=g.\text{LoaiGoi}\ \wedge\ cs.\text{TyLeHoaHong}=10\\
+  &\wedge\ cs.\text{NgayHieuLuc}\le lh.\text{NgayTap}\ \wedge\big(cs.\text{NgayHetHieuLuc IS NULL}\ \vee\ cs.\text{NgayHetHieuLuc}\ge lh.\text{NgayTap}\big)\\
+  &\wedge\ hh.\text{MaHLV}=lh.\text{MaHLV}\ \wedge\ hh.\text{MaCN}=lh.\text{MaCN}\\
+  &\wedge\ hh.\text{SoTienHoaHong}=C(k)-C(k-1).
+  \end{aligned}$$
+
+  Điều kiện duy nhất: $\forall hh_1,hh_2,\ hh_1.\text{MaBuoiTap}=hh_2.\text{MaBuoiTap}\Rightarrow hh_1.\text{MaHoaHong}=hh_2.\text{MaHoaHong}$.
+
+- **Bảng tầm ảnh hưởng:** Các kiểm tra giá/chính sách áp dụng khi ghi lần đầu; dữ liệu nguồn đã dùng phải được bảo vệ, không sửa ngược làm thay đổi khoản hoa hồng đã ghi. FK áp dụng riêng.
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `HOA_HONG_BUOI_TAP` | + | - | + (SoTienHoaHong, MaCN, MaHLV) |
-| `CHI_TIET_BUOI_TAP` |	+ |	- |	+ (`MaLichHen`) |
-| `LICH_HEN_PT` |	- |	-	| + (`NgayTap`, `MaHLV`) |
-| `LICH_SU_DIEU_CHUYEN` | - | + | + (`MaCN`, `NgayBatDau`, `NgayKetThuc`) |
-| `CHINH_SACH_HOA_HONG` |	- |	+ |	+ (`MaCN`, `NgayHieuLuc`, `NgayHetHieuLuc`, `DonGia`, `TyLeHoaHong`) |
+| `HOA_HONG_BUOI_TAP` | $+$ | Không xóa qua luồng tác nghiệp | Không sửa trực tiếp các mã liên kết/số tiền |
+| `CHI_TIET_BUOI_TAP` | $+$; tạo cùng giao dịch hoàn thành | Chặn nếu đã có hoa hồng | Bảo vệ `MaLichHen` đã dùng |
+| `LICH_HEN_PT` | $-$ | Chặn lịch đã hoàn thành có hoa hồng | $+$ (`TrangThai`); bảo vệ `MaDK`, `MaHV`, `MaHLV`, `MaCN`, `NgayTap` của lịch đã hoàn thành |
+| `DANG_KY_GOI` | $-$ | Kiểm tra FK | Bảo vệ `MaHD`, `MaGoi`, `SoBuoiTong` đã dùng; không sửa quyền lợi đăng ký cũ |
+| `CHI_TIET_HOA_DON` | $-$ | Chặn dòng thuộc hóa đơn đã lập | Chặn sửa `MaHD`, `MaGoi`, `SoLuong`, `DonGia` của hóa đơn đã lập |
+| `GOI_DICH_VU` | $-$ | Kiểm tra FK | Không dùng `GiaTien` hiện tại để tính lại; bảo vệ loại/định mức gói đã có đăng ký |
+| `LICH_SU_DIEU_CHUYEN` | $-$ | Bảo vệ giai đoạn đã dùng | Kiểm tra `MaNV`, `MaCN`, `NgayBatDau`, `NgayKetThuc` không làm sai lịch sử |
+| `CHINH_SACH_HOA_HONG` | $-$ | Bảo vệ chính sách đã dùng | Không sửa ngược chính sách đã tính hoa hồng; thay đổi cho tương lai bằng giai đoạn hiệu lực mới |
 
-- **Hướng xử lý mức vật lý (SQL Server):**
-  Xử lý tự động tính toán và INSERT dữ liệu vào `HOA_HONG_BUOI_TAP` trong Stored Procedure chốt sổ định kỳ `sp_TinhHoaHongBuoiTap` (hoặc Trigger AFTER UPDATE trên CHI_TIET_BUOI_TAP khi ca dạy chuyển TrangThai = 'DaHoanThanh').
+- **Hướng xử lý mức vật lý (SQL Server):** Dự kiến `sp_XacNhanHoanThanhBuoiTap` gọi `sp_TinhHoaHongBuoiTap` trong cùng transaction với đổi trạng thái, ghi chi tiết và trừ buổi. Dùng khóa phối hợp và `UNIQUE(MaBuoiTap)` để chống xác nhận/ghi lặp; lỗi thì rollback toàn bộ, không bỏ qua bước ghi hoa hồng. Lấy `ct.DonGia` qua `(dk.MaHD, dk.MaGoi)`, tính k từ bộ đếm trước giao dịch và ghi `C(k)-C(k-1)` trước khi hoàn tất transaction. Tính bằng DECIMAL có đủ độ chính xác, tránh chia số nguyên/FLOAT làm mất phần lẻ trước bước làm tròn. Nếu giá nguồn không hợp lệ thì rollback, không thay bằng giá hiện tại hay 0 đồng. Cuối tháng truy vấn tổng `SoTienHoaHong` của các buổi trong tháng theo ngày tập và chi nhánh.
+- **Liên kết giá và làm tròn đã chốt:** RB-TUP-15 bảo đảm một dòng gói cho `(MaHD, MaGoi)`; thủ tục phải tìm đúng một dòng trước khi tính, không tự chọn một trong nhiều dòng. Nếu thiếu/trùng nguồn giá thì rollback. Với gói 1.000.000đ/12 buổi, ba khoản đầu là 8.333đ, 8.334đ, 8.333đ; đủ 12 buổi tổng 100.000đ. Thứ tự hoàn thành được tuần tự hóa bằng khóa dòng đăng ký; lần xác nhận lặp không tăng k hoặc ghi/trừ thêm. Chưa triển khai/kiểm thử SQL.
 
 ---
 
@@ -1757,7 +1779,7 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 > - `C`: INSERT; `R`: SELECT; `U`: UPDATE; `D`: DELETE vật lý. Hủy lịch bằng cập nhật trạng thái được ghi `U`, không ghi `D`.
 > - Tần suất phải truy được về giả định/công thức ở mục 2.5 và mục 5; thời gian mục tiêu là yêu cầu hoặc mục tiêu thiết kế, chưa phải kết quả đo. Không suy ra thời gian hoàn tất job từ số lượt chạy mỗi đêm.
 > - Mỗi cột dùng đúng tên một bảng ở mục 3.1. `TAI_KHOAN_LOYALTY` chỉ là bảng tài khoản, không đại diện cho lịch sử điểm, chi tiêu tháng hay lịch sử hạng.
-> - Ba ma trận bổ sung cho nhau để tránh gộp toàn bộ 38 bảng vào một bảng quá rộng. Thao tác lặp giữa các ma trận mô tả cùng nghiệp vụ, không được cộng lại tần suất hoặc số lần ghi.
+> - Năm ma trận bổ sung cho nhau để tránh gộp toàn bộ 39 bảng vào một bảng quá rộng. Thao tác lặp giữa các ma trận mô tả cùng nghiệp vụ, không được cộng lại tần suất hoặc số lần ghi.
 > - Đây là vòng sửa sơ bộ ngày 29/10/2026 cho các điểm đã có căn cứ. Còn cần đối soát đầy đủ các dòng khác và độ phủ bảng/chức năng khi 3.1, 3.3–3.4 và 4.1 ổn định. Bảng chưa có cột không được hiểu là chắc chắn không bị truy cập.
 
 **A. Ma trận tổng quan các bảng đang theo dõi**
@@ -1816,6 +1838,30 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 - Khi hủy hợp lệ: đọc lịch/ca, kiểm tra trước giờ bắt đầu tối thiểu 2 giờ, rồi `U` trạng thái sang `DaHuy`. Không xóa lịch, không cập nhật hóa đơn để giải phóng vé; quyền dùng lại suy ra từ việc không còn lịch chưa hủy, có unique filtered index bảo vệ.
 - `R/C/U` là hợp các nhánh: tra cứu chỉ đọc, đặt tạo dòng, hủy cập nhật dòng. Không hiểu mỗi lần gọi đều thực hiện mọi thao tác trong ô.
 
+**D. Chi tiết ghi và tổng hợp hoa hồng PT**
+
+| Mã KB / Chức năng | `LICH_HEN_PT` | `CHI_TIET_BUOI_TAP` | `DANG_KY_GOI` | `HOA_HONG_BUOI_TAP` | `GOI_DICH_VU` | `CHI_TIET_HOA_DON` | `LICH_SU_DIEU_CHUYEN` | `CHINH_SACH_HOA_HONG` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KB6 | R/U | C | R/U | C | R | R | R | R |
+| CN09 | R | R |  | R |  |  |  |  |
+| KB4 | R | R |  | R |  |  | R/C/U | R/C/U |
+
+- KB6 ghi hoa hồng trong cùng transaction hoàn thành; lần gọi lại không tạo thêm dòng hoặc trừ thêm buổi. Nhánh chỉ xem lịch/InBody không tự ghi hoa hồng.
+- CN09 chỉ đọc tổng hoa hồng đã ghi của chính PT, theo ngày tập trong tháng. Nhánh chốt tháng của KB4 cũng chỉ đọc/tổng hợp, không tạo lại `HOA_HONG_BUOI_TAP`; các thao tác công tác/chính sách trong dòng KB4 là các nhánh nghiệp vụ khác.
+- KB6 lấy giá trước voucher của dòng gói duy nhất theo `(MaHD, MaGoi)` (RB-TUP-15), tính khoản hoa hồng bằng hiệu lũy kế làm tròn, khóa đăng ký trong cùng transaction (RB-REL-14). Đây là thiết kế đã chốt, chưa triển khai SQL.
+
+**E. Bảng tổng hợp phụ trợ vật lý**
+
+| Tác vụ / Nhánh | `HOA_DON` | `LICH_SU_CHECKIN` | `TONG_HOP_DOANH_THU_NGAY` | `TONG_HOP_CHECKIN_GIO` |
+| :--- | :--- | :--- | :--- | :--- |
+| Tổng hợp ngày hôm trước, 01:00 UTC+7 | R | R | C/U/D theo kỳ | C/U/D theo kỳ |
+| KB8: doanh thu lịch sử đã tổng hợp | R cho chi tiết/xếp hạng nếu cần |  | R |  |
+| KB5/CN04: thống kê lưu lượng lịch sử |  | R cho phần chưa tổng hợp nếu cần |  | R |
+| KB5: doanh thu hôm nay và lấp đầy hiện tại | R | R |  |  |
+
+- Ghi/xóa ở dòng tác vụ chỉ tác động các dòng dẫn xuất của kỳ được thay thế; không xóa hóa đơn hoặc lịch sử check-in. `C/U/D` mô tả các phương án ghi thay thế, không bắt buộc một lần chạy phải thực hiện cả ba thao tác.
+- Tần suất tác vụ là một lần/ngày, tách khỏi số lượt người dùng mở báo cáo. Đọc bản tổng hợp lịch sử sau khi tác vụ thành công; dữ liệu hiện tại vẫn đọc nguồn theo 4.1.5. Đây là thiết kế, chưa có số liệu đo.
+
 ---
 
 ## 4. Thiết kế cơ sở dữ liệu
@@ -1824,9 +1870,9 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 
 > [!TIP]
 > **HƯỚNG DẪN MỤC 4.1:**
-> - Bảng từ điển dữ liệu mô tả chi tiết đặc tả mức vật lý trên Microsoft SQL Server 2022 cho 38 bảng dữ liệu toàn hệ thống.
+> - Bảng từ điển dữ liệu mô tả đặc tả dự kiến trên Microsoft SQL Server 2022 cho 39 bảng nghiệp vụ (4.1.1–4.1.4) và 2 bảng phụ trợ vật lý (4.1.5), tổng cộng 41 mục từ điển. Nội dung ở đây chưa phải DDL đã triển khai.
 > - Cấu trúc gồm: **STT, Tên cột, Kiểu dữ liệu, Nullable (NULL / NOT NULL), Khóa (PK / FK / UK), Ràng buộc & Giá trị mặc định, Diễn giải ý nghĩa**.
-> - Được chia thành 4 phân hệ tương ứng 4 thành viên phụ trách để phân định rõ ràng trách nhiệm.
+> - Các bảng nghiệp vụ chia thành 4 phân hệ theo thành viên phụ trách; hai bảng tổng hợp thuộc phần phụ trợ vật lý của Mỹ.
 
 #### 4.1.1. Phân hệ 1: Hội viên, Gói tập, Check-in & Spa (Huy - 8 bảng)
 
@@ -1838,8 +1884,8 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 3 | `SDT` | `VARCHAR(15)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Số điện thoại liên hệ chính |
 | 4 | `Email` | `VARCHAR(100)` | NULL | | Email khác NULL phải duy nhất; dự kiến unique filtered index (BR-MBR01) | Thư điện tử nhận thông báo / hóa đơn |
 | 5 | `CCCD` | `VARCHAR(20)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Căn cước công dân định danh cá nhân |
-| 6 | `GioiTinh` | `NVARCHAR(10)` | NOT NULL | | `CHECK IN (N'Nam', N'Nữ', N'Khác')` | Giới tính hội viên |
-| 7 | `NgaySinh` | `DATE` | NOT NULL | | `CHECK (Tuoi >= 16)` (RB-DOM-01) | Ngày tháng năm sinh (đủ từ 16 tuổi) |
+| 6 | `GioiTinh` | `NVARCHAR(10)` | NOT NULL | | `CHECK (GioiTinh IN (N'Nam', N'Nu', N'Khac'))` (RB-DOM-02) | Giới tính hội viên |
+| 7 | `NgaySinh` | `DATE` | NOT NULL | | Kiểm tra đủ 16 tuổi từ `NgaySinh` tại ngày đăng ký theo UTC+7 (RB-DOM-01); không có cột `Tuoi` trong lược đồ | Ngày tháng năm sinh (đủ từ 16 tuổi) |
 | 8 | `NgayDangKy` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm đăng ký hồ sơ hội viên |
 | 9 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh đăng ký cơ sở ban đầu |
 | 10 | `MaNV` | `INT` | NOT NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` (BR-MBR02) | Lễ tân tiếp nhận mở hồ sơ tại quầy |
@@ -1851,17 +1897,17 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên sở hữu thẻ |
 | 3 | `MaQR` | `VARCHAR(255)` | NOT NULL | **UK** | Duy nhất, có Index Seek | Chuỗi mã QR động/tĩnh dùng quét cổng |
 | 4 | `NgayKichHoat` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm kích hoạt thẻ tập |
-| 5 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangHoatDong'`, `CHECK IN ('DangHoatDong', 'Khoa')` (RB-DOM-03) | Trạng thái thẻ: `DangHoatDong`, `Khoa` |
+| 5 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangHoatDong'`, `CHECK (TrangThai IN ('DangHoatDong', 'Khoa'))` (RB-DOM-03) | Trạng thái thẻ: `DangHoatDong`, `Khoa` |
 
 ##### 3. Bảng `GOI_DICH_VU` (Danh mục gói dịch vụ)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaGoi` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã định danh gói dịch vụ |
 | 2 | `TenGoi` | `NVARCHAR(100)` | NOT NULL | | | Tên thương mại của gói tập / dịch vụ |
-| 3 | `LoaiGoi` | `NVARCHAR(50)` | NOT NULL | | `CHECK IN ('TronGoi', 'GoiPT', 'VeSpaLe')` | Phân loại gói tập |
+| 3 | `LoaiGoi` | `NVARCHAR(50)` | NOT NULL | | `CHECK (LoaiGoi IN ('TronGoi', 'GoiPT', 'VeSpaLe'))` | Phân loại gói tập |
 | 4 | `ThoiHanThang` | `INT` | NULL | | `CHECK (ThoiHanThang >= 0)` | Kỳ hạn tập (1, 3, 6, 12 tháng) nếu là trọn gói |
 | 5 | `SoBuoiPT` | `INT` | NULL | | `CHECK (SoBuoiPT >= 0)` | Số buổi tập PT (12, 24, 36) nếu là gói PT 1-1 |
-| 6 | `GiaTien` | `DECIMAL(18,0)` | NOT NULL | | `CHECK (GiaTien > 0)` (RB-DOM-06) | Đơn giá niêm yết của gói dịch vụ |
+| 6 | `GiaTien` | `DECIMAL(18,0)` | NOT NULL | | `CHECK (GiaTien > 0)` (RB-DOM-04) | Đơn giá niêm yết của gói dịch vụ |
 
 ##### 4. Bảng `DANG_KY_GOI` (Hợp đồng đăng ký gói của hội viên)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
@@ -1876,7 +1922,7 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 8 | `NgayHetHan` | `DATE` | NULL | | `CHECK (NgayHetHan IS NULL OR NgayHetHan >= NgayBatDau)`; CHECK mẫu NULL theo RB-ATT-01, xem ghi chú bảng; Stored Procedure đối chiếu `LoaiGoi` (RB-REL-17) | Bắt buộc với Trọn gói, NULL với PT; ngày được chốt theo BR-PKG03/07 |
 | 9 | `SoBuoiTong` | `INT` | NULL | | Bắt buộc với PT, NULL với Trọn gói; khởi tạo theo `SoBuoiPT` khi đăng ký (RB-REL-17, BR-PKG07) | Tổng số buổi PT được cấp; NULL nếu không phải PT |
 | 10 | `SoBuoiConLai` | `INT` | NULL | | PT: `CHECK (SoBuoiConLai BETWEEN 0 AND SoBuoiTong)`; Trọn gói: NULL (RB-DOM-05, RB-REL-17); chỉ giảm khi hoàn thành | Số buổi PT chưa sử dụng; NULL nếu không phải PT |
-| 11 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangHoatDong'`, `CHECK IN ('DangHoatDong', 'HetHan', 'DaHuy')` (RB-DOM-17) | Trạng thái hợp đồng gói: `DangHoatDong`, `HetHan`, `DaHuy` (BR-PKG02) |
+| 11 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangHoatDong'`, `CHECK (TrangThai IN ('DangHoatDong', 'HetHan', 'DaHuy'))` (RB-DOM-17) | Trạng thái hợp đồng gói: `DangHoatDong`, `HetHan`, `DaHuy` (BR-PKG02) |
 | *Ghi chú RB* | | | | | `CHECK ((NgayHetHan IS NOT NULL AND MaCN IS NULL AND SoBuoiTong IS NULL AND SoBuoiConLai IS NULL) OR (NgayHetHan IS NULL AND MaCN IS NOT NULL AND SoBuoiTong IS NOT NULL AND SoBuoiConLai IS NOT NULL))` (RB-ATT-01) | CHECK này kiểm tra mẫu cột trong cùng dòng; Stored Procedure đối chiếu mẫu với `GOI_DICH_VU.LoaiGoi` theo RB-REL-17 vì CHECK không đọc được bảng khác |
 
 ##### 5. Bảng `LICH_SU_CHECKIN` (Log quét mã QR vào cổng)
@@ -1910,7 +1956,7 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 5 | `MaCa` | `INT` | NOT NULL | **FK** | Tham chiếu `CA_DAY(MaCa)` | Khung giờ làm dịch vụ 60 phút |
 | 6 | `MaHD` | `INT` | NOT NULL | **FK** | Tham chiếu `HOA_DON(MaHD)` | Hóa đơn vé Spa lẻ đã thanh toán |
 | 7 | `NgayHen` | `DATE` | NOT NULL | | | Ngày thực hiện dịch vụ |
-| 8 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DaDat'`, `CHECK IN ('DaDat', 'DaHoanThanh', 'DaHuy')` (RB-DOM-16) | Trạng thái Spa: `DaDat`, `DaHoanThanh`, `DaHuy`; chỉ `DaHuy` không chiếm ca |
+| 8 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DaDat'`, `CHECK (TrangThai IN ('DaDat', 'DaHoanThanh', 'DaHuy'))` (RB-DOM-16) | Trạng thái Spa: `DaDat`, `DaHoanThanh`, `DaHuy`; chỉ `DaHuy` không chiếm ca |
 | 9 | `ThoiDiemHuy` | `DATETIME2(0)` | NULL | | NULL khi chưa hủy; Stored Procedure bắt buộc ghi khi chuyển `DaHuy`; thời hạn thuộc RB-REL-16, cần đọc `CA_DAY.GioBatDau` (không phải CHECK) | Thời điểm hội viên hủy lịch, phục vụ kiểm tra quy tắc và thống kê hủy |
 
 ---
@@ -1957,7 +2003,7 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 5 | `MaCa` | `INT` | NOT NULL | **FK** | Tham chiếu `CA_DAY(MaCa)` | Khung giờ ca tập |
 | 6 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh diễn ra buổi tập |
 | 7 | `NgayTap` | `DATE` | NOT NULL | | | Ngày diễn ra buổi tập |
-| 8 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DaDat'`, `CHECK IN ('DaDat', 'HoanThanh', 'DaHuy')` (RB-DOM-16) | Trạng thái PT: `DaDat`, `HoanThanh`, `DaHuy`; chỉ `DaHuy` không chiếm ca |
+| 8 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DaDat'`, `CHECK (TrangThai IN ('DaDat', 'HoanThanh', 'DaHuy'))` (RB-DOM-16) | Trạng thái PT: `DaDat`, `HoanThanh`, `DaHuy`; chỉ `DaHuy` không chiếm ca |
 | 9 | `ThoiDiemHuy`| `DATETIME2(0)` | NULL | | NULL khi chưa hủy; Stored Procedure bắt buộc ghi khi chuyển `DaHuy`; thời hạn thuộc RB-REL-15, cần đọc `CA_DAY.GioBatDau` (không phải CHECK) | Mốc thời gian hủy lịch PT, phục vụ kiểm tra quy tắc và thống kê hủy |
 
 ##### 14. Bảng `CHI_TIET_BUOI_TAP` (Nhật ký thực hiện buổi tập)
@@ -1975,7 +2021,7 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 1 | `MaInBody` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã bản ghi đo InBody |
 | 2 | `MaHV` | `INT` | NOT NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` | Hội viên được đo chỉ số |
 | 3 | `MaHLV` | `INT` | NOT NULL | **FK** | Tham chiếu `HUAN_LUYEN_VIEN(MaHLV)` | PT phụ trách buổi tập gắn với lần đo |
-| 4 | `MaBuoiTap` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_TIET_BUOI_TAP` (RB-REL-04); buổi tập phải hoàn thành | Buổi tập đã hoàn thành gắn với lần đo |
+| 4 | `MaBuoiTap` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_TIET_BUOI_TAP(MaBuoiTap)` (RB-REL-09); buổi tập phải hoàn thành | Buổi tập đã hoàn thành gắn với lần đo |
 | 5 | `NgayDo` | `DATE` | NOT NULL | | | Ngày thực hiện đo sinh trắc |
 | 6 | `ChieuCao` | `DECIMAL(5,2)` | NOT NULL | | Đơn vị cm | Chiều cao đo được |
 | 7 | `CanNang` | `DECIMAL(5,2)` | NOT NULL | | Đơn vị kg | Cân nặng đo được |
@@ -1988,8 +2034,8 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaDanhGia` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã bản ghi đánh giá |
-| 2 | `MaBuoiTap` | `INT` | NOT NULL | **UK, FK**| Tham chiếu `CHI_TIET_BUOI_TAP` (RB-REL-04) | Buổi tập được chấm sao (mỗi ca tối đa 1 đánh giá) |
-| 3 | `SoSao` | `INT` | NOT NULL | | `CHECK (SoSao BETWEEN 1 AND 5)` (RB-DOM-02) | Điểm chấm từ 1 đến 5 sao |
+| 2 | `MaBuoiTap` | `INT` | NOT NULL | **UK, FK**| Tham chiếu `CHI_TIET_BUOI_TAP(MaBuoiTap)` (RB-REL-09, RB-TUP-06) | Buổi tập được chấm sao (mỗi ca tối đa 1 đánh giá) |
+| 3 | `SoSao` | `INT` | NOT NULL | | `CHECK (SoSao BETWEEN 1 AND 5)` (RB-DOM-06) | Điểm chấm từ 1 đến 5 sao |
 | 4 | `NhanXet` | `NVARCHAR(500)`| NULL | | | Nhận xét phản hồi của hội viên |
 | 5 | `NgayDanhGia`| `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm gửi đánh giá |
 
@@ -2019,7 +2065,7 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 1 | `MaSP` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã định danh sản phẩm |
 | 2 | `TenSP` | `NVARCHAR(150)` | NOT NULL | | | Tên thương mại của sản phẩm |
 | 3 | `MaDM` | `INT` | NOT NULL | **FK** | Tham chiếu `DANH_MUC_SP(MaDM)` | Thuộc danh mục phân loại |
-| 4 | `GiaBan` | `DECIMAL(18,0)` | NOT NULL | | `CHECK (GiaBan > 0)` (RB-DOM-06) | Đơn giá bán lẻ niêm yết tại quầy |
+| 4 | `GiaBan` | `DECIMAL(18,0)` | NOT NULL | | `CHECK (GiaBan > 0)` (RB-DOM-04) | Đơn giá bán lẻ niêm yết tại quầy |
 
 ##### 20. Bảng `TON_KHO` (Quản lý tồn kho sản phẩm theo chi nhánh)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
@@ -2034,7 +2080,7 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 1 | `MaPhieu` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã số phiếu kho |
 | 2 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Kho chi nhánh thực hiện |
 | 3 | `MaNV` | `INT` | NOT NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` | Nhân sự lập phiếu kho |
-| 4 | `LoaiPhieu` | `NVARCHAR(20)` | NOT NULL | | `CHECK IN ('Nhap', 'DieuChinh')` (RB-DOM-11) | Loại phiếu: nhập kho hoặc điều chỉnh tồn |
+| 4 | `LoaiPhieu` | `NVARCHAR(20)` | NOT NULL | | `CHECK (LoaiPhieu IN ('Nhap', 'DieuChinh'))` (RB-DOM-11) | Loại phiếu: nhập kho hoặc điều chỉnh tồn |
 | 5 | `NgayLap` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm lập phiếu kho |
 | 6 | `LyDo` | `NVARCHAR(255)`| NULL | | `CHECK (LoaiPhieu <> 'DieuChinh' OR LyDo IS NOT NULL)` (RB-ATT-09) | Lý do nhập/điều chỉnh (bắt buộc với phiếu Điều chỉnh) |
 
@@ -2089,8 +2135,8 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 3 | `MaHV` | `INT` | NULL | **FK** | Tham chiếu `HOI_VIEN(MaHV)` (NULL nếu vãng lai) | Hội viên thanh toán |
 | 4 | `MaNV` | `INT` | NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)`; `CHECK ((KenhBan = 'Online' AND MaNV IS NULL) OR (KenhBan = 'TaiQuay' AND MaNV IS NOT NULL))` (BR-BILL02, RB-ATT-13) | Nhân sự lập hóa đơn tại quầy (NULL nếu hóa đơn gia hạn trực tuyến) |
 | 5 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh phát sinh doanh thu |
-| 6 | `KenhBan` | `NVARCHAR(20)` | NOT NULL | | `CHECK IN ('TaiQuay', 'Online')` | Kênh giao dịch |
-| 7 | `PhuongThucTT`| `NVARCHAR(20)`| NOT NULL | | `CHECK IN ('TienMat', 'The', 'VNPay')` (RB-DOM-07); `CHECK (KenhBan = 'TaiQuay' OR PhuongThucTT IN ('The', 'VNPay'))` (RB-ATT-13) | Phương thức thanh toán |
+| 6 | `KenhBan` | `NVARCHAR(20)` | NOT NULL | | `CHECK (KenhBan IN ('TaiQuay', 'Online'))` | Kênh giao dịch |
+| 7 | `PhuongThucTT`| `NVARCHAR(20)`| NOT NULL | | `CHECK (PhuongThucTT IN ('TienMat', 'The', 'VNPay'))` (RB-DOM-07); `CHECK (KenhBan = 'TaiQuay' OR PhuongThucTT IN ('The', 'VNPay'))` (RB-ATT-13) | Phương thức thanh toán |
 | 8 | `TongTien` | `DECIMAL(18,0)` | NOT NULL | | `DEFAULT 0` (Phi chuẩn hóa - Stored Procedure lập hóa đơn ghi, không sửa trực tiếp) | Tổng tiền hàng trước chiết khấu |
 | 9 | `GiamGia` | `DECIMAL(18,0)` | NOT NULL | | `CHECK (GiamGia >= 0 AND GiamGia <= TongTien)` (RB-ATT-02) | Trị giá giảm trừ từ mã Voucher |
 | 10 | `ThanhTien` | `DECIMAL(18,0)` | NOT NULL | | Computed Column `AS (TongTien - GiamGia) PERSISTED` (RB-ATT-03) | Số tiền thực tế khách hàng thanh toán |
@@ -2105,15 +2151,16 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 4 | `MaSP` | `INT` | NULL | **FK** | Tham chiếu `SAN_PHAM(MaSP)` | Sản phẩm bán lẻ đã mua (nếu có) |
 | 5 | `SoLuong` | `INT` | NOT NULL | | `CHECK (SoLuong > 0)` | Số lượng mua |
 | 6 | `DonGia` | `DECIMAL(18,0)` | NOT NULL | | `CHECK (DonGia >= 0)` | Đơn giá thực tế tại thời điểm mua |
-| *Ghi chú RB* | | | | | `CHECK ((MaGoi IS NOT NULL AND MaSP IS NULL) OR ...)` (RB-ATT-05) | Phân định rõ dòng bán gói hay bán lẻ |
+| *Duy nhất dòng gói* | | | | | Unique filtered index `(MaHD, MaGoi) WHERE MaGoi IS NOT NULL` (RB-TUP-15) | Một dòng cho mỗi mã gói/hóa đơn; nhiều đơn vị cùng giá dùng SoLuong, khác giá tách hóa đơn |
+| *Ghi chú RB* | | | | | `CHECK ((MaGoi IS NOT NULL AND MaSP IS NULL) OR (MaGoi IS NULL AND MaSP IS NOT NULL))` (RB-ATT-08) | Phân định rõ dòng bán gói hay bán lẻ |
 
 ##### 29. Bảng `LICH_SU_TICH_DIEM` (Nhật ký biến động điểm thưởng)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaLSTD` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã biến động điểm |
 | 2 | `MaTK` | `INT` | NOT NULL | **FK** | Tham chiếu `TAI_KHOAN_LOYALTY(MaTK)` | Tài khoản nhận biến động |
-| 3 | `LoaiBienDong`| `NVARCHAR(20)` | NOT NULL | | `CHECK IN ('CongDiem', 'TruDiem')` | Loại: `CongDiem` (mua hàng) hoặc `TruDiem` (đổi) |
-| 4 | `SoDiem` | `INT` | NOT NULL | | `CHECK (SoDiem > 0)` | Số điểm thay đổi (luôn dương; chiều cộng hoặc trừ theo `LoaiBienDong`) |
+| 3 | `LoaiBienDong`| `NVARCHAR(20)` | NOT NULL | | `CHECK (LoaiBienDong IN ('CongDiem', 'TruDiem'))` | Loại: `CongDiem` (mua hàng) hoặc `TruDiem` (đổi) |
+| 4 | `SoDiem` | `INT` | NOT NULL | | `CHECK ((LoaiBienDong = N'CongDiem' AND SoDiem >= 0) OR (LoaiBienDong = N'TruDiem' AND SoDiem > 0))` (RB-ATT-15) | Cộng điểm được phép bằng 0; trừ điểm phải dương; chiều cộng hoặc trừ theo `LoaiBienDong` |
 | 5 | `MaHD` | `INT` | NULL | **FK** | Tham chiếu `HOA_DON(MaHD)` | Hóa đơn làm phát sinh cộng điểm |
 | 6 | `MaDoi` | `INT` | NULL | **FK** | Tham chiếu `DOI_VOUCHER(MaDoi)` | Lượt đổi voucher làm trừ điểm |
 | 7 | `ThoiGian` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm phát sinh giao dịch điểm |
@@ -2139,7 +2186,7 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 
 ---
 
-#### 4.1.4. Phân hệ 4: Cơ cấu chi nhánh & Nhân sự (Mỹ - 7 bảng)
+#### 4.1.4. Phân hệ 4: Cơ cấu chi nhánh & Nhân sự (Mỹ - 8 bảng)
 
 ##### 32. Bảng `CHUC_VU` (Danh mục chức vụ biên chế)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
@@ -2174,8 +2221,8 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 1 | `MaThietBi` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã số thiết bị |
 | 2 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Cơ sở đang đặt thiết bị |
 | 3 | `TenThietBi`| `NVARCHAR(100)` | NOT NULL | | | Tên máy tập hoặc cổng kiểm soát |
-| 4 | `Loai` | `NVARCHAR(50)` | NOT NULL | | `CHECK IN ('MayTap', 'ThietBiCong', 'Khac')` | Phân loại thiết bị |
-| 5 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `CHECK IN ('DangHoatDong', 'BaoTri', 'Hong')` (RB-DOM-07) | Tình trạng kỹ thuật thiết bị |
+| 4 | `Loai` | `NVARCHAR(50)` | NOT NULL | | `CHECK (Loai IN ('MayTap', 'ThietBiCong', 'Khac'))` | Phân loại thiết bị |
+| 5 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `CHECK (TrangThai IN ('DangHoatDong', 'BaoTri', 'Hong'))` (RB-DOM-12) | Tình trạng kỹ thuật thiết bị |
 | 6 | `NgayBaoTriGanNhat`| `DATE` | NULL | | | Lần bảo dưỡng gần nhất |
 | 7 | `HanBaoTriTiepTheo`| `DATE` | NULL | | Định kỳ tối thiểu 3 tháng/lần | Hạn bảo dưỡng kỹ thuật kế tiếp |
 
@@ -2185,21 +2232,14 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 1 | `MaNV` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã số định danh nhân sự |
 | 2 | `HoTen` | `NVARCHAR(100)` | NOT NULL | | | Họ và tên nhân viên |
 | 3 | `NgaySinh` | `DATE` | NOT NULL | | | Ngày sinh nhân viên |
-| 4 | `GioiTinh` | `NVARCHAR(100)` | NOT NULL | | | Giới tính nhân viên |
+| 4 | `GioiTinh` | `NVARCHAR(100)` | NOT NULL | | `CHECK (GioiTinh IN (N'Nam', N'Nu', N'Khac'))` | Giới tính nhân viên; lưu mã không dấu |
 | 5 | `Sdt` | `VARCHAR(15)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Số điện thoại cá nhân |
 | 6 | `Email` | `VARCHAR(100)` | NULL | | | Email công vụ nhận thông báo |
 | 7 | `CCCD` | `VARCHAR(20)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Căn cước công dân |
 | 8 | `MaChucVu` | `INT` | NOT NULL | **FK** | Tham chiếu `CHUC_VU(MaChucVu)` | Chức vụ đảm nhiệm |
-| 9 | `MaCN_HienTai` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh hiện tại |
-| 10 | `LuongCoBan`| `DECIMAL(18,2)` | NOT NULL | | `CHECK (LuongCoBan > 0)` | Mức lương cơ bản theo hợp đồng |
+| 9 | `MaCN_HienTai` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` (Phi chuẩn); áp dụng cho Ban Giám đốc cần nhóm xác nhận, xem mục 3.4 | Chi nhánh đang làm việc hiện tại |
+| 10 | `LuongCoBan`| `DECIMAL(18,0)` | NOT NULL | | `CHECK (LuongCoBan > 0)` | Mức lương cơ bản theo hợp đồng |
 | 11 | `NgayVaoLam` | `DATE` | NOT NULL | | | Ngày bắt đầu ký hợp đồng làm việc |
-| 3 | `Sdt` | `VARCHAR(15)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Số điện thoại cá nhân |
-| 4 | `Email` | `VARCHAR(100)` | NULL | | | Email công vụ nhận thông báo |
-| 5 | `CCCD` | `VARCHAR(20)` | NOT NULL | **UK** | Duy nhất toàn chuỗi | Căn cước công dân |
-| 6 | `MaChucVu` | `INT` | NOT NULL | **FK** | Tham chiếu `CHUC_VU(MaChucVu)` | Chức vụ đảm nhiệm |
-| 7 | `MaCN_HienTai`| `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` (Phi chuẩn); áp dụng cho Ban Giám đốc cần nhóm xác nhận, xem mục 3.4 | Chi nhánh đang làm việc hiện tại |
-| 8 | `LuongCoBan`| `DECIMAL(18,0)` | NOT NULL | | `CHECK (LuongCoBan > 0)` | Mức lương cơ bản theo hợp đồng |
-| 9 | `NgayVaoLam` | `DATE` | NOT NULL | | | Ngày bắt đầu ký hợp đồng làm việc |
 
 ##### 37. Bảng `LICH_SU_DIEU_CHUYEN` (Lịch sử công tác điều chuyển SCD Type 2)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
@@ -2208,7 +2248,7 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | 2 | `MaNV` | `INT` | NOT NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` | Nhân sự được điều chuyển |
 | 3 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)`; mỗi dòng là một giai đoạn công tác tại một chi nhánh | Chi nhánh nơi đến công tác |
 | 4 | `NgayBatDau` | `DATE` | NOT NULL | | | Ngày bắt đầu làm việc tại cơ sở mới |
-| 5 | `NgayKetThuc`| `DATE` | NULL | | `CHECK (KetThuc >= BatDau)` (RB-ATT-03) | Ngày kết thúc công tác (NULL nếu đang mở) |
+| 5 | `NgayKetThuc`| `DATE` | NULL | | `CHECK (NgayKetThuc IS NULL OR NgayKetThuc >= NgayBatDau)` (RB-ATT-06) | Ngày kết thúc công tác (NULL nếu đang mở) |
 | 6 | `MaNV_Duyet` | `INT` | NOT NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` (Ban Giám đốc) | Lãnh đạo ký duyệt quyết định |
 | *Ghi chú RB* | | | | | Unique Index `WHERE NgayKetThuc IS NULL` (RB-TUP-03) | Mỗi nhân sự chỉ có 1 bản ghi đang mở |
 
@@ -2217,13 +2257,61 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaChinhSach`| `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã chính sách hoa hồng |
 | 2 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh ban hành chính sách |
-| 3 | `LoaiGoi` | `NVARCHAR(50)` | NOT NULL | | Gói PT 1-1 theo các mức | Loại gói áp dụng |
-| 4 | `DonGia` | `DECIMAL(18,0)` | NULL | | Đơn giá cố định VNĐ/ca hoàn thành | Đơn giá hoa hồng cố định |
-| 5 | `TyLeHoaHong`| `DECIMAL(5,2)` | NULL | | Tỷ lệ % trên giá trị gói | Phần trăm hoa hồng tính theo gói |
+| 3 | `LoaiGoi` | `NVARCHAR(50)` | NOT NULL | | `CHECK (LoaiGoi = N'GoiPT')` | Loại gói áp dụng trong phạm vi hiện tại |
+| 4 | `DonGia` | `DECIMAL(18,0)` | NULL | | Để NULL; không sử dụng phương án tiền cố định trong chính sách PT hiện tại | Cột giữ lại trong lược đồ, không dùng để tính hoa hồng PT |
+| 5 | `TyLeHoaHong`| `DECIMAL(5,2)` | NOT NULL | | `DEFAULT 10`, `CHECK (TyLeHoaHong = 10 AND DonGia IS NULL)` (BR-STAFF05) | Tỷ lệ 10%; mỗi buổi tính trên giá gói lúc bán trước voucher chia tổng buổi |
 | 6 | `NgayHieuLuc`| `DATE` | NOT NULL | | | Ngày chính sách bắt đầu có hiệu lực |
 | 7 | `NgayHetHieuLuc`| `DATE` | NULL | | NULL nếu còn hiệu lực vô thời hạn | Ngày hết hiệu lực chính sách |
 | 8 | `MaNV_Duyet` | `INT` | NOT NULL | **FK** | Tham chiếu `NHAN_SU(MaNV)` (Giám đốc) | Người phê duyệt chính sách |
 | 9 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'HieuLuc'` | Tình trạng chính sách hoa hồng |
+
+##### 39. Bảng `HOA_HONG_BUOI_TAP` (Hoa hồng ghi nhận theo buổi tập)
+| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
+| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
+| 1 | `MaHoaHong` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã bản ghi hoa hồng buổi tập |
+| 2 | `MaBuoiTap` | `INT` | NOT NULL | **UK, FK** | Tham chiếu `CHI_TIET_BUOI_TAP(MaBuoiTap)`; duy nhất theo khóa ứng viên ở mục 3.2.4 | Buổi tập làm phát sinh hoa hồng |
+| 3 | `MaHLV` | `INT` | NOT NULL | **FK** | Tham chiếu `HUAN_LUYEN_VIEN(MaHLV)` | Huấn luyện viên được ghi nhận hoa hồng |
+| 4 | `MaCN` | `INT` | NOT NULL | **FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh nơi diễn ra buổi tập |
+| 5 | `SoTienHoaHong` | `DECIMAL(18,0)` | NOT NULL | | `CHECK (SoTienHoaHong >= 0)`; ghi cùng transaction hoàn thành, không sửa trực tiếp (RB-REL-14) | Hiệu hai tổng hoa hồng lũy kế đã làm tròn; giá trước voucher lấy qua dòng gói duy nhất `(MaHD, MaGoi)` |
+| 6 | `ThoiGianGhiNhan` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm ghi hoa hồng trong giao dịch hoàn thành buổi tập |
+
+*Ghi chú:* Tỷ lệ 10%, giá trước voucher, ghi khi hoàn thành, liên kết giá qua RB-TUP-15 và làm tròn lũy kế đã được chốt; xem RB-REL-14. Không thêm cột vào đăng ký gói.
+
+---
+
+#### 4.1.5. Bảng tổng hợp phụ trợ vật lý (Mỹ - 2 bảng)
+
+Hai bảng dưới đây lưu dữ liệu dẫn xuất cho báo cáo lịch sử; nguồn chuẩn vẫn là `HOA_DON` và `LICH_SU_CHECKIN`. Chúng bổ sung cho thiết kế vật lý, không thay đổi lược đồ 39 bảng nghiệp vụ ở 3.1. Cấu trúc đã được chọn trong báo cáo; lợi ích hiệu năng cần đo ở giai đoạn 2.
+
+##### 40. Bảng `TONG_HOP_DOANH_THU_NGAY` (Doanh thu theo chi nhánh và ngày)
+| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
+| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
+| 1 | `MaCN` | `INT` | NOT NULL | **PK, FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh phát sinh hóa đơn |
+| 2 | `Ngay` | `DATE` | NOT NULL | **PK** | Ngày nghiệp vụ theo UTC+7 | Ngày của các hóa đơn được tổng hợp |
+| 3 | `SoHoaDon` | `BIGINT` | NOT NULL | | `CHECK (SoHoaDon >= 0)` | Số hóa đơn của chi nhánh trong ngày |
+| 4 | `DoanhThu` | `DECIMAL(18,0)` | NOT NULL | | `CHECK (DoanhThu >= 0)` | Tổng `HOA_DON.ThanhTien` của chi nhánh trong ngày |
+| 5 | `ThoiDiemCapNhat` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()`; ghi lại khi làm mới | Thời điểm UTC hoàn tất lần ghi dòng tổng hợp |
+
+Khóa chính `(MaCN, Ngay)` bảo đảm tối đa một dòng cho mỗi chi nhánh/ngày. Chỉ tổng hợp hóa đơn đã được ghi sau thanh toán thành công theo mô hình hiện tại; khách vãng lai vẫn có doanh thu. Ngày không có hóa đơn ghi số lượng và doanh thu bằng 0.
+
+##### 41. Bảng `TONG_HOP_CHECKIN_GIO` (Lượt vào theo chi nhánh, ngày và giờ)
+| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
+| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
+| 1 | `MaCN` | `INT` | NOT NULL | **PK, FK** | Tham chiếu `CHI_NHANH(MaCN)` | Chi nhánh ghi nhận lượt vào |
+| 2 | `Ngay` | `DATE` | NOT NULL | **PK** | Ngày nghiệp vụ theo UTC+7 | Ngày của các lượt check-in |
+| 3 | `Gio` | `TINYINT` | NOT NULL | **PK** | `CHECK (Gio BETWEEN 0 AND 23)` | Khung một giờ, từ Gio:00 đến trước giờ kế tiếp |
+| 4 | `SoLuot` | `BIGINT` | NOT NULL | | `CHECK (SoLuot >= 0)` | Số bản ghi check-in trong khung giờ; không phải số hội viên phân biệt hoặc số người hiện diện |
+| 5 | `ThoiDiemCapNhat` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()`; ghi lại khi làm mới | Thời điểm UTC hoàn tất lần ghi dòng tổng hợp |
+
+Khóa chính `(MaCN, Ngay, Gio)` bảo đảm tối đa một dòng cho mỗi chi nhánh/ngày/giờ. Khi làm mới một ngày, tạo đủ 24 khung giờ cho mỗi chi nhánh; khung không có lượt vào ghi 0. Không suy số người đang tập từ riêng bảng này.
+
+**Cơ chế cập nhật và sử dụng hai bảng:**
+
+- Tác vụ tổng hợp chạy lúc **01:00 hằng ngày theo UTC+7**, giữ mốc đã có trong báo cáo. Lần chạy ngày D tổng hợp ngày D−1; dữ liệu `NgayLap`/`GioVao` lưu UTC phải chuyển đúng ngày và giờ Việt Nam trước khi nhóm. Khoảng lấy dữ liệu là từ 00:00 của ngày D−1 đến trước 00:00 ngày D theo UTC+7.
+- Tính lại từ nguồn đầy đủ cho ngày cần làm mới, rồi thay thế các dòng của đúng kỳ trong cùng một transaction cho cả hai bảng; khóa kỳ để không có hai lần làm mới cạnh tranh. Không cộng thêm kết quả vào tổng đã lưu. Có thể dùng cùng quy trình để nạp bù hoặc chạy lại ngày chỉ định; lỗi ở bước nào thì rollback, giữ nguyên kỳ tổng hợp đã hoàn chỉnh trước đó.
+- Báo cáo lịch sử có lịch 01:00 chỉ được đọc bản tổng hợp mới sau khi tác vụ thành công; cùng giờ bắt đầu không đồng nghĩa cùng giờ hoàn tất. Nếu tác vụ lỗi, báo rõ dữ liệu chưa được làm mới, không coi giá trị thiếu là 0 hoặc trình bày bản cũ như dữ liệu mới. Theo dõi kết quả chạy qua lịch sử tác vụ của SQL Server Agent.
+- Báo cáo doanh thu hôm nay và ước lượng tỷ lệ lấp đầy hiện tại vẫn truy vấn bảng nguồn. `CN21` xét hạng Loyalty giữ lịch 00:00; báo cáo có sử dụng hạng phải kiểm tra riêng việc CN21 đã hoàn thành. Hai tác vụ có dữ liệu/phạm vi khác nhau.
+- Chỉ thủ tục/tác vụ tổng hợp được ghi hai bảng phụ trợ; không sửa tay số tổng. Kiểm tra đối soát với nguồn, chạy lại không tăng số đếm, tình huống không có dữ liệu, ranh giới ngày UTC+7 và lỗi giữa giao dịch ở giai đoạn triển khai. Chưa có tác vụ SQL Server Agent hoặc benchmark được cài đặt/kiểm thử trong phạm vi chỉnh báo cáo này.
 
 ---
 
@@ -2244,15 +2332,21 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | **4** | `DiemHienTai` | `TAI_KHOAN_LOYALTY`| Quyên | `INT` | $\sum(\text{SoDiem})$ của các dòng `CongDiem` $-$ $\sum(\text{SoDiem})$ của các dòng `TruDiem` trong `LICH_SU_TICH_DIEM` của tài khoản | **Stored Procedure** thanh toán (cộng điểm) và **Stored Procedure** đổi voucher (trừ điểm) cập nhật trong cùng transaction với việc ghi `LICH_SU_TICH_DIEM`; Trigger chỉ chặn sửa trực tiếp cột này |
 | **5** | `TongChiTieu` | `CHI_TIEU_THANG_HOI_VIEN` | Quyên | `DECIMAL(18,0)` | $\sum(\text{ThanhTien})$ của các hóa đơn gắn hội viên, lập trong tháng đó | **Stored Procedure** thanh toán cộng dồn `ThanhTien` vào dòng của tháng (tạo dòng mới nếu chưa có) trong cùng transaction với hóa đơn (BR-LOY10) |
 | **6** | `MaHang` | `TAI_KHOAN_LOYALTY` | Quyên | `INT` | Hạng có `ChiTieuTu` ≤ tổng `TongChiTieu` của 12 tháng dương lịch gần nhất (tháng hiện tại và 11 tháng trước) < `ChiTieuDen` (`ChiTieuDen` NULL là không giới hạn), tính tại thời điểm chạy job | Cập nhật bởi **SQL Server Agent Job xét hạng hằng đêm** (00:00) theo lô; ghi `LICH_SU_THAY_DOI_HANG` khi hạng đổi. Không cập nhật khi thanh toán, nên trong ngày có thể chưa khớp với chi tiêu tháng vừa cộng |
-| **7** | `TyLeLapDay` | `CHI_NHANH` | Mỹ | `DECIMAL(5,2)` | $(\text{SoKhachDangTap} / \text{SucChua}) 	\times 100\%$ | Tính toán theo thời gian thực (Real-time) qua **View / Stored Procedure** dựa trên lượt check-in trong 1,5 giờ gần nhất |
+| **7** | `TyLeLapDay` | Kết quả truy vấn cho `CHI_NHANH` (không phải cột lưu) | Mỹ | `DECIMAL(5,2)` | $(\text{SoKhachDangTapUocTinh} / \text{SucChua}) \times 100\%$ | Tính theo thời gian thực qua **View / Stored Procedure**, ước lượng từ lượt check-in trong 1,5 giờ gần nhất; hệ thống không có dữ liệu check-out |
 | **8** | `NgayHetHan` | `DANG_KY_GOI` | Huy | `DATE`, cho phép NULL | Trọn gói: `DATEADD(MONTH, GOI_DICH_VU.ThoiHanThang, NgayBatDau)` theo BR-PKG03; PT: NULL | Tính và chốt trong transaction tạo đăng ký. Giữ nguyên đăng ký cũ; đổi thời hạn phải tạo mã gói mới theo BR-PKG07. |
 | **9** | `SoBuoiTong` | `DANG_KY_GOI` | Huy | `INT`, cho phép NULL | PT: lấy `GOI_DICH_VU.SoBuoiPT` tại lúc đăng ký; loại khác: NULL | Khởi tạo cùng đăng ký, không giảm theo buổi tập. Thay định mức phải tạo mã gói mới; chỉ `SoBuoiConLai` giảm khi hoàn thành. |
 | **10** | `BMI` | `CHI_SO_THE_HINH` | Vỹ | `DECIMAL(5,2)` | $\text{CanNang} / (\text{ChieuCao}/100)^2$; chiều cao tính bằng cm, cân nặng bằng kg | Stored Procedure ghi InBody tính và lưu cùng lần đo |
-| **11** | `HanSuDung` | `DOI_VOUCHER` | Quyên | `DATE` | `DATEADD(day, SoNgayHieuLuc, CONVERT(date, NgayDoi))` (BR-LOY09) | Tính và chốt khi tạo lượt đổi voucher |
+| **11** | `HanSuDung` | `DOI_VOUCHER` | Quyên | `DATE` | `DATEADD(day, SoNgayHieuLuc, CONVERT(date, NgayDoi))` (BR-LOY08) | Tính và chốt khi tạo lượt đổi voucher |
+| **12** | `SoTienHoaHong` | `HOA_HONG_BUOI_TAP` | Mỹ | `DECIMAL(18,0)` | `C(k) - C(k-1)`, với `C(k) = ROUND(0.10 × DonGia × k / SoBuoiTong, 0)` và `C(0)=0`; DonGia thuộc dòng gói duy nhất của đăng ký | Ghi đúng một lần trong transaction hoàn thành, khóa đăng ký và tính k từ số buổi còn lại trước khi giảm; cuối tháng chỉ tổng hợp. Đủ buổi thì tổng bằng `ROUND(0.10 × DonGia, 0)` (RB-REL-14, RB-TUP-15). |
+| **13** | `SoHoaDon` | `TONG_HOP_DOANH_THU_NGAY` | Mỹ | `BIGINT` | Đếm hóa đơn theo `(MaCN, Ngay)`; NgayLap được quy đổi UTC+7 | Tính lại ngày hôm trước lúc 01:00, thay thế nguyên kỳ; không cộng dồn khi chạy lại (4.1.5). |
+| **14** | `DoanhThu` | `TONG_HOP_DOANH_THU_NGAY` | Mỹ | `DECIMAL(18,0)` | Tổng `HOA_DON.ThanhTien` theo `(MaCN, Ngay)` | Cùng tác vụ 01:00 và transaction với các dòng tổng hợp của ngày; báo cáo lịch sử đợi tác vụ thành công. |
+| **15** | `SoLuot` | `TONG_HOP_CHECKIN_GIO` | Mỹ | `BIGINT` | Đếm dòng `LICH_SU_CHECKIN` theo `(MaCN, Ngay, Gio)` sau quy đổi GioVao sang UTC+7 | Tính lại ngày hôm trước lúc 01:00, ghi đủ các khung giờ, không dùng riêng giá trị này làm số người hiện diện. |
 
 ---
 
 ## 5. Thiết kế biểu diễn vật lý (Tối ưu hóa và Thực nghiệm)
+
+Các mục được nhóm theo vai trò nghiệp vụ; người thực hiện từng kịch bản theo bảng phân công đầu báo cáo, được ghi riêng dưới tên kịch bản.
 
 ### 5.0. Môi trường thực nghiệm và Kích thước dữ liệu giả lập
 - **Hệ quản trị CSDL:** Microsoft SQL Server 2022
@@ -2261,9 +2355,11 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 
 ---
 
-### 5.1. Phân hệ Hội viên & Khách hàng *(Thực hiện: Huy)*
+### 5.1. Phân hệ Hội viên & Khách hàng
 
 #### 5.1.1. Kịch bản KB1: Check-in bằng mã QR giờ cao điểm
+
+*Người thực hiện: Vũ Việt Huy.*
 ##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
 > [!NOTE]
 > Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB1** trong file đặc tả.
@@ -2289,6 +2385,8 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 ---
 
 #### 5.1.2. Kịch bản KB2: Hội viên đặt lịch tập 1-1 với PT & Xử lý Overbooking
+
+*Người thực hiện: Trần Thái Vỹ.*
 ##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
 > [!NOTE]
 > Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB2** trong file đặc tả.
@@ -2310,6 +2408,8 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 ---
 
 #### 5.1.3. Kịch bản KB7: Tra cứu lịch sử tập luyện và Đánh giá huấn luyện viên
+
+*Người thực hiện: Vũ Việt Huy.*
 ##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
 > [!NOTE]
 > Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB7** trong file đặc tả.
@@ -2329,9 +2429,11 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 
 ---
 
-### 5.2. Phân hệ Huấn luyện viên & Vận hành phòng tập *(Thực hiện: Vỹ)*
+### 5.2. Phân hệ Huấn luyện viên & Vận hành phòng tập
 
 #### 5.2.1. Kịch bản KB6: Huấn luyện viên xem lịch dạy trong ngày và Cập nhật chỉ số InBody
+
+*Người thực hiện: Trần Thái Vỹ.*
 ##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
 > [!NOTE]
 > Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB6** trong file đặc tả.
@@ -2353,6 +2455,10 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 ---
 
 #### 5.2.2. Kịch bản KB4: Điều chuyển nhân sự/PT giữa các chi nhánh và Tính toán hoa hồng
+
+*Người thực hiện: Châu Phụng Mỹ.*
+
+Ghi hoa hồng thuộc giao dịch hoàn thành ở KB6; KB4 chỉ tổng hợp các khoản đã ghi khi chốt tháng, theo ngày tập và chi nhánh của buổi. Không dùng chính sách/giá hiện tại để tính lại.
 ##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
 > [!NOTE]
 > Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB4** trong file đặc tả.
@@ -2360,7 +2466,7 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 | Chỉ số đo lường | Công thức tính toán | Giá trị |
 | :--- | :--- | :---: |
 | Số lượt điều chuyển PT giữa các chi nhánh | $384\text{ PT} \times (1\% - 2\%)$ | **4 - 8** lượt/tháng |
-| Số ca dạy cần đối chiếu tính hoa hồng cuối tháng | $1.540\text{ ca/ngày} \times 30\text{ ngày}$ | **~46.200** ca/tháng |
+| Số dòng hoa hồng cần tổng hợp cuối tháng | $1.540\text{ ca/ngày} \times 30\text{ ngày}$ | **~46.200** ca/tháng |
 
 - **Câu truy vấn SQL ban đầu:**
 ```sql
@@ -2372,9 +2478,11 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 
 ---
 
-### 5.3. Phân hệ Lễ tân & Bán lẻ *(Thực hiện: Quyên)*
+### 5.3. Phân hệ Lễ tân & Bán lẻ
 
 #### 5.3.1. Kịch bản KB3: Thanh toán gói tập, Áp dụng Voucher và tích điểm Loyalty
+
+*Người thực hiện: Ngô Tuyết Quyên.*
 ##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
 > [!NOTE]
 > Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB3** trong file đặc tả.
@@ -2398,9 +2506,11 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 
 ---
 
-### 5.4. Phân hệ Quản lý Chi nhánh & Ban Giám đốc *(Thực hiện: Mỹ)*
+### 5.4. Phân hệ Quản lý Chi nhánh & Ban Giám đốc
 
 #### 5.4.1. Kịch bản KB5: Giám sát tỷ lệ lấp đầy phòng tập và Doanh thu theo thời gian thực
+
+*Người thực hiện: Châu Phụng Mỹ.*
 ##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
 > [!NOTE]
 > Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB5** trong file đặc tả.
@@ -2417,19 +2527,21 @@ $$\;\wedge\; hh.\text{MaCN} = dc.\text{MaCN} \;\wedge\; hh.\text{MaHLV} = lh.\te
 -- [Điền mã SQL]
 ```
 ##### b) Phân tích Execution Plan & Xác định điểm nghẽn
-##### c) Đề xuất giải pháp tối ưu (Filtered Index khách chưa ra, View tổng hợp)
+##### c) Đề xuất giải pháp tối ưu (Index theo chi nhánh và giờ vào, View tổng hợp)
 ##### d) Thực nghiệm đối chứng và Đánh giá kết quả
 
 ---
 
 #### 5.4.2. Kịch bản KB8: Báo cáo phân tích so sánh hiệu quả kinh doanh 12 chi nhánh qua 6 tháng
+
+*Người thực hiện: Châu Phụng Mỹ.*
 ##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
 > [!NOTE]
 > Trích xuất bảng công thức tần suất chi tiết từ **Mục 8.2 KB8** trong file đặc tả.
 
 | Chỉ số đo lường | Công thức tính toán | Giá trị |
 | :--- | :--- | :---: |
-| Báo cáo tổng hợp vận hành toàn chuỗi | Chạy tự động hàng ngày lúc 01:00 | **1** lượt/ngày |
+| Báo cáo tổng hợp vận hành toàn chuỗi | Lịch 01:00 UTC+7; đợi tác vụ tổng hợp ngày hôm trước thành công trước khi xuất | **1** lượt/ngày |
 | Báo cáo tài chính, KPI và hoa hồng đầu tháng | Chạy ngày đầu tiên của tháng | **5 - 10** báo cáo nặng |
 | Số dòng hóa đơn cần quét trong 6 tháng | $1.100\text{ HĐ/ngày} \times 180\text{ ngày}$ | **~198.000** hóa đơn |
 
