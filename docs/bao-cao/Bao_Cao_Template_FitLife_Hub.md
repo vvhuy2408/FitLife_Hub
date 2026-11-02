@@ -2521,12 +2521,13 @@ Ghi các lượt AI hỗ trợ phân tích yêu cầu, quy tắc nghiệp vụ, 
 
 ### 1.4. Châu Phụng Mỹ - 24127453
 
-- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
-- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+- **Thời điểm truy cập (UTC+7):** 13/10/2026, 14:15; 15/10/2026, 16:30.
+- **Công cụ AI:** Gemini; 3.1 Pro; [Gemini](https://gemini.google.com/).
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+| Giải thích ý nghĩa của việc tính toán tần suất giao dịch cho các phân hệ để làm rõ lý do đặc tả tần suất trong đồ án. | Tần suất giao dịch cho các phân hệ để làm rõ lý do đặc tả tần suất trong đồ án được tính như nào? | AI phân tích 3 lý do cốt lõi (căn cứ thiết kế vật lý, chứng minh tối ưu hiệu năng, đáp ứng chuẩn đầu ra) dựa trên quy mô 12 chi nhánh. Ghi nhận kiến thức, không dán trực tiếp vào báo cáo. | Kiến thức AI cung cấp khớp với yêu cầu của giảng viên về việc ước lượng tranh chấp khóa ở giờ cao điểm. Nguồn kiểm chứng: Bảng giả định chung và yêu cầu đề bài. Trạng thái: Đã kiểm chứng, dùng làm cơ sở lập luận khi viết tài liệu. |
+| Làm rõ sự khác biệt giữa Business Rules (BRs - Mức Quan niệm) và Ràng buộc toàn vẹn (RC - Mức Logic) theo đúng định hướng của giảng viên. | Business Rules và ràng buộc toàn vẹn giống và khác nhau như nào? | AI phân biệt rõ BRs là phát biểu bản số (Cardinality) phục vụ vẽ ERD, còn RC là ràng buộc ngữ nghĩa (Trigger/Check). Gợi ý cách sửa Mục 3 của CN11. Sử dụng làm cơ sở để rà soát lại toàn bộ tài liệu đặc tả. | AI nhận diện đúng theo slide của giảng viên. Tôi tự rà soát lại Kịch bản 3 và tách biệt hoàn toàn phần Cardinality vào Mục 4, dời điều kiện vào Mục 10. Nguồn kiểm chứng: Slide bài giảng CSDL Nâng cao. Trạng thái: Đã kiểm chứng. |
 
 ## 2. Mức logic
 
@@ -2561,12 +2562,13 @@ Ghi các lượt AI hỗ trợ chuyển ERD sang lược đồ quan hệ, xác �
 
 ### 2.4. Châu Phụng Mỹ - 24127453
 
-- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
-- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+- **Thời điểm truy cập (UTC+7):** 24/10/2026, 09:15; 27/10/2026, 22:10.
+- **Công cụ AI:** Gemini; 3.1 Pro; [Gemini](https://gemini.google.com/).
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+| Xác minh khóa ứng viên tự nhiên cho hai bảng LICH_SU_DIEU_CHUYEN và CHINH_SACH_HOA_HONG. | LICH_SU_DIEU_CHUYEN có thể có hai khóa ứng viên (MaDieuChuyen và (MaNV, NgayBatDau)) và CHINH_SACH_HOA_HONG có thể xác định theo (MaCN, LoaiGoi, NgayHieuLuc) hay ko? | AI chứng minh tổ hợp {MaNV, NgayBatDau} là khóa ứng viên hợp lệ do nghiệp vụ không chồng lấn thời gian, và {MaCN, LoaiGoi, NgayHieuLuc} là khóa ứng viên tự nhiên. Sử dụng để bổ sung danh sách khóa ứng viên trong hồ sơ chuẩn hóa. | Việc xác định thêm khóa ứng viên giúp làm chặt chẽ việc chứng minh BCNF. Bổ sung các FD tương ứng vào tài liệu. Nguồn kiểm chứng: Quy tắc nghiệp vụ BR-STAFF04. Trạng thái: Đã kiểm chứng. |
+| Rà soát tổng thể Mục 3 (Thiết kế mức Logic) của thành viên Mỹ (Phân hệ Chi nhánh, Nhân sự & Báo cáo) trước khi đóng băng báo cáo. | check kĩ và rà soát chi tiết từng mục nhỏ của Mỹ ở mục 3. xem có gì ko hợp lý hay conflict ko nhé | AI rà soát chéo, xác nhận các mục 3.1, 3.2.4, 3.3, 3.4, 3.5, 3.6 đều đạt chuẩn. AI phát hiện thêm lỗi đánh số thứ tự bảng bị trùng và tên biến (MaCS vs MaChinhSach) trong công thức toán học. | AI phát hiện lỗi chính tả vi mô rất tốt. Đã sửa biến MaCS thành MaChinhSach để đồng bộ 100% với từ điển dữ liệu, đồng thời đánh lại số thứ tự từ 32 đến 39. Nguồn kiểm chứng: Cross-review theo kế hoạch Tuần 3. Trạng thái: Hoàn tất kiểm chứng báo cáo. |
 
 ## 3. Mức vật lí
 
