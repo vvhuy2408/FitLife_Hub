@@ -2,11 +2,44 @@
 
 ## Thông tin bản bàn giao
 
-- Phiên bản: 1.6, cập nhật ngày 01/11/2026, múi giờ Việt Nam (UTC+7). Các mục v1.0–v1.5 bên dưới là ảnh chụp lịch sử; ưu tiên cập nhật v1.6 và kiểm tra file thực tế khi tiếp tục.
+- Phiên bản: 1.7, cập nhật ngày 01/11/2026, múi giờ Việt Nam (UTC+7). Ưu tiên cập nhật v1.7 về CRUD và các bổ sung sơ đồ Drive; các mục v1.0–v1.6 giữ làm lịch sử và phải kiểm tra lại file thực tế khi tiếp tục.
 - Đây là trạng thái đọc từ working tree local, gồm cả nội dung chưa commit, kết hợp chỉ dẫn trực tiếp của Huy trong chat. Đọc [AGENTS.md](AGENTS.md) trước khi tiếp tục.
 - HEAD đầu phiên v1.6: `22c8262`, nhánh `main`, đã commit báo cáo/HANDOFF của v1.5 theo yêu cầu Huy, chưa push. Lần kiểm tra remote trước đó ghi nhận `180bffa`; không kiểm tra lại remote ở phiên chỉ sửa tài liệu này.
 - Trọng tâm hiện tại: nhóm đang hoàn thiện báo cáo giai đoạn 1, đặc biệt thiết kế logic và tính nhất quán giữa các mục. Không có bằng chứng trong repo rằng phần cài đặt và thực nghiệm đã hoàn tất.
 - Không suy ra tiến độ hiện tại từ đoạn “Resume Context” cuối kế hoạch: đoạn đó còn mô tả công việc khởi đầu tuần 1 và đã cũ so với báo cáo.
+
+## Cập nhật v1.7 ngày 01/11/2026 — hoàn thiện mục 3.6 theo phạm vi chức năng hiện tại
+
+- Nguồn: sau khi nhận review tính hợp lý/đầy đủ của mục 3.6, Huy yêu cầu “giúp tui sửa đi”. Đã sửa báo cáo trực tiếp và đồng bộ cột bảng tác động của mục 2.5; không sửa đặc tả, Tham_Khao, sơ đồ, SQL hay phần thực nghiệm.
+- Theo yêu cầu tiếp theo của Huy, đã rút G thành “Ghi chú đọc ma trận” với bốn ý: thao tác theo nhánh, cập nhật trạng thái/ghi hoa hồng, sử dụng voucher/Loyalty và giới hạn độ phủ. Bỏ diễn giải lặp quy tắc nghiệp vụ, dẫn chiếu mục 2.1/3.4; giữ nguyên toàn bộ ma trận và phần còn lại của báo cáo ở lượt rút gọn này.
+- Mục 3.6 có bảng A đủ 8 KB + 21 CN, bốn ma trận B–E theo phân hệ dữ liệu với 39 tên bảng nghiệp vụ xuất hiện đúng một lần trong các tiêu đề cột, bảng F cho hai bảng tổng hợp vật lý và bảng nguồn, cùng ghi chú G về điều kiện/giới hạn. Các ma trận được đọc hợp theo mã chức năng; KB1–KB8 ánh xạ KB01–KB08 của 2.5.
+- Đã bổ sung các chức năng thiếu và bảng đọc/ghi có căn cứ: chuyên môn/ca dạy của KB2; `CHI_TIET_BUOI_TAP R/C/U` trong KB6; đánh giá ở CN09; sản phẩm/danh mục/chi nhánh cho các luồng bán hàng, báo cáo và kho; `PHIEU_KHO C`, `CHI_TIET_PHIEU_KHO C` trong CN17; tài khoản Loyalty hạng Silver/0 điểm ở CN01. Cột R/W của 2.5 khớp hợp CRUD của 3.6 cho cả 29 mã; giữ nguyên nguồn yêu cầu đề bài, tần suất và các mô tả ngoài phạm vi sửa.
+- Đã ghi rõ các nhánh: gia hạn đọc đăng ký cũ/tạo mới, không ghi đè; chỉ hóa đơn có hội viên mới ghi Loyalty/chi tiêu; nhánh Spa/bán lẻ không tạo đăng ký; online không cần nhân viên lập; thanh toán đọc voucher chứ không cập nhật cột trạng thái không tồn tại; chỉ KB6 ghi hoa hồng, KB4/CN09 tổng hợp bằng đọc. Tách danh sách từng hội viên của CN04 khỏi số lượt tổng hợp giờ; KB5 hiện tại đọc nguồn. Job 01:00 đọc chi nhánh để có dòng 0/đủ 24 giờ, chạy lại thay nguyên kỳ.
+- Đã làm rõ tần suất KB3 là tải thanh toán bao gồm các nhánh CN02/CN03/CN11, 0,07 HĐ/s là cao điểm, không cộng chồng các nhóm ad-hoc/giả định mở ứng dụng. Giữ mục tiêu phản hồi hiện có, tách điều chuyển <2s và tổng hợp hoa hồng <5s theo dòng phi chuẩn hóa; chưa có kết quả đo thực nghiệm.
+- Giới hạn ghi rõ trong báo cáo: 38/39 bảng có truy cập trực tiếp trong 29 mã; `DICH_VU_CHI_NHANH` chưa có tác vụ trực tiếp tương ứng. Khởi tạo dòng tồn cho cặp chi nhánh–sản phẩm mới và quản trị danh mục/hồ sơ ban đầu chưa có đặc tả tác vụ riêng; không tự gán CRUD hoặc tuyên bố toàn bộ đường ghi CSDL đã đầy đủ. CN17 hiện thể hiện cập nhật các dòng tồn đã có.
+- Kiểm tra đạt: 29 mã duy nhất ở A, đủ 39 tiêu đề bảng nghiệp vụ trong B–E, cả 29 mã và quyền đọc/ghi khớp mục 2.5; KB3 bằng hợp thao tác ba nhánh thanh toán. Đối chiếu các ô trọng yếu/điều kiện trên, toàn bộ bảng Markdown đúng số cột, UTF-8/code fence hợp lệ, `git diff --check` đạt; ngoài mục 2.5/3.6 báo cáo giữ nguyên, gồm lược đồ/RB/từ điển/chương 5/phụ lục AI. Chỉ sửa báo cáo và HANDOFF trong repo, không commit/push. Bản trước sửa và kết quả kiểm tra lưu ngoài repo tại `../crud-review-2026-11-01/`.
+
+## Bổ sung ngày 01/11/2026 — đã sửa ERD Drive theo yêu cầu Huy
+
+- Nguồn: sau khi nhận kết quả review ERD/RDM, Huy yêu cầu “giúp tui sửa đi”; đã sửa ERD chính thức và cập nhật cùng file Drive ID `1RoeTcTCn0ANc9vLGgnw2NCEdesqBzvZm`.
+- ERD có 37 thực thể/65 quan hệ, hai bảng nối chuyên môn biểu diễn bằng N–N. Đã thêm hoa hồng và ba liên kết, nối lại đích phiếu kho–chi nhánh, buộc InBody thuộc đúng một buổi, thêm thời điểm hủy Spa, thuộc tính chứng chỉ/ngày cấp trên quan hệ chuyên môn HLV, gạch chân khóa `(MaHV, Nam, Thang)` và thống nhất chú giải suy diễn. Hai quan hệ chuyên môn cho phép hồ sơ/danh mục chưa được phân công; đổi nhãn HLV–InBody cho đúng vai trò phụ trách buổi.
+- Giữ ERD quan niệm theo 65 quan hệ mục 2.4; chú thích hai liên kết lưu dư chi nhánh–check-in và chi nhánh hiện tại–nhân sự nằm ở RDM. Không sửa báo cáo hay thêm chính sách/bảng/cột mới. Đã đặt thực thể hoa hồng vào khoảng trống, chỉnh đường nối tránh xuyên qua nó và render kiểm tra lại.
+- Xác minh đạt: đủ 65 cặp quan hệ kể cả quan hệ lặp theo vai trò, không còn đầu cạnh rời, các thuộc tính quan niệm khớp từ điển. Đã tải lại bản Drive và so sánh từng byte: 107126 byte, SHA-256 `ccf1f70d76815623cefc8a2da6b790f512d42815825993e49cbf444dd85ada21`, thời gian lưu `2026-11-01T14:43:42.063Z`. Báo cáo giữ nguyên; RDM và sơ đồ local `thiet-ke/` không thay đổi ở lượt sửa ERD. Không commit/push, không chạy SQL.
+- Bản sao trước/sau, ảnh render và chi tiết kiểm tra nằm trong [kết quả kiểm tra ERD/RDM](../diagram-review-2026-11-01/KET_QUA_KIEM_TRA_ERD_RDM.md). Mục review ngay dưới đây là lịch sử trước khi sửa ERD, không phải danh sách lỗi còn mở hiện tại.
+
+## Bổ sung ngày 01/11/2026 — kiểm tra sơ đồ Drive và định dạng RDM (trước khi sửa ERD)
+
+- Nguồn: Huy yêu cầu kiểm tra ERD/RDM trong Drive folder `ERD_and_RDM` theo báo cáo hiện tại, đồng thời bỏ đường nối FK của RDM và trình bày giống `D:/Huy/hk7/HQT_CSDL/project/3_BC1_RM.drawio`.
+- Đã đọc đúng hai sơ đồ Drive. RDM thực tế có 39 bảng/223 cột/69 FK, tiêu đề 37 quan hệ đã cũ; bổ sung `LICH_HEN_SPA.ThoiDiemHuy` theo báo cáo. Bản RDM đã cập nhật trực tiếp lên cùng file Drive ID `1QcKwxSRSurePHQR3NYgr9sAsTkZdJX8q`: 39 bảng/224 cột, PK gạch chân, NULL đánh dấu `?`, đủ 69 FK ghi dưới từng bảng, không có đường nối. Không thêm hai bảng tổng hợp vật lý vào sơ đồ nghiệp vụ.
+- Đã render và kiểm tra hình thức, đối chiếu tên/thứ tự cột/PK/NULL/FK với 3.1 và 4.1; tải lại Drive xác nhận trùng từng byte, SHA-256 `e6eca3080e76381f8cc1019ead9fa6ba389059fce22c7595778a439e102bbcff`. Đây là kiểm tra tài liệu/sơ đồ, chưa phải kiểm thử SQL.
+- ERD chỉ được review, chưa sửa: thiếu thực thể hoa hồng và ba liên kết; cạnh phiếu kho–chi nhánh bị rời đích; InBody đang cho phép không gắn buổi; thiếu thời điểm hủy Spa; quan hệ chuyên môn HLV thiếu chứng chỉ/ngày cấp và đang bắt buộc tối thiểu một chuyên môn; khóa chi tiêu tháng chưa rõ. Mục 2.4 cũng chưa liệt kê trực tiếp hai FK lưu dư chi nhánh–check-in và chi nhánh hiện tại–nhân sự; cần làm rõ cách lược bớt liên kết suy ra ở mức quan niệm. Không tự coi các đề nghị review là quyết định mới đã chốt.
+- Chi tiết và bản sao trước/sau nằm tại [kết quả kiểm tra](../diagram-review-2026-11-01/KET_QUA_KIEM_TRA_ERD_RDM.md). Không sửa báo cáo, ERD Drive hoặc bản sơ đồ trong `thiet-ke/`, không commit/push; giữ các thay đổi có sẵn trong working tree.
+
+## Bổ sung ngày 01/11/2026 — bảng phân công Giai đoạn 1
+
+- Nguồn: Huy yêu cầu điền bảng phân công Giai đoạn 1 trong báo cáo Markdown, không đưa lên Drive; Huy xác nhận cả bốn thành viên hoàn thành 100%, phần đánh giá để nhóm bổ sung.
+- Đã điền họ tên, nhiệm vụ và sản phẩm thiết kế theo phân hệ; thể hiện mỗi người tham gia phân tích yêu cầu, thiết kế quan niệm và logic, kèm phần phối hợp và tổng hợp theo kế hoạch. Dùng “đánh giá dạng chuẩn” thay cho yêu cầu mặc định mọi bảng phải đạt BCNF.
+- Chỉ cập nhật bảng Giai đoạn 1 và ghi chú của bảng; giữ nguyên các bảng Giai đoạn 2/3. Mức 100% là xác nhận của Huy cho Giai đoạn 1, không suy ra đã cài đặt hoặc kiểm thử SQL, hoàn thành thực nghiệm hay hoàn thành ứng dụng. Các ô nhận xét vẫn là `[Nhóm bổ sung]`.
 
 ## Cập nhật v1.6 ngày 01/11/2026 — sửa các mâu thuẫn còn lại theo phê duyệt
 

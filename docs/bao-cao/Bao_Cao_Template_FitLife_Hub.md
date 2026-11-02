@@ -29,12 +29,14 @@
 ### BẢNG PHÂN CÔNG CÔNG VIỆC VÀ ĐÁNH GIÁ MỨC ĐỘ HOÀN THÀNH
 
 #### Giai đoạn 1: Thiết kế mức Quan niệm và Mức Logic (Tỉ lệ điểm: 30%)
+
 | STT | Thành viên | Nhiệm vụ phân công cụ thể | Kết quả / Sản phẩm bàn giao | Tỉ lệ hoàn thành (%) | Đánh giá |
 | :--: | :--- | :--- | :--- | :---: | :---: |
-| 1 | [Điền tên TV1] | Đặc tả quy tắc BR Phân hệ Hội viên & Spa; vẽ mô hình ER phân hệ Hội viên; Chuẩn hóa BCNF phân hệ | [Sản phẩm bàn giao] | ...% | [Đánh giá] |
-| 2 | [Điền tên TV2] | Đặc tả quy tắc BR Phân hệ PT & InBody; ERD Lịch tập PT; Chuẩn hóa BCNF | [Sản phẩm bàn giao] | ...% | [Đánh giá] |
-| 3 | [Điền tên TV3] | Đặc tả quy tắc BR Phân hệ Hóa đơn, Kho & Loyalty; ERD Kho & HĐ; Chuẩn hóa | [Sản phẩm bàn giao] | ...% | [Đánh giá] |
-| 4 | [Điền tên TV4] | Đặc tả quy tắc BR Chi nhánh & Nhân sự; ERD Tổng thể toàn chuỗi; Chuẩn hóa | [Sản phẩm bàn giao] | ...% | [Đánh giá] |
+| 1 | Vũ Việt Huy | Phân tích yêu cầu, quy tắc nghiệp vụ, chức năng và tần suất của phân hệ Hội viên, Gói dịch vụ, Check-in và Spa; thiết kế ERD và lược đồ quan hệ; xác định phụ thuộc hàm, đánh giá dạng chuẩn, giải trình phi chuẩn hóa, đặc tả ràng buộc và từ điển dữ liệu. Tổng hợp yêu cầu, giả định chung, trang bìa và thông tin nhóm. Tổng hợp phần thiết kế quan niệm của nhóm, phần thiết kế logic và nhật ký sử dụng AI của nhóm. | Đặc tả phân hệ và các nhóm BR-MBR, BR-CHK, BR-PKG, BR-SPA; ERD, danh mục thực thể và quan hệ của phân hệ; lược đồ quan hệ, bảng phụ thuộc hàm và đánh giá dạng chuẩn; đặc tả ràng buộc, từ điển dữ liệu và thuộc tính suy diễn; phần đối soát khóa ngoại, ma trận truy cập liên quan. | 100% | 10/10 |
+| 2 | Trần Thái Vỹ | Phân tích yêu cầu, quy tắc nghiệp vụ, chức năng và tần suất của phân hệ Huấn luyện viên PT, Lịch tập, InBody, Đánh giá PT và Mục tiêu tập luyện; thiết kế ERD và lược đồ quan hệ; xác định phụ thuộc hàm, đánh giá dạng chuẩn, giải trình phi chuẩn hóa, đặc tả ràng buộc và từ điển dữ liệu. | Đặc tả phân hệ và các nhóm BR-PT, BR-SES, BR-INB, BR-REV, BR-GOAL; ERD, danh mục thực thể và quan hệ của phân hệ; lược đồ quan hệ, bảng phụ thuộc hàm và đánh giá dạng chuẩn; đặc tả ràng buộc lịch PT, buổi tập, InBody và đánh giá; từ điển dữ liệu, phần đối soát khóa ngoại và ma trận truy cập liên quan. | 100% | 10/10 |
+| 3 | Ngô Tuyết Quyên | Phân tích yêu cầu, quy tắc nghiệp vụ, chức năng và tần suất của phân hệ Hóa đơn, Bán lẻ, Kho và Loyalty; thiết kế ERD và lược đồ quan hệ; xác định phụ thuộc hàm, đánh giá dạng chuẩn, giải trình phi chuẩn hóa, đặc tả ràng buộc và từ điển dữ liệu. | Đặc tả phân hệ và các nhóm BR-BILL, BR-INV, BR-LOY; ERD, danh mục thực thể và quan hệ của phân hệ; lược đồ quan hệ, bảng phụ thuộc hàm và đánh giá dạng chuẩn; giải trình dữ liệu lưu dư phục vụ thanh toán và Loyalty; đặc tả ràng buộc, từ điển dữ liệu, phần đối soát khóa ngoại và ma trận truy cập liên quan. | 100% | 10/10 |
+| 4 | Châu Phụng Mỹ | Phân tích yêu cầu, quy tắc nghiệp vụ, chức năng và tần suất của phân hệ Chi nhánh, Nhân sự, Thiết bị và Báo cáo; thiết kế ERD và lược đồ quan hệ; xác định phụ thuộc hàm, đánh giá dạng chuẩn, giải trình phi chuẩn hóa, đặc tả ràng buộc và từ điển dữ liệu. | Đặc tả phân hệ và các nhóm BR-ORG, BR-STAFF, BR-REP; ERD, danh mục thực thể và quan hệ của phân hệ; lược đồ quan hệ, bảng phụ thuộc hàm và đánh giá dạng chuẩn; đặc tả ràng buộc công tác, điều chuyển và hoa hồng; từ điển dữ liệu, giải trình bảng tổng hợp, phần đối soát khóa ngoại và ma trận truy cập liên quan. | 100% | 10/10 |
+
 
 #### Giai đoạn 2: Thiết kế Biểu diễn Vật lý và Tối ưu hóa Truy vấn (Tỉ lệ điểm: 40%)
 | STT | Thành viên | Kịch bản / Module tối ưu phụ trách | Kỹ thuật tối ưu đề xuất & áp dụng | Tỉ lệ hoàn thành (%) | Đánh giá |
@@ -595,30 +597,30 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ##### 2.5.1.1. Cấp Hội viên / Khách hàng
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính (Toàn chuỗi) | Mô tả phân tích nghiệp vụ |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **KB01** | Check-in bằng mã QR tại cổng kiểm soát | `THE_HOI_VIEN` (R), `THIET_BI` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (W), `GOI_DICH_VU` (R) | Ghi nhanh / OLTP | **18.000 lượt/ngày** (~1.500/ngày/CN). Cao điểm 17h-20h: 3-5,4 lượt/giây | Quét QR tại cổng, kiểm tra hiệu lực gói tập và ghi nhận giờ vào; yêu cầu xác thực cực nhanh (< 50ms). |
-| **KB02** | Đặt lịch tập 1-1 với PT & Chống Overbooking | `LICH_HEN_PT` (R/W), `DANG_KY_GOI` (R), `NHAN_SU` (R), `HUAN_LUYEN_VIEN` (R), `HLV_CHUYEN_MON` (R), `CHUYEN_MON` (R), `GOI_DICH_VU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Ghi đồng thời / Concurrency | **~1.540 lượt đặt/ngày**, tập trung cao điểm buổi tối | Hội viên tra cứu hồ sơ HLV, lọc theo chuyên môn và chứng chỉ; kiểm tra HLV còn trống ca và hội viên còn buổi; kích hoạt cơ chế khóa để ngăn 2 người đặt trùng lịch. |
-| **KB07** | Tra cứu lịch sử tập, đánh giá PT và kiểm tra số buổi | `LICH_SU_CHECKIN` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (W) | Đọc nhiều / Read Heavy | **~7.200 - 14.400 lượt tra cứu/ngày**; ~620 lượt đánh giá/ngày | Hội viên xem lịch sử các buổi đã tập, số buổi PT còn lại trong gói và chấm điểm 1-5 sao kèm nhận xét cho HLV. |
-| **CN20** | Hội viên thiết lập và theo dõi mục tiêu tập luyện | `MUC_TIEU_TAP_LUYEN` (R/W), `CHI_SO_THE_HINH` (R), `HOI_VIEN` (R) | Đọc/Ghi / OLTP | Tra cứu thuộc khoảng **~7.200 - 14.400 lượt mở ứng dụng/ngày**; số lượt tạo/cập nhật chưa có giả định riêng | Hội viên tạo, cập nhật hoặc hủy mục tiêu của mình, xem trạng thái và đối chiếu với lần đo InBody gần nhất để theo dõi tiến độ. |
-| **CN03** | Hội viên gia hạn gói trực tuyến | `DANG_KY_GOI` (W), `HOA_DON` (W), `TAI_KHOAN_LOYALTY` (R/W), `CHI_TIET_HOA_DON` (W), `GOI_DICH_VU` (R), `THE_HOI_VIEN` (R), `LICH_SU_TICH_DIEM` (W), `CHI_TIEU_THANG_HOI_VIEN` (R/W) | Giao dịch / Transaction | **~40 giao dịch/ngày** | Hội viên mua tiếp gói tập qua ứng dụng di động, thanh toán trực tuyến và tự động cộng điểm tích lũy. |
-| **CN06** | Đặt và hủy lịch hẹn Spa | `LICH_HEN_SPA` (R/W), `KY_THUAT_VIEN` (R), `KTV_CHUYEN_MON` (R), `CHUYEN_MON` (R), `CA_DAY` (R), `HOA_DON` (R) | Ghi / Update | **~180 - 240 lịch/ngày**; ~20-24 lượt hủy/ngày | Đặt giường và chọn KTV Spa theo ca trực, hiển thị chuyên môn trị liệu của từng KTV; kiểm tra hóa đơn vé Spa lẻ chưa sử dụng; ràng buộc 1 KTV chỉ nhận tối đa 1 khách/ca; cho phép hủy trước tối thiểu 2 giờ. |
-| **CN12** | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | `TAI_KHOAN_LOYALTY` (R), `LICH_SU_TICH_DIEM` (R), `HANG_HOI_VIEN` (R), `LICH_SU_THAY_DOI_HANG` (R), `CHI_TIEU_THANG_HOI_VIEN` (R), `HOA_DON` (R), `HOI_VIEN` (R) | Đọc / Read | **7.200 - 14.400 lượt/ngày** (khoảng 20% hội viên mở app, 1-2 lượt/ngày) | Hiển thị hạng thẻ hiện tại (Silver/Gold/Platinum), tổng chi tiêu trong 12 tháng qua và số điểm có thể đổi. |
-| **CN13** | Hội viên đổi điểm lấy voucher ưu đãi | `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (W), `TAI_KHOAN_LOYALTY` (R/W), `LICH_SU_TICH_DIEM` (W), `HOI_VIEN` (R) | Giao dịch / Transaction | **~40 lượt đổi/ngày** | Trừ điểm Loyalty tích lũy của hội viên và sinh mã Voucher giảm giá áp dụng cho lần thanh toán tiếp theo. |
+| **KB01** | Check-in bằng mã QR tại cổng kiểm soát | `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (W), `THIET_BI` (R) | Ghi nhanh / OLTP | **18.000 lượt/ngày** (~1.500/ngày/CN). Cao điểm 17h-20h: 3-5,4 lượt/giây | Quét QR tại cổng, kiểm tra hiệu lực gói tập và ghi nhận giờ vào; yêu cầu xác thực cực nhanh (< 50ms). |
+| **KB02** | Đặt/hủy lịch tập 1-1 với PT & Chống Overbooking | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R), `CHUYEN_MON` (R), `HUAN_LUYEN_VIEN` (R), `HLV_CHUYEN_MON` (R), `CA_DAY` (R), `LICH_HEN_PT` (R/W), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Ghi đồng thời / Concurrency | **~1.540 lượt đặt/ngày**, tập trung cao điểm buổi tối | Hội viên tra cứu hồ sơ HLV, lọc theo chuyên môn và chứng chỉ; kiểm tra gói, ca và công tác tại chi nhánh, khóa để ngăn đặt trùng. Hủy trước giờ ca tối thiểu 2 giờ; đặt/hủy không trừ số buổi PT. |
+| **KB07** | Tra cứu lịch sử tập, đánh giá PT và kiểm tra số buổi | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (R), `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `CHI_SO_THE_HINH` (R), `DANH_GIA_PT` (R/W), `NHAN_SU` (R) | Đọc nhiều / Read Heavy | **~7.200 - 14.400 lượt tra cứu/ngày**; ~620 lượt đánh giá/ngày | Hội viên xem lịch sử các buổi đã tập, số buổi PT còn lại trong gói và chấm điểm 1-5 sao kèm nhận xét cho HLV. |
+| **CN20** | Hội viên thiết lập và theo dõi mục tiêu tập luyện | `HOI_VIEN` (R), `CHI_SO_THE_HINH` (R), `MUC_TIEU_TAP_LUYEN` (R/W) | Đọc/Ghi / OLTP | Tra cứu thuộc khoảng **~7.200 - 14.400 lượt mở ứng dụng/ngày**; số lượt tạo/cập nhật chưa có giả định riêng | Hội viên tạo, cập nhật hoặc hủy mục tiêu của mình, xem trạng thái và đối chiếu với lần đo InBody gần nhất để theo dõi tiến độ. |
+| **CN03** | Hội viên gia hạn gói trực tuyến | `HOI_VIEN` (R), `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `TAI_KHOAN_LOYALTY` (R/W), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `LICH_SU_TICH_DIEM` (W), `CHI_TIEU_THANG_HOI_VIEN` (R/W), `CHI_NHANH` (R) | Giao dịch / Transaction | **~40 giao dịch/ngày** | Hội viên mua tiếp gói tập qua ứng dụng di động, thanh toán trực tuyến và tự động cộng điểm tích lũy. |
+| **CN06** | Đặt và hủy lịch hẹn Spa | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `KY_THUAT_VIEN` (R), `KTV_CHUYEN_MON` (R), `LICH_HEN_SPA` (R/W), `CHUYEN_MON` (R), `CA_DAY` (R), `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Ghi / Update | **~180 - 240 lịch/ngày**; ~20-24 lượt hủy/ngày | Đặt giường và chọn KTV Spa theo ca trực, hiển thị chuyên môn trị liệu của từng KTV; kiểm tra hóa đơn vé Spa lẻ chưa sử dụng; ràng buộc 1 KTV chỉ nhận tối đa 1 khách/ca; cho phép hủy trước tối thiểu 2 giờ. |
+| **CN12** | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | `HOI_VIEN` (R), `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R), `HOA_DON` (R), `LICH_SU_TICH_DIEM` (R), `LICH_SU_THAY_DOI_HANG` (R), `CHI_TIEU_THANG_HOI_VIEN` (R) | Đọc / Read | **7.200 - 14.400 lượt/ngày** (khoảng 20% hội viên mở app, 1-2 lượt/ngày) | Hiển thị hạng thẻ hiện tại (Silver/Gold/Platinum), tổng chi tiêu trong 12 tháng qua và số điểm có thể đổi. |
+| **CN13** | Hội viên đổi điểm lấy voucher ưu đãi | `HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (W), `LICH_SU_TICH_DIEM` (W) | Giao dịch / Transaction | **~40 lượt đổi/ngày** | Trừ điểm Loyalty tích lũy của hội viên và sinh mã Voucher giảm giá áp dụng cho lần thanh toán tiếp theo. |
 
 ##### 2.5.1.2. Cấp Huấn luyện viên PT & Kỹ thuật viên Spa
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **KB06** | PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ/InBody | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R/W), `CA_DAY` (R), `HOI_VIEN` (R), `DANG_KY_GOI` (R/W), `CHI_TIET_BUOI_TAP` (R/W), `CHI_SO_THE_HINH` (R/W), `HOA_HONG_BUOI_TAP` (W), `GOI_DICH_VU` (R), `CHI_TIET_HOA_DON` (R), `LICH_SU_DIEU_CHUYEN` (R), `CHINH_SACH_HOA_HONG` (R) | Đọc/Ghi / OLTP | Xác nhận hoàn thành: **~1.540 lượt/ngày**; tra cứu lịch: **384 PT × 3 = ~1.150 lượt/ngày**; đo InBody: **~617 lượt/ngày** (4.320 hội viên có gói PT / 7 ngày) | PT chỉ xử lý buổi của mình. Xác nhận hoàn thành đồng thời trừ một buổi, ghi chi tiết và ghi hoa hồng phân bổ 10% giá gói lúc bán trước voucher bằng làm tròn lũy kế trong cùng transaction. PT có thể nhập/cập nhật InBody cho buổi đã hoàn thành. Giá lấy qua `(MaHD, MaGoi)`; khoản ghi dùng làm tròn lũy kế. |
-| **CN09** | PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `HOA_HONG_BUOI_TAP` (R), `CHI_NHANH` (R) | Đọc tổng hợp / Aggregation | **~55 lượt xem/ngày** (384 PT × 1 lượt/tuần / 7); tổng hợp khoảng **46.200 buổi hoàn thành/tháng** (1.540 × 30 ngày) | Mỗi PT chỉ xem hiệu suất của chính mình: số buổi hoàn thành, điểm đánh giá trung bình và tổng hoa hồng đã ghi của các buổi trong tháng được chọn. Lọc tháng theo ngày tập; không tính lại các khoản đã ghi theo chính sách/giá hiện tại. Tổng trong tháng chưa phải số chốt lương. Hiển thị riêng điểm trung bình tháng và KPI 90 ngày theo NgayTap; không có đánh giá trả NULL. |
-| **CN10** | PT xem danh sách học viên đang phụ trách và số buổi còn lại | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `DANG_KY_GOI` (R), `HOI_VIEN` (R), `CHI_TIET_BUOI_TAP` (R) | Đọc / Read | **~770 lượt/ngày** (384 PT × 2 lượt/ngày = 768, làm tròn); **384 PT** phát sinh truy vấn | PT chỉ xem học viên do mình phụ trách có gói PT còn hiệu lực và còn buổi khả dụng; theo dõi số buổi còn lại và tiến độ gần nhất để nhắc học viên. Gói đã hết hạn, bị hủy hoặc dùng hết buổi không thuộc danh sách chính. |
+| **KB06** | PT tra cứu lịch dạy, xác nhận hoàn thành buổi tập và cập nhật tiến độ/InBody | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `HUAN_LUYEN_VIEN` (R), `CA_DAY` (R), `LICH_HEN_PT` (R/W), `CHI_TIET_BUOI_TAP` (R/W), `CHI_SO_THE_HINH` (R/W), `CHI_TIET_HOA_DON` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R), `CHINH_SACH_HOA_HONG` (R), `HOA_HONG_BUOI_TAP` (W) | Đọc/Ghi / OLTP | Xác nhận hoàn thành: **~1.540 lượt/ngày**; tra cứu lịch: **384 PT × 3 = ~1.150 lượt/ngày**; đo InBody: **~617 lượt/ngày** (4.320 hội viên có gói PT / 7 ngày) | PT chỉ xử lý buổi của mình. Xác nhận hoàn thành đồng thời trừ một buổi, ghi chi tiết và ghi hoa hồng phân bổ 10% giá gói lúc bán trước voucher bằng làm tròn lũy kế trong cùng transaction. PT có thể nhập/cập nhật InBody cho buổi đã hoàn thành. Giá lấy qua `(MaHD, MaGoi)`; khoản ghi dùng làm tròn lũy kế. |
+| **CN09** | PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `CHI_NHANH` (R), `HOA_HONG_BUOI_TAP` (R) | Đọc tổng hợp / Aggregation | **~55 lượt xem/ngày** (384 PT × 1 lượt/tuần / 7); tổng hợp khoảng **46.200 buổi hoàn thành/tháng** (1.540 × 30 ngày) | Mỗi PT chỉ xem hiệu suất của chính mình: số buổi hoàn thành, điểm đánh giá trung bình và tổng hoa hồng đã ghi của các buổi trong tháng được chọn. Lọc tháng theo ngày tập; không tính lại các khoản đã ghi theo chính sách/giá hiện tại. Tổng trong tháng chưa phải số chốt lương. Hiển thị riêng điểm trung bình tháng và KPI 90 ngày theo NgayTap; không có đánh giá trả NULL. |
+| **CN10** | PT xem danh sách học viên đang phụ trách và số buổi còn lại | `HOI_VIEN` (R), `DANG_KY_GOI` (R), `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R) | Đọc / Read | **~770 lượt/ngày** (384 PT × 2 lượt/ngày = 768, làm tròn); **384 PT** phát sinh truy vấn | PT chỉ xem học viên do mình phụ trách có gói PT còn hiệu lực và còn buổi khả dụng; theo dõi số buổi còn lại và tiến độ gần nhất để nhắc học viên. Gói đã hết hạn, bị hủy hoặc dùng hết buổi không thuộc danh sách chính. |
 
 ##### 2.5.1.3. Cấp Nghiệp vụ tại quầy: Lễ tân & Bán lẻ
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính | Mô tả phân tích nghiệp vụ |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **KB03** | Thanh toán hóa đơn, cập nhật điểm Loyalty | `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `TON_KHO` (R/W), `GOI_DICH_VU` (R), `SAN_PHAM` (R), `NHAN_SU` (R), `CHUC_VU` (R), `CHI_NHANH` (R), `HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `LICH_SU_TICH_DIEM` (W), `DOI_VOUCHER` (R), `UU_DAI_VOUCHER` (R), `DANG_KY_GOI` (W), `CHI_TIEU_THANG_HOI_VIEN` (W) | Giao dịch / Transaction | **960 - 1.240 hóa đơn/ngày** (giá trị tính toán 1.100). Cập nhật điểm: **~990 - 1.045 lần/ngày** | Lập hóa đơn tại quầy, trừ mã voucher, tự động tính điểm tích lũy và cộng dồn chi tiêu tháng |
-| **CN01** | Đăng ký hội viên mới và cấp thẻ, mã QR | `HOI_VIEN` (R/W), `DANG_KY_GOI` (R), `THE_HOI_VIEN` (W), `CHI_NHANH` (R), `NHAN_SU` (R) | Ghi / Insert | **~50 hội viên mới/ngày**; ~50 thẻ và mã QR cấp mỗi ngày | Tiếp nhận hồ sơ khách mới, kiểm tra đảm bảo không trùng CCCD, SĐT, Email, gắn chi nhánh đăng ký và cấp thẻ, mã QR duy nhất sau khi hội viên thanh toán gói đầu tiên. |
-| **CN02** | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `NHAN_SU` (R), `CHI_TIEU_THANG_HOI_VIEN` (W), `LICH_SU_TICH_DIEM` (W), `TAI_KHOAN_LOYALTY` (R/W), `DOI_VOUCHER` (R), `UU_DAI_VOUCHER` (R) | Giao dịch / Transaction | Đăng ký mới và gia hạn gói: **150 - 200 giao dịch/ngày**; mua gói PT: **30 - 50 giao dịch/ngày**; vé Spa lẻ: **180 - 240 giao dịch/ngày** | Xử lý thanh toán các gói tập trực tiếp tại quầy hoặc xuất vé lẻ dịch vụ Spa/xông hơi. |
-| **CN07** | Lễ tân tra cứu nhanh tình trạng gói tại quầy | `HOI_VIEN` (R), `DANG_KY_GOI` (R), `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R) | Đọc tức thời / Index Seek | **~300 lượt/ngày** | Hỗ trợ tìm hội viên theo SĐT, CCCD hoặc mã thẻ khi khách quên mang điện thoại/thẻ để kiểm tra quyền vào cửa. |
-| **CN11** | Lập hóa đơn bán lẻ sản phẩm và tra cứu tồn kho | `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `SAN_PHAM` (R), `DANH_MUC_SP` (R), `TON_KHO` (R/W), `NHAN_SU` (R), `CHI_NHANH` (R), `HOI_VIEN` (R), `CHI_TIEU_THANG_HOI_VIEN` (W), `LICH_SU_TICH_DIEM` (W), `TAI_KHOAN_LOYALTY` (R/W), `DOI_VOUCHER` (R), `UU_DAI_VOUCHER` (R) | Giao dịch / Transaction | Bán lẻ: **600 - 750 hóa đơn/ngày**; tra cứu tồn kho: **~1.000 lượt/ngày** | Tra cứu tồn kho và bán các sản phẩm bán lẻ tại quầy bán lẻ; tự động trừ số lượng tồn kho của chi nhánh. |
+| **KB03** | Thanh toán hóa đơn, cập nhật điểm Loyalty | `HOI_VIEN` (R), `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `DANH_MUC_SP` (R), `SAN_PHAM` (R), `TON_KHO` (R/W), `TAI_KHOAN_LOYALTY` (R/W), `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (R), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `LICH_SU_TICH_DIEM` (W), `CHI_TIEU_THANG_HOI_VIEN` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Giao dịch / Transaction | **960 - 1.240 hóa đơn/ngày** (giá trị tính toán 1.100). Cập nhật điểm: **~990 - 1.045 lần/ngày** | Lập hóa đơn tại quầy, trừ mã voucher, tự động tính điểm tích lũy và cộng dồn chi tiêu tháng |
+| **CN01** | Đăng ký hội viên mới và cấp thẻ, mã QR | `HOI_VIEN` (R/W), `THE_HOI_VIEN` (R/W), `DANG_KY_GOI` (R), `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Ghi / Insert | **~50 hội viên mới/ngày**; ~50 thẻ và mã QR cấp mỗi ngày | Tiếp nhận hồ sơ khách mới, kiểm tra không trùng CCCD, SĐT, Email, gắn chi nhánh đăng ký; đồng thời tạo tài khoản Loyalty hạng Silver với 0 điểm theo BR-LOY01. Cấp/kích hoạt thẻ, mã QR sau khi kiểm tra hội viên đã thanh toán gói đầu tiên. |
+| **CN02** | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `TAI_KHOAN_LOYALTY` (R/W), `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (R), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `LICH_SU_TICH_DIEM` (W), `CHI_TIEU_THANG_HOI_VIEN` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Giao dịch / Transaction | Đăng ký mới và gia hạn gói: **150 - 200 giao dịch/ngày**; mua gói PT: **30 - 50 giao dịch/ngày**; vé Spa lẻ: **180 - 240 giao dịch/ngày** | Xử lý thanh toán các gói tập trực tiếp tại quầy hoặc xuất vé lẻ dịch vụ Spa/xông hơi. |
+| **CN07** | Lễ tân tra cứu nhanh tình trạng gói tại quầy | `HOI_VIEN` (R), `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R) | Đọc tức thời / Index Seek | **~300 lượt/ngày** | Hỗ trợ tìm hội viên theo SĐT, CCCD hoặc mã thẻ khi khách quên mang điện thoại/thẻ để kiểm tra quyền vào cửa. |
+| **CN11** | Lập hóa đơn bán lẻ sản phẩm và tra cứu tồn kho | `HOI_VIEN` (R), `DANH_MUC_SP` (R), `SAN_PHAM` (R), `TON_KHO` (R/W), `TAI_KHOAN_LOYALTY` (R/W), `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (R), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `LICH_SU_TICH_DIEM` (W), `CHI_TIEU_THANG_HOI_VIEN` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Giao dịch / Transaction | Bán lẻ: **600 - 750 hóa đơn/ngày**; tra cứu tồn kho: **~1.000 lượt/ngày** | Tra cứu tồn kho và bán các sản phẩm bán lẻ tại quầy bán lẻ; tự động trừ số lượng tồn kho của chi nhánh. |
 
 
 ---
@@ -628,24 +630,24 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ##### 2.5.2.1. Cấp Chi nhánh (Quản lý Chi nhánh)
 | Mã | Tên chức năng / Báo cáo thống kê | Nguồn yêu cầu Đề bài PDF | Bảng dữ liệu tác động | Tần suất ước tính | Mô tả nghiệp vụ báo cáo |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| **KB05** | Báo cáo tỷ lệ lấp đầy & Doanh thu chi nhánh hôm nay | **Yêu cầu 1:** Doanh thu theo ngày/tháng/quý/năm (Gắn Bài toán 3) |  `LICH_SU_CHECKIN` (R), `HOA_DON` (R), `CHI_NHANH` (R) | **24 lần/ngày** (2 lần/ngày/chi nhánh lúc đóng ca) + **40 - 60 lượt/ngày** (Ad-hoc real-time) | Đếm số khách check-in trên sức chứa 600 người và tổng tiền thực thu từ đầu ca đến giờ. |
-| **CN04** | Danh sách hội viên check-in trong ngày theo khung giờ | **Yêu cầu 2:** Danh sách hội viên check-in trong ngày theo khung giờ | `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R), `CHI_NHANH` (R), `THIET_BI` (R) | **40 - 60 lượt/ngày** (Ad-hoc real-time) | Biểu đồ cột phân bố lượng khách theo các khung giờ (sáng, trưa, cao điểm chiều tối) tại chi nhánh. |
-| **CN14** | Thống kê gói tập & sản phẩm bán chạy nhất chi nhánh | **Yêu cầu 3:** Thống kê các gói tập/sản phẩm bán chạy nhất tại chi nhánh | `HOA_DON` (R),`CHI_TIET_HOA_DON` (R), `SAN_PHAM` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Nằm trong nhóm Ad-hoc (40 - 60 lượt/ngày toàn chuỗi) | Bảng xếp hạng Top 5 gói và Top 10 sản phẩm theo số lượng bán; bằng số lượng thì so doanh thu thuần sau phân bổ voucher. |
-| **CN15** | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện | **Yêu cầu 4:** Báo cáo tồn kho thực phẩm bổ sung/phụ kiện | `TON_KHO` (R), `SAN_PHAM` (R), `DANH_MUC_SP` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | **12 lượt/ngày** (1 lượt/ngày/chi nhánh lúc đầu ca sáng) + Ad-hoc (nằm trong 40 - 60 lượt/ngày) | Báo cáo chi tiết số lượng tồn theo danh mục sản phẩm để quản lý tại chi nhánh phụ trách chủ động kế hoạch nhập kho. |
-| **CN17** | Nhập kho và điều chỉnh tồn kho chi nhánh | *(Chức năng nghiệp vụ bổ trợ cho Quản lý kho hàng)* | `PHIEU_KHO` (W), `CHI_TIET_PHIEU_KHO` (W), `TON_KHO` (R/W), `SAN_PHAM` (R), `NHAN_SU` (R), `CHI_NHANH` (R) | **12 phiếu/ngày** (1 phiếu/ngày/chi nhánh) | Tiếp nhận lô hàng mới từ nhà cung cấp hoặc điều chỉnh số lượng sau các đợt kiểm kê định kỳ tại chi nhánh. |
-| **CN08** | Quản lý xem hiệu suất làm việc của PT | **Yêu cầu 6:** Hiệu suất làm việc của HLV (Số buổi dạy, điểm đánh giá từ hội viên) |  `HUAN_LUYEN_VIEN` (R), `NHAN_SU` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `CHI_NHANH` (R) | Nằm trong nhóm Ad-hoc (40 - 60 lượt/ngày toàn chuỗi) | Đánh giá tổng số buổi dạy hoàn thành và điểm số hài lòng trung bình (1-5 sao) của từng PT trong cơ sở. Hiển thị riêng điểm trung bình tháng và KPI 90 ngày theo NgayTap; không có đánh giá trả NULL. |
-| **CN05** | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | **Yêu cầu 7:** Thống kê hội viên sắp hết hạn gói tập hoặc lâu ngày chưa quay lại | `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (R), `HOI_VIEN` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R) | Chạy trong Báo cáo chuỗi (1 lần/ngày lúc 01:00) + Ad-hoc (nằm trong 40 - 60 lượt/ngày) | Thống kê danh sách hội viên không đi tập từ 30 ngày trở lên và hội viên còn gói hiệu lực tại chi nhánh để phục vụ chăm sóc khách hàng. |
-| **CN18** | Danh sách nhân sự chi nhánh và lịch sử điều chuyển | *(Chức năng mở rộng Quản lý nhân sự Chi nhánh)* | `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R), `CHI_NHANH` (R), `CHUC_VU` (R), `CHUYEN_MON` (R), `HLV_CHUYEN_MON` (R/W), `KTV_CHUYEN_MON` (R/W) | Khi có biến động nhân sự | Quản lý danh sách HLV, kỹ thuật viên, lễ tân đang biên chế tại chi nhánh, lịch sử điều chuyển công tác; theo dõi và cập nhật chuyên môn, chứng chỉ hành nghề của đội ngũ HLV và Kĩ Thuật Viên. |
-| **CN19** | Danh sách thiết bị phòng tập và tình trạng bảo trì | *(Chức năng mở rộng Quản lý Cơ sở vật chất)* | `THIET_BI` (R/W), `CHI_NHANH` (R) | Định kỳ hàng tháng | Theo dõi danh mục máy tập và thiết bị cổng kiểm soát ra vào tại chi nhánh phụ trách; cập nhật trạng thái hư hỏng và lịch bảo dưỡng kỹ thuật. |
+| **KB05** | Báo cáo tỷ lệ lấp đầy & Doanh thu chi nhánh hôm nay | **Yêu cầu 1:** Doanh thu theo ngày/tháng/quý/năm (Gắn Bài toán 3) | `LICH_SU_CHECKIN` (R), `HOA_DON` (R), `CHI_NHANH` (R) | **24 lần/ngày** (2 lần/ngày/chi nhánh lúc đóng ca) + **40 - 60 lượt/ngày** (Ad-hoc real-time) | Đếm số khách check-in trên sức chứa 600 người và tổng tiền thực thu từ đầu ca đến giờ. |
+| **CN04** | Danh sách hội viên check-in trong ngày theo khung giờ | **Yêu cầu 2:** Danh sách hội viên check-in trong ngày theo khung giờ | `HOI_VIEN` (R), `LICH_SU_CHECKIN` (R), `CHI_NHANH` (R), `THIET_BI` (R) | **40 - 60 lượt/ngày** (Ad-hoc real-time) | Biểu đồ cột phân bố lượng khách theo các khung giờ (sáng, trưa, cao điểm chiều tối) tại chi nhánh. |
+| **CN14** | Thống kê gói tập & sản phẩm bán chạy nhất chi nhánh | **Yêu cầu 3:** Thống kê các gói tập/sản phẩm bán chạy nhất tại chi nhánh | `GOI_DICH_VU` (R), `SAN_PHAM` (R), `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Nằm trong nhóm Ad-hoc (40 - 60 lượt/ngày toàn chuỗi) | Bảng xếp hạng Top 5 gói và Top 10 sản phẩm theo số lượng bán; bằng số lượng thì so doanh thu thuần sau phân bổ voucher. |
+| **CN15** | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện | **Yêu cầu 4:** Báo cáo tồn kho thực phẩm bổ sung/phụ kiện | `DANH_MUC_SP` (R), `SAN_PHAM` (R), `TON_KHO` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | **12 lượt/ngày** (1 lượt/ngày/chi nhánh lúc đầu ca sáng) + Ad-hoc (nằm trong 40 - 60 lượt/ngày) | Báo cáo chi tiết số lượng tồn theo danh mục sản phẩm để quản lý tại chi nhánh phụ trách chủ động kế hoạch nhập kho. |
+| **CN17** | Nhập kho và điều chỉnh tồn kho chi nhánh | *(Chức năng nghiệp vụ bổ trợ cho Quản lý kho hàng)* | `SAN_PHAM` (R), `TON_KHO` (R/W), `PHIEU_KHO` (W), `CHI_TIET_PHIEU_KHO` (W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | **12 phiếu/ngày** (1 phiếu/ngày/chi nhánh) | Tiếp nhận lô hàng mới từ nhà cung cấp hoặc điều chỉnh số lượng sau các đợt kiểm kê định kỳ tại chi nhánh. |
+| **CN08** | Quản lý xem hiệu suất làm việc của PT | **Yêu cầu 6:** Hiệu suất làm việc của HLV (Số buổi dạy, điểm đánh giá từ hội viên) | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Nằm trong nhóm Ad-hoc (40 - 60 lượt/ngày toàn chuỗi) | Đánh giá tổng số buổi dạy hoàn thành và điểm số hài lòng trung bình (1-5 sao) của từng PT trong cơ sở. Hiển thị riêng điểm trung bình tháng và KPI 90 ngày theo NgayTap; không có đánh giá trả NULL. |
+| **CN05** | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | **Yêu cầu 7:** Thống kê hội viên sắp hết hạn gói tập hoặc lâu ngày chưa quay lại | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (R), `CHI_NHANH` (R) | Chạy trong Báo cáo chuỗi (1 lần/ngày lúc 01:00) + Ad-hoc (nằm trong 40 - 60 lượt/ngày) | Thống kê danh sách hội viên không đi tập từ 30 ngày trở lên và hội viên còn gói hiệu lực tại chi nhánh để phục vụ chăm sóc khách hàng. |
+| **CN18** | Danh sách nhân sự chi nhánh và lịch sử điều chuyển | *(Chức năng mở rộng Quản lý nhân sự Chi nhánh)* | `KY_THUAT_VIEN` (R), `KTV_CHUYEN_MON` (R/W), `CHUYEN_MON` (R), `HUAN_LUYEN_VIEN` (R), `HLV_CHUYEN_MON` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Khi có biến động nhân sự | Quản lý danh sách HLV, kỹ thuật viên, lễ tân đang biên chế tại chi nhánh, lịch sử điều chuyển công tác; theo dõi và cập nhật chuyên môn, chứng chỉ hành nghề của đội ngũ HLV và Kĩ Thuật Viên. |
+| **CN19** | Danh sách thiết bị phòng tập và tình trạng bảo trì | *(Chức năng mở rộng Quản lý Cơ sở vật chất)* | `CHI_NHANH` (R), `THIET_BI` (R/W) | Định kỳ hàng tháng | Theo dõi danh mục máy tập và thiết bị cổng kiểm soát ra vào tại chi nhánh phụ trách; cập nhật trạng thái hư hỏng và lịch bảo dưỡng kỹ thuật. |
 
 
 ##### 2.5.2.2. Cấp Công ty / Ban Giám đốc (Ban Giám đốc)
 | Mã | Tên chức năng / Báo cáo phân tích toàn chuỗi | Nguồn yêu cầu Đề bài PDF | Bảng dữ liệu tác động | Tần suất ước tính | Mô tả nghiệp vụ báo cáo |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| **KB08** | Báo cáo so sánh doanh thu 12 chi nhánh & gói bán chạy 6 tháng | **Yêu cầu 1 & 2:** Doanh thu toàn hệ thống, so sánh giữa các chi nhánh & Gói dịch vụ doanh thu cao nhất 6 tháng | `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `GOI_DICH_VU` (R), `CHI_NHANH` (R), `SAN_PHAM` (R) | 5 - 10 lượt đầu tháng + 1 lượt/ngày (lúc 01:00) | Ban Giám đốc xuất báo cáo so sánh tổng doanh thu giữa 12 chi nhánh và xếp hạng gói theo doanh thu thuần cao nhất toàn hệ thống trong 6 tháng gần nhất; phân biệt với bảng bán chạy theo số lượng. |
+| **KB08** | Báo cáo so sánh doanh thu 12 chi nhánh & gói bán chạy 6 tháng | **Yêu cầu 1 & 2:** Doanh thu toàn hệ thống, so sánh giữa các chi nhánh & Gói dịch vụ doanh thu cao nhất 6 tháng | `GOI_DICH_VU` (R), `SAN_PHAM` (R), `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `CHI_NHANH` (R) | 5 - 10 lượt đầu tháng + 1 lượt/ngày (lúc 01:00) | Ban Giám đốc xuất báo cáo so sánh tổng doanh thu giữa 12 chi nhánh và xếp hạng gói theo doanh thu thuần cao nhất toàn hệ thống trong 6 tháng gần nhất; phân biệt với bảng bán chạy theo số lượng. |
 | **CN16** | Thống kê tỷ lệ phân bổ hạng hội viên toàn chuỗi | **Yêu cầu 3:** Tỷ lệ phân bổ hạng hội viên (Silver / Gold / Platinum) | `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R) | Chạy trong Báo cáo chuỗi (1 lần/ngày lúc 01:00) + Báo cáo tháng (5 - 10 lượt nặng đầu tháng) | Biểu đồ tròn tỷ lệ phần trăm hội viên hạng Silver, Gold, Platinum trên tổng số 36.000 khách hàng toàn hệ thống. |
-| **KB04** | Điều chuyển PT giữa chi nhánh & Tính hoa hồng theo mốc thời gian | **Yêu cầu 4:** Quản lý nhân sự toàn hệ thống (điều chuyển, cập nhật lương, tính hoa hồng) *(Bài toán 5)* | `LICH_SU_DIEU_CHUYEN` (R/W), `HUAN_LUYEN_VIEN` (R), `CHI_TIET_BUOI_TAP` (R), `CHINH_SACH_HOA_HONG` (R/W), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_HEN_PT` (R), `HOA_HONG_BUOI_TAP` (R) | **4 - 8 lượt điều chuyển/tháng** + Chốt hoa hồng **ngày 01 hàng tháng** (nằm trong 5 - 10 báo cáo nặng đầu tháng) | Ban Giám đốc phê duyệt quyết định điều chuyển PT/nhân sự giữa các chi nhánh. Định kỳ ngày 01 hàng tháng tổng hợp các khoản hoa hồng đã ghi khi hoàn thành buổi tập; không tính lại theo giá/chính sách hiện tại. |
-| **CN21** | Job xét hạng Loyalty hằng đêm | **Vấn đề 4 của đề bài:** Chi phí tính toán lại hạng hội viên bị quá tải | `CHI_TIEU_THANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `HANG_HOI_VIEN` (R), `LICH_SU_THAY_DOI_HANG` (W) | **1 lần/đêm** (00:00), xử lý tối đa ~36.000 tài khoản | Tác vụ hệ thống chạy theo lô: cộng chi tiêu theo tháng của 12 tháng dương lịch gần nhất của từng hội viên (tháng cũ nhất tự ra khỏi cửa sổ khi sang tháng mới), đối chiếu ngưỡng hạng, cập nhật hạng hiện tại và ghi lịch sử khi hạng thay đổi. Chạy vào lúc 00:00. |
+| **KB04** | Điều chuyển PT, duy trì chính sách & Tổng hợp hoa hồng đã ghi | **Yêu cầu 4:** Quản lý nhân sự toàn hệ thống (điều chuyển, cập nhật lương, tính hoa hồng) *(Bài toán 5)* | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `CHI_NHANH` (R), `NHAN_SU` (R/W), `LICH_SU_DIEU_CHUYEN` (R/W), `CHINH_SACH_HOA_HONG` (R/W), `HOA_HONG_BUOI_TAP` (R) | **4 - 8 lượt điều chuyển/tháng** + Chốt hoa hồng **ngày 01 hàng tháng** (nằm trong 5 - 10 báo cáo nặng đầu tháng) | Ban Giám đốc phê duyệt quyết định điều chuyển PT/nhân sự giữa các chi nhánh. Định kỳ ngày 01 hàng tháng tổng hợp các khoản hoa hồng đã ghi khi hoàn thành buổi tập; không tính lại theo giá/chính sách hiện tại. |
+| **CN21** | Job xét hạng Loyalty hằng đêm | **Vấn đề 4 của đề bài:** Chi phí tính toán lại hạng hội viên bị quá tải | `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `LICH_SU_THAY_DOI_HANG` (W), `CHI_TIEU_THANG_HOI_VIEN` (R) | **1 lần/đêm** (00:00), xử lý tối đa ~36.000 tài khoản | Tác vụ hệ thống chạy theo lô: cộng chi tiêu theo tháng của 12 tháng dương lịch gần nhất của từng hội viên (tháng cũ nhất tự ra khỏi cửa sổ khi sang tháng mới), đối chiếu ngưỡng hạng, cập nhật hạng hiện tại và ghi lịch sử khi hạng thay đổi. Chạy vào lúc 00:00. |
 ---
 
 ## 3. Thiết kế mức Logic
@@ -1768,63 +1770,141 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 ### 3.6. Ma trận truy vấn x Bảng dữ liệu (CRUD / Access Matrix)
 
-**A. Ma trận tổng quan các bảng đang theo dõi**
+- **Ký hiệu:** `C` = tạo bản ghi; `R` = đọc/tra cứu/tổng hợp; `U` = cập nhật; `D` = xóa bản ghi. `R/C/U` là các thao tác có thể phát sinh trong toàn phạm vi chức năng, không có nghĩa mọi yêu cầu đều thực hiện cả ba. Mã KB1–KB8 tương ứng KB01–KB08 ở mục 2.5.
+- **Ô trống và phạm vi:** ô trống không ghi nhận truy cập trực tiếp của chức năng tới bảng trong phân hệ đó; phải đọc tiếp các phân hệ còn lại. Ma trận tính cả đọc dữ liệu kiểm tra nghiệp vụ và tác động ghi trong cùng giao dịch; không tự thêm thao tác đọc ứng dụng chỉ vì có FK hoặc chỉ vì tài khoản người dùng đã được xác thực ở bước trước.
 
-| Mã KB / Chức năng | Tên tác vụ nghiệp vụ | Tần suất thực thi | Thời gian mục tiêu | `HOI_VIEN` | `THE_HOI_VIEN` | `DANG_KY_GOI` | `GOI_DICH_VU` | `LICH_SU_CHECKIN` | `THIET_BI` | `LICH_HEN_PT` | `CHI_TIET_BUOI_TAP` | `CHI_SO_THE_HINH` | `DANH_GIA_PT` | `HOA_DON` | `CHI_TIET_HOA_DON` | `TON_KHO` | `TAI_KHOAN_LOYALTY` | `LICH_SU_DIEU_CHUYEN` | `NHAN_SU` |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| KB1 | Quét QR check-in vào cổng | 18.000 lượt/ngày (1,08-5,4/s) | < 50ms |  | R | R | R | C | R |  |  |  |  |  |  |  |  |  |  |
-| KB2 | Đặt/hủy lịch PT và chống Overbooking | ~1.540 lượt đặt/ngày; ~150 lượt hủy/ngày | < 100ms | R |  | R | R |  |  | R/C/U |  |  |  |  |  |  |  | R | R |
-| KB3 | Lập HĐ, trừ Voucher, tính Loyalty | 1.100 HĐ/ngày (~0,07 HĐ/s) | < 100ms | R |  | C | R |  |  |  |  |  |  | C | C | R/U | R/U |  | R |
-| KB4 | Điều chuyển PT & tính hoa hồng | 4-8 lượt điều chuyển; chốt tháng | < 2s |  |  |  |  |  |  | R | R |  |  |  |  |  |  | C/U/R | R/U |
-| KB5 | Báo cáo tỷ lệ lấp đầy & doanh thu | 24 lần đóng ca + 40-60 ad-hoc | < 200ms |  |  |  |  | R |  |  |  |  |  | R | R |  |  |  |  |
-| KB6 | PT xem lịch dạy & xác nhận ca | 1.150 tra cứu + 1.540 xác nhận | < 100ms | R |  | R/U |  |  |  | R/U | C | R/C/U |  |  |  |  |  |  | R |
-| KB7 | HV xem lịch sử, chấm sao PT | 7.200 - 14.400 tra cứu; 620 sao | < 150ms | R |  | R |  | R |  | R | R | R | C |  |  |  | R |  | R |
-| KB8 | Báo cáo doanh thu chuỗi 6 tháng | 1 lần/ngày + 5-10 lượt đầu tháng | < 1s |  |  |  | R |  |  |  |  |  |  | R | R |  |  |  |  |
-| CN06 | Đặt / hủy lịch hẹn Spa | 180-240 lịch/ngày; 20-24 hủy | < 100ms | R |  |  | R |  |  |  |  |  |  | R |  |  |  |  | R |
-| CN11 | Bán lẻ F&B và trừ tồn kho quầy | 600-750 HĐ/ngày; 1.000 tra kho | < 100ms | R |  |  |  |  |  |  |  |  |  | C | C | R/U | R/U |  | R |
-| CN02 | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | 360-490 giao dịch/ngày | < 100ms | R |  | R/C | R |  |  |  |  |  |  | C | C |  | R/U |  | R |
-| CN12 | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | 7.200-14.400 lượt/ngày | Chưa chốt | R |  |  |  |  |  |  |  |  |  | R |  |  | R |  |  |
-| CN13 | Hội viên đổi điểm lấy voucher | ~40 lượt đổi/ngày | Chưa chốt | R |  |  |  |  |  |  |  |  |  |  |  |  | R/U |  |  |
-| CN15 | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện | 12 lượt/ngày + ad-hoc | Chưa chốt |  |  |  |  |  |  |  |  |  |  |  |  | R |  |  | R |
-| CN17 | Nhập kho và điều chỉnh tồn kho chi nhánh | 12 phiếu/ngày | Chưa chốt |  |  |  |  |  |  |  |  |  |  |  |  | R/U |  |  | R |
-| CN21 | Job xét hạng Loyalty hằng đêm | 1 lần/đêm (00:00), tối đa ~36.000 tài khoản | Chưa chốt thời gian hoàn tất batch |  |  |  |  |  |  |  |  |  |  |  |  |  | R/U |  |  |
+**A. Danh mục tác vụ, tần suất và mục tiêu phản hồi**
 
+| Mã KB / Chức năng | Tên tác vụ nghiệp vụ | Tần suất dự kiến (toàn chuỗi) | Thời gian mục tiêu |
+| :--- | :--- | :--- | :--- |
+| KB1 | Check-in bằng mã QR tại cổng kiểm soát | 18.000 lượt/ngày; cao điểm ~1,08 lượt/s, đỉnh dồn 3–5,4 lượt/s | < 50 ms |
+| KB2 | Đặt/hủy lịch PT, tra cứu chuyên môn và chống trùng ca | ~1.540 lượt đặt/ngày; ~150 lượt hủy/ngày | < 100 ms |
+| KB3 | Thanh toán hóa đơn và cập nhật Loyalty theo các nhánh bán hàng | 960–1.240 HĐ/ngày (giá trị tính toán 1.100); cao điểm ~0,07 HĐ/s | < 100 ms |
+| KB4 | Điều chuyển PT, duy trì chính sách và tổng hợp hoa hồng đã ghi | 4–8 lượt điều chuyển/tháng; tổng hợp hoa hồng ngày 01 hằng tháng | Điều chuyển < 2 s; tổng hợp hoa hồng < 5 s |
+| KB5 | Doanh thu hôm nay và tỷ lệ lấp đầy ước tính | 24 lượt đóng ca/ngày; dùng chung nhóm 40–60 lượt ad-hoc/ngày | < 200 ms |
+| KB6 | Xem lịch, hoàn thành buổi, cập nhật tiến độ/InBody và ghi hoa hồng | ~1.150 lượt xem lịch, ~1.540 xác nhận, ~617 lượt đo/nhập InBody mỗi ngày | < 100 ms |
+| KB7 | Tra cứu lịch sử tập, số buổi và gửi/xem đánh giá PT | 7.200–14.400 lượt tra cứu/ngày; ~620 lượt đánh giá/ngày | < 150 ms |
+| KB8 | Báo cáo so sánh doanh thu 12 chi nhánh & gói bán chạy 6 tháng | 1 lượt/ngày sau tổng hợp 01:00; 5–10 báo cáo nặng đầu tháng | < 1 s |
+| CN01 | Đăng ký hội viên mới và cấp thẻ, mã QR | ~50 hội viên mới/ngày; ~50 thẻ/QR được cấp/ngày | Chưa chốt |
+| CN02 | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | 360–490 giao dịch/ngày, gồm các nhóm gói và vé Spa theo mục 2.5 | < 100 ms |
+| CN03 | Hội viên gia hạn gói trực tuyến | ~40 giao dịch/ngày | Chưa chốt |
+| CN04 | Danh sách hội viên check-in trong ngày theo khung giờ | Trong nhóm 40–60 lượt ad-hoc/ngày toàn chuỗi | Chưa chốt |
+| CN05 | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | Trong báo cáo chuỗi 01:00 và nhóm ad-hoc | Chưa chốt |
+| CN06 | Đặt và hủy lịch hẹn Spa | 180–240 lịch/ngày; ~20–24 lượt hủy/ngày | < 100 ms |
+| CN07 | Lễ tân tra cứu nhanh tình trạng gói tại quầy | ~300 lượt/ngày | Chưa chốt |
+| CN08 | Quản lý xem hiệu suất làm việc của PT | Trong nhóm 40–60 lượt ad-hoc/ngày toàn chuỗi | Chưa chốt |
+| CN09 | PT xem hiệu suất cá nhân và hoa hồng tạm tính theo tháng | ~55 lượt xem/ngày | Chưa chốt |
+| CN10 | PT xem danh sách học viên đang phụ trách và số buổi còn lại | ~770 lượt/ngày | Chưa chốt |
+| CN11 | Lập hóa đơn bán lẻ sản phẩm và tra cứu tồn kho | 600–750 HĐ/ngày; ~1.000 lượt tra kho/ngày | < 100 ms |
+| CN12 | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | 7.200–14.400 lượt/ngày theo giả định mục 2.5 | Chưa chốt |
+| CN13 | Hội viên đổi điểm lấy voucher ưu đãi | ~40 lượt đổi/ngày | Chưa chốt |
+| CN14 | Thống kê gói tập & sản phẩm bán chạy nhất chi nhánh | Trong nhóm 40–60 lượt ad-hoc/ngày toàn chuỗi | Chưa chốt |
+| CN15 | Báo cáo tồn kho thực phẩm bổ sung và phụ kiện | 12 lượt/ngày và nhóm ad-hoc | Chưa chốt |
+| CN16 | Thống kê tỷ lệ phân bổ hạng hội viên toàn chuỗi | Trong báo cáo chuỗi 01:00 và báo cáo đầu tháng | Chưa chốt |
+| CN17 | Nhập kho và điều chỉnh tồn kho chi nhánh | ~12 phiếu/ngày | Chưa chốt |
+| CN18 | Danh sách nhân sự chi nhánh và lịch sử điều chuyển | Khi có biến động nhân sự/chuyên môn; chưa có số lượt riêng | Chưa chốt |
+| CN19 | Danh sách thiết bị phòng tập và tình trạng bảo trì | Định kỳ hằng tháng; chưa có số lượt riêng | Chưa chốt |
+| CN20 | Hội viên thiết lập và theo dõi mục tiêu tập luyện | Tra cứu dùng giả định mở ứng dụng; chưa tách số lượt tạo/cập nhật | Chưa chốt |
+| CN21 | Job xét hạng Loyalty hằng đêm | 1 lần/đêm, 00:00 UTC+7; tối đa ~36.000 tài khoản | Chưa chốt thời gian hoàn tất batch |
 
-**B. Chi tiết các bảng Loyalty trong những dòng liên quan**
+**B. Hội viên, Gói tập, Check-in & Spa**
 
-| Mã KB / Chức năng | `TAI_KHOAN_LOYALTY` | `LICH_SU_TICH_DIEM` | `CHI_TIEU_THANG_HOI_VIEN` | `HANG_HOI_VIEN` | `LICH_SU_THAY_DOI_HANG` | `DOI_VOUCHER` | `UU_DAI_VOUCHER` |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| KB3 | R/U | C | R/C/U |  |  | R | R |
-| KB7 | R |  |  |  |  |  |  |
-| CN11 | R/U | C | R/C/U |  |  | R | R |
-| CN02 | R/U | C | R/C/U |  |  | R | R |
-| CN12 | R | R | R | R | R |  |  |
-| CN13 | R/U | C |  |  |  | C | R |
-| CN21 | R/U |  | R | R | C |  |  |
-
-
-**C. Chi tiết đặt/hủy lịch Spa (CN06)**
-
-| Mã chức năng | `LICH_HEN_SPA` | `KY_THUAT_VIEN` | `KTV_CHUYEN_MON` | `CHUYEN_MON` | `CA_DAY` | `LICH_SU_DIEU_CHUYEN` | `HOA_DON` | `CHI_TIET_HOA_DON` | `GOI_DICH_VU` |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| CN06 | R/C/U | R | R | R | R | R | R | R | R |
-
-**D. Chi tiết ghi và tổng hợp hoa hồng PT**
-
-| Mã KB / Chức năng | `LICH_HEN_PT` | `CHI_TIET_BUOI_TAP` | `DANG_KY_GOI` | `HOA_HONG_BUOI_TAP` | `GOI_DICH_VU` | `CHI_TIET_HOA_DON` | `LICH_SU_DIEU_CHUYEN` | `CHINH_SACH_HOA_HONG` |
+| Mã KB / Chức năng | `HOI_VIEN` | `THE_HOI_VIEN` | `GOI_DICH_VU` | `DANG_KY_GOI` | `LICH_SU_CHECKIN` | `KY_THUAT_VIEN` | `KTV_CHUYEN_MON` | `LICH_HEN_SPA` |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| KB6 | R/U | C | R/U | C | R | R | R | R |
-| CN09 | R | R |  | R |  |  |  |  |
-| KB4 | R | R |  | R |  |  | R/C/U | R/C/U |
+| KB1 |  | R | R | R | C |  |  |  |
+| KB2 | R |  | R | R |  |  |  |  |
+| KB3 | R | R | R | R/C |  |  |  |  |
+| KB5 |  |  |  |  | R |  |  |  |
+| KB6 | R |  | R | R/U |  |  |  |  |
+| KB7 | R |  | R | R | R |  |  |  |
+| KB8 |  |  | R |  |  |  |  |  |
+| CN01 | R/C | R/C |  | R |  |  |  |  |
+| CN02 | R |  | R | R/C |  |  |  |  |
+| CN03 | R | R | R | R/C |  |  |  |  |
+| CN04 | R |  |  |  | R |  |  |  |
+| CN05 | R |  | R | R | R |  |  |  |
+| CN06 | R |  | R |  |  | R | R | R/C/U |
+| CN07 | R | R | R | R |  |  |  |  |
+| CN10 | R |  |  | R |  |  |  |  |
+| CN11 | R |  |  |  |  |  |  |  |
+| CN12 | R |  |  |  |  |  |  |  |
+| CN13 | R |  |  |  |  |  |  |  |
+| CN14 |  |  | R |  |  |  |  |  |
+| CN18 |  |  |  |  |  | R | R/C/U |  |
+| CN20 | R |  |  |  |  |  |  |  |
 
-**E. Bảng tổng hợp phụ trợ vật lý**
+**C. Huấn luyện viên, Lịch tập & InBody**
 
-| Tác vụ / Nhánh | `HOA_DON` | `LICH_SU_CHECKIN` | `TONG_HOP_DOANH_THU_NGAY` | `TONG_HOP_CHECKIN_GIO` |
-| :--- | :--- | :--- | :--- | :--- |
-| Tổng hợp ngày hôm trước, 01:00 UTC+7 | R | R | C/U/D theo kỳ | C/U/D theo kỳ |
-| KB8: doanh thu lịch sử đã tổng hợp | R cho chi tiết/xếp hạng nếu cần |  | R |  |
-| KB5/CN04: thống kê lưu lượng lịch sử |  | R cho phần chưa tổng hợp nếu cần |  | R |
-| KB5: doanh thu hôm nay và lấp đầy hiện tại | R | R |  |  |
+| Mã KB / Chức năng | `CHUYEN_MON` | `HUAN_LUYEN_VIEN` | `HLV_CHUYEN_MON` | `CA_DAY` | `LICH_HEN_PT` | `CHI_TIET_BUOI_TAP` | `CHI_SO_THE_HINH` | `DANH_GIA_PT` | `MUC_TIEU_TAP_LUYEN` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KB2 | R | R | R | R | R/C/U |  |  |  |  |
+| KB4 |  | R |  |  | R | R |  |  |  |
+| KB6 |  | R |  | R | R/U | R/C/U | R/C/U |  |  |
+| KB7 |  | R |  |  | R | R | R | R/C |  |
+| CN06 | R |  |  | R |  |  |  |  |  |
+| CN08 |  | R |  |  | R | R |  | R |  |
+| CN09 |  | R |  |  | R | R |  | R |  |
+| CN10 |  | R |  |  | R | R |  |  |  |
+| CN18 | R | R | R/C/U |  |  |  |  |  |  |
+| CN20 |  |  |  |  |  |  | R |  | R/C/U |
+
+**D. Hóa đơn, Bán lẻ, Kho & Loyalty**
+
+| Mã KB / Chức năng | `DANH_MUC_SP` | `SAN_PHAM` | `TON_KHO` | `PHIEU_KHO` | `CHI_TIET_PHIEU_KHO` | `HANG_HOI_VIEN` | `TAI_KHOAN_LOYALTY` | `UU_DAI_VOUCHER` | `DOI_VOUCHER` | `HOA_DON` | `CHI_TIET_HOA_DON` | `LICH_SU_TICH_DIEM` | `LICH_SU_THAY_DOI_HANG` | `CHI_TIEU_THANG_HOI_VIEN` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KB3 | R | R | R/U |  |  |  | R/U | R | R | C | C | C |  | R/C/U |
+| KB5 |  |  |  |  |  |  |  |  |  | R |  |  |  |  |
+| KB6 |  |  |  |  |  |  |  |  |  |  | R |  |  |  |
+| KB8 |  | R |  |  |  |  |  |  |  | R | R |  |  |  |
+| CN01 |  |  |  |  |  | R | C |  |  |  |  |  |  |  |
+| CN02 |  |  |  |  |  |  | R/U | R | R | C | C | C |  | R/C/U |
+| CN03 |  |  |  |  |  |  | R/U |  |  | C | C | C |  | R/C/U |
+| CN06 |  |  |  |  |  |  |  |  |  | R | R |  |  |  |
+| CN11 | R | R | R/U |  |  |  | R/U | R | R | C | C | C |  | R/C/U |
+| CN12 |  |  |  |  |  | R | R |  |  | R |  | R | R | R |
+| CN13 |  |  |  |  |  |  | R/U | R | C |  |  | C |  |  |
+| CN14 |  | R |  |  |  |  |  |  |  | R | R |  |  |  |
+| CN15 | R | R | R |  |  |  |  |  |  |  |  |  |  |  |
+| CN16 |  |  |  |  |  | R | R |  |  |  |  |  |  |  |
+| CN17 |  | R | R/U | C | C |  |  |  |  |  |  |  |  |  |
+| CN21 |  |  |  |  |  | R | R/U |  |  |  |  |  | C | R |
+
+**E. Cơ cấu chi nhánh & Nhân sự**
+
+| Mã KB / Chức năng | `CHUC_VU` | `CHI_NHANH` | `DICH_VU_CHI_NHANH` | `THIET_BI` | `NHAN_SU` | `LICH_SU_DIEU_CHUYEN` | `CHINH_SACH_HOA_HONG` | `HOA_HONG_BUOI_TAP` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KB1 |  |  |  | R |  |  |  |  |
+| KB2 |  | R |  |  | R | R |  |  |
+| KB3 | R | R |  |  | R | R |  |  |
+| KB4 |  | R |  |  | R/U | R/C/U | R/C/U | R |
+| KB5 |  | R |  |  |  |  |  |  |
+| KB6 |  |  |  |  | R | R | R | C |
+| KB7 |  |  |  |  | R |  |  |  |
+| KB8 |  | R |  |  |  |  |  |  |
+| CN01 | R | R |  |  | R |  |  |  |
+| CN02 | R | R |  |  | R | R |  |  |
+| CN03 |  | R |  |  |  |  |  |  |
+| CN04 |  | R |  | R |  |  |  |  |
+| CN05 |  | R |  |  |  |  |  |  |
+| CN06 |  | R |  |  | R | R |  |  |
+| CN08 |  | R |  |  | R |  |  |  |
+| CN09 |  | R |  |  |  |  |  | R |
+| CN11 | R | R |  |  | R | R |  |  |
+| CN14 |  | R |  |  | R |  |  |  |
+| CN15 |  | R |  |  | R |  |  |  |
+| CN17 | R | R |  |  | R | R |  |  |
+| CN18 | R | R |  |  | R | R |  |  |
+| CN19 |  | R |  | R/U |  |  |  |  |
+
+**F. Bảng tổng hợp phụ trợ vật lý và đường đọc theo thời điểm**
+
+| Tác vụ / Nhánh | `HOA_DON` | `LICH_SU_CHECKIN` | `CHI_NHANH` | `TONG_HOP_DOANH_THU_NGAY` | `TONG_HOP_CHECKIN_GIO` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Tổng hợp ngày hôm trước, 01:00 UTC+7 | R | R | R | C/U/D theo kỳ | C/U/D theo kỳ |
+| KB8: tổng doanh thu lịch sử đã tổng hợp; xếp hạng gói vẫn đọc chi tiết | R cho phần chi tiết/xếp hạng |  | R | R |  |
+| CN04: biểu đồ tổng số lượt theo giờ của kỳ đã tổng hợp |  | R cho phần chưa tổng hợp nếu có | R |  | R |
+| CN04: danh sách từng hội viên trong ngày/khung giờ |  | R | R |  |  |
+| KB5: doanh thu hôm nay và lấp đầy hiện tại | R | R | R |  |  |
 
 ---
 
