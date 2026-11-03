@@ -1115,15 +1115,15 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
   &\qquad\vee\ (gdv.\text{LoaiGoi}=\text{'GoiPT'}\ \wedge\ dk.\text{MaCN}=ci.\text{MaCN}\ \wedge\ dk.\text{SoBuoiConLai}>0)\big).
   \end{aligned}$$
 
-- **Bảng tầm ảnh hưởng:** Xét riêng điều kiện cho phép thêm log. Dấu $-$ ở các bảng nguồn nghĩa là thay đổi nguồn không kiểm tra ngược quyền vào cổng của log cũ; các ràng buộc FK khi xóa dữ liệu cha được kiểm tra riêng.
+- **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `LICH_SU_CHECKIN` | $+$ | $-$ | Không cho sửa qua luồng tác nghiệp thông thường |
-| `THE_HOI_VIEN` | $-$ | $-$ | $-$; đọc `MaQR`, `MaHV`, `TrangThai` khi xác thực lượt mới |
-| `DANG_KY_GOI` | $-$ | $-$ | $-$; đọc `MaHV`, `MaGoi`, `MaCN`, `NgayBatDau`, `NgayHetHan`, `SoBuoiConLai`, `TrangThai` khi xác thực lượt mới |
-| `GOI_DICH_VU` | $-$ | $-$ | $-$; đọc `MaGoi`, `LoaiGoi` khi xác thực lượt mới |
-| `THIET_BI` | $-$ | $-$ | $-$; đọc `MaThietBi`, `MaCN`, `Loai` khi xác thực lượt mới |
+| `LICH_SU_CHECKIN` | $+$ | $-$ | $-$ |
+| `THE_HOI_VIEN` | $-$ | $-$ | $+$ (`MaQR`, `TrangThai`) |
+| `DANG_KY_GOI` | $-$ | $-$ | $+$ (`MaHV`, `MaGoi`, `MaCN`, `NgayBatDau`, `NgayHetHan`, `SoBuoiConLai`, `TrangThai`) |
+| `GOI_DICH_VU` | $-$ | $-$ | $+$ (`LoaiGoi`) |
+| `THIET_BI` | $-$ | $-$ | $+$ (`MaCN`, `Loai`) |
 
 - **Hướng xử lý mức vật lý (SQL Server):** Dự kiến thực hiện trong `sp_KiemTraCheckIn`: tra đúng QR được gửi, lấy chi nhánh từ thiết bị đã xác thực, kiểm tra các nhánh loại gói và ghi log trong cùng transaction với cơ chế cô lập/khóa phù hợp. Không trừ buổi PT khi check-in và không áp điều kiện ngày hết hạn cho PT. Mục tiêu < 50 ms cần được kiểm chứng ở giai đoạn 2; đây chưa phải thủ tục đã cài đặt.
 
@@ -1209,7 +1209,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
   Công thức (a) kiểm tra liên kết; thứ tự thanh toán trước đặt lịch được kiểm tra tại giao dịch tạo lịch bằng hóa đơn đã có trong $S^{-}$. Quy tắc một hóa đơn vé riêng, không trộn hàng hóa/gói khác, vẫn áp dụng theo BR-SPA01 và BR-BILL04.
 
-- **Bảng tầm ảnh hưởng:** Dấu $+$ yêu cầu kiểm tra khi thao tác có thể làm mất điều kiện (a) hoặc (b); các ràng buộc khóa/FK áp dụng riêng.
+- **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
@@ -1299,13 +1299,13 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
   &\wedge\ dk.\text{NgayBatDau}\le lh.\text{NgayTap}\ \wedge\ dk.\text{SoBuoiConLai}>N^{-}(dk,lh).
   \end{aligned}$$
 
-- **Bảng tầm ảnh hưởng:** Xét điều kiện chấp nhận lịch mới/sửa; dấu $-$ ở bảng nguồn không bỏ qua ràng buộc FK hay việc bảo vệ các lịch tương lai khi đổi dữ liệu nguồn. Không áp điều kiện còn buổi vào lịch đã hoàn thành trong quá khứ.
+- **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `LICH_HEN_PT` | $+$ | $-$ | $+$ (`MaDK`, `MaHV`, `MaCN`, `NgayTap`, `TrangThai`) đối với nhánh đặt/sửa lịch `DaDat` |
-| `DANG_KY_GOI` | $-$ | $-$ | $-$; đọc `MaGoi`, `MaHV`, `MaCN`, `NgayBatDau`, `TrangThai`, `SoBuoiConLai` khi nhận yêu cầu |
-| `GOI_DICH_VU` | $-$ | $-$ | $-$; đọc `LoaiGoi` khi nhận yêu cầu |
+| `LICH_HEN_PT` | $+$ | $-$ | $+$ (`MaDK`, `MaHV`, `MaCN`, `NgayTap`, `TrangThai`) |
+| `DANG_KY_GOI` | $-$ | $-$ | $+$ (`MaGoi`, `MaHV`, `MaCN`, `NgayBatDau`, `TrangThai`, `SoBuoiConLai`) |
+| `GOI_DICH_VU` | $-$ | $-$ | $+$ (`LoaiGoi`) |
 
 - **Hướng xử lý mức vật lý (SQL Server):** `sp_DatLichHenPT` khóa dòng đăng ký (`UPDLOCK, HOLDLOCK`), kiểm tra đúng chủ/chi nhánh/loại gói và đếm lịch giữ chỗ trong cùng transaction với ghi lịch. Các đường đặt/sửa/hoàn thành phải phối hợp khóa trên cùng đăng ký để tránh tranh chấp. Hủy lịch có điều kiện riêng tại RB-REL-15, không yêu cầu còn buổi để cho phép hủy. Chưa triển khai/kiểm thử SQL.
 
@@ -1441,12 +1441,12 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
   $$\forall sp:\ Q_q(sp)>0\Rightarrow\exists tk\in\text{TON\_KHO}(S^{-}):\ tk.MaCN=cn_q\ \wedge\ tk.MaSP=sp\ \wedge\ Q_q(sp)\le tk.SoLuongTon.$$
 
   Sau khi ghi thành công, tồn của từng sản phẩm bằng tồn trước trừ Q; mọi tồn sau giao dịch không âm. Ví dụ tồn 10, hai dòng bán 6 và 6 bị từ chối; bán 6 thì còn 4 và giao dịch hợp lệ.
-- **Bảng tầm ảnh hưởng:** Xét nhận yêu cầu mới; FK và bất biến tồn không âm kiểm tra riêng.
+- **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `HOA_DON` / `CHI_TIET_HOA_DON` | $+$ khi lập giao dịch | Không xóa qua luồng tác nghiệp | Hóa đơn đã lập không sửa |
-| `TON_KHO` | $-$ | Kiểm tra FK/luồng kho riêng | $+$ khi trừ tồn theo lượng đã gom; CHECK tồn không âm |
+| `HOA_DON` / `CHI_TIET_HOA_DON` | $+$ | $-$ | $+$ (`MaHD`, `MaSP`, `SoLuong`) |
+| `TON_KHO` | $-$ | $-$ | $+$ (`MaCN`, `MaSP`, `SoLuongTon`) |
 
 - **Hướng xử lý vật lý:** `sp_LapHoaDonBanLe` gom lượng trước, khóa các dòng tồn theo thứ tự mã sản phẩm nhất quán, kiểm tra và trừ đúng một lần trong transaction ghi hóa đơn/chi tiết/điểm/chi tiêu. Thiếu tồn hoặc lỗi thì rollback toàn bộ; không dùng SELECT không khóa để kết luận còn hàng. Chỉ định một nơi trừ tồn, không vừa thủ tục vừa trigger cùng trừ. Chưa triển khai SQL.
 
@@ -1461,13 +1461,13 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
   $$\exists tk\in\text{TAI\_KHOAN\_LOYALTY}(S^{-}),\ ud\in\text{UU\_DAI\_VOUCHER}(S^{-}):\ tk.MaHV=q.MaHV\ \wedge\ ud.MaUuDai=q.MaUuDai\ \wedge\ ud.TrangThai=\text{'KhaDung'}\ \wedge\ ud.DiemCanDoi>0\ \wedge\ tk.DiemHienTai\ge ud.DiemCanDoi.$$
 
   Các điều kiện liên kết bắt buộc đồng thời bằng phép và. Khi thành công, điểm sau bằng điểm trước trừ DiemCanDoi; tạo voucher của đúng tk/ud và một dòng lịch sử TruDiem. Ví dụ 1.000 điểm đổi mất 800 thì số dư 200 là hợp lệ.
-- **Bảng tầm ảnh hưởng:** Xét giao dịch mới, không tái xét lịch sử theo số dư/giá đổi hiện tại.
+- **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `DOI_VOUCHER` | $+$ qua thủ tục đổi | Không xóa qua luồng tác nghiệp | Không đổi chủ/ưu đãi của voucher đã cấp |
-| `TAI_KHOAN_LOYALTY` | $-$ | Kiểm tra FK | $+$ cập nhật DiemHienTai trong transaction |
-| `UU_DAI_VOUCHER` | $-$ | Kiểm tra FK | Đọc DiemCanDoi/TrangThai khi đổi; không tính lại lượt đổi cũ |
+| `DOI_VOUCHER` | $+$ | $-$ | $+$ (`MaTK`, `MaUuDai`) |
+| `TAI_KHOAN_LOYALTY` | $-$ | $-$ | $+$ (`DiemHienTai`) |
+| `UU_DAI_VOUCHER` | $-$ | $-$ | $+$ (`DiemCanDoi`, `TrangThai`) |
 
 - **Hướng xử lý vật lý:** `sp_DoiVoucherLoyalty` lấy MaHV từ phiên xác thực, khóa tài khoản và dữ liệu ưu đãi đang dùng, kiểm tra, tạo voucher, ghi lịch sử và trừ điểm trong một transaction. Lỗi thì rollback toàn bộ. SoDiem của dòng trừ lưu đúng chi phí tại lần đổi, không suy lại bằng chính sách hiện tại.
 
@@ -1487,9 +1487,9 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `HOA_DON` | $+$ nếu dùng voucher | Không xóa qua luồng tác nghiệp | Không sửa hóa đơn đã lập |
-| `DOI_VOUCHER` | $-$ | Bảo vệ FK | Bảo vệ MaTK, NgayDoi, HanSuDung của voucher đã cấp/dùng |
-| `TAI_KHOAN_LOYALTY` | $-$ | Bảo vệ FK | Không đổi MaHV của tài khoản đã liên kết lịch sử |
+| `HOA_DON` | $+$ | $-$ | $+$ (`MaVoucher`, `MaHV`, `NgayLap`, `TongTien`) |
+| `DOI_VOUCHER` | $-$ | $-$ | $+$ (`MaTK`, `TrangThai`, `HanSuDung`) |
+| `TAI_KHOAN_LOYALTY` | $-$ | $-$ | $+$ (`MaHV`) |
 
 - **Hướng xử lý vật lý:** Thủ tục lập hóa đơn kiểm tra quyền sở hữu/thời gian và ghi hóa đơn trong cùng transaction. Unique filtered index trên `HOA_DON(MaDoi) WHERE MaDoi IS NOT NULL` chống dùng lại khi đồng thời; bắt lỗi trùng và rollback. Ngày hết hạn tính từ NgayVN(NgayDoi) lúc cấp, không CAST ngày UTC trực tiếp.
 
@@ -1511,7 +1511,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | :--- | :---: | :---: | :--- |
 | `HOA_DON` | $+$ | $-$ | $+$ (`MaHV`) |
 | `CHI_TIET_HOA_DON` | $+$ | $-$ | $+$ (`MaHD`, `MaGoi`, `MaSP`, `SoLuong`) |
-| `GOI_DICH_VU` | $-$ | Kiểm tra FK | Bảo vệ LoaiGoi đã được dùng trên hóa đơn |
+| `GOI_DICH_VU` | $-$ | $-$ | $+$ (`MaGoi`, `LoaiGoi`) |
 
 - **Hướng xử lý mức vật lý (SQL Server):**
   Trigger `trg_Check_HoaDon_HoiVien` trên `CHI_TIET_HOA_DON` và `HOA_DON`; kết hợp thủ tục lập hóa đơn kiểm tra cùng loại, tối thiểu một dòng và vé Spa đúng một dòng có SoLuong = 1 trước khi commit; trigger bảo vệ các đường ghi ngoài thủ tục. Không coi điều kiện tối thiểu một dòng là CHECK trên một dòng chi tiết.
@@ -1715,18 +1715,18 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
   Điều kiện duy nhất: $\forall hh_1,hh_2,\ hh_1.\text{MaBuoiTap}=hh_2.\text{MaBuoiTap}\Rightarrow hh_1.\text{MaHoaHong}=hh_2.\text{MaHoaHong}$.
 
-- **Bảng tầm ảnh hưởng:** Các kiểm tra giá/chính sách áp dụng khi ghi lần đầu; dữ liệu nguồn đã dùng phải được bảo vệ, không sửa ngược làm thay đổi khoản hoa hồng đã ghi. FK áp dụng riêng.
+- **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `HOA_HONG_BUOI_TAP` | $+$ | Không xóa qua luồng tác nghiệp | Không sửa trực tiếp các mã liên kết/số tiền |
-| `CHI_TIET_BUOI_TAP` | $+$; tạo cùng giao dịch hoàn thành | Chặn nếu đã có hoa hồng | Bảo vệ `MaLichHen` đã dùng |
-| `LICH_HEN_PT` | $-$ | Chặn lịch đã hoàn thành có hoa hồng | $+$ (`TrangThai`); bảo vệ `MaDK`, `MaHV`, `MaHLV`, `MaCN`, `NgayTap` của lịch đã hoàn thành |
-| `DANG_KY_GOI` | $-$ | Kiểm tra FK | Bảo vệ `MaHD`, `MaGoi`, `SoBuoiTong` đã dùng; không sửa quyền lợi đăng ký cũ |
-| `CHI_TIET_HOA_DON` | $-$ | Chặn dòng thuộc hóa đơn đã lập | Chặn sửa `MaHD`, `MaGoi`, `SoLuong`, `DonGia` của hóa đơn đã lập |
-| `GOI_DICH_VU` | $-$ | Kiểm tra FK | Không dùng `GiaTien` hiện tại để tính lại; bảo vệ loại/định mức gói đã có đăng ký |
-| `LICH_SU_DIEU_CHUYEN` | $-$ | Bảo vệ giai đoạn đã dùng | Kiểm tra `MaNV`, `MaCN`, `NgayBatDau`, `NgayKetThuc` không làm sai lịch sử |
-| `CHINH_SACH_HOA_HONG` | $-$ | Bảo vệ chính sách đã dùng | Không sửa ngược chính sách đã tính hoa hồng; thay đổi cho tương lai bằng giai đoạn hiệu lực mới |
+| `HOA_HONG_BUOI_TAP` | $+$ | $-$ | $+$ (`MaBuoiTap`, `SoTienHoaHong`) |
+| `CHI_TIET_BUOI_TAP` | $+$ | $-$ | $+$ (`MaLichHen`) |
+| `LICH_HEN_PT` | $-$ | $-$ | $+$ (`TrangThai`, `MaDK`, `MaHV`, `MaHLV`, `MaCN`, `NgayTap`) |
+| `DANG_KY_GOI` | $-$ | $-$ | $+$ (`MaHD`, `MaGoi`, `SoBuoiTong`) |
+| `CHI_TIET_HOA_DON` | $-$ | $-$ | $+$ (`MaHD`, `MaGoi`, `SoLuong`, `DonGia`) |
+| `GOI_DICH_VU` | $-$ | $-$ | $+$ (`MaGoi`, `GiaTien`) |
+| `LICH_SU_DIEU_CHUYEN` | $-$ | $-$ | $+$ (`MaNV`, `MaCN`, `NgayBatDau`, `NgayKetThuc`) |
+| `CHINH_SACH_HOA_HONG` | $-$ | $-$ | $+$ (`MaCN`, `LoaiGoi`, `TyLeHoaHong`, `DonGia`, `NgayHieuLuc`, `NgayHetHieuLuc`) |
 
 - **Hướng xử lý mức vật lý (SQL Server):** Dự kiến `sp_XacNhanHoanThanhBuoiTap` gọi `sp_TinhHoaHongBuoiTap` trong cùng transaction với đổi trạng thái, ghi chi tiết và trừ buổi. Dùng khóa phối hợp và `UNIQUE(MaBuoiTap)` để chống xác nhận/ghi lặp; lỗi thì rollback toàn bộ, không bỏ qua bước ghi hoa hồng. Lấy `ct.DonGia` qua `(dk.MaHD, dk.MaGoi)`, tính k từ bộ đếm trước giao dịch và ghi `C(k)-C(k-1)` trước khi hoàn tất transaction. Tính bằng DECIMAL có đủ độ chính xác, tránh chia số nguyên/FLOAT làm mất phần lẻ trước bước làm tròn. Nếu giá nguồn không hợp lệ thì rollback, không thay bằng giá hiện tại hay 0 đồng. Cuối tháng truy vấn tổng `SoTienHoaHong` của các buổi trong tháng theo ngày tập và chi nhánh.
 - **Liên kết giá và làm tròn đã chốt:** RB-TUP-15 bảo đảm một dòng gói cho `(MaHD, MaGoi)`; thủ tục phải tìm đúng một dòng trước khi tính, không tự chọn một trong nhiều dòng. Nếu thiếu/trùng nguồn giá thì rollback. Với gói 1.000.000đ/12 buổi, ba khoản đầu là 8.333đ, 8.334đ, 8.333đ; đủ 12 buổi tổng 100.000đ. Thứ tự hoàn thành được tuần tự hóa bằng khóa dòng đăng ký; lần xác nhận lặp không tăng k hoặc ghi/trừ thêm.
@@ -2617,7 +2617,9 @@ Ghi hoa hồng thuộc giao dịch hoàn thành ở KB6; KB4 chỉ tổng hợp 
 
 # PHỤ LỤC: NHẬT KÝ SỬ DỤNG AI
 
-Phần này là khung nhật ký để từng thành viên ghi nhận việc sử dụng AI thực tế, tham khảo cách khai báo tại mục 5 của tài liệu *AI Usage Guidelines*. Các ô trong ngoặc vuông là chỗ điền, chưa phải minh chứng sử dụng AI hoặc kết quả đã được kiểm chứng.
+Phần này ghi nhận việc sử dụng AI theo từng mức thiết kế và thành viên, tham khảo cách khai báo tại mục 5 của tài liệu *AI Usage Guidelines*. Mục 1.1 và 2.1 đã bổ sung 13 nội dung được Huy lựa chọn (8 nội dung Codex và 5 nội dung Claude). Các ô trong ngoặc vuông ở những mục còn lại là chỗ điền, chưa phải minh chứng sử dụng AI hoặc kết quả đã được kiểm chứng.
+
+Các Prompt Input được ghi dưới dạng lược biên/tái dựng theo yêu cầu của Huy, không phải bản chép nguyên văn lịch sử. Output là bản tóm tắt; tên công cụ được ghi trong tiêu đề. Nội dung Claude do Huy cung cấp được giữ trong [bản lưu riêng](../quan-ly/nhat-ky-ai/Prompt_Claude_Cho_Tich_Hop.md); không tự suy đoán thời điểm/model/nền tảng còn thiếu. Những kết quả thuộc cùng chuỗi hội thoại hoặc được cả hai công cụ hỗ trợ vẫn giữ rõ nguồn, không xem là các lần sử dụng độc lập nếu chưa có căn cứ.
 
 - Nhật ký chia theo bốn mức; trong mỗi mức, từng thành viên ghi các lượt sử dụng theo thứ tự thời gian.
 - Mỗi lượt sử dụng gồm thời điểm truy cập, thông tin công cụ và bảng bốn cột bên dưới. Sao chép toàn bộ khối này khi thêm lượt mới; không gộp các lượt khác công cụ hoặc thời điểm vào cùng một dòng.
@@ -2632,12 +2634,49 @@ Ghi các lượt AI hỗ trợ phân tích yêu cầu, quy tắc nghiệp vụ, 
 
 ### 1.1. Vũ Việt Huy - 24127406
 
-- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
-- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+Các nội dung có ngày xác định được xếp theo thời gian. Các mục Claude chưa xác định ngày được đặt riêng phía sau, không suy đoán thứ tự sử dụng giữa hai công cụ.
+
+**Nội dung 1: Làm rõ chính sách gói dịch vụ và vé Spa (Codex)**
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+| Làm rõ quyền lợi đăng ký khi thay đổi định mức gói và quan hệ giữa lịch Spa với hóa đơn; mục 2.1.1.3–2.1.1.4. | Tui đang xem lại nghiệp vụ gói tập với vé Spa. Nếu thay đổi số buổi hoặc thời hạn của một gói thì các đăng ký cũ nên xử lí sao để giữ đúng quyền lợi đã mua? Còn vé Spa thì nên ràng buộc với hội viên và chi nhánh lập hóa đơn như thế nào? Giúp tui phân tích các phương án và chỉ ra những phần trong báo cáo cần đồng bộ để tui chốt. | Phân tích trường hợp đổi định mức nhưng giữ nguyên mã gói; đề xuất mã gói đã có đăng ký phải giữ nguyên thời hạn/số buổi, thay đổi thì tạo mã mới. Đề xuất lịch Spa phải thuộc đúng hội viên và đúng chi nhánh lập hóa đơn vé. | Huy xác nhận hai chính sách trước khi áp dụng. Kết quả được ghi tại BR-PKG07 và BR-SPA04, làm căn cứ sửa phụ thuộc hàm, ràng buộc và từ điển dữ liệu. Giữ quyền lợi đăng ký cũ; phân biệt Trọn gói theo thời hạn với PT theo số buổi. Đây là quyết định thiết kế, chưa phải kết quả kiểm thử hệ thống. |
+
+**Nội dung 2: Rà soát nghiệp vụ toàn hệ thống và phạm vi thiết kế (Codex)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Phát hiện mâu thuẫn nghiệp vụ giữa các phân hệ, làm rõ phạm vi và quyền của từng vai trò; mục 2.1 và các phần liên quan. | Giúp tui đối chiếu các phần trong báo cáo xem còn quy tắc nào mâu thuẫn nhau hoặc mô tả chức năng mà lược đồ chưa hỗ trợ ko. Với mỗi chỗ, nói rõ đang lệch ở đâu, ảnh hưởng gì và đề xuất cách xử lí. Những phần phải chọn lại nghiệp vụ thì đưa phương án để tui xem rồi chốt trước khi sửa nhé. | Phát hiện các điểm chưa thống nhất về quyền nhập InBody, chứng chỉ HLV, hóa đơn online, doanh thu sau voucher, KPI PT, phòng chức năng/phân ca và nhân sự Ban Giám đốc. Đề xuất tách quyền PT–KTV, làm rõ doanh thu thuần và thu gọn chức năng chưa có thiết kế hỗ trợ. | Huy duyệt đề xuất rồi mới đồng bộ báo cáo. PT xử lý buổi tập/InBody, KTV xử lý Spa; Ban Giám đốc gắn trụ sở nhưng có quyền toàn chuỗi. Thu gọn mô tả quản lý thiết bị theo từng phòng và phân ca trực toàn bộ nhân viên. Đã đối chiếu tài liệu; chưa kiểm thử phân quyền hoặc tính doanh thu bằng ứng dụng. |
+
+**Nội dung 3: Đối soát ERD chính thức với báo cáo (Codex)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Kiểm tra thực thể, thuộc tính, mối kết hợp và bản số trên ERD chính thức; mục 2.2–2.4. Nội dung đối chiếu RDM có liên hệ mục 3.1. | Giúp tui đối chiếu ERD và RDM trong folder ERD_and_RDM trên Drive với báo cáo hiện tại. Kiểm tra thực thể, thuộc tính, bản số và các quan hệ xem đã khớp chưa. Chỗ nào chưa hợp lí thì chỉ rõ lí do để tui xem lại; phần chỉnh cách trình bày RDM thì làm theo file mẫu tui gửi. | Phát hiện ERD thiếu thực thể hoa hồng và ba quan hệ liên quan; quan hệ InBody còn tùy chọn; thiếu thời điểm hủy Spa; thông tin chuyên môn và khóa chi tiêu tháng chưa đầy đủ; đầu nối phiếu kho–chi nhánh bị rời. Theo xác nhận của Huy, cập nhật ERD trên Drive và render kiểm tra. RDM được đối chiếu bảng, cột, PK và FK theo báo cáo. | Lượt sửa ERD ghi nhận 37 thực thể, 65 quan hệ, không còn đầu nối rời. RDM được ghi nhận khớp 39 bảng nghiệp vụ, 224 cột, PK và 69 FK. Nguồn chính thức là bản Drive. Lần chỉnh bố cục ERD riêng ngày 02/11 đã bị yêu cầu rollback, không tính là kết quả được giữ lại. Đây là kết quả kiểm tra tài liệu/sơ đồ của lượt lịch sử, chưa phải kiểm thử CSDL. |
+
+**Nội dung 4: Chốt phạm vi Spa và GroupX (Claude)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Chốt phạm vi Spa và GroupX. | Tui đang chốt phạm vi Spa với GroupX cho đồ án. Với Spa, nếu quản lí lịch theo từng KTV thì cần những thực thể và quan hệ nào để kiểm soát trùng lịch giống bên PT? Còn GroupX có cần đặt lịch từng buổi ko hay chỉ là quyền lợi trong gói Trọn gói? Giúp tui phân tích ảnh hưởng của mỗi cách lên nghiệp vụ và ERD để tui chọn phương án phù hợp. | Đề xuất thực thể LICH_HEN_SPA quản lý theo kỹ thuật viên, KY_THUAT_VIEN là thực thể con của NHAN_SU, vé Spa lẻ có hóa đơn riêng. | Theo thông tin Huy cung cấp: Nhóm giữ ý “thực thể con của NHAN_SU” để lịch sử điều chuyển áp dụng được cho cả PT và KTV. Bản đặc tả cuối bỏ gói Spa dài hạn và coi GroupX là quyền lợi của gói Trọn gói, không bán riêng, khác với bản kế hoạch đầu. Chưa đối chiếu lịch sử Claude gốc; chưa có minh chứng kiểm thử SQL cho lượt này. |
+
+**Nội dung 5: Bỏ check-out và làm rõ báo cáo lấp đầy (Claude)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Bỏ check-out khỏi KB1 và xử lý hệ quả lên KB5 (báo cáo mục 1.1, BR-CHK04, BR-REP01). | Tui muốn cân nhắc bỏ check-out để giữ phạm vi đồ án tập trung vào thiết kế CSDL. Nếu cổng chỉ ghi giờ vào thì KB5 còn tính được tỷ lệ lấp đầy theo cách nào? Giúp tui so sánh với phương án có giờ ra, nói rõ số nào là ước lượng và cần giả định gì. Nếu bỏ check-out thì chỉ ra những cột, ràng buộc và mô tả báo cáo phải sửa theo. | Phân tích hai phương án (có hoặc không có giờ ra) và đề xuất ước lượng theo thời gian ở lại trung bình. | Theo thông tin Huy cung cấp: Nhóm chọn bỏ cột GioRa và ràng buộc “giờ ra không nhỏ hơn giờ vào”. Lấp đầy được ước lượng: 325 lượt/giờ nhân 1,5 giờ, khoảng 490 người trên sức chứa 600. File tham khảo cũ vẫn ghi “đã check-in nhưng chưa check-out” (BR-REP01) nên báo cáo mới sửa lại cho khớp. Giả định này được ghi rõ trong báo cáo. Chưa đối chiếu lịch sử Claude gốc; chưa có minh chứng kiểm thử SQL cho lượt này. |
+
+**Nội dung 6: Đối soát tài liệu nghiệp vụ (Claude)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Đối soát file tham khảo với bản đặc tả để phát hiện mâu thuẫn nghiệp vụ. | Giúp tui đối chiếu file tham khảo với bản đặc tả nghiệp vụ, tập trung vào quy tắc, các ngưỡng tính toán và danh sách thực thể. Mỗi chỗ lệch thì ghi rõ hai file đang nói gì và ảnh hưởng tới thiết kế ra sao để tui kiểm tra lại. Những thực thể hoặc quy tắc chỉ có trong file tham khảo thì liệt kê riêng, chưa tự xem là nghiệp vụ đã chốt nhé. | Danh sách sai lệch. Ví dụ: ngưỡng hạng 15 và 35 triệu so với 5 và 15 triệu; tỷ lệ điểm “100.000 VNĐ = 1 điểm” so với 1.000 VNĐ = 1 điểm; thực thể LO_HANG và FEFO không có trong đặc tả; thẻ Classic và Royal; hủy lịch trễ bị trừ buổi so với việc đặt hoặc hủy không đổi số buổi. | Đề xuất đối chiếu từng điểm với đặc tả trong bối cảnh lượt làm việc đó rồi loại bỏ quy tắc/thực thể tự thêm. Theo thông tin Huy cung cấp, báo cáo mới đã bỏ LO_HANG và FEFO, thống nhất công thức điểm, ngưỡng hạng và quy tắc không trừ buổi khi đặt/hủy (BR-PT06). Chưa có minh chứng riêng cho từng bước tự đối chiếu. Khi kiểm tra thiết kế hiện tại, ưu tiên báo cáo theo quy ước của nhóm. |
+
+**Nội dung 7: Quy tắc hoa hồng PT (Claude)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Thiết kế quy tắc hoa hồng PT (BR-STAFF04, bảng HOA_HONG_BUOI_TAP, RB-REL-14). | Phần hoa hồng PT tui đang xét mức 10% giá gói, ghi theo từng buổi hoàn thành. Giúp tui phân tích nên lấy giá lúc mua hay giá hiện tại, trước hay sau voucher để giữ đúng khoản hoa hồng của đăng ký. Ví dụ gói 1.000.000 đồng có 12 buổi thì làm tròn từng buổi sao cho tổng cuối cùng ko lệch? Cho tui ví dụ số để đối chiếu và chỉ ra thông tin cần lưu để sau này ko tính lại theo giá mới. | Đề xuất tính trên giá lúc bán trước voucher và phân bổ theo làm tròn lũy kế. | Theo thông tin Huy cung cấp: Kiểm tra bằng ví dụ số: ba khoản đầu 8.333, 8.334, 8.333 đồng, đủ 12 buổi thì tổng đúng 100.000 đồng. Điều này khác chia đều rồi làm tròn từng buổi (sẽ lệch tổng). Nhóm thêm bảng HOA_HONG_BUOI_TAP để lưu khoản đã ghi và không tính lại theo giá hiện tại. Nhóm cũng thêm RB-TUP-15 (một dòng gói cho mỗi cặp hóa đơn và mã gói) để truy được đúng đơn giá nguồn. Chưa đối chiếu lịch sử Claude gốc; chưa có minh chứng kiểm thử SQL cho lượt này. |
 
 ### 1.2. Trần Thái Vỹ - 24127264
 
@@ -2672,12 +2711,45 @@ Ghi các lượt AI hỗ trợ chuyển ERD sang lược đồ quan hệ, xác �
 
 ### 2.1. Vũ Việt Huy - 24127406
 
-- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
-- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+Các nội dung có ngày xác định được xếp theo thời gian. Các mục Claude chưa xác định ngày được đặt riêng phía sau, không suy đoán thứ tự sử dụng giữa hai công cụ.
+
+Hai nội dung đầu cùng chuỗi hội thoại review ngày 29/10/2026, được tách theo tác vụ để dễ theo dõi; không tính thành hai lần truy cập độc lập.
+
+**Nội dung 1: Kiểm tra phụ thuộc hàm và dạng chuẩn (Codex)**
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+| Kiểm tra khóa ứng viên, phụ thuộc hàm và kết luận 3NF/BCNF của 8 bảng thuộc phân hệ Hội viên, Gói, Check-in và Spa; mục 3.2.1. | Tui đang rà lại phần 3.2.1 và 3.4.1.1 của tui, dưới đây là nhận xét từ Claude. Giúp tui kiểm tra từng nhận xét với nghiệp vụ và lược đồ hiện tại xem cái nào đúng, cái nào chưa đủ căn cứ. Phần khóa ứng viên với kết luận BCNF cần giải thích bằng phụ thuộc hàm cụ thể; đừng tự thêm quy tắc nghiệp vụ chỉ để kết luận đạt chuẩn nhé. | Chỉ ra thuộc tính suy diễn hoặc lưu dư chưa tự chứng minh vi phạm BCNF. Xác định MaThietBi → MaCN trong check-in, MaHD → MaHV trong đăng ký và MaHD → MaHV, MaCN trong lịch Spa khi có chính sách tương ứng. Không tự xem TenGoi là khóa ứng viên khi chưa có quy định duy nhất. | Không áp dụng nguyên văn toàn bộ nhận xét từ Claude. Các FD phụ thuộc chính sách được tách ra để Huy làm rõ trước. Sau xác nhận, sửa phần phân tích của 8 bảng tại 3.2.1 và giải trình giữ dữ liệu dư ở 3.3. Nội dung này cùng chuỗi review với mục ràng buộc bên dưới, không phải một lần truy cập độc lập khác. Chưa kiểm thử SQL. |
+
+**Nội dung 2: Sửa ràng buộc check-in và Spa theo thời điểm giao dịch (Codex)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Hoàn thiện RB-REL-01, RB-REL-05 và bảng tầm ảnh hưởng tại 3.4.1.1 theo đúng lược đồ và thời điểm giao dịch. | Tui muốn kiểm tra lại công thức check-in với đặt lịch Spa ở 3.4.1.1. Giúp tui đối chiếu tên bảng, thuộc tính và điều kiện với lược đồ. Riêng check-in, cần phân biệt điều kiện lúc ghi nhận với trạng thái thay đổi về sau để ko làm log cũ bị xem là sai. Với vé Spa, kiểm tra thêm trường hợp hủy rồi đặt lại và vé đã sử dụng xong. | Đề xuất kiểm tra check-in trên trạng thái trước khi ghi giao dịch, theo đúng QR được quét, tách điều kiện Trọn gói và PT. Với Spa, kiểm tra đúng hội viên/chi nhánh của hóa đơn và tối đa một lịch chưa hủy sử dụng vé; lịch hoàn thành vẫn chiếm vé. | Sửa RB-REL-01, RB-REL-05 cùng bảng tầm ảnh hưởng và các mục liên quan. Loại bỏ cách xét lại toàn bộ log cũ bằng trạng thái thẻ/gói hiện tại. Bỏ mô tả cộng lại buổi PT khi hủy vì đặt lịch chưa trừ buổi. Kiểm tra tài liệu đạt; chưa chạy SQL hoặc kiểm thử giao dịch đồng thời. |
+
+**Nội dung 3: Hợp nhất thiết kế sau khi giải quyết conflict (Codex)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Khôi phục tính nhất quán của thiết kế logic sau merge; tập trung mục 3.3, công thức PT, quan hệ InBody và từ điển NHAN_SU. | File báo cáo đang có một số đoạn lặp do tui chọn keep both khi xử lí conflict. Giúp tui rà toàn bộ, nhất là mục 3.3, để phân biệt nội dung trùng với nội dung riêng cần giữ. Chỗ nào hai phiên bản khác nhau về nghiệp vụ thì đối chiếu lịch sử và báo lại để tui chốt, đừng chỉ giữ bản mới hơn theo ngày sửa. | Phát hiện mục 3.3 ghép hai dãy nội dung, số buổi còn lại bị lặp, cơ chế duy trì tổng tiền hóa đơn chưa thống nhất; công thức PT còn kiểm tra hạn tháng và quan hệ InBody lệch BR. Truy lịch sử thay đổi để phân biệt nội dung cũ với chính sách mới. | Huy đọc và chốt các lựa chọn nghiệp vụ trước khi áp dụng. Mục 3.3 được gộp thành 13 nội dung riêng tại thời điểm lượt sửa; đồng bộ PT không có hạn tháng và InBody bắt buộc gắn buổi hoàn thành. NHAN_SU được bỏ cột lặp, thống nhất kiểu lương. Số 13 mô tả kết quả lịch sử, không thay cho số dòng hiện tại. Chưa kiểm thử SQL. |
+
+**Nội dung 4: Truy giá bán lịch sử và phân bổ hoa hồng (Codex)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Làm rõ cách đăng ký truy đúng dòng giá bán, quy tắc duy nhất của chi tiết hóa đơn và cách phân bổ hoa hồng; mục 3.4, RB-TUP-15 và RB-REL-14. | Phần hoa hồng tui chốt tính 10% giá gói lúc bán trước voucher và ghi khi hoàn thành buổi tập. Nhưng đăng ký hiện chỉ có MaHD với MaGoi thì đã xác định đúng dòng giá bán chưa? Giúp tui phân tích trường hợp một hóa đơn có nhiều dòng cùng gói và cách làm tròn tiền theo từng buổi. Ưu tiên phương án phù hợp lược đồ hiện tại, nếu cần thêm cột thì giải thích để tui cân nhắc. | Phân tích sự mơ hồ khi một hóa đơn có nhiều dòng cùng mã gói nhưng khác giá. Đề xuất mỗi mã gói chỉ có một dòng trong một hóa đơn để (MaHD, MaGoi) xác định đúng giá nguồn. Đề xuất làm tròn lũy kế để phân bổ hoa hồng theo buổi. | Huy chọn giữ cấu trúc đăng ký hiện tại: cùng mã gói/cùng giá thì tăng SoLuong; khác giá thì tách hóa đơn. Hoa hồng dùng giá lúc bán trước voucher, làm tròn lũy kế. Với 1.000.000 đồng/12 buổi, ba khoản đầu 8.333, 8.334, 8.333 đồng; đủ 12 buổi tổng 100.000 đồng. Phần tổng hợp phụ trợ cùng lượt được ghi nhận ở thiết kế vật lý: tổng hợp 01:00 UTC+7, xét hạng Loyalty 00:00. Đây là thiết kế, chưa có kết quả chạy job/SQL. |
+
+**Nội dung 5: Hoàn thiện ma trận CRUD và độ phủ chức năng (Codex)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Đối chiếu ma trận CRUD tại 3.6 với danh mục giao dịch 2.5 và các quy tắc nghiệp vụ. | Giúp tui đối chiếu ma trận CRUD ở 3.6 với danh sách chức năng ở 2.5 và các quy tắc nghiệp vụ hiện tại. Kiểm tra xem còn thiếu chức năng, bảng hoặc ghi nhầm thao tác nào ko, nhất là đặt/hủy lịch PT, hoàn thành buổi, Spa và Loyalty. Chỉ rõ từng chỗ và lí do để tui kiểm tra trước khi sửa. | Phát hiện ma trận mới thể hiện riêng 17/29 mã chức năng; thiếu bảng và thao tác của các luồng PT, kho, Loyalty, đăng ký hội viên và báo cáo. Đề xuất chia ma trận theo phân hệ, bổ sung chức năng và diễn giải nhánh có điều kiện. | Sau yêu cầu sửa của Huy, bổ sung đủ 29 chức năng và đồng bộ bảng tác động tại 2.5. Làm rõ đặt/hủy PT không cập nhật số buổi; hoàn thành mới trừ buổi và ghi hoa hồng. Ghi nhận giới hạn về khởi tạo tồn kho/quản trị danh mục. Đã kiểm tra tên bảng, thao tác và cấu trúc tài liệu; chưa kiểm thử ứng dụng. |
+
+**Nội dung 6: Phân loại ràng buộc và xem xét cách hiện thực (Claude)**
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Phân loại ràng buộc toàn vẹn và chọn cơ chế cài đặt trên SQL Server (báo cáo mục 3.4). | Giúp tui rà các ràng buộc ở mục 3.4 và phân loại thành miền giá trị, liên thuộc tính, liên bộ với liên quan hệ. Dựa trên đúng bảng và cột trong lược đồ, giải thích mỗi ràng buộc nên dùng CHECK, khóa duy nhất hay cần stored procedure/trigger. Chú ý các điều kiện phải đọc bảng khác như giờ bắt đầu ca, loại gói và lịch sử điều chuyển; chỉ ra giới hạn của từng cách để tui đối chiếu trước khi chọn cơ chế. | Danh sách ràng buộc, kèm một số chỗ đề xuất dùng CHECK cho điều kiện hủy lịch trước 2 giờ và cho mẫu NULL theo loại gói. | Theo thông tin Huy cung cấp, loại bỏ đề xuất dùng CHECK trực tiếp cho điều kiện cần đọc bảng khác: RB-REL-15/16 cần CA_DAY.GioBatDau; RB-REL-17 cần GOI_DICH_VU.LoaiGoi. Hướng xử lý trong thiết kế là stored procedure/trigger; chống chồng lấn điều chuyển được đề xuất phối hợp unique filtered index với trigger kiểm tra khoảng thời gian. Đây là cơ chế dự kiến, chưa có minh chứng cài đặt hoặc kiểm thử SQL Server trong nhật ký này. |
 
 ### 2.2. Trần Thái Vỹ - 24127264
 
