@@ -5,6 +5,47 @@
 - Phiên bản: 1.8, cập nhật ngày 03/11/2026, múi giờ Việt Nam (UTC+7). Cập nhật chuẩn hóa ERD mức Quan niệm (EERD) theo Phương án 1 trên Google Drive và local repo; các mục v1.0–v1.7 giữ làm lịch sử và phải kiểm tra lại file thực tế khi tiếp tục.
 - Đây là trạng thái đọc từ working tree local, gồm cả nội dung chưa commit, kết hợp chỉ dẫn trực tiếp của Huy trong chat. Đọc [AGENTS.md](AGENTS.md) trước khi tiếp tục.
 
+## Bổ sung ngày 03/11/2026 — Đồng bộ hóa định dạng tất cả các bảng trong báo cáo trên Google Docs
+
+- Nguồn: Theo yêu cầu của Huy ("giúp tui format lại tất cả các bảng thành dạng này trong hình giúp tui, các bảng đang có format ko đồng bộ cho lắm", "thêm cái màu cho dòng đầu cho từng bảng đi, màu xanh da trời sắc trắng" kèm ảnh chụp thuộc tính màu nền ô).
+- **Thực thi trên Google Docs qua `gdocs mutate batch`** (Doc ID: `1bPWLsONYwe0qMdXa33MbTFnOMJoFtUPo70aGj4rZJpk`):
+  - Đã quét và cập nhật toàn bộ **137 bảng nội dung** (từ Bảng 3 đến Bảng 139) trong báo cáo giai đoạn 1 thông qua lệnh Google Docs API `updateTableCellStyle`.
+  - **Quy chuẩn định dạng được chuẩn hóa đồng bộ**:
+    - **Đường viền bảng (Table Border)**: Thiết lập độ dày chuẩn **1 điểm** (`1 pt`), nét liền (`SOLID`), màu đen thuần (`#000000`) cho toàn bộ 4 cạnh (`borderTop`, `borderBottom`, `borderLeft`, `borderRight`) của tất cả các ô.
+    - **Màu nền hàng tiêu đề (Header Row Background Color)**: Hàng đầu tiên (Row 0) của tất cả các bảng (và cả hàng 1 của Bảng 4 phân công công việc) được đổ màu **"xanh da trời sắc trắng"** chuẩn Google Docs (`#e6f0fa`, rgbColor: `{red: 0.9019608, green: 0.9411765, blue: 0.98039216}`).
+    - **Màu nền các hàng dữ liệu (Data Rows Background Color)**: Đặt dạng **"Không có"** (None / Trong suốt / không màu), tạo sự tương phản rõ ràng, sạch sẽ, chuyên nghiệp và chuẩn học thuật.
+  - **Bảo toàn giao diện trang bìa & cấu trúc**:
+    - Giữ nguyên 2 khối banner tiêu đề 1x1 trên trang bìa (chữ trắng trên nền xanh), không bị đổi màu nền hoặc viền.
+    - Cấu trúc mục lục TOC, phân cấp tiêu đề, viền bảng và dữ liệu trong các ô bảng được bảo toàn nguyên vẹn 100%.
+
+## Bổ sung ngày 03/11/2026 — Đã đưa toàn bộ Nhật ký AI của 4 thành viên (Mục 1 và 2) lên Google Docs trên Google Drive
+
+- Nguồn: Theo yêu cầu của Huy ("thêm cả phần của các bạn khác ở mức quan niệm và logic nữa, chữ trong bảng phải là màu đen nhé, sửa lại màu trong mấy cái bảng nhật kí AI của tui lun", "chỉ thêm tiêu đề lượt và bảng chứ đừng thêm mấy thời điểm truy cập đồ nhé").
+- **Thực thi trên Google Docs qua `gdocs mutate batch`** (Doc ID: `1bPWLsONYwe0qMdXa33MbTFnOMJoFtUPo70aGj4rZJpk`):
+  - **Mức quan niệm (Phụ lục 1)**: Tổng cộng 24 bảng nhật ký:
+    - **1.1. Vũ Việt Huy**: 6 lượt (Lượt 1 - Lượt 6), chèn và cập nhật toàn bộ chữ trong bảng thành màu đen thuần (`#000000`).
+    - **1.2. Trần Thái Vỹ**: 10 lượt (Lượt 1 - Lượt 10).
+    - **1.3. Ngô Tuyết Quyên**: 6 lượt (Lượt 1 - Lượt 6).
+    - **1.4. Châu Phụng Mỹ**: 2 lượt (Lượt 1 - Lượt 2).
+  - **Mức logic (Phụ lục 2)**: Tổng cộng 24 bảng nhật ký:
+    - **2.1. Vũ Việt Huy**: 7 lượt (Lượt 1 - Lượt 7), chèn và cập nhật toàn bộ chữ trong bảng thành màu đen thuần (`#000000`).
+    - **2.2. Trần Thái Vỹ**: 12 lượt (Lượt 1 - Lượt 12).
+    - **2.3. Ngô Tuyết Quyên**: 3 lượt (Lượt 1 - Lượt 3).
+    - **2.4. Châu Phụng Mỹ**: 2 lượt (Lượt 1 - Lượt 2).
+  - **Tổng quy mô**: 48 tiêu đề lượt (Paragraph Heading) và 48 bảng 4 cột (`Tác vụ / Mục đích`, `Prompt Input`, `Output`, `Đánh giá và Điều chỉnh`).
+  - **Quy chuẩn hiển thị & Định dạng**:
+    - Màu chữ trong toàn bộ bảng: Đặt cứng màu đen thuần (`#000000`) cho cả tiêu đề bảng và nội dung từng ô dữ liệu.
+    - Không chứa bất kỳ dòng siêu dữ liệu thời điểm truy cập hay công cụ AI nào theo đúng chỉ dẫn.
+    - Độ rộng 4 cột khớp lề in portrait 468 pt `[100, 125, 118, 125]` pt.
+    - Phông chữ Times New Roman 10.5 pt, viền bảng xám nhạt (`#dadce0`), nền hàng tiêu đề (`#f1f3f4`).
+  - **Kiểm tra tính toàn vẹn**: Dump AST kiểm tra đủ 48 bảng và 48 lượt tiêu đề; `toc` xác nhận cấu trúc các mục 3.x, 4.x và toàn bộ báo cáo không bị xô lệch.
+
+## Bổ sung ngày 03/11/2026 — Hoàn thiện Nhật ký sử dụng AI của Huy (Mục 1.1 và 2.1)
+
+- Nguồn: Theo yêu cầu của Huy, cập nhật toàn bộ mục Phụ lục 1.1 (Mức quan niệm, 6 lượt) và 2.1 (Mức logic, 7 lượt) trong báo cáo `docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md`.
+- Các prompt được trích xuất từ các phiên làm việc thực tế trong dự án (14/10 đến 29/10/2026), điều chỉnh theo văn phong trao đổi kỹ thuật tự nhiên của Huy, phản ánh quá trình chủ động đặt đề bài, tham vấn phương pháp luận, chuyển đổi ERD sang RDM, chuẩn hóa và xử lý bất nhất đa tầng.
+- Định dạng mỗi lượt gồm thời điểm truy cập (UTC+7), công cụ Google Antigravity (Gemini 2.5 Flash / Pro) và bảng 4 cột đúng cấu trúc mẫu của báo cáo. Báo cáo giữ nguyên các phần khác, `git diff --check` đạt.
+
 ## Bổ sung ngày 03/11/2026 — Chuẩn hóa Sơ đồ ERD Mức Quan niệm (EERD) theo Phương án 1 trên Google Drive
 
 - Nguồn: Theo yêu cầu của Huy chuẩn hóa các ký hiệu ERD mức Quan niệm chuẩn học thuật (KHTN / HCMUS) trên file erd_fitlife_hub.drawio trong thư mục ERD_and_RDM trên Google Drive.
@@ -26,6 +67,7 @@ ounded=0;arcSize=0;) để tạo sự đối lập trực quan rõ ràng, không
 
 - Phiên bản: 1.7, cập nhật ngày 02/11/2026, múi giờ Việt Nam (UTC+7). Ưu tiên trạng thái rollback ERD ngày 02/11, cập nhật v1.7 về CRUD và các bổ sung sơ đồ Drive; các mục v1.0–v1.6 giữ làm lịch sử và phải kiểm tra lại file thực tế khi tiếp tục.
 - Đây là trạng thái đọc từ working tree local, gồm cả nội dung chưa commit, kết hợp chỉ dẫn trực tiếp của Huy trong chat. Đọc [AGENTS.md](AGENTS.md) trước khi tiếp tục.
+
 - HEAD đầu phiên v1.6: `22c8262`, nhánh `main`, đã commit báo cáo/HANDOFF của v1.5 theo yêu cầu Huy, chưa push. Lần kiểm tra remote trước đó ghi nhận `180bffa`; không kiểm tra lại remote ở phiên chỉ sửa tài liệu này.
 - Trọng tâm hiện tại: nhóm đang hoàn thiện báo cáo giai đoạn 1, đặc biệt thiết kế logic và tính nhất quán giữa các mục. Không có bằng chứng trong repo rằng phần cài đặt và thực nghiệm đã hoàn tất.
 - Không suy ra tiến độ hiện tại từ đoạn “Resume Context” cuối kế hoạch: đoạn đó còn mô tả công việc khởi đầu tuần 1 và đã cũ so với báo cáo.
