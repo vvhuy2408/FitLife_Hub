@@ -2503,12 +2503,95 @@ Ghi các lượt AI hỗ trợ phân tích yêu cầu, quy tắc nghiệp vụ, 
 
 ### 1.2. Trần Thái Vỹ - 24127264
 
-- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
-- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+**Lượt 01 — Xác định phạm vi công việc**
+
+- **Thời điểm truy cập (UTC+7):** 12/10/2026, 19:30.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+| Làm rõ phạm vi phân hệ PT, lịch tập và InBody trước khi viết đặc tả. | Tôi là Trần Thái Vỹ, phụ trách PT và lịch tập trong FitLife Hub. Dựa vào đề tài và phân công, hãy liệt kê nghiệp vụ, tác nhân và dữ liệu tôi cần phân tích; chỉ rõ phần nào cần phối hợp với Hội viên, Gói tập và Nhân sự. | Danh sách nghiệp vụ gồm đặt/hủy lịch PT, xem lịch dạy, xác nhận hoàn thành, ghi tiến độ và InBody, đánh giá PT, theo dõi hiệu suất. Dữ liệu gói và hội viên được tham chiếu từ phân hệ Huy; dữ liệu nhân sự, chi nhánh và công tác từ phân hệ Mỹ. | Nội dung giúp xác định rõ phần việc cần làm. Tập trung vào KB2, KB6 và phần lịch PT, InBody, đánh giá trong KB7; dữ liệu hội viên, gói tập và nhân sự dùng chung với các phân hệ liên quan. |
+
+**Lượt 02 — Phân tích kịch bản đặt lịch**
+
+- **Thời điểm truy cập (UTC+7):** 13/10/2026, 20:15.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Xây dựng luồng nghiệp vụ KB2 và tình huống hai hội viên cùng chọn một PT. | Hãy giúp tôi mô tả KB2: hội viên chọn chi nhánh, HLV, ngày và ca để đặt lịch PT. Nêu điều kiện trước, luồng chính, dữ liệu đầu vào/đầu ra và ngoại lệ khi hai hội viên cùng đặt một HLV trong cùng ca. Chỉ phân tích nghiệp vụ ở mức quan niệm. | Luồng kiểm tra gói PT khả dụng, HLV công tác hợp lệ, ca còn trống và ghi lịch. Ngoại lệ gồm thiếu buổi khả dụng, ca đã có lịch và yêu cầu đặt đồng thời; kết quả chỉ cho phép một lịch chưa hủy chiếm ca của HLV. | Giữ luồng đặt lịch và bổ sung điều kiện số buổi còn lại phải lớn hơn số lịch đang đặt của cùng đăng ký. Làm rõ trường hợp hai hội viên cùng chọn một HLV trong cùng ca. |
+
+**Lượt 03 — Phân tích công việc của HLV**
+
+- **Thời điểm truy cập (UTC+7):** 15/10/2026, 19:45.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Mô tả KB6: xem ca dạy, hoàn thành buổi tập và cập nhật tiến độ. | Với vai trò HLV, hãy phân tích các bước xem lịch cá nhân theo ngày/tuần, xác nhận hoàn thành ca, lưu nội dung tập và ghi chú tiến độ học viên. Nêu điều kiện được thao tác và trường hợp không được xác nhận lại. | HLV chỉ thao tác trên lịch do mình phụ trách. Lịch đang đặt mới được xác nhận hoàn thành; dữ liệu buổi tập ghi nhận thời điểm hoàn thành, nội dung tập và tiến độ, làm căn cứ theo dõi hiệu suất. | Giữ cách tách xem lịch, hoàn thành buổi tập và cập nhật tiến độ. Làm rõ việc nhập bổ sung InBody sau buổi tập không làm trừ thêm số buổi. |
+
+**Lượt 04 — Viết quy tắc đặt và hủy PT**
+
+- **Thời điểm truy cập (UTC+7):** 16/10/2026, 21:00.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Chuẩn bị nhóm BR-PT cho mục 2.1.2 của báo cáo. | Từ nghiệp vụ đặt lịch PT, hãy viết các BR ngắn gọn về điều kiện gói, ca cố định, chống trùng HLV, chi nhánh công tác, hủy trước ít nhất 2 giờ và số buổi còn lại. Làm rõ đặt, hủy và hoàn thành có làm đổi số buổi hay không. | Các quy tắc phân biệt lịch đang đặt, hoàn thành và hủy; một HLV chỉ có tối đa một lịch chưa hủy trong cùng ngày/ca. Đặt và hủy không đổi số buổi; chỉ xác nhận hoàn thành mới giảm một buổi và không được âm. | Phần quy tắc được trình bày ngắn gọn, dễ đưa vào báo cáo. Giữ nguyên tắc chỉ trừ buổi khi hoàn thành; không trừ khi đặt hoặc cộng lại khi hủy, không áp thời hạn tháng cho gói PT. |
+
+**Lượt 05 — Mô hình hồ sơ và chuyên môn HLV**
+
+- **Thời điểm truy cập (UTC+7):** 18/10/2026, 09:20.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Xác định thực thể HLV và mối kết hợp chuyên môn phục vụ ERD. | HLV là một loại nhân sự, mỗi HLV có thể có nhiều chuyên môn. Hãy xác định thuộc tính riêng của HLV và bản số với NHAN_SU, CHUYEN_MON; chỉ rõ chứng chỉ và ngày cấp nên gắn với HLV hay với từng chuyên môn của HLV. | Mô hình HUAN_LUYEN_VIEN kế thừa định danh từ NHAN_SU. HLV và chuyên môn có quan hệ N-N; thông tin chứng chỉ, ngày cấp gắn với việc một HLV có một chuyên môn, thay vì lưu thành chuỗi nhiều giá trị trong hồ sơ. | Mô hình N-N phù hợp vì một HLV có nhiều chuyên môn. Giữ thông tin nhân sự chung ở NHAN_SU; chứng chỉ và ngày cấp gắn với từng chuyên môn của HLV. |
+
+**Lượt 06 — Mô hình ca dạy và chi nhánh**
+
+- **Thời điểm truy cập (UTC+7):** 19/10/2026, 20:30.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Làm rõ CA_DAY dùng chung và quan hệ của lịch PT với HLV, hội viên, chi nhánh. | FitLife Hub dùng ca cố định 60 phút cho lịch PT và lịch Spa. Hãy mô tả CA_DAY, các mối kết hợp với lịch hẹn và quy tắc một HLV/ngày/ca chỉ nhận một lịch chưa hủy. Giải thích vai trò chi nhánh của buổi tập khi HLV có lịch sử điều chuyển. | CA_DAY là danh mục khung giờ dùng chung; mỗi lịch PT thuộc một ca, một hội viên, một HLV và một chi nhánh. Chi nhánh phục vụ phải phù hợp nơi HLV công tác vào ngày tập, làm căn cứ truy lịch sử theo cơ sở. | Giữ CA_DAY dùng chung cho PT và Spa. Làm rõ chi nhánh phải theo nơi HLV công tác vào ngày tập; phần lịch sử công tác cần phối hợp Mỹ, danh mục ca dùng chung cần phối hợp Huy. |
+
+**Lượt 07 — Phân biệt lịch hẹn và buổi tập**
+
+- **Thời điểm truy cập (UTC+7):** 21/10/2026, 19:10.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Kiểm tra thực thể LICH_HEN_PT và CHI_TIET_BUOI_TAP cùng bản số liên kết. | Tôi đang có LICH_HEN_PT và CHI_TIET_BUOI_TAP. Hãy giải thích vì sao cần phân biệt lịch dự kiến với buổi tập đã thực hiện, và xác định bản số khi mỗi lịch hoàn thành có tối đa một chi tiết buổi tập. Lịch hủy có được tạo chi tiết không? | Lịch hẹn lưu thông tin đặt trước và trạng thái; chi tiết buổi tập lưu nội dung thực hiện. Một lịch có thể chưa có hoặc có tối đa một chi tiết, còn mỗi chi tiết thuộc đúng một lịch đã hoàn thành; lịch hủy không tạo dữ liệu buổi hoàn thành. | Phần giải thích giúp phân biệt lịch dự kiến với dữ liệu buổi đã thực hiện. Giữ quan hệ tối đa một chi tiết cho mỗi lịch; lịch mới đặt hoặc đã hủy không có chi tiết buổi hoàn thành. |
+
+**Lượt 08 — Làm rõ nghiệp vụ InBody**
+
+- **Thời điểm truy cập (UTC+7):** 22/10/2026, 20:40.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Rà soát sự nhất quán giữa quy tắc đo InBody và liên kết buổi tập. | Nếu BR nói chỉ ghi InBody cho buổi đã hoàn thành nhưng liên kết MaBuoiTap lại cho phép bỏ trống thì có mâu thuẫn không? Dựa trên nghiệp vụ hiện tại, hãy làm rõ mỗi lần đo thuộc hội viên nào, ai được ghi và có thể nhập bổ sung sau buổi tập không. | Quy tắc hiện tại yêu cầu mỗi lần đo gắn đúng một buổi đã hoàn thành và đúng hội viên, HLV của buổi đó. Người được phân quyền có thể bổ sung số đo sau buổi tập; việc bổ sung không làm giảm thêm số buổi PT. | Giữ yêu cầu mỗi lần đo phải gắn với buổi đã hoàn thành và đúng hội viên, HLV. Không thêm trường hợp đo độc lập hoặc giới hạn một lần đo mỗi buổi khi nghiệp vụ chưa yêu cầu. |
+
+**Lượt 09 — Quy tắc đánh giá PT**
+
+- **Thời điểm truy cập (UTC+7):** 24/10/2026, 14:15.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Phân tích đánh giá chất lượng HLV và dữ liệu phục vụ hiệu suất. | Hãy viết BR cho hội viên chấm sao PT sau buổi tập: điều kiện được đánh giá, người gửi, số lần tối đa, thang điểm và nhận xét. Trạng thái đã đánh giá nên lưu riêng trên buổi tập hay suy ra từ dữ liệu đánh giá? | Đánh giá thuộc đúng buổi đã hoàn thành, do hội viên tham gia gửi cho PT phụ trách. Mỗi buổi tối đa một đánh giá, điểm nguyên 1–5, nhận xét tùy chọn; trạng thái đã đánh giá suy ra từ sự tồn tại của đánh giá. | Giữ điều kiện đúng hội viên tham gia, mỗi buổi tối đa một đánh giá và điểm từ 1 đến 5. Trạng thái đã đánh giá suy ra từ bản ghi đánh giá, không cần lưu thêm trên buổi tập. |
+
+**Lượt 10 — Đối chiếu thực thể với chức năng**
+
+- **Thời điểm truy cập (UTC+7):** 25/10/2026, 19:50.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Rà độ phủ BR, thực thể và chức năng của phân hệ tại mục 2.1, 2.3 và 2.5. | Hãy đối chiếu các thực thể PT, lịch tập, InBody, đánh giá và MUC_TIEU_TAP_LUYEN với quy tắc nghiệp vụ và chức năng. Nếu mục tiêu tập luyện chưa có BR hoặc tác vụ sử dụng thì gợi ý nội dung phù hợp quyền của hội viên, không tự động kết luận đã đạt mục tiêu từ một lần đo. | Bảng đối chiếu thực thể với nghiệp vụ đặt lịch, hoàn thành, theo dõi chỉ số, đánh giá và quản lý mục tiêu. Gợi ý nhóm BR-GOAL cùng chức năng hội viên tạo/cập nhật mục tiêu, xem tiến độ từ InBody. | Bổ sung nhóm BR-GOAL và chức năng CN20 cho MUC_TIEU_TAP_LUYEN. Giới hạn thao tác trên mục tiêu của chính hội viên; hạn hoàn thành và cân nặng mục tiêu là tùy chọn. |
 
 ### 1.3. Ngô Tuyết Quyên - 24127527
 
@@ -2545,12 +2628,113 @@ Ghi các lượt AI hỗ trợ chuyển ERD sang lược đồ quan hệ, xác �
 
 ### 2.2. Trần Thái Vỹ - 24127264
 
-- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
-- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+**Lượt 01 — Chuyển ERD thành lược đồ quan hệ**
+
+- **Thời điểm truy cập (UTC+7):** 26/10/2026, 19:30.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+| Lập danh sách quan hệ của phân hệ Vỹ cho mục 3.1. | Dựa trên ERD và danh mục thực thể trong báo cáo, hãy chuyển phần PT, lịch tập, InBody, đánh giá và mục tiêu thành lược đồ quan hệ. Chỉ rõ PK, FK và bảng trung gian của mối kết hợp HLV–chuyên môn; giữ đúng tên định danh đang dùng. | Danh sách chín quan hệ: CHUYEN_MON, HUAN_LUYEN_VIEN, HLV_CHUYEN_MON, CA_DAY, LICH_HEN_PT, CHI_TIET_BUOI_TAP, CHI_SO_THE_HINH, DANH_GIA_PT và MUC_TIEU_TAP_LUYEN. Gợi ý liên kết tới các bảng dùng chung của Huy và Mỹ. | Cách chuyển đổi phù hợp với phân hệ PT. Giữ chín bảng của Vỹ và dùng khóa ngoại để liên kết các bảng hội viên, gói tập, nhân sự và chi nhánh. |
+
+**Lượt 02 — Khóa và phụ thuộc hàm các bảng danh mục**
+
+- **Thời điểm truy cập (UTC+7):** 27/10/2026, 14:20.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Chuẩn bị hồ sơ khóa và FD cho các bảng cơ sở ở mục 3.2.2. | Hãy xác định PK, khóa ứng viên và FD của CHUYEN_MON, HUAN_LUYEN_VIEN, HLV_CHUYEN_MON, CA_DAY và MUC_TIEU_TAP_LUYEN. Giải thích PK đồng thời FK của HLV và khóa ghép của HLV_CHUYEN_MON; đánh giá dạng chuẩn theo đầy đủ FD được nghiệp vụ xác định. | HUAN_LUYEN_VIEN.MaHLV tham chiếu NHAN_SU.MaNV; HLV_CHUYEN_MON có khóa ghép (MaHLV, MaChuyenMon), xác định ChungChi và NgayCap. Các mã danh mục/mục tiêu xác định thuộc tính tương ứng theo lược đồ. | Phần giải thích giúp phân biệt PK đồng thời là FK với khóa ghép. Kết luận dạng chuẩn dựa vào đầy đủ phụ thuộc hàm; không mặc định tên chuyên môn là duy nhất. |
+
+**Lượt 03 — Phạm vi khóa của lịch PT**
+
+- **Thời điểm truy cập (UTC+7):** 27/10/2026, 20:15.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Kiểm tra nhận định hai khóa ứng viên và BCNF của LICH_HEN_PT. | Kế hoạch ghi MaLichHen và (MaHLV, NgayTap, MaCa) xác định lịch hẹn. Nếu hệ thống giữ cả lịch hủy để hội viên đặt lại thì bộ ba còn là khóa ứng viên toàn bảng không? Hãy xét thêm FD MaDK xác định MaHV và kết luận dạng chuẩn, không đưa phương án phân rã. | MaLichHen là khóa toàn bảng; bộ ba HLV/ngày/ca chỉ duy nhất trên tập lịch chưa hủy. FD MaDK → MaHV có vế trái không là siêu khóa của lịch; việc lưu đồng thời hai cột khiến quan hệ không đạt 3NF/BCNF theo FD này. | Điểm cần sửa là bộ ba HLV/ngày/ca chỉ duy nhất khi lịch chưa hủy. Giữ kết luận LICH_HEN_PT chưa đạt 3NF/BCNF do MaDK → MaHV, kèm lý do và giải thích, không đưa phương án phân rã. |
+
+**Lượt 04 — Khóa của chi tiết buổi tập**
+
+- **Thời điểm truy cập (UTC+7):** 28/10/2026, 19:00.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Phân tích CHI_TIET_BUOI_TAP và quan hệ tối đa một chi tiết cho một lịch. | Mỗi lịch đã hoàn thành có tối đa một CHI_TIET_BUOI_TAP. Hãy xác định khóa ứng viên MaBuoiTap và MaLichHen, các FD tương ứng và điều kiện cần khi khai báo MaLichHen trong bảng chi tiết. Kết luận dạng chuẩn theo tập FD đã xác định. | MaBuoiTap và MaLichHen đều xác định toàn bộ thuộc tính chi tiết. MaLichHen cần NOT NULL, FK tới LICH_HEN_PT và ràng buộc duy nhất; theo các FD này, hai vế trái là khóa ứng viên và quan hệ đạt BCNF. | Giữ cả MaBuoiTap và MaLichHen trong danh sách khóa ứng viên. Làm rõ UNIQUE chỉ bảo đảm tối đa một chi tiết cho mỗi lịch; điều kiện lịch đã hoàn thành cần kiểm tra riêng. |
+
+**Lượt 05 — Khóa ứng viên của đánh giá**
+
+- **Thời điểm truy cập (UTC+7):** 28/10/2026, 20:40.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Kiểm tra DANH_GIA_PT theo quy tắc mỗi buổi tối đa một đánh giá. | Trong DANH_GIA_PT có MaDanhGia là PK và MaBuoiTap tham chiếu chi tiết buổi tập. Với BR-REV03, MaBuoiTap có phải khóa ứng viên không? Hãy viết FD, xác định tính NULL/UNIQUE và ràng buộc điểm sao, không thêm mã HLV hay hội viên nếu lược đồ không có. | Hai khóa ứng viên là MaDanhGia và MaBuoiTap; MaBuoiTap cần NOT NULL, UNIQUE và FK. SoSao là số nguyên trong 1–5; NhanXet tùy chọn. Mỗi khóa xác định các thuộc tính còn lại theo lược đồ hiện hành. | MaBuoiTap là khóa ứng viên vì mỗi buổi tối đa một đánh giá. Làm rõ rằng hội viên có quyền chưa đánh giá; nhận xét không bắt buộc, còn điểm sao phải nằm trong khoảng 1–5. |
+
+**Lượt 06 — Chuẩn hóa dữ liệu InBody**
+
+- **Thời điểm truy cập (UTC+7):** 29/10/2026, 14:30.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Phân tích các FD lưu dư và thuộc tính suy diễn của CHI_SO_THE_HINH. | Hãy xét CHI_SO_THE_HINH với MaInBody, MaBuoiTap, MaHV, MaHLV và các số đo. Một buổi tập xác định hội viên và HLV; BMI được tính từ cân nặng và chiều cao. Bảng đạt dạng chuẩn nào? Nếu chưa đạt thì chỉ kết luận, nêu FD và giải thích, không đưa giải pháp sửa lược đồ. | MaInBody là khóa; MaBuoiTap → MaHV, MaHLV tạo phụ thuộc từ thuộc tính không khóa, nên không đạt 3NF/BCNF. BMI là dẫn xuất từ CanNang và ChieuCao, cần được xét trong tập FD và hồ sơ thuộc tính suy diễn. | Không coi MaBuoiTap là khóa của bảng số đo vì nghiệp vụ không giới hạn một lần đo mỗi buổi. Phần chuẩn hóa cần xét thêm BMI được tính từ cân nặng và chiều cao. |
+
+**Lượt 07 — Giải trình phi chuẩn hóa**
+
+- **Thời điểm truy cập (UTC+7):** 29/10/2026, 20:10.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Chuẩn bị các dòng của Vỹ trong nhật ký phi chuẩn hóa mục 3.3. | Dựa trên kết luận chuẩn hóa, hãy giải trình việc giữ MaHV trong LICH_HEN_PT, MaHV/MaHLV trong CHI_SO_THE_HINH và bộ đếm SoBuoiConLai của đăng ký gói. Với MaCN của lịch PT, ghi rõ điểm cần đối soát với Mỹ. Mỗi dòng cần lý do, rủi ro, cách duy trì và tiêu chí đo. | Gợi ý bảng phân tích lợi ích tra cứu trực tiếp, rủi ro lệch dữ liệu nguồn và kiểm tra nhất quán trong giao dịch. Bộ đếm còn lại chỉ đổi khi hoàn thành; dữ liệu chi nhánh cần xác định rõ ngữ nghĩa lưu lịch sử. | Lý do giữ dữ liệu dư cần đi cùng nguy cơ sai lệch và cách duy trì nhất quán. Ghi rõ SoBuoiConLai liên quan phần Huy, còn ý nghĩa MaCN cần phối hợp với Mỹ. |
+
+**Lượt 08 — Ràng buộc chống Overbooking**
+
+- **Thời điểm truy cập (UTC+7):** 30/10/2026, 19:20.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Đặc tả RB-TUP-01 và định hướng hiện thực cho Bài toán 2. | Hãy mô tả ràng buộc liên bộ: (MaHLV, NgayTap, MaCa) duy nhất khi TrangThai khác DaHuy. Nêu hướng dùng filtered unique index cùng khóa trong stored procedure trên SQL Server, giải thích vì sao một lần SELECT kiểm tra trống chưa bảo đảm khi có hai yêu cầu đồng thời. | Ràng buộc duy nhất chỉ áp dụng lịch chưa hủy; định hướng chỉ mục duy nhất có lọc và thủ tục đặt lịch kiểm tra/ghi trong cùng transaction với khóa phù hợp. Lịch hủy được giữ để tra cứu nhưng không chiếm ca. | Giữ hướng filtered unique index kết hợp khóa trong thủ tục đặt lịch. Phân tích đồng thời cho thấy kiểm tra ca trống bằng SELECT riêng lẻ chưa đủ; phần này được trình bày dưới dạng phương án thiết kế. |
+
+**Lượt 09 — Phân loại danh mục ràng buộc**
+
+- **Thời điểm truy cập (UTC+7):** 30/10/2026, 21:00.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Rà phân loại các RB của PT, lịch tập và đánh giá tại mục 3.4. | Hãy phân loại ràng buộc chống trùng lịch, hủy trước 2 giờ, số buổi không âm, điểm 1–5 và chỉ buổi hoàn thành mới có đánh giá/InBody. Giờ bắt đầu nằm ở CA_DAY, còn ThoiDiemHuy nằm ở LICH_HEN_PT; điều kiện hủy có thể dùng CHECK đơn bảng không? | Chống trùng lịch thuộc liên bộ; điểm sao và số buổi không âm thuộc miền giá trị. Điều kiện hoàn thành và thời hạn hủy liên quan nhiều bảng; hủy 2 giờ cần đọc CA_DAY và kiểm tra trong thủ tục hoặc trigger, tương ứng RB-REL-15. | Sửa quy tắc hủy trước hai giờ thành ràng buộc liên quan hệ vì phải đọc CA_DAY. Giữ điểm biên cho phép hủy đúng hai giờ trước lúc bắt đầu và phân loại điểm sao, số buổi không âm vào ràng buộc miền giá trị. |
+
+**Lượt 10 — Duy trì số buổi khi hoàn thành**
+
+- **Thời điểm truy cập (UTC+7):** 31/10/2026, 09:30.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Đặc tả nhất quán dữ liệu giữa lịch, buổi tập và đăng ký gói. | Theo BR-PT06 và BR-SES04, hãy mô tả giao dịch xác nhận hoàn thành: đổi trạng thái lịch, tạo chi tiết và giảm đúng một buổi trong DANG_KY_GOI. Nêu cách chống xác nhận lặp và số buổi âm, làm rõ đặt/hủy/check-in có làm đổi bộ đếm không. | Định hướng một transaction xử lý ba thay đổi, khóa dòng đăng ký và kiểm tra lịch chưa hoàn thành trước khi giảm. Điều kiện số buổi dương cùng ràng buộc không âm bảo vệ bộ đếm; đặt, hủy và check-in không cộng/trừ buổi. | Giữ ba thao tác hoàn thành lịch, tạo chi tiết và giảm buổi trong cùng giao dịch. Bỏ cách diễn giải hoàn lại buổi khi hủy; bộ đếm chỉ giảm một lần khi hoàn thành và cần phối hợp Huy khi cập nhật DANG_KY_GOI. |
+
+**Lượt 11 — Liên kết dữ liệu và điều kiện buổi hoàn thành**
+
+- **Thời điểm truy cập (UTC+7):** 31/10/2026, 15:10.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Rà các FK dùng chung và ràng buộc liên quan hệ của phân hệ Vỹ. | Hãy đối chiếu MaDK, MaHV, MaHLV, MaCa, MaCN của lịch PT với bảng nguồn. Với InBody và đánh giá, làm rõ điều kiện liên kết buổi đã hoàn thành, đúng hội viên và HLV. MaCN phải gắn với ngày tập và lịch sử công tác như thế nào? | Danh sách tham chiếu tới DANG_KY_GOI, HOI_VIEN, HUAN_LUYEN_VIEN, CA_DAY và CHI_NHANH; InBody/đánh giá đi qua CHI_TIET_BUOI_TAP tới lịch hoàn thành. Chi nhánh lịch phải hợp lệ với công tác HLV tại ngày tập. | Phân biệt khóa ngoại với điều kiện nghiệp vụ: FK chỉ bảo đảm dữ liệu tham chiếu tồn tại. Chi nhánh phải phù hợp lịch sử công tác vào ngày tập; InBody và đánh giá phải gắn đúng buổi hoàn thành. |
+
+**Lượt 12 — Rà từ điển, thuộc tính suy diễn và CRUD**
+
+- **Thời điểm truy cập (UTC+7):** 01/11/2026, 20:00.
+- **Công cụ AI:** ChatGPT; phiên bản/model: GPT Sol 6.1.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Đối soát phần Vỹ giữa mục 3.1, 3.4–3.6, 4.1.2 và 4.2. | Chỉ rà phần PT, lịch tập và InBody của Vỹ. Hãy kiểm tra tên cột, INT cho mã, DATE/DATETIME2 cho ngày giờ, kiểu số đo, trạng thái và tính NULL; bổ sung công thức BMI. Đối chiếu CRUD của KB2, KB6 và phần PT trong KB7, nhất là việc đọc đăng ký gói khi đặt lịch và cập nhật bộ đếm lúc hoàn thành. | Danh sách điểm cần đối chiếu giữa lược đồ, RB và từ điển; BMI = CanNang / (ChieuCao/100)^2 khi chiều cao tính bằng cm. Ma trận phân biệt đọc DANG_KY_GOI khi đặt/hủy với cập nhật số buổi khi hoàn thành, thêm InBody hoặc đánh giá đúng chức năng. | Giữ thống nhất tên cột, kiểu ngày giờ và tính NULL trong phần PT. Công thức BMI đổi chiều cao từ cm sang m; ma trận CRUD chỉ cập nhật số buổi khi xác nhận hoàn thành. |
 
 ### 2.3. Ngô Tuyết Quyên - 24127527
 
