@@ -2512,12 +2512,13 @@ Ghi các lượt AI hỗ trợ phân tích yêu cầu, quy tắc nghiệp vụ, 
 
 ### 1.3. Ngô Tuyết Quyên - 24127527
 
-- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
-- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+- **Thời điểm truy cập (UTC+7):** 25/10/2026, 14:00; 29/10/2026, 10:30
+- **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+| Rà soát các quy tắc nghiệp vụ (BR) ở mục 2.1.3 về tính đầy đủ và mức độ phù hợp với kế hoạch đồ án. | "Hãy rà soát các quy tắc nghiệp vụ của phân hệ hóa đơn, bán lẻ và Loyalty trong mục 2.1.3 xem còn thiếu BR nào hay có BR nào mâu thuẫn so với kế hoạch đồ án không." | AI liệt kê các BR thừa, trùng hoặc chứa nội dung không thuộc mức quan niệm và đề xuất bỏ hoặc rút gọn. | Tôi xem xét và xóa các BR không phù hợp, rút gọn các BR còn lại để chỉ mô tả quan hệ và bản số. Cách kiểm chứng là đối chiếu kế hoạch đồ án và đề bài. Trạng thái: Đã kiểm chứng. |
+| Đánh giá phương án xét hạng Loyalty: thêm bảng chi tiêu theo tháng cùng job xét hạng hằng đêm, hay xét hạng ngay sau mỗi lần thanh toán. | "Tôi cần xét hạng hội viên theo chi tiêu 12 tháng. Nên thêm bảng chi tiêu theo tháng và dùng job xét hạng hằng đêm hay xét hạng ngay sau mỗi lần thanh toán. Đánh giá chi phí hiệu suất từng cái." | AI nhận xét chung và thiên về phương án bảng chi tiêu tháng và job xét hạng đêm: chi phí thêm một bảng và một job là nhỏ, đổi lại thanh toán không bị chậm; phương án xét hạng ngay sau thanh toán đơn giản hơn nhưng làm nặng giao dịch thanh toán. | Tôi chọn sau khi thanh toán chỉ cộng điểm và cộng chi tiêu tháng; hạng do job hằng đêm cập nhật. Cách kiểm chứng: đối chiếu bài toán 4 trong đề bài. Trạng thái: Đã kiểm chứng. |
 
 ### 1.4. Châu Phụng Mỹ - 24127453
 
@@ -2553,12 +2554,13 @@ Ghi các lượt AI hỗ trợ chuyển ERD sang lược đồ quan hệ, xác �
 
 ### 2.3. Ngô Tuyết Quyên - 24127527
 
-- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
-- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+- **Thời điểm truy cập (UTC+7):** 29/10/2026, 19:15; 01/11/2026, 13:15
+- **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+| Rà soát phần phụ thuộc hàm và đánh giá dạng chuẩn ở mục 3.2.3 gồm hóa đơn, bán lẻ, kho, Loyalty để phát hiện sai sót. | "Hãy review mục 3.2.3 của báo cáo bao gồm phụ thuộc hàm, khóa ứng viên và dạng chuẩn của các bảng phần của Quyên. Xem phụ thuộc hàm nào bị thiếu hoặc sai, dạng chuẩn nào chưa chính xác hoặc chỗ nào bị mâu thuẫn" | AI chỉ ra các điểm cần xem lại trong phụ thuộc hàm và kết luận dạng chuẩn. | Tôi tự kiểm tra từng mục và quyết định `HanSuDung` của `DOI_VOUCHER` được chốt lúc đổi voucher, không đổi khi sửa số ngày hiệu lực của ưu đãi sau đó nên không phụ thuộc vào `MaUuDai` và `NgayDoi`. Cách kiểm chứng: đối chiếu lược đồ ở mục 3.1. Trạng thái: Đã kiểm chứng. |
+| Góp ý thiết kế các bảng Loyalty ở mức lược đồ. | "Hãy góp ý cách thiết kế bảng`TAI_KHOAN_LOYALTY`và `CHI_TIEU_THANG_HOI_VIEN`, có cần lưu thuộc tính `TongChiTieu12Thang` không" | AI nhận xét việc lưu sẵn tổng chi tiêu 12 tháng so với tính từ chi tiêu từng tháng. | Tôi quyết định bỏ cột `TongChiTieu12Thang` khỏi `TAI_KHOAN_LOYALTY`. Thanh toán chỉ cộng `ThanhTien` vào dòng tháng của `CHI_TIEU_THANG_HOI_VIEN`; tổng 12 tháng tính từ các dòng này khi cần. `MaHang` được xem là thuộc tính suy diễn (lưu sẵn, job đêm cập nhật). Kiểm chứng: đối chiếu với lược đồ mục 3.1 và ma trận CRUD mục 3.6. Trạng thái: Đã kiểm chứng. |
 
 ### 2.4. Châu Phụng Mỹ - 24127453
 
@@ -2594,12 +2596,12 @@ Ghi các lượt AI hỗ trợ DDL, dữ liệu giả lập, chỉ mục, phân 
 
 ### 3.3. Ngô Tuyết Quyên - 24127527
 
-- **Thời điểm truy cập (UTC+7):** [Ngày/tháng/năm, giờ:phút].
-- **Công cụ AI:** [Tên công cụ; phiên bản/model; nền tảng hoặc URL truy cập].
+- **Thời điểm truy cập (UTC+7):** 01/11/2026; 00:30
+- **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| [Tác vụ, mục đích sử dụng AI và mục báo cáo/file liên quan] | [Prompt nguyên văn hoặc liên kết đến prompt đầy đủ] | [Nội dung AI tạo ra; phần được sử dụng và vị trí áp dụng, hoặc ghi không sử dụng] | [Phần tự làm; chỉnh sửa/loại bỏ; cách kiểm chứng, nguồn/ca kiểm thử và kết quả hoặc trạng thái chưa kiểm chứng; liên kết ảnh chụp/lịch sử hội thoại] |
+| Chốt lịch chạy job xét hạng hằng đêm và các job báo cáo toàn chuỗi để không chạy chồng nhau. | "Hệ thống có job đêm xét hạng hội viên và có các job chạy báo cáo khác, gợi ý khung giờ mỗi job để không bị trùng với nhau và lí do vì sao." | AI chỉ ra hai nhóm job chạy sát nhau có thể chồng lên nhau và đề xuất tách giờ | Tôi chọn xét hạng lúc 00:00, báo cáo toàn chuỗi lúc 01:00 (trước đó cả hai đều là 00:00). Đây mới là đề xuất thiết kế, chưa cài đặt và chưa đo. Kiểm chứng: đối chiếu CN21 và BR-REP. Trạng thái: Đã kiểm chứng. |
 
 ### 3.4. Châu Phụng Mỹ - 24127453
 
