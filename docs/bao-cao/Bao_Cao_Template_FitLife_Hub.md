@@ -2595,13 +2595,47 @@ Ghi các lượt AI hỗ trợ phân tích yêu cầu, quy tắc nghiệp vụ, 
 
 ### 1.3. Ngô Tuyết Quyên - 24127527
 
-- **Thời điểm truy cập (UTC+7):** 25/10/2026, 14:00; 29/10/2026, 10:30
+- **Thời điểm truy cập (UTC+7):** 16/10/2026, 14:00
 - **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| Rà soát các quy tắc nghiệp vụ (BR) ở mục 2.1.3 về tính đầy đủ và mức độ phù hợp với kế hoạch đồ án. | "Hãy rà soát các quy tắc nghiệp vụ của phân hệ hóa đơn, bán lẻ và Loyalty trong mục 2.1.3 xem còn thiếu BR nào hay có BR nào mâu thuẫn so với kế hoạch đồ án không." | AI liệt kê các BR thừa, trùng hoặc chứa nội dung không thuộc mức quan niệm và đề xuất bỏ hoặc rút gọn. | Tôi xem xét và xóa các BR không phù hợp, rút gọn các BR còn lại để chỉ mô tả quan hệ và bản số. Cách kiểm chứng là đối chiếu kế hoạch đồ án và đề bài. Trạng thái: Đã kiểm chứng. |
-| Đánh giá phương án xét hạng Loyalty: thêm bảng chi tiêu theo tháng cùng job xét hạng hằng đêm, hay xét hạng ngay sau mỗi lần thanh toán. | "Tôi cần xét hạng hội viên theo chi tiêu 12 tháng. Nên thêm bảng chi tiêu theo tháng và dùng job xét hạng hằng đêm hay xét hạng ngay sau mỗi lần thanh toán. Đánh giá chi phí hiệu suất từng cái." | AI nhận xét chung và thiên về phương án bảng chi tiêu tháng và job xét hạng đêm: chi phí thêm một bảng và một job là nhỏ, đổi lại thanh toán không bị chậm; phương án xét hạng ngay sau thanh toán đơn giản hơn nhưng làm nặng giao dịch thanh toán. | Tôi chọn sau khi thanh toán chỉ cộng điểm và cộng chi tiêu tháng; hạng do job hằng đêm cập nhật. Cách kiểm chứng: đối chiếu bài toán 4 trong đề bài. Trạng thái: Đã kiểm chứng. |
+| Kiểm tra quy tắc "hóa đơn gói không được bán kèm sản phẩm" có suy ra được từ đề xuất của nhóm hay không, và điều chỉnh các mục liên quan trong đặc tả nghiệp vụ. | Gói có thời hạn theo loại gói; gói PT kèm số buổi; vé Spa lẻ tạo hóa đơn riêng; mỗi giao dịch bán gói tạo một hóa đơn; Theo đề xuất của nhóm như trên thì gói cũng không được bán kèm chung với sản phẩm phải không. nếu đúng thay  đổi các mục liên quan đến gói, thay đổi những chỗ nào ghi rõ ra cho tôi | AI trả lời đề xuất của nhóm không nói thẳng gói không được bán kèm sản phẩm. Câu đó chỉ nói mỗi giao dịch bán gói tạo một hóa đơn và vé Spa lẻ không gộp với gói khác. AI vẫn áp dụng quy tắc này vì lễ tân lập hóa đơn gói còn nhân viên bán hàng lập hóa đơn sản phẩm, việc trừ tồn kho nằm ở quầy bán lẻ, và tách riêng giúp gọn hơn. AI đề xuất những chỗ cần sửa nếu áp dụng như vậy. | Quyết định gói, sản phẩm và vé Spa lẻ mỗi cái có bill riêng, không gộp chung. Kiểm tra những phần AI gợi ý sửa và điều chỉnh cho phù hợp với đồ án. |
+
+- **Thời điểm truy cập (UTC+7):** 16/10/2026, 17:00
+- **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Chốt căn cứ tính điểm Loyalty: tính trên số tiền phải trả sau voucher hay trên tổng tiền trước khi áp voucher. | Điểm tích lũy của hội viên nên tính dựa trên số tiền phải trả hay dựa trên tổng tiền lúc chưa áp dụng voucher | AI đối chiếu kế hoạch đồ án của nhóm và đề nghị tính điểm trên số tiền thực phải trả, với bốn lý do: tránh vòng lặp lạm dụng điểm, vì hội viên đổi điểm lấy voucher rồi dùng voucher đó vẫn được tích điểm trên phần đã giảm. Điểm khớp với doanh thu thực, vì doanh thu, tổng chi tiêu 12 tháng và điểm dùng chung một con số. Xét hạng nhất quán, vì tổng chi tiêu 12 tháng cũng cộng số tiền phải trả. Cài đặt đơn giản, chỉ cần lấy phần nguyên của số tiền phải trả chia 1.000. | Quyết định tính điểm trên số tiền phải trả (`ThanhTien`) như kế hoạch ban đầu. |
+
+- **Thời điểm truy cập (UTC+7):** 16/10/2026, 17:30
+- **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Chốt cột dùng để tính doanh thu trong các báo cáo | Nên ghi doanh thu tính theo `ThanhTien` hay `TongTien`. Nên tính theo cái nào | AI khuyên tính theo `ThanhTien`, vì `ThanhTien = TongTien - GiamGia` là số tiền hội viên thực trả sau voucher, còn `TongTien` là tổng trước giảm giá nên làm doanh thu cao hơn thực tế mỗi khi có voucher. | Quyết định chọn tính doanh thu theo `ThanhTien`. |
+
+- **Thời điểm truy cập (UTC+7):** 16/10/2026, 21:00
+- **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Quyết định có bổ sung thực thể phiếu điều chỉnh kho hay dùng chung với phiếu nhập kho. | Tôi có nên bổ sung thực thể `PHIEU_DIEU_CHINH`, `CHI_TIET_PHIEU_DIEU_CHINH` không, vì theo quản lí kho thì tôi có phiếu điều chỉnh kho | AI đối chiếu đặc tả và khuyên không thêm hai thực thể mới. Lý do: hai loại phiếu có cùng cấu trúc (một chi nhánh, một nhân viên lập, nhiều dòng sản phẩm và số lượng, không lặp sản phẩm trong một phiếu, cùng tác động lên `TON_KHO`). Tách ra phải nhân đôi các BR, bảng Đọc/Ghi và phải chia lại tần suất 12 phiếu mỗi ngày mà không có căn cứ. AI đề xuất giữ một cặp thực thể có `LoaiPhieu`, `LyDo` (bắt buộc khi là Điều chỉnh) và `MaNhanVien`. | Quyết định không thêm thực thể mới và đổi tên thành `PHIEU_KHO` / `CHI_TIET_PHIEU_KHO` dùng chung cho cả nhập và điều chỉnh, cập nhật lại các mục liên quan. |
+
+- **Thời điểm truy cập (UTC+7):** 20/10/2026, 13:30
+- **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Rà soát các quy tắc nghiệp vụ (BR) ở mục 2.1.3 về tính đầy đủ và mức độ phù hợp với kế hoạch đồ án. | Hãy rà soát các BR của phân hệ hóa đơn, bán lẻ và Loyalty trong mục 2.1.3 xem còn thiếu BR nào hay có BR nào mâu thuẫn so với kế hoạch đồ án không. | AI liệt kê các BR thừa, trùng hoặc chứa nội dung không thuộc mức quan niệm và đề xuất bỏ hoặc rút gọn. | Xem xét và xóa các BR không phù hợp, rút gọn các BR còn lại để chỉ mô tả quan hệ và bản số. Kiểm chứng: đối chiếu kế hoạch đồ án và đề bài. Trạng thái: Đã kiểm chứng. |
+
+- **Thời điểm truy cập (UTC+7):** 29/10/2026, 17:30
+- **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Đánh giá phương án xét hạng Loyalty: thêm bảng chi tiêu theo tháng cùng job xét hạng hằng đêm, hay xét hạng ngay sau mỗi lần thanh toán. | Tôi cần xét hạng hội viên theo chi tiêu 12 tháng. Nên thêm bảng chi tiêu theo tháng và dùng job xét hạng hằng đêm hay xét hạng ngay sau mỗi lần thanh toán. Đánh giá chi phí hiệu suất từng cái. | AI nhận xét chung và thiên về phương án bảng chi tiêu tháng và job xét hạng đêm: chi phí thêm một bảng và một job là nhỏ, đổi lại thanh toán không bị chậm. Phương án xét hạng ngay sau thanh toán đơn giản hơn nhưng làm nặng giao dịch thanh toán. | Quyết định sau khi thanh toán chỉ cộng điểm và cộng chi tiêu tháng. Hạng do job hằng đêm cập nhật. Kiểm chứng: đối chiếu bài toán 4 trong đề bài. Trạng thái: Đã kiểm chứng. |
 
 ### 1.4. Châu Phụng Mỹ - 24127453
 
@@ -2738,13 +2772,29 @@ Ghi các lượt AI hỗ trợ chuyển ERD sang lược đồ quan hệ, xác �
 
 ### 2.3. Ngô Tuyết Quyên - 24127527
 
-- **Thời điểm truy cập (UTC+7):** 29/10/2026, 19:15; 01/11/2026, 13:15
+
+- **Thời điểm truy cập (UTC+7):** 27/10/2026, 15:00
+- **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Đánh giá lý do giữ các cột iữ cột ThanhTien vì nhóm tôi quyết định là phi chuẩn hóa có chủ đích thì có giúp tăng hiệu suất hơn không vì có báo cáo doanh thu mỗi tháng/quý/năm. |dẫn xuất `ThanhTien` và `TongTien` trong `HOA_DON` như một quyết định phi chuẩn hóa có chủ đích. | Khi có báo cáo doanh thu theo tháng, quý, năm, AI cho rằng nên giữ cả hai cột vì mỗi cột phục vụ một mục đích. `TongTien` là tổng tiền các dòng chi tiết trước giảm giá, tính bằng `SUM(SoLuong × DonGia)` trên `CHI_TIET_HOA_DON`. Lưu sẵn trên `HOA_DON` thì báo cáo không phải JOIN và SUM lại mỗi lần. `ThanhTien` là số tiền thực thu sau voucher và là cột dùng để tính doanh thu, nên báo cáo chỉ cần `SUM(ThanhTien)` và đọc `NgayLap`, `ThanhTien` trên `HOA_DON`. Nếu chỉ giữ `TongTien` thì doanh thu bị cao hơn thực tế mỗi khi có voucher, còn nếu chỉ giữ `ThanhTien` thì mất tổng tiền trước giảm giá. AI còn gợi ý có thể thêm covering index trên `NgayLap` và một bảng tổng hợp doanh thu theo tháng, cập nhật theo lịch hoặc khi chốt tháng. | Quyết giữ `ThanhTien` và `TongTien` trong `HOA_DON`, vì báo cáo doanh thu theo tháng, quý, năm cần `ThanhTien` còn `TongTien` tránh phải JOIN và SUM lại `CHI_TIET_HOA_DON`. |
+
+- **Thời điểm truy cập (UTC+7):** 29/10/2026, 19:00
 - **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
 | Rà soát phần phụ thuộc hàm và đánh giá dạng chuẩn ở mục 3.2.3 gồm hóa đơn, bán lẻ, kho, Loyalty để phát hiện sai sót. | "Hãy review mục 3.2.3 của báo cáo bao gồm phụ thuộc hàm, khóa ứng viên và dạng chuẩn của các bảng phần của Quyên. Xem phụ thuộc hàm nào bị thiếu hoặc sai, dạng chuẩn nào chưa chính xác hoặc chỗ nào bị mâu thuẫn" | AI chỉ ra các điểm cần xem lại trong phụ thuộc hàm và kết luận dạng chuẩn. | Tôi tự kiểm tra từng mục và quyết định `HanSuDung` của `DOI_VOUCHER` được chốt lúc đổi voucher, không đổi khi sửa số ngày hiệu lực của ưu đãi sau đó nên không phụ thuộc vào `MaUuDai` và `NgayDoi`. Cách kiểm chứng: đối chiếu lược đồ ở mục 3.1. Trạng thái: Đã kiểm chứng. |
-| Góp ý thiết kế các bảng Loyalty ở mức lược đồ. | "Hãy góp ý cách thiết kế bảng`TAI_KHOAN_LOYALTY`và `CHI_TIEU_THANG_HOI_VIEN`, có cần lưu thuộc tính `TongChiTieu12Thang` không" | AI nhận xét việc lưu sẵn tổng chi tiêu 12 tháng so với tính từ chi tiêu từng tháng. | Tôi quyết định bỏ cột `TongChiTieu12Thang` khỏi `TAI_KHOAN_LOYALTY`. Thanh toán chỉ cộng `ThanhTien` vào dòng tháng của `CHI_TIEU_THANG_HOI_VIEN`; tổng 12 tháng tính từ các dòng này khi cần. `MaHang` được xem là thuộc tính suy diễn (lưu sẵn, job đêm cập nhật). Kiểm chứng: đối chiếu với lược đồ mục 3.1 và ma trận CRUD mục 3.6. Trạng thái: Đã kiểm chứng. |
+
+- **Thời điểm truy cập (UTC+7):**01/11/2026, 13:00
+- **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Góp ý thiết kế các bảng Loyalty ở mức lược đồ. | "Hãy góp ý cách thiết kế bảng`TAI_KHOAN_LOYALTY`và `CHI_TIEU_THANG_HOI_VIEN`, có cần lưu thuộc tính `TongChiTieu12Thang` không" | AI nhận xét việc lưu sẵn tổng chi tiêu 12 tháng so với tính từ chi tiêu từng tháng. | Quyết định bỏ cột `TongChiTieu12Thang` khỏi `TAI_KHOAN_LOYALTY`. Thanh toán chỉ cộng `ThanhTien` vào dòng tháng của `CHI_TIEU_THANG_HOI_VIEN`. Tổng 12 tháng tính từ các dòng này khi cần. `MaHang` được xem là thuộc tính suy diễn (lưu sẵn, job đêm cập nhật). |
+
+
 
 ### 2.4. Châu Phụng Mỹ - 24127453
 
@@ -2780,12 +2830,12 @@ Ghi các lượt AI hỗ trợ DDL, dữ liệu giả lập, chỉ mục, phân 
 
 ### 3.3. Ngô Tuyết Quyên - 24127527
 
-- **Thời điểm truy cập (UTC+7):** 01/11/2026; 00:30
+- **Thời điểm truy cập (UTC+7):** 01/11/2026, 00:30
 - **Công cụ AI:** Claude; Sonnet 5.5; https://claude.ai/
 
 | Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
 | :--- | :--- | :--- | :--- |
-| Chốt lịch chạy job xét hạng hằng đêm và các job báo cáo toàn chuỗi để không chạy chồng nhau. | "Hệ thống có job đêm xét hạng hội viên và có các job chạy báo cáo khác, gợi ý khung giờ mỗi job để không bị trùng với nhau và lí do vì sao." | AI chỉ ra hai nhóm job chạy sát nhau có thể chồng lên nhau và đề xuất tách giờ | Tôi chọn xét hạng lúc 00:00, báo cáo toàn chuỗi lúc 01:00 (trước đó cả hai đều là 00:00). Đây mới là đề xuất thiết kế, chưa cài đặt và chưa đo. Kiểm chứng: đối chiếu CN21 và BR-REP. Trạng thái: Đã kiểm chứng. |
+| Chốt lịch chạy job xét hạng hằng đêm và các job báo cáo toàn chuỗi để không chạy chồng nhau. | Hệ thống có job đêm xét hạng hội viên và có các job chạy báo cáo khác, gợi ý khung giờ mỗi job để không bị trùng với nhau và lí do vì sao. | AI chỉ ra hai nhóm job chạy sát nhau có thể chồng lên nhau và đề xuất tách giờ | Tôi chọn xét hạng lúc 00:00, báo cáo toàn chuỗi lúc 01:00 (trước đó cả hai đều là 00:00). Đây mới là đề xuất thiết kế, chưa cài đặt và chưa đo. |
 
 ### 3.4. Châu Phụng Mỹ - 24127453
 
