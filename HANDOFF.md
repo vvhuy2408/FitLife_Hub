@@ -308,6 +308,14 @@ ounded=0;arcSize=0;) để tạo sự đối lập trực quan rõ ràng, không
 - Chưa có URL bản sơ đồ chính thức được cung cấp trong tác vụ này; phần liên kết Drive của báo cáo còn là placeholder. Chưa kiểm tra nội dung Drive hoặc Jira.
 - Sau phiên tạo context, Huy đã yêu cầu sửa báo cáo và chốt hai chính sách: đổi thời hạn/định mức của mã gói đã phát sinh đăng ký phải tạo mã mới; vé Spa chỉ dùng tại chi nhánh lập hóa đơn. Chỉ các vấn đề ghi đã sửa trong bản 1.1 là hoàn tất ở mức tài liệu; không suy ra đã cài đặt hoặc kiểm thử SQL.
 
+## Cập nhật v1.3 ngày 06/11/2026 — Task 1 phần Vỹ
+
+- Người dùng xác nhận mình là Vỹ và chỉ yêu cầu Task 1 tạo bảng phần PT, Lịch tập, InBody theo `Task mức vật lí.docx` tại thư mục cha repo. Đã đọc phần quy ước/Task 1 và đối chiếu báo cáo local hiện tại; không triển khai các task dữ liệu, thủ tục, trigger, tối ưu hay ghép CSDL chung.
+- Đã tạo [tables-pt.sql](sql/01-schema/tables-pt.sql), [foreign-keys-pt.sql](sql/01-schema/foreign-keys-pt.sql) và [hướng dẫn phần PT](sql/01-schema/huong-dan-pt.md): 9 bảng, 50 cột, 9 PK, 7 IDENTITY, 14 FK, 2 UNIQUE, 2 unique filtered index chống trùng lịch, 15 CHECK và 6 DEFAULT. FK tách riêng theo file task; cần bảng của Huy/Mỹ trước khi thêm FK.
+- Giữ tên/kiểu/NULL theo từ điển 4.1.2; BMI là cột lưu, thủ tục tính theo mục 4.2 chưa được viết. Ghi rõ mâu thuẫn `BR-PT07` bắt buộc chứng chỉ nhưng từ điển cho NULL, biểu thức `RB-REL-02` còn dùng ngày hết hạn cho PT, các mã RB dẫn nhầm và quy tắc chưa được DDL bảo đảm. Chưa sửa báo cáo hoặc quyết định thay nhóm.
+- Kiểm tra thực tế: chạy DDL trên SQL Server 2022 Express local `16.0.1210.3` trong schema cô lập ở `tempdb`, dùng bốn bảng đích giả lập chỉ có PK INT. Đủ cấu trúc, FK bật/trusted, các DEFAULT và 20 trường hợp vi phạm bị từ chối; kiểm tra lịch hủy đặt lại và nhiều lần đo mỗi buổi. Đã rollback toàn bộ cấu trúc/dữ liệu thử và xác nhận schema không còn tồn tại.
+- Đây là kết quả kiểm tra DDL cô lập của AI, chưa phải tích hợp với script thật của nhóm, chưa kiểm thử giao dịch đồng thời/hiệu năng, chưa cài vào CSDL đồ án, chưa được Huy review. Không sửa Drive hoặc đánh dấu Jira; không commit/push.
+
 ## Cập nhật v1.2 ngày 29/10/2026
 
 - Theo yêu cầu Huy, sửa sơ bộ mục 3.6: KB2 chỉ đọc đăng ký gói, KB1 đọc thêm GOI_DICH_VU, CN06 có ma trận riêng cho lịch/ca/KTV/hóa đơn vé, thêm dòng CN21 xét hạng đêm.
