@@ -4,11 +4,10 @@ GO
 CREATE TABLE CHUC_VU (
     MaChucVu        INT IDENTITY(1,1)   NOT NULL,
     TenCV           NVARCHAR(50)        NOT NULL,
-    HeSoLuong       DECIMAL(5,2)        NOT NULL,
+    HeSoLuong       DECIMAL(5,2)        NOT NULL    CONSTRAINT DF_CHUC_VU_HeSoLuong DEFAULT 1.0,
 
     CONSTRAINT PK_CHUC_VU PRIMARY KEY (MaChucVu),
     CONSTRAINT UQ_CHUC_VU_TenCV UNIQUE (TenCV),
-    CONSTRAINT DF_CHUC_VU_HeSoLuong DEFAULT 1.0 FOR HeSoLuong,
     CONSTRAINT CK_CHUC_VU_HeSoLuong CHECK (HeSoLuong > 0)
 );
 GO
@@ -18,16 +17,12 @@ CREATE TABLE CHI_NHANH (
     TenCN           NVARCHAR(100)       NOT NULL,
     DiaChi          NVARCHAR(255)       NOT NULL,
     Sdt             VARCHAR(15)         NOT NULL,
-    GioMoCua        TIME(0)             NOT NULL,
-    GioDongCua      TIME(0)             NOT NULL,
-    SucChua         INT                 NOT NULL,
-    TrangThai       NVARCHAR(20)        NOT NULL,
+    GioMoCua        TIME(0)             NOT NULL    CONSTRAINT DF_CHI_NHANH_GioMoCua DEFAULT '06:00',
+    GioDongCua      TIME(0)             NOT NULL    CONSTRAINT DF_CHI_NHANH_GioDongCua DEFAULT '22:00',
+    SucChua         INT                 NOT NULL    CONSTRAINT DF_CHI_NHANH_SucChua DEFAULT 600,
+    TrangThai       NVARCHAR(20)        NOT NULL    CONSTRAINT DF_CHI_NHANH_TrangThai DEFAULT N'HoatDong',
 
     CONSTRAINT PK_CHI_NHANH PRIMARY KEY (MaCN),
-    CONSTRAINT DF_CHI_NHANH_GioMoCua DEFAULT '06:00' FOR GioMoCua,
-    CONSTRAINT DF_CHI_NHANH_GioDongCua DEFAULT '22:00' FOR GioDongCua,
-    CONSTRAINT DF_CHI_NHANH_SucChua DEFAULT 600 FOR SucChua,
-    CONSTRAINT DF_CHI_NHANH_TrangThai DEFAULT N'HoatDong' FOR TrangThai,
     CONSTRAINT CK_CHI_NHANH_SucChua CHECK (SucChua > 0),
     CONSTRAINT CK_CHI_NHANH_GioVung CHECK (GioDongCua > GioMoCua)
 );
@@ -37,10 +32,9 @@ CREATE TABLE DICH_VU_CHI_NHANH (
     MaDVCN          INT IDENTITY(1,1)   NOT NULL,
     MaCN            INT                 NOT NULL,
     TenDichVu       NVARCHAR(100)       NOT NULL,
-    TrangThai       NVARCHAR(20)        NOT NULL,
+    TrangThai       NVARCHAR(20)        NOT NULL    CONSTRAINT DF_DICH_VU_CHI_NHANH_TrangThai DEFAULT N'HoatDong',
 
     CONSTRAINT PK_DICH_VU_CHI_NHANH PRIMARY KEY (MaDVCN),
-    CONSTRAINT DF_DICH_VU_CHI_NHANH_TrangThai DEFAULT N'HoatDong' FOR TrangThai
 );
 GO
 
@@ -108,10 +102,9 @@ CREATE TABLE CHINH_SACH_HOA_HONG (
     NgayHieuLuc     DATE                NOT NULL,
     NgayHetHieuLuc  DATE                NULL,
     MaNV_Duyet      INT                 NOT NULL,
-    TrangThai       NVARCHAR(20)        NOT NULL,
+    TrangThai       NVARCHAR(20)        NOT NULL    CONSTRAINT DF_CHINH_SACH_HOA_HONG_TrangThai DEFAULT N'HieuLuc',
 
     CONSTRAINT PK_CHINH_SACH_HOA_HONG PRIMARY KEY (MaChinhSach),
-    CONSTRAINT DF_CHINH_SACH_HOA_HONG_TrangThai DEFAULT N'HieuLuc' FOR TrangThai,
     CONSTRAINT CK_CHINH_SACH_HOA_HONG_GiaTri CHECK (DonGia IS NOT NULL OR TyLeHoaHong IS NOT NULL),
     CONSTRAINT CK_CHINH_SACH_HOA_HONG_Ngay CHECK (NgayHetHieuLuc IS NULL OR NgayHetHieuLuc >= NgayHieuLuc)
 );
@@ -123,11 +116,10 @@ CREATE TABLE HOA_HONG_BUOI_TAP (
     MaHLV           INT                 NOT NULL,
     MaCN            INT                 NOT NULL,
     SoTienHoaHong   DECIMAL(18,2)       NOT NULL,
-    ThoiGianGhiNhan DATETIME2(0)        NOT NULL,
+    ThoiGianGhiNhan DATETIME2(0)        NOT NULL    CONSTRAINT DF_HOA_HONG_BUOI_TAP_ThoiGianGhiNhan DEFAULT GETDATE(),
 
     CONSTRAINT PK_HOA_HONG_BUOI_TAP PRIMARY KEY (MaHoaHong),
     CONSTRAINT UQ_HOA_HONG_BUOI_TAP_MaBuoiTap UNIQUE (MaBuoiTap),
-    CONSTRAINT DF_HOA_HONG_BUOI_TAP_ThoiGianGhiNhan DEFAULT GETDATE() FOR ThoiGianGhiNhan,
     CONSTRAINT CK_HOA_HONG_BUOI_TAP_SoTien CHECK (SoTienHoaHong >= 0)
 );
 GO
@@ -136,15 +128,12 @@ CREATE TABLE TONG_HOP_DOANH_THU_NGAY (
     MaTongHopDT     INT IDENTITY(1,1)   NOT NULL,
     MaCN            INT                 NOT NULL,
     Ngay            DATE                NOT NULL,
-    TongDoanhThu    DECIMAL(18,2)       NOT NULL,
-    SoHoaDon        INT                 NOT NULL,
-    NgayCapNhatCuoi DATETIME2(0)        NOT NULL,
+    TongDoanhThu    DECIMAL(18,2)       NOT NULL    CONSTRAINT DF_TONG_HOP_DOANH_THU_NGAY_TongDoanhThu DEFAULT 0,
+    SoHoaDon        INT                 NOT NULL    CONSTRAINT DF_TONG_HOP_DOANH_THU_NGAY_SoHoaDon DEFAULT 0,
+    NgayCapNhatCuoi DATETIME2(0)        NOT NULL    CONSTRAINT DF_TONG_HOP_DOANH_THU_NGAY_NgayCapNhat DEFAULT GETDATE(),
 
     CONSTRAINT PK_TONG_HOP_DOANH_THU_NGAY PRIMARY KEY (MaTongHopDT),
     CONSTRAINT UQ_TONG_HOP_DOANH_THU_NGAY_CN_Ngay UNIQUE (MaCN, Ngay),
-    CONSTRAINT DF_TONG_HOP_DOANH_THU_NGAY_TongDoanhThu DEFAULT 0 FOR TongDoanhThu,
-    CONSTRAINT DF_TONG_HOP_DOANH_THU_NGAY_SoHoaDon DEFAULT 0 FOR SoHoaDon,
-    CONSTRAINT DF_TONG_HOP_DOANH_THU_NGAY_NgayCapNhat DEFAULT GETDATE() FOR NgayCapNhatCuoi,
     CONSTRAINT CK_TONG_HOP_DOANH_THU_NGAY_TongDoanhThu CHECK (TongDoanhThu >= 0),
     CONSTRAINT CK_TONG_HOP_DOANH_THU_NGAY_SoHoaDon CHECK (SoHoaDon >= 0)
 );
@@ -155,13 +144,11 @@ CREATE TABLE TONG_HOP_CHECKIN_GIO (
     MaCN            INT                 NOT NULL,
     Ngay            DATE                NOT NULL,
     KhungGio        INT                 NOT NULL, -- Từ 0 đến 23 đại diện cho giờ trong ngày
-    SoLuotCheckIn   INT                 NOT NULL,
-    NgayCapNhatCuoi DATETIME2(0)        NOT NULL,
+    SoLuotCheckIn   INT                 NOT NULL    CONSTRAINT DF_TONG_HOP_CHECKIN_GIO_SoLuot DEFAULT 0,
+    NgayCapNhatCuoi DATETIME2(0)        NOT NULL    CONSTRAINT DF_TONG_HOP_CHECKIN_GIO_NgayCapNhat DEFAULT GETDATE(),
 
     CONSTRAINT PK_TONG_HOP_CHECKIN_GIO PRIMARY KEY (MaTongHopCI),
     CONSTRAINT UQ_TONG_HOP_CHECKIN_GIO_CN_Ngay_Gio UNIQUE (MaCN, Ngay, KhungGio),
-    CONSTRAINT DF_TONG_HOP_CHECKIN_GIO_SoLuot DEFAULT 0 FOR SoLuotCheckIn,
-    CONSTRAINT DF_TONG_HOP_CHECKIN_GIO_NgayCapNhat DEFAULT GETDATE() FOR NgayCapNhatCuoi,
     CONSTRAINT CK_TONG_HOP_CHECKIN_GIO_KhungGio CHECK (KhungGio BETWEEN 0 AND 23),
     CONSTRAINT CK_TONG_HOP_CHECKIN_GIO_SoLuot CHECK (SoLuotCheckIn >= 0)
 );
