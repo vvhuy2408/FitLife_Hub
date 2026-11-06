@@ -340,7 +340,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ##### 2.1.1.4. Quy tắc Dịch vụ Spa & Kỹ thuật viên (BR-SPA)
 
 - **BR-SPA01:** Dịch vụ Spa tại FitLife Hub chỉ được cung cấp dưới hình thức Vé Spa lẻ (định mức 1 lượt sử dụng); hệ thống không áp dụng hình thức gói Spa dài hạn theo tháng. Mỗi lần bán vé Spa lẻ tạo đúng một hóa đơn thanh toán riêng biệt tại quầy, không gộp chung với gói tập hay hàng hóa khác và không tạo bản ghi trong bảng bản ghi đăng ký gói.  
-- **BR-SPA02:** Kỹ thuật viên (KTV) Spa là một chức danh chuyên môn thuộc thực thể Nhân sự; kế thừa các thông tin định danh và lịch sử điều chuyển từ hồ sơ nhân sự. Mỗi chi nhánh có định mức 4 KTV Spa (toàn hệ thống 48 KTV). KTV chỉ được tiếp nhận lịch hẹn Spa tại chi nhánh mà mình đang công tác hợp lệ vào ngày hẹn đó.  
+- **BR-SPA02:** Kỹ thuật viên (KTV) Spa là một chức danh chuyên môn thuộc thực thể Nhân sự; kế thừa các thông tin định danh và lịch sử điều chuyển từ hồ sơ nhân sự. Mỗi chi nhánh có định mức 4 KTV Spa (toàn hệ thống 48 KTV). Trạng thái KTV chỉ nhận `DangLamViec` hoặc `DaNghiViec`, mặc định `DangLamViec`, thống nhất với HLV. Khi đặt hoặc đổi người phụ trách lịch Spa, KTV được chọn phải có trạng thái `DangLamViec` và đang công tác hợp lệ tại chi nhánh vào ngày hẹn. KTV `DaNghiViec` không được nhận lịch mới; hồ sơ và lịch sử dịch vụ vẫn được giữ lại.
 - **BR-SPA03:** Mỗi lịch hẹn Spa do đúng một KTV đảm nhận và diễn ra trong đúng một ca 60 phút (dùng chung danh mục khung giờ với lịch tập PT). Trong cùng một ngày và một ca làm việc, mỗi KTV Spa chỉ nhận tối đa một lịch hẹn chưa hủy (trạng thái đã đặt hoặc đã hoàn thành). Hệ thống chặn tuyệt đối việc xếp lịch trùng ca cho KTV.
 - **BR-SPA04:** Hệ thống áp dụng quy trình thanh toán trước: Hội viên bắt buộc phải mua vé Spa lẻ tại quầy để có mã hóa đơn hợp lệ, sau đó mới dùng mã hóa đơn này để đặt lịch hẹn Spa. Mỗi lịch hẹn Spa gắn với đúng một hóa đơn vé Spa lẻ, thuộc đúng hội viên và diễn ra tại đúng chi nhánh lập hóa đơn đó. Tại một thời điểm, mỗi hóa đơn vé Spa lẻ chỉ được sử dụng cho tối đa một lịch hẹn chưa hủy; lịch đã hoàn thành vẫn được tính là chưa hủy nên vé không được dùng lại sau khi đã sử dụng.
 - **BR-SPA05:** Hội viên chỉ được phép hủy lịch hẹn Spa trước giờ bắt đầu của ca hẹn tối thiểu 2 giờ. Khi hủy hợp lệ, hệ thống ghi nhận, chuyển trạng thái sang đã hủy và giải phóng hóa đơn vé Spa lẻ liên kết để hội viên có thể đặt lại vào ca khác. Thời hạn hủy phụ thuộc giờ bắt đầu trong ca đó.
@@ -356,7 +356,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-PT01:** Hội viên chỉ được đặt lịch khi có gói PT còn hiệu lực và số buổi PT còn lại lớn hơn số lịch hẹn của chính gói đó đang ở trạng thái “Đã đặt”. Việc kiểm tra và tạo lịch hẹn phải thuộc cùng một giao dịch.
 - **BR-PT02:** Lịch PT sử dụng các ca cố định, mỗi ca 60 phút trong khung giờ hoạt động từ 06:00 đến 21:00; hội viên chỉ chọn một ca đã được khai báo.
 - **BR-PT03:** Một PT trong cùng một ngày và một ca chỉ có tối đa một lịch hẹn chưa hủy.
-- **BR-PT04:** PT được đặt phải đang làm việc tại chi nhánh được chọn vào ngày tập; ca dạy, chi nhánh và ngày tập phải hợp lệ trước khi ghi lịch hẹn.
+- **BR-PT04:** Trạng thái HLV chỉ nhận `DangLamViec` hoặc `DaNghiViec`, mặc định `DangLamViec`, thống nhất với KTV. Khi đặt hoặc đổi người phụ trách lịch PT, HLV được chọn phải có trạng thái `DangLamViec` và đang công tác hợp lệ tại chi nhánh được chọn vào ngày tập; ca dạy, chi nhánh và ngày tập phải hợp lệ trước khi ghi lịch hẹn. HLV `DaNghiViec` không được nhận lịch mới; hồ sơ, lịch sử buổi tập và hoa hồng đã phát sinh vẫn được giữ lại.
 - **BR-PT05:** Hội viên chỉ được hủy lịch trước giờ bắt đầu ca tối thiểu 2 giờ. Yêu cầu hủy trễ bị từ chối hoặc chuyển sang quy trình xử lý thủ công.
 - **BR-PT06:** Đặt hoặc hủy lịch không làm thay đổi số buổi PT còn lại. Số buổi chỉ giảm khi buổi tập được xác nhận hoàn thành và không được âm.
 - **BR-PT07:** HLV có thể phụ trách nhiều chuyên môn. Mỗi dòng chuyên môn bắt buộc có chứng chỉ không rỗng và ngày cấp hợp lệ, không sau ngày nhập hồ sơ theo UTC+7. Có thể tạo hồ sơ HLV trước nhưng chỉ thêm chuyên môn khi đủ chứng chỉ/ngày cấp. Hội viên được tra cứu hồ sơ và lọc HLV theo chuyên môn.
@@ -446,6 +446,8 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
   - Chính sách theo chi nhánh/thời gian hiệu lực phải được Ban Giám đốc phê duyệt.
 - **BR-STAFF05:** Chỉ buổi PT hoàn thành mới phát sinh hoa hồng. Tỷ lệ/chính sách được đối chiếu tại chi nhánh diễn ra buổi tập và ngày tập.
 - **BR-STAFF06:** Mỗi bản ghi điều chuyển ghi nhận nhân sự làm việc tại đúng một chi nhánh trong một giai đoạn. Quyết định điều chuyển nhân sự toàn chuỗi do Ban Giám đốc phê duyệt.
+
+Quy ước chung cho HLV và KTV: trước khi chuyển sang `DaNghiViec`, phải xử lý các lịch sắp tới còn `DaDat` của người đó theo quy trình hợp lệ; nếu còn lịch chưa được xử lý thì từ chối chuyển trạng thái. Không tự xóa lịch hoặc tự hủy bỏ quyền lợi đã thanh toán. Trạng thái hiện tại không làm mất tính hợp lệ của lịch sử đã phát sinh; không dùng `Ban`/`Ranh` làm trạng thái công tác vì việc trống ca được xác định từ lịch hẹn. Miền trạng thái được bảo đảm bằng CHECK; điều kiện nhận lịch và chuyển trạng thái cần procedure/trigger cùng cơ chế khóa khi có yêu cầu đồng thời.
 
 ##### 2.1.4.3. Quy tắc Giám sát Lấp đầy & Báo cáo định kỳ (BR-REP)
 
@@ -1045,6 +1047,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | `RB-DOM-19` | Tháng chi tiêu của hội viên từ 1 đến 12 và tổng chi tiêu tháng không âm | `CHI_TIEU_THANG_HOI_VIEN` | Miền giá trị | Hóa đơn & Bán lẻ |
 | `RB-DOM-20` | Điểm cần đổi, giá trị giảm và số ngày hiệu lực của ưu đãi voucher phải lớn hơn 0 | `UU_DAI_VOUCHER` | Miền giá trị | Hóa đơn & Bán lẻ |
 | `RB-DOM-21` | Loại biến động điểm hợp lệ ('CongDiem', 'TruDiem') | `LICH_SU_TICH_DIEM` | Miền giá trị | Hóa đơn & Bán lẻ |
+| `RB-DOM-22` | Trạng thái công tác HLV và KTV chỉ nhận 'DangLamViec' hoặc 'DaNghiViec', mặc định 'DangLamViec' | `HUAN_LUYEN_VIEN`, `KY_THUAT_VIEN` | Miền giá trị | PT & Lịch tập, Hội viên & Dịch vụ |
 | `RB-ATT-01` | Ngày hết hạn Trọn gói không trước ngày bắt đầu; các cột hạn, số buổi và chi nhánh có mẫu NULL phù hợp loại đăng ký | `DANG_KY_GOI` | Liên thuộc tính | Hội viên & Dịch vụ |
 | `RB-ATT-02` | Số tiền giảm giá không âm và không vượt quá tổng tiền hóa đơn | `HOA_DON` | Liên thuộc tính | Hóa đơn & Bán lẻ |
 | `RB-ATT-03` | Thành tiền hóa đơn phải bằng Tổng tiền trừ đi Giảm giá | `HOA_DON` | Liên thuộc tính | Hóa đơn & Bán lẻ |
@@ -1076,8 +1079,8 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | `RB-TUP-15` | Mỗi mã gói chỉ xuất hiện tối đa một dòng trong cùng một hóa đơn; nhiều đơn vị cùng giá dùng SoLuong, khác giá phải tách hóa đơn | `CHI_TIET_HOA_DON` | Liên bộ | Hóa đơn & Bán lẻ |
 | `RB-REL-01` | Điều kiện xác thực khi thêm lượt Check-in (Thẻ hoạt động và gói hợp lệ tại thời điểm quét) | `LICH_SU_CHECKIN`, `THE_HOI_VIEN`, `DANG_KY_GOI`, `GOI_DICH_VU`, `THIET_BI` | Liên quan hệ | Hội viên & Dịch vụ |
 | `RB-REL-02` | Điều kiện đặt lịch PT: đăng ký đang hoạt động, đúng hội viên/chi nhánh, đã đến ngày bắt đầu vào ngày tập và còn buổi chưa được giữ chỗ; không kiểm tra hạn tháng | `LICH_HEN_PT`, `DANG_KY_GOI`, `GOI_DICH_VU` | Liên quan hệ | PT & Lịch tập |
-| `RB-REL-03` | HLV chỉ được nhận lịch dạy tại chi nhánh mà mình đang công tác vào ngày tập | `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | PT & Lịch tập, Chi nhánh & Nhân sự |
-| `RB-REL-04` | KTV Spa chỉ được nhận lịch hẹn tại chi nhánh mà mình đang công tác vào ngày hẹn | `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN` | Liên quan hệ | Hội viên & Dịch vụ, Chi nhánh & Nhân sự |
+| `RB-REL-03` | Khi nhận lịch PT, HLV phải đang làm việc và công tác đúng chi nhánh vào ngày tập | `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `HUAN_LUYEN_VIEN` | Liên quan hệ | PT & Lịch tập, Chi nhánh & Nhân sự |
+| `RB-REL-04` | Khi nhận lịch Spa, KTV phải đang làm việc và công tác đúng chi nhánh vào ngày hẹn | `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN`, `KY_THUAT_VIEN` | Liên quan hệ | Hội viên & Dịch vụ, Chi nhánh & Nhân sự |
 | `RB-REL-05` | Hóa đơn vé Spa đúng hội viên, đúng chi nhánh và tối đa một lịch chưa hủy | `LICH_HEN_SPA`, `HOA_DON`, `CHI_TIET_HOA_DON`, `GOI_DICH_VU` | Liên quan hệ, kèm điều kiện duy nhất liên bộ | Hội viên & Dịch vụ, Hóa đơn & Bán lẻ |
 | `RB-REL-06` | Tổng lượng bán theo sản phẩm/chi nhánh không vượt tồn trước giao dịch; trừ đúng một lần và tồn sau không âm | `CHI_TIET_HOA_DON`, `HOA_DON`, `TON_KHO` | Liên quan hệ | Hóa đơn & Bán lẻ |
 | `RB-REL-07` | Đổi voucher đúng tài khoản hội viên/ưu đãi và đủ điểm trước giao dịch; tạo voucher/lịch sử/trừ điểm nguyên tử | `DOI_VOUCHER`, `TAI_KHOAN_LOYALTY`, `UU_DAI_VOUCHER` | Liên quan hệ | Hóa đơn & Bán lẻ |
@@ -1175,8 +1178,8 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 ###### 4. Ràng buộc KTV Spa phải đang công tác tại chi nhánh vào ngày hẹn (`RB-REL-04`)
 - **Loại ràng buộc:** Liên quan hệ (Inter-relational)
-- **Nội dung:** Kỹ thuật viên Spa chỉ được tiếp nhận lịch hẹn Spa tại chi nhánh mà mình đang công tác hợp lệ vào đúng ngày hẹn dịch vụ.
-- **Bối cảnh:** `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN`
+- **Nội dung:** Kỹ thuật viên Spa chỉ được tiếp nhận lịch hẹn Spa tại chi nhánh mà mình đang công tác hợp lệ vào đúng ngày hẹn dịch vụ. Khi đặt mới hoặc đổi KTV, phải kiểm tra thêm `KY_THUAT_VIEN.TrangThai = N'DangLamViec'` trong cùng giao dịch. Đây là điều kiện tại thời điểm nhận lịch; không áp trạng thái hiện tại lên mọi dòng lịch sử trong biểu thức dưới đây.
+- **Bối cảnh:** `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN`, `KY_THUAT_VIEN`.
 - **Biểu thức vị từ logic:**
   $$\forall sh \in \text{LICH\_HEN\_SPA} \Big( \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN} \big( dc.\text{MaNV} = sh.\text{MaKTV} \;\wedge\; dc.\text{MaCN} = sh.\text{MaCN} \;\wedge\; dc.\text{NgayBatDau} \le sh.\text{NgayHen} \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge sh.\text{NgayHen}) \big) \Big)$$
 - **Bảng tầm ảnh hưởng:**
@@ -1185,9 +1188,10 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | :--- | :---: | :---: | :--- |
 | `LICH_HEN_SPA` | $+$ | $-$ | $+$ (`MaKTV`, `MaCN`, `NgayHen`) |
 | `LICH_SU_DIEU_CHUYEN` | $-$ | $+$ | $+$ (`MaNV`, `MaCN`, `NgayBatDau`, `NgayKetThuc`) |
+| `KY_THUAT_VIEN` | $-$ | $-$ | $+$ (`TrangThai`; kiểm tra lịch sắp tới khi chuyển sang nghỉ) |
 
 - **Hướng xử lý mức vật lý (SQL Server):**
-  Dự kiến dùng Trigger `trg_Check_KTV_ChiNhanh` khi thêm/sửa `LICH_HEN_SPA`. `sp_DieuChuyenNhanSu` phải kiểm tra các lịch Spa tương lai bị ảnh hưởng trước khi đóng/mở giai đoạn công tác; nếu xung đột thì từ chối giao dịch và yêu cầu xử lý lịch trước. Việc sửa/xóa trực tiếp `LICH_SU_DIEU_CHUYEN` cũng phải được chặn hoặc kiểm tra bằng trigger để không làm mất tính hợp lệ của lịch đã liên kết, kể cả lịch sử. Các bước kiểm tra và thay đổi công tác cần cùng transaction với cơ chế khóa phù hợp.
+  Dự kiến dùng Trigger `trg_Check_KTV_ChiNhanh` khi thêm/sửa `LICH_HEN_SPA`. Thủ tục đặt lịch và chuyển KTV sang `DaNghiViec` phải phối hợp khóa dòng KTV; chỉ cho nhận lịch khi đang `DangLamViec`, và từ chối chuyển sang nghỉ nếu còn lịch sắp tới `DaDat` chưa xử lý. Đường sửa trạng thái trực tiếp cũng cần được kiểm soát. `sp_DieuChuyenNhanSu` phải kiểm tra các lịch Spa tương lai bị ảnh hưởng trước khi đóng/mở giai đoạn công tác; nếu xung đột thì từ chối giao dịch và yêu cầu xử lý lịch trước. Việc sửa/xóa trực tiếp `LICH_SU_DIEU_CHUYEN` cũng phải được chặn hoặc kiểm tra bằng trigger để không làm mất tính hợp lệ của lịch đã liên kết, kể cả lịch sử. Các bước kiểm tra và thay đổi công tác cần cùng transaction với cơ chế khóa phù hợp.
 
 ---
 
@@ -1661,8 +1665,8 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 ###### 4. Ràng buộc HLV PT phải đang công tác tại chi nhánh vào ngày tập (`RB-REL-03`)
 - **Loại ràng buộc:** Liên quan hệ (Inter-relational)
-- **Nội dung:** Huấn luyện viên chỉ được tiếp nhận lịch hẹn PT tại chi nhánh mà mình đang công tác hợp lệ vào đúng ngày diễn ra ca tập.
-- **Bối cảnh:** `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`
+- **Nội dung:** Huấn luyện viên chỉ được tiếp nhận lịch hẹn PT tại chi nhánh mà mình đang công tác hợp lệ vào đúng ngày diễn ra ca tập. Khi đặt mới hoặc đổi HLV, phải kiểm tra thêm `HUAN_LUYEN_VIEN.TrangThai = N'DangLamViec'` trong cùng giao dịch. Đây là điều kiện tại thời điểm nhận lịch; không áp trạng thái hiện tại lên mọi dòng lịch sử trong biểu thức dưới đây.
+- **Bối cảnh:** `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `HUAN_LUYEN_VIEN`.
 - **Biểu thức vị từ logic:**
   $$\forall lh \in \text{LICH\_HEN\_PT} \Big( \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN} \big( dc.\text{MaNV} = lh.\text{MaHLV} \;\wedge\; dc.\text{MaCN} = lh.\text{MaCN} \;\wedge\; dc.\text{NgayBatDau} \le lh.\text{NgayTap} \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge lh.\text{NgayTap}) \big) \Big)$$
 - **Bảng tầm ảnh hưởng:**
@@ -1671,9 +1675,10 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | :--- | :---: | :---: | :--- |
 | `LICH_HEN_PT` | $+$ | $-$ | $+$ (`MaHLV`, `MaCN`, `NgayTap`) |
 | `LICH_SU_DIEU_CHUYEN` | $-$ | $+$ | $+$ (`MaNV`, `MaCN`, `NgayBatDau`, `NgayKetThuc`) |
+| `HUAN_LUYEN_VIEN` | $-$ | $-$ | $+$ (`TrangThai`; kiểm tra lịch sắp tới khi chuyển sang nghỉ) |
 
 - **Hướng xử lý mức vật lý (SQL Server):**
-  Trigger `trg_Check_PT_ChiNhanh` trên `LICH_HEN_PT` và `LICH_SU_DIEU_CHUYEN`.
+  Dự kiến dùng Trigger `trg_Check_PT_ChiNhanh` trên `LICH_HEN_PT` và `LICH_SU_DIEU_CHUYEN`. Thủ tục đặt lịch và chuyển HLV sang `DaNghiViec` phải phối hợp khóa dòng HLV; chỉ cho nhận lịch khi đang `DangLamViec`, và từ chối chuyển sang nghỉ nếu còn lịch sắp tới `DaDat` chưa xử lý. Đường sửa trạng thái trực tiếp cũng cần được kiểm soát; giữ nguyên lịch sử buổi tập và hoa hồng. CHECK của `RB-DOM-22` chỉ bảo đảm miền trạng thái, không thay các kiểm tra liên bảng này.
 
 ---
 
@@ -1975,7 +1980,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaKTV` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `NHAN_SU(MaNV)` | Mã kỹ thuật viên Spa |
-| 2 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangLamViec'` | Trạng thái làm việc của KTV |
+| 2 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangLamViec'`, `CHECK (TrangThai IN (N'DangLamViec', N'DaNghiViec'))` (RB-DOM-22) | Tình trạng công tác KTV; chỉ `DangLamViec` được nhận lịch mới, `DaNghiViec` giữ hồ sơ và lịch sử |
 
 ##### 7. Bảng `KTV_CHUYEN_MON` (Chuyên môn dịch vụ của KTV Spa)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
@@ -2012,7 +2017,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaHLV` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `NHAN_SU(MaNV)` | Mã huấn luyện viên PT |
 | 2 | `HangHLV` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'Junior'` | Hạng HLV (Junior, Senior, Master) |
-| 3 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangLamViec'` | Tình trạng công tác của PT |
+| 3 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangLamViec'`, `CHECK (TrangThai IN (N'DangLamViec', N'DaNghiViec'))` (RB-DOM-22) | Tình trạng công tác HLV; chỉ `DangLamViec` được nhận lịch mới, `DaNghiViec` giữ hồ sơ, lịch sử buổi tập và hoa hồng |
 
 ##### 11. Bảng `HLV_CHUYEN_MON` (Chứng chỉ & chuyên môn của HLV)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
