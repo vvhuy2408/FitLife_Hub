@@ -2,7 +2,7 @@
 
 ## Thông tin bản bàn giao
 
-- Phiên bản: 1.2, cập nhật ngày 29/10/2026, múi giờ Việt Nam (UTC+7). Mốc 1.0 là khảo sát ban đầu; các mục cập nhật 1.1/1.2 ghi thay đổi sau đó.
+- Phiên bản: 1.3, cập nhật ngày 06/11/2026, múi giờ Việt Nam (UTC+7). Mốc 1.0 là khảo sát ban đầu; các mục cập nhật ghi thay đổi sau đó. Nội dung khảo sát ngày 29/10 bên dưới có thể đã cũ; phải kiểm tra lại file thực tế.
 - Đây là trạng thái đọc từ working tree local, gồm cả nội dung chưa commit, kết hợp chỉ dẫn trực tiếp của Huy trong chat. Đọc [AGENTS.md](AGENTS.md) trước khi tiếp tục.
 - HEAD tại thời điểm khảo sát: `add645a`, nhánh `main`; Git local hiển thị `main...origin/main`. Chưa fetch hay kiểm chứng trạng thái GitHub trực tiếp.
 - Trọng tâm hiện tại: nhóm đang hoàn thiện báo cáo giai đoạn 1, đặc biệt thiết kế logic và tính nhất quán giữa các mục. Không có bằng chứng trong repo rằng phần cài đặt và thực nghiệm đã hoàn tất.
@@ -17,6 +17,14 @@
 - Huy xác nhận thêm ngày 29/10/2026: ERD và lược đồ quan hệ chính thức nằm trên Google Drive. Các file `.drawio` trong repo chỉ là bản đưa vào cho AI check hoặc format khi cần.
 - Chưa có URL bản sơ đồ chính thức được cung cấp trong tác vụ này; phần liên kết Drive của báo cáo còn là placeholder. Chưa kiểm tra nội dung Drive hoặc Jira.
 - Sau phiên tạo context, Huy đã yêu cầu sửa báo cáo và chốt hai chính sách: đổi thời hạn/định mức của mã gói đã phát sinh đăng ký phải tạo mã mới; vé Spa chỉ dùng tại chi nhánh lập hóa đơn. Chỉ các vấn đề ghi đã sửa trong bản 1.1 là hoàn tất ở mức tài liệu; không suy ra đã cài đặt hoặc kiểm thử SQL.
+
+## Cập nhật v1.3 ngày 06/11/2026 — Task 1 phần Vỹ
+
+- Người dùng xác nhận mình là Vỹ và chỉ yêu cầu Task 1 tạo bảng phần PT, Lịch tập, InBody theo `Task mức vật lí.docx` tại thư mục cha repo. Đã đọc phần quy ước/Task 1 và đối chiếu báo cáo local hiện tại; không triển khai các task dữ liệu, thủ tục, trigger, tối ưu hay ghép CSDL chung.
+- Đã tạo [tables-pt.sql](sql/01-schema/tables-pt.sql), [foreign-keys-pt.sql](sql/01-schema/foreign-keys-pt.sql) và [hướng dẫn phần PT](sql/01-schema/huong-dan-pt.md): 9 bảng, 50 cột, 9 PK, 7 IDENTITY, 14 FK, 2 UNIQUE, 2 unique filtered index chống trùng lịch, 15 CHECK và 6 DEFAULT. FK tách riêng theo file task; cần bảng của Huy/Mỹ trước khi thêm FK.
+- Giữ tên/kiểu/NULL theo từ điển 4.1.2; BMI là cột lưu, thủ tục tính theo mục 4.2 chưa được viết. Ghi rõ mâu thuẫn `BR-PT07` bắt buộc chứng chỉ nhưng từ điển cho NULL, biểu thức `RB-REL-02` còn dùng ngày hết hạn cho PT, các mã RB dẫn nhầm và quy tắc chưa được DDL bảo đảm. Chưa sửa báo cáo hoặc quyết định thay nhóm.
+- Kiểm tra thực tế: chạy DDL trên SQL Server 2022 Express local `16.0.1210.3` trong schema cô lập ở `tempdb`, dùng bốn bảng đích giả lập chỉ có PK INT. Đủ cấu trúc, FK bật/trusted, các DEFAULT và 20 trường hợp vi phạm bị từ chối; kiểm tra lịch hủy đặt lại và nhiều lần đo mỗi buổi. Đã rollback toàn bộ cấu trúc/dữ liệu thử và xác nhận schema không còn tồn tại.
+- Đây là kết quả kiểm tra DDL cô lập của AI, chưa phải tích hợp với script thật của nhóm, chưa kiểm thử giao dịch đồng thời/hiệu năng, chưa cài vào CSDL đồ án, chưa được Huy review. Không sửa Drive hoặc đánh dấu Jira; không commit/push.
 
 ## Cập nhật v1.2 ngày 29/10/2026
 
