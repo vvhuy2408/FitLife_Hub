@@ -72,7 +72,7 @@ INSERT dbo.GOI_DICH_VU(TenGoi,LoaiGoi,ThoiHanThang,SoBuoiPT,GiaTien)
 VALUES(N'Tron goi thu',N'TronGoi',6,NULL,1000000),(N'PT thu',N'GoiPT',NULL,12,2400000);
 INSERT dbo.DANG_KY_GOI(MaHV,MaGoi,MaHD,MaCN,NgayBatDau,NgayHetHan,SoBuoiTong,SoBuoiConLai)
 VALUES(1,1,1,NULL,'20260501','20261031',NULL,NULL),
-      (1,2,1,1,'20260501',NULL,12,10),(2,2,2,2,'20260501',NULL,12,12);
+      (1,2,1,1,'20260501',NULL,12,10),(2,2,2,2,'20260501',NULL,12,11);
 INSERT dbo.LICH_SU_CHECKIN(MaHV,MaCN,MaThietBi,GioVao)
 VALUES(1,1,1,'2026-04-30T17:00:00'),(1,1,1,'2026-10-24T16:59:59'),
       (1,1,1,'2026-10-24T17:00:00'),(1,1,1,'2026-10-31T16:59:59'),
@@ -80,11 +80,14 @@ VALUES(1,1,1,'2026-04-30T17:00:00'),(1,1,1,'2026-10-24T16:59:59'),
 INSERT dbo.HUAN_LUYEN_VIEN(MaHLV) VALUES(2);
 INSERT dbo.CA_DAY(TenCa,GioBatDau,GioKetThuc) VALUES(N'Ca 1','08:00','09:00');
 INSERT dbo.LICH_HEN_PT(MaHV,MaHLV,MaDK,MaCa,MaCN,NgayTap,TrangThai)
-VALUES(1,2,2,1,1,'20261025',N'HoanThanh'),(1,2,2,1,1,'20261031',N'HoanThanh');
-INSERT dbo.CHI_TIET_BUOI_TAP(MaLichHen,ThoiDiemHoanThanh) VALUES(1,'2026-10-25T02:00:00'),(2,'2026-10-31T02:00:00');
+VALUES(1,2,2,1,1,'20261025',N'HoanThanh'),(1,2,2,1,1,'20261031',N'HoanThanh'),
+      (2,2,3,1,2,'20261026',N'HoanThanh');
+INSERT dbo.CHI_TIET_BUOI_TAP(MaLichHen,ThoiDiemHoanThanh)
+VALUES(1,'2026-10-25T02:00:00'),(2,'2026-10-31T02:00:00'),(3,'2026-10-26T02:00:00');
 INSERT dbo.DANH_GIA_PT(MaBuoiTap,SoSao) VALUES(1,5);
 INSERT dbo.CHI_SO_THE_HINH(MaHV,MaHLV,MaBuoiTap,NgayDo,ChieuCao,CanNang,TyLeMo_PBF,KhoiLuongCo_SMM,BMI)
-VALUES(1,2,1,'20261025',170,65,20,30,22.49),(1,2,1,'20261025',170,66,20,30,22.84);
+VALUES(1,2,1,'20261025',170,65,20,30,22.49),(1,2,1,'20261025',170,66,20,30,22.84),
+      (2,2,3,'20261026',170,68,20,30,23.53);
 '@
     $checkin=(FileSql 'sql/06-benchmark/kb7-checkin.sql').Replace('DECLARE @MaHV INT = NULL;','DECLARE @MaHV INT = 1;')
     MustFail (FileSql 'sql/06-benchmark/kb7-checkin.sql') 52011 'unfilled member parameter fails clearly'
@@ -96,16 +99,24 @@ VALUES(1,2,1,'20261025',170,65,20,30,22.49),(1,2,1,'20261025',170,66,20,30,22.84
     MustFail $checkin.Replace("'20261025'","'20261102'") 52011 'reversed range rejected'
     $pt=(FileSql 'sql/06-benchmark/kb7-pt-danh-gia.sql').Replace('DECLARE @MaHV INT = NULL;','DECLARE @MaHV INT = 1;')
     $rows=Rows $pt
-    Check ($rows.Rows.Count -eq 2) 'two PT sessions despite two InBody measurements on one session'
+    Check ($rows.Rows.Count -eq 2 -and $rows.Rows[0].MaHV -eq 1 -and $rows.Rows[1].MaHV -eq 1) 'PT returns only member 1 and does not duplicate sessions'
     Check ($rows.Rows[0].DaDanhGia -eq $false -and $rows.Rows[0].SoSao -is [DBNull]) 'unrated completed session retained with NULL rating'
     Check ($rows.Rows[1].DaDanhGia -eq $true -and $rows.Rows[1].SoSao -eq 5) 'rated session and derived rating flag correct'
+    $rows=Rows $pt.Replace('DECLARE @MaHV INT = 1;','DECLARE @MaHV INT = 2;')
+    Check ($rows.Rows.Count -eq 1 -and $rows.Rows[0].MaHV -eq 2) 'PT returns only member 2 when requested'
     $inbody=(FileSql 'sql/06-benchmark/kb7-inbody.sql').Replace('DECLARE @MaHV INT = NULL;','DECLARE @MaHV INT = 1;')
-    Check ((Rows $inbody).Rows.Count -eq 2) 'all InBody measurements retained'
+    $rows=Rows $inbody
+    Check ($rows.Rows.Count -eq 2 -and $rows.Rows[0].MaHV -eq 1 -and $rows.Rows[1].MaHV -eq 1) 'InBody retains both measurements for member 1 only'
+    $rows=Rows $inbody.Replace('DECLARE @MaHV INT = 1;','DECLARE @MaHV INT = 2;')
+    Check ($rows.Rows.Count -eq 1 -and $rows.Rows[0].MaHV -eq 2) 'InBody returns only member 2 when requested'
     $packages=(FileSql 'sql/06-benchmark/kb7-goi.sql').Replace('DECLARE @MaHV INT = NULL;','DECLARE @MaHV INT = 1;')
     Check ((Rows $packages).Rows.Count -eq 2) 'package snapshot returns only requested member registrations'
-    $auth=(FileSql 'sql/06-benchmark/kb1-xac-thuc.sql').Replace('DECLARE @MaQR VARCHAR(255) = NULL;',"DECLARE @MaQR VARCHAR(255) = 'TASK3-QR-1';").Replace('DECLARE @MaThietBi INT = NULL;','DECLARE @MaThietBi INT = 2;').Replace('DECLARE @ThoiDiemUTC DATETIME2(0) = NULL;',"DECLARE @ThoiDiemUTC DATETIME2(0) = '2026-10-31T10:00:00';")
+    $auth=(FileSql 'sql/06-benchmark/kb1-xac-thuc.sql').Replace('DECLARE @MaQR VARCHAR(255) = NULL;',"DECLARE @MaQR VARCHAR(255) = 'TASK3-QR-1';").Replace('DECLARE @MaThietBi INT = NULL;','DECLARE @MaThietBi INT = 2;').Replace('DECLARE @ThoiDiemUTC DATETIME2(0) = NULL;',"DECLARE @ThoiDiemUTC DATETIME2(0) = '2026-10-31T16:59:59';")
     MustFail (FileSql 'sql/06-benchmark/kb1-xac-thuc.sql') 52010 'unfilled AUTH parameters rejected'
-    Check ((Rows $auth).Rows[0][0] -eq $true) 'TronGoi grants access across branches on expiry date'
+    Check ((Rows $auth).Rows[0][0] -eq $true) 'TronGoi grants access at the last second of the expiry date in Vietnam'
+    # Only the scan time changes. The card and package stay active, and PT covers branch 1 only.
+    $authAfterExpiry=$auth.Replace('2026-10-31T16:59:59','2026-10-31T17:00:00')
+    Check ((Rows $authAfterExpiry).Rows[0][0] -eq $false) 'active TronGoi is denied after expiry at Vietnam midnight'
     Sql "UPDATE dbo.THE_HOI_VIEN SET TrangThai=N'Khoa' WHERE MaHV=1"
     Check ((Rows $auth).Rows[0][0] -eq $false) 'locked card denied even with valid package'
     Sql "UPDATE dbo.THE_HOI_VIEN SET TrangThai=N'DangHoatDong' WHERE MaHV=1; UPDATE dbo.DANG_KY_GOI SET TrangThai=N'HetHan' WHERE MaHV=1"
@@ -130,18 +141,26 @@ VALUES(1,2,1,'20261025',170,65,20,30,22.49),(1,2,1,'20261025',170,66,20,30,22.84
 
     $summary=FileSql 'sql/06-benchmark/tong-hop-trung-vi.sql'
     MustFail $summary 52002 'blank result template refuses fabricated summary'
-    # Deliberately synthetic numbers validate arithmetic only; never written as benchmark results.
-    foreach($v in @('A','B')) {
-        foreach($i in 1..5) {
-            $n=if($v -eq 'A') { $i*10 } else { $i*5 }
-            $summary=$summary.Replace("('$v',$i,NULL,NULL,NULL,NULL)","('$v',$i,$n,0,$n,$n)")
+    # Synthetic reads, LOB reads, CPU and elapsed. Each metric has its own order.
+    $samples=@{
+        A=@('90,0,4,21','30,0,8,32','150,0,10,25','10,0,6,11','50,0,2,17')
+        B=@('32,1,4,16','20,4,3,20','60,8,7,30','12,0,2,13','24,2,1,10')
+    }
+    foreach($variant in @('A','B')) {
+        foreach($run in 1..5) {
+            $metrics=$samples[$variant][$run-1]
+            $summary=$summary.Replace("('$variant',$run,NULL,NULL,NULL,NULL)","('$variant',$run,$metrics)")
         }
     }
     $rows=Rows $summary
+    $reads=@($rows.Rows | Where-Object ChiSo -eq 'LogicalReads')[0]
+    Check ($reads.TrungVi_A -eq 50 -and $reads.TrungVi_B -eq 24 -and $reads.GiamPhanTram -eq 52) 'logical reads use their own sorted median'
+    $cpu=@($rows.Rows | Where-Object ChiSo -eq 'CPU_ms')[0]
+    Check ($cpu.TrungVi_A -eq 6 -and $cpu.TrungVi_B -eq 3 -and $cpu.GiamPhanTram -eq 50) 'CPU uses its own sorted median'
     $elapsed=@($rows.Rows | Where-Object ChiSo -eq 'Elapsed_ms')[0]
-    Check ($elapsed.TrungVi_A -eq 30 -and $elapsed.TrungVi_B -eq 15 -and $elapsed.GiamPhanTram -eq 50) 'five-run median and decrease percent arithmetic'
+    Check ($elapsed.TrungVi_A -eq 21 -and $elapsed.TrungVi_B -eq 16 -and $elapsed.GiamPhanTram -eq [decimal]23.81) 'elapsed uses its own sorted median and rounded decrease percent'
     $lob=@($rows.Rows | Where-Object ChiSo -eq 'LobLogicalReads')[0]
-    Check ($lob.TrungVi_A -eq 0 -and $lob.GiamPhanTram -is [DBNull]) 'zero baseline yields NULL percent'
+    Check ($lob.TrungVi_A -eq 0 -and $lob.TrungVi_B -eq 2 -and $lob.GiamPhanTram -is [DBNull]) 'zero LOB baseline yields NULL percent even when B is positive'
 
     $queryPath=Join-Path $work 'query.sql'
     $outputPath=Join-Path $work 'messages.txt'

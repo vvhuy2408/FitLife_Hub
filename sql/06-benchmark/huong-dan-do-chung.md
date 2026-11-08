@@ -99,13 +99,14 @@ if ($LASTEXITCODE -ne 0) { throw 'Luot do loi; khong dua vao trung vi.' }
 
 Tài liệu kỹ thuật: [STATISTICS IO](https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-io-transact-sql?view=sql-server-ver16), [STATISTICS TIME](https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-time-transact-sql?view=sql-server-ver16), [Actual Plan](https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan?view=sql-server-ver16), [lưu plan](https://learn.microsoft.com/en-us/sql/relational-databases/performance/save-an-execution-plan-in-xml-format?view=sql-server-ver16).
 
-## 9. Kiểm tra bộ công cụ ngày 07/11/2026
+## 9. Kiểm tra bộ công cụ
 
 - Tám file SQL đã qua Microsoft ScriptDom `TSql160Parser` cho cú pháp SQL Server 2022; riêng lệnh điều khiển SQLCMD được kiểm tra bằng sqlcmd thật.
-- [test-bo-do.ps1](../../scripts/test-bo-do.ps1) chạy đạt 28 kiểm tra công cụ trên SQL Server 2025 `17.0.1145.4`, compatibility 160, trong CSDL GUID riêng đã xóa sau thử.
+- Ngày 07/11/2026, [test-bo-do.ps1](../../scripts/test-bo-do.ps1) đạt 28 kiểm tra trên SQL Server 2025 `17.0.1145.4` với compatibility level 160. Script xóa CSDL thử sau khi chạy.
 - Dùng DDL hiện có của Huy/Vỹ và bốn bảng ngoài phân hệ giả lập, chỉ nạp ít bản ghi tổng hợp để kiểm tra công cụ. Đã thử biên ngày UTC+7, lọc hội viên, buổi chưa đánh giá, nhiều lần đo InBody, các nhánh AUTH, bảo toàn log/số buổi, thiếu tham số, tính trung vị và mẫu chưa có số liệu.
 - Khung SQLCMD đã xuất đủ BEGIN/END, logical reads, CPU time và elapsed time. Số kiểm tra đạt không phải số tình huống nghiệp vụ của nhóm đã được nghiệm thu.
 - Chưa đo A/B trên dữ liệu nhóm/bộ lớn, chưa chạy thủ tục check-in FULL hoặc API phân quyền, chưa thu Actual Plan bằng SSMS, chưa thử tải/đồng thời và chưa có Vỹ review. Các ô kết quả nghiệp vụ/hiệu năng vẫn để trống.
+- Ngày 09/11/2026, bộ kiểm thử sau khi sửa đạt **33 kiểm tra** trên CSDL thử. Các ca bổ sung kiểm tra lọc PT/InBody cho hai hội viên, trung vị từng chỉ số với dữ liệu xáo trộn và thời điểm hết hạn gói qua nửa đêm giờ Việt Nam. Sáu lỗi SQL cố tình đưa vào bản sao đều bị bài kiểm thử phát hiện.
 
 Chạy lại kiểm tra công cụ từ thư mục gốc repo, bằng tài khoản có quyền tạo/xóa CSDL thử:
 
