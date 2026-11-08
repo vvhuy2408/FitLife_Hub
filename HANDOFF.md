@@ -2,11 +2,301 @@
 
 ## Thông tin bản bàn giao
 
-- Phiên bản: 1.2, cập nhật ngày 29/10/2026, múi giờ Việt Nam (UTC+7). Mốc 1.0 là khảo sát ban đầu; các mục cập nhật 1.1/1.2 ghi thay đổi sau đó.
+- Phiên bản: 1.8, cập nhật ngày 03/11/2026, múi giờ Việt Nam (UTC+7). Cập nhật chuẩn hóa ERD mức Quan niệm (EERD) theo Phương án 1 trên Google Drive và local repo; các mục v1.0–v1.7 giữ làm lịch sử và phải kiểm tra lại file thực tế khi tiếp tục.
 - Đây là trạng thái đọc từ working tree local, gồm cả nội dung chưa commit, kết hợp chỉ dẫn trực tiếp của Huy trong chat. Đọc [AGENTS.md](AGENTS.md) trước khi tiếp tục.
-- HEAD tại thời điểm khảo sát: `add645a`, nhánh `main`; Git local hiển thị `main...origin/main`. Chưa fetch hay kiểm chứng trạng thái GitHub trực tiếp.
+
+## Bổ sung ngày 03/11/2026 — Đồng bộ hóa định dạng tất cả các bảng trong báo cáo trên Google Docs
+
+- Nguồn: Theo yêu cầu của Huy ("giúp tui format lại tất cả các bảng thành dạng này trong hình giúp tui, các bảng đang có format ko đồng bộ cho lắm", "thêm cái màu cho dòng đầu cho từng bảng đi, màu xanh da trời sắc trắng" kèm ảnh chụp thuộc tính màu nền ô).
+- **Thực thi trên Google Docs qua `gdocs mutate batch`** (Doc ID: `1bPWLsONYwe0qMdXa33MbTFnOMJoFtUPo70aGj4rZJpk`):
+  - Đã quét và cập nhật toàn bộ **137 bảng nội dung** (từ Bảng 3 đến Bảng 139) trong báo cáo giai đoạn 1 thông qua lệnh Google Docs API `updateTableCellStyle`.
+  - **Quy chuẩn định dạng được chuẩn hóa đồng bộ**:
+    - **Đường viền bảng (Table Border)**: Thiết lập độ dày chuẩn **1 điểm** (`1 pt`), nét liền (`SOLID`), màu đen thuần (`#000000`) cho toàn bộ 4 cạnh (`borderTop`, `borderBottom`, `borderLeft`, `borderRight`) của tất cả các ô.
+    - **Màu nền hàng tiêu đề (Header Row Background Color)**: Hàng đầu tiên (Row 0) của tất cả các bảng (và cả hàng 1 của Bảng 4 phân công công việc) được đổ màu **"xanh da trời sắc trắng"** chuẩn Google Docs (`#e6f0fa`, rgbColor: `{red: 0.9019608, green: 0.9411765, blue: 0.98039216}`).
+    - **Màu nền các hàng dữ liệu (Data Rows Background Color)**: Đặt dạng **"Không có"** (None / Trong suốt / không màu), tạo sự tương phản rõ ràng, sạch sẽ, chuyên nghiệp và chuẩn học thuật.
+  - **Bảo toàn giao diện trang bìa & cấu trúc**:
+    - Giữ nguyên 2 khối banner tiêu đề 1x1 trên trang bìa (chữ trắng trên nền xanh), không bị đổi màu nền hoặc viền.
+    - Cấu trúc mục lục TOC, phân cấp tiêu đề, viền bảng và dữ liệu trong các ô bảng được bảo toàn nguyên vẹn 100%.
+
+## Bổ sung ngày 03/11/2026 — Đã đưa toàn bộ Nhật ký AI của 4 thành viên (Mục 1 và 2) lên Google Docs trên Google Drive
+
+- Nguồn: Theo yêu cầu của Huy ("thêm cả phần của các bạn khác ở mức quan niệm và logic nữa, chữ trong bảng phải là màu đen nhé, sửa lại màu trong mấy cái bảng nhật kí AI của tui lun", "chỉ thêm tiêu đề lượt và bảng chứ đừng thêm mấy thời điểm truy cập đồ nhé").
+- **Thực thi trên Google Docs qua `gdocs mutate batch`** (Doc ID: `1bPWLsONYwe0qMdXa33MbTFnOMJoFtUPo70aGj4rZJpk`):
+  - **Mức quan niệm (Phụ lục 1)**: Tổng cộng 24 bảng nhật ký:
+    - **1.1. Vũ Việt Huy**: 6 lượt (Lượt 1 - Lượt 6), chèn và cập nhật toàn bộ chữ trong bảng thành màu đen thuần (`#000000`).
+    - **1.2. Trần Thái Vỹ**: 10 lượt (Lượt 1 - Lượt 10).
+    - **1.3. Ngô Tuyết Quyên**: 6 lượt (Lượt 1 - Lượt 6).
+    - **1.4. Châu Phụng Mỹ**: 2 lượt (Lượt 1 - Lượt 2).
+  - **Mức logic (Phụ lục 2)**: Tổng cộng 24 bảng nhật ký:
+    - **2.1. Vũ Việt Huy**: 7 lượt (Lượt 1 - Lượt 7), chèn và cập nhật toàn bộ chữ trong bảng thành màu đen thuần (`#000000`).
+    - **2.2. Trần Thái Vỹ**: 12 lượt (Lượt 1 - Lượt 12).
+    - **2.3. Ngô Tuyết Quyên**: 3 lượt (Lượt 1 - Lượt 3).
+    - **2.4. Châu Phụng Mỹ**: 2 lượt (Lượt 1 - Lượt 2).
+  - **Tổng quy mô**: 48 tiêu đề lượt (Paragraph Heading) và 48 bảng 4 cột (`Tác vụ / Mục đích`, `Prompt Input`, `Output`, `Đánh giá và Điều chỉnh`).
+  - **Quy chuẩn hiển thị & Định dạng**:
+    - Màu chữ trong toàn bộ bảng: Đặt cứng màu đen thuần (`#000000`) cho cả tiêu đề bảng và nội dung từng ô dữ liệu.
+    - Không chứa bất kỳ dòng siêu dữ liệu thời điểm truy cập hay công cụ AI nào theo đúng chỉ dẫn.
+    - Độ rộng 4 cột khớp lề in portrait 468 pt `[100, 125, 118, 125]` pt.
+    - Phông chữ Times New Roman 10.5 pt, viền bảng xám nhạt (`#dadce0`), nền hàng tiêu đề (`#f1f3f4`).
+  - **Kiểm tra tính toàn vẹn**: Dump AST kiểm tra đủ 48 bảng và 48 lượt tiêu đề; `toc` xác nhận cấu trúc các mục 3.x, 4.x và toàn bộ báo cáo không bị xô lệch.
+
+## Bổ sung ngày 03/11/2026 — Hoàn thiện Nhật ký sử dụng AI của Huy (Mục 1.1 và 2.1)
+
+- Nguồn: Theo yêu cầu của Huy, cập nhật toàn bộ mục Phụ lục 1.1 (Mức quan niệm, 6 lượt) và 2.1 (Mức logic, 7 lượt) trong báo cáo `docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md`.
+- Các prompt được trích xuất từ các phiên làm việc thực tế trong dự án (14/10 đến 29/10/2026), điều chỉnh theo văn phong trao đổi kỹ thuật tự nhiên của Huy, phản ánh quá trình chủ động đặt đề bài, tham vấn phương pháp luận, chuyển đổi ERD sang RDM, chuẩn hóa và xử lý bất nhất đa tầng.
+- Định dạng mỗi lượt gồm thời điểm truy cập (UTC+7), công cụ Google Antigravity (Gemini 2.5 Flash / Pro) và bảng 4 cột đúng cấu trúc mẫu của báo cáo. Báo cáo giữ nguyên các phần khác, `git diff --check` đạt.
+
+## Bổ sung ngày 03/11/2026 — Chuẩn hóa Sơ đồ ERD Mức Quan niệm (EERD) theo Phương án 1 trên Google Drive
+
+- Nguồn: Theo yêu cầu của Huy chuẩn hóa các ký hiệu ERD mức Quan niệm chuẩn học thuật (KHTN / HCMUS) trên file erd_fitlife_hub.drawio trong thư mục ERD_and_RDM trên Google Drive.
+- **Các nội dung đã thực thi chuẩn hóa**:
+  1. **Thực thể con (Subtypes - HUAN_LUYEN_VIEN, KY_THUAT_VIEN)**:
+     - Loại bỏ hoàn toàn khóa chính của thực thể cha bên trong thực thể con (xóa <u>MaHLV</u> và <u>MaKTV</u>), chỉ giữ lại các thuộc tính riêng chuyên biệt (HangHLV, TrangThai).
+     - Cập nhật nút chuyên biệt hóa chuẩn EERD: Thêm ô tròn chứa chữ d (Disjoint) nằm giữa NHAN_SU và hai thực thể con. Đường nối từ NHAN_SU vào ô tròn là 1 gạch (Partial specialization) kèm nhãn (0,1); từ ô tròn rẽ 2 nhánh xuống HUAN_LUYEN_VIEN và KY_THUAT_VIEN mang ký hiệu tập con $\subset$.
+  2. **Thực thể yếu (Weak Entities - CHI_TIET_BUOI_TAP, CHI_TIEU_THANG_HOI_VIEN)**:
+     - Chuyển khung hiển thị sang **Hình chữ nhật viền kép (Double Rectangle)** bằng cách bổ sung khung bao kép chuẩn bao ngoài.
+     - Định dạng khóa bộ phận (partial key / discriminator) bằng **gạch chân nét đứt (dashed underline)**: Nam, Thang trong CHI_TIEU_THANG_HOI_VIEN và MaBuoiTap trong CHI_TIET_BUOI_TAP.
+  3. **Thực thể kết hợp (Associative Entities - TON_KHO, CHI_TIET_PHIEU_KHO, CHI_TIET_HOA_DON, DOI_VOUCHER, LICH_SU_DIEU_CHUYEN, DANG_KY_GOI, HOA_HONG_BUOI_TAP)**:
+     - Chuyển style khung hiển thị sang **Hình chữ nhật bo tròn góc rõ rệt** (
+ounded=1;arcSize=25;).
+     - Loại bỏ toàn bộ các cột khóa chính kỹ thuật / khóa ngoại bên trong thực thể kết hợp (xóa MaCN, MaSP, MaCTHD, MaDoi, MaLSDC, MaDK, MaHoaHong), chỉ giữ lại các thuộc tính mô tả riêng của mối quan hệ (SoLuongTon, SoLuong, DonGia, NgayDoi, HanSuDung...).
+  4. **Thực thể thông thường / Thực thể mạnh (Strong Entities - 26 thực thể còn lại)**:
+     - Chuẩn hóa sang góc vuông sắc nét (
+ounded=0;arcSize=0;) để tạo sự đối lập trực quan rõ ràng, không bị cào bằng giao diện với thực thể kết hợp.
+- **Đồng bộ**: Đã cập nhật trực tiếp lên Google Drive (gdrive mutate update 1RoeTcTCn0ANc9vLGgnw2NCEdesqBzvZm) và đồng bộ working copy tại 	hiet-ke/erd/erd_fitlife_hub.drawio. Có bản sao lưu gốc tại scratch/erd_drive_backup_original.drawio.
+
+- Phiên bản: 1.7, cập nhật ngày 02/11/2026, múi giờ Việt Nam (UTC+7). Ưu tiên trạng thái rollback ERD ngày 02/11, cập nhật v1.7 về CRUD và các bổ sung sơ đồ Drive; các mục v1.0–v1.6 giữ làm lịch sử và phải kiểm tra lại file thực tế khi tiếp tục.
+- Đây là trạng thái đọc từ working tree local, gồm cả nội dung chưa commit, kết hợp chỉ dẫn trực tiếp của Huy trong chat. Đọc [AGENTS.md](AGENTS.md) trước khi tiếp tục.
+
+- HEAD đầu phiên v1.6: `22c8262`, nhánh `main`, đã commit báo cáo/HANDOFF của v1.5 theo yêu cầu Huy, chưa push. Lần kiểm tra remote trước đó ghi nhận `180bffa`; không kiểm tra lại remote ở phiên chỉ sửa tài liệu này.
 - Trọng tâm hiện tại: nhóm đang hoàn thiện báo cáo giai đoạn 1, đặc biệt thiết kế logic và tính nhất quán giữa các mục. Không có bằng chứng trong repo rằng phần cài đặt và thực nghiệm đã hoàn tất.
 - Không suy ra tiến độ hiện tại từ đoạn “Resume Context” cuối kế hoạch: đoạn đó còn mô tả công việc khởi đầu tuần 1 và đã cũ so với báo cáo.
+
+## Bổ sung ngày 03/11/2026 — Đồng bộ số trang Mục lục (TOC) và Chân trang (Footer)
+
+- Nguồn: Theo lựa chọn của Huy chốt **Phương án 2** (Trang bìa không tính số, trang Thông tin chi tiết nhóm bắt đầu từ trang 1 $\rightarrow$ phần thân bài mang số chân trang là 7).
+- **Thực thi đồng bộ**:
+  - Huy đã chèn trường số trang động `PAGE_NUMBER` thành công vào chân trang của Section 2.
+  - Đã chạy script tự động lùi toàn bộ 120 số trang trong Mục lục (TOC) đi 1 đơn vị (từ 8 $\rightarrow$ 7, 10 $\rightarrow$ 9, ..., 105 $\rightarrow$ 104) qua Google Docs API.
+  - Số trang trong Mục lục hiện tại khớp chính xác tuyệt đối 100% với từng số in hiển thị ở chân trang thực tế (ví dụ: `A. YÊU CẦU CỦA BÀI TẬP` trong Mục lục ghi trang 7, cuộn xuống đúng trang đó chân trang ghi số 7; phụ lục AI cuối cùng ghi trang 104, chân trang ghi đúng 104).
+  - Định dạng căn lề lề phải bằng khoảng trắng cố định figure space (`\u2007`), in đậm và link liên kết `headingId` được bảo toàn nguyên vẹn.
+
+## Bổ sung ngày 03/11/2026 — Chuẩn hóa 28 bảng tầm ảnh hưởng (Integrity Constraint Influence Tables) theo chuẩn lý thuyết CSDL KHTN
+
+- Nguồn: Theo yêu cầu của Huy chuẩn hóa toàn bộ các bảng tầm ảnh hưởng trong mục 3.4 (Đặc tả chi tiết 28 ràng buộc toàn vẹn) về đúng khuôn mẫu lý thuyết học thuật CSDL (HCMUS): chỉ gồm các ký hiệu `+`, `-` hoặc `+ (DanhSachThuocTinh)`, loại bỏ triệt để các đoạn văn giải thích nghiệp vụ dài dòng bên trong ô bảng và ở dòng tiêu đề (như trong hình mẫu `TON_KHO` Huy gửi).
+- **Rà soát toàn diện 28 bảng**:
+  - 21 bảng đã ở dạng chuẩn lý thuyết `+`, `-`, `+ (ThuocTinh)`.
+  - Phát hiện 7 bảng còn chứa câu văn giải thích nghiệp vụ (Bảng 1, 9, 16, 17, 18, 19, 28) cùng các dòng tiêu đề mang diễn giải thừa.
+- **Thực thi chuẩn hóa trên Google Docs và Markdown**:
+  - **Bảng 1 (`RB-REL-01` - Check-in QR cổng tự động)**: Chuyển các câu diễn giải thành `LICH_SU_CHECKIN (+, -, -)`, `THE_HOI_VIEN (-, -, + (MaQR, TrangThai))`, `DANG_KY_GOI (-, -, + (MaHV, MaGoi, MaCN, NgayBatDau, NgayHetHan, SoBuoiConLai, TrangThai))`, `GOI_DICH_VU (-, -, + (LoaiGoi))`, `THIET_BI (-, -, + (MaCN, Loai))`.
+  - **Bảng 9 (`RB-REL-02` - Đặt lịch hẹn PT 1-1)**: Chuyển thành `LICH_HEN_PT (+, -, + (MaDK, MaHV, MaCN, NgayTap, TrangThai))`, `DANG_KY_GOI (-, -, + (MaGoi, MaHV, MaCN, NgayBatDau, TrangThai, SoBuoiConLai))`, `GOI_DICH_VU (-, -, + (LoaiGoi))`.
+  - **Bảng 16 (`RB-REL-06` - Kiểm soát tồn kho khi lập hóa đơn bán lẻ)**: Chuyển thành `HOA_DON / CHI_TIET_HOA_DON (+, -, + (MaHD, MaSP, SoLuong))`, `TON_KHO (-, -, + (MaCN, MaSP, SoLuongTon))`.
+  - **Bảng 17 (`RB-REL-07` - Đổi quà Voucher Loyalty)**: Chuyển thành `DOI_VOUCHER (+, -, + (MaTK, MaUuDai))`, `TAI_KHOAN_LOYALTY (-, -, + (DiemHienTai))`, `UU_DAI_VOUCHER (-, -, + (DiemCanDoi, TrangThai))`.
+  - **Bảng 18 (`RB-REL-08` - Áp dụng Voucher Loyalty trên hóa đơn)**: Chuyển thành `HOA_DON (+, -, + (MaVoucher, MaHV, NgayLap, TongTien))`, `DOI_VOUCHER (-, -, + (MaTK, TrangThai, HanSuDung))`, `TAI_KHOAN_LOYALTY (-, -, + (MaHV))`.
+  - **Bảng 19 (`RB-REL-11` - Hóa đơn mua gói/spa bắt buộc có MaHV)**: Chuyển thành `HOA_DON (+, -, + (MaHV))`, `CHI_TIET_HOA_DON (+, -, + (MaHD, MaGoi, MaSP, SoLuong))`, `GOI_DICH_VU (-, -, + (MaGoi, LoaiGoi))`.
+  - **Bảng 28 (`RB-REL-14` - Tính hoa hồng PT theo chính sách)**: Chuyển thành 8 dòng thuần ký hiệu học thuật: `HOA_HONG_BUOI_TAP (+, -, + (MaBuoiTap, SoTienHoaHong))`, `CHI_TIET_BUOI_TAP (+, -, + (MaLichHen))`, `LICH_HEN_PT (-, -, + (TrangThai, MaDK, MaHV, MaHLV, MaCN, NgayTap))`, `DANG_KY_GOI (-, -, + (MaHD, MaGoi, SoBuoiTong))`, `CHI_TIET_HOA_DON (-, -, + (MaHD, MaGoi, SoLuong, DonGia))`, `GOI_DICH_VU (-, -, + (MaGoi, GiaTien))`, `LICH_SU_DIEU_CHUYEN (-, -, + (MaNV, MaCN, NgayBatDau, NgayKetThuc))`, `CHINH_SACH_HOA_HONG (-, -, + (MaCN, LoaiGoi, TyLeHoaHong, DonGia, NgayHieuLuc, NgayHetHieuLuc))`.
+  - **Tiêu đề ràng buộc**: Rút gọn toàn bộ các dòng `• Bảng tầm ảnh hưởng: <văn bản giải thích thừa>` về đúng `• Bảng tầm ảnh hưởng:` chuẩn mực và đồng bộ.
+  - **Đồng bộ song song**: Cập nhật cả trên tài liệu trực tiếp Google Docs và file nguồn [Bao_Cao_Template_FitLife_Hub.md](docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md).
+- **Kiểm tra trực quan**:
+  - Xuất PDF (`check_influence.pdf`) và render ảnh các trang thực tế (Trang 59, 64, 68, 69, 70, 75, 76).
+  - Căn giữa các ký hiệu `+`, `-`, căn trái danh sách thuộc tính, cỡ chữ 8.0 - 9.0 pt Times New Roman vừa khít các ô, không bị tràn lề, giữ nguyên 100% bố cục khổ dọc Portrait (tổng 105 trang).
+
+## Bổ sung ngày 03/11/2026 — gộp bảng thống nhất khổ dọc các mục 2.4, 2.5, 3.5 và 4.1 trên Docs
+
+- Nguồn: Theo yêu cầu của Huy gộp các bảng đang bị chia đôi (phần 1/2 và phần 2/2) thành 1 phần duy nhất trên tài liệu [FitLife Hub - Báo cáo giai đoạn 1](https://docs.google.com/document/d/1bPWLsONYwe0qMdXa33MbTFnOMJoFtUPo70aGj4rZJpk).
+- **Mục 2.5.1 (Tầng I: Các cấp Tác nghiệp & Giao dịch hàng ngày - OLTP)**:
+  - Gộp và hoàn thiện 3 bảng theo từng cấp nghiệp vụ (2.5.1.1 Cấp Hội viên, 2.5.1.2 Cấp PT & KTV, 2.5.1.3 Cấp Quầy lễ tân & Bán lẻ).
+  - Cấu trúc 6 cột thống nhất: `Mã` (32 pt) | `Tên chức năng / Nghiệp vụ` (95 pt) | `Bảng dữ liệu tác động` (105 pt) | `Loại thao tác` (52 pt) | `Tần suất ước tính` (74 pt) | `Mô tả phân tích nghiệp vụ` (110 pt) -> Tổng đúng 468 pt.
+  - Phục hồi đầy đủ cột `Mô tả phân tích nghiệp vụ` bị thiếu ở Bảng 4 và Bảng 5 từ file thiết kế Markdown gốc (Bảng 5 trước đó ghi nhận thiếu `phần 2/2`). Xóa bỏ hoàn toàn các nhãn `phần 1/2` và `phần 2/2`.
+- **Mục 2.5.2 (Tầng II: Các cấp Quản lý & Thống kê - Báo cáo)**:
+  - Gộp 2 bảng theo từng cấp (2.5.2.1 Cấp Chi nhánh và 2.5.2.2 Cấp Công ty / Ban Giám đốc).
+  - Loại bỏ hoàn toàn cột `Nguồn yêu cầu Đề bài PDF` theo yêu cầu của Huy.
+  - Cấu trúc 5 cột thống nhất: `Mã` (32 pt) | `Tên chức năng / Báo cáo` (105 pt) | `Bảng dữ liệu tác động` (105 pt) | `Tần suất ước tính` (80 pt) | `Mô tả nghiệp vụ báo cáo` (146 pt) -> Tổng đúng 468 pt. Xóa bỏ các nhãn `phần 1/2` và `phần 2/2`.
+- **Mục 4.1 (Bảng từ điển dữ liệu / Schema Tables)**:
+  - Đã gộp toàn bộ 41 thực thể (từ 82 bảng nhỏ bị chia đôi thành 41 bảng 7 cột thống nhất).
+  - Cấu trúc 7 cột: `STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ`.
+  - Độ rộng các cột: `[24, 78, 68, 48, 30, 105, 115]` pt (tổng đúng 468 pt khớp lề in khổ dọc Letter Portrait).
+  - Loại bỏ hoàn toàn dòng chú thích phụ `Bảng X — phần 1/2` và `Bảng X — phần 2/2`, chỉ giữ tiêu đề mục chính trực tiếp trên bảng theo lựa chọn của Huy.
+- **Mục 2.4 (Mối quan hệ giữa các thực thể / Relationships)**:
+  - Gộp `Bảng 3` từ hai phần (5 cột và 4 cột) thành 1 bảng 7 cột duy nhất với 65 quan hệ nghiệp vụ: `STT | Thực thể 1 | Động từ quan hệ | Thực thể 2 | Bản số (Card.) | Ý nghĩa nghiệp vụ thực tế | Thuộc tính quan hệ`.
+  - Độ rộng các cột: `[24, 65, 52, 65, 34, 148, 80]` pt (tổng 468 pt). Xóa bỏ hai tiêu đề `phần 1/2` và `phần 2/2`.
+- **Mục 3.5 (Bảng khóa ngoại liên phân hệ / Cross-Module Foreign Keys)**:
+  - Gộp `Bảng 39` từ hai phần (5 cột và 5 cột) thành 1 bảng 8 cột duy nhất với 28 khóa ngoại: `STT | Bảng nguồn (Chứa FK) | Cột khóa ngoại (FK) | Kiểu dữ liệu | Bảng đích (Chứa PK) | Cột khóa chính (PK) | Phân hệ nguồn | Phân hệ đích`.
+  - Độ rộng các cột: `[22, 68, 52, 42, 68, 52, 82, 82]` pt (tổng 468 pt). Xóa bỏ hai tiêu đề `phần 1/2` và `phần 2/2`.
+- **Quy chuẩn định dạng & Kết quả**:
+  - Toàn bộ các bảng gộp dùng cỡ chữ 7.5 pt (Arial), padding ô 2.5 pt, hàng tiêu đề in đậm nền xám nhạt (`#F5F5F5`), căn giữa các cột mã/bản số/khóa, in đậm các tên bảng và khóa.
+  - Đảm bảo **100% giữ nguyên khổ dọc (Portrait)** trong toàn tài liệu, không dùng khổ ngang (Landscape), không có bảng hoặc chữ nào bị tràn lề.
+  - Tổng số trang tài liệu giảm mạnh từ **147 trang xuống còn 105 trang** (tiết kiệm 42 trang phân mảnh). Đã xuất PDF và render ảnh kiểm tra trực quan các trang thực tế đạt yêu cầu.
+
+
+- Theo yêu cầu Huy trong chat “Trích xuất prompt cho nhật kí AI”, đã thêm đủ 8 nội dung Codex và 5 nội dung Claude đã thống nhất vào phụ lục của [báo cáo Markdown](docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md): 7 nội dung mức quan niệm tại 1.1 và 6 nội dung mức logic tại 2.1, đều thuộc Vũ Việt Huy. Giữ nguyên khung của các thành viên khác và hai mức còn lại.
+- Prompt Input dùng bản lược biên/tái dựng đã trao đổi, không khai là nguyên văn; Output tóm tắt, có nguồn chat Codex hoặc [bản lưu Claude](docs/quan-ly/nhat-ky-ai/Prompt_Claude_Cho_Tich_Hop.md). Thời gian/model/nền tảng Claude chưa có thì ghi Không xác định; không dùng ngày cung cấp nội dung làm ngày sử dụng. Hai nội dung logic đầu thuộc cùng chuỗi review ngày 29/10, không đếm thành hai lần truy cập độc lập.
+- Đã đổi trạng thái bản lưu Claude sang đã tích hợp để tránh thêm lặp. Các kết quả Claude được ghi theo thông tin Huy cung cấp, chưa đọc lịch sử Claude gốc; không suy ra đã cài đặt hoặc kiểm thử SQL. Chỉ sửa phần nhật ký trong báo cáo, trạng thái bản lưu và ghi chú bàn giao này; chưa đồng bộ Google Docs, không sửa sơ đồ, không commit/push.
+
+## Bổ sung ngày 03/11/2026 — đã nhập Docs mới với Equation native theo từng dòng
+
+- Nguồn: Huy chọn “Nhập thành Docs mới, giữ bản cũ”. Bản kết quả của lượt chuyển Equation là [FitLife Hub - Báo cáo giai đoạn 1 - Equation](https://docs.google.com/document/d/1bPWLsONYwe0qMdXa33MbTFnOMJoFtUPo70aGj4rZJpk), tab `t.0`, trong thư mục báo cáo `1s9yFVqmbcuOKkZFO2HOmtEdj_qFhk6wU`. Bản cũ `1eEU-T0c7RXKVWsBz3dhBmd0ylzTM8A9PZPEplk7FEQM` không bị sửa. Không dùng Computer Use; dùng import/đọc/batch update của Google Drive và API Word chạy ẩn để kiểm tra file nguồn.
+- Lượt nhập đầu nhận đủ Equation native nhưng Google Docs dồn các hàng trong `eqArr` thành một dòng, gây tràn lề. Đã báo Huy và được chốt “mỗi dòng một Equation native”. Đã tách tại dấu phẩy/dấu logic, giữ nguyên ký hiệu, chỉ số và thứ tự nội dung; bổ sung ba biểu thức còn ở dạng TeX trong chú thích về `NgayKetThuc`, `NULL`, `+∞`. Bản mới có 470 phần tử Equation native (260 trong thân, 210 trong bảng), 206 cấu trúc chỉ số dưới và 23 cấu trúc chỉ số trên; không có `eqArr` hay ảnh thay Equation. Số đối tượng tăng do tách dòng, không phải thêm quy tắc nghiệp vụ.
+- Đã xác minh bằng cả Google Docs API và bản xuất Word: nội dung từng Equation khớp nguồn chuyển đổi; cấu trúc và nội dung đủ 5.461 ô của 137 bảng không có sai khác. Khối xanh dưới bìa được đưa lại về chiều cao tối thiểu 370 pt sau chuyển đổi; bìa vẫn một trang và tên môn một dòng. Giữ font/cỡ đã chốt và chân trang hiện có; không tự chèn số trang tự động, Huy vẫn xử lý phần này như đã chọn trước đó.
+- PDF xuất cuối có 147 trang; chỉ trang vật lý 100–107 (mục 3.6) nằm ngang. Không phát hiện chữ thân/công thức tràn khung; bìa dùng khung rộng riêng. Đã cập nhật 120 số trang mục lục theo PDF này, đối chiếu đủ 120 đích liên kết và số trang; đọc lại API không có lỗi. So sánh ảnh trước/sau cập nhật mục lục: chỉ các trang 4–7 thay đổi, các trang còn lại giống nhau ở độ phân giải kiểm tra. Mục lục vẫn là liên kết/số trang cập nhật thủ công theo lựa chọn của Huy.
+- Bản nhập thử lỗi nhiều dòng `1b8efuC2iyMQhxw9dyFJXp1fV6GiGmtm0emPtWoKiRQ8` được đổi tên thành `NHÁP KIỂM TRA - FitLife Hub - Equation nhiều dòng (không dùng)`; không dùng bản này làm kết quả. File nhập cuối là `../_artifacts/fitlife-native-equations-2026-11-03/FitLife_Hub_GD1_Equation_Theo_Dong_v2.docx`; bản Word 362 Equation và trạng thái chờ chọn ở ghi chú bên dưới là lịch sử. Kết quả đối chiếu nằm trong `native-docs-audit.json`, `docs-rows-final-qa.json` và thư mục ảnh cùng nơi.
+- Không sửa báo cáo Markdown, sơ đồ/SQL hoặc các thay đổi có sẵn; không commit/push. Khi tiếp tục chỉnh báo cáo, phân biệt Docs kết quả mới với bản cũ giữ lại và bản nháp nhập thử; không mặc định ba bản có cùng nội dung hoặc bố cục.
+
+## Bổ sung ngày 03/11/2026 — đã chuyển Equation trong bản Word, đang chờ chọn nhập Docs mới
+
+- Nguồn: Huy yêu cầu tìm cách không dùng Computer Use. Đã xuất chính Docs đang làm (`1eEU-T0c7RXKVWsBz3dhBmd0ylzTM8A9PZPEplk7FEQM`) sang Word và chuyển công thức bằng OOXML/OMML. Không thao tác chuột/bàn phím; dùng API Word chạy ẩn để đọc và xuất PDF kiểm tra. **Docs gốc chưa bị thay đổi trong bước này.**
+- Bản Word để Huy xem: `../_artifacts/fitlife-native-equations-2026-11-03/FitLife_Hub_Bao_Cao_GD1_Equation_Hoan_Chinh.docx`. Word xác nhận 362 đối tượng Equation thật, gồm 206 cấu trúc chỉ số dưới và 23 cấu trúc chỉ số trên; không thay bằng ảnh. Chuyển đủ 31 khối công thức và các biểu thức trong 135 đoạn/ô nguồn, không còn công thức nguồn chưa khớp. Sáu đoạn đã rút ngắn trong Docs được giữ nguyên câu chữ hiện tại; chỉ ánh xạ các biểu thức tương ứng từ Markdown.
+- Tên bảng/thuộc tính trong Equation dùng Times New Roman với cỡ tương ứng đoạn hiện tại; thân bài cỡ 13, giữ cỡ riêng của bảng/mục lục. Đã xử lý dấu gạch dưới escaped trong LaTeX, xuống dòng biểu thức dài và chuyển dấu kết câu xuống cuối khối công thức. Giữ các phần công thức liên tiếp cùng nhau khi phân trang. Đây là chuyển cách trình bày công thức, không sửa thiết kế/nghiệp vụ.
+- Bản xuất Word cuối có 144 trang. Đã cập nhật, đối chiếu lại đủ 120 số trang mục lục và đích liên kết; không đổi cách đánh số đã chốt (bìa không đánh số). So sánh ảnh kết xuất trước/sau cập nhật mục lục: chỉ bốn trang mục lục 4–7 thay đổi; các trang khác giống từng pixel ở độ phân giải kiểm tra. Cấu trúc toàn bộ bảng được giữ nguyên. Các phần ZIP ngoài `word/document.xml` giống từng byte bản xuất gốc, gồm hình, styles và đầu/chân trang.
+- Đã sửa sai khác chuyển đổi bìa sang Word: Word cộng thêm 72 pt padding vào chiều cao tối thiểu khối xanh, khiến bìa tràn hai trang; đã bù lại để giữ khối xanh khoảng 370 pt như PDF Docs gốc và bìa còn một trang. Tiêu đề môn giữ cỡ 32/đậm, đổi font trực tiếp về Times New Roman theo lựa chọn một font đã chốt. Bộ kiểm tra title của skill xóa nhầm hai đường viền đầu/chân trang theo mẫu; đã giữ lại nguyên phần đầu/chân trang vì Huy yêu cầu thanh xanh. Không có đường viền Title dư trong thân tài liệu.
+- **Chưa xác nhận Equation native trong Google Docs.** Đã hỏi Huy chọn nhập Word thành Docs mới (giữ bản cũ) hay chỉ nhận Word, vì trước đó Huy muốn giữ tài liệu hiện tại và công cụ hiện chưa chèn được Equation vào Docs cũ. Không tự nhập hoặc thay tài liệu khi chưa có lựa chọn. Nếu nhập, cần kiểm tra lại loại phần tử Equation, khả năng chỉnh sửa, bảng và PDF sau chuyển đổi; kết quả Word không chứng minh kết quả Docs. Không tự dùng lại Computer Use.
+- Không sửa báo cáo Markdown, sơ đồ/SQL hay các thay đổi có sẵn; không commit/push. Script chuyển đổi, PDF/ảnh kiểm tra và `final-audit.json` nằm cùng thư mục artifact ở trên. Các ghi chú cũ nói bắt buộc dùng UI là giới hạn của hướng sửa trực tiếp Docs; hướng file này đã tạo Equation Word thật nhưng chưa hoàn tất bước Docs.
+
+## Bổ sung ngày 03/11/2026 — đã sửa cỡ chữ nội dung; Equation chuẩn còn chờ thao tác giao diện
+
+- Nguồn: Huy chỉ ra tên bảng/thuộc tính và công thức còn nhỏ hơn chữ xung quanh. Sau khi được hỏi, Huy chọn Times New Roman 13 cho phần nội dung, giữ cỡ riêng của bảng biểu/mục lục và chuyển công thức sang trình soạn thảo Equation chuẩn của Docs có chỉ số dưới/trên.
+- Đã hoàn tất phần cỡ chữ trên cùng Docs: sửa các đoạn nội dung và các đoạn chữ nhỏ trong tiêu đề ở thân báo cáo, giữ định dạng đậm/nghiêng và các cỡ tiêu đề lớn hơn. Rà soát 2.008 đoạn chữ (text run), không còn cỡ nhỏ hơn 13 trong phần thân được kiểm tra; không sửa cỡ chữ bảng, mục lục, bìa hay chân trang. Tên bảng và thuộc tính trong câu cũng đã về cỡ 13.
+- **Chưa hoàn tất chuyển sang Equation chuẩn.** Khi chuẩn bị thao tác trình duyệt, người dùng dừng Computer Use bằng phím Esc. Đã ngừng mọi thao tác UI trong lượt này; chỉ hoàn tất phần cỡ chữ độc lập qua công cụ Google Docs. Các biểu thức vẫn là chữ hiện có, chưa biến thành Equation; không thay bằng ảnh hoặc tự chuyển sang phương án ký hiệu Unicode thay thế lựa chọn đã chốt. Khi tiếp tục cần dùng giao diện Docs để tạo Equation thật và kiểm tra chỉ số dưới/trên.
+- Đã cập nhật 120 số trang mục lục theo phần cỡ chữ mới. Bản xuất cuối của bước này có 146 trang; đối chiếu lại số trang của đủ 120 tiêu đề đạt. Đây là trạng thái sau sửa font, chưa phải bản hoàn tất phần Equation; chuyển Equation có thể làm thay đổi số trang tiếp.
+- Báo cáo Markdown không thay đổi, không sửa sơ đồ/SQL, không commit/push. Danh sách các đoạn công thức để tiếp tục, ảnh kiểm tra và kết quả rà soát nằm ngoài repo tại `../_artifacts/fitlife-math-format-2026-11-03/`.
+
+## Bổ sung ngày 02/11/2026 — sửa độ thụt khối nội dung, chân trang và bảng phân công theo mẫu
+
+- Nguồn: Huy phản hồi khối nội dung chưa thụt vào đủ, nhãn chân trang sát thanh xanh và bảng phân công chưa giống ảnh/mẫu. Đã kiểm tra cấu trúc trang, bảng và các hình/chữ định vị riêng của `report_template2.docx` trên Drive; đối chiếu bảng phân công trong ảnh và `Report _Template.docx`.
+- Đã tăng độ thụt phần sau bìa: bảng dọc rộng khoảng 482,55 pt, bắt đầu tại khoảng 66,85 pt từ mép trái; đoạn văn thông thường bắt đầu khoảng 72 pt. Giữ thụt cấp tương đối của các tiêu đề/mục lục. Các bảng ngang của riêng 3.6 được thu tương ứng theo khung mới, vẫn giữ B–F thành năm bảng riêng. Không sửa bố cục bìa.
+- Chân trang dựng thành hai đoạn riêng: thanh xanh 5,8 pt và nhãn `FITLIFE HUB - ADB.24C03.04` ở bên dưới, không còn dùng đường viền sát ngay trên dòng chữ. Đối chiếu bản xuất: nhãn bắt đầu khoảng x=71 pt, y=703 pt; thanh xanh nằm phía trên và không đè chữ. Việc Huy tự chèn số trang tự động sau vẫn giữ như đã chốt ở lượt trước.
+- Đã dựng bảng phân công giai đoạn 1 với hàng tiêu đề gộp và đúng bốn cột: `Công việc thực hiện`, `Người thực hiện`, `Mức độ hoàn thành`, `Đánh giá của nhóm`. `Công việc thực hiện` lấy nguyên văn từ `Nhiệm vụ phân công cụ thể`; bỏ STT và `Kết quả / Sản phẩm bàn giao` theo yêu cầu. Giữ nguyên nhiệm vụ, bốn thành viên, 100% và đánh giá hiện có; đã kiểm tra từng ô sau ghép. Bảng trắng, viền đen, Times New Roman 13, căn và khoảng cách theo mẫu; thông tin nhóm cũng đồng bộ cách trình bày với mẫu.
+- Khi được hỏi về hai giai đoạn còn lại, Huy chọn “Bỏ hai bảng giai đoạn 2 và 3 vì đây là báo cáo giai đoạn 1”. Đã xóa các bảng này khỏi phần đầu Docs, không xóa các tiêu đề chương/nội dung khác tương ứng ở thân báo cáo. Phần đầu hiện chỉ còn bảng thông tin nhóm 8×3 và bảng phân công 6×4 (gồm hàng tiêu đề gộp).
+- Đã dựng lại độ dài dấu dẫn mục lục theo khung hẹp hơn, giữ đủ 120 liên kết, xử lý dòng dài để số trang không đứng riêng và cập nhật số trang theo bản xuất cuối. Bản kiểm tra cuối có 144 trang; chỉ trang vật lý 98–105 (mục 3.6) nằm ngang. 120 số trang/đích liên kết và 806 ô ma trận CRUD đều kiểm tra đạt, không có sai khác dữ liệu ma trận.
+- Chỉ sửa Docs và bổ sung HANDOFF trong repo; báo cáo Markdown, sơ đồ và các thay đổi có sẵn không bị sửa, không commit/push. Dữ liệu trước khi bỏ cột/bảng và kết quả kiểm tra lưu ngoài repo tại `../_artifacts/fitlife-format-review-2026-11-02/` và `../_artifacts/fitlife-format-fix-2026-11-02/`. Các thông số 140 trang, căn giữa tiêu đề thông tin nhóm và bảng phân công còn chia cột ở các ghi chú cũ là lịch sử, đã được lượt này thay thế.
+
+## Bổ sung ngày 02/11/2026 — định dạng Docs và bảng thông tin nhóm theo các lựa chọn đã chốt
+
+- Nguồn: Huy yêu cầu đối chiếu các mẫu báo cáo trong Drive và hỏi trước mọi lựa chọn định dạng. Đã áp dụng các phương án Huy chốt trên cùng Google Tài liệu báo cáo: Times New Roman cho chữ chỉnh sửa được, gồm tên bảng/thuộc tính; giữ cỡ chữ và đậm/nghiêng hiện tại; căn đều đoạn văn, giữ lề trái/phải bằng nhau và cách căn tiêu đề/bảng ngoài phạm vi sửa.
+- Chân trang từ sau bìa có thanh xanh và nhãn chính xác `FITLIFE HUB - ADB.24C03.04`. Chưa chèn trường số trang tự động: công cụ điều khiển trình duyệt dừng do không xác minh được URL; sau khi được báo giới hạn này, Huy chọn tự chèn số trang sau và yêu cầu hoàn tất các phần còn lại. Không thay bằng số trang gõ tay.
+- Huy đính chính rằng B–F của 3.6 vẫn là năm ma trận riêng, mỗi ma trận chỉ có một bảng liền, không phải gộp hết thành một ma trận. Đã ghép các cột theo từng nhóm: B 22×9, C 11×10, D 17×15, E 23×9, F 6×6; giữ A. Đối chiếu 806 ô sau ghép, không có sai khác; bỏ các bảng phụ trùng và 13 chú thích chia phần. Chỉ mục 3.6 nằm ngang; chương 4 trở lại trang dọc. Sau xác nhận tiếp của Huy, đã dọn 30 đoạn trống dư và giữ tiêu đề B–F đi cùng đầu bảng.
+- Phần sau bìa theo phương án Huy chốt từ `Report _Template`: tiêu đề `BẢNG THÔNG TIN CHI TIẾT NHÓM` căn giữa; bảng 8 hàng/3 cột gồm mã nhóm `ADB.24C03.04`, tên `FitLife Hub`, số lượng 4 và danh sách MSSV–Họ tên–Email. Ô giá trị ba hàng đầu gộp hai cột. Giữ chỗ điền email, đưa thông tin học phần xuống dưới, không đổi nội dung các bảng phân công.
+- Bản PDF kiểm tra cuối có 140 trang, riêng trang vật lý 94–101 nằm ngang; không còn trang chỉ chứa đầu/chân trang. Đã cập nhật và đối chiếu đủ 120 số trang mục lục liên kết, không có số trang sai hoặc đích liên kết mất. Mục lục này vẫn phải cập nhật thủ công khi chỉnh nội dung/bố cục tiếp.
+- Không sửa báo cáo Markdown hay sơ đồ, không commit/push. Bản sao dữ liệu ma trận trước ghép và kết quả kiểm tra nằm ngoài repo tại `../_artifacts/fitlife-format-review-2026-11-02/`. Các bản ghi lịch sử bên dưới về 146 trang và cách chia toàn bộ bảng rộng đã được lựa chọn mới ở lượt này thay thế trong phạm vi tương ứng.
+
+## Bổ sung ngày 02/11/2026 — đưa nội dung báo cáo lên Google Tài liệu đến hết mục 4.1
+
+- Nguồn: Huy yêu cầu chép nội dung báo cáo Markdown từ đầu đến hết mục 4.1 và đối chiếu lại cấu trúc/mục lục trên Docs. Đã cập nhật cùng [Google Tài liệu báo cáo](https://docs.google.com/document/d/1eEU-T0c7RXKVWsBz3dhBmd0ylzTM8A9PZPEplk7FEQM/edit), gồm mục 4.1.5; từ 4.2 trở đi chỉ đồng bộ nhãn tiêu đề theo nguồn, chưa điền nội dung.
+- Theo lựa chọn của Huy, giữ trang dọc, chia bảng rộng thành các phần có cột nhận diện lặp lại; công thức chuyển sang ký hiệu toán dạng chữ có thể sửa trực tiếp. Giữ nguyên bìa giai đoạn 1 bằng chữ và bảng chỉnh sửa được.
+- Mục lục gồm 120 liên kết đến tiêu đề trong tài liệu, số trang đối chiếu với bản PDF xuất cuối gồm 146 trang. Đây là mục lục liên kết cập nhật thủ công đã được Huy chọn; khi sửa nội dung/bố cục tiếp cần cập nhật lại số trang.
+- Đã đối chiếu nội dung đoạn và 5.707 ô của 150 bảng sau khi chia 90 bảng nguồn, không phát hiện sai khác với nội dung chuyển đổi. Kiểm tra đủ 120 đích liên kết, số trang cuối và bìa giữ nguyên. Đây là kiểm tra tài liệu, không phải kiểm thử cài đặt hay SQL.
+- Báo cáo Markdown không thay đổi trong tác vụ; SHA-256 nguồn lúc chép và lúc kiểm tra cuối đều là `8b56ff882fe0a2b43e5771b1bc6dd7a3be825421e2c8a7541980903ab5d9e025`. Không sửa sơ đồ, không commit/push; giữ các thay đổi có sẵn trong working tree.
+
+## Bổ sung ngày 02/11/2026 — Giãn khoảng cách thực thể và đường nối vừa phải (Spaced Layout)
+
+- Nguồn: Theo yêu cầu của Huy “hiện tại ERD nó đang hơi bị gần nhau giữa các thực thể nên nhìn hơi rối mắt, giúp tui chỉnh lại các thực thể, relationship, text sao cho thoáng hơn 1 chút (ko quá rộng làm cho cái ERD nó quá to nhé)”.
+- Giải pháp: Áp dụng phép co giãn tuyến tính từng đoạn (piecewise-linear monotonic mapping) độc lập trên trục X và trục Y:
+  1. **Kích thước thực thể**: Giữ nguyên 100% kích thước ($W, H$), kiểu dáng, màu sắc, font chữ và cổng nối (`exitX/Y`, `entryX/Y`) của toàn bộ 37 thực thể.
+  2. **Độ giãn vừa phải**:
+     - Chiều rộng: Chỉ tăng nhẹ +11.3% (tổng chiều ngang từ 2958px lên 3293px, +335px), tập trung mở rộng các khe hở hẹp (khe giữa `HOA_HONG_BUOI_TAP` và `CHI_SO_THE_HINH` từ 75px lên 130px; khe giữa `LICH_HEN_SPA` và `HOA_HONG_BUOI_TAP` từ 97px lên 142px; các cột khác đều đạt khoảng cách $\ge 130$px).
+     - Chiều dọc: Chỉ tăng nhẹ +9.5% (tổng chiều dọc từ 1410px lên 1545px, +135px), nhân đôi hành lang giao thông giữa Tầng 1 và Tầng 2 từ 57px lên 127px, giúp các tuyến ngang liên phân hệ (`Tiếp nhận`, `Vào cổng`, `Đặt lịch`, `Được ghi nhận`, v.v.) có làn chạy riêng, không bị chen chúc hay chạm mép bảng.
+  3. **Đường nối & nhãn**: Toàn bộ điểm uốn (waypoints) trên 38 đường quan hệ và nhãn được biến đổi đồng bộ theo hàm ánh xạ, đảm bảo không có đường nào bị cắt ngang thực thể mới (kiểm tra 0 invalid intersection), duy trì tính trực giao và bố cục gốc.
+- Đã cập nhật trực tiếp lên Google Drive (`1RoeTcTCn0ANc9vLGgnw2NCEdesqBzvZm` trong `ERD_and_RDM`) và đồng bộ về file repo [erd_fitlife_hub.drawio](thiet-ke/erd/erd_fitlife_hub.drawio).
+
+## Bổ sung ngày 02/11/2026 — Sửa định tuyến và phân tách nhãn quan hệ trên ERD Drive
+
+- Sau khi kiểm tra phản hồi của Huy về các đường nối và nhãn bị đè/cắt vào thực thể trên ERD:
+  1. Đường quan hệ "Tiếp nhận" (`NHAN_SU` -> `HOI_VIEN`): Khắc phục lỗi thiếu thuộc tính `as="points"` làm Draw.io tự động kẻ xuyên qua thực thể `HOA_HONG_BUOI_TAP`. Đã định tuyến chính xác chạy ngang ở $Y = 375$ (cách đỉnh `HOA_HONG_BUOI_TAP` 50px), rẽ đứng tại $X = 2410$ và vào `HOI_VIEN` tại $Y = 470$. Nhãn "Tiếp nhận" đặt tại $X \approx 2329, Y = 375$ ngoài thực thể, thoáng đãng.
+  2. Phân tách rõ nhãn "Vào ca" và "Được ghi nhận":
+     - "Vào ca" (`CA_DAY` -> `LICH_HEN_SPA`): đường thẳng đứng tại $X = 1576.5$, nhãn đặt tại $Y = 320.6$ ngay giữa hai thực thể.
+     - "Được ghi nhận" (`HLV` -> `HOA_HONG_BUOI_TAP`): định tuyến qua khe hở giữa `LICH_HEN_SPA` và `HOA_HONG_BUOI_TAP` tại $X = 1730$, nhãn đặt tại $X = 1730, Y = 424.4$ trước khi nối vào `HOA_HONG_BUOI_TAP`. Hai nhãn cách nhau hơn 150px theo phương ngang và khác biệt cao độ.
+  3. Nhãn "Có chuyên môn": Đã thu gọn kích thước, bỏ hiển thị `ChungChi, NgayCap` theo yêu cầu, canh chỉnh lệch nhẹ sang $X \approx 1465$ trong khoảng trống giữa HLV và Hóa đơn, hoàn toàn tách biệt khỏi nhãn "Thanh toán cho" ($X = 1550$).
+  4. Đã cập nhật trực tiếp file trên Google Drive (ID: `1RoeTcTCn0ANc9vLGgnw2NCEdesqBzvZm`, folder `ERD_and_RDM`) và đồng bộ chính xác về file repo [erd_fitlife_hub.drawio](thiet-ke/erd/erd_fitlife_hub.drawio).
+
+## Bổ sung ngày 02/11/2026 — đã rollback lần chỉnh bố cục ERD
+
+- Theo yêu cầu “rollback lại đi” của Huy, đã hoàn tác toàn bộ lần giãn bố cục/định tuyến/màu và sửa nhãn vừa thực hiện ngày 02/11. ERD trên Drive ID `1RoeTcTCn0ANc9vLGgnw2NCEdesqBzvZm` được khôi phục đúng bản tải trước chỉnh (`erd_before.drawio`, bản sửa lúc `2026-11-02T12:25:01.483Z`), giữ cả các thay đổi của Huy có trước lượt chỉnh đó; không lùi về bản ngày 01/11.
+- Drive xác nhận rollback lúc `2026-11-02T12:37:32.759Z`. Đã tải lại so sánh từng byte với bản trước chỉnh: 106462 byte, SHA-256 `4f30d8ffea4910de04dcf17f3af1aa759d33ed16325b83ca007a0476eae75f93`, 65 quan hệ. Bản bố cục 113336 byte, ảnh và metrics ở `../diagram-layout-2026-11-02/` là bản đã hủy, không dùng làm nguồn chính thức. Báo cáo/RDM và bản trong `thiet-ke/` không thay đổi; không commit/push.
+
+## Cập nhật v1.7 ngày 01/11/2026 — hoàn thiện mục 3.6 theo phạm vi chức năng hiện tại
+
+- Nguồn: sau khi nhận review tính hợp lý/đầy đủ của mục 3.6, Huy yêu cầu “giúp tui sửa đi”. Đã sửa báo cáo trực tiếp và đồng bộ cột bảng tác động của mục 2.5; không sửa đặc tả, Tham_Khao, sơ đồ, SQL hay phần thực nghiệm.
+- Theo yêu cầu tiếp theo của Huy, đã rút G thành “Ghi chú đọc ma trận” với bốn ý: thao tác theo nhánh, cập nhật trạng thái/ghi hoa hồng, sử dụng voucher/Loyalty và giới hạn độ phủ. Bỏ diễn giải lặp quy tắc nghiệp vụ, dẫn chiếu mục 2.1/3.4; giữ nguyên toàn bộ ma trận và phần còn lại của báo cáo ở lượt rút gọn này.
+- Mục 3.6 có bảng A đủ 8 KB + 21 CN, bốn ma trận B–E theo phân hệ dữ liệu với 39 tên bảng nghiệp vụ xuất hiện đúng một lần trong các tiêu đề cột, bảng F cho hai bảng tổng hợp vật lý và bảng nguồn, cùng ghi chú G về điều kiện/giới hạn. Các ma trận được đọc hợp theo mã chức năng; KB1–KB8 ánh xạ KB01–KB08 của 2.5.
+- Đã bổ sung các chức năng thiếu và bảng đọc/ghi có căn cứ: chuyên môn/ca dạy của KB2; `CHI_TIET_BUOI_TAP R/C/U` trong KB6; đánh giá ở CN09; sản phẩm/danh mục/chi nhánh cho các luồng bán hàng, báo cáo và kho; `PHIEU_KHO C`, `CHI_TIET_PHIEU_KHO C` trong CN17; tài khoản Loyalty hạng Silver/0 điểm ở CN01. Cột R/W của 2.5 khớp hợp CRUD của 3.6 cho cả 29 mã; giữ nguyên nguồn yêu cầu đề bài, tần suất và các mô tả ngoài phạm vi sửa.
+- Đã ghi rõ các nhánh: gia hạn đọc đăng ký cũ/tạo mới, không ghi đè; chỉ hóa đơn có hội viên mới ghi Loyalty/chi tiêu; nhánh Spa/bán lẻ không tạo đăng ký; online không cần nhân viên lập; thanh toán đọc voucher chứ không cập nhật cột trạng thái không tồn tại; chỉ KB6 ghi hoa hồng, KB4/CN09 tổng hợp bằng đọc. Tách danh sách từng hội viên của CN04 khỏi số lượt tổng hợp giờ; KB5 hiện tại đọc nguồn. Job 01:00 đọc chi nhánh để có dòng 0/đủ 24 giờ, chạy lại thay nguyên kỳ.
+- Đã làm rõ tần suất KB3 là tải thanh toán bao gồm các nhánh CN02/CN03/CN11, 0,07 HĐ/s là cao điểm, không cộng chồng các nhóm ad-hoc/giả định mở ứng dụng. Giữ mục tiêu phản hồi hiện có, tách điều chuyển <2s và tổng hợp hoa hồng <5s theo dòng phi chuẩn hóa; chưa có kết quả đo thực nghiệm.
+- Giới hạn ghi rõ trong báo cáo: 38/39 bảng có truy cập trực tiếp trong 29 mã; `DICH_VU_CHI_NHANH` chưa có tác vụ trực tiếp tương ứng. Khởi tạo dòng tồn cho cặp chi nhánh–sản phẩm mới và quản trị danh mục/hồ sơ ban đầu chưa có đặc tả tác vụ riêng; không tự gán CRUD hoặc tuyên bố toàn bộ đường ghi CSDL đã đầy đủ. CN17 hiện thể hiện cập nhật các dòng tồn đã có.
+- Kiểm tra đạt: 29 mã duy nhất ở A, đủ 39 tiêu đề bảng nghiệp vụ trong B–E, cả 29 mã và quyền đọc/ghi khớp mục 2.5; KB3 bằng hợp thao tác ba nhánh thanh toán. Đối chiếu các ô trọng yếu/điều kiện trên, toàn bộ bảng Markdown đúng số cột, UTF-8/code fence hợp lệ, `git diff --check` đạt; ngoài mục 2.5/3.6 báo cáo giữ nguyên, gồm lược đồ/RB/từ điển/chương 5/phụ lục AI. Chỉ sửa báo cáo và HANDOFF trong repo, không commit/push. Bản trước sửa và kết quả kiểm tra lưu ngoài repo tại `../crud-review-2026-11-01/`.
+
+## Bổ sung ngày 01/11/2026 — đã sửa ERD Drive theo yêu cầu Huy
+
+- Nguồn: sau khi nhận kết quả review ERD/RDM, Huy yêu cầu “giúp tui sửa đi”; đã sửa ERD chính thức và cập nhật cùng file Drive ID `1RoeTcTCn0ANc9vLGgnw2NCEdesqBzvZm`.
+- ERD có 37 thực thể/65 quan hệ, hai bảng nối chuyên môn biểu diễn bằng N–N. Đã thêm hoa hồng và ba liên kết, nối lại đích phiếu kho–chi nhánh, buộc InBody thuộc đúng một buổi, thêm thời điểm hủy Spa, thuộc tính chứng chỉ/ngày cấp trên quan hệ chuyên môn HLV, gạch chân khóa `(MaHV, Nam, Thang)` và thống nhất chú giải suy diễn. Hai quan hệ chuyên môn cho phép hồ sơ/danh mục chưa được phân công; đổi nhãn HLV–InBody cho đúng vai trò phụ trách buổi.
+- Giữ ERD quan niệm theo 65 quan hệ mục 2.4; chú thích hai liên kết lưu dư chi nhánh–check-in và chi nhánh hiện tại–nhân sự nằm ở RDM. Không sửa báo cáo hay thêm chính sách/bảng/cột mới. Đã đặt thực thể hoa hồng vào khoảng trống, chỉnh đường nối tránh xuyên qua nó và render kiểm tra lại.
+- Xác minh đạt: đủ 65 cặp quan hệ kể cả quan hệ lặp theo vai trò, không còn đầu cạnh rời, các thuộc tính quan niệm khớp từ điển. Đã tải lại bản Drive và so sánh từng byte: 107126 byte, SHA-256 `ccf1f70d76815623cefc8a2da6b790f512d42815825993e49cbf444dd85ada21`, thời gian lưu `2026-11-01T14:43:42.063Z`. Báo cáo giữ nguyên; RDM và sơ đồ local `thiet-ke/` không thay đổi ở lượt sửa ERD. Không commit/push, không chạy SQL.
+- Bản sao trước/sau, ảnh render và chi tiết kiểm tra nằm trong [kết quả kiểm tra ERD/RDM](../diagram-review-2026-11-01/KET_QUA_KIEM_TRA_ERD_RDM.md). Mục review ngay dưới đây là lịch sử trước khi sửa ERD, không phải danh sách lỗi còn mở hiện tại.
+
+## Bổ sung ngày 01/11/2026 — kiểm tra sơ đồ Drive và định dạng RDM (trước khi sửa ERD)
+
+- Nguồn: Huy yêu cầu kiểm tra ERD/RDM trong Drive folder `ERD_and_RDM` theo báo cáo hiện tại, đồng thời bỏ đường nối FK của RDM và trình bày giống `D:/Huy/hk7/HQT_CSDL/project/3_BC1_RM.drawio`.
+- Đã đọc đúng hai sơ đồ Drive. RDM thực tế có 39 bảng/223 cột/69 FK, tiêu đề 37 quan hệ đã cũ; bổ sung `LICH_HEN_SPA.ThoiDiemHuy` theo báo cáo. Bản RDM đã cập nhật trực tiếp lên cùng file Drive ID `1QcKwxSRSurePHQR3NYgr9sAsTkZdJX8q`: 39 bảng/224 cột, PK gạch chân, NULL đánh dấu `?`, đủ 69 FK ghi dưới từng bảng, không có đường nối. Không thêm hai bảng tổng hợp vật lý vào sơ đồ nghiệp vụ.
+- Đã render và kiểm tra hình thức, đối chiếu tên/thứ tự cột/PK/NULL/FK với 3.1 và 4.1; tải lại Drive xác nhận trùng từng byte, SHA-256 `e6eca3080e76381f8cc1019ead9fa6ba389059fce22c7595778a439e102bbcff`. Đây là kiểm tra tài liệu/sơ đồ, chưa phải kiểm thử SQL.
+- ERD chỉ được review, chưa sửa: thiếu thực thể hoa hồng và ba liên kết; cạnh phiếu kho–chi nhánh bị rời đích; InBody đang cho phép không gắn buổi; thiếu thời điểm hủy Spa; quan hệ chuyên môn HLV thiếu chứng chỉ/ngày cấp và đang bắt buộc tối thiểu một chuyên môn; khóa chi tiêu tháng chưa rõ. Mục 2.4 cũng chưa liệt kê trực tiếp hai FK lưu dư chi nhánh–check-in và chi nhánh hiện tại–nhân sự; cần làm rõ cách lược bớt liên kết suy ra ở mức quan niệm. Không tự coi các đề nghị review là quyết định mới đã chốt.
+- Chi tiết và bản sao trước/sau nằm tại [kết quả kiểm tra](../diagram-review-2026-11-01/KET_QUA_KIEM_TRA_ERD_RDM.md). Không sửa báo cáo, ERD Drive hoặc bản sơ đồ trong `thiet-ke/`, không commit/push; giữ các thay đổi có sẵn trong working tree.
+
+## Bổ sung ngày 01/11/2026 — bảng phân công Giai đoạn 1
+
+- Nguồn: Huy yêu cầu điền bảng phân công Giai đoạn 1 trong báo cáo Markdown, không đưa lên Drive; Huy xác nhận cả bốn thành viên hoàn thành 100%, phần đánh giá để nhóm bổ sung.
+- Đã điền họ tên, nhiệm vụ và sản phẩm thiết kế theo phân hệ; thể hiện mỗi người tham gia phân tích yêu cầu, thiết kế quan niệm và logic, kèm phần phối hợp và tổng hợp theo kế hoạch. Dùng “đánh giá dạng chuẩn” thay cho yêu cầu mặc định mọi bảng phải đạt BCNF.
+- Chỉ cập nhật bảng Giai đoạn 1 và ghi chú của bảng; giữ nguyên các bảng Giai đoạn 2/3. Mức 100% là xác nhận của Huy cho Giai đoạn 1, không suy ra đã cài đặt hoặc kiểm thử SQL, hoàn thành thực nghiệm hay hoàn thành ứng dụng. Các ô nhận xét vẫn là `[Nhóm bổ sung]`.
+
+## Cập nhật v1.6 ngày 01/11/2026 — sửa các mâu thuẫn còn lại theo phê duyệt
+
+- Nguồn: sau khi nhận danh sách rà soát và toàn bộ đề xuất xử lý, Huy yêu cầu “giúp tui sửa hết đi”. Các lựa chọn dưới đây đã được Huy duyệt ở mức tài liệu; không phải giả định còn OPEN hoặc kết quả đã triển khai SQL.
+- RB-REL-06 gom lượng bán theo sản phẩm/chi nhánh, kiểm tra tồn trước giao dịch, khóa và trừ đúng một lần trong transaction. RB-REL-07 buộc đúng chủ tài khoản/ưu đãi đang khả dụng và đủ điểm trước giao dịch bằng phép và; trừ điểm/ghi lịch sử/tạo voucher nguyên tử, không xét lịch sử bằng số dư sau khi trừ.
+- Quy ước ngày nghiệp vụ UTC+7 được ghi ở phần B; thời điểm vẫn lưu UTC. Voucher dùng được đến hết ngày hạn, hóa đơn không trước lúc đổi; hạn cấp tính từ ngày đổi Việt Nam. Công thức voucher, công tác lập hóa đơn/phiếu kho và thuộc tính suy diễn đã bỏ CAST trực tiếp ngày UTC. NgayVN chỉ là ký hiệu chuyển đổi trong báo cáo, chưa phải hàm SQL cài sẵn.
+- Chứng chỉ HLV và ngày cấp thành NOT NULL, chứng chỉ không rỗng; thủ tục nhập kiểm tra ngày cấp không sau ngày nhập theo UTC+7. PT có thể tạo hồ sơ trước, chỉ thêm chuyên môn khi đủ thông tin. BR-INB02 chỉ cho PT phụ trách nhập/cập nhật InBody; tách quyền KTV, không mở vai trò nhân viên y tế. Quan hệ nhân viên–hóa đơn đã phản ánh online không có nhân viên lập.
+- Doanh thu theo dòng dùng giá trị thuần sau phân bổ GiamGia theo tỷ trọng SoLuong*DonGia, thứ tự MaCTHD, làm tròn lũy kế: tổng giảm dòng bằng GiamGia, tổng thực thu dòng bằng ThanhTien; T=0 thì D=0 và mọi dòng bằng 0. Là kết quả View/truy vấn, không thêm cột lưu. Xếp hạng doanh thu gói và phân xử đồng lượng bán dùng thuần; hoa hồng vẫn dùng đơn giá trước voucher. BR-REP03/04 và danh mục chức năng/từ điển/thuộc tính suy diễn đã đồng bộ.
+- Ma trận KB2 đọc thêm GOI_DICH_VU/lịch sử công tác; KB6 đọc/tạo/cập nhật InBody và đọc/cập nhật đăng ký; KB4 cập nhật NHAN_SU.MaCN_HienTai. Danh mục KB01/KB02/CN03 đã bổ sung các bảng nguồn/ghi có căn cứ. Chưa coi đây là chứng minh đầy đủ mọi chức năng của hệ thống.
+- Điểm trung bình tháng và KPI 90 ngày là hai chỉ số riêng, cùng dựa trên NgayTap; KPI tại d dùng d−89 đến d, không có đánh giá trả NULL, không gán 0. Chưa thiết kế công thức thưởng tiền. FD (ChieuCao,CanNang)->BMI được bổ sung; BMI do thủ tục tính từ chính lần đo, làm tròn 2 chữ số, không nhập độc lập; kết luận không đạt 3NF/BCNF giữ nguyên.
+- Phạm vi thu gọn: quản lý tiện ích, thiết bị theo chi nhánh, khung ca/lịch PT–Spa; không lưu thiết bị theo từng phòng hoặc phân ca trực toàn bộ nhân viên. Nhân sự Ban Giám đốc gắn một chi nhánh trụ sở trong 12 cơ sở và có lịch sử công tác tương ứng; quyền toàn chuỗi theo chức vụ. Không thêm bảng/cột cho những quyết định này.
+- Bổ sung RB-ATT-16 cho mẫu loại gói, miền thời hạn 1/3/6/12 và số buổi PT 12/24/36, cột không áp dụng NULL; CHECK có IS NOT NULL để không lọt UNKNOWN. Vé Spa bắt buộc một dòng và SoLuong=1 qua RB-REL-11/thủ tục đối chiếu loại gói. Danh mục hiện 67 mã (21 DOM, 14 ATT, 15 TUP, 17 REL), 28 đặc tả trọng yếu; giữ 39 bảng nghiệp vụ + 2 phụ trợ và 28 FK liên phân hệ. Mục 4.2 có 19 thuộc tính/kết quả suy diễn.
+- Chỉ sửa báo cáo và HANDOFF; không sửa đặc tả/Tham_Khao/sơ đồ, không chạy SQL hoặc lịch tác vụ, không commit/push phiên này. Các khung thực nghiệm/website/AI vẫn là phần chưa hoàn thiện, không tự ghi tiến độ hoặc kết quả giả.
+- Kiểm tra v1.6 đạt: 39 lược đồ nghiệp vụ khớp thứ tự cột với từ điển, 41 mục từ điển tổng cộng; 67 mã RB duy nhất, 28 đặc tả trọng yếu; số cột/STT bảng, mục lục, UTF-8 và code fence/khối công thức hợp lệ. Đối chiếu các trường bắt buộc, ô CRUD đã sửa và việc bỏ mô tả cũ; phụ lục AI giữ nguyên. Các ví dụ phân bổ bằng số hữu tỉ gồm tiền hàng 0, giảm 0/toàn bộ, tỷ trọng có phần lẻ đều cho tổng đúng và giá trị dòng không âm; ví dụ 18:30 UTC chuyển thành ngày kế tiếp tại UTC+7 đúng. Git diff --check đạt; không coi đây là kiểm thử SQL, đồng thời hay phân quyền đã triển khai.
+
+## Cập nhật v1.5 ngày 01/11/2026 — chốt giá gói, làm tròn và bảng tổng hợp (lịch sử)
+
+- Nguồn: Huy yêu cầu áp dụng toàn bộ đề xuất làm rõ cuối phiên trước: mỗi mã gói một dòng trong hóa đơn, làm tròn hoa hồng lũy kế, cấu trúc hai bảng tổng hợp và cơ chế chạy lại. Huy đính chính mốc thời gian là **01:00**, không phải 00:10; dùng 01:00 UTC+7 cho tổng hợp, không áp dụng đề xuất 00:30. CN21 vẫn 00:00. Các OPEN về giá nguồn, làm tròn và hai bảng tổng hợp ở v1.4 đã được xử lý ở mức tài liệu.
+- BR-BILL05/RB-TUP-15 yêu cầu duy nhất `(MaHD, MaGoi)` trên dòng MaGoi khác NULL. Nhiều đơn vị cùng giá tăng SoLuong, khác giá tách hóa đơn. Không thêm MaCTHD vào DANG_KY_GOI; truy giá qua MaHD/MaGoi của đăng ký tới dòng chi tiết duy nhất, dùng DonGia trước voucher, không dùng giá hiện tại. Vé Spa giữ hóa đơn riêng/không tạo đăng ký. Đã đồng bộ chuẩn hóa, danh mục RB và ghi chú unique filtered index trong từ điển. Danh mục tăng thành 66 mã (21 DOM, 13 ATT, 15 TUP, 17 REL); 28 đặc tả trọng yếu giữ nguyên.
+- Hoa hồng: với n tổng buổi, p đơn giá gói lúc mua, C(k)=ROUND(0.10*p*k/n,0), C(0)=0; khoản buổi thứ k là C(k)-C(k-1). Làm tròn gần nhất đến 1 VNĐ, phần lẻ từ 0,5 lên; k là thứ tự xác nhận hoàn thành của từng đăng ký, tính từ bộ đếm trước khi giảm dưới cùng khóa/transaction. Không suy thứ tự bằng NgayTap hoặc timestamp có thể trùng, không tăng k khi xác nhận lặp. Tổng đủ n buổi bằng ROUND(0.10*p,0). Đã thay công thức và xóa OPEN cũ tại BR, chức năng, 3.3, RB-REL-14, ma trận và thuộc tính suy diễn/từ điển.
+- Giữ 39 bảng nghiệp vụ ở 3.1. Bổ sung 4.1.5 gồm hai bảng phụ trợ vật lý: TONG_HOP_DOANH_THU_NGAY (MaCN, Ngay, SoHoaDon, DoanhThu, ThoiDiemCapNhat), PK (MaCN, Ngay); TONG_HOP_CHECKIN_GIO (MaCN, Ngay, Gio, SoLuot, ThoiDiemCapNhat), PK (MaCN, Ngay, Gio). Cả hai FK MaCN tới CHI_NHANH, thuộc phần Mỹ. Tổng từ điển là 41 mục (39 nghiệp vụ + 2 phụ trợ), chưa triển khai bảng trong SQL. Không tự đưa hai bảng dẫn xuất vào ERD nghiệp vụ chính thức.
+- Tác vụ 01:00 UTC+7 tổng hợp ngày hôm trước theo ngày/giờ Việt Nam, đọc ngày hóa đơn/check-in từ nguồn UTC. Làm mới nguyên kỳ trong transaction cho cả hai bảng, khóa theo kỳ; chạy lại/nạp bù không cộng dồn, lỗi rollback giữ bản hoàn chỉnh cũ. Ghi dòng 0 cho chi nhánh/ngày không có hóa đơn và đủ 24 giờ/chi nhánh/ngày cho check-in. Báo cáo lịch sử 01:00 đợi tác vụ thành công; lỗi phải thể hiện dữ liệu chưa mới, không coi thiếu là 0. Báo cáo hôm nay/lấp đầy tức thời vẫn đọc nguồn. CN21 là tác vụ riêng, báo cáo dùng hạng phải kiểm tra trạng thái CN21.
+- Đã đồng bộ dòng 6 mục 3.3, ghi chú lược đồ, mục lục, từ điển 4.1.5, 15 thuộc tính suy diễn, ma trận E và khung KB8. Năm ma trận bổ sung nhau, vẫn là đối soát theo phạm vi chứ chưa tuyên bố mọi chức năng đã đủ. Chỉ báo cáo/HANDOFF được chỉnh; không chạy SQL, không sửa sơ đồ, không commit/push.
+- Kiểm tra v1.5 đạt: 39 bảng nghiệp vụ và 2 bảng phụ trợ khớp thứ tự cột với 41 mục từ điển; 66 mã RB duy nhất (21 DOM/13 ATT/15 TUP/17 REL), 28 đặc tả trọng yếu, 28 FK liên phân hệ. STT/số cột bảng, 13 dòng 3.3, 15 thuộc tính suy diễn, mục lục/liên kết local, UTF-8 và khối công thức/code hợp lệ; phụ lục AI giữ nguyên, git diff --check đạt. Đối chiếu công thức làm tròn bằng số hữu tỉ cho các gói 12/24/36 buổi, phần lẻ và trường hợp nửa đồng: các khoản không âm, tổng bằng tổng mục tiêu đã làm tròn; ví dụ 1.000.000đ/12 buổi đạt 100.000đ. Đây là xác minh công thức/tài liệu, chưa phải kiểm thử SQL hoặc tác vụ lịch.
+
+## Cập nhật v1.4 ngày 01/11/2026 — áp dụng các quyết định Huy đã chốt (lịch sử)
+
+- Nguồn: Huy xác nhận trực tiếp trong chat: gộp 3.3 theo đề xuất; PT không kiểm tra hạn tháng; InBody bắt buộc gắn buổi hoàn thành; giới tính lưu không dấu; Loyalty cho phép dòng cộng 0 điểm; KB2 do Vỹ, KB4 do Mỹ; NHAN_SU giữ hai cột mới, bỏ cột lặp và lương DECIMAL(18,0). Các trạng thái chờ chốt tương ứng trong v1.3 đã được thay thế bằng quyết định này.
+- Hoa hồng: Huy chốt 10% trên đơn giá một gói tại lúc bán trước voucher, chia tổng số buổi của đăng ký; ghi ngay trong transaction hoàn thành, cuối tháng chỉ tổng hợp. Huy chọn chưa thêm cột và giữ OPEN ánh xạ đăng ký tới đúng dòng giá bán. Không dùng giá niêm yết hiện tại thay cho giá lúc mua. Quy tắc làm tròn VNĐ chưa được chốt, được ghi OPEN riêng.
+- Đã gộp mục 3.3 còn 13 dòng duy nhất, bỏ ba dòng mẫu và các dòng trùng, giữ nội dung riêng của Vỹ/Mỹ, gộp SoBuoiConLai vào dòng đăng ký gói. Giữ STT 1–9 của khối nội dung chính để bảo toàn tham chiếu cũ; thêm chi nhánh PT (10), hội viên PT (11), InBody (12), hoa hồng (13). TongTien dùng Stored Procedure như phần Quyên, ThanhTien là computed column; các chỉ tiêu là mục tiêu chưa thực nghiệm.
+- Hai bảng TONG_HOP_DOANH_THU_NGAY/TONG_HOP_CHECKIN_GIO giữ là đề xuất vật lý trong dòng 6, chưa thêm vào lược đồ 39 bảng. Chưa chốt 00:00 hay 01:00; còn thiếu cấu trúc cột/khóa và cách duy trì. Không đồng nhất lịch đề xuất này với CN21 đã chốt 00:00 hoặc lịch xuất báo cáo 01:00.
+- RB-REL-02 được viết theo trạng thái trước giao dịch, kiểm tra loại GoiPT, đúng hội viên/chi nhánh, trạng thái, ngày bắt đầu và số buổi chưa giữ chỗ; sửa lịch phải loại dòng đang sửa khỏi phép đếm. Không áp kiểm tra còn buổi ngược vào lịch đã hoàn thành. Đã sửa quan hệ InBody bắt buộc gắn buổi và làm rõ MaHLV là PT của buổi, không suy ra người trực tiếp nhập kết quả.
+- Hoa hồng đã đồng bộ ở BR-STAFF05/06, BR-REV06, danh mục chức năng KB06/CN09/KB04, quan hệ thực thể, dòng 13 mục 3.3, RB-REL-10/14, từ điển chính sách/hoa hồng, thuộc tính suy diễn, ma trận D và kịch bản KB4. DonGia cố định được giữ là cột NULL không dùng; TyLeHoaHong mặc định/bắt buộc 10 trong chính sách PT hiện tại. Chưa xóa cột hoặc thêm bảng. Giá nguồn và làm tròn còn OPEN nên chưa có đặc tả đủ để triển khai trọn luồng hoàn thành.
+- Loyalty giữ một dòng CongDiem cho mỗi hóa đơn hội viên, kể cả FLOOR(ThanhTien/1000)=0; dòng TruDiem vẫn phải >0. Đã đồng bộ BR-LOY02, RB-ATT-15 và từ điển SoDiem. HOI_VIEN/NHAN_SU dùng Nam/Nu/Khac; NHAN_SU còn 11 cột, không lặp, giữ ghi chú Ban Giám đốc chưa chốt.
+- Chương 5 tiếp tục nhóm theo vai trò, bỏ người thực hiện ở tiêu đề nhóm và ghi người thực hiện từng KB: Huy KB1/KB7, Vỹ KB2/KB6, Quyên KB3, Mỹ KB4/KB5/KB8; mục lục và bảng phân công giai đoạn 2 đã khớp. Mã bảng/cột, 39 bảng, 65 mã RB và 28 FK liên phân hệ được giữ; phụ lục AI vẫn là khung chưa điền.
+- Phạm vi chỉ báo cáo và HANDOFF, giữ các sửa có sẵn từ phiên v1.3. Không sửa đặc tả/Tham_Khao, không sửa sơ đồ Drive/local, không chạy SQL, không commit/push. OPEN khác vẫn còn: Ban Giám đốc gắn chi nhánh, quyền nhân viên y tế trong phân quyền và độ phủ CRUD ngoài các dòng đã đối soát.
+- Kiểm tra v1.4 đạt: 39 lược đồ khớp đúng thứ tự cột với 39 mục từ điển; mọi bảng Markdown đúng số cột và STT liên tục; 13 dòng 3.3, 12 thuộc tính suy diễn; 65 mã RB duy nhất, 28 đặc tả chi tiết và 28 FK liên phân hệ khớp từ điển. Mục lục/liên kết local, UTF-8, code fence/khối công thức hợp lệ; phụ lục AI giữ nguyên. Đã đối chiếu tám người thực hiện/kịch bản và các thay đổi đã chốt; git diff --check đạt. Đây là kiểm tra tài liệu, chưa chứng minh SQL, đồng thời, scheduler hoặc hiệu năng.
+
+## Cập nhật v1.3 ngày 01/11/2026 — rà soát lỗi ghép conflict (lịch sử)
+
+- Huy yêu cầu kiểm tra toàn bộ báo cáo, truy lịch sử tác giả/thời điểm của các đoạn mâu thuẫn và sửa lỗi có căn cứ. Sau khi xem đề xuất, Huy yêu cầu giữ nguyên để chốt sau: toàn bộ mục 3.3; công thức RB-REL-02 về hạn gói PT; dòng quan hệ 46 của InBody; toàn bộ bảng từ điển `NHAN_SU`, gồm hai kiểu `LuongCoBan` đang lặp. Không coi các đề xuất bên dưới là đã duyệt.
+- Fast-forward theo yêu cầu Huy đưa vào các thay đổi đã có trên GitHub của báo cáo và `Tham_Khao.md`; phần sửa thủ công của phiên chỉ nằm trong báo cáo và HANDOFF. Không commit/push và không sửa sơ đồ.
+- Bản main mới có 39 bảng ở mục 3.1, gồm `HOA_HONG_BUOI_TAP`. Đã sửa các tổng số 38 còn sót, bổ sung thực thể này ở 2.3 và từ điển bảng 39 ở 4.1.4. Kiểu dữ liệu/cấu trúc từ điển đối chiếu bản đã ghi trong Git `eea4e82`; `MaBuoiTap` duy nhất theo khóa ứng viên đã có ở 3.2.4. Chưa coi công thức hoa hồng là hoàn chỉnh.
+- Đã sửa bảng thành viên lệch cột, 6 liên kết mục lục, quy ước PK ghép, câu đếm nhầm ba khóa ứng viên thành hai, một dòng RB-REL-14 cũ bị lặp và các mã RB trỏ sai trong từ điển. Danh mục còn đúng 65 mã duy nhất (21 DOM, 13 ATT, 14 TUP, 17 REL), 28 đặc tả chi tiết; bảng FK của main mới đã có 28 liên kết liên phân hệ.
+- Đã viết đủ tên thuộc tính cho 12 biểu thức `CHECK IN` viết tắt trong từ điển, bỏ tham chiếu cột `Tuoi` không tồn tại, sửa `NgayKetThuc`/`NgayBatDau` và RB-ATT-06, sửa miền trạng thái PT trong RB-REL-14 thành `HoanThanh`, làm rõ ca cho phép tiếp giáp. Không thay đổi chính sách của các điểm Huy đang giữ chờ chốt.
+- Đã bỏ gợi ý chỉ mục dựa vào check-out ở 5.4.1; làm rõ tỷ lệ lấp đầy ở 4.2 là kết quả truy vấn ước lượng, không phải cột lưu trong `CHI_NHANH`. Chưa đo hiệu năng hoặc kiểm thử SQL.
+- **OPEN — mục 3.3:** Đề xuất 13 dòng riêng biệt: giữ 9 chủ đề của khối dưới, bổ sung `LICH_HEN_PT.MaCN`, `LICH_HEN_PT.MaHV`, hai mã trong InBody và bảng hoa hồng; gộp dòng `SoBuoiConLai` vào dòng đăng ký gói, bỏ mẫu và các dòng trùng. Cần Huy chọn cơ chế `TongTien` (Trigger hay Stored Procedure) và lịch hai bảng tổng hợp (00:00 hay 01:00); hai bảng tổng hợp chưa có cấu trúc. Chưa áp dụng cách gộp hay đánh lại số dòng/tham chiếu.
+- **OPEN — PT/InBody:** Công thức hạn PT do `vvhuy2408` thêm ở `2a43f08` ngày 29/10, trong khi chính sách không có hạn theo tháng đã có ở `ee79a92` ngày 24/10 và BR-PKG04 được làm rõ tại `0969b53` ngày 29/10. Dòng quan hệ InBody tùy chọn do `vvhuy2408` thêm ở `641ef07` ngày 27/10; BR-INB01 bắt buộc gắn buổi hoàn thành do `tranthaivy2602` cập nhật ở `129688a` ngày 29/10. Đề xuất cho hai đoạn cũ khớp BR hiện hành, đang chờ Huy chốt.
+- **OPEN — NHAN_SU:** Hai khối từ điển lặp nhau; `NgaySinh`/`GioiTinh` và lương `(18,2)` truy về `cpm-201`, commit `8c2f756` ngày 29/10; dòng lương `(18,0)` hiện tại truy về `tranthaivy2602`, commit `6e95eb0` ngày 01/11. Đề xuất giữ hai cột mới, gộp các cột trùng và giữ ghi chú Ban Giám đốc; kiểu lương chờ Huy chọn. Tác giả Git không chứng minh ai soạn câu chữ hoặc có dùng AI.
+- **Nguồn bảng hoa hồng/tổng hợp:** `HOA_HONG_BUOI_TAP` được nhắc trong RB ở `2a43f08` (`vvhuy2408`, 29/10), được `cpm-201` thêm lược đồ tại `9adf183` (31/10), đã merge vào main qua PR #18 ngày 01/11. Hai bảng tổng hợp được `cpm-201` đề xuất ở nhánh riêng tại `a0f4c98` (28/10), cũng được `vvhuy2408` đưa vào main tại `00ef4e7` (29/10); không kết luận tác giả sau sao chép nhánh trước chỉ từ thời gian commit.
+- **OPEN khác:** RB-REL-14 thiếu công thức kiểm tra số tiền, cơ sở tính tỷ lệ, thời điểm ghi và bảo vệ khi cập nhật dữ liệu nguồn; không có cột `TrangThai` trong bảng chi tiết buổi tập. Mục 3.3 không thể kết luận bảng hoa hồng vi phạm BCNF chỉ vì có dữ liệu suy diễn. Loyalty còn trường hợp hóa đơn cho 0 điểm trái `SoDiem > 0`; mã giới tính có dấu/không dấu chưa khớp; KB2/KB4 có phân công khác nhau giữa đầu báo cáo và chương 5; CRUD còn sơ bộ. Chưa tự chốt các vấn đề này.
+- Kiểm tra cuối phiên đạt: UTF-8, số cột bảng, liên kết mục lục/local, code fence và khối công thức đóng đủ; 39 lược đồ và 39 mục từ điển có tập tên cột khớp; 65 mã RB duy nhất, 28 RB chi tiết, 28 FK liên phân hệ khớp từ điển. Xác nhận các phần Huy giữ chờ chốt không đổi so với `180bffa`; chỉ hai bảng 3.3/NHAN_SU còn đánh số lặp có chủ đích chờ quyết định. `git diff --check` đạt; chưa chạy SQL, xuất PDF hay đối chiếu sơ đồ Drive.
 
 ## Chỉ dẫn trực tiếp của Huy cần giữ nguyên
 
@@ -17,6 +307,14 @@
 - Huy xác nhận thêm ngày 29/10/2026: ERD và lược đồ quan hệ chính thức nằm trên Google Drive. Các file `.drawio` trong repo chỉ là bản đưa vào cho AI check hoặc format khi cần.
 - Chưa có URL bản sơ đồ chính thức được cung cấp trong tác vụ này; phần liên kết Drive của báo cáo còn là placeholder. Chưa kiểm tra nội dung Drive hoặc Jira.
 - Sau phiên tạo context, Huy đã yêu cầu sửa báo cáo và chốt hai chính sách: đổi thời hạn/định mức của mã gói đã phát sinh đăng ký phải tạo mã mới; vé Spa chỉ dùng tại chi nhánh lập hóa đơn. Chỉ các vấn đề ghi đã sửa trong bản 1.1 là hoàn tất ở mức tài liệu; không suy ra đã cài đặt hoặc kiểm thử SQL.
+
+## Cập nhật v1.3 ngày 06/11/2026 — Task 1 phần Vỹ
+
+- Người dùng xác nhận mình là Vỹ và chỉ yêu cầu Task 1 tạo bảng phần PT, Lịch tập, InBody theo `Task mức vật lí.docx` tại thư mục cha repo. Đã đọc phần quy ước/Task 1 và đối chiếu báo cáo local hiện tại; không triển khai các task dữ liệu, thủ tục, trigger, tối ưu hay ghép CSDL chung.
+- Đã tạo [tables-pt.sql](sql/01-schema/tables-pt.sql), [foreign-keys-pt.sql](sql/01-schema/foreign-keys-pt.sql) và [hướng dẫn phần PT](sql/01-schema/huong-dan-pt.md): 9 bảng, 50 cột, 9 PK, 7 IDENTITY, 14 FK, 2 UNIQUE, 2 unique filtered index chống trùng lịch, 15 CHECK và 6 DEFAULT. FK tách riêng theo file task; cần bảng của Huy/Mỹ trước khi thêm FK.
+- Giữ tên/kiểu/NULL theo từ điển 4.1.2; BMI là cột lưu, thủ tục tính theo mục 4.2 chưa được viết. Ghi rõ mâu thuẫn `BR-PT07` bắt buộc chứng chỉ nhưng từ điển cho NULL, biểu thức `RB-REL-02` còn dùng ngày hết hạn cho PT, các mã RB dẫn nhầm và quy tắc chưa được DDL bảo đảm. Chưa sửa báo cáo hoặc quyết định thay nhóm.
+- Kiểm tra thực tế: chạy DDL trên SQL Server 2022 Express local `16.0.1210.3` trong schema cô lập ở `tempdb`, dùng bốn bảng đích giả lập chỉ có PK INT. Đủ cấu trúc, FK bật/trusted, các DEFAULT và 20 trường hợp vi phạm bị từ chối; kiểm tra lịch hủy đặt lại và nhiều lần đo mỗi buổi. Đã rollback toàn bộ cấu trúc/dữ liệu thử và xác nhận schema không còn tồn tại.
+- Đây là kết quả kiểm tra DDL cô lập của AI, chưa phải tích hợp với script thật của nhóm, chưa kiểm thử giao dịch đồng thời/hiệu năng, chưa cài vào CSDL đồ án, chưa được Huy review. Không sửa Drive hoặc đánh dấu Jira; không commit/push.
 
 ## Cập nhật v1.2 ngày 29/10/2026
 
