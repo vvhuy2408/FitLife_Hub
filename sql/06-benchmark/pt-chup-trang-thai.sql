@@ -1,5 +1,6 @@
 /* Task 3 — Vỹ. Chỉ đọc để lưu trạng thái TRUOC/SAU, chạy NGOÀI phần đo.
-   Điền mã thật và nhãn lượt. TH05 đồng thời phải chụp cả hai MaDK.
+   Điền mã thật và nhãn lượt. TH05a tranh ca: chụp cả hai MaDK khác nhau.
+   TH05b tranh buổi cuối cùng MaDK: chỉ điền MaDK1, để MaDK2 = NULL.
    Lưu toàn bộ Results trước/sau, so từng khóa/giá trị, không chỉ số dòng.
    File không giữ bản chụp trong CSDL, không tự so sánh hoặc reset dữ liệu.
    Phạm vi chỉ gồm hai đăng ký được chọn và các dòng liên quan tới chúng.

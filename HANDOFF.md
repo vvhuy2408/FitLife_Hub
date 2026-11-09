@@ -1,5 +1,13 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 09/11/2026 — Điều chỉnh Task 3 Vỹ theo review Huy
+
+- Nguồn: người dùng chuyển review Huy trong chat và yêu cầu chỉnh phần Vỹ. Đã nâng tài liệu/script lên `task3-pt-v4`, giữ 10 tình huống chính và đúng cấu trúc template. Chưa cập nhật Google Docs/Word hoặc nhận xác nhận lại của Huy.
+- KB2-TH05 giữ biến thể hai hội viên tranh một ca và bổ sung cùng hội viên/cùng đăng ký còn 1 buổi khả dụng, hai ca khác nhau không chồng giờ. `kb2-dong-thoi.sql` chọn `TRANH_CA` hoặc `TRANH_BUOI_CUOI`, ánh xạ mã ca theo phiên; dấu thời gian bao sát chỗ gắn EXEC, nhánh lỗi chụp mốc khi vào CATCH. Bản chụp biến thể cùng đăng ký dùng một MaDK, để MaDK2 NULL; đối soát số DaDat trên toàn đăng ký, bộ đếm chưa giảm. Mốc hẹn chưa chứng minh tranh khóa; hướng dẫn yêu cầu minh chứng chờ/chồng lấn khi đánh giá tranh chấp.
+- KB6 thêm hoàn thành sai PT (TH02c: PT_B gọi lịch DaDat của PT_A) và hoàn thành lịch đã hủy (TH03b: PT_A gọi lịch DaHuy của mình), mỗi biến thể giữ nguyên lịch/chi tiết/số buổi/hoa hồng. TH05a phân biệt API nhận MaLichHen với điểm gọi chỉ nhận MaBuoiTap: nhánh sau dùng mã buổi thật trỏ lịch DaDat trong bộ lỗi cô lập. Đã đối chiếu FK/UNIQUE hiện tại cho phép dựng bộ này; không tạo dữ liệu hoặc tắt ràng buộc. `kb6-kiem-tra-dau-vao.sql` thêm MaBuoiTapNhap và kiểm tra lịch cha thật; khung gọi hỗ trợ hai dạng định danh InBody.
+- Theo kết quả review Huy do người dùng cung cấp, bản trước chỉnh sửa đã thử 4 script chỉ đọc với dữ liệu tổng hợp và 2 khung dừng mặc định trên SQL Server 2025, compatibility level 160. Đây là thông tin từ Huy, không phải lần kiểm tra lại bản v4 của AI và không chứng minh chạy trên engine SQL Server 2022.
+- Phần chưa chạy vẫn giữ rõ: thủ tục thật, phân quyền, đồng thời, benchmark và dữ liệu chung. Việc Vỹ thử bộ đo/góp ý sau chạy còn chờ dữ liệu nhỏ. Lần chỉnh sửa này chỉ kiểm tra cú pháp TSql160Parser, cấu trúc/bảng/liên kết, mặc định chặn của khung và `git diff --check`; không chạy SQL, không tạo bộ lỗi, không commit/push. Chỉ sửa tài liệu/script của Vỹ và đoạn liên kết Vỹ trong README bộ đo.
+
 ## Cập nhật ngày 09/11/2026 — Viết script chuẩn bị Task 3 phần Vỹ
 
 - Nguồn: người dùng cho biết phần Huy đã xong và yêu cầu tiếp tục viết script Task 3 của Vỹ dựa trên file Word tại thư mục cha. Đầu phiên trên nhánh `sql-06/vy-benchmark`, working tree sạch; không đổi nhánh, commit hoặc push.

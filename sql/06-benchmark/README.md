@@ -12,5 +12,5 @@ Phiên bản `task3-huy-v1`, cập nhật 07/11/2026. Bộ chuẩn bị đã đ�
 
 - Bắt đầu từ [hướng dẫn Task 3 phần PT](huong-dan-task3-pt.md) và [10 tình huống KB2/KB6](task3-pt.md).
 - Chỉ đọc: [kiểm tra đầu vào KB2](kb2-kiem-tra-dau-vao.sql), [xem lịch PT](kb6-xem-lich.sql), [kiểm tra đầu vào KB6](kb6-kiem-tra-dau-vao.sql), [chụp trạng thái trước/sau](pt-chup-trang-thai.sql).
-- Khung chờ thủ tục thật: [gọi một thao tác](pt-goi-nghiep-vu-mau.sql), [hai phiên tranh cùng ca PT](kb2-dong-thoi.sql). Mặc định dừng, chưa có lệnh EXEC nghiệp vụ. Các truy vấn kiểm tra/bản chụp nằm ngoài phần đo; khi gọi thật dùng SET options theo bộ Huy.
+- Khung chờ thủ tục thật: [gọi một thao tác](pt-goi-nghiep-vu-mau.sql), [hai phiên tranh ca PT hoặc buổi khả dụng cuối của một đăng ký](kb2-dong-thoi.sql). Mặc định dừng, chưa có lệnh EXEC nghiệp vụ. Các truy vấn kiểm tra/bản chụp nằm ngoài phần đo; khi gọi thật dùng SET options theo bộ Huy.
 - Các mã để NULL phải được điền từ dữ liệu nhỏ. Script chuẩn bị không thay thế thủ tục, xác thực hoặc khôi phục dữ liệu; chưa có kết quả nghiệp vụ, hiệu năng hoặc kiểm thử đồng thời của phần Vỹ.

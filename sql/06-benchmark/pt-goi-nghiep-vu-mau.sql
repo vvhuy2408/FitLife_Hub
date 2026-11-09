@@ -19,6 +19,7 @@ DECLARE @NgayTap DATE = NULL;
 DECLARE @MaCa INT = NULL;
 DECLARE @MaLichHen INT = NULL;
 DECLARE @MaBuoiTap INT = NULL;
+DECLARE @DinhDanhInBody VARCHAR(12) = 'MA_BUOI_TAP'; -- Hoặc MA_LICH_HEN theo điểm gọi thật.
 DECLARE @MaInBody INT = NULL; -- Bắt buộc khi sửa.
 DECLARE @NgayDo DATE = NULL;
 DECLARE @ChieuCao DECIMAL(5,2) = 170.00;
@@ -42,24 +43,34 @@ IF @ThaoTac = 'DAT_LICH' AND (@MaHV IS NULL OR @MaDK IS NULL
     THROW 52133, N'Đặt lịch cần đủ MaHV, MaDK, MaHLV, MaCN, NgayTap và MaCa.', 1;
 IF @ThaoTac = 'HOAN_THANH' AND @MaLichHen IS NULL
     THROW 52134, N'Hoàn thành cần MaLichHen thật của tình huống.', 1;
-IF @ThaoTac IN ('THEM_INBODY', 'SUA_INBODY') AND (@MaBuoiTap IS NULL
-    OR @MaHV IS NULL OR @MaHLV IS NULL OR @NgayDo IS NULL)
-    THROW 52135, N'InBody cần MaBuoiTap, MaHV, MaHLV và NgayDo.', 1;
+IF @ThaoTac IN ('THEM_INBODY', 'SUA_INBODY') AND (@MaHV IS NULL
+    OR @MaHLV IS NULL OR @NgayDo IS NULL OR @DinhDanhInBody IS NULL
+    OR @DinhDanhInBody NOT IN ('MA_BUOI_TAP', 'MA_LICH_HEN')
+    OR (@DinhDanhInBody = 'MA_BUOI_TAP' AND @MaBuoiTap IS NULL)
+    OR (@DinhDanhInBody = 'MA_LICH_HEN' AND @MaLichHen IS NULL))
+    THROW 52135, N'InBody cần mã buổi/lịch theo điểm gọi thật, MaHV, MaHLV và NgayDo.', 1;
 IF @ThaoTac = 'SUA_INBODY' AND @MaInBody IS NULL
     THROW 52136, N'Sửa InBody cần MaInBody thật.', 1;
 
 -- Không chặn số đo sai/chủ sai/PT sai tại đây: đó là đầu vào của TH từ chối.
--- TH05a chưa có MaBuoiTap: cần điểm gọi cho phép chọn lịch, xem hướng dẫn.
+-- TH02c: PT_B gọi lịch DaDat của PT_A; TH03b: PT_A gọi lịch của mình đã DaHuy.
+-- TH05a: MA_LICH_HEN -> chọn lịch DaDat; MA_BUOI_TAP -> mã buổi THẬT của
+-- bộ dữ liệu lỗi cô lập có chi tiết trỏ tới lịch DaDat. Không dùng mã không tồn tại.
+-- DinhDanhInBody chỉ chọn hợp đồng tham số, không tự triển khai điểm gọi mới.
 DECLARE @DaGoiThuTuc BIT = 0;
-DECLARE @BatDauUTC DATETIME2(7) = SYSUTCDATETIME();
+DECLARE @BatDauUTC DATETIME2(7) = NULL, @KetThucUTC DATETIME2(7) = NULL;
 BEGIN TRY
+    -- Thiết lập ngữ cảnh xác thực thật trước mốc bắt đầu; chỉ EXEC nằm giữa hai mốc.
+    -- Khi tích hợp, giữ đúng EXEC nằm giữa hai dấu thời gian này.
+    SET @BatDauUTC = SYSUTCDATETIME();
     /* TODO — thay toàn bộ khối này:
-       1. Gắn đúng cách xác thực người gọi do chủ thủ tục/API cung cấp.
+       1. Chuẩn bị trước ngữ cảnh xác thực người gọi do chủ thủ tục/API cung cấp.
        2. Chỉ gọi MỘT thao tác tương ứng @ThaoTac bằng EXEC thật.
        3. Lấy mã lịch/buổi/InBody và phản hồi theo chữ ký thật, lưu cùng minh chứng.
-       4. Sau EXEC đặt SET @DaGoiThuTuc = 1;
+       4. Sau mốc @KetThucUTC đặt SET @DaGoiThuTuc = 1;
        Chưa biết tên/tham số nên không đặt tên thủ tục giả trong khung.
     */
+    SET @KetThucUTC = SYSUTCDATETIME();
     IF @DaGoiThuTuc <> 1
         THROW 52137, N'Chưa có EXEC trong khối TODO; không ghi nhận đã chạy nghiệp vụ.', 1;
 
@@ -67,13 +78,14 @@ BEGIN TRY
         THROW 52138, N'Lệnh gọi để lại transaction mở; xử lý theo hướng dẫn chủ thủ tục.', 1;
     SELECT @MaTinhHuong AS MaTinhHuong, @ThaoTac AS ThaoTac,
            @MaNguoiGoi AS MaNguoiGoiKhaiBao, @@SPID AS SessionID,
-           @BatDauUTC AS BatDauUTC, SYSUTCDATETIME() AS KetThucUTC,
+           @BatDauUTC AS BatDauUTC, @KetThucUTC AS KetThucUTC,
            N'Đã trả về không có lỗi SQL; còn phải kiểm tra phản hồi và đối soát dữ liệu.' AS TrangThai;
 END TRY
 BEGIN CATCH
+    IF @KetThucUTC IS NULL SET @KetThucUTC = SYSUTCDATETIME();
     SELECT @MaTinhHuong AS MaTinhHuong, @ThaoTac AS ThaoTac,
            @@SPID AS SessionID, @BatDauUTC AS BatDauUTC,
-           SYSUTCDATETIME() AS KetThucUTC, ERROR_NUMBER() AS MaLoiSQL,
+           @KetThucUTC AS KetThucUTC, ERROR_NUMBER() AS MaLoiSQL,
            ERROR_MESSAGE() AS ThongBaoSQL, XACT_STATE() AS XactState,
            @@TRANCOUNT AS TranCount;
     -- Lỗi SQL không tự đồng nghĩa đạt TH từ chối; phải đúng lý do và dữ liệu không đổi.

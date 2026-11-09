@@ -3,10 +3,15 @@
 -- Mỗi điều kiện DAP_UNG/KHONG_DAP_UNG mô tả dữ liệu, chưa phải kết quả kiểm thử.
 -- Chọn CSDL thử theo Final.sql; điền mã thật trong bản sao file rồi chạy toàn file.
 -- @MaHLV là PT khai báo sẽ gọi chức năng, chưa được xác thực bởi script này.
+-- KB6-TH02c: PT_B gọi lịch DaDat của PT_A; xem điều kiện PT phụ trách = KHONG_DAP_UNG.
+-- KB6-TH03b: lịch DaHuy của PT_A; xem điều kiện lịch DaDat = KHONG_DAP_UNG.
+-- Hai yêu cầu hoàn thành bị từ chối phải giữ nguyên lịch/chi tiết/số buổi/hoa hồng;
+-- kiểm tra trước/sau bằng script chụp trạng thái, không kết luận từ file chuẩn bị này.
 SET NOCOUNT ON;
 
 DECLARE @MaHLV INT = NULL;
 DECLARE @MaLichHen INT = NULL;
+DECLARE @MaBuoiTapNhap INT = NULL; -- Tùy chọn: mã chi tiết buổi có thật gửi khi nhập InBody.
 DECLARE @MaHVNhap INT = NULL;  -- NULL: dùng HV của lịch; điền HV khác để thử sai chủ.
 DECLARE @MaHLVNhap INT = NULL; -- NULL: dùng @MaHLV; tách người gọi và mã gửi lên.
 -- Các số đo dưới đây là ví dụ đề xuất, không phải dữ liệu đã có trong CSDL.
@@ -27,6 +32,9 @@ IF @MaHVNhap IS NOT NULL AND NOT EXISTS
 IF @MaHLVNhap IS NOT NULL AND NOT EXISTS
     (SELECT 1 FROM dbo.HUAN_LUYEN_VIEN WHERE MaHLV = @MaHLVNhap)
     THROW 52065, N'Mã HLV gửi lên không tồn tại; điền mã thật nếu thử sai PT.', 1;
+IF @MaBuoiTapNhap IS NOT NULL AND NOT EXISTS
+    (SELECT 1 FROM dbo.CHI_TIET_BUOI_TAP WHERE MaBuoiTap = @MaBuoiTapNhap)
+    THROW 52066, N'Mã buổi gửi lên không tồn tại; TH05a cần buổi thật trong bộ thử cô lập.', 1;
 
 DECLARE @MaDK INT, @MaHVLich INT, @MaHLVLich INT, @MaCN INT, @NgayTap DATE;
 DECLARE @TrangThaiLich NVARCHAR(20), @MaGoi INT, @MaHD INT, @LoaiGoi NVARCHAR(50);
@@ -47,6 +55,8 @@ SET @MaHVNhap = COALESCE(@MaHVNhap, @MaHVLich);
 SET @MaHLVNhap = COALESCE(@MaHLVNhap, @MaHLV);
 
 DECLARE @SoDaDat BIGINT, @SoHoanThanh BIGINT, @SoChiTiet BIGINT;
+DECLARE @TuSuyMaBuoi BIT = 0, @MaLichHenCuaBuoiNhap INT;
+DECLARE @TrangThaiLichCuaBuoiNhap NVARCHAR(20), @MaHVCuaBuoiNhap INT, @MaHLVCuaBuoiNhap INT;
 -- Giữ đủ 18 chữ số nguyên của giá nguồn hiện tại và không làm mất phần xu nếu có.
 DECLARE @SoDongGia BIGINT, @GiaLucBan DECIMAL(20,2);
 DECLARE @SoChinhSach BIGINT, @SoChinhSach10 BIGINT;
@@ -57,6 +67,19 @@ SELECT @SoHoanThanh = COUNT_BIG(*) FROM dbo.LICH_HEN_PT
 WHERE MaDK = @MaDK AND TrangThai = N'HoanThanh';
 SELECT @SoChiTiet = COUNT_BIG(*) FROM dbo.CHI_TIET_BUOI_TAP
 WHERE MaLichHen = @MaLichHen;
+-- Chỉ tự suy khi có đúng một chi tiết; chưa có thì hiện CHUA_CO, không lỗi nghiệp vụ.
+IF @MaBuoiTapNhap IS NULL AND @SoChiTiet = 1
+BEGIN
+    SELECT @MaBuoiTapNhap = MaBuoiTap FROM dbo.CHI_TIET_BUOI_TAP
+    WHERE MaLichHen = @MaLichHen;
+    SET @TuSuyMaBuoi = 1;
+END;
+-- Lấy trạng thái/HV/PT từ cha THẬT của mã buổi gửi lên, không giả định trùng lịch chọn.
+SELECT @MaLichHenCuaBuoiNhap = lh.MaLichHen, @TrangThaiLichCuaBuoiNhap = lh.TrangThai,
+       @MaHVCuaBuoiNhap = lh.MaHV, @MaHLVCuaBuoiNhap = lh.MaHLV
+FROM dbo.CHI_TIET_BUOI_TAP AS bt
+INNER JOIN dbo.LICH_HEN_PT AS lh ON lh.MaLichHen = bt.MaLichHen
+WHERE bt.MaBuoiTap = @MaBuoiTapNhap;
 SELECT @SoDongGia = COUNT_BIG(*), @GiaLucBan = MIN(DonGia)
 FROM dbo.CHI_TIET_HOA_DON WHERE MaHD = @MaHD AND MaGoi = @MaGoi;
 -- Không chọn MIN/TOP giá để che nguồn bị trùng; chỉ tính khi đúng một dòng.
@@ -98,23 +121,36 @@ IF @K IS NOT NULL AND @SoDongGia = 1 AND @GiaLucBan >= 0
 -- 1. Lịch, đăng ký và kiểm tra bộ đếm; các SELECT không chụp nhất quán khi có ghi khác.
 SELECT DB_NAME() AS CSDL, @MaHLV AS MaHLVKhaiBaoNguoiGoi,
        @MaHVNhap AS MaHVGuiLen, @MaHLVNhap AS MaHLVGuiLen,
+       @MaBuoiTapNhap AS MaBuoiTapGuiLen, @MaLichHenCuaBuoiNhap AS MaLichHenGocCuaBuoiNhap,
+       @TrangThaiLichCuaBuoiNhap AS TrangThaiLichGocCuaBuoiNhap,
+       CASE WHEN @MaBuoiTapNhap IS NULL THEN N'CHUA_CO'
+            WHEN @TuSuyMaBuoi = 1 THEN N'TU_SUY_TU_LICH'
+            ELSE N'MA_BUOI_DA_DIEN' END AS NguonMaBuoi,
+       CASE WHEN @MaBuoiTapNhap IS NULL THEN N'CHUA_CO_MA_BUOI_DE_SOAT'
+            WHEN @MaLichHenCuaBuoiNhap IS NULL THEN N'KHONG_TIM_THAY_LICH_GOC_CUA_BUOI'
+            WHEN @TrangThaiLichCuaBuoiNhap <> N'HoanThanh'
+                THEN N'BUOI_CO_THAT_NHUNG_LICH_GOC_CHUA_HOAN_THANH'
+            WHEN @MaLichHenCuaBuoiNhap <> @MaLichHen THEN N'BUOI_THUOC_LICH_KHAC'
+            ELSE N'BUOI_THUOC_LICH_CHON_DA_HOAN_THANH' END AS TinhTrangDuLieuBuoiNhap,
        N'CHUA_XAC_THUC_NGUOI_GOI; CHUA_CHAY_NGHIEP_VU' AS GioiHan;
-SELECT lh.* FROM dbo.LICH_HEN_PT AS lh WHERE lh.MaLichHen = @MaLichHen;
+SELECT lh.* FROM dbo.LICH_HEN_PT AS lh
+WHERE lh.MaLichHen = @MaLichHen OR lh.MaLichHen = @MaLichHenCuaBuoiNhap
+ORDER BY lh.MaLichHen;
 SELECT dk.*, @LoaiGoi AS LoaiGoi, @SoDaDat AS SoLichDaDat,
        @SoHoanThanh AS SoLichHoanThanh,
        CONVERT(BIGINT, @SoBuoiConLai) - @SoDaDat AS SoBuoiKhaDungDeDatThem,
        @SoChiTiet AS SoChiTietCuaLich
 FROM dbo.DANG_KY_GOI AS dk WHERE dk.MaDK = @MaDK;
 
--- 2. Chi tiết, hoa hồng và InBody của đúng lịch; không nối chéo hai bảng 1-N.
+-- 2. Chi tiết/hoa hồng/InBody của lịch chọn và buổi gửi lên; không nối chéo bảng 1-N.
 SELECT bt.* FROM dbo.CHI_TIET_BUOI_TAP AS bt
-WHERE bt.MaLichHen = @MaLichHen ORDER BY bt.MaBuoiTap;
+WHERE bt.MaLichHen = @MaLichHen OR bt.MaBuoiTap = @MaBuoiTapNhap ORDER BY bt.MaBuoiTap;
 SELECT hh.* FROM dbo.HOA_HONG_BUOI_TAP AS hh
 INNER JOIN dbo.CHI_TIET_BUOI_TAP AS bt ON bt.MaBuoiTap = hh.MaBuoiTap
-WHERE bt.MaLichHen = @MaLichHen ORDER BY hh.MaHoaHong;
+WHERE bt.MaLichHen = @MaLichHen OR bt.MaBuoiTap = @MaBuoiTapNhap ORDER BY hh.MaHoaHong;
 SELECT ib.* FROM dbo.CHI_SO_THE_HINH AS ib
 INNER JOIN dbo.CHI_TIET_BUOI_TAP AS bt ON bt.MaBuoiTap = ib.MaBuoiTap
-WHERE bt.MaLichHen = @MaLichHen ORDER BY ib.MaInBody;
+WHERE bt.MaLichHen = @MaLichHen OR bt.MaBuoiTap = @MaBuoiTapNhap ORDER BY ib.MaInBody;
 
 -- 3. Hiện toàn bộ nguồn giá/chính sách, kể cả thiếu hoặc chồng lấn.
 SELECT ct.* FROM dbo.CHI_TIET_HOA_DON AS ct
@@ -155,14 +191,17 @@ FROM (VALUES
         CASE WHEN @SoChinhSach = 1 AND @SoChinhSach10 = 1 THEN 1 ELSE 0 END),
     (N'HOAN_THANH', N'Công tác tại ngày tập duy nhất và đúng chi nhánh',
         CASE WHEN @SoCongTac = 1 AND @SoCongTacDungCN = 1 THEN 1 ELSE 0 END),
-    (N'INBODY', N'Lịch HoanThanh và có đúng một chi tiết buổi',
-        CASE WHEN @TrangThaiLich = N'HoanThanh' AND @SoChiTiet = 1 THEN 1 ELSE 0 END),
+    (N'INBODY', N'MaBuoiTap có thật và thuộc đúng lịch được chọn',
+        CASE WHEN @MaBuoiTapNhap IS NOT NULL AND @MaLichHenCuaBuoiNhap = @MaLichHen
+            THEN 1 ELSE 0 END),
+    (N'INBODY', N'Lịch gốc của MaBuoiTap đã HoanThanh',
+        CASE WHEN @TrangThaiLichCuaBuoiNhap = N'HoanThanh' THEN 1 ELSE 0 END),
     (N'INBODY', N'PT khai báo sẽ nhập là PT phụ trách (chưa chứng minh xác thực)',
-        CASE WHEN @MaHLV = @MaHLVLich THEN 1 ELSE 0 END),
+        CASE WHEN @MaHLV = @MaHLVCuaBuoiNhap THEN 1 ELSE 0 END),
     (N'INBODY', N'MaHLV gửi lên khớp PT của buổi',
-        CASE WHEN @MaHLVNhap = @MaHLVLich THEN 1 ELSE 0 END),
+        CASE WHEN @MaHLVNhap = @MaHLVCuaBuoiNhap THEN 1 ELSE 0 END),
     (N'INBODY', N'MaHV gửi lên khớp hội viên của buổi',
-        CASE WHEN @MaHVNhap = @MaHVLich THEN 1 ELSE 0 END),
+        CASE WHEN @MaHVNhap = @MaHVCuaBuoiNhap THEN 1 ELSE 0 END),
     (N'INBODY', N'Số đo dương và BMI làm tròn hợp lệ trong DECIMAL(5,2)',
         CASE WHEN @ChieuCao > 0 AND @CanNang > 0 AND @TyLeMo_PBF > 0
             AND @KhoiLuongCo_SMM > 0 AND @BMI > 0 THEN 1 ELSE 0 END)
@@ -170,6 +209,9 @@ FROM (VALUES
 ORDER BY c.Nhom, c.DieuKien;
 
 -- Chưa kiểm tra ngày/giờ đủ điều kiện hoàn thành hoặc quyền của tài khoản đăng nhập.
+-- TH05a: API nhận MaLichHen thì chọn lịch DaDat. Nếu chỉ nhận MaBuoiTap, dùng mã buổi
+-- CÓ THẬT gắn lịch DaDat trong bộ dữ liệu lỗi CÔ LẬP do người phụ trách chuẩn bị.
+-- Không thay bằng mã không tồn tại (chỉ thử FK); file này không tạo hoặc sửa bộ thử.
 -- File chỉ đọc nhiều lần; chạy khi bộ dữ liệu đứng yên, ngoài phần đo giao dịch thật.
 -- Final.sql lưu hoa hồng DECIMAL(18,2), default GETDATE(); không mặc định cột này là UTC.
 -- Kỳ vọng 10%/làm tròn VNĐ ở trên theo báo cáo, không khẳng định DDL đã ép các quy tắc đó.
