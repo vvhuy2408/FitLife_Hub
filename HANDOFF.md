@@ -1,5 +1,13 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 08/11/2026 — Task 03 phần Vỹ: chuẩn bị KB2/KB6
+
+- Nguồn: người dùng xác nhận mình là Vỹ, chỉ yêu cầu phần Vỹ của Task 3 trong hai file Word tại thư mục cha: `Task mức vật lí.docx` và `FitLife Hub — Task 3_ Chuẩn bị cách đo và các tình huống kiểm thử.docx`; chuẩn bị KB2/KB6, đầu vào/dữ liệu/kết quả mong đợi và cách gửi Huy review. Yêu cầu tiếp theo: sửa nội dung theo đúng template Task 3 để copy trực tiếp vào Word.
+- Đã soạn lại [task3-pt.md](sql/06-benchmark/task3-pt.md), phiên bản `task3-pt-v2`, thành đúng 6 mục/6 bảng của phần Vỹ: 2.1–2.5 rồi 2.7, giữ tiêu đề cột và nhãn dòng của template. Có 5 tình huống chính KB2 và 5 tình huống chính KB6, các biến thể, kế hoạch hai session, yêu cầu khôi phục và góp ý chuẩn bị cho bộ đo; dữ liệu/đầu vào/bước chạy đặt ở cột mô tả, kết quả mong đợi ở cột kết quả để chép đúng ô. Mã dữ liệu là ký hiệu chưa ánh xạ; giá/BMI/số buổi trong ví dụ là đầu ra thiết kế, không phải kết quả chạy.
+- Đã đối chiếu báo cáo hiện hành và `sql/01-schema/Final.sql`: giữ `DaDat/HoanThanh/DaHuy`, kiểm tra buổi khả dụng sau khi trừ lịch giữ chỗ của đúng đăng ký; đặt lịch không trừ buổi, hoàn thành lần đầu mới trừ và ghi chi tiết/hoa hồng cùng giao dịch; InBody phải đúng buổi hoàn thành/hội viên/PT phụ trách.
+- Tại đầu phiên, `sql/06-benchmark/` của bản local chỉ có `.gitkeep`; các file bộ đo Huy nêu trong Word chưa có ở bản local này. `Final.sql` chưa có thủ tục nghiệp vụ/phân quyền cho KB2/KB6. Chưa nhận mã dữ liệu nhỏ, chữ ký thủ tục/cách reset hoặc bộ đo để chạy; không suy ra trạng thái trên máy Huy từ bản local.
+- Chỉ chuẩn bị tài liệu; chưa chạy SQL/đo hiệu năng, chưa gửi Huy hoặc nhận review. Bản v2 giữ rõ các phần còn chờ trong mục 2.7; bỏ phần hướng dẫn chép chéo và lời nhắn ngoài template. Không sửa hai file Word, báo cáo, SQL, dữ liệu hay sơ đồ; không commit/push. Kiểm tra tài liệu gồm cấu trúc template, số tình huống, định danh và `git diff --check`; không phải kiểm thử nghiệp vụ.
+
 ## Thông tin bản bàn giao
 
 - Phiên bản: 1.8, cập nhật ngày 03/11/2026, múi giờ Việt Nam (UTC+7). Cập nhật chuẩn hóa ERD mức Quan niệm (EERD) theo Phương án 1 trên Google Drive và local repo; các mục v1.0–v1.7 giữ làm lịch sử và phải kiểm tra lại file thực tế khi tiếp tục.
