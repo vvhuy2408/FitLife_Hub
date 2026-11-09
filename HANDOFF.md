@@ -1,5 +1,14 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 09/11/2026 — Viết script chuẩn bị Task 3 phần Vỹ
+
+- Nguồn: người dùng cho biết phần Huy đã xong và yêu cầu tiếp tục viết script Task 3 của Vỹ dựa trên file Word tại thư mục cha. Đầu phiên trên nhánh `sql-06/vy-benchmark`, working tree sạch; không đổi nhánh, commit hoặc push.
+- Đã đọc lại phần Vỹ trong file Word, `AGENTS.md`, báo cáo hiện hành, `Final.sql` và bộ đo Huy đang có trong repo. Trạng thái cũ “chưa có bộ đo local” ở mục 08/11 là lịch sử; ngày 09/11 đã có bộ đo, còn thiếu mã dữ liệu nhỏ, thủ tục nghiệp vụ, cơ chế xác thực và cách khôi phục thật để chạy.
+- Đã thêm 6 SQL trong `sql/06-benchmark/`: `kb2-kiem-tra-dau-vao.sql`, `kb6-xem-lich.sql`, `kb6-kiem-tra-dau-vao.sql`, `pt-chup-trang-thai.sql`, `pt-goi-nghiep-vu-mau.sql`, `kb2-dong-thoi.sql`. Bốn file đầu chỉ đọc; hai file cuối là khung chờ tích hợp, mặc định chặn thực thi và chưa có EXEC thật. Không tạo thủ tục, dữ liệu, index hoặc cơ chế phân quyền thay task triển khai.
+- Đã thêm [hướng dẫn phần Vỹ](sql/06-benchmark/huong-dan-task3-pt.md); cập nhật tài liệu tình huống thành `task3-pt-v3` nhưng giữ 6 mục/6 bảng của template và đủ 10 tình huống chính; thêm liên kết phần Vỹ ở README bộ đo. Phân công, tiến độ và review dùng Google Docs theo quy ước mới; chưa sửa Google Docs, hai file Word, báo cáo hoặc bộ đo SQL của Huy.
+- Lưu ý: bản chụp xuất 6 nhóm bảng nghiệp vụ theo tối đa hai đăng ký, không tự so sánh/reset, không phải snapshot nguyên tử khi có ghi khác. Khung đồng thời chờ trước khi bật statistics và không coi mốc hẹn là bằng chứng hai giao dịch đã chồng thời gian. SELECT theo mã PT không chứng minh đã xác thực PT. Các giới hạn này và cách dùng bộ đo Huy được ghi trong hướng dẫn.
+- Kiểm tra đã thực hiện: 6/6 SQL qua Microsoft ScriptDom `TSql160Parser` với 0 lỗi; rà token không có lệnh DDL/DML/EXEC thật; kiểm tra cờ chặn mặc định của hai khung, bảng/liên kết Markdown, đúng mã tình huống và `git diff --check`. Đây là kiểm tra cú pháp/tài liệu, chưa chạy SQL trên CSDL, chưa đo A/B, thử đồng thời hoặc được Huy review. Không ghi số liệu/kết quả thực nghiệm giả.
+
 ## Cập nhật ngày 08/11/2026 — Task 03 phần Vỹ: chuẩn bị KB2/KB6
 
 - Nguồn: người dùng xác nhận mình là Vỹ, chỉ yêu cầu phần Vỹ của Task 3 trong hai file Word tại thư mục cha: `Task mức vật lí.docx` và `FitLife Hub — Task 3_ Chuẩn bị cách đo và các tình huống kiểm thử.docx`; chuẩn bị KB2/KB6, đầu vào/dữ liệu/kết quả mong đợi và cách gửi Huy review. Yêu cầu tiếp theo: sửa nội dung theo đúng template Task 3 để copy trực tiếp vào Word.
