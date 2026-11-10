@@ -60,6 +60,7 @@
 
 - Huy owns Members, Packages, Check-in, and Spa; Vỹ owns PT, Training Schedules, and InBody; Quyên owns Invoices, Retail, Inventory, and Loyalty; Mỹ owns Branches, Staff, and Reports.
 - Reconcile shared entities across modules. Planned review pairs are Huy–Vỹ and Quyên–Mỹ; proposed changes to shared decisions should follow the team's Jira process.
+- For physical-design Task 3, use Google Docs for assignments, progress, and review notes; keep detailed test descriptions in versioned Markdown alongside the SQL scripts. Huy confirmed this split on 08/11/2026. Do not add standalone preliminary-review note files to the repository.
 - Team documents designate Jira as the progress-management tool. Do not invent task states, review outcomes, contributions, signatures, or completion percentages.
 - The plan requires a four-column AI log: Task/Purpose, Prompt Input, Output, and Evaluation and Adjustments. When preparing log content, align members' actual evaluation with evidence; do not claim team confirmation without proof. Preserve the Vietnamese column labels in the project deliverable.
 
