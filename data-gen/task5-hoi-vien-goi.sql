@@ -3,8 +3,9 @@ SET NOCOUNT ON;
 SET XACT_ABORT ON;
 
 DECLARE @CsdlThu SYSNAME = NULL; -- Điền đúng tên CSDL thử đang chọn.
-DECLARE @MaCNA INT = NULL;
-DECLARE @MaNVLeTanA INT = NULL;
+-- Mã mặc định từ data-chi-nhanh.sql của Mỹ (sql/my-task5-v1, 84c0dba).
+DECLARE @MaCNA INT = 1; -- Bến Nghé.
+DECLARE @MaNVLeTanA INT = 49; -- Lễ tân Bến Nghé.
 DECLARE @NgayTaoHoSoUTC DATETIME2(0) = '2026-07-01T03:00:00';
 
 IF @CsdlThu IS NULL OR @CsdlThu <> DB_NAME()

@@ -1,12 +1,23 @@
 # Task 5 — Bộ dữ liệu nhỏ của Huy
 
-Phiên bản `task5-huy-v1`. Dùng trên CSDL thử đã nạp [Final.sql](../sql/01-schema/Final.sql), có FK/CHECK bật. Mốc KB1 là 10:00 Việt Nam ngày 01/11/2026, tương ứng `2026-11-01T03:00:00` UTC. Các mã liên kết lấy từ CSDL sau khi chạy, còn số điện thoại/CCCD/QR trong script là định danh tổng hợp của bộ thử.
+Phiên bản `task5-huy-v2`. Dùng trên CSDL thử đã nạp [Final.sql](../sql/01-schema/Final.sql), có FK/CHECK bật. Mốc KB1 là 10:00 Việt Nam ngày 01/11/2026, tương ứng `2026-11-01T03:00:00` UTC. Mã chi nhánh, lễ tân và cổng mặc định theo dữ liệu nền của Mỹ. Mã hội viên, gói, hóa đơn và đăng ký lấy từ kết quả nạp. Số điện thoại, CCCD và QR trong script là định danh tổng hợp của bộ thử.
+
+## Mã dữ liệu nền của Mỹ
+
+Nguồn là [data-chi-nhanh.sql](https://github.com/vvhuy2408/FitLife_Hub/blob/84c0dbaf107da043922987c1fb050b73e0794155/data-gen/data-chi-nhanh.sql) trên nhánh `sql/my-task5-v1`. Script của Mỹ nạp các mã cố định bằng `IDENTITY_INSERT`.
+
+| Biến | Mã | Bản ghi dùng trong Task 5 |
+| --- | --- | --- |
+| `@MaCNA` | 1 | Chi nhánh A, Bến Nghé - Quận 1 |
+| `@MaNVLeTanA` | 49 | Lễ tân tại Bến Nghé, công tác từ 01/03/2024 |
+| `@MaCongA` | 1 | Cổng QR làn vào 01 của Bến Nghé |
+| `@MaCongB` | 11 | Cổng QR làn vào 01 của Thảo Điền - Thủ Đức, chi nhánh B (`MaCN = 2`) |
 
 ## Thứ tự nạp và bàn giao mã
 
-1. **Mỹ → Huy.** Cần hai chi nhánh A/B, mỗi nơi có một `ThietBiCong` đang hoạt động. Cần lễ tân của A có lịch sử công tác tại A vào ngày 01/07/2026. Nhận các mã thực tế.
-2. **Huy → Quyên.** Trong bản sao [task5-hoi-vien-goi.sql](task5-hoi-vien-goi.sql), điền `@CsdlThu`, `@MaCNA`, `@MaNVLeTanA`. Chạy để tạo 7 hội viên và 2 mã gói. Lưu hai bảng kết quả `MaCaThu → MaHV` và `LoaiGoi → MaGoi`. Quyên dùng chúng để nạp hóa đơn theo bảng bên dưới.
-3. **Quyên → Huy.** Mỗi ca có đúng một hóa đơn tại A, đúng hội viên/ngày Việt Nam và một dòng đúng gói, số lượng 1. Dùng giá trong danh mục cho bộ cơ sở. Ghi `HOA_DON.NgayLap` theo UTC, ví dụ 10:00 Việt Nam là 03:00 UTC. Sau đó điền `@CsdlThu`, `@MaCongA`, `@MaCongB` trong bản sao [task5-dang-ky-the-checkin.sql](task5-dang-ky-the-checkin.sql). Script tìm đúng hóa đơn và nạp 7 đăng ký, 7 thẻ, 8 check-in. Lưu kết quả có `MaHV`, `MaGoi`, `MaHD`, `MaDK`, QR và mã cổng làm manifest.
+1. **Mỹ → Huy.** Nạp `data-chi-nhanh.sql` trên CSDL thử sạch đã dựng schema. Script gốc có `USE FitLifeHubDB` ở đầu. Nếu CSDL thử mang tên khác, sửa dòng `USE` trong bản sao trước khi chạy.
+2. **Huy → Quyên.** Điền `@CsdlThu` trong bản sao [task5-hoi-vien-goi.sql](task5-hoi-vien-goi.sql). Giữ các mã mặc định nếu dùng đúng bộ nền ở trên. Chạy để tạo 7 hội viên và 2 mã gói. Lưu hai bảng kết quả `MaCaThu → MaHV` và `LoaiGoi → MaGoi`. Quyên dùng chúng để nạp hóa đơn theo bảng bên dưới.
+3. **Quyên → Huy.** Mỗi ca có đúng một hóa đơn tại A, đúng hội viên/ngày Việt Nam và một dòng đúng gói, số lượng 1. Dùng giá trong danh mục cho bộ cơ sở. Ghi `HOA_DON.NgayLap` theo UTC, ví dụ 10:00 Việt Nam là 03:00 UTC. Sau đó điền `@CsdlThu` trong bản sao [task5-dang-ky-the-checkin.sql](task5-dang-ky-the-checkin.sql). Script dùng hai mã cổng ở trên để tìm đúng chi nhánh, nạp 7 đăng ký, 7 thẻ và 8 check-in. Lưu kết quả có `MaHV`, `MaGoi`, `MaHD`, `MaDK`, QR và mã cổng làm manifest.
 4. **Huy → Vỹ.** Dùng `PT_A` và `PT_B` cho KB2, cùng chi nhánh A, mỗi gói ban đầu còn 12 buổi. Nạp lịch cho từng ca theo thiết kế KB2/KB6. Giữ bộ dữ liệu đầu riêng khi ca yêu cầu PT/hội viên/ca chưa có lịch. Hai hội viên này đủ để thử tranh cùng ca.
 5. **Vỹ/Mỹ → Huy.** `PT_HET_BUOI` chỉ sẵn sàng sau khi nạp 12 lịch đã hoàn thành từ 01/08 đến 31/10/2026, kèm chi tiết và hoa hồng đúng. Dùng [task5-pt-het-buoi.sql](task5-pt-het-buoi.sql) để đối soát và đưa đăng ký về 0 buổi, `HetHan`. Chưa dùng bộ dữ liệu làm mốc chung trong lúc nạp lịch sử và chốt bộ đếm. Đối soát từng khoản hoa hồng theo thứ tự hoàn thành, ngoài việc kiểm tra tổng.
 

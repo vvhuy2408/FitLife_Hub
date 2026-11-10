@@ -3,8 +3,9 @@ SET NOCOUNT ON;
 SET XACT_ABORT ON;
 
 DECLARE @CsdlThu SYSNAME = NULL; -- Điền đúng tên CSDL thử đang chọn.
-DECLARE @MaCongA INT = NULL;
-DECLARE @MaCongB INT = NULL;
+-- Cổng QR làn vào 01 theo data-chi-nhanh.sql của Mỹ (sql/my-task5-v1, 84c0dba).
+DECLARE @MaCongA INT = 1; -- Bến Nghé.
+DECLARE @MaCongB INT = 11; -- Thảo Điền.
 DECLARE @MocThuUTC DATETIME2(0) = '2026-11-01T03:00:00';
 
 IF @CsdlThu IS NULL OR @CsdlThu <> DB_NAME()
