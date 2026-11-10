@@ -47,10 +47,11 @@ BEGIN TRY
         SELECT 1 FROM (VALUES (@MaHLV_A), (@MaHLV_B)) p(MaHLV)
         LEFT JOIN dbo.HUAN_LUYEN_VIEN h WITH (UPDLOCK, HOLDLOCK) ON h.MaHLV = p.MaHLV
         LEFT JOIN dbo.NHAN_SU n WITH (HOLDLOCK) ON n.MaNV = p.MaHLV
+        LEFT JOIN dbo.CHUC_VU cv WITH (HOLDLOCK) ON cv.MaChucVu = n.MaChucVu
         WHERE h.MaHLV IS NULL OR n.MaNV IS NULL OR h.TrangThai <> N'DangLamViec'
-            OR n.NgayVaoLam > @NgayTap
+            OR n.NgayVaoLam > @NgayTap OR cv.MaChucVu IS NULL OR cv.TenCV <> N'PT'
     )
-        THROW 54104, N'Hai PT phải có hồ sơ/nhân sự hợp lệ và đang DangLamViec.', 1;
+        THROW 54104, N'Hai PT phải có nhân sự chức vụ PT, hồ sơ HLV DangLamViec và đã vào làm.', 1;
     IF EXISTS
     (
         SELECT 1 FROM (VALUES (@MaHLV_A), (@MaHLV_B)) p(MaHLV)
@@ -101,10 +102,22 @@ BEGIN TRY
            OR dk.SoBuoiConLai < 0 OR dk.SoBuoiConLai > dk.SoBuoiTong
            OR g.SoBuoiPT IS NULL OR dk.SoBuoiTong <> g.SoBuoiPT
            OR hd.MaHV IS NULL OR hd.MaHV <> i.MaHV OR hd.MaCN <> @MaCN
-           OR NOT EXISTS (SELECT 1 FROM dbo.CHI_TIET_HOA_DON ct WITH (HOLDLOCK)
-                         WHERE ct.MaHD = dk.MaHD AND ct.MaGoi = dk.MaGoi)
     )
         THROW 54109, N'Đăng ký/hóa đơn PT phải đúng chủ, chi nhánh, loại, ngày, trạng thái và quyền lợi.', 1;
+    -- KB6 lấy đúng giá bán qua (MaHD, MaGoi). EXISTS không chặn nguồn bị trùng.
+    -- Kiểm cả hai đăng ký và giữ khóa nguồn đến khi kết thúc transaction nạp lịch.
+    IF EXISTS
+    (
+        SELECT 1 FROM dbo.DANG_KY_GOI dk
+        CROSS APPLY
+        (
+            SELECT COUNT_BIG(*) AS SoDongGia
+            FROM dbo.CHI_TIET_HOA_DON ct WITH (UPDLOCK, HOLDLOCK)
+            WHERE ct.MaHD = dk.MaHD AND ct.MaGoi = dk.MaGoi
+        ) gia
+        WHERE dk.MaDK IN (@MaDK_A, @MaDK_B) AND gia.SoDongGia <> 1
+    )
+        THROW 54118, N'Mỗi đăng ký PT cần đúng một dòng CHI_TIET_HOA_DON theo (MaHD, MaGoi); nguồn đang thiếu hoặc trùng, cần đối soát với Huy/Quyên.', 1;
     IF EXISTS
     (
         SELECT 1 FROM dbo.DANG_KY_GOI dk

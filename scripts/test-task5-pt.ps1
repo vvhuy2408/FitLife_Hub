@@ -50,6 +50,10 @@ SELECT (SELECT * FROM dbo.HUAN_LUYEN_VIEN ORDER BY MaHLV FOR XML RAW('r'), ROOT(
  + (SELECT * FROM dbo.CA_DAY ORDER BY MaCa FOR XML RAW('r'), ROOT('ca'))
  + (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR XML RAW('r'), ROOT('lh'))
  + (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR XML RAW('r'), ROOT('dk'))
+ + (SELECT * FROM dbo.NHAN_SU ORDER BY MaNV FOR XML RAW('r'), ROOT('ns'))
+ + (SELECT * FROM dbo.CHUC_VU ORDER BY MaChucVu FOR XML RAW('r'), ROOT('cv'))
+ + (SELECT * FROM dbo.HOA_DON ORDER BY MaHD FOR XML RAW('r'), ROOT('hd'))
+ + (SELECT * FROM dbo.CHI_TIET_HOA_DON ORDER BY MaCTHD FOR XML RAW('r'), ROOT('cthd'))
  + (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR XML RAW('r'), ROOT('bt'))
  + (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR XML RAW('r'), ROOT('hh'));
 '@)
@@ -105,13 +109,15 @@ INSERT dbo.DANG_KY_GOI(MaHV,MaGoi,MaHD,MaCN,NgayDangKy,NgayBatDau,SoBuoiTong,SoB
 VALUES(@HVA,@Goi,@HDA,@CN,'20260101','20260101',12,12); SET @DKA=CONVERT(INT,SCOPE_IDENTITY());
 INSERT dbo.DANG_KY_GOI(MaHV,MaGoi,MaHD,MaCN,NgayDangKy,NgayBatDau,SoBuoiTong,SoBuoiConLai)
 VALUES(@HVB,@Goi,@HDB,@CN,'20260101','20260101',12,12); SET @DKB=CONVERT(INT,SCOPE_IDENTITY());
-SELECT @CN AS CN,@CNKhac AS CNKhac,@PTA AS PTA,@PTB AS PTB,@HVA AS HVA,@HVB AS HVB,@DKA AS DKA,@DKB AS DKB;
+SELECT @CN AS CN,@CNKhac AS CNKhac,@PTA AS PTA,@PTB AS PTB,@LT AS LT,@CVPT AS CVPT,@CVLT AS CVLT,@HVA AS HVA,@HVB AS HVB,@DKA AS DKA,@DKB AS DKB,@HDA AS HDA,@HDB AS HDB,@Goi AS Goi;
 '@
     $ids = $fixture.Tables[0].Rows[0]; $day = "'2026-11-10'"
     $catalogInputs = @{MaNVPT_A=$ids.PTA;MaNVPT_B=$ids.PTB;MaCN=$ids.CN;NgayTap=$day}
     $catalog = FillInputs $catalogSeed $catalogInputs
     Reject $catalogSeed 53201 'Danh mục chưa điền mã dừng trước khi ghi'
     Reject $bookingSeed 54100 'Lịch chưa điền mã dừng trước khi ghi'
+    $wrongRole = $catalogInputs.Clone(); $wrongRole.MaNVPT_A = $ids.LT
+    Reject (FillInputs $catalogSeed $wrongRole) 53215 'Không tạo hồ sơ PT cho lễ tân có công tác hợp lệ'
     $overlap = Scalar "INSERT dbo.CA_DAY(TenCa,GioBatDau,GioKetThuc) VALUES(N'Ca ngoại lai','17:30','18:30'); SELECT CONVERT(INT,SCOPE_IDENTITY());"
     Reject $catalog 53214 'Ca chồng giờ làm rollback cả hồ sơ/chuyên môn vừa thêm'
     Sql "DELETE dbo.CA_DAY WHERE MaCa=$overlap;"
@@ -121,6 +127,19 @@ SELECT @CN AS CN,@CNKhac AS CNKhac,@PTA AS PTA,@PTB AS PTB,@HVA AS HVA,@HVB AS H
     Check ((Snapshot) -ceq $before -and $again.Tables[0].Rows[0].MaCa_17 -eq $codes.MaCa_17 -and $again.Tables[0].Rows[0].MaCa_18 -eq $codes.MaCa_18) 'Chạy lại danh mục giữ nguyên mã/giá trị'
     $inputs = @{MaHLV_A=$ids.PTA;MaHLV_B=$ids.PTB;MaHV_A=$ids.HVA;MaHV_B=$ids.HVB;MaDK_A=$ids.DKA;MaDK_B=$ids.DKB;MaCN=$ids.CN;NgayTap=$day;MaCa17=$codes.MaCa_17;MaCa18=$codes.MaCa_18}
     $booking = FillInputs $bookingSeed $inputs
+    Sql "UPDATE dbo.NHAN_SU SET MaChucVu=$($ids.CVLT) WHERE MaNV=$($ids.PTA);"
+    Reject $catalog 53215 'Hồ sơ HLV đã có không cho phép tái dùng nhân sự sai chức vụ'
+    Reject $booking 54104 'Nạp lịch từ chối nhân sự sai chức vụ dù đã có hồ sơ HLV'
+    Sql "UPDATE dbo.NHAN_SU SET MaChucVu=$($ids.CVPT) WHERE MaNV=$($ids.PTA);"
+    $sourcePrice = Scalar "SELECT MaCTHD FROM dbo.CHI_TIET_HOA_DON WHERE MaHD=$($ids.HDB) AND MaGoi=$($ids.Goi);"
+    Sql "DELETE dbo.CHI_TIET_HOA_DON WHERE MaCTHD=$sourcePrice;"
+    Reject $booking 54118 'Thiếu dòng giá nguồn bị từ chối trước khi tạo lịch'
+    Sql "INSERT dbo.CHI_TIET_HOA_DON(MaHD,MaGoi,SoLuong,DonGia) VALUES($($ids.HDB),$($ids.Goi),1,6000000);"
+    foreach ($duplicatePrice in @(6100000,6000000)) {
+        $extraPrice = Scalar "INSERT dbo.CHI_TIET_HOA_DON(MaHD,MaGoi,SoLuong,DonGia) VALUES($($ids.HDB),$($ids.Goi),1,$duplicatePrice); SELECT CONVERT(INT,SCOPE_IDENTITY());"
+        Reject $booking 54118 "Hai dòng giá nguồn (dòng thêm giá $duplicatePrice) bị từ chối, không chọn MIN/TOP"
+        Sql "DELETE dbo.CHI_TIET_HOA_DON WHERE MaCTHD=$extraPrice;"
+    }
     $seeded = QueryAll $booking; $lh = [int]$seeded.Tables[0].Rows[0].MaLichHenBan
     Check ((Scalar "SELECT CASE WHEN (SELECT COUNT(*) FROM dbo.LICH_HEN_PT)=1 AND EXISTS(SELECT 1 FROM dbo.LICH_HEN_PT WHERE MaLichHen=$lh AND MaHV=$($ids.HVB) AND MaHLV=$($ids.PTA) AND MaDK=$($ids.DKB) AND MaCa=$($codes.MaCa_18) AND TrangThai=N'DaDat') AND NOT EXISTS(SELECT 1 FROM dbo.LICH_HEN_PT WHERE MaCa=$($codes.MaCa_17)) AND NOT EXISTS(SELECT 1 FROM dbo.DANG_KY_GOI WHERE SoBuoiConLai<>12) AND NOT EXISTS(SELECT 1 FROM dbo.CHI_TIET_BUOI_TAP) THEN 1 ELSE 0 END;") -eq 1) 'Lịch tạo đúng ca 18; ca 17 trống; số buổi không giảm'
     $before = Snapshot; $again = QueryAll $booking

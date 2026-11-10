@@ -1,6 +1,6 @@
 # Task 5 — Vỹ: dữ liệu nhỏ PT, ca và lịch tập
 
-Phiên bản task5-pt-v1, ngày 10/11/2026. Phạm vi theo “Task mức vật lí.docx”: nhận mã Mỹ/Huy rồi nạp dữ liệu thuộc phần Vỹ để thử đặt PT. Người dùng xác nhận **chưa có mã dữ liệu nền**, nên các script để tham số NULL và dừng đến khi điền mã thật. Chưa nạp dữ liệu vào CSDL chung.
+Phiên bản task5-pt-v2, cập nhật 10/11/2026 theo review Huy do người dùng cung cấp: kiểm tra chức vụ PT và duy nhất dòng giá bán. Phạm vi theo “Task mức vật lí.docx”: nhận mã Mỹ/Huy rồi nạp dữ liệu thuộc phần Vỹ để thử đặt PT. Người dùng xác nhận **chưa có mã dữ liệu nền**, nên các script để tham số NULL và dừng đến khi điền mã thật. Chưa nạp dữ liệu vào CSDL chung.
 
 ## 1. Sản phẩm và thứ tự nạp
 
@@ -25,7 +25,9 @@ Sao chép task5-pt-danh-muc.sql thành bản chạy, chọn đúng CSDL thử đ
 | MaCN | Chi nhánh tổ chức buổi tập. |
 | NgayTap | Ngày nghiệp vụ dùng trong cả hai script, đã thống nhất với lịch sử công tác và đăng ký. |
 
-Yêu cầu: hai nhân sự tồn tại và đã vào làm vào ngày thử; mỗi người có đúng một khoảng công tác bao phủ ngày đó tại MaCN. Không lấy MaCN_HienTai thay cho lịch sử khi thử ngày trong quá khứ. Chi nhánh mở cửa đủ 17–19 giờ. Nhân sự đang là KTV hoặc hồ sơ HLV đã nghỉ không được tự đổi thành HLV đang làm.
+Yêu cầu: hai nhân sự tồn tại, có **chức vụ PT** và đã vào làm vào ngày thử; mỗi người có đúng một khoảng công tác bao phủ ngày đó tại MaCN. Script nối NHAN_SU.MaChucVu với CHUC_VU.MaChucVu và yêu cầu TenCV = N'PT', không cố định mã chức vụ bằng 3. Nhân sự lễ tân/bán hàng vẫn bị từ chối dù có công tác hợp lệ. Không lấy MaCN_HienTai thay cho lịch sử khi thử ngày trong quá khứ. Chi nhánh mở cửa đủ 17–19 giờ. Nhân sự đang là KTV hoặc hồ sơ HLV đã nghỉ không được tự đổi thành HLV đang làm.
+
+Lỗi 53215 dừng bước danh mục khi chức vụ thiếu/sai. Bước lịch cũng kiểm lại chức vụ, báo lỗi 54104 để chặn hồ sơ HLV sai đã tồn tại từ bản cũ. Script không tự đổi chức vụ nhân sự hoặc xóa hồ sơ HLV tạo sai trước đó; những dòng đó cần nhóm kiểm tra riêng.
 
 Script tạo hạng Junior cho HLV mới; hồ sơ đã có được giữ nguyên nếu hạng/trạng thái hợp lệ. Chuyên môn mẫu là “Task 5 - Huấn luyện cá nhân”, loại PT. Chứng chỉ ghi rõ mô phỏng, ngày cấp 01/01/2026; đây là dữ liệu đồ án, không phải xác nhận chứng chỉ thật. Chứng chỉ có sẵn phải không rỗng, ngày cấp không NULL và không sau ngày nhập theo UTC+7; script không sửa đè.
 
@@ -42,7 +44,9 @@ Lưu toàn bộ Results, đặc biệt MaHLV_A, MaHLV_B, MaChuyenMon, **MaCa_17,
 | MaHV_A, MaDK_A | Hội viên A và đăng ký PT thuộc chính hội viên A. |
 | MaHV_B, MaDK_B | Hội viên B khác A và đăng ký PT thuộc chính hội viên B, khác DK_A. |
 
-Nhận kèm MaGoi, MaHD, trạng thái, ngày bắt đầu, tổng buổi và số buổi còn lại để đối soát. Hai đăng ký phải là GoiPT/DangHoatDong, đúng chủ/chi nhánh, đã bắt đầu vào NgayTap, NgayHetHan NULL, có hóa đơn/dòng gói tương ứng. Tổng buổi khớp định mức gói; số buổi còn lại khớp tổng trừ số buổi đã hoàn thành.
+Nhận kèm MaGoi, MaHD, trạng thái, ngày bắt đầu, tổng buổi và số buổi còn lại để đối soát. Hai đăng ký phải là GoiPT/DangHoatDong, đúng chủ/chi nhánh, đã bắt đầu vào NgayTap, NgayHetHan NULL, có hóa đơn và **đúng một dòng CHI_TIET_HOA_DON cho cặp (MaHD, MaGoi)** của từng đăng ký. Tổng buổi khớp định mức gói; số buổi còn lại khớp tổng trừ số buổi đã hoàn thành.
+
+Lỗi 54118 dừng bước lịch khi nguồn giá có 0 hoặc nhiều hơn 1 dòng, kể cả các dòng trùng cùng đơn giá. Kiểm tra này được thực hiện cho cả DK_A và DK_B trong transaction, trước INSERT lịch; không chọn tùy ý một giá bằng MIN/TOP. Bản ghi thiếu/trùng cần Huy/Quyên đối soát để KB6 xác định được giá bán; script Vỹ không sửa chi tiết hóa đơn hoặc thêm chỉ mục vào schema của Quyên.
 
 DK_A cần còn ít nhất một buổi khả dụng để thử đặt thành công. **DK_B cần vẫn còn ít nhất một buổi khả dụng sau lịch được nạp**, để ca thử trùng hội viên không bị lẫn với hết giữ chỗ. Với đăng ký mới không có lịch khác, DK_B phải còn ít nhất 2 buổi. Bộ Huy PT_A/PT_B 12 buổi có thể dùng khi các điều kiện khác khớp; đây chưa phải xác nhận đã nhận mã.
 
@@ -77,8 +81,9 @@ Bộ tối thiểu này chưa chuẩn bị mọi biến thể Task 3: hết bu�
 
 ## 5. Kiểm tra công cụ đã thực hiện
 
-- Ngày 10/11/2026: [test-task5-pt.ps1](../scripts/test-task5-pt.ps1) chạy đạt **12 kiểm tra** trên SQL Server 2022 Express 16.0.1210.3, compatibility level 160. Dùng DDL từ Final.sql và dữ liệu tổng hợp trong CSDL GUID riêng; CSDL thử đã được xóa sau lượt chạy.
-- Đã kiểm tra: thiếu mã bị chặn; ca chồng gây rollback cả danh mục vừa thêm; nạp danh mục/lịch lần đầu; chạy lại giữ nguyên mã/giá trị; ca 17 trống/ca 18 đúng lịch bận; số buổi không giảm; sai chủ, sai công tác chi nhánh, lịch ngoại lai, lịch đã hủy/hoàn thành đều bị từ chối và không đổi dữ liệu đã có.
+- Ngày 10/11/2026, bản v2 sau review Huy: [test-task5-pt.ps1](../scripts/test-task5-pt.ps1) chạy đạt **18 kiểm tra** trên SQL Server 2022 Express 16.0.1210.3, compatibility level 160. Dùng DDL từ Final.sql và dữ liệu tổng hợp trong CSDL GUID riêng; CSDL thử đã được xóa sau lượt chạy.
+- Giữ 12 kiểm tra trước: thiếu mã bị chặn; ca chồng gây rollback cả danh mục vừa thêm; nạp danh mục/lịch lần đầu; chạy lại giữ nguyên mã/giá trị; ca 17 trống/ca 18 đúng lịch bận; số buổi không giảm; sai chủ, sai công tác chi nhánh, lịch ngoại lai, lịch đã hủy/hoàn thành đều bị từ chối và không đổi dữ liệu đã có.
+- Thêm 6 kiểm tra theo review: lễ tân có công tác hợp lệ không được tạo hồ sơ PT; hồ sơ HLV đã có nhưng chức vụ sai bị chặn khi chạy lại danh mục và khi nạp lịch; nguồn giá 0 dòng, 2 dòng khác giá, 2 dòng cùng giá đều bị chặn trước nạp lịch. Đối soát cả nhân sự, chức vụ, hóa đơn và chi tiết hóa đơn để xác nhận script không tự sửa nguồn sai.
 - Hai file SQL qua TSql160Parser cho cú pháp SQL Server 2022; kiểm tra cú pháp PowerShell, bảng/liên kết Markdown và git diff --check. Kiểm tra cô lập không chứng minh dữ liệu thật của nhóm đã liên kết đúng hoặc thủ tục đặt lịch/phân quyền/đồng thời đã hoạt động.
 
 Công cụ kiểm tra chỉ tạo/xóa CSDL có tên GUID riêng cho chính lượt chạy, cần quyền CREATE/DROP DATABASE. Khi cần chạy lại, từ gốc repo dùng:

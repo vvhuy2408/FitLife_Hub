@@ -38,6 +38,16 @@ BEGIN TRY
     IF (SELECT COUNT_BIG(*) FROM dbo.NHAN_SU WITH (UPDLOCK, HOLDLOCK)
         WHERE MaNV IN (@MaNVPT_A, @MaNVPT_B)) <> 2
         THROW 53204, N'Chưa có đủ hai nhân sự được chọn; nhận mã từ phần Mỹ trước.', 1;
+    -- Mã nhân sự/công tác hợp lệ chưa đủ: chỉ chức vụ PT mới được có hồ sơ HLV.
+    -- Tra tên danh mục theo MaChucVu, không cố định mã chức vụ là 3.
+    IF EXISTS
+    (
+        SELECT 1 FROM @PT p
+        JOIN dbo.NHAN_SU ns WITH (UPDLOCK, HOLDLOCK) ON ns.MaNV = p.MaNV
+        LEFT JOIN dbo.CHUC_VU cv WITH (HOLDLOCK) ON cv.MaChucVu = ns.MaChucVu
+        WHERE cv.MaChucVu IS NULL OR cv.TenCV <> N'PT'
+    )
+        THROW 53215, N'Nhân sự được chọn phải có chức vụ PT trong CHUC_VU; không tạo/tái dùng HLV cho chức vụ khác.', 1;
     IF EXISTS (SELECT 1 FROM dbo.NHAN_SU WITH (UPDLOCK, HOLDLOCK)
                WHERE MaNV IN (@MaNVPT_A, @MaNVPT_B) AND NgayVaoLam > @NgayTap)
         THROW 53205, N'Ngày tập không được trước ngày vào làm của nhân sự PT.', 1;
@@ -146,11 +156,12 @@ BEGIN TRY
     UNION ALL SELECT N'HLV_CHUYEN_MON', COUNT(*), 2 - COUNT(*) FROM @LienKetMoi
     UNION ALL SELECT N'CA_DAY', CONVERT(INT, @Ca17Moi) + CONVERT(INT, @Ca18Moi),
                      2 - CONVERT(INT, @Ca17Moi) - CONVERT(INT, @Ca18Moi);
-    SELECT p.Nhan, h.MaHLV, ns.HoTen, h.HangHLV, h.TrangThai,
+    SELECT p.Nhan, h.MaHLV, ns.HoTen, ns.MaChucVu, cv.TenCV, h.HangHLV, h.TrangThai,
            ns.MaCN_HienTai, dc.MaCN AS MaCNCongTacTaiNgayTap, dc.NgayBatDau, dc.NgayKetThuc,
            hc.MaChuyenMon, hc.ChungChi, hc.NgayCap
     FROM @PT p JOIN dbo.HUAN_LUYEN_VIEN h ON h.MaHLV = p.MaNV
     JOIN dbo.NHAN_SU ns ON ns.MaNV = p.MaNV
+    JOIN dbo.CHUC_VU cv ON cv.MaChucVu = ns.MaChucVu
     JOIN dbo.LICH_SU_DIEU_CHUYEN dc ON dc.MaNV = p.MaNV AND dc.NgayBatDau <= @NgayTap
       AND (dc.NgayKetThuc IS NULL OR dc.NgayKetThuc >= @NgayTap)
     JOIN dbo.HLV_CHUYEN_MON hc ON hc.MaHLV = p.MaNV AND hc.MaChuyenMon = @MaChuyenMon

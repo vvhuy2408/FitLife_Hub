@@ -1,5 +1,12 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 10/11/2026 — Sửa Task 5 Vỹ theo review chức vụ và nguồn giá
+
+- Nguồn: người dùng chuyển review Huy: script nhận nhầm nhân sự lễ tân (ví dụ MaNV 49 tại Bến Nghé) làm PT và chấp nhận nhiều dòng hóa đơn cùng cặp (MaHD, MaGoi). Đã sửa script/hướng dẫn thành `task5-pt-v2`; không sửa hoặc xóa dữ liệu nguồn/CSDL chung, chưa nhận xác nhận lại của Huy.
+- `task5-pt-danh-muc.sql` kiểm tra NHAN_SU.MaChucVu qua CHUC_VU.TenCV = N'PT' trước tạo/tái dùng HLV, báo 53215 nếu sai/thiếu chức vụ. Tên PT có căn cứ từ báo cáo và seed Mỹ ở ref đã có; không cố định MaChucVu bằng 3 hoặc xử lý riêng MaNV 49. `task5-pt-lich.sql` kiểm lại chức vụ, báo 54104 kể cả hồ sơ HLV sai đã có từ bản trước.
+- Bước lịch yêu cầu COUNT_BIG đúng 1 dòng CHI_TIET_HOA_DON cho từng cặp MaHD/MaGoi của cả DK_A/B, giữ khóa nguồn trong transaction và báo 54118 nếu thiếu/trùng. Không chọn MIN/TOP giá, không sửa hóa đơn hoặc thêm index vào schema của Quyên. Mục đích là giữ nguồn giá xác định cho KB6/hoa hồng.
+- Công cụ kiểm tra thêm 6 ca hồi quy cho sai chức vụ trước tạo/sau khi có HLV, nguồn giá 0 dòng/2 dòng khác giá/2 dòng cùng giá; bản chụp kiểm tra thêm nhân sự/chức vụ/hóa đơn/chi tiết để phát hiện sửa nguồn ngoài ý muốn. Đã chạy đạt 18/18 trên SQL Server 2022 Express 16.0.1210.3, compatibility 160, CSDL GUID cô lập đã xóa sau chạy. Hai SQL qua parser TSql160; PowerShell, liên kết/bảng Markdown và git diff --check hợp lệ. Chưa nạp vào CSDL nhóm, chưa thử thủ tục/phân quyền/đồng thời/hiệu năng; các mã thật vẫn để NULL để điền sau.
+
 ## Cập nhật ngày 10/11/2026 — Task 5 phần Vỹ: dữ liệu nhỏ để thử đặt PT
 
 - Nguồn: người dùng yêu cầu đọc `Task mức vật lí.docx` và làm phần Vỹ Task 5; sau đó xác nhận chưa có mã nhân sự PT/hội viên/đăng ký, yêu cầu chuẩn bị script để điền sau. Nhánh đầu phiên `sql-06/vy-benchmark`, working tree sạch; không đổi nhánh, commit hoặc push.
