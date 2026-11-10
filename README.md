@@ -41,3 +41,5 @@ scripts/ Script hỗ trợ (xuất PDF)
 ## Sinh dữ liệu mô phỏng (Giai đoạn 2)
 
 Script trong data-gen/ dùng seed cố định để mọi thành viên sinh cùng một bộ dữ liệu. File dữ liệu sinh ra nằm trong data-gen/output/ và không được commit.
+
+Bộ dữ liệu nhỏ phần PT của Task 5 dùng hai script INSERT theo mã được nhóm bàn giao: [hướng dẫn PT, ca và lịch tập](data-gen/task5-pt.md). Nạp danh mục PT/ca sau dữ liệu Mỹ, rồi nạp lịch sau đăng ký PT của Huy; chưa có mã thật thì các script dừng ở bước kiểm tra đầu vào.

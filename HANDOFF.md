@@ -1,5 +1,14 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 10/11/2026 — Task 5 phần Vỹ: dữ liệu nhỏ để thử đặt PT
+
+- Nguồn: người dùng yêu cầu đọc `Task mức vật lí.docx` và làm phần Vỹ Task 5; sau đó xác nhận chưa có mã nhân sự PT/hội viên/đăng ký, yêu cầu chuẩn bị script để điền sau. Nhánh đầu phiên `sql-06/vy-benchmark`, working tree sạch; không đổi nhánh, commit hoặc push.
+- Đã thêm [task5-pt-danh-muc.sql](data-gen/task5-pt-danh-muc.sql): nhận hai mã nhân sự PT, chi nhánh và ngày thử từ Mỹ; thêm/tái dùng 2 HLV, 1 chuyên môn PT, 2 liên kết chứng chỉ mô phỏng và 2 ca 17–18/18–19. Kiểm tra công tác đúng ngày, trạng thái, chứng chỉ, ca trùng/chồng và giờ chi nhánh; không tạo/sửa dữ liệu Mỹ/Huy.
+- Đã thêm [task5-pt-lich.sql](data-gen/task5-pt-lich.sql): nhận mã PT/ca và hai hội viên/đăng ký PT của Huy; tạo/tái dùng 1 lịch DaDat của HV_B/DK_B với PT_A tại ca 18, giữ ca 17 trống. Xuất ba bộ tham số cho đặt thành công, trùng PT và trùng hội viên; DK_B phải còn buổi khả dụng sau lịch seed để không lẫn lỗi hết giữ chỗ. Không đổi bộ đếm hoặc thêm buổi hoàn thành/InBody/đánh giá/hoa hồng.
+- Script nhận mã NULL mặc định, dừng khi chưa nhận dữ liệu nền. Mỗi file có transaction riêng, rollback khi lỗi; chạy lại không tạo dòng trùng hoặc tự reset lịch đã hủy/hoàn thành. Đã thêm [hướng dẫn Task 5 PT](data-gen/task5-pt.md) và liên kết ở README gốc. Word có nhắc các script Task 5 Huy nhưng chúng chưa có trong working tree này; không tự nhập từ nhánh khác hoặc suy mã thật.
+- Đã thêm [test-task5-pt.ps1](scripts/test-task5-pt.ps1). Kết nối trong sandbox báo lỗi SSPI; sau khi được phép chạy công cụ ngoài sandbox, đạt 12 kiểm tra trên SQL Server 2022 Express 16.0.1210.3, compatibility 160, trong CSDL GUID riêng dùng Final.sql và dữ liệu tổng hợp. Đã xóa đúng CSDL thử sau chạy; không tác động CSDL chung. Công cụ từng lỗi dựng chuỗi kết nối trước tạo CSDL, đã sửa và chạy lại đạt.
+- Kiểm tra gồm tham số thiếu, rollback khi ca chồng, nạp mới/chạy lại, đúng ca trống/bận và bộ đếm, sai chủ/chi nhánh, lịch ngoại lai, lịch đã hủy/hoàn thành. Hai SQL qua TSql160Parser; PowerShell parse, đường dẫn/bảng Markdown và git diff --check hợp lệ. Đây là kiểm tra seed cô lập, chưa phải tích hợp dữ liệu nhóm, thử thủ tục, phân quyền, đồng thời hoặc benchmark. Chưa nạp vào CSDL nhóm, chưa nhận review Huy; phần buổi hoàn thành/InBody/hoa hồng giữ là tùy chọn khi cần luồng đó.
+
 ## Cập nhật ngày 09/11/2026 — Điều chỉnh Task 3 Vỹ theo review Huy
 
 - Nguồn: người dùng chuyển review Huy trong chat và yêu cầu chỉnh phần Vỹ. Đã nâng tài liệu/script lên `task3-pt-v4`, giữ 10 tình huống chính và đúng cấu trúc template. Chưa cập nhật Google Docs/Word hoặc nhận xác nhận lại của Huy.
