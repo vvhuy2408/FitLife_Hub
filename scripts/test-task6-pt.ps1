@@ -2,7 +2,7 @@
 Task 6 — Vỹ: thử đặt/hủy PT trên CSDL GUID riêng từ nguyên DDL Final.sql.
 Cần quyền CREATE/DROP DATABASE và đọc DMV để quan sát hai phiên chờ khóa.
 Không phải bộ đo hiệu năng; không nạp dữ liệu hoặc sửa CSDL chung.
-Hai ca biên hủy dùng bản thủ tục trong bộ nhớ với đồng hồ cố định, rồi cài lại
+Các ca biên đặt/hủy dùng bản thủ tục trong bộ nhớ với đồng hồ cố định, rồi cài lại
 nguyên file nguồn. Không thêm tham số thời gian vào thủ tục nghiệp vụ.
 #>
 param([string]$ServerInstance = '.\SQLEXPRESS')
@@ -269,6 +269,27 @@ SELECT @CN AS CN,@CNKhac AS CNKhac,@CVPT AS CVPT,@CVLT AS CVLT,@PTA AS PTA,@PTB 
     Sql "DELETE dbo.CA_DAY WHERE MaCa=$overlap; UPDATE dbo.CHI_NHANH SET GioDongCua='16:00' WHERE MaCN=$($f.CN);"
     Reject $valid 56014 'Ca ngoài giờ chi nhánh'
     Sql "UPDATE dbo.CHI_NHANH SET GioDongCua='22:00' WHERE MaCN=$($f.CN);"
+
+    $yesterdayVN = [string](Scalar "SELECT CONVERT(CHAR(10),DATEADD(DAY,-1,CONVERT(DATE,DATEADD(HOUR,7,SYSUTCDATETIME()))),23);")
+    Reject (BookText $f.HVA $f.DKA $f.PTA $f.Ca17 $yesterdayVN) 56015 'Ngày tập hôm qua theo đồng hồ SQL Server Việt Nam'
+    Sql "UPDATE dbo.CHI_NHANH SET TrangThai=N'NgungHoatDong' WHERE MaCN=$($f.CN);"
+    try { Reject $valid 56016 'Chi nhánh ngừng hoạt động không nhận lịch mới' }
+    finally { Sql "UPDATE dbo.CHI_NHANH SET TrangThai=N'HoatDong' WHERE MaCN=$($f.CN);" }
+
+    # Đồng hồ cố định chỉ nằm trong bản thủ tục cài vào CSDL GUID của ca thử.
+    # 17:00 Việt Nam là 10:00 UTC; từ chối cả đúng giờ bắt đầu và sau đó 100 ns.
+    $bookingClock = [regex]::new('(?i)\bSYSUTCDATETIME\s*\(\s*\)')
+    if ($bookingClock.Matches($bookingBody).Count -ne 1) { throw 'Cần đúng một điểm lấy giờ của thủ tục đặt để thử biên bằng đồng hồ cố định.' }
+    $startUTC = [string](Scalar "SELECT CONVERT(VARCHAR(33),DATEADD(HOUR,10,CONVERT(DATETIME2(7),'$day')),126);")
+    try {
+        Batches ($bookingClock.Replace($bookingBody,"CONVERT(DATETIME2(7),'$startUTC')",1))
+        Reject $valid 56015 'Đồng hồ thử cô lập: đúng giờ bắt đầu ca không được đặt'
+        Batches ($bookingClock.Replace($bookingBody,"DATEADD(NANOSECOND,100,CONVERT(DATETIME2(7),'$startUTC'))",1))
+        Reject $valid 56015 'Đồng hồ thử cô lập: sau giờ bắt đầu ca 100 ns không được đặt'
+        Batches ($bookingClock.Replace($bookingBody,"DATEADD(NANOSECOND,-100,CONVERT(DATETIME2(7),'$startUTC'))",1))
+        $beforeStart = Book $f.HVA $f.DKA $f.PTA $f.Ca17
+        Check ($beforeStart.MaLichHen -gt 0 -and $beforeStart.SoLichDangGiuCho -eq 1 -and $beforeStart.SoBuoiConLai -eq 12 -and (Scalar 'SELECT COUNT(*) FROM dbo.LICH_HEN_PT;') -eq 1 -and (Scalar "SELECT SoBuoiConLai FROM dbo.DANG_KY_GOI WHERE MaDK=$($f.DKA);") -eq 12) 'Đồng hồ thử cô lập: trước giờ bắt đầu ca 100 ns được đặt, giữ đúng một chỗ và không trừ buổi'
+    } finally { Batches $bookingBody; Reset-Schedules }
 
     $new = Book $f.HVA $f.DKA $f.PTA $f.Ca17; $lh = [int]$new.MaLichHen
     Reject "EXEC dbo.sp_HuyLichHenPT NULL,$lh;" 56100 'Hủy thiếu hội viên'

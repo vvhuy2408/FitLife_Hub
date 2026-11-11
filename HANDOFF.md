@@ -1,5 +1,12 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 11/11/2026 — Sửa Task 6 Vỹ theo review ca đã bắt đầu và chi nhánh ngừng hoạt động
+
+- Nguồn: người dùng chuyển hai ý review của Huy và yêu cầu sửa phần Vỹ: đặt được ca quá khứ gây giữ chỗ mà không hủy được, và đặt được tại chi nhánh NgungHoatDong. Nhánh đầu phiên `task-06/vy`, working tree sạch. Đã sửa đúng thủ tục đặt, bộ thử, hướng dẫn và mục bàn giao này; không đổi nhánh, commit/push, sửa thủ tục hủy hoặc phần của Huy.
+- `sp_DatLichHenPT` thêm lỗi 56015 khi thời điểm bắt đầu ca không lớn hơn giờ hệ thống. Ghép ngày/giờ ca Việt Nam, so với SYSUTCDATETIME()+7 bằng DATETIME2(7), lấy giờ sau các bước có thể chờ khóa và ngay trước INSERT; chặn cả ngày trước, ca hôm nay đã bắt đầu và đúng mốc bắt đầu. Thêm 56016 khi trạng thái chi nhánh NULL hoặc khác HoatDong; đọc trạng thái cùng giờ mở cửa dưới HOLDLOCK tới commit. Hai lỗi xảy ra trước khi tạo giữ chỗ, rollback và giữ nguyên số buổi.
+- Hướng dẫn nâng `task6-pt-v2`, ghi rõ hai điều kiện theo review người dùng chuyển, bổ sung mã lỗi và bỏ mô tả cũ chưa chặn ngày quá khứ. Bộ thử thêm 5 kiểm tra: ngày hôm trước theo giờ SQL Server Việt Nam, NgungHoatDong, cùng ba mốc trước/đúng/sau giờ bắt đầu ca 100 ns. Biên giờ dùng bản thủ tục trong bộ nhớ với đồng hồ cố định, sau đó khôi phục nguồn; không thêm tham số giờ vào thủ tục thật.
+- Đã chạy đạt 51/51 trên SQL Server 2022 Express 16.0.1220.3, compatibility 160, CSDL GUID cô lập từ Final.sql. Các ca từ chối đối soát toàn bộ dữ liệu giữ nguyên và transaction đóng; 46 kiểm tra cũ, gồm ba ca đồng thời có DMV/thời gian UTC, vẫn đạt. Đã xóa đúng CSDL thử sau chạy. SQL qua TSql160Parser, PowerShell parse và diff check đạt; chưa nạp CSDL chung, đo hiệu năng, kiểm tra quyền thật hoặc nhận xác nhận lại của Huy cho bản sửa.
+
 ## Cập nhật ngày 11/11/2026 — Task 6 phần Vỹ: đặt và hủy lịch PT
 
 - Nguồn: người dùng xác nhận mình là Vỹ và yêu cầu chỉ viết phần Vỹ của Task 06 theo `Task mức vật lí.docx` ở thư mục cha. Đã đọc lại Word, báo cáo hiện hành, DDL và thủ tục Huy trong working tree. Phạm vi đúng theo Word là ưu tiên đặt lịch rồi làm hủy; hoàn thành buổi/InBody để bước tiếp theo. Đầu phiên ở nhánh `task-06/vy`, working tree sạch; không đổi nhánh, commit hoặc push.

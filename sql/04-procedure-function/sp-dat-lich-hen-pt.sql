@@ -45,6 +45,7 @@ BEGIN
     DECLARE @LoaiGoi NVARCHAR(20), @DinhMuc INT;
     DECLARE @GioBatDau TIME(0), @GioKetThuc TIME(0),
         @GioMoCua TIME(0), @GioDongCua TIME(0);
+    DECLARE @TrangThaiCN NVARCHAR(20), @BatDauCaVN DATETIME2(7), @HienTaiVN DATETIME2(7);
     DECLARE @SoCongTac BIGINT, @SoCongTacDungCN BIGINT, @DangGiuCho BIGINT;
 
     BEGIN TRY
@@ -116,8 +117,10 @@ BEGIN
         )
             THROW 56010, N'Ca được chọn chồng giờ với ca khác trong danh mục.', 1;
 
-        SELECT @GioMoCua = GioMoCua, @GioDongCua = GioDongCua
+        SELECT @GioMoCua = GioMoCua, @GioDongCua = GioDongCua, @TrangThaiCN = TrangThai
         FROM dbo.CHI_NHANH WITH (HOLDLOCK) WHERE MaCN = @MaCN;
+        IF @TrangThaiCN IS NULL OR @TrangThaiCN <> N'HoatDong'
+            THROW 56016, N'Chỉ được đặt PT tại chi nhánh đang hoạt động.', 1;
         IF @GioMoCua IS NULL OR @GioDongCua IS NULL
             OR @GioBatDau < @GioMoCua OR @GioKetThuc > @GioDongCua
             THROW 56014, N'Ca tập phải nằm trong giờ hoạt động của chi nhánh.', 1;
@@ -130,6 +133,16 @@ BEGIN
         IF EXISTS (SELECT 1 FROM dbo.LICH_HEN_PT WITH (READCOMMITTEDLOCK)
             WHERE MaHV = @MaHV AND NgayTap = @NgayTap AND MaCa = @MaCa AND TrangThai <> N'DaHuy')
             THROW 56012, N'Hội viên đã có lịch chưa hủy trong ngày và ca này.', 1;
+
+        -- Lấy giờ sau các bước có thể chờ khóa, ngay trước khi tạo giữ chỗ.
+        -- Ngày tập/giờ ca và đồng hồ so sánh cùng theo Việt Nam (UTC+7).
+        -- Không cắt/làm tròn giây: đúng lúc ca bắt đầu cũng phải từ chối.
+        SET @BatDauCaVN = DATEADD(SECOND,
+            DATEDIFF(SECOND, CONVERT(TIME(0), '00:00:00'), @GioBatDau),
+            CONVERT(DATETIME2(7), @NgayTap));
+        SET @HienTaiVN = DATEADD(HOUR, 7, SYSUTCDATETIME());
+        IF @BatDauCaVN <= @HienTaiVN
+            THROW 56015, N'Không được đặt lịch PT khi ca đã bắt đầu hoặc đã qua.', 1;
 
         INSERT dbo.LICH_HEN_PT (MaHV, MaHLV, MaDK, MaCa, MaCN, NgayTap, TrangThai)
         VALUES (@MaHV, @MaHLV, @MaDK, @MaCa, @MaCN, @NgayTap, N'DaDat');

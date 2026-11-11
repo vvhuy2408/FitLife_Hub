@@ -1,6 +1,6 @@
 # Task 6 — Vỹ: đặt và hủy lịch PT
 
-Phiên bản `task6-pt-v1`, ngày 11/11/2026. Phạm vi theo mục **2. Vỹ — Ưu tiên đặt lịch PT** trong `Task mức vật lí.docx`: triển khai đặt lịch trước, sau đó hủy lịch. Hoàn thành buổi, InBody, đánh giá và hoa hồng thuộc bước tiếp theo.
+Phiên bản `task6-pt-v2`, ngày 11/11/2026. Phạm vi theo mục **2. Vỹ — Ưu tiên đặt lịch PT** trong `Task mức vật lí.docx`: triển khai đặt lịch trước, sau đó hủy lịch. Bản v2 bổ sung hai điều kiện theo review Huy do Vỹ chuyển: ca chưa bắt đầu và chi nhánh đang hoạt động. Hoàn thành buổi, InBody, đánh giá và hoa hồng thuộc bước tiếp theo.
 
 ## Cài đặt và dữ liệu cần nhận
 
@@ -30,7 +30,9 @@ EXEC dbo.sp_DatLichHenPT
 
 Thủ tục triển khai BR-PT01–04, BR-PT06, RB-REL-02–03 và chống trùng theo RB-TUP-01/10. Đăng ký phải thuộc hội viên, là `GoiPT`, đang `DangHoatDong`, đúng chi nhánh và đã bắt đầu vào ngày tập. PT phải đang làm việc, có chức vụ `PT` và đúng một khoảng công tác hợp lệ tại ngày tập, thuộc chi nhánh được chọn. Việc xác định công tác dùng lịch sử, không dựa riêng vào `NHAN_SU.MaCN_HienTai`.
 
-Ca phải được khai báo, dài 60 phút trong 06:00–21:00, nằm trong giờ mở cửa chi nhánh và không chồng ca khác; hai ca tiếp giáp được phép. Kiểm tra này áp dụng BR-PT02, RB-ATT-05 và RB-TUP-11 tại đường đặt lịch. Thủ tục không nhận giờ tự nhập để tạo ca mới.
+Ca phải được khai báo, dài 60 phút trong 06:00–21:00, nằm trong giờ mở cửa chi nhánh và không chồng ca khác; hai ca tiếp giáp được phép. Chi nhánh phải có `TrangThai = HoatDong`; `NgungHoatDong` hoặc trạng thái khác bị từ chối. Kiểm tra ca áp dụng BR-PT02, RB-ATT-05 và RB-TUP-11 tại đường đặt lịch. Thủ tục không nhận giờ tự nhập để tạo ca mới.
+
+Ngay trước INSERT, sau các bước có thể chờ khóa, thủ tục ghép `NgayTap` với `CA_DAY.GioBatDau` và so với giờ hệ thống theo UTC+7. Chỉ được đặt khi thời điểm bắt đầu ca **lớn hơn** giờ hiện tại. Ca ngày trước, ca đã bắt đầu trong hôm nay và đúng mốc bắt đầu đều bị từ chối. So sánh giữ đủ phần lẻ giây (`DATETIME2(7)`), không nhận giờ hiện tại từ phía gọi. Trạng thái chi nhánh được đọc dưới `HOLDLOCK` cùng giờ mở cửa và giữ tới commit.
 
 Trong một transaction, thủ tục khóa dòng `DANG_KY_GOI` bằng `UPDLOCK, HOLDLOCK`, đếm tất cả lịch `DaDat` của đăng ký rồi yêu cầu `SoBuoiConLai > số lịch đang giữ chỗ`. Việc đếm bao gồm mọi ngày/PT. Sau đó thêm một lịch `DaDat`, giữ nguyên `SoBuoiConLai`. Hai yêu cầu cùng đăng ký phải lần lượt qua khóa này kể cả khi chọn hai ca khác nhau. Hai chỉ mục duy nhất tiếp tục bảo vệ PT/hội viên khi các đăng ký khác nhau tranh cùng ca.
 
@@ -51,9 +53,11 @@ Sau commit, kết quả trả một dòng gồm `MaLichHen`, sáu mã/ngày đ�
 | `56011` | PT đã có lịch chưa hủy cùng ngày/ca |
 | `56012` | Hội viên đã có lịch chưa hủy cùng ngày/ca |
 | `56013` | Vi phạm duy nhất khi ghi; thường do yêu cầu khác vừa giữ cùng ca |
-| `56014` | Không có chi nhánh hoặc ca ngoài giờ mở cửa chi nhánh |
+| `56014` | Ca ngoài giờ mở cửa chi nhánh |
+| `56015` | Ca đã bắt đầu hoặc đã qua, kể cả đúng mốc bắt đầu |
+| `56016` | Chi nhánh không tồn tại hoặc không ở trạng thái `HoatDong` |
 
-`HoanThanh` vẫn chiếm ca. Chỉ `DaHuy` giải phóng ca. Thủ tục xét ngày bắt đầu so với ngày tập, không thêm điều kiện hạn tháng cho gói PT. Báo cáo chưa quy định riêng khoảng ngày được phép đặt trước; phiên bản này không tự đặt giới hạn đó.
+`HoanThanh` vẫn chiếm ca. Chỉ `DaHuy` giải phóng ca. Thủ tục xét ngày bắt đầu đăng ký so với ngày tập và chỉ nhận ca chưa bắt đầu; không thêm điều kiện hạn tháng cho gói PT hoặc giới hạn tối đa số ngày được đặt trước.
 
 ## Hủy lịch
 
@@ -94,10 +98,12 @@ Các điều kiện kiểu dữ liệu/FK/unique index vẫn do schema bảo v�
 .\scripts\test-task6-pt.ps1 -ServerInstance '.\SQLEXPRESS'
 ```
 
-Bộ thử gồm các ca Task 6 bắt buộc, các điều kiện ca/công tác/trạng thái và hủy lịch, rollback khi lỗi ghi, cùng các ca hai phiên tranh buổi cuối/trùng PT/trùng hội viên. Ca biên đúng hai giờ và muộn 100 ns được thử bằng thay duy nhất biểu thức lấy giờ trong bản thủ tục nạp vào CSDL cô lập, rồi khôi phục thủ tục nguồn; chữ ký thủ tục thật không cho bên gọi truyền giờ hệ thống.
+Bộ thử gồm các ca Task 6 bắt buộc, các điều kiện ca/công tác/trạng thái và hủy lịch, rollback khi lỗi ghi, cùng các ca hai phiên tranh buổi cuối/trùng PT/trùng hội viên. Bản v2 bổ sung đặt ca ngày hôm trước, chi nhánh `NgungHoatDong` và các biên thời điểm bắt đầu ca. Các ca biên dùng đồng hồ cố định bằng cách thay duy nhất biểu thức lấy giờ trong bản thủ tục nạp vào CSDL cô lập, rồi khôi phục thủ tục nguồn; chữ ký thủ tục thật không cho bên gọi truyền giờ hệ thống.
 
-Ngày 11/11/2026, đã chạy đạt **46/46 kiểm tra** trên SQL Server 2022 Express `16.0.1220.3`, compatibility level 160. Ba ca đồng thời đều có một thành công/một từ chối, đúng một lịch sau giao dịch và bộ đếm giữ nguyên. Bộ thử ghi mốc UTC quanh mỗi EXEC và quan sát `LCK_M_U` qua DMV, bao gồm chuỗi chờ gián tiếp giữa hai phiên. Một kết nối thứ ba giữ khóa đăng ký rồi giải phóng để tạo điều kiện chờ có kiểm soát. CSDL GUID đã được xóa sau chạy.
+Ngày 11/11/2026, bản v2 đã chạy đạt **51/51 kiểm tra** trên SQL Server 2022 Express `16.0.1220.3`, compatibility level 160. Giữ 46 kiểm tra của v1 và thêm 5 kiểm tra: đặt ngày hôm trước bị từ chối `56015`, chi nhánh `NgungHoatDong` bị từ chối `56016`, đúng giờ bắt đầu/sau 100 ns bị từ chối và trước 100 ns được đặt. Các ca từ chối giữ nguyên dữ liệu, không tạo giữ chỗ hoặc đổi bộ đếm.
 
-Đây là kiểm thử nghiệp vụ trên dữ liệu tổng hợp nhỏ, chưa thay thế số đo KB2 của Task 3. Chưa cài vào CSDL chung, chưa dùng mã Task 5 của nhóm, chưa kiểm tra quyền tại điểm gọi thật, chưa đo hiệu năng hoặc nhận review Huy. Muốn chạy phần quan sát chờ, tài khoản kiểm thử cần quyền đọc DMV của SQL Server.
+Ba ca đồng thời vẫn đạt: một thành công/một từ chối, đúng một lịch và số buổi nguyên vẹn. Bộ thử dùng một kết nối thứ ba giữ khóa đăng ký rồi giải phóng để tạo điều kiện chờ có kiểm soát; ghi mốc UTC quanh mỗi EXEC và quan sát `LCK_M_U` qua DMV, bao gồm chuỗi chờ gián tiếp giữa hai phiên. CSDL GUID đã được xóa sau chạy.
+
+Đây là kiểm thử nghiệp vụ trên dữ liệu tổng hợp nhỏ, chưa thay thế số đo KB2 của Task 3. Chưa cài vào CSDL chung, chưa dùng mã Task 5 của nhóm, chưa kiểm tra quyền tại điểm gọi thật hoặc đo hiệu năng. Đã nhận hai ý review Huy qua người dùng; bản sửa chưa được Huy xác nhận lại. Muốn chạy phần quan sát chờ, tài khoản kiểm thử cần quyền đọc DMV của SQL Server.
 
 Để ghép với [bộ chuẩn bị Task 3 phần Vỹ](../06-benchmark/huong-dan-task3-pt.md), dùng chữ ký `sp_DatLichHenPT` ở trên cho KB2 và chụp trạng thái trước/sau. Các khung Task 3 vẫn dừng mặc định; cần điền mã thật và gắn đúng lời gọi trước khi chạy đo. Phần KB6 vẫn chờ thủ tục của bước tiếp theo.
