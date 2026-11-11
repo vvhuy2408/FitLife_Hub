@@ -10,7 +10,7 @@ Cài [Final.sql](../01-schema/Final.sql) trên CSDL thử, rồi chạy ba file 
 EXEC dbo.sp_KiemTraCheckIn @MaQR = 'T5-HUY-PT_A', @MaThietBi = 1;
 ```
 
-Thủ tục lấy giờ UTC của SQL Server, dùng ngày UTC+7 để xét hiệu lực và lưu cùng mốc UTC vào log. Mã QR được so khớp nguyên vẹn. Thiết bị phải là cổng đang hoạt động. Trọn gói còn hạn dùng được ở toàn chuỗi. PT cần còn buổi và cùng chi nhánh với cổng. Check-in giữ khóa đọc cho dữ liệu xác thực tới khi hoàn tất giao dịch và giữ nguyên số buổi PT. [Cách SQL Server giữ khóa với HOLDLOCK](https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table)
+Thủ tục đọc và giữ khóa trên cổng, thẻ và các đăng ký có thể cấp quyền. Sau các lượt chờ khóa, thủ tục lấy giờ UTC của SQL Server, dùng ngày UTC+7 để xét hiệu lực rồi lưu cùng mốc UTC vào log. Mã QR được so khớp nguyên vẹn. Thiết bị phải là cổng đang hoạt động. Trọn gói còn hạn dùng được ở toàn chuỗi. PT cần còn buổi và cùng chi nhánh với cổng. Khóa đọc giữ đến khi hoàn tất giao dịch. Số buổi PT giữ nguyên. [Cách SQL Server giữ khóa với HOLDLOCK](https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table)
 
 | Mã kết quả | Ý nghĩa |
 | --- | --- |
@@ -45,6 +45,6 @@ EXEC dbo.sp_TaoDangKyGoi
 
 Từ thư mục repo, chạy `./scripts/test-task6-hoi-vien.ps1 -ServerInstance localhost`. [Script thử](../../scripts/test-task6-hoi-vien.ps1) tạo một CSDL riêng từ Final.sql, thêm dữ liệu tổng hợp nhỏ, in kết quả từng phép thử rồi xóa CSDL thử.
 
-Ngày 10/11/2026, **50 kiểm tra đạt** trên SQL Server 2025 ở compatibility level 160. Đã kiểm tra các ca chấp nhận/từ chối KB1, nhiều lượt độc lập cùng cổng, số buổi PT, lỗi ghi log và hai phiên khi cập nhật số buổi. Đã đối soát số đăng ký, thời hạn, gia hạn, giao dịch rollback, vé Spa/bán lẻ và cập nhật định mức danh mục.
+Ngày 11/11/2026, **52 kiểm tra đạt** trên SQL Server 2025 ở compatibility level 160. Bộ thử dùng hai kết nối SQL để mô phỏng lượt check-in chờ khóa qua nửa đêm bằng đồng hồ trong CSDL thử. Khi Trọn gói vừa hết hạn, thủ tục từ chối và số log giữ nguyên. Hai kỳ gia hạn được kiểm tra theo đúng mã hóa đơn, với ngày bắt đầu mỗi kỳ bằng ngày hết hạn kỳ trước cộng một ngày.
 
-Còn chờ ghép bộ dữ liệu chung Task 5, nối thủ tục thanh toán của Quyên và review với Vỹ. Cần kiểm tra phân quyền ở điểm gọi thật, tải đồng thời và mục tiêu 50 ms khi đo KB1 FULL. Các kết quả trên là kiểm thử nghiệp vụ với dữ liệu nhỏ.
+Còn chờ chạy các thủ tục trên bộ dữ liệu chung Task 5, nối thủ tục thanh toán của Quyên và review với Vỹ. Cần kiểm tra phân quyền ở điểm gọi thật, tải đồng thời và mục tiêu 50 ms khi đo KB1 FULL. Các kết quả trên là kiểm thử nghiệp vụ với dữ liệu nhỏ.
