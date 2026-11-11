@@ -76,6 +76,31 @@ function Check-Scan([string]$Arguments, [string]$Code, [int]$Member = 0, [int]$B
     }
 }
 
+function Check-ScanAfterLock([string]$Arguments, [string]$LockSql, [string]$Label, [string]$BeforeCommitSql = '') {
+    $writer = [System.Data.SqlClient.SqlConnection]::new($connectionString)
+    $scan = $db.CreateCommand()
+    try {
+        $writer.Open()
+        $writer.ChangeDatabase($name)
+        $before = Count-CheckIns
+        Invoke-Sql "BEGIN TRANSACTION; $LockSql" -Connection $writer
+        $scan.CommandText = "EXEC dbo.sp_KiemTraCheckIn $Arguments;"
+        $scan.CommandTimeout = 10
+        $pending = $scan.ExecuteReaderAsync()
+        $completedBeforeCommit = $pending.Wait(300)
+        Invoke-Sql "$BeforeCommitSql COMMIT TRANSACTION;" -Connection $writer
+        $reader = $pending.GetAwaiter().GetResult()
+        try {
+            $denied = $reader.Read() -and !$reader['DuocVao'] -and
+                $reader['MaKetQua'] -eq 'GOI_KHONG_DU_DIEU_KIEN' -and $reader.IsDBNull($reader.GetOrdinal('MaCheckIn'))
+        } finally { $reader.Dispose() }
+        Check (!$completedBeforeCommit -and $denied -and (Count-CheckIns) -eq $before) $Label
+    } finally {
+        $writer.Dispose()
+        $scan.Dispose()
+    }
+}
+
 $db.Open()
 try {
     Invoke-Sql "CREATE DATABASE [$name];"
@@ -89,7 +114,8 @@ try {
         throw 'Unexpected database statement in Final.sql.'
     }
     Run-Batches $ddl
-    Run-Batches (Read-SqlFile 'sql/04-procedure-function/sp-kiem-tra-check-in-hoi-vien.sql')
+    $checkInSql = Read-SqlFile 'sql/04-procedure-function/sp-kiem-tra-check-in-hoi-vien.sql'
+    Run-Batches $checkInSql
     Run-Batches (Read-SqlFile 'sql/04-procedure-function/sp-tao-dang-ky-goi-hoi-vien.sql')
     Run-Batches (Read-SqlFile 'sql/05-trigger/trg-giu-quyen-loi-goi-hoi-vien.sql')
 
@@ -161,28 +187,27 @@ INSERT dbo.THE_HOI_VIEN(MaHV,MaQR,NgayKichHoat,TrangThai) VALUES
     Invoke-Sql "UPDATE dbo.DANG_KY_GOI SET TrangThai=N'DangHoatDong' WHERE MaHV=1;"
     Check ((Invoke-Sql "SELECT SoBuoiConLai FROM dbo.DANG_KY_GOI WHERE MaHV=6;" -Rows).SoBuoiConLai -eq 12) 'Check-in does not consume a PT session'
 
-    $writer = [System.Data.SqlClient.SqlConnection]::new($connectionString)
-    $scan = $db.CreateCommand()
-    try {
-        $writer.Open()
-        $writer.ChangeDatabase($name)
-        $before = Count-CheckIns
-        Invoke-Sql 'BEGIN TRANSACTION; UPDATE dbo.DANG_KY_GOI SET SoBuoiConLai=0 WHERE MaHV=6;' -Connection $writer
-        $scan.CommandText = "EXEC dbo.sp_KiemTraCheckIn 'T6-PT', 2;"
-        $scan.CommandTimeout = 10
-        $pending = $scan.ExecuteReaderAsync()
-        $completedBeforeCommit = $pending.Wait(300)
-        Invoke-Sql 'COMMIT TRANSACTION;' -Connection $writer
-        $reader = $pending.GetAwaiter().GetResult()
-        try {
-            $denied = $reader.Read() -and !$reader['DuocVao'] -and $reader['MaKetQua'] -eq 'GOI_KHONG_DU_DIEU_KIEN'
-        } finally { $reader.Dispose() }
-        Check (!$completedBeforeCommit -and $denied -and (Count-CheckIns) -eq $before) 'Scan waits for a concurrent PT balance update and denies after commit'
-    } finally {
-        $writer.Dispose()
-        $scan.Dispose()
-    }
+    Check-ScanAfterLock "'T6-PT', 2" 'UPDATE dbo.DANG_KY_GOI SET SoBuoiConLai=0 WHERE MaHV=6;' 'Scan waits for a concurrent PT balance update and denies after commit'
     Invoke-Sql 'UPDATE dbo.DANG_KY_GOI SET SoBuoiConLai=12 WHERE MaHV=6;'
+
+    # Simulate a midnight rollover while the scan waits on the package row.
+    Invoke-Sql @'
+DECLARE @Today DATE = CONVERT(DATE, DATEADD(HOUR, 7, SYSUTCDATETIME()));
+UPDATE dbo.DANG_KY_GOI SET NgayBatDau=DATEADD(MONTH,-1,@Today), NgayHetHan=@Today WHERE MaHV=3;
+UPDATE dbo.THE_HOI_VIEN SET MaQR='T6-MIDNIGHT' WHERE MaHV=3;
+CREATE TABLE dbo.TestCheckInClock (GioUTC DATETIME2(0) NOT NULL);
+INSERT dbo.TestCheckInClock VALUES (DATEADD(SECOND,-1,DATEADD(HOUR,17,CONVERT(DATETIME2(0),@Today))));
+'@
+    if ([regex]::Matches($checkInSql, 'SYSUTCDATETIME\(\)').Count -ne 1) { throw 'Expected one check-in clock expression.' }
+    Run-Batches ($checkInSql.Replace('SYSUTCDATETIME()', '(SELECT GioUTC FROM dbo.TestCheckInClock WITH (READUNCOMMITTED))'))
+    try {
+        Check-ScanAfterLock "'T6-MIDNIGHT', 1" 'UPDATE dbo.DANG_KY_GOI SET NgayHetHan=NgayHetHan WHERE MaHV=3;' `
+            'Scan waiting across Vietnam midnight denies expired package without writing a log' `
+            'UPDATE dbo.TestCheckInClock SET GioUTC=DATEADD(SECOND,2,GioUTC);'
+    } finally {
+        Run-Batches $checkInSql
+        Invoke-Sql 'DROP TABLE dbo.TestCheckInClock;'
+    }
 
     Invoke-Sql "CREATE TRIGGER dbo.trg_TestLogFailure ON dbo.LICH_SU_CHECKIN AFTER INSERT AS THROW 52961, 'Injected log write failure.', 1;"
     $before = Count-CheckIns
@@ -196,8 +221,8 @@ INSERT dbo.THE_HOI_VIEN(MaHV,MaQR,NgayKichHoat,TrangThai) VALUES
         @{Label='Rollback owns all inserts'; Member=7; Branch=1; Online=$false; Lines='(@hd,2,NULL,1,1000000)'; Old='NULL'; Count=1; Commit=$false},
         @{Label='Spa ticket produces no registration'; Member=7; Branch=1; Online=$false; Lines='(@hd,3,NULL,1,100000)'; Old='NULL'; Count=0; Commit=$true},
         @{Label='Retail receipt produces no registration'; Member=7; Branch=1; Online=$false; Lines='(@hd,NULL,1,1,100000)'; Old='NULL'; Count=0; Commit=$true},
-        @{Label='Renew current package online'; Member=1; Branch=1; Online=$true; Lines='(@hd,1,NULL,1,600000)'; Old='(SELECT MaDK FROM dbo.DANG_KY_GOI WHERE MaHD=1)'; Count=1; Commit=$true},
-        @{Label='Second renewal appends after the first'; Member=1; Branch=1; Online=$true; Lines='(@hd,1,NULL,1,600000)'; Old='(SELECT MaDK FROM dbo.DANG_KY_GOI WHERE MaHD=1)'; Count=1; Commit=$true},
+        @{Label='Renew current package online'; Member=1; Branch=1; Online=$true; Lines='(@hd,1,NULL,1,600000)'; Old='(SELECT MaDK FROM dbo.DANG_KY_GOI WHERE MaHD=1)'; Count=1; Commit=$true; Renewal=$true},
+        @{Label='Second renewal creates a registration'; Member=1; Branch=1; Online=$true; Lines='(@hd,1,NULL,1,600000)'; Old='(SELECT MaDK FROM dbo.DANG_KY_GOI WHERE MaHD=1)'; Count=1; Commit=$true; Renewal=$true},
         @{Label='Renew expired package from Vietnam payment day'; Member=4; Branch=1; Online=$true; Lines='(@hd,1,NULL,1,600000)'; Old='(SELECT MaDK FROM dbo.DANG_KY_GOI WHERE MaHD=4)'; Count=1; Commit=$true},
         @{Label='Renew PT with a different quota'; Member=6; Branch=1; Online=$true; Lines='(@hd,4,NULL,1,1000000)'; Old='(SELECT MaDK FROM dbo.DANG_KY_GOI WHERE MaHD=6)'; Count=1; Commit=$true},
         @{Label='Locked card denies online renewal'; Member=2; Branch=1; Online=$true; Lines='(@hd,1,NULL,1,600000)'; Old='(SELECT MaDK FROM dbo.DANG_KY_GOI WHERE MaHD=2)'; Error=52607},
@@ -210,6 +235,7 @@ INSERT dbo.THE_HOI_VIEN(MaHV,MaQR,NgayKichHoat,TrangThai) VALUES
     )
     # The changed PT SKU may be edited while unused. Its 24-session quota is snapped below.
     Invoke-Sql 'UPDATE dbo.GOI_DICH_VU SET SoBuoiPT=24 WHERE MaGoi=4;'
+    $renewalInvoices = [System.Collections.Generic.List[int]]::new()
     foreach ($case in $paymentCases) {
         $staff, $channel, $method = if ($case.Online) { 'NULL', 'Online', 'The' } else { $case.Branch, 'TaiQuay', 'TienMat' }
         $sql = @"
@@ -243,7 +269,21 @@ END TRY BEGIN CATCH IF XACT_STATE()<>0 ROLLBACK; THROW; END CATCH;
 "@
         $row = Invoke-Sql $sql -Rows
         Check ($row.SoDangKyTao -eq $case.Count -and [bool]$row.InvoiceExists -eq $case.Commit) $case.Label
+        if ($case.Renewal) { $renewalInvoices.Add($row.MaHD) }
     }
+
+    $renewals = @(Invoke-Sql @"
+SELECT MaHD, NgayBatDau, NgayHetHan
+FROM dbo.DANG_KY_GOI
+WHERE MaHV=1 AND MaGoi=1 AND MaHD IN (1, $($renewalInvoices[0]), $($renewalInvoices[1]))
+ORDER BY MaHD;
+"@ -Rows)
+    Check ($renewals.Count -eq 3 -and $renewals[0].MaHD -eq 1 -and
+        $renewals[1].MaHD -eq $renewalInvoices[0] -and $renewals[2].MaHD -eq $renewalInvoices[1] -and
+        $renewals[1].NgayBatDau -eq $renewals[0].NgayHetHan.AddDays(1) -and
+        $renewals[2].NgayBatDau -eq $renewals[1].NgayHetHan.AddDays(1) -and
+        $renewals[1].NgayHetHan -eq $renewals[1].NgayBatDau.AddMonths(1) -and
+        $renewals[2].NgayHetHan -eq $renewals[2].NgayBatDau.AddMonths(1)) 'Each renewal starts one day after the preceding package ends'
 
     $facts = Invoke-Sql @'
 DECLARE @today DATE = CONVERT(DATE,DATEADD(HOUR,7,SYSUTCDATETIME()));
@@ -255,14 +295,10 @@ SELECT
         AND NgayHetHan=DATEADD(MONTH,1,@today)) AS Tron,
     (SELECT COUNT(*) FROM dbo.DANG_KY_GOI WHERE MaHV=6 AND MaGoi=4 AND MaCN=2
         AND NgayHetHan IS NULL AND SoBuoiTong=24 AND SoBuoiConLai=24) AS PTrenewed,
-    (SELECT COUNT(*) FROM dbo.DANG_KY_GOI WHERE MaHV=4 AND MaGoi=1 AND MaHD<>4 AND NgayBatDau=@today) AS ExpiredRenewed,
-    (SELECT COUNT(*) FROM dbo.DANG_KY_GOI d
-        WHERE d.MaHV=1 AND d.MaHD<>1 AND EXISTS (
-            SELECT 1 FROM dbo.DANG_KY_GOI old WHERE old.MaHV=1 AND d.NgayBatDau=DATEADD(DAY,1,old.NgayHetHan)
-        ) AND d.NgayHetHan=DATEADD(MONTH,1,d.NgayBatDau)) AS LinkedRenewals;
+    (SELECT COUNT(*) FROM dbo.DANG_KY_GOI WHERE MaHV=4 AND MaGoi=1 AND MaHD<>4 AND NgayBatDau=@today) AS ExpiredRenewed;
 '@ -Rows
     Check ($facts.PT -eq 2 -and $facts.Tron -eq 1 -and $facts.PTrenewed -eq 1 -and
-        $facts.ExpiredRenewed -eq 1 -and $facts.LinkedRenewals -eq 2) 'Registration fields, Vietnam dates, and renewal chain are correct'
+        $facts.ExpiredRenewed -eq 1) 'Registration fields and Vietnam dates are correct'
     Expect-Error 'BEGIN TRY BEGIN TRANSACTION; EXEC dbo.sp_TaoDangKyGoi 1; COMMIT; END TRY BEGIN CATCH IF XACT_STATE()<>0 ROLLBACK; THROW; END CATCH;' 52605 'Repeated invoice cannot create more registrations'
     Expect-Error 'UPDATE dbo.GOI_DICH_VU SET SoBuoiPT=36 WHERE MaGoi=2;' 52620 'Reject PT quota change after sale'
     Expect-Error 'UPDATE dbo.GOI_DICH_VU SET ThoiHanThang=3 WHERE MaGoi=1;' 52620 'Reject monthly duration change after sale'
