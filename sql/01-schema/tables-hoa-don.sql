@@ -168,7 +168,10 @@ CREATE TABLE LICH_SU_TICH_DIEM (
     CONSTRAINT PK_LICH_SU_TICH_DIEM PRIMARY KEY (MaLSTD),
     CONSTRAINT CK_LICH_SU_TICH_DIEM_LoaiBienDong
         CHECK (LoaiBienDong IN (N'CongDiem', N'TruDiem')),
-    CONSTRAINT CK_LICH_SU_TICH_DIEM_SoDiem CHECK (SoDiem > 0),
+    -- RB-ATT-15: dong cong diem duoc phep 0 diem; dong tru diem phai duong.
+    CONSTRAINT CK_LICH_SU_TICH_DIEM_SoDiem
+        CHECK ((LoaiBienDong = N'CongDiem' AND SoDiem >= 0)
+            OR (LoaiBienDong = N'TruDiem'  AND SoDiem > 0)),
     CONSTRAINT CK_LICH_SU_TICH_DIEM_Nguon
         CHECK ((LoaiBienDong = N'CongDiem' AND MaHD IS NOT NULL AND MaDoi IS NULL)
             OR (LoaiBienDong = N'TruDiem'  AND MaDoi IS NOT NULL AND MaHD IS NULL))
