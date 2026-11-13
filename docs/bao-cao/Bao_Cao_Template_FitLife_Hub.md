@@ -232,7 +232,7 @@ Trong phần này, những yêu cầu của hệ thống FitLife Hub được tr
 
 Hệ thống **FitLife Hub** là nền tảng quản trị vận hành và chăm sóc khách hàng toàn diện cho chuỗi tổ hợp thể thao và phong cách sống cao cấp, bao gồm 12 chi nhánh hoạt động tại các đô thị lớn như Thành phố Hồ Chí Minh, Hà Nội,... Hệ thống được thiết kế theo hướng linh hoạt, chuẩn hóa và sẵn sàng mở rộng mạng lưới cơ sở trên toàn quốc trong tương lai. Hiện tại, FitLife Hub vận hành phục vụ quy mô khoảng 36.000 hội viên hoạt động thường xuyên (trung bình khoảng 3.000 hội viên trên mỗi chi nhánh), đáp ứng tần suất tập luyện trung bình 3,5 buổi/tuần/hội viên với lưu lượng khoảng 18.000 lượt vào mỗi ngày trên toàn hệ thống.
 
-Hệ thống tích hợp đa dạng các dịch vụ thể chất và chăm sóc sức khỏe chuyên sâu, bao gồm các dịch vụ tập luyện cơ bản (Gym, Yoga, GroupX và Sauna) được cung cấp trọn gói theo các kỳ hạn 1, 3, 6, 12 tháng với phạm vi tập luyện toàn chuỗi; dịch vụ Huấn luyện viên cá nhân (Personal Trainer - PT 1-1) theo các gói số buổi (12, 24, 36 buổi); dịch vụ trị liệu phục hồi cơ (Spa/Sauna có kỹ thuật viên) theo hình thức Vé Spa lẻ thanh toán trước; cùng quầy bán lẻ thực phẩm bổ sung dinh dưỡng (Whey Protein, BCAA, bánh năng lượng) và phụ kiện tập luyện tại từng cơ sở. Khách hàng khi đăng ký được cấp một mã định danh duy nhất dùng chung cho cả thẻ vật lý và mã QR động để thực hiện check-in cổng tự động một chiều, chủ động đặt/hủy lịch hẹn PT và Spa, theo dõi biểu đồ tiến độ sinh trắc học InBody, đồng thời tham gia chương trình khách hàng thân thiết (Loyalty) với cơ chế tích điểm (mỗi 1.000 VNĐ thanh toán thành công được tích lũy 1 điểm Loyalty) và tự động xét 3 hạng thẻ **Silver, Gold, Platinum** hằng đêm theo tổng chi tiêu 12 tháng dương lịch gần nhất (gồm tháng hiện tại).
+Hệ thống tích hợp đa dạng các dịch vụ thể chất và chăm sóc sức khỏe chuyên sâu, bao gồm các dịch vụ tập luyện cơ bản (Gym, Yoga, GroupX và quyền sử dụng khu xông hơi tự phục vụ tại chi nhánh có tiện ích này) được cung cấp trọn gói theo các kỳ hạn 1, 3, 6, 12 tháng với phạm vi tập luyện toàn chuỗi; dịch vụ Huấn luyện viên cá nhân (Personal Trainer - PT 1-1) theo các gói số buổi (12, 24, 36 buổi); dịch vụ massage do kỹ thuật viên Spa thực hiện theo hình thức Vé Spa lẻ dùng chung, thanh toán trước; cùng quầy bán lẻ thực phẩm bổ sung dinh dưỡng (Whey Protein, BCAA, bánh năng lượng) và phụ kiện tập luyện tại từng cơ sở. Khách hàng khi đăng ký được cấp một mã định danh duy nhất dùng chung cho cả thẻ vật lý và mã QR động để thực hiện check-in cổng tự động một chiều, chủ động đặt/hủy lịch hẹn PT và Spa, theo dõi biểu đồ tiến độ sinh trắc học InBody, đồng thời tham gia chương trình khách hàng thân thiết (Loyalty) với cơ chế tích điểm (mỗi 1.000 VNĐ thanh toán thành công được tích lũy 1 điểm Loyalty) và tự động xét 3 hạng thẻ **Silver, Gold, Platinum** hằng đêm theo tổng chi tiêu 12 tháng dương lịch gần nhất (gồm tháng hiện tại).
 
 Về mặt quản lý và điều hành, hệ thống hỗ trợ Ban Giám đốc và Quản lý cơ sở theo dõi, giám sát và thống kê doanh thu của từng chi nhánh hoặc toàn bộ chuỗi theo ngày, tháng, năm cũng như theo từng nhóm dịch vụ và mặt hàng bán lẻ. Bên cạnh đó, FitLife Hub cung cấp chức năng quản lý cơ cấu tổ chức và nhân sự toàn hệ thống bao gồm Ban Giám đốc, Quản lý chi nhánh, Huấn luyện viên PT, Kỹ thuật viên Spa (định mức 48 Kỹ Thuật Viên, 4 người/chi nhánh), Lễ tân/Thu ngân và Nhân viên bán hàng. Hệ thống quản lý khung ca và lịch hẹn PT/Spa, lưu vết lịch sử điều chuyển công tác giữa các chi nhánh theo mốc thời gian nhằm bảo đảm tính toán lương cơ bản và hạch toán chính xác tiền hoa hồng giảng dạy PT theo đúng địa điểm diễn ra buổi tập thực tế. Hệ thống cũng hỗ trợ theo dõi tỷ lệ lấp đầy phòng tập theo thời gian thực (Occupancy Rate) dựa trên sức chứa tối đa 600 người/cơ sở và thời gian lưu lại trung bình 1,5 giờ của hội viên.
 
@@ -242,7 +242,7 @@ Nhằm tập trung giải quyết tối ưu bài toán cơ sở dữ liệu nân
 
 Toàn bộ mạng lưới FitLife Hub gồm 12 chi nhánh cơ sở hoạt động tại các vị trí đắc địa ở TP.HCM và Hà Nội. Mỗi chi nhánh được quản lý chặt chẽ với các thông tin định danh: mã chi nhánh, tên cơ sở, địa chỉ, số hotline, thời gian mở cửa (06:00) và đóng cửa (22:00). Mỗi cơ sở có diện tích sàn rộng lớn với sức chứa tối đa đồng thời là 600 người.
 
-Bên trong mỗi chi nhánh được phân chia thành các phòng chức năng chuyên biệt: Phòng Gym tập tạ, Phòng Cardio, Yoga Studio, Phòng Spa/Sauna trị liệu và khu vực tủ đồ Locker. Toàn bộ máy móc tập luyện và thiết bị cổng từ kiểm soát check-in đều được định danh bằng mã thiết bị duy nhất, gắn trực tiếp với chi nhánh quản lý; hệ thống chưa lưu liên kết thiết bị tới từng phòng cụ thể và có lịch bảo trì kỹ thuật định kỳ tối thiểu 3 tháng một lần để đảm bảo an toàn vận hành.
+Bên trong mỗi chi nhánh được phân chia thành các phòng chức năng chuyên biệt: Phòng Gym tập tạ, Phòng Cardio, Yoga Studio, khu Spa và khu xông hơi tự phục vụ tại chi nhánh có các tiện ích này và khu vực tủ đồ Locker. Toàn bộ máy móc tập luyện và thiết bị cổng từ kiểm soát check-in đều được định danh bằng mã thiết bị duy nhất, gắn trực tiếp với chi nhánh quản lý; hệ thống chưa lưu liên kết thiết bị tới từng phòng cụ thể và có lịch bảo trì kỹ thuật định kỳ tối thiểu 3 tháng một lần để đảm bảo an toàn vận hành.
 
 Việc phân ca trực cho toàn bộ nhân viên và quản lý thiết bị theo từng phòng cụ thể nằm ngoài phạm vi hiện tại; danh mục tiện ích của chi nhánh vẫn được lưu.
 
@@ -266,7 +266,7 @@ Hệ thống tích hợp chương trình khách hàng thân thiết Loyalty tự
 
 ### 1.6. Phân hệ Gói dịch vụ, Lịch tập PT 1-1 & Dịch vụ Spa
 
-Hệ thống cung cấp 3 nhóm dịch vụ chính: Gói Trọn gói (Gym, Yoga, GroupX, Sauna theo kỳ hạn 1, 3, 6, 12 tháng, phạm vi toàn hệ thống); Gói PT 1-1 (bán theo số buổi 12, 24, 36 buổi, phạm vi tại 1 chi nhánh); và Vé Spa lẻ (định mức 1 lượt sử dụng). Hội viên có gói Trọn gói được tập luyện không giới hạn và tham gia các lớp GroupX mà không cần đặt chỗ trước.
+Hệ thống cung cấp 3 nhóm dịch vụ chính: Gói Trọn gói (Gym, Yoga, GroupX và xông hơi tự phục vụ tại chi nhánh có tiện ích này, theo kỳ hạn 1, 3, 6, 12 tháng, phạm vi toàn hệ thống); Gói PT 1-1 (bán theo số buổi 12, 24, 36 buổi, phạm vi tại 1 chi nhánh); và Vé Spa lẻ dùng chung cho một lượt massage do kỹ thuật viên thực hiện. Hội viên có gói Trọn gói được tập luyện không giới hạn và tham gia các lớp GroupX mà không cần đặt chỗ trước.
 
 Quy trình đặt lịch tập PT 1-1 và lịch hẹn Spa được chia theo các khung ca chuẩn 60 phút cố định. Hệ thống cài đặt ràng buộc chống Overbooking tuyệt đối: một Huấn luyện viên hoặc một Kỹ thuật viên Spa tại một ca làm việc chỉ tiếp nhận tối đa đúng một khách hàng. Hội viên chỉ được đặt lịch khi còn số buổi khả dụng (hoặc đã mua vé Spa lẻ trước qua hóa đơn). Hội viên chỉ được hủy lịch trước giờ bắt đầu ca tối thiểu 2 giờ. Việc đặt hoặc hủy lịch PT không làm thay đổi số buổi; số buổi chỉ giảm khi PT xác nhận hoàn thành ca dạy. Với Spa, lịch hủy hợp lệ sẽ giải phóng vé để hội viên đặt lại.
 
@@ -291,6 +291,10 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ---
 
 ## 2. Thiết kế mức Quan niệm
+
+**Cập nhật phạm vi ngày 13/11/2026 theo quyết định của Huy.** Chuyên môn chỉ áp dụng cho KTV Spa. Hội viên chọn loại dịch vụ khi đặt lịch; KTV phải thực hiện được dịch vụ đó, đang làm việc, công tác đúng chi nhánh và còn trống ca. Bỏ quản lý chuyên môn/chứng chỉ HLV và bảng `HLV_CHUYEN_MON` khỏi thiết kế mục tiêu; không tạo bảng chứng chỉ thay thế. Lượt này cập nhật nội dung báo cáo và đặc tả. Các mục 2.2–2.4, 3.1 và sơ đồ ER/RDM còn giữ phiên bản cũ theo phạm vi yêu cầu, cần đồng bộ ở lượt riêng. Nhật ký AI phía sau ghi lại lịch sử thiết kế.
+
+**Quy ước biên soạn trong lượt cập nhật.** Giữ tên `CHUYEN_MON`, `KTV_CHUYEN_MON`; mỗi mục chuyên môn Spa biểu diễn một loại dịch vụ có thể chọn. Dùng `LICH_HEN_SPA.MaChuyenMon` để ghi nhận lựa chọn trong từ điển dữ liệu mục tiêu. Đề xuất đổi tên thành `DICH_VU_SPA`/`KTV_DICH_VU_SPA` chưa được chốt. Vé Spa lẻ dùng chung cho một lượt. Hội viên chọn loại dịch vụ khi đặt lịch và có thể chọn lại khi dùng vé để đặt lại sau khi hủy hợp lệ. SQL và CSDL triển khai chưa được cập nhật theo nội dung mới.
 
 ### 2.1. Quy tắc nghiệp vụ (Business Rules)
 
@@ -321,9 +325,9 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ##### 2.1.1.3. Quy tắc Gói dịch vụ và Đăng ký tập (BR-PKG)
 
 - **BR-PKG01:** Hệ thống cung cấp 3 nhóm gói dịch vụ chính:  
-  - (1) **Gói Trọn gói:** Thời hạn cố định 1, 3, 6 hoặc 12 tháng; phạm vi áp dụng toàn hệ thống (12 chi nhánh); bao gồm quyền tập Gym, Yoga, GroupX (không cần đặt lịch trước) và Sauna không giới hạn số lần; gói không bao gồm buổi tập kèm PT 1-1 và không bao gồm dịch vụ Spa có KTV.  
+  - (1) **Gói Trọn gói:** Thời hạn cố định 1, 3, 6 hoặc 12 tháng; phạm vi áp dụng toàn hệ thống (12 chi nhánh); bao gồm quyền tập Gym, Yoga, GroupX (không cần đặt lịch trước) và xông hơi tự phục vụ không giới hạn số lần tại chi nhánh có tiện ích này, không cần vé Spa hay lịch hẹn với KTV; gói không bao gồm buổi tập kèm PT 1-1 và không bao gồm dịch vụ Spa có KTV.
   - (2) **Gói PT 1-1:** Định mức theo số buổi (12, 24 hoặc 36 buổi); phạm vi áp dụng tại đúng 1 chi nhánh đăng ký; không giới hạn ngày hết hạn theo tháng.
-  - (3) **Vé Spa lẻ:** Định mức 1 lượt sử dụng; phạm vi tại 1 chi nhánh; bán nội bộ cho hội viên; mỗi lần bán tạo một hóa đơn riêng và không tạo bản ghi đăng ký gói.
+  - (3) **Vé Spa lẻ:** Một loại vé dùng chung cho một lượt massage; hội viên chọn dịch vụ khi đặt lịch; phạm vi tại 1 chi nhánh; bán nội bộ cho hội viên; mỗi lần bán tạo một hóa đơn riêng và không tạo bản ghi đăng ký gói.
 - **BR-PKG02:** Một hội viên có thể sở hữu nhiều đăng ký gói dịch vụ đồng thời tại cùng một thời điểm (ví dụ: vừa có gói Trọn gói 12 tháng, vừa có gói PT 1-1 36 buổi). Trạng thái của một đăng ký gói chỉ nhận một trong 3 giá trị hợp lệ: `đang hoạt động`, `hết hạn`, hoặc `hủy`.  
 - **BR-PKG03:** Mỗi lần gia hạn gói dịch vụ (tại quầy hoặc trực tuyến) đều tạo ra một bản ghi đăng ký mới trong bản ghi đăng ký gói, tuyệt đối không chỉnh sửa hay ghi đè lên bản ghi đăng ký cũ. Đối với gói Trọn gói:  
   - Nếu gói cũ còn hiệu lực tại thời điểm gia hạn: ngày bắt đầu của gói mới là ngày hết hạn của gói cũ + 1 ngày (nối tiếp liên tục).  
@@ -339,13 +343,13 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 
 ##### 2.1.1.4. Quy tắc Dịch vụ Spa & Kỹ thuật viên (BR-SPA)
 
-- **BR-SPA01:** Dịch vụ Spa tại FitLife Hub chỉ được cung cấp dưới hình thức Vé Spa lẻ (định mức 1 lượt sử dụng); hệ thống không áp dụng hình thức gói Spa dài hạn theo tháng. Mỗi lần bán vé Spa lẻ tạo đúng một hóa đơn thanh toán riêng biệt tại quầy, không gộp chung với gói tập hay hàng hóa khác và không tạo bản ghi trong bảng bản ghi đăng ký gói.  
+- **BR-SPA01:** FitLife Hub bán một loại Vé Spa lẻ dùng chung cho một lượt massage tại chi nhánh bán vé. Danh mục dịch vụ gồm massage thư giãn toàn thân, massage cơ sau tập và massage đá nóng. Hội viên chọn đúng một dịch vụ khi đặt lịch; hóa đơn ghi nhận vé đã mua, còn lịch hẹn ghi nhận dịch vụ được chọn. Xông hơi tự phục vụ là tiện ích chi nhánh theo quyền lợi gói tập. Mỗi lần bán vé Spa lẻ tạo đúng một hóa đơn thanh toán riêng biệt tại quầy, không gộp chung với gói tập hay hàng hóa khác và không tạo bản ghi trong bảng bản ghi đăng ký gói.
 - **BR-SPA02:** Kỹ thuật viên (KTV) Spa là một chức danh chuyên môn thuộc thực thể Nhân sự; kế thừa các thông tin định danh và lịch sử điều chuyển từ hồ sơ nhân sự. Mỗi chi nhánh có định mức 4 KTV Spa (toàn hệ thống 48 KTV). Trạng thái KTV chỉ nhận `DangLamViec` hoặc `DaNghiViec`, mặc định `DangLamViec`, thống nhất với HLV. Khi đặt hoặc đổi người phụ trách lịch Spa, KTV được chọn phải có trạng thái `DangLamViec` và đang công tác hợp lệ tại chi nhánh vào ngày hẹn. KTV `DaNghiViec` không được nhận lịch mới; hồ sơ và lịch sử dịch vụ vẫn được giữ lại.
 - **BR-SPA03:** Mỗi lịch hẹn Spa do đúng một KTV đảm nhận và diễn ra trong đúng một ca 60 phút (dùng chung danh mục khung giờ với lịch tập PT). Trong cùng một ngày và một ca làm việc, mỗi KTV Spa chỉ nhận tối đa một lịch hẹn chưa hủy (trạng thái đã đặt hoặc đã hoàn thành). Hệ thống chặn tuyệt đối việc xếp lịch trùng ca cho KTV.
 - **BR-SPA04:** Hệ thống áp dụng quy trình thanh toán trước: Hội viên bắt buộc phải mua vé Spa lẻ tại quầy để có mã hóa đơn hợp lệ, sau đó mới dùng mã hóa đơn này để đặt lịch hẹn Spa. Mỗi lịch hẹn Spa gắn với đúng một hóa đơn vé Spa lẻ, thuộc đúng hội viên và diễn ra tại đúng chi nhánh lập hóa đơn đó. Tại một thời điểm, mỗi hóa đơn vé Spa lẻ chỉ được sử dụng cho tối đa một lịch hẹn chưa hủy; lịch đã hoàn thành vẫn được tính là chưa hủy nên vé không được dùng lại sau khi đã sử dụng.
-- **BR-SPA05:** Hội viên chỉ được phép hủy lịch hẹn Spa trước giờ bắt đầu của ca hẹn tối thiểu 2 giờ. Khi hủy hợp lệ, hệ thống ghi nhận, chuyển trạng thái sang đã hủy và giải phóng hóa đơn vé Spa lẻ liên kết để hội viên có thể đặt lại vào ca khác. Thời hạn hủy phụ thuộc giờ bắt đầu trong ca đó.
+- **BR-SPA05:** Hội viên chỉ được phép hủy lịch hẹn Spa trước giờ bắt đầu của ca hẹn tối thiểu 2 giờ. Khi hủy hợp lệ, hệ thống ghi nhận, chuyển trạng thái sang đã hủy và giải phóng hóa đơn vé Spa lẻ liên kết để hội viên có thể dùng lại vé tại cùng chi nhánh và chọn lại dịch vụ, KTV và ca còn trống. Thời hạn hủy phụ thuộc giờ bắt đầu trong ca đó.
 - **BR-SPA06:** Dịch vụ Spa chỉ bán và phục vụ nội bộ cho hội viên đã có tài khoản/hồ sơ trong hệ thống. Một hội viên có thể đặt 0 hoặc nhiều lịch hẹn Spa theo thời gian; mỗi lịch hẹn Spa thuộc về đúng một hội viên xác định.  
-- **BR-SPA07:** Mỗi Kỹ thuật viên Spa có thể đảm nhận một hoặc nhiều chuyên môn dịch vụ Spa như Massage Thụy Điển, Massage đá nóng, Xông hơi thảo dược hoặc Trị liệu cơ khớp. Khi hội viên đặt lịch hẹn Spa trên ứng dụng, hệ thống cho phép xem danh sách chuyên môn của từng Kỹ thuật viên để hội viên lựa chọn người phục vụ phù hợp.
+- **BR-SPA07:** Chuyên môn chỉ áp dụng cho kỹ thuật viên Spa và xác định các loại dịch vụ KTV có thể thực hiện. Mỗi lịch hẹn ghi nhận đúng một loại dịch vụ do hội viên chọn. Khi đặt mới, đổi dịch vụ hoặc đổi KTV, hệ thống phải kiểm tra KTV có chuyên môn tương ứng, đang làm việc, công tác đúng chi nhánh vào ngày hẹn và còn trống ca. Quản lý chi nhánh cập nhật phân công chuyên môn của KTV thuộc phạm vi quản lý; trước khi thu hồi hoặc sửa phân công phải xử lý các lịch sắp tới còn Đã đặt bị ảnh hưởng. Hồ sơ và lịch sử dịch vụ đã phát sinh được giữ lại.
 
 ---
 
@@ -359,7 +363,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-PT04:** Trạng thái HLV chỉ nhận `DangLamViec` hoặc `DaNghiViec`, mặc định `DangLamViec`, thống nhất với KTV. Khi đặt hoặc đổi người phụ trách lịch PT, HLV được chọn phải có trạng thái `DangLamViec` và đang công tác hợp lệ tại chi nhánh được chọn vào ngày tập; ca dạy, chi nhánh và ngày tập phải hợp lệ trước khi ghi lịch hẹn. HLV `DaNghiViec` không được nhận lịch mới; hồ sơ, lịch sử buổi tập và hoa hồng đã phát sinh vẫn được giữ lại.
 - **BR-PT05:** Hội viên chỉ được hủy lịch trước giờ bắt đầu ca tối thiểu 2 giờ. Yêu cầu hủy trễ bị từ chối hoặc chuyển sang quy trình xử lý thủ công.
 - **BR-PT06:** Đặt hoặc hủy lịch không làm thay đổi số buổi PT còn lại. Số buổi chỉ giảm khi buổi tập được xác nhận hoàn thành và không được âm.
-- **BR-PT07:** HLV có thể phụ trách nhiều chuyên môn. Mỗi dòng chuyên môn bắt buộc có chứng chỉ không rỗng và ngày cấp hợp lệ, không sau ngày nhập hồ sơ theo UTC+7. Có thể tạo hồ sơ HLV trước nhưng chỉ thêm chuyên môn khi đủ chứng chỉ/ngày cấp. Hội viên được tra cứu hồ sơ và lọc HLV theo chuyên môn.
+- **BR-PT07:** Phạm vi hồ sơ HLV gồm thông tin nhân sự, hạng HLV, trạng thái làm việc và chi nhánh công tác. Theo quyết định ngày 13/11/2026, bỏ quản lý chuyên môn/chứng chỉ HLV và chức năng lọc HLV theo chuyên môn/chứng chỉ. Hội viên tra cứu hồ sơ HLV và chọn lịch theo chi nhánh, ngày và ca còn trống.
 
 ##### 2.1.2.2. Quy tắc Hoàn thành buổi tập và Giáo án (BR-SES)
 
@@ -431,7 +435,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 ##### 2.1.4.1. Quy tắc Chi nhánh và Thiết bị phòng tập (BR-ORG)
 
 - **BR-ORG01:** Mỗi chi nhánh được định danh bằng mã MaCN duy nhất, lưu trữ đầy đủ địa chỉ, số điện thoại, khung giờ vận hành và sức chứa tối đa thiết kế khoảng 600 người/chi nhánh làm căn cứ tính tỷ lệ lấp đầy.
-- **BR-ORG02:** Một chi nhánh thiết lập và sở hữu nhiều dịch vụ/tiện ích đi kèm (như Khu Gym, Phòng Yoga, Phòng GroupX, Khu Spa, Cửa hàng F&B). Mỗi tiện ích đi kèm thuộc về đúng một chi nhánh sở hữu.
+- **BR-ORG02:** Một chi nhánh thiết lập và sở hữu nhiều dịch vụ/tiện ích đi kèm (như Khu Gym, Phòng Yoga, Phòng GroupX, Khu Spa, khu xông hơi tự phục vụ, Cửa hàng F&B). Mỗi tiện ích đi kèm thuộc về đúng một chi nhánh sở hữu.
 - **BR-ORG03:** Một chi nhánh sở hữu và quản lý nhiều thiết bị. Mỗi thiết bị thuộc về đúng một chi nhánh cố định và không áp dụng nghiệp vụ điều chuyển thiết bị giữa các chi nhánh. Quản lý chi nhánh chỉ được tra cứu danh mục thiết bị thuộc chi nhánh phụ trách.
 - **BR-ORG04:** Thiết bị được phân thành loại thông thường (máy chạy bộ, tạ) và thiết bị cổng. Mỗi thiết bị phải luôn được theo dõi và cập nhật trạng thái hoạt động chính xác. Thiết bị cổng kết nối trực tiếp với lượt quét mã QR check-in vào phòng tập.
 
@@ -600,11 +604,11 @@ Quy ước chung cho HLV và KTV: trước khi chuyển sang `DaNghiViec`, phả
 | Mã | Tên chức năng / Nghiệp vụ | Bảng dữ liệu tác động | Loại thao tác | Tần suất ước tính (Toàn chuỗi) | Mô tả phân tích nghiệp vụ |
 | :---: | :--- | :--- | :---: | :--- | :--- |
 | **KB01** | Check-in bằng mã QR tại cổng kiểm soát | `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (W), `THIET_BI` (R) | Ghi nhanh / OLTP | **18.000 lượt/ngày** (~1.500/ngày/CN). Cao điểm 17h-20h: 3-5,4 lượt/giây | Quét QR tại cổng, kiểm tra hiệu lực gói tập và ghi nhận giờ vào; yêu cầu xác thực cực nhanh (< 50ms). |
-| **KB02** | Đặt/hủy lịch tập 1-1 với PT & Chống Overbooking | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R), `CHUYEN_MON` (R), `HUAN_LUYEN_VIEN` (R), `HLV_CHUYEN_MON` (R), `CA_DAY` (R), `LICH_HEN_PT` (R/W), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Ghi đồng thời / Concurrency | **~1.540 lượt đặt/ngày**, tập trung cao điểm buổi tối | Hội viên tra cứu hồ sơ HLV, lọc theo chuyên môn và chứng chỉ; kiểm tra gói, ca và công tác tại chi nhánh, khóa để ngăn đặt trùng. Hủy trước giờ ca tối thiểu 2 giờ; đặt/hủy không trừ số buổi PT. |
+| **KB02** | Đặt/hủy lịch tập 1-1 với PT & Chống Overbooking | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R), `HUAN_LUYEN_VIEN` (R), `CA_DAY` (R), `LICH_HEN_PT` (R/W), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Ghi đồng thời / Concurrency | **~1.540 lượt đặt/ngày**, tập trung cao điểm buổi tối | Hội viên tra cứu hồ sơ HLV, chọn theo chi nhánh và ca còn trống; kiểm tra gói, ca và công tác tại chi nhánh, khóa để ngăn đặt trùng. Hủy trước giờ ca tối thiểu 2 giờ; đặt/hủy không trừ số buổi PT. |
 | **KB07** | Tra cứu lịch sử tập, đánh giá PT và kiểm tra số buổi | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (R), `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `CHI_SO_THE_HINH` (R), `DANH_GIA_PT` (R/W), `NHAN_SU` (R) | Đọc nhiều / Read Heavy | **~7.200 - 14.400 lượt tra cứu/ngày**; ~620 lượt đánh giá/ngày | Hội viên xem lịch sử các buổi đã tập, số buổi PT còn lại trong gói và chấm điểm 1-5 sao kèm nhận xét cho HLV. |
 | **CN20** | Hội viên thiết lập và theo dõi mục tiêu tập luyện | `HOI_VIEN` (R), `CHI_SO_THE_HINH` (R), `MUC_TIEU_TAP_LUYEN` (R/W) | Đọc/Ghi / OLTP | Tra cứu thuộc khoảng **~7.200 - 14.400 lượt mở ứng dụng/ngày**; số lượt tạo/cập nhật chưa có giả định riêng | Hội viên tạo, cập nhật hoặc hủy mục tiêu của mình, xem trạng thái và đối chiếu với lần đo InBody gần nhất để theo dõi tiến độ. |
 | **CN03** | Hội viên gia hạn gói trực tuyến | `HOI_VIEN` (R), `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `TAI_KHOAN_LOYALTY` (R/W), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `LICH_SU_TICH_DIEM` (W), `CHI_TIEU_THANG_HOI_VIEN` (R/W), `CHI_NHANH` (R) | Giao dịch / Transaction | **~40 giao dịch/ngày** | Hội viên mua tiếp gói tập qua ứng dụng di động, thanh toán trực tuyến và tự động cộng điểm tích lũy. |
-| **CN06** | Đặt và hủy lịch hẹn Spa | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `KY_THUAT_VIEN` (R), `KTV_CHUYEN_MON` (R), `LICH_HEN_SPA` (R/W), `CHUYEN_MON` (R), `CA_DAY` (R), `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Ghi / Update | **~180 - 240 lịch/ngày**; ~20-24 lượt hủy/ngày | Đặt giường và chọn KTV Spa theo ca trực, hiển thị chuyên môn trị liệu của từng KTV; kiểm tra hóa đơn vé Spa lẻ chưa sử dụng; ràng buộc 1 KTV chỉ nhận tối đa 1 khách/ca; cho phép hủy trước tối thiểu 2 giờ. |
+| **CN06** | Đặt và hủy lịch hẹn Spa | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `KY_THUAT_VIEN` (R), `KTV_CHUYEN_MON` (R), `LICH_HEN_SPA` (R/W), `CHUYEN_MON` (R), `CA_DAY` (R), `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Ghi / Update | **~180 - 240 lịch/ngày**; ~20-24 lượt hủy/ngày | Hội viên dùng hóa đơn vé Spa lẻ hợp lệ để chọn đúng một dịch vụ trong danh mục, ngày và ca tại chi nhánh bán vé; hệ thống kiểm tra KTV làm được dịch vụ, đang làm việc, đúng chi nhánh và còn trống ca; ràng buộc 1 KTV chỉ nhận tối đa 1 khách/ca; cho phép hủy trước tối thiểu 2 giờ. |
 | **CN12** | Hội viên tra cứu điểm Loyalty, hạng và chi tiêu | `HOI_VIEN` (R), `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R), `HOA_DON` (R), `LICH_SU_TICH_DIEM` (R), `LICH_SU_THAY_DOI_HANG` (R), `CHI_TIEU_THANG_HOI_VIEN` (R) | Đọc / Read | **7.200 - 14.400 lượt/ngày** (khoảng 20% hội viên mở app, 1-2 lượt/ngày) | Hiển thị hạng thẻ hiện tại (Silver/Gold/Platinum), tổng chi tiêu trong 12 tháng qua và số điểm có thể đổi. |
 | **CN13** | Hội viên đổi điểm lấy voucher ưu đãi | `HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (W), `LICH_SU_TICH_DIEM` (W) | Giao dịch / Transaction | **~40 lượt đổi/ngày** | Trừ điểm Loyalty tích lũy của hội viên và sinh mã Voucher giảm giá áp dụng cho lần thanh toán tiếp theo. |
 
@@ -620,7 +624,7 @@ Quy ước chung cho HLV và KTV: trước khi chuyển sang `DaNghiViec`, phả
 | :---: | :--- | :--- | :---: | :--- | :--- |
 | **KB03** | Thanh toán hóa đơn, cập nhật điểm Loyalty | `HOI_VIEN` (R), `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `DANH_MUC_SP` (R), `SAN_PHAM` (R), `TON_KHO` (R/W), `TAI_KHOAN_LOYALTY` (R/W), `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (R), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `LICH_SU_TICH_DIEM` (W), `CHI_TIEU_THANG_HOI_VIEN` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Giao dịch / Transaction | **960 - 1.240 hóa đơn/ngày** (giá trị tính toán 1.100). Cập nhật điểm: **~990 - 1.045 lần/ngày** | Lập hóa đơn tại quầy, trừ mã voucher, tự động tính điểm tích lũy và cộng dồn chi tiêu tháng |
 | **CN01** | Đăng ký hội viên mới và cấp thẻ, mã QR | `HOI_VIEN` (R/W), `THE_HOI_VIEN` (R/W), `DANG_KY_GOI` (R), `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Ghi / Insert | **~50 hội viên mới/ngày**; ~50 thẻ và mã QR cấp mỗi ngày | Tiếp nhận hồ sơ khách mới, kiểm tra không trùng CCCD, SĐT, Email, gắn chi nhánh đăng ký; đồng thời tạo tài khoản Loyalty hạng Silver với 0 điểm theo BR-LOY01. Cấp/kích hoạt thẻ, mã QR sau khi kiểm tra hội viên đã thanh toán gói đầu tiên. |
-| **CN02** | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `TAI_KHOAN_LOYALTY` (R/W), `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (R), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `LICH_SU_TICH_DIEM` (W), `CHI_TIEU_THANG_HOI_VIEN` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Giao dịch / Transaction | Đăng ký mới và gia hạn gói: **150 - 200 giao dịch/ngày**; mua gói PT: **30 - 50 giao dịch/ngày**; vé Spa lẻ: **180 - 240 giao dịch/ngày** | Xử lý thanh toán các gói tập trực tiếp tại quầy hoặc xuất vé lẻ dịch vụ Spa/xông hơi. |
+| **CN02** | Bán và gia hạn gói tại quầy (gồm vé Spa lẻ) | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R/W), `TAI_KHOAN_LOYALTY` (R/W), `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (R), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `LICH_SU_TICH_DIEM` (W), `CHI_TIEU_THANG_HOI_VIEN` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Giao dịch / Transaction | Đăng ký mới và gia hạn gói: **150 - 200 giao dịch/ngày**; mua gói PT: **30 - 50 giao dịch/ngày**; vé Spa lẻ: **180 - 240 giao dịch/ngày** | Thanh toán gói tập hoặc bán Vé Spa lẻ dùng chung tại quầy. Mỗi vé dùng cho một lượt và có hóa đơn riêng. Hội viên chọn loại massage khi đặt lịch qua CN06. |
 | **CN07** | Lễ tân tra cứu nhanh tình trạng gói tại quầy | `HOI_VIEN` (R), `THE_HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R) | Đọc tức thời / Index Seek | **~300 lượt/ngày** | Hỗ trợ tìm hội viên theo SĐT, CCCD hoặc mã thẻ khi khách quên mang điện thoại/thẻ để kiểm tra quyền vào cửa. |
 | **CN11** | Lập hóa đơn bán lẻ sản phẩm và tra cứu tồn kho | `HOI_VIEN` (R), `DANH_MUC_SP` (R), `SAN_PHAM` (R), `TON_KHO` (R/W), `TAI_KHOAN_LOYALTY` (R/W), `UU_DAI_VOUCHER` (R), `DOI_VOUCHER` (R), `HOA_DON` (W), `CHI_TIET_HOA_DON` (W), `LICH_SU_TICH_DIEM` (W), `CHI_TIEU_THANG_HOI_VIEN` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Giao dịch / Transaction | Bán lẻ: **600 - 750 hóa đơn/ngày**; tra cứu tồn kho: **~1.000 lượt/ngày** | Tra cứu tồn kho và bán các sản phẩm bán lẻ tại quầy bán lẻ; tự động trừ số lượng tồn kho của chi nhánh. |
 
@@ -639,7 +643,7 @@ Quy ước chung cho HLV và KTV: trước khi chuyển sang `DaNghiViec`, phả
 | **CN17** | Nhập kho và điều chỉnh tồn kho chi nhánh | *(Chức năng nghiệp vụ bổ trợ cho Quản lý kho hàng)* | `SAN_PHAM` (R), `TON_KHO` (R/W), `PHIEU_KHO` (W), `CHI_TIET_PHIEU_KHO` (W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | **12 phiếu/ngày** (1 phiếu/ngày/chi nhánh) | Tiếp nhận lô hàng mới từ nhà cung cấp hoặc điều chỉnh số lượng sau các đợt kiểm kê định kỳ tại chi nhánh. |
 | **CN08** | Quản lý xem hiệu suất làm việc của PT | **Yêu cầu 6:** Hiệu suất làm việc của HLV (Số buổi dạy, điểm đánh giá từ hội viên) | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `DANH_GIA_PT` (R), `CHI_NHANH` (R), `NHAN_SU` (R) | Nằm trong nhóm Ad-hoc (40 - 60 lượt/ngày toàn chuỗi) | Đánh giá tổng số buổi dạy hoàn thành và điểm số hài lòng trung bình (1-5 sao) của từng PT trong cơ sở. Hiển thị riêng điểm trung bình tháng và KPI 90 ngày theo NgayTap; không có đánh giá trả NULL. |
 | **CN05** | Thống kê hội viên sắp hết hạn hoặc lâu ngày chưa quay lại | **Yêu cầu 7:** Thống kê hội viên sắp hết hạn gói tập hoặc lâu ngày chưa quay lại | `HOI_VIEN` (R), `GOI_DICH_VU` (R), `DANG_KY_GOI` (R), `LICH_SU_CHECKIN` (R), `CHI_NHANH` (R) | Chạy trong Báo cáo chuỗi (1 lần/ngày lúc 01:00) + Ad-hoc (nằm trong 40 - 60 lượt/ngày) | Thống kê danh sách hội viên không đi tập từ 30 ngày trở lên và hội viên còn gói hiệu lực tại chi nhánh để phục vụ chăm sóc khách hàng. |
-| **CN18** | Danh sách nhân sự chi nhánh và lịch sử điều chuyển | *(Chức năng mở rộng Quản lý nhân sự Chi nhánh)* | `KY_THUAT_VIEN` (R), `KTV_CHUYEN_MON` (R/W), `CHUYEN_MON` (R), `HUAN_LUYEN_VIEN` (R), `HLV_CHUYEN_MON` (R/W), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Khi có biến động nhân sự | Quản lý danh sách HLV, kỹ thuật viên, lễ tân đang biên chế tại chi nhánh, lịch sử điều chuyển công tác; theo dõi và cập nhật chuyên môn, chứng chỉ hành nghề của đội ngũ HLV và Kĩ Thuật Viên. |
+| **CN18** | Danh sách nhân sự chi nhánh và lịch sử điều chuyển | *(Chức năng mở rộng Quản lý nhân sự Chi nhánh)* | `KY_THUAT_VIEN` (R), `KTV_CHUYEN_MON` (R/W), `LICH_HEN_SPA` (R), `CHUYEN_MON` (R), `HUAN_LUYEN_VIEN` (R), `CHUC_VU` (R), `CHI_NHANH` (R), `NHAN_SU` (R), `LICH_SU_DIEU_CHUYEN` (R) | Khi có biến động nhân sự | Quản lý danh sách HLV, kỹ thuật viên, lễ tân đang biên chế tại chi nhánh, lịch sử điều chuyển công tác; tra cứu danh mục chuyên môn Spa, cập nhật các loại dịch vụ KTV có thể thực hiện; kiểm tra lịch sắp tới trước khi thu hồi hoặc sửa phân công. |
 | **CN19** | Danh sách thiết bị phòng tập và tình trạng bảo trì | *(Chức năng mở rộng Quản lý Cơ sở vật chất)* | `CHI_NHANH` (R), `THIET_BI` (R/W) | Định kỳ hàng tháng | Theo dõi danh mục máy tập và thiết bị cổng kiểm soát ra vào tại chi nhánh phụ trách; cập nhật trạng thái hư hỏng và lịch bảo dưỡng kỹ thuật. |
 
 
@@ -711,7 +715,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 ### 3.2. Phụ thuộc hàm & Đánh giá dạng chuẩn (Normalization)
 
 #### 3.2.1. Phân hệ 1: Hội viên, Gói tập, Check-in & Spa
-*Phụ trách 8 bảng: `HOI_VIEN`, `THE_HOI_VIEN`, `GOI_DICH_VU`, `DANG_KY_GOI`, `LICH_SU_CHECKIN`, `KY_THUAT_VIEN`, `KTV_CHUYEN_MON`, `LICH_HEN_SPA`.*
+*Phạm vi dữ liệu Spa gồm 9 bảng: `CHUYEN_MON`, `HOI_VIEN`, `THE_HOI_VIEN`, `GOI_DICH_VU`, `DANG_KY_GOI`, `LICH_SU_CHECKIN`, `KY_THUAT_VIEN`, `KTV_CHUYEN_MON`, `LICH_HEN_SPA`.*
 
 
 1. **Bảng `HOI_VIEN`:**
@@ -765,30 +769,26 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 8. **Bảng `LICH_HEN_SPA`:**
    - **Khóa chính và khóa ứng viên hiện xác định:** `MaLichSpa`.
    - **Tập phụ thuộc hàm:**
-     + $F_1: \text{MaLichSpa} \rightarrow \text{MaHV, MaKTV, MaCN, MaCa, MaHD, NgayHen, TrangThai, ThoiDiemHuy}$.
+     + $F_1: \text{MaLichSpa} \rightarrow \text{MaHV, MaKTV, MaCN, MaCa, MaHD, MaChuyenMon, NgayHen, TrangThai, ThoiDiemHuy}$.
      + $F_2: \text{MaHD} \rightarrow \text{MaHV, MaCN}$, do lịch phải thuộc đúng hội viên và chi nhánh lập hóa đơn vé theo BR-SPA04.
+   - **Loại dịch vụ do lịch hẹn xác định:** Vé dùng chung nên MaHD không xác định MaChuyenMon. Sau khi hủy hợp lệ, hội viên có thể dùng cùng vé đặt lịch mới với dịch vụ khác.
    - **Đánh giá dạng chuẩn:** Theo tập khóa hiện xác định, quan hệ đạt 1NF và 2NF nhưng không đạt 3NF/BCNF: `MaHD` không phải siêu khóa, còn `MaHV`, `MaCN` là các thuộc tính không khóa. Sau khi hủy hợp lệ, hội viên có thể đặt lại bằng cùng hóa đơn nên `MaHD` có thể xuất hiện ở nhiều dòng lịch sử; chỉ duy nhất trong tập lịch chưa hủy.
    - **Quyết định giữ dữ liệu:** Giữ `MaHV`, `MaCN` để hỗ trợ tra cứu lịch trực tiếp, đồng thời kiểm tra khớp hóa đơn theo RB-REL-05; xem mục 3.3, dòng 7. Đây là lợi ích dự kiến cần kiểm chứng, không phải kết quả benchmark.
 
 ---
-
-#### 3.2.2. Phân hệ 2: Huấn luyện viên PT, Lịch tập & InBody
-*Phụ trách 9 bảng: `CHUYEN_MON`, `HUAN_LUYEN_VIEN`, `HLV_CHUYEN_MON`, `CA_DAY`, `LICH_HEN_PT`, `CHI_TIET_BUOI_TAP`, `CHI_SO_THE_HINH`, `DANH_GIA_PT`, `MUC_TIEU_TAP_LUYEN`.*
 
 9. **Bảng `CHUYEN_MON`:**
    - **Khóa chính / khóa ứng viên:** `MaChuyenMon`.
    - **Tập phụ thuộc hàm:** $F_1: \text{MaChuyenMon} \rightarrow \text{TenChuyenMon, LoaiChuyenMon}$.
    - **Đánh giá chuẩn:** *1NF:* thuộc tính nguyên tố, không lặp nhóm. *2NF:* khóa đơn nên không có phụ thuộc bộ phận. *3NF:* không có phụ thuộc bắc cầu được mô hình hóa. *BCNF:* vế trái duy nhất là khóa, nên đạt BCNF.
 
+#### 3.2.2. Phân hệ 2: Huấn luyện viên PT, Lịch tập & InBody
+*Phụ trách 7 bảng: `HUAN_LUYEN_VIEN`, `CA_DAY`, `LICH_HEN_PT`, `CHI_TIET_BUOI_TAP`, `CHI_SO_THE_HINH`, `DANH_GIA_PT`, `MUC_TIEU_TAP_LUYEN`.*
+
 10. **Bảng `HUAN_LUYEN_VIEN`:**
    - **Khóa chính / khóa ứng viên:** `MaHLV` (đồng thời là FK kế thừa từ `NHAN_SU`).
    - **Tập phụ thuộc hàm:** $F_1: \text{MaHLV} \rightarrow \text{HangHLV, TrangThai}$.
    - **Đánh giá chuẩn:** *1NF:* thuộc tính nguyên tố. *2NF:* khóa đơn nên không có phụ thuộc bộ phận. *3NF:* không có phụ thuộc bắc cầu giữa các thuộc tính của bảng. *BCNF:* mọi phụ thuộc hàm không tầm thường có vế trái là khóa, nên đạt BCNF.
-
-11. **Bảng `HLV_CHUYEN_MON`:**
-   - **Khóa chính / khóa ứng viên:** `(MaHLV, MaChuyenMon)`.
-   - **Tập phụ thuộc hàm:** $F_1: (\text{MaHLV, MaChuyenMon}) \rightarrow \text{ChungChi, NgayCap}$.
-   - **Đánh giá chuẩn:** *1NF:* các thuộc tính nguyên tố. *2NF:* `ChungChi`, `NgayCap` phụ thuộc đầy đủ vào cả hai thành phần của khóa, không phụ thuộc riêng `MaHLV` hoặc `MaChuyenMon`. *3NF:* không có phụ thuộc bắc cầu. *BCNF:* vế trái của phụ thuộc không tầm thường là khóa, nên đạt BCNF.
 
 12. **Bảng `CA_DAY`:**
    - **Khóa chính / khóa ứng viên:** `MaCa`.
@@ -995,7 +995,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 #### 3.2.5. Đánh giá tổng kết các dạng chuẩn toàn hệ thống
 - **Kiểm tra 1NF:** [Đối soát toàn bộ 39 quan hệ: thuộc tính đơn trị, không có thuộc tính đa trị hay lặp nhóm...]
 - **Kiểm tra 2NF:** [Đối soát toàn bộ 39 quan hệ theo đầy đủ khóa ứng viên và phụ thuộc hàm; kiểm tra phụ thuộc bộ phận trên các khóa ghép...]
-- **Kiểm tra 3NF:** [Tổng hợp kết quả từng phân hệ sau khi hoàn thành phân tích FD; phân biệt quan hệ đạt chuẩn và ngoại lệ phi chuẩn hóa. Phân hệ 1 đã xác định `DANG_KY_GOI`, `LICH_SU_CHECKIN`, `LICH_HEN_SPA` không đạt 3NF theo mục 3.2.1; không kết luận toàn bộ 39 bảng đạt 3NF.]
+- **Kiểm tra 3NF:** [Tổng hợp kết quả từng phân hệ sau khi hoàn thành phân tích FD; phân biệt quan hệ đạt chuẩn và ngoại lệ phi chuẩn hóa. Phân hệ 1 đã xác định `DANG_KY_GOI`, `LICH_SU_CHECKIN`, `LICH_HEN_SPA` không đạt 3NF theo mục 3.2.1; thiết kế mục tiêu còn 38 bảng nghiệp vụ sau khi bỏ HLV_CHUYEN_MON; kết luận dạng chuẩn cần theo từng bảng. ER/RDM sẽ được đồng bộ ở lượt riêng.]
 - **Kiểm tra BCNF:** [Liệt kê các quan hệ đạt BCNF theo tập FD đã xác định và các ngoại lệ có giải trình tại mục 3.3. Chưa kết luận các phân hệ còn để trống; không đồng nhất mọi trường hợp lưu dữ liệu suy diễn với vi phạm BCNF.]
 
 ---
@@ -1080,7 +1080,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | `RB-REL-01` | Điều kiện xác thực khi thêm lượt Check-in (Thẻ hoạt động và gói hợp lệ tại thời điểm quét) | `LICH_SU_CHECKIN`, `THE_HOI_VIEN`, `DANG_KY_GOI`, `GOI_DICH_VU`, `THIET_BI` | Liên quan hệ | Hội viên & Dịch vụ |
 | `RB-REL-02` | Điều kiện đặt lịch PT: đăng ký đang hoạt động, đúng hội viên/chi nhánh, đã đến ngày bắt đầu vào ngày tập và còn buổi chưa được giữ chỗ; không kiểm tra hạn tháng | `LICH_HEN_PT`, `DANG_KY_GOI`, `GOI_DICH_VU` | Liên quan hệ | PT & Lịch tập |
 | `RB-REL-03` | Khi nhận lịch PT, HLV phải đang làm việc và công tác đúng chi nhánh vào ngày tập | `LICH_HEN_PT`, `LICH_SU_DIEU_CHUYEN`, `HUAN_LUYEN_VIEN` | Liên quan hệ | PT & Lịch tập, Chi nhánh & Nhân sự |
-| `RB-REL-04` | Khi nhận lịch Spa, KTV phải đang làm việc và công tác đúng chi nhánh vào ngày hẹn | `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN`, `KY_THUAT_VIEN` | Liên quan hệ | Hội viên & Dịch vụ, Chi nhánh & Nhân sự |
+| `RB-REL-04` | Khi nhận lịch Spa, KTV phải có chuyên môn dịch vụ đã chọn, đang làm việc, đúng chi nhánh | `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN`, `KY_THUAT_VIEN`, `KTV_CHUYEN_MON`, `CHUYEN_MON` | Liên quan hệ | Hội viên & Dịch vụ, Chi nhánh & Nhân sự |
 | `RB-REL-05` | Hóa đơn vé Spa đúng hội viên, đúng chi nhánh và tối đa một lịch chưa hủy | `LICH_HEN_SPA`, `HOA_DON`, `CHI_TIET_HOA_DON`, `GOI_DICH_VU` | Liên quan hệ, kèm điều kiện duy nhất liên bộ | Hội viên & Dịch vụ, Hóa đơn & Bán lẻ |
 | `RB-REL-06` | Tổng lượng bán theo sản phẩm/chi nhánh không vượt tồn trước giao dịch; trừ đúng một lần và tồn sau không âm | `CHI_TIET_HOA_DON`, `HOA_DON`, `TON_KHO` | Liên quan hệ | Hóa đơn & Bán lẻ |
 | `RB-REL-07` | Đổi voucher đúng tài khoản hội viên/ưu đãi và đủ điểm trước giao dịch; tạo voucher/lịch sử/trừ điểm nguyên tử | `DOI_VOUCHER`, `TAI_KHOAN_LOYALTY`, `UU_DAI_VOUCHER` | Liên quan hệ | Hóa đơn & Bán lẻ |
@@ -1176,17 +1176,20 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 ---
 
-###### 4. Ràng buộc KTV Spa phải đang công tác tại chi nhánh vào ngày hẹn (`RB-REL-04`)
+###### 4. Ràng buộc KTV Spa phù hợp dịch vụ và công tác tại chi nhánh vào ngày hẹn (`RB-REL-04`)
 - **Loại ràng buộc:** Liên quan hệ (Inter-relational)
 - **Nội dung:** Kỹ thuật viên Spa chỉ được tiếp nhận lịch hẹn Spa tại chi nhánh mà mình đang công tác hợp lệ vào đúng ngày hẹn dịch vụ. Khi đặt mới hoặc đổi KTV, phải kiểm tra thêm `KY_THUAT_VIEN.TrangThai = N'DangLamViec'` trong cùng giao dịch. Đây là điều kiện tại thời điểm nhận lịch; không áp trạng thái hiện tại lên mọi dòng lịch sử trong biểu thức dưới đây.
-- **Bối cảnh:** `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN`, `KY_THUAT_VIEN`.
+- **Bối cảnh:** `LICH_HEN_SPA`, `LICH_SU_DIEU_CHUYEN`, `KY_THUAT_VIEN`, `KTV_CHUYEN_MON`, `CHUYEN_MON`.
+- **Điều kiện tiếp nhận/sửa lịch:** Với lịch mới hoặc khi đổi KTV, dịch vụ, ngày, ca hay chi nhánh, phải tồn tại cặp `(MaKTV, MaChuyenMon)` tương ứng trong `KTV_CHUYEN_MON`; KTV đang làm việc, công tác hợp lệ và còn trống ca. `MaChuyenMon` phải tham chiếu danh mục chuyên môn Spa. Kiểm tra và ghi lịch trong cùng giao dịch, phối hợp khóa với đường thay đổi phân công để tránh thu hồi chuyên môn đồng thời với nhận lịch. Khi thu hồi/sửa phân công phải xử lý các lịch sắp tới còn `DaDat` bị ảnh hưởng; lịch đã hoàn thành giữ nguyên dịch vụ thực tế đã ghi. Điều kiện phân công được kiểm tra tại thời điểm nhận lịch, không áp danh sách phân công hiện tại ngược lên mọi lịch sử.
 - **Biểu thức vị từ logic:**
   $$\forall sh \in \text{LICH\_HEN\_SPA} \Big( \exists dc \in \text{LICH\_SU\_DIEU\_CHUYEN} \big( dc.\text{MaNV} = sh.\text{MaKTV} \;\wedge\; dc.\text{MaCN} = sh.\text{MaCN} \;\wedge\; dc.\text{NgayBatDau} \le sh.\text{NgayHen} \;\wedge\; (dc.\text{NgayKetThuc} \text{ IS NULL} \;\vee\; dc.\text{NgayKetThuc} \ge sh.\text{NgayHen}) \big) \Big)$$
 - **Bảng tầm ảnh hưởng:**
 
 | Quan hệ | Thêm | Xóa | Sửa |
 | :--- | :---: | :---: | :--- |
-| `LICH_HEN_SPA` | $+$ | $-$ | $+$ (`MaKTV`, `MaCN`, `NgayHen`) |
+| `LICH_HEN_SPA` | $+$ | $-$ | $+$ (`MaKTV`, `MaChuyenMon`, `MaCN`, `NgayHen`, `MaCa`, `TrangThai`) |
+| `KTV_CHUYEN_MON` | $-$ | $+$ | $+$ (`MaKTV`, `MaChuyenMon`; kiểm tra lịch sắp tới) |
+| `CHUYEN_MON` | $-$ | $+$ | $+$ (`MaChuyenMon`; bảo vệ tham chiếu lịch sử) |
 | `LICH_SU_DIEU_CHUYEN` | $-$ | $+$ | $+$ (`MaNV`, `MaCN`, `NgayBatDau`, `NgayKetThuc`) |
 | `KY_THUAT_VIEN` | $-$ | $-$ | $+$ (`TrangThai`; kiểm tra lịch sắp tới khi chuyển sang nghỉ) |
 
@@ -1197,7 +1200,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 ###### 5. Ràng buộc liên kết hóa đơn vé Spa lẻ - Thanh toán trước và Chống dùng lại (`RB-REL-05`)
 - **Loại ràng buộc:** Liên quan hệ, kèm điều kiện duy nhất liên bộ. Giữ một mã RB với hai điều kiện con để không thay đổi số lượng mã trong danh mục.
-- **Nội dung:** Lịch Spa phải liên kết hóa đơn vé Spa lẻ thuộc đúng hội viên và đúng chi nhánh lập hóa đơn. Theo quy trình thanh toán ở KB03, `HOA_DON` chỉ được ghi sau khi thanh toán thành công; mô hình hiện tại không có cột trạng thái thanh toán. Khi đặt lịch, hóa đơn phải đã tồn tại trong trạng thái dữ liệu trước giao dịch đặt lịch. Mỗi hóa đơn chỉ có tối đa một lịch chưa hủy; lịch đã hoàn thành vẫn chiếm vé.
+- **Nội dung:** Lịch Spa phải liên kết hóa đơn vé Spa lẻ thuộc đúng hội viên và đúng chi nhánh lập hóa đơn. Theo quy trình thanh toán ở KB03, `HOA_DON` chỉ được ghi sau khi thanh toán thành công; mô hình hiện tại không có cột trạng thái thanh toán. Khi đặt lịch, hóa đơn phải đã tồn tại trong trạng thái dữ liệu trước giao dịch đặt lịch. Mỗi hóa đơn chỉ có tối đa một lịch chưa hủy; lịch đã hoàn thành vẫn chiếm vé. Hóa đơn ghi vé dùng chung, còn loại dịch vụ được ghi trên lịch hẹn.
 - **Bối cảnh:** `LICH_HEN_SPA`, `HOA_DON`, `CHI_TIET_HOA_DON`, `GOI_DICH_VU`.
 - **Biểu thức vị từ logic:**
 
@@ -1740,6 +1743,8 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 ### 3.5. Bảng khóa ngoại liên phân hệ (Cross-Module Foreign Keys)
 
+Theo phạm vi Spa ngày 13/11/2026, liên kết `KTV_CHUYEN_MON.MaChuyenMon → CHUYEN_MON.MaChuyenMon` chuyển thành nội bộ Spa; bỏ dòng 26 khỏi bảng liên phân hệ. Liên kết mục tiêu `LICH_HEN_SPA.MaChuyenMon → CHUYEN_MON.MaChuyenMon` cũng thuộc nội bộ Spa. Giữ số thứ tự các dòng khác để tiện đối chiếu.
+
 | STT | Bảng nguồn (Chứa FK) | Cột khóa ngoại (FK) | Kiểu dữ liệu | Bảng đích (Chứa PK) | Cột khóa chính (PK) | Phân hệ nguồn | Phân hệ đích |
 | :--: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1** | `HOI_VIEN` | `MaCN` | `INT` | `CHI_NHANH` | `MaCN` | Hội viên & Gói | Chi nhánh & Nhân sự |
@@ -1767,7 +1772,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | **23** | `PHIEU_KHO` | `MaNV` | `INT` | `NHAN_SU` | `MaNV` | Bán lẻ & Kho | Chi nhánh & Nhân sự |
 | **24** | `TAI_KHOAN_LOYALTY` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | Loyalty | Hội viên & Gói |
 | **25** | `CHI_TIEU_THANG_HOI_VIEN` | `MaHV` | `INT` | `HOI_VIEN` | `MaHV` | Loyalty (Phi chuẩn) | Hội viên & Gói |
-| **26** | `KTV_CHUYEN_MON` | `MaChuyenMon` | `INT` | `CHUYEN_MON` | `MaChuyenMon` | Spa & Dịch vụ | PT & Lịch tập |
+
 | **27** | `HOA_HONG_BUOI_TAP` | `MaBuoiTap` | `INT` | `CHI_TIET_BUOI_TAP` | `MaBuoiTap` | Chi nhánh & Báo cáo | PT & Lịch tập |
 | **28** | `HOA_HONG_BUOI_TAP` | `MaHLV` | `INT` | `HUAN_LUYEN_VIEN` | `MaHLV` | Chi nhánh & Báo cáo | PT & Lịch tập |
 
@@ -1783,7 +1788,7 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | Mã KB / Chức năng | Tên tác vụ nghiệp vụ | Tần suất dự kiến (toàn chuỗi) | Thời gian mục tiêu |
 | :--- | :--- | :--- | :--- |
 | KB1 | Check-in bằng mã QR tại cổng kiểm soát | 18.000 lượt/ngày; cao điểm ~1,08 lượt/s, đỉnh dồn 3–5,4 lượt/s | < 50 ms |
-| KB2 | Đặt/hủy lịch PT, tra cứu chuyên môn và chống trùng ca | ~1.540 lượt đặt/ngày; ~150 lượt hủy/ngày | < 100 ms |
+| KB2 | Đặt/hủy lịch PT, tra cứu hồ sơ HLV và chống trùng ca | ~1.540 lượt đặt/ngày; ~150 lượt hủy/ngày | < 100 ms |
 | KB3 | Thanh toán hóa đơn và cập nhật Loyalty theo các nhánh bán hàng | 960–1.240 HĐ/ngày (giá trị tính toán 1.100); cao điểm ~0,07 HĐ/s | < 100 ms |
 | KB4 | Điều chuyển PT, duy trì chính sách và tổng hợp hoa hồng đã ghi | 4–8 lượt điều chuyển/tháng; tổng hợp hoa hồng ngày 01 hằng tháng | Điều chuyển < 2 s; tổng hợp hoa hồng < 5 s |
 | KB5 | Doanh thu hôm nay và tỷ lệ lấp đầy ước tính | 24 lượt đóng ca/ngày; dùng chung nhóm 40–60 lượt ad-hoc/ngày | < 200 ms |
@@ -1814,44 +1819,46 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 
 **B. Hội viên, Gói tập, Check-in & Spa**
 
-| Mã KB / Chức năng | `HOI_VIEN` | `THE_HOI_VIEN` | `GOI_DICH_VU` | `DANG_KY_GOI` | `LICH_SU_CHECKIN` | `KY_THUAT_VIEN` | `KTV_CHUYEN_MON` | `LICH_HEN_SPA` |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| KB1 |  | R | R | R | C |  |  |  |
-| KB2 | R |  | R | R |  |  |  |  |
-| KB3 | R | R | R | R/C |  |  |  |  |
-| KB5 |  |  |  |  | R |  |  |  |
-| KB6 | R |  | R | R/U |  |  |  |  |
-| KB7 | R |  | R | R | R |  |  |  |
-| KB8 |  |  | R |  |  |  |  |  |
-| CN01 | R/C | R/C |  | R |  |  |  |  |
-| CN02 | R |  | R | R/C |  |  |  |  |
-| CN03 | R | R | R | R/C |  |  |  |  |
-| CN04 | R |  |  |  | R |  |  |  |
-| CN05 | R |  | R | R | R |  |  |  |
-| CN06 | R |  | R |  |  | R | R | R/C/U |
-| CN07 | R | R | R | R |  |  |  |  |
-| CN10 | R |  |  | R |  |  |  |  |
-| CN11 | R |  |  |  |  |  |  |  |
-| CN12 | R |  |  |  |  |  |  |  |
-| CN13 | R |  |  |  |  |  |  |  |
-| CN14 |  |  | R |  |  |  |  |  |
-| CN18 |  |  |  |  |  | R | R/C/U |  |
-| CN20 | R |  |  |  |  |  |  |  |
+| Mã KB / Chức năng | `HOI_VIEN` | `THE_HOI_VIEN` | `GOI_DICH_VU` | `DANG_KY_GOI` | `LICH_SU_CHECKIN` | `KY_THUAT_VIEN` | `KTV_CHUYEN_MON` | `LICH_HEN_SPA` | `CHUYEN_MON` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KB1 |  | R | R | R | C |  |  |  |  |
+| KB2 | R |  | R | R |  |  |  |  |  |
+| KB3 | R | R | R | R/C |  |  |  |  |  |
+| KB5 |  |  |  |  | R |  |  |  |  |
+| KB6 | R |  | R | R/U |  |  |  |  |  |
+| KB7 | R |  | R | R | R |  |  |  |  |
+| KB8 |  |  | R |  |  |  |  |  |  |
+| CN01 | R/C | R/C |  | R |  |  |  |  |  |
+| CN02 | R |  | R | R/C |  |  |  |  |  |
+| CN03 | R | R | R | R/C |  |  |  |  |  |
+| CN04 | R |  |  |  | R |  |  |  |  |
+| CN05 | R |  | R | R | R |  |  |  |  |
+| CN06 | R |  | R |  |  | R | R | R/C/U | R |
+| CN07 | R | R | R | R |  |  |  |  |  |
+| CN10 | R |  |  | R |  |  |  |  |  |
+| CN11 | R |  |  |  |  |  |  |  |  |
+| CN12 | R |  |  |  |  |  |  |  |  |
+| CN13 | R |  |  |  |  |  |  |  |  |
+| CN14 |  |  | R |  |  |  |  |  |  |
+| CN18 |  |  |  |  |  | R | R/C/U/D | R | R |
+| CN20 | R |  |  |  |  |  |  |  |  |
+
 
 **C. Huấn luyện viên, Lịch tập & InBody**
 
-| Mã KB / Chức năng | `CHUYEN_MON` | `HUAN_LUYEN_VIEN` | `HLV_CHUYEN_MON` | `CA_DAY` | `LICH_HEN_PT` | `CHI_TIET_BUOI_TAP` | `CHI_SO_THE_HINH` | `DANH_GIA_PT` | `MUC_TIEU_TAP_LUYEN` |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| KB2 | R | R | R | R | R/C/U |  |  |  |  |
-| KB4 |  | R |  |  | R | R |  |  |  |
-| KB6 |  | R |  | R | R/U | R/C/U | R/C/U |  |  |
-| KB7 |  | R |  |  | R | R | R | R/C |  |
-| CN06 | R |  |  | R |  |  |  |  |  |
-| CN08 |  | R |  |  | R | R |  | R |  |
-| CN09 |  | R |  |  | R | R |  | R |  |
-| CN10 |  | R |  |  | R | R |  |  |  |
-| CN18 | R | R | R/C/U |  |  |  |  |  |  |
-| CN20 |  |  |  |  |  |  | R |  | R/C/U |
+| Mã KB / Chức năng | `HUAN_LUYEN_VIEN` | `CA_DAY` | `LICH_HEN_PT` | `CHI_TIET_BUOI_TAP` | `CHI_SO_THE_HINH` | `DANH_GIA_PT` | `MUC_TIEU_TAP_LUYEN` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| KB2 | R | R | R/C/U |  |  |  |  |
+| KB4 | R |  | R | R |  |  |  |
+| KB6 | R | R | R/U | R/C/U | R/C/U |  |  |
+| KB7 | R |  | R | R | R | R/C |  |
+| CN06 |  | R |  |  |  |  |  |
+| CN08 | R |  | R | R |  | R |  |
+| CN09 | R |  | R | R |  | R |  |
+| CN10 | R |  | R | R |  |  |  |
+| CN18 | R |  |  |  |  |  |  |
+| CN20 |  |  |  |  | R |  | R/C/U |
+
 
 **D. Hóa đơn, Bán lẻ, Kho & Loyalty**
 
@@ -1916,6 +1923,8 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 ## 4. Thiết kế cơ sở dữ liệu
 
 ### 4.1. Bảng từ điển dữ liệu (Data Dictionary / Schema Tables)
+
+Từ điển dưới đây mô tả thiết kế mục tiêu sau quyết định ngày 13/11/2026. Bỏ mục số 11 (`HLV_CHUYEN_MON`), giữ số thứ tự các bảng khác để đối chiếu. Loại dịch vụ được ghi trên lịch hẹn; hóa đơn ghi vé Spa dùng chung. Từ điển mô tả cấu trúc mục tiêu chưa áp dụng vào SQL/CSDL.
 
 #### 4.1.1. Phân hệ 1: Hội viên, Gói tập, Check-in & Spa
 
@@ -1986,9 +1995,9 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaKTV` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `KY_THUAT_VIEN(MaKTV)` | Kỹ thuật viên phụ trách |
-| 2 | `MaChuyenMon` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `CHUYEN_MON(MaChuyenMon)` | Kỹ thuật trị liệu / massage |
+| 2 | `MaChuyenMon` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `CHUYEN_MON(MaChuyenMon)` | Loại dịch vụ Spa KTV có khả năng thực hiện |
 
-##### 8. Bảng `LICH_HEN_SPA` (Lịch hẹn trị liệu Spa/Sauna)
+##### 8. Bảng `LICH_HEN_SPA` (Lịch hẹn massage với kỹ thuật viên Spa)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaLichSpa` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã lịch hẹn Spa |
@@ -2000,17 +2009,18 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | 7 | `NgayHen` | `DATE` | NOT NULL | | | Ngày thực hiện dịch vụ |
 | 8 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DaDat'`, `CHECK (TrangThai IN ('DaDat', 'DaHoanThanh', 'DaHuy'))` (RB-DOM-16) | Trạng thái Spa: `DaDat`, `DaHoanThanh`, `DaHuy`; chỉ `DaHuy` không chiếm ca |
 | 9 | `ThoiDiemHuy` | `DATETIME2(0)` | NULL | | NULL khi chưa hủy; Stored Procedure bắt buộc ghi khi chuyển `DaHuy`; thời hạn thuộc RB-REL-16, cần đọc `CA_DAY.GioBatDau` (không phải CHECK) | Thời điểm hội viên hủy lịch, phục vụ kiểm tra quy tắc và thống kê hủy |
+| 10 | `MaChuyenMon` | `INT` | NOT NULL | **FK** | Tham chiếu `CHUYEN_MON(MaChuyenMon)` | Loại massage hội viên chọn khi đặt lịch bằng vé Spa dùng chung; kiểm tra phân công KTV theo BR-SPA07/RB-REL-04 khi nhận hoặc sửa lịch |
 
 ---
 
-#### 4.1.2. Phân hệ 2: Huấn luyện viên PT, Lịch tập & InBody
-
-##### 9. Bảng `CHUYEN_MON` (Danh mục chuyên môn giảng dạy/dịch vụ)
+##### 9. Bảng `CHUYEN_MON` (Danh mục chuyên môn dịch vụ Spa)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
 | :--: | :--- | :--- | :---: | :---: | :--- | :--- |
 | 1 | `MaChuyenMon` | `INT IDENTITY(1,1)` | NOT NULL | **PK** | Tự tăng | Mã chuyên môn |
-| 2 | `TenChuyenMon` | `NVARCHAR(100)` | NOT NULL | | | Tên chuyên môn (Gym, Boxing, Yoga, Spa) |
-| 3 | `LoaiChuyenMon`| `NVARCHAR(50)` | NOT NULL | | | Phân loại nhóm kỹ năng |
+| 2 | `TenChuyenMon` | `NVARCHAR(100)` | NOT NULL | | | Tên loại dịch vụ Spa có thể chọn, ví dụ Massage thư giãn, Massage đá nóng |
+| 3 | `LoaiChuyenMon`| `NVARCHAR(50)` | NOT NULL | | | Phân nhóm chuyên môn trong phạm vi Spa |
+
+#### 4.1.2. Phân hệ 2: Huấn luyện viên PT, Lịch tập & InBody
 
 ##### 10. Bảng `HUAN_LUYEN_VIEN` (Hồ sơ huấn luyện viên cá nhân PT)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
@@ -2018,14 +2028,6 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 | 1 | `MaHLV` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `NHAN_SU(MaNV)` | Mã huấn luyện viên PT |
 | 2 | `HangHLV` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'Junior'` | Hạng HLV (Junior, Senior, Master) |
 | 3 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangLamViec'`, `CHECK (TrangThai IN (N'DangLamViec', N'DaNghiViec'))` (RB-DOM-22) | Tình trạng công tác HLV; chỉ `DangLamViec` được nhận lịch mới, `DaNghiViec` giữ hồ sơ, lịch sử buổi tập và hoa hồng |
-
-##### 11. Bảng `HLV_CHUYEN_MON` (Chứng chỉ & chuyên môn của HLV)
-| STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
-| :--: | :--- | :--- | :---: | :---: | :--- | :--- |
-| 1 | `MaHLV` | `INT` | NOT NULL | **PK, FK**| Tham chiếu `HUAN_LUYEN_VIEN(MaHLV)` | Mã huấn luyện viên |
-| 2 | `MaChuyenMon`| `INT` | NOT NULL | **PK, FK**| Tham chiếu `CHUYEN_MON(MaChuyenMon)` | Mã chuyên môn phụ trách |
-| 3 | `ChungChi` | `NVARCHAR(150)` | NOT NULL | | `CHECK (LEN(LTRIM(RTRIM(ChungChi))) > 0)` | Chứng chỉ bắt buộc của chuyên môn |
-| 4 | `NgayCap` | `DATE` | NOT NULL | | Thủ tục ghi chuyên môn kiểm tra NgayCap không sau ngày nhập theo UTC+7 (BR-PT07) | Ngày cấp chứng chỉ bắt buộc |
 
 ##### 12. Bảng `CA_DAY` (Khung giờ ca tập chuẩn)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
