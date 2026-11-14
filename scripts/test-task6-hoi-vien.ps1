@@ -305,6 +305,14 @@ SELECT
     Expect-Error "UPDATE dbo.GOI_DICH_VU SET LoaiGoi=N'VeSpaLe', SoBuoiPT=NULL WHERE MaGoi=2;" 52620 'Reject package type change after sale'
     Invoke-Sql 'UPDATE dbo.GOI_DICH_VU SET GiaTien=1200000 WHERE MaGoi=2;'
     Check ((Invoke-Sql 'SELECT GiaTien FROM dbo.GOI_DICH_VU WHERE MaGoi=2;' -Rows).GiaTien -eq 1200000) 'Catalog price may change'
+    Run-Batches (Read-SqlFile 'sql/04-procedure-function/sp-dat-lich-hen-spa.sql')
+    Run-Batches (Read-SqlFile 'sql/04-procedure-function/sp-huy-lich-hen-spa.sql')
+    Run-Batches (Read-SqlFile 'sql/05-trigger/trg-giu-phan-cong-lich-spa.sql')
+    $spaCatalog = Read-SqlFile 'data-gen/danh-muc-dich-vu-spa.sql'
+    Run-Batches $spaCatalog
+    Run-Batches $spaCatalog
+    Run-Batches (Read-SqlFile 'scripts/kiem-tra-lich-spa.sql')
+    Check $true 'Spa validates tickets, professionals and slots, and reuses a canceled ticket for a different service'
     "$script:passed checks passed."
 } finally {
     try {

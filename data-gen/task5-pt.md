@@ -6,7 +6,7 @@ Phiên bản task5-pt-v2, cập nhật 10/11/2026 theo review Huy do người d�
 
 | Bước | File | Cần có trước | Dữ liệu được thêm |
 | :--- | :--- | :--- | :--- |
-| 1 | [task5-pt-danh-muc.sql](task5-pt-danh-muc.sql) | Chi nhánh, hai nhân sự PT và lịch sử công tác do Mỹ chuẩn bị; ngày thử đã thống nhất. | Tối đa 2 HUAN_LUYEN_VIEN, 1 CHUYEN_MON, 2 HLV_CHUYEN_MON có chứng chỉ mô phỏng và 2 CA_DAY. |
+| 1 | [task5-pt-danh-muc.sql](task5-pt-danh-muc.sql) | Chi nhánh, hai nhân sự PT và lịch sử công tác do Mỹ chuẩn bị; ngày thử đã thống nhất. | Tối đa 2 HUAN_LUYEN_VIEN và 2 CA_DAY. |
 | 2 | [task5-pt-lich.sql](task5-pt-lich.sql) | Kết quả bước 1; hai hội viên và hai đăng ký GoiPT do Huy chuẩn bị sau hóa đơn Quyên. | Đúng 1 lịch DaDat của HV_B/DK_B với PT_A tại ca 18–19 giờ; ca 17–18 giờ để trống. |
 
 Hai script chạy độc lập, mỗi file có transaction riêng. Bước 1 có thể chạy trước khi Huy có đăng ký. Nếu bước 2 bị từ chối, dữ liệu bước 1 đã nạp vẫn được giữ; không tự xóa danh mục dùng chung. Không chạy script trong transaction đang mở.
@@ -29,11 +29,11 @@ Yêu cầu: hai nhân sự tồn tại, có **chức vụ PT** và đã vào là
 
 Lỗi 53215 dừng bước danh mục khi chức vụ thiếu/sai. Bước lịch cũng kiểm lại chức vụ, báo lỗi 54104 để chặn hồ sơ HLV sai đã tồn tại từ bản cũ. Script không tự đổi chức vụ nhân sự hoặc xóa hồ sơ HLV tạo sai trước đó; những dòng đó cần nhóm kiểm tra riêng.
 
-Script tạo hạng Junior cho HLV mới; hồ sơ đã có được giữ nguyên nếu hạng/trạng thái hợp lệ. Chuyên môn mẫu là “Task 5 - Huấn luyện cá nhân”, loại PT. Chứng chỉ ghi rõ mô phỏng, ngày cấp 01/01/2026; đây là dữ liệu đồ án, không phải xác nhận chứng chỉ thật. Chứng chỉ có sẵn phải không rỗng, ngày cấp không NULL và không sau ngày nhập theo UTC+7; script không sửa đè.
+Script tạo hạng Junior cho HLV mới; hồ sơ đã có được giữ nguyên nếu hạng/trạng thái hợp lệ.
 
 Ca chuẩn là 17:00–18:00 và 18:00–19:00, đúng 60 phút, được tiếp giáp. Nếu đã có đúng một ca cùng cả giờ bắt đầu/kết thúc thì dùng lại mã đó; nếu trùng danh mục hoặc có ca khác chồng giờ thì dừng để nhóm kiểm tra. Không chọn mã tùy ý bằng TOP hoặc chỉ theo tên ca.
 
-Lưu toàn bộ Results, đặc biệt MaHLV_A, MaHLV_B, MaChuyenMon, **MaCa_17, MaCa_18**, MaCN và NgayTap. Hai cột mã ca này sẽ được điền vào biến **MaCa17, MaCa18** của bước 2; khác nhau ở dấu gạch dưới trong nhãn kết quả.
+Lưu toàn bộ Results, đặc biệt MaHLV_A, MaHLV_B, **MaCa_17, MaCa_18**, MaCN và NgayTap. Hai cột mã ca này sẽ được điền vào biến **MaCa17, MaCa18** của bước 2; khác nhau ở dấu gạch dưới trong nhãn kết quả.
 
 ### Bước 2 — Nhận từ Huy
 
@@ -74,7 +74,7 @@ Bộ tối thiểu này chưa chuẩn bị mọi biến thể Task 3: hết bu�
 
 ## 4. Chạy lại và bảo toàn dữ liệu
 
-- Bước 1 dùng lại hồ sơ, chuyên môn, chứng chỉ và ca đúng điều kiện; không sửa giá trị đã có, không thêm dòng danh mục trùng khi chạy lại.
+- Bước 1 dùng lại hồ sơ và ca đúng điều kiện; không sửa giá trị đã có, không thêm dòng danh mục trùng khi chạy lại.
 - Bước 2 dùng lại đúng một lịch có đủ mã và trạng thái DaDat phù hợp bộ thử. Số dòng/khóa giữ nguyên, không trừ số buổi. Lịch đã hủy/hoàn thành không được tự reset về DaDat.
 - Nếu ca trống đã có lịch, ca bận đã có lịch khác, dữ liệu nguồn sai hoặc không còn đủ buổi để giữ đúng mục tiêu thử, script dừng và rollback phần nạp của file đó. Không xóa/đổi lịch hoặc quyền lợi của thành viên khác để làm bộ dữ liệu đạt.
 - Lưu phiên bản/hash bản chạy và Results; mã tự tăng có thể có khoảng trống sau lỗi/rollback. Không chọn MAX(mã), reseed hoặc coi mã ví dụ là mã thật.
@@ -96,6 +96,6 @@ Tên instance trên là môi trường đã kiểm tra, không phải CSDL hoặ
 
 ## 6. Bàn giao và giới hạn
 
-Vỹ bàn giao script, ngày thử, MaCN, hai mã PT, mã chuyên môn/chứng chỉ, hai mã ca, MaHV/MaDK tham chiếu, mã lịch bận và ba bộ tham số thử. Huy tổng hợp các mã/thứ tự nạp chung; phần hoàn thành/hoa hồng phối hợp Mỹ khi cần. Ngày gửi, nhận xét và xác nhận nhóm chỉ điền theo thực tế.
+Vỹ bàn giao script, ngày thử, MaCN, hai mã PT, hai mã ca, MaHV/MaDK tham chiếu, mã lịch bận và ba bộ tham số thử. Huy tổng hợp các mã/thứ tự nạp chung; phần hoàn thành/hoa hồng phối hợp Mỹ khi cần. Ngày gửi, nhận xét và xác nhận nhóm chỉ điền theo thực tế.
 
 Chưa có mã thật để nạp vào CSDL chung. Kiểm tra cú pháp hoặc kiểm tra công cụ cô lập không chứng minh đã tích hợp bộ dữ liệu nhóm, đã chạy thủ tục nghiệp vụ hoặc đã đo hiệu năng. Không sửa báo cáo, sơ đồ, dữ liệu Mỹ/Huy/Quyên hoặc thực hiện task thủ tục/tối ưu trong phần việc này.

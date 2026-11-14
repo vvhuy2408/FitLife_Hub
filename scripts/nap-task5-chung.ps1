@@ -91,6 +91,8 @@ try {
     $null = Invoke-Sql "ALTER DATABASE [$TenCsdl] SET COMPATIBILITY_LEVEL = 160;"
     $db.ChangeDatabase($TenCsdl)
     $null = Run-Step $schemaPath $schema
+    $spaCatalog = 'data-gen/danh-muc-dich-vu-spa.sql'
+    $null = Run-Step $spaCatalog (Read-Seed $spaCatalog)
     $null = Run-Step $myPath $mySeed
     $null = Run-Step $huyProfile $huyProfileSql
     $null = Run-Step $quyenProfile $quyenProfileSql

@@ -10,7 +10,7 @@ Nếu dùng SQL Server Express, truyền `-ServerInstance '.\SQLEXPRESS'`. Ngày
 
 ## Trình tự nạp
 
-1. Tạo schema từ [Final.sql](../sql/01-schema/Final.sql) và nạp [dữ liệu nền của Mỹ](data-chi-nhanh.sql).
+1. Tạo schema từ [Final.sql](../sql/01-schema/Final.sql) rồi nạp [danh mục Spa](danh-muc-dich-vu-spa.sql) và [dữ liệu nền của Mỹ](data-chi-nhanh.sql).
 2. Nạp hội viên và danh mục gói của Huy, rồi nạp hội viên KB3 của Quyên.
 3. Nạp hóa đơn, kho và Loyalty của Quyên. Dùng chi nhánh 1 và 2, lễ tân 49, nhân viên bán hàng 55 và 56 theo dữ liệu của Mỹ. Hóa đơn gói dùng mã hội viên và gói đã nạp ở bước trước.
 4. Nạp đăng ký, thẻ và log của Huy. Lấy `MaHV` và `MaDK` của hai ca `PT_A`, `PT_B` từ kết quả.

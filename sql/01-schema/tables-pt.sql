@@ -3,7 +3,7 @@
     SQL Server 2022; chạy trong CSDL FitLife Hub đã được nhóm tạo/chọn.
     Nguồn: Task mức vật lí.docx; báo cáo mục 3.1, 3.4, 4.1.2 và 4.2.
 
-    Tạo đúng 9 bảng; mọi FK nằm trong foreign-keys-pt.sql.
+    Tạo đúng 7 bảng; mọi FK nằm trong foreign-keys-pt.sql.
     Hai unique filtered index bên dưới bảo đảm toàn vẹn chống trùng lịch,
     thuộc cấu trúc ban đầu, không phải index tối ưu để đo trước/sau.
     BMI là cột lưu, sẽ do thủ tục nhập InBody tính theo mục 4.2.
@@ -24,15 +24,6 @@ GO
 BEGIN TRY
     BEGIN TRANSACTION;
 
-    CREATE TABLE dbo.CHUYEN_MON
-    (
-        MaChuyenMon INT IDENTITY(1,1) NOT NULL,
-        TenChuyenMon NVARCHAR(100) NOT NULL,
-        LoaiChuyenMon NVARCHAR(50) NOT NULL,
-
-        CONSTRAINT PK_CHUYEN_MON PRIMARY KEY (MaChuyenMon)
-    );
-
     CREATE TABLE dbo.HUAN_LUYEN_VIEN
     (
         -- PK đồng thời là FK đến NHAN_SU; không khai báo IDENTITY.
@@ -45,17 +36,6 @@ BEGIN TRY
         CONSTRAINT PK_HUAN_LUYEN_VIEN PRIMARY KEY (MaHLV),
         CONSTRAINT CK_HUAN_LUYEN_VIEN_HangHLV
             CHECK (HangHLV IN (N'Junior', N'Senior', N'Master'))
-    );
-
-    CREATE TABLE dbo.HLV_CHUYEN_MON
-    (
-        MaHLV INT NOT NULL,
-        MaChuyenMon INT NOT NULL,
-        -- Giữ NULL theo từ điển 4.1.2; BR-PT07 còn yêu cầu bắt buộc.
-        ChungChi NVARCHAR(150) NULL,
-        NgayCap DATE NULL,
-
-        CONSTRAINT PK_HLV_CHUYEN_MON PRIMARY KEY (MaHLV, MaChuyenMon)
     );
 
     CREATE TABLE dbo.CA_DAY
