@@ -81,7 +81,16 @@ Ca thành công chạy trong transaction rồi rollback. Ca bị từ chối so 
 ## Giới hạn và việc còn mở
 
 - **Dòng cộng 0 điểm:** đã sửa `CK_LICH_SU_TICH_DIEM_SoDiem` trong `tables-hoa-don.sql` và `Final.sql` theo RB-ATT-15 (cộng `>= 0`, trừ `> 0`). Mỗi hóa đơn gắn hội viên luôn có một dòng `CongDiem`, kể cả 0 điểm. CSDL đã tạo từ bản cũ cần đổi lại CHECK này trước khi cài thủ tục.
-- **Giá trị voucher:** lấy `UU_DAI_VOUCHER.GiaTriGiam` hiện tại vì `DOI_VOUCHER` không lưu giá trị lúc đổi. Nếu ưu đãi đổi giá trị sau khi khách đã đổi, voucher cũ sẽ giảm theo giá trị mới.
+- **Giá trị voucher:** lấy `DOI_VOUCHER.GiaTriGiam`, giá trị đã chốt lúc đổi (BR-LOY08). Sửa `UU_DAI_VOUCHER.GiaTriGiam` sau đó không ảnh hưởng voucher đã đổi. Thủ tục đổi voucher phải chép `GiaTriGiam` của ưu đãi vào lượt đổi. CSDL đã tạo từ bản cũ cần thêm cột trước khi cài lại thủ tục:
+
+  ```sql
+  ALTER TABLE dbo.DOI_VOUCHER ADD GiaTriGiam DECIMAL(18,0) NULL;
+  GO
+  UPDATE dv SET GiaTriGiam = u.GiaTriGiam
+  FROM dbo.DOI_VOUCHER dv JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = dv.MaUuDai;
+  ALTER TABLE dbo.DOI_VOUCHER ALTER COLUMN GiaTriGiam DECIMAL(18,0) NOT NULL;
+  ALTER TABLE dbo.DOI_VOUCHER ADD CONSTRAINT CK_DOI_VOUCHER_GiaTriGiam CHECK (GiaTriGiam > 0);
+  ```
 - **Chức vụ:** kiểm tra theo `NHAN_SU.MaChucVu` hiện tại; schema chưa lưu lịch sử đổi chức vụ.
 - **Transaction của bên gọi:** nếu bên gọi đã mở transaction, lỗi trong thủ tục rollback cả transaction đó.
 - **Chưa làm:** trigger bảo vệ đường ghi ngoài thủ tục (RB-REL-11, RB-REL-12), chặn sửa trực tiếp `DiemHienTai`, thủ tục đổi voucher `sp_DoiVoucherLoyalty`, job xét hạng hằng đêm, thử đồng thời và đo thời gian KB3.

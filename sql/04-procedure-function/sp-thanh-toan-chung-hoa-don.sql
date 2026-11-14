@@ -69,7 +69,7 @@ GO
 -- 3. Kiểm tra voucher và tính giảm giá (BR-LOY09, BR-BILL07, RB-REL-08)
 -- ============================================================
 -- @MaDoi NULL: không dùng voucher, @GiamGia = 0.
--- Giảm giá = giá trị ưu đãi, không vượt tổng tiền (RB-ATT-02).
+-- Giảm giá = giá trị giảm đã chốt trên lượt đổi (BR-LOY08), không vượt tổng tiền (RB-ATT-02).
 -- Khóa lượt đổi và kiểm tra chưa dùng; unique filtered index UQ_HOA_DON_MaDoi chặn tiếp khi đồng thời.
 CREATE OR ALTER PROCEDURE dbo.sp_KiemTraVoucherHoaDon
     @MaDoi      INT,
@@ -97,10 +97,9 @@ BEGIN
     SELECT @MaHVChu    = tk.MaHV,
            @NgayDoi    = dv.NgayDoi,
            @HanSuDung  = dv.HanSuDung,
-           @GiaTriGiam = ud.GiaTriGiam
+           @GiaTriGiam = dv.GiaTriGiam
     FROM dbo.DOI_VOUCHER dv WITH (UPDLOCK, HOLDLOCK)
     JOIN dbo.TAI_KHOAN_LOYALTY tk ON tk.MaTK = dv.MaTK
-    JOIN dbo.UU_DAI_VOUCHER ud ON ud.MaUuDai = dv.MaUuDai
     WHERE dv.MaDoi = @MaDoi;
 
     IF @NgayDoi IS NULL
