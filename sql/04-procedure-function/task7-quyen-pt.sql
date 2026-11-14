@@ -11,7 +11,7 @@ SET QUOTED_IDENTIFIER ON;
 GO
 IF SCHEMA_ID(N'pt_api') IS NULL EXEC(N'CREATE SCHEMA pt_api AUTHORIZATION dbo;');
 IF (SELECT principal_id FROM sys.schemas WHERE name=N'pt_api') <> DATABASE_PRINCIPAL_ID(N'dbo')
-    THROW 57509, N'Schema pt_api phải thuộc dbo để chuỗi quyền có cùng chủ sở hữu.', 1;
+    THROW 58509, N'Schema pt_api phải thuộc dbo để chuỗi quyền có cùng chủ sở hữu.', 1;
 IF OBJECT_ID(N'dbo.PT_DANH_TINH_SQL',N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.PT_DANH_TINH_SQL
@@ -41,17 +41,17 @@ BEGIN
     FROM dbo.PT_DANH_TINH_SQL a
     JOIN sys.database_principals p ON p.sid=a.PrincipalSid
     WHERE p.principal_id=USER_ID() AND a.Loai=@Loai;
-    IF @Actor IS NULL THROW 57500,N'Database user chưa được ánh xạ đúng loại người gọi.',1;
+    IF @Actor IS NULL THROW 58500,N'Database user chưa được ánh xạ đúng loại người gọi.',1;
     IF @Loai=N'PT' AND NOT EXISTS(
         SELECT 1 FROM dbo.HUAN_LUYEN_VIEN h
         JOIN dbo.NHAN_SU n ON n.MaNV=h.MaHLV
         JOIN dbo.CHUC_VU c ON c.MaChucVu=n.MaChucVu
         WHERE h.MaHLV=@Actor AND h.TrangThai=N'DangLamViec' AND c.TenCV=N'PT')
-        THROW 57501,N'Người gọi phải là PT đang làm việc.',1;
+        THROW 58501,N'Người gọi phải là PT đang làm việc.',1;
     IF @Loai=N'QuanLy' AND NOT EXISTS(
         SELECT 1 FROM dbo.NHAN_SU n JOIN dbo.CHUC_VU c ON c.MaChucVu=n.MaChucVu
         WHERE n.MaNV=@Actor AND c.TenCV IN(N'QuanLy',N'GiamDoc'))
-        THROW 57502,N'Người gọi phải là quản lý hoặc giám đốc.',1;
+        THROW 58502,N'Người gọi phải là quản lý hoặc giám đốc.',1;
 END;
 GO
 CREATE OR ALTER PROCEDURE pt_api.sp_DatLichHenPT

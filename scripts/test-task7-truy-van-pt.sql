@@ -5,9 +5,9 @@
 */
 SET NOCOUNT ON;
 IF DB_NAME() NOT LIKE N'FitLife[_]Task7[_]PT[_]Test[_]%'
-    THROW 57900, N'Bộ thử truy vấn chỉ được chạy trong CSDL GUID Task 7 PT.', 1;
+    THROW 58900, N'Bộ thử truy vấn chỉ được chạy trong CSDL GUID Task 7 PT.', 1;
 IF @@TRANCOUNT <> 0
-    THROW 57901, N'Kết thúc transaction cũ trước bộ thử truy vấn.', 1;
+    THROW 58901, N'Kết thúc transaction cũ trước bộ thử truy vấn.', 1;
 SET XACT_ABORT OFF; -- Cần CATCH lỗi phạm vi quyền mà vẫn rollback fixture cuối lượt.
 BEGIN TRY
     BEGIN TRANSACTION;
@@ -87,20 +87,20 @@ BEGIN TRY
           AND ABS(DiemTrungBinhThang-CONVERT(DECIMAL(12,6),11.0/3))<0.00001
           AND SoDanhGia90Ngay=4 AND DiemKPI90Ngay=3
           AND TongHoaHongThang=600 AND SoBuoiThieuHoaHongThang=1)
-        THROW 57902,N'Sai tháng/KPI d-89..d hoặc cộng hoa hồng sau điều chuyển.',1;
+        THROW 58902,N'Sai tháng/KPI d-89..d hoặc cộng hoa hồng sau điều chuyển.',1;
     IF NOT EXISTS(SELECT 1 FROM dbo.fn_Task7HieuSuatPT(@PTA,@CNA,@DauThang,@CuoiThang,@D89,@D)
         WHERE SoBuoiHoanThanhThang=2 AND SoDanhGiaThang=1 AND DiemTrungBinhThang=4
           AND SoDanhGia90Ngay=3 AND ABS(DiemKPI90Ngay-CONVERT(DECIMAL(12,6),10.0/3))<0.00001
           AND TongHoaHongThang=150 AND SoBuoiThieuHoaHongThang=1)
-        THROW 57903,N'Sai phạm vi chi nhánh cũ của PT đã chuyển đi.',1;
+        THROW 58903,N'Sai phạm vi chi nhánh cũ của PT đã chuyển đi.',1;
     IF NOT EXISTS(SELECT 1 FROM dbo.fn_Task7HieuSuatPT(@PTA,@CNB,@DauThang,@CuoiThang,@D89,@D)
         WHERE SoBuoiHoanThanhThang=2 AND DiemTrungBinhThang=3.5 AND DiemKPI90Ngay=2
           AND TongHoaHongThang=450 AND SoBuoiThieuHoaHongThang=0)
-        THROW 57904,N'Sai chi nhánh mới hoặc tính điểm theo ngày gửi thay vì ngày tập.',1;
+        THROW 58904,N'Sai chi nhánh mới hoặc tính điểm theo ngày gửi thay vì ngày tập.',1;
     IF NOT EXISTS(SELECT 1 FROM dbo.fn_Task7HieuSuatPT(@PTB,@CNA,@DauThang,@CuoiThang,@D89,@D)
         WHERE SoBuoiHoanThanhThang=0 AND SoDanhGiaThang=0 AND DiemTrungBinhThang IS NULL
           AND SoDanhGia90Ngay=0 AND DiemKPI90Ngay IS NULL AND TongHoaHongThang=0)
-        THROW 57905,N'PT chưa có đánh giá phải trả NULL, không phải 0 sao.',1;
+        THROW 58905,N'PT chưa có đánh giá phải trả NULL, không phải 0 sao.',1;
     EXEC dbo.sp_XemHieuSuatCaNhanPT @MaHLV=@PTA,@Nam=2026,@Thang=11,@NgayBaoCao=@D;
     EXEC dbo.sp_XemHieuSuatPTChiNhanh @MaNguoiXem=@QL,@MaCN=@CNA,@Nam=2026,@Thang=11,@NgayBaoCao=@D;
     EXEC dbo.sp_XemHieuSuatPTChiNhanh @MaNguoiXem=@GD,@MaCN=@CNB,@Nam=2026,@Thang=11,@NgayBaoCao=@D;
@@ -108,31 +108,31 @@ BEGIN TRY
     BEGIN TRY
         EXEC dbo.sp_XemHieuSuatPTChiNhanh @MaNguoiXem=@QL,@MaCN=@CNB,@Nam=2026,@Thang=11,@NgayBaoCao=@D;
     END TRY BEGIN CATCH SET @MaLoi=ERROR_NUMBER(); END CATCH;
-    IF @MaLoi<>57304 THROW 57906,N'Quản lý được xem nhầm chi nhánh.',1;
+    IF @MaLoi<>58304 THROW 58906,N'Quản lý được xem nhầm chi nhánh.',1;
     DECLARE @HocVien TABLE(MaHV INT,HoTenHoiVien NVARCHAR(100),MaDK INT,MaGoi INT,TenGoi NVARCHAR(100),
         MaCN INT,NgayBatDau DATE,SoBuoiTong INT,SoBuoiConLai INT,SoLichDaDat BIGINT,SoBuoiKhaDung BIGINT);
     INSERT @HocVien EXEC dbo.sp_XemHocVienPT @MaHLV=@PTA,@NgayXem=@NgayXem;
     IF (SELECT COUNT(*) FROM @HocVien)<>1 OR NOT EXISTS(SELECT 1 FROM @HocVien WHERE MaDK=@DKB
         AND MaHV=@HVA AND SoBuoiConLai=10 AND SoLichDaDat=1 AND SoBuoiKhaDung=9)
-        THROW 57907,N'CN10 lấy nhầm học viên lịch cũ, hết buổi khả dụng hoặc sai tổng giữ chỗ.',1;
+        THROW 58907,N'CN10 lấy nhầm học viên lịch cũ, hết buổi khả dụng hoặc sai tổng giữ chỗ.',1;
     DECLARE @LichRS TABLE(MaLichHen INT,MaHLV INT,HoTenHLV NVARCHAR(100),MaHV INT,HoTenHoiVien NVARCHAR(100),
         MaDK INT,MaCN INT,NgayTap DATE,MaCa INT,TenCa NVARCHAR(50),GioBatDau TIME(0),GioKetThuc TIME(0),
         TrangThai NVARCHAR(20),SoBuoiConLai INT,MaBuoiTap INT,NoiDungTap NVARCHAR(500),GhiChuTienDo NVARCHAR(500));
     INSERT @LichRS EXEC dbo.sp_XemLichDayPT @MaHLV=@PTA,@NgayTap='20261231';
-    IF EXISTS(SELECT 1 FROM @LichRS) THROW 57908,N'Ngày trống phải trả tập rỗng.',1;
+    IF EXISTS(SELECT 1 FROM @LichRS) THROW 58908,N'Ngày trống phải trả tập rỗng.',1;
     INSERT @LichRS EXEC dbo.sp_XemLichDayPT @MaHLV=@PTA,@NgayTap=@D;
     IF (SELECT COUNT(*) FROM @LichRS)<>1 OR NOT EXISTS(SELECT 1 FROM @LichRS WHERE MaHV=@HVA
         AND MaCN=@CNB AND MaBuoiTap IS NOT NULL AND TrangThai=N'HoanThanh')
-        THROW 57909,N'Lịch dạy thiếu/sai dòng hoặc bị nhân bản bởi chi tiết.',1;
+        THROW 58909,N'Lịch dạy thiếu/sai dòng hoặc bị nhân bản bởi chi tiết.',1;
     DECLARE @HoSo TABLE(MaHLV INT,HoTen NVARCHAR(100),HangHLV NVARCHAR(20),TrangThai NVARCHAR(20),
         MaCN INT,TenCN NVARCHAR(100),NgayTap DATE);
     INSERT @HoSo EXEC dbo.sp_TraCuuHoSoPT @MaCN=@CNA,@NgayTap=@NgayXem;
     IF EXISTS(SELECT 1 FROM @HoSo WHERE MaHLV=@PTA) OR NOT EXISTS(SELECT 1 FROM @HoSo WHERE MaHLV=@PTB)
-        THROW 57910,N'Tra hồ sơ dùng chi nhánh hiện tại/lịch sử công tác sai ngày.',1;
+        THROW 58910,N'Tra hồ sơ dùng chi nhánh hiện tại/lịch sử công tác sai ngày.',1;
     ROLLBACK TRANSACTION;
     SET XACT_ABORT ON;
     IF @@TRANCOUNT<>0 OR EXISTS(SELECT 1 FROM dbo.CHI_NHANH WHERE TenCN IN(N'Task7Q A',N'Task7Q B'))
-        THROW 57911,N'Fixture truy vấn chưa được rollback sạch.',1;
+        THROW 58911,N'Fixture truy vấn chưa được rollback sạch.',1;
     SELECT 10 AS SoKiemTraTruyVan, N'Đạt: tháng/KPI, NULL, hoa hồng, chi nhánh, quyền quản lý, học viên, lịch và hồ sơ' AS KetQua;
 END TRY
 BEGIN CATCH

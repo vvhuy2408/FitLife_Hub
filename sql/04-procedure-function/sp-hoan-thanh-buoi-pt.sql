@@ -34,7 +34,7 @@ BEGIN
     SET NUMERIC_ROUNDABORT OFF;
 
     IF @MaHLV IS NULL OR @MaHLV <= 0 OR @MaLichHen IS NULL OR @MaLichHen <= 0
-        THROW 57000, N'Cần mã PT và mã lịch hẹn hợp lệ để hoàn thành buổi.', 1;
+        THROW 58000, N'Cần mã PT và mã lịch hẹn hợp lệ để hoàn thành buổi.', 1;
 
     DECLARE @MaDKBanDau INT, @MaDKSau INT, @MaHV INT, @MaHVLich INT,
         @MaHLLich INT, @MaCN INT, @MaCNLich INT, @MaGoi INT, @MaHD INT,
@@ -51,7 +51,7 @@ BEGIN
     -- Chỉ dò liên kết; đọc lại sau khi có khóa đăng ký, không đảo thứ tự khóa.
     SELECT @MaDKBanDau = MaDK
     FROM dbo.LICH_HEN_PT WITH (READCOMMITTEDLOCK) WHERE MaLichHen = @MaLichHen;
-    IF @MaDKBanDau IS NULL THROW 57001, N'Lịch PT không tồn tại.', 1;
+    IF @MaDKBanDau IS NULL THROW 58001, N'Lịch PT không tồn tại.', 1;
 
     BEGIN TRY
         BEGIN TRANSACTION;
@@ -60,22 +60,22 @@ BEGIN
             @Tong = SoBuoiTong, @ConLai = SoBuoiConLai, @TrangThaiDK = TrangThai,
             @NgayBatDau = NgayBatDau, @NgayHetHan = NgayHetHan
         FROM dbo.DANG_KY_GOI WITH (UPDLOCK, HOLDLOCK) WHERE MaDK = @MaDKBanDau;
-        IF @MaHV IS NULL THROW 57002, N'Đăng ký nguồn của lịch không tồn tại.', 1;
+        IF @MaHV IS NULL THROW 58002, N'Đăng ký nguồn của lịch không tồn tại.', 1;
 
         SELECT @MaDKSau = MaDK, @MaHVLich = MaHV, @MaHLLich = MaHLV,
             @MaCNLich = MaCN, @NgayTap = NgayTap, @TrangThaiLich = TrangThai,
             @ThoiDiemHuy = ThoiDiemHuy
         FROM dbo.LICH_HEN_PT WITH (UPDLOCK, HOLDLOCK) WHERE MaLichHen = @MaLichHen;
-        IF @MaDKSau IS NULL THROW 57001, N'Lịch PT không còn tồn tại.', 1;
+        IF @MaDKSau IS NULL THROW 58001, N'Lịch PT không còn tồn tại.', 1;
         IF @MaDKSau <> @MaDKBanDau
-            THROW 57002, N'Đăng ký của lịch đã đổi; tải lại lịch trước khi gửi yêu cầu.', 1;
+            THROW 58002, N'Đăng ký của lịch đã đổi; tải lại lịch trước khi gửi yêu cầu.', 1;
         IF @MaHLLich <> @MaHLV
-            THROW 57003, N'PT chỉ được hoàn thành lịch do chính mình phụ trách.', 1;
+            THROW 58003, N'PT chỉ được hoàn thành lịch do chính mình phụ trách.', 1;
         IF @TrangThaiLich <> N'DaDat'
-            THROW 57004, N'Chỉ lịch DaDat được hoàn thành; lịch hủy hoặc hoàn thành không được xác nhận lại.', 1;
+            THROW 58004, N'Chỉ lịch DaDat được hoàn thành; lịch hủy hoặc hoàn thành không được xác nhận lại.', 1;
         IF @MaHVLich <> @MaHV OR @MaCN IS NULL OR @MaCNLich <> @MaCN
             OR @ThoiDiemHuy IS NOT NULL
-            THROW 57005, N'Lịch không khớp hội viên, chi nhánh hoặc trạng thái đăng ký nguồn.', 1;
+            THROW 58005, N'Lịch không khớp hội viên, chi nhánh hoặc trạng thái đăng ký nguồn.', 1;
 
         SELECT @LoaiGoi = LoaiGoi, @DinhMuc = SoBuoiPT
         FROM dbo.GOI_DICH_VU WITH (HOLDLOCK) WHERE MaGoi = @MaGoi;
@@ -83,14 +83,14 @@ BEGIN
             OR @ConLai IS NULL OR @ConLai <= 0 OR @ConLai > @Tong
             OR @DinhMuc IS NULL OR @DinhMuc <> @Tong OR @NgayHetHan IS NOT NULL
             OR @TrangThaiDK <> N'DangHoatDong' OR @NgayBatDau > @NgayTap
-            THROW 57006, N'Đăng ký PT phải hoạt động, đúng quyền lợi và còn buổi để hoàn thành lịch.', 1;
+            THROW 58006, N'Đăng ký PT phải hoạt động, đúng quyền lợi và còn buổi để hoàn thành lịch.', 1;
         SELECT @SoDaDat = COUNT_BIG(*)
         FROM dbo.LICH_HEN_PT WITH (READCOMMITTEDLOCK)
         WHERE MaDK = @MaDKBanDau AND TrangThai = N'DaDat';
         IF @SoDaDat > @ConLai
-            THROW 57007, N'Số lịch đang giữ chỗ vượt số buổi còn lại; cần đối soát đăng ký trước.', 1;
+            THROW 58007, N'Số lịch đang giữ chỗ vượt số buổi còn lại; cần đối soát đăng ký trước.', 1;
         IF EXISTS (SELECT 1 FROM dbo.CHI_TIET_BUOI_TAP WITH (HOLDLOCK) WHERE MaLichHen = @MaLichHen)
-            THROW 57008, N'Lịch DaDat đã có chi tiết buổi tập; cần đối soát dữ liệu trước.', 1;
+            THROW 58008, N'Lịch DaDat đã có chi tiết buổi tập; cần đối soát dữ liệu trước.', 1;
 
         -- Theo lịch sử tại ngày tập; không dùng chi nhánh hiện tại của PT.
         SELECT @SoCongTac = COUNT_BIG(*),
@@ -99,7 +99,7 @@ BEGIN
         WHERE MaNV = @MaHLV AND NgayBatDau <= @NgayTap
             AND (NgayKetThuc IS NULL OR NgayKetThuc >= @NgayTap);
         IF @SoCongTac <> 1 OR @SoCongTacDungCN <> 1
-            THROW 57009, N'PT phải có đúng một kỳ công tác đúng chi nhánh tại ngày tập.', 1;
+            THROW 58009, N'PT phải có đúng một kỳ công tác đúng chi nhánh tại ngày tập.', 1;
 
         -- Đếm mọi kỳ trùng ngày trước khi xét giá trị; không chọn một kỳ tùy ý.
         SELECT @SoChinhSach = COUNT_BIG(*),
@@ -110,21 +110,24 @@ BEGIN
         WHERE MaCN = @MaCNLich AND LoaiGoi = N'GoiPT' AND NgayHieuLuc <= @NgayTap
             AND (NgayHetHieuLuc IS NULL OR NgayHetHieuLuc >= @NgayTap);
         IF @SoChinhSach <> 1 OR @SoChinhSachDung <> 1
-            THROW 57010, N'Cần đúng một chính sách PT hiệu lực tại ngày tập, tỷ lệ 10% và không có đơn giá cố định.', 1;
+            THROW 58010, N'Cần đúng một chính sách PT hiệu lực tại ngày tập, tỷ lệ 10% và không có đơn giá cố định.', 1;
 
+        -- Gia hạn PT giữ chi nhánh đăng ký cũ, còn hóa đơn online thuộc chi nhánh
+        -- hồ sơ hội viên. Nguồn giá phải đúng hóa đơn/hội viên/gói, không suy
+        -- chi nhánh tập từ chi nhánh ghi nhận doanh thu của hóa đơn.
         IF NOT EXISTS (SELECT 1 FROM dbo.HOA_DON WITH (HOLDLOCK)
-            WHERE MaHD = @MaHD AND MaHV = @MaHV AND MaCN = @MaCNLich)
-            THROW 57011, N'Hóa đơn nguồn phải đúng hội viên và chi nhánh của đăng ký PT.', 1;
+            WHERE MaHD = @MaHD AND MaHV = @MaHV)
+            THROW 58011, N'Hóa đơn nguồn phải thuộc đúng hội viên của đăng ký PT.', 1;
         SELECT @SoDongGia = COUNT_BIG(*)
         FROM dbo.CHI_TIET_HOA_DON WITH (HOLDLOCK)
         WHERE MaHD = @MaHD AND MaGoi = @MaGoi;
         IF @SoDongGia <> 1
-            THROW 57011, N'Cần đúng một dòng hóa đơn theo MaHD/MaGoi để xác định giá gói lúc bán.', 1;
+            THROW 58011, N'Cần đúng một dòng hóa đơn theo MaHD/MaGoi để xác định giá gói lúc bán.', 1;
         SELECT @Gia = DonGia
         FROM dbo.CHI_TIET_HOA_DON WITH (HOLDLOCK)
         WHERE MaHD = @MaHD AND MaGoi = @MaGoi AND MaSP IS NULL AND SoLuong > 0;
         IF @Gia IS NULL OR @Gia < 0
-            THROW 57011, N'Dòng hóa đơn nguồn có giá hoặc loại dòng không hợp lệ.', 1;
+            THROW 58011, N'Dòng hóa đơn nguồn có giá hoặc loại dòng không hợp lệ.', 1;
 
         SET @ThuTu = @Tong - @ConLai + 1;
         SET @MauSo = CONVERT(DECIMAL(38,0), @Tong) * 10;
@@ -164,7 +167,7 @@ BEGIN
         IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
         SET @MaBuoiTap = NULL;
         IF ERROR_NUMBER() IN (2601, 2627)
-            THROW 57012, N'Buổi tập hoặc hoa hồng đã được ghi bởi yêu cầu khác; tải lại trạng thái.', 1;
+            THROW 58012, N'Buổi tập hoặc hoa hồng đã được ghi bởi yêu cầu khác; tải lại trạng thái.', 1;
         THROW;
     END CATCH;
 END;
@@ -189,12 +192,12 @@ BEGIN
     DECLARE @MaLichHen INT, @MaDKBanDau INT, @MaDKSau INT,
         @PT INT, @TrangThai NVARCHAR(20), @DKKhoa INT;
     IF @MaHLV IS NULL OR @MaHLV <= 0 OR @MaBuoiTap IS NULL OR @MaBuoiTap <= 0
-        THROW 57030, N'Cần mã PT và mã buổi tập hợp lệ để cập nhật tiến độ.', 1;
+        THROW 58030, N'Cần mã PT và mã buổi tập hợp lệ để cập nhật tiến độ.', 1;
     SELECT @MaLichHen = bt.MaLichHen, @MaDKBanDau = lh.MaDK
     FROM dbo.CHI_TIET_BUOI_TAP bt WITH (READCOMMITTEDLOCK)
     JOIN dbo.LICH_HEN_PT lh WITH (READCOMMITTEDLOCK) ON lh.MaLichHen = bt.MaLichHen
     WHERE bt.MaBuoiTap = @MaBuoiTap;
-    IF @MaLichHen IS NULL THROW 57031, N'Buổi tập không tồn tại.', 1;
+    IF @MaLichHen IS NULL THROW 58031, N'Buổi tập không tồn tại.', 1;
 
     BEGIN TRY
         BEGIN TRANSACTION;
@@ -203,14 +206,14 @@ BEGIN
         SELECT @MaDKSau = MaDK, @PT = MaHLV, @TrangThai = TrangThai
         FROM dbo.LICH_HEN_PT WITH (UPDLOCK, HOLDLOCK) WHERE MaLichHen = @MaLichHen;
         IF @DKKhoa IS NULL OR @MaDKSau IS NULL OR @MaDKSau <> @MaDKBanDau
-            THROW 57032, N'Liên kết buổi tập đã thay đổi; tải lại dữ liệu.', 1;
-        IF @PT <> @MaHLV THROW 57033, N'PT chỉ được cập nhật tiến độ buổi do mình phụ trách.', 1;
+            THROW 58032, N'Liên kết buổi tập đã thay đổi; tải lại dữ liệu.', 1;
+        IF @PT <> @MaHLV THROW 58033, N'PT chỉ được cập nhật tiến độ buổi do mình phụ trách.', 1;
         IF @TrangThai <> N'HoanThanh'
-            THROW 57034, N'Chỉ được cập nhật tiến độ của buổi đã hoàn thành.', 1;
+            THROW 58034, N'Chỉ được cập nhật tiến độ của buổi đã hoàn thành.', 1;
         UPDATE dbo.CHI_TIET_BUOI_TAP
         SET NoiDungTap = @NoiDungTap, GhiChuTienDo = @GhiChuTienDo
         WHERE MaBuoiTap = @MaBuoiTap AND MaLichHen = @MaLichHen;
-        IF @@ROWCOUNT <> 1 THROW 57032, N'Buổi tập đã thay đổi; tải lại dữ liệu.', 1;
+        IF @@ROWCOUNT <> 1 THROW 58032, N'Buổi tập đã thay đổi; tải lại dữ liệu.', 1;
         COMMIT TRANSACTION;
         SELECT @MaBuoiTap AS MaBuoiTap, @MaLichHen AS MaLichHen,
             @NoiDungTap AS NoiDungTap, @GhiChuTienDo AS GhiChuTienDo;

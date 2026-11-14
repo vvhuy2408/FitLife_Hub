@@ -29,11 +29,11 @@ DECLARE @DauSoHuu SYSNAME = N'FitLifeHub.Task7PTAB';
 DECLARE @PhienBan NVARCHAR(30) = N'task7-pt-ab-v1';
 
 IF @HanhDong IS NULL OR @HanhDong NOT IN (N'KIEM_TRA', N'AP_DUNG_B', N'KHOI_PHUC_A')
-    THROW 57700, N'HanhDong phải là KIEM_TRA, AP_DUNG_B hoặc KHOI_PHUC_A.', 1;
+    THROW 58700, N'HanhDong phải là KIEM_TRA, AP_DUNG_B hoặc KHOI_PHUC_A.', 1;
 IF DB_NAME() IN (N'master', N'model', N'msdb', N'tempdb') OR @TableID IS NULL
-    THROW 57701, N'Chọn CSDL thử có dbo.LICH_HEN_PT.', 1;
+    THROW 58701, N'Chọn CSDL thử có dbo.LICH_HEN_PT.', 1;
 IF @HanhDong <> N'KIEM_TRA' AND (@XacNhanCSDL IS NULL OR @XacNhanCSDL <> DB_NAME())
-    THROW 57703, N'Điền đúng DB_NAME() vào XacNhanCSDL trước khi thêm/bỏ index thử.', 1;
+    THROW 58703, N'Điền đúng DB_NAME() vào XacNhanCSDL trước khi thêm/bỏ index thử.', 1;
 
 DECLARE @BaoVe TABLE (Ten SYSNAME PRIMARY KEY, CotDau SYSNAME);
 INSERT @BaoVe (Ten, CotDau) VALUES
@@ -64,7 +64,7 @@ IF @HanhDong <> N'KIEM_TRA' AND EXISTS
           )
     )
 )
-    THROW 57706, N'Cần giữ đủ hai unique filtered index chống trùng lịch đúng cấu trúc trước khi thử A/B.', 1;
+    THROW 58706, N'Cần giữ đủ hai unique filtered index chống trùng lịch đúng cấu trúc trước khi thử A/B.', 1;
 
 -- Chỉ chấp nhận index đúng tên, cấu trúc và dấu sở hữu do file này tạo.
 DECLARE @MauIndex TABLE (Ten SYSNAME PRIMARY KEY, BoLoc NVARCHAR(100) NULL);
@@ -97,7 +97,7 @@ BEGIN TRY
             @Resource = N'FitLifeHub.Task7PTAB', @LockMode = N'Exclusive',
             @LockOwner = N'Transaction', @LockTimeout = 10000;
         IF @KetQuaKhoa < 0
-            THROW 57704, N'Không lấy được khóa cho thao tác index A/B.', 1;
+            THROW 58704, N'Không lấy được khóa cho thao tác index A/B.', 1;
     END;
 
     DECLARE @IndexDaCo TABLE (Ten SYSNAME PRIMARY KEY, IndexID INT, DungMau BIT);
@@ -139,7 +139,7 @@ BEGIN TRY
     JOIN sys.indexes i ON i.object_id = @TableID AND i.name = m.Ten;
 
     IF @HanhDong <> N'KIEM_TRA' AND EXISTS (SELECT 1 FROM @IndexDaCo WHERE DungMau = 0)
-        THROW 57705, N'Index trùng tên nhưng khác cấu trúc/dấu sở hữu; giữ nguyên để người tích hợp rà.', 1;
+        THROW 58705, N'Index trùng tên nhưng khác cấu trúc/dấu sở hữu; giữ nguyên để người tích hợp rà.', 1;
 
     IF @HanhDong = N'AP_DUNG_B'
     BEGIN

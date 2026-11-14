@@ -1,76 +1,78 @@
 ﻿PASS: SQL Server 2022, compatibility 160
-Environment: SQL Server 16.0.1220.3; Express Edition (64-bit); compatibility 160; isolated DB FitLife_Task7_PT_Test_b8bffda81c164b849c2dd8df4ea1a9d4
-  Chờ khóa: blocker=76; sessions=[78,79]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
-  DMV: session=78; blocker=76; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (61a06abd401c); chain=[78 -> 76]
-  DMV: session=79; blocker=78; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (61a06abd401c); chain=[79 -> 78 -> 76]
+PASS: Mã lỗi Task7 Vỹ không trùng các thủ tục Task6 cài chung
+Environment: SQL Server 16.0.1220.3; Express Edition (64-bit); compatibility 160; isolated DB FitLife_Task7_PT_Test_43cd5c8ca4f1417d812243224dfc1a16
+  Chờ khóa: blocker=77; sessions=[79,81]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
+  DMV: session=79; blocker=77; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (61a06abd401c); chain=[79 -> 77]
+  DMV: session=81; blocker=79; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (61a06abd401c); chain=[81 -> 79 -> 77]
 PASS: KB2 tranh buổi khả dụng cuối ở hai ca: quan sát cả hai phiên chờ khóa đăng ký trước khi giải phóng (thực tế 2/2; xem DMV ở trên)
 PASS: KB2 tranh buổi khả dụng cuối ở hai ca: mong đợi một thành công/một từ chối, thực tế mã [0,56007], không còn giao dịch mở
-  EXEC: 2026-11-14T12:51:01.8486956 → 2026-11-14T12:51:02.0203580; lỗi=0
-  EXEC: 2026-11-14T12:51:01.8523786 → 2026-11-14T12:51:02.0203580; lỗi=56007
+  EXEC: 2026-11-14T14:35:09.5518956 → 2026-11-14T14:35:09.9114137; lỗi=0
+  EXEC: 2026-11-14T14:35:09.5850481 → 2026-11-14T14:35:09.9124332; lỗi=56007
 PASS: Tranh buổi cuối: đúng 1 giữ chỗ, chưa trừ buổi
-  Chờ khóa: blocker=76; sessions=[78,79]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
-  DMV: session=78; blocker=76; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (61a06abd401c); chain=[78 -> 76]
-  DMV: session=79; blocker=76; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (98ec012aa510); chain=[79 -> 76]
+  Chờ khóa: blocker=77; sessions=[79,80]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
+  DMV: session=79; blocker=77; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (61a06abd401c); chain=[79 -> 77]
+  DMV: session=80; blocker=77; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (98ec012aa510); chain=[80 -> 77]
 PASS: KB2 hai hội viên tranh PT/ngày/ca: quan sát cả hai phiên chờ khóa đăng ký trước khi giải phóng (thực tế 2/2; xem DMV ở trên)
-PASS: KB2 hai hội viên tranh PT/ngày/ca: mong đợi một thành công/một từ chối, thực tế mã [56013,0], không còn giao dịch mở
-  EXEC: 2026-11-14T12:51:02.0754512 → 2026-11-14T12:51:02.1921601; lỗi=56013
-  EXEC: 2026-11-14T12:51:02.0784522 → 2026-11-14T12:51:02.1921601; lỗi=0
+PASS: KB2 hai hội viên tranh PT/ngày/ca: mong đợi một thành công/một từ chối, thực tế mã [56011,0], không còn giao dịch mở
+  EXEC: 2026-11-14T14:35:10.0421584 → 2026-11-14T14:35:10.1662480; lỗi=56011
+  EXEC: 2026-11-14T14:35:10.0482508 → 2026-11-14T14:35:10.1662480; lỗi=0
 PASS: Tranh ca PT: đúng 1 lịch, các bộ đếm giữ nguyên
-PASS: Hoàn thành thiếu PT; mong đợi/thực tế lỗi 57000/57000, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Hoàn thành lịch không tồn tại; mong đợi/thực tế lỗi 57001/57001, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Hoàn thành sai PT; mong đợi/thực tế lỗi 57003/57003, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Thiếu chính sách hoa hồng; mong đợi/thực tế lỗi 57010/57010, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Chính sách chồng kỳ; mong đợi/thực tế lỗi 57010/57010, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Chính sách khác 10%; mong đợi/thực tế lỗi 57010/57010, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Nguồn giá trùng cùng giá; mong đợi/thực tế lỗi 57011/57011, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Nguồn giá thiếu; mong đợi/thực tế lỗi 57011/57011, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Lỗi ghi hoa hồng rollback trạng thái, chi tiết và số buổi; mong đợi/thực tế lỗi 57991/57991, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Hoàn thành thiếu PT; mong đợi/thực tế lỗi 58000/58000, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Hoàn thành lịch không tồn tại; mong đợi/thực tế lỗi 58001/58001, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Hoàn thành sai PT; mong đợi/thực tế lỗi 58003/58003, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Thiếu chính sách hoa hồng; mong đợi/thực tế lỗi 58010/58010, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Chính sách chồng kỳ; mong đợi/thực tế lỗi 58010/58010, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Chính sách khác 10%; mong đợi/thực tế lỗi 58010/58010, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Nguồn hóa đơn khác chi nhánh được phép nhưng sai chủ vẫn bị từ chối; mong đợi/thực tế lỗi 58011/58011, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Nguồn giá trùng cùng giá; mong đợi/thực tế lỗi 58011/58011, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Nguồn giá thiếu; mong đợi/thực tế lỗi 58011/58011, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Lỗi ghi hoa hồng rollback trạng thái, chi tiết và số buổi; mong đợi/thực tế lỗi 58991/58991, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Hoàn thành đầu: trừ 1, đúng 1 chi tiết/hoa hồng, giá lúc bán 1 triệu thay vì giá niêm yết 6 triệu
-PASS: Hoàn thành lần hai giữ nguyên dữ liệu; mong đợi/thực tế lỗi 57004/57004, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Không hoàn thành lịch đã hủy; mong đợi/thực tế lỗi 57004/57004, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Không sửa tiến độ buổi của PT khác; mong đợi/thực tế lỗi 57033/57033, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Hoàn thành lần hai giữ nguyên dữ liệu; mong đợi/thực tế lỗi 58004/58004, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Không hoàn thành lịch đã hủy; mong đợi/thực tế lỗi 58004/58004, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Không sửa tiến độ buổi của PT khác; mong đợi/thực tế lỗi 58033/58033, dữ liệu giữ nguyên, giao dịch đóng
 PASS: PT sửa tiến độ sau buổi qua quyền thật, không trừ thêm buổi
-PASS: InBody sai PT; mong đợi/thực tế lỗi 57105/57105, dữ liệu giữ nguyên, giao dịch đóng
-PASS: InBody sai hội viên; mong đợi/thực tế lỗi 57106/57106, dữ liệu giữ nguyên, giao dịch đóng
-PASS: InBody chỉ số không dương; mong đợi/thực tế lỗi 57101/57101, dữ liệu giữ nguyên, giao dịch đóng
-PASS: InBody BMI vượt miền lưu; mong đợi/thực tế lỗi 57102/57102, dữ liệu giữ nguyên, giao dịch đóng
+PASS: InBody sai PT; mong đợi/thực tế lỗi 58105/58105, dữ liệu giữ nguyên, giao dịch đóng
+PASS: InBody sai hội viên; mong đợi/thực tế lỗi 58106/58106, dữ liệu giữ nguyên, giao dịch đóng
+PASS: InBody chỉ số không dương; mong đợi/thực tế lỗi 58101/58101, dữ liệu giữ nguyên, giao dịch đóng
+PASS: InBody BMI vượt miền lưu; mong đợi/thực tế lỗi 58102/58102, dữ liệu giữ nguyên, giao dịch đóng
 PASS: InBody thêm đúng PT qua wrapper: BMI 65/1,7² = 22,49
 PASS: InBody sửa đúng mã, BMI tính lại; không thêm đo/trừ buổi/hoa hồng
-PASS: InBody mã sửa không tồn tại; mong đợi/thực tế lỗi 57108/57108, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Hội viên khác không gửi đánh giá; mong đợi/thực tế lỗi 57204/57204, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Điểm sao 0 ngoài 1–5; mong đợi/thực tế lỗi 57201/57201, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Điểm sao 6 ngoài 1–5; mong đợi/thực tế lỗi 57201/57201, dữ liệu giữ nguyên, giao dịch đóng
+PASS: InBody mã sửa không tồn tại; mong đợi/thực tế lỗi 58108/58108, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Hội viên khác không gửi đánh giá; mong đợi/thực tế lỗi 58204/58204, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Điểm sao 0 ngoài 1–5; mong đợi/thực tế lỗi 58201/58201, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Điểm sao 6 ngoài 1–5; mong đợi/thực tế lỗi 58201/58201, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Hội viên đúng gửi đánh giá qua quyền thật
-PASS: Gửi đánh giá lần hai bị từ chối; mong đợi/thực tế lỗi 57206/57206, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Trigger cấm quay lui lịch hoàn thành; mong đợi/thực tế lỗi 57600/57600, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Gửi đánh giá lần hai bị từ chối; mong đợi/thực tế lỗi 58206/58206, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Trigger cấm quay lui lịch hoàn thành; mong đợi/thực tế lỗi 58600/58600, dữ liệu giữ nguyên, giao dịch đóng
 PASS: FK chặn xóa buổi đã có InBody/đánh giá/hoa hồng trước khi AFTER trigger chạy; mong đợi/thực tế lỗi 547/547, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Trigger chặn InBody sai chủ; mong đợi/thực tế lỗi 57603/57603, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Trigger chặn tạo buổi dưới lịch DaDat; mong đợi/thực tế lỗi 57602/57602, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Trigger chặn InBody sai chủ; mong đợi/thực tế lỗi 58603/58603, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Trigger chặn tạo buổi dưới lịch DaDat; mong đợi/thực tế lỗi 58602/58602, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Đủ 12 khoản hoa hồng chính xác theo làm tròn lũy kế
 PASS: Đủ 12 buổi: tổng 100.000đ, số buổi 0 và gói HetHan
-  Chờ khóa: blocker=76; sessions=[78,79]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
-  DMV: session=78; blocker=79; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (98ec012aa510); chain=[78 -> 79 -> 76]
-  DMV: session=79; blocker=76; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (98ec012aa510); chain=[79 -> 76]
+  Chờ khóa: blocker=77; sessions=[79,80]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
+  DMV: session=79; blocker=80; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (98ec012aa510); chain=[79 -> 80 -> 77]
+  DMV: session=80; blocker=77; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 6:72057594048675840 (98ec012aa510); chain=[80 -> 77]
 PASS: Hai PT request hoàn thành cùng lịch: quan sát cả hai phiên chờ khóa đăng ký trước khi giải phóng (thực tế 2/2; xem DMV ở trên)
-PASS: Hai PT request hoàn thành cùng lịch: mong đợi một thành công/một từ chối, thực tế mã [57004,0], không còn giao dịch mở
-  EXEC: 2026-11-14T12:51:02.7731557 → 2026-11-14T12:51:02.9339956; lỗi=57004
-  EXEC: 2026-11-14T12:51:02.7771605 → 2026-11-14T12:51:02.9339956; lỗi=0
+PASS: Hai PT request hoàn thành cùng lịch: mong đợi một thành công/một từ chối, thực tế mã [58004,0], không còn giao dịch mở
+  EXEC: 2026-11-14T14:35:11.0528206 → 2026-11-14T14:35:11.2044882; lỗi=58004
+  EXEC: 2026-11-14T14:35:11.0599369 → 2026-11-14T14:35:11.2033800; lỗi=0
 PASS: Sau xác nhận đồng thời chỉ 1 buổi, 1 lần trừ
 PASS: Tạo mục tiêu đúng hội viên đang thực hiện
-PASS: Không sửa mục tiêu hội viên khác; mong đợi/thực tế lỗi 57403/57403, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Mục tiêu sai loại; mong đợi/thực tế lỗi 57400/57400, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Mục tiêu mới phải đang thực hiện; mong đợi/thực tế lỗi 57401/57401, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Không sửa mục tiêu hội viên khác; mong đợi/thực tế lỗi 58403/58403, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Mục tiêu sai loại; mong đợi/thực tế lỗi 58400/58400, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Mục tiêu mới phải đang thực hiện; mong đợi/thực tế lỗi 58401/58401, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Mục tiêu sửa trạng thái và đối chiếu InBody gần nhất
-PASS: Có role nhưng chưa ánh xạ danh tính bị từ chối; mong đợi/thực tế lỗi 57500/57500, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Có role nhưng chưa ánh xạ danh tính bị từ chối; mong đợi/thực tế lỗi 58500/58500, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Hội viên không SELECT bảng toàn bộ; mong đợi/thực tế lỗi 229/229, dữ liệu giữ nguyên, giao dịch đóng
 PASS: PT không tự sửa bộ đếm; mong đợi/thực tế lỗi 229/229, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Không gọi core SP để giả mã PT; mong đợi/thực tế lỗi 229/229, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Helper danh tính không có quyền gọi trực tiếp; mong đợi/thực tế lỗi 229/229, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Role hội viên không có quyền hoàn thành buổi; mong đợi/thực tế lỗi 229/229, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Quản lý không xem chi nhánh khác; mong đợi/thực tế lỗi 57304/57304, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Quản lý không xem chi nhánh khác; mong đợi/thực tế lỗi 58304/58304, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Quản lý xem đúng chi nhánh qua quyền thật
 PASS: Lịch dạy ngày trống trả tập rỗng
-PASS: Không cho PT nghỉ khi có lịch sắp tới; mong đợi/thực tế lỗi 57607/57607, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Không cho PT nghỉ khi có lịch sắp tới; mong đợi/thực tế lỗi 58607/58607, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Đặt/hủy qua role giữ nguyên buổi
 PASS: A/B từ chối transaction ngoài mà không hủy hoặc làm hỏng transaction bên gọi
 PASS: A/B tắt implicit transactions và không để giao dịch mở
@@ -79,10 +81,14 @@ PASS: A/B lịch dạy giữ nguyên kết quả và dữ liệu nghiệp vụ
 PASS: A/B đặt lịch: cùng đầu ra nghiệp vụ và số giữ chỗ, khôi phục đúng dòng của từng lượt
 PASS: A/B từ chối xóa index thiếu dấu sở hữu
 PASS: Khôi phục A chạy lại được, giữ hai unique filtered index
-PASS: Trigger chặn ca mới chồng giờ; mong đợi/thực tế lỗi 57609/57609, dữ liệu giữ nguyên, giao dịch đóng
-PASS: Không sửa giờ ca đã có lịch; mong đợi/thực tế lỗi 57608/57608, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Trigger chặn ca mới chồng giờ; mong đợi/thực tế lỗi 58609/58609, dữ liệu giữ nguyên, giao dịch đóng
+PASS: Không sửa giờ ca đã có lịch; mong đợi/thực tế lỗi 58608/58608, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Bộ assert truy vấn PT đạt và đóng transaction
 PASS: Cài lại Task7 giữ nguyên dữ liệu
 PASS: Bộ cài SQLCMD chạy đúng thứ tự, giữ nguyên dữ liệu
-Đã xóa đúng CSDL thử của lượt này: FitLife_Task7_PT_Test_b8bffda81c164b849c2dd8df4ea1a9d4
-SUCCESS: 70 kiểm tra tích hợp PT cô lập; không phải dữ liệu chung, review nhóm hoặc benchmark hiệu năng.
+PASS: Tích hợp thanh toán/gia hạn khác chi nhánh -> đặt -> hoàn thành -> InBody/đánh giá/báo cáo
+  Assertion tích hợp PT: 8
+PASS: Task7 CA_DAY tương thích đặt/hủy Spa có MaChuyenMon và bảo vệ ca chỉ Spa tham chiếu
+  Assertion tương thích Spa: 9
+Đã xóa đúng CSDL thử của lượt này: FitLife_Task7_PT_Test_43cd5c8ca4f1417d812243224dfc1a16
+SUCCESS: 74 kiểm tra tích hợp PT cô lập; không phải dữ liệu chung, review nhóm hoặc benchmark hiệu năng.

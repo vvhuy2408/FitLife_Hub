@@ -1,6 +1,6 @@
 # Task 7 — Vỹ: hoàn thành buổi, InBody và đánh giá
 
-Phiên bản `task7-nghiep-vu-pt-v1`, ngày 14/11/2026. Chủ phần triển khai: Vỹ. Hướng dẫn này mô tả mã SQL, chưa thay cho biên bản review hoặc kết quả tích hợp của nhóm. Nguồn thiết kế là báo cáo hiện hành: BR-PT06, BR-SES01–06, BR-INB01–02, BR-REV02–04, BR-PKG04 và RB-REL-09/10/14; Word giao việc Task 7 là nguồn phạm vi.
+Phiên bản `task7-nghiep-vu-pt-v2`, ngày 14/11/2026, sau merge Task 6 tại `455e59b`. Chủ phần triển khai: Vỹ. Hướng dẫn này mô tả mã SQL, chưa thay cho biên bản review hoặc kết quả tích hợp của nhóm. Nguồn thiết kế là báo cáo hiện hành: BR-PT06, BR-SES01–06, BR-INB01–02, BR-REV02–04, BR-PKG04 và RB-REL-09/10/14; Word giao việc Task 7 là nguồn phạm vi.
 
 ## Cài đặt và dữ liệu cần có
 
@@ -12,7 +12,7 @@ Chọn CSDL thử SQL Server 2022, compatibility 160 đã cài schema/FK bằng 
 
 Các file dùng `CREATE OR ALTER`, không tạo dữ liệu nghiệp vụ hoặc xóa dữ liệu cũ. Dùng bộ [quyền Task 7](task7-quyen-pt.sql) và [trigger bảo vệ PT](../05-trigger/task7-bao-ve-pt.sql) theo hướng dẫn bàn giao chung. Thủ tục trong tài liệu này là phần xử lý nghiệp vụ; điểm gọi phải xác thực danh tính và cấp quyền phù hợp trước khi truyền `MaHLV`/`MaHV`. Tự truyền một mã đúng không chứng minh người gọi sở hữu mã đó.
 
-Dữ liệu thử cần có hội viên, PT, ca và đăng ký hợp lệ. Mỹ cung cấp kỳ công tác và đúng một chính sách `GoiPT` cho chi nhánh/ngày tập, `TrangThai = HieuLuc`, `TyLeHoaHong = 10`, `DonGia IS NULL`. Hóa đơn của Quyên phải đúng hội viên/chi nhánh đăng ký và có đúng một dòng theo `(MaHD, MaGoi)`, `SoLuong > 0`. Giá dùng để tính hoa hồng là `CHI_TIET_HOA_DON.DonGia`, không phải giá danh mục hoặc tiền sau voucher. Không tự tạo chính sách còn thiếu trong thủ tục hoàn thành.
+Dữ liệu thử cần có hội viên, PT, ca và đăng ký hợp lệ. Mỹ cung cấp kỳ công tác và đúng một chính sách `GoiPT` cho chi nhánh/ngày tập, `TrangThai = HieuLuc`, `TyLeHoaHong = 10`, `DonGia IS NULL`. Hóa đơn của Quyên phải đúng hội viên và có đúng một dòng theo `(MaHD, MaGoi)`, `SoLuong > 0`. Chi nhánh hóa đơn có thể khác chi nhánh tập khi gia hạn PT giữ quyền tại cơ sở cũ; lịch vẫn phải đúng `DANG_KY_GOI.MaCN`, công tác/chính sách/hoa hồng theo chi nhánh buổi. Giá dùng để tính hoa hồng là `CHI_TIET_HOA_DON.DonGia` một đơn vị gói trước voucher, không nhân `SoLuong`, không lấy giá danh mục mới hoặc tiền sau voucher. Không tự tạo chính sách còn thiếu trong thủ tục hoàn thành.
 
 ## Tham số và kết quả
 
@@ -36,7 +36,7 @@ DECLARE @MaHLV INT = NULL, @MaHV INT = NULL, @MaLichHen INT = NULL;
 DECLARE @MaBuoiTap INT, @MaInBody INT = NULL, @MaDanhGia INT;
 DECLARE @NgayDo DATE = CONVERT(DATE, DATEADD(HOUR, 7, SYSUTCDATETIME()));
 IF @MaHLV IS NULL OR @MaHV IS NULL OR @MaLichHen IS NULL
-    THROW 57990, N'Điền mã PT, hội viên và lịch thử trước khi chạy.', 1;
+    THROW 58990, N'Điền mã PT, hội viên và lịch thử trước khi chạy.', 1;
 
 EXEC dbo.sp_HoanThanhBuoiPT
     @MaHLV = @MaHLV, @MaLichHen = @MaLichHen,
@@ -82,21 +82,23 @@ Ngày tập và ngày đo là ngày Việt Nam. `ThoiDiemHoanThanh`, `ThoiGianGh
 
 ## Mã lỗi nghiệp vụ
 
+Bản v2 chuyển các mã Task 7 Vỹ từ `57xxx` sang `58xxx` vì dải cũ trùng Task 6 của Mỹ/Quyên. Ví dụ hoàn thành sai PT từ `57003` thành `58003`, InBody sai PT từ `57105` thành `58105`, đánh giá lặp từ `57206` thành `58206`. Tên/đầu vào SP không đổi; điểm gọi dùng mã số cũ cần cập nhật ánh xạ.
+
 | Mã | Ý nghĩa |
 | :--- | :--- |
-| `57000` | Thiếu/sai mã PT hoặc lịch |
-| `57001–57002` | Lịch/đăng ký không tồn tại hoặc liên kết đổi |
-| `57003–57005` | Sai PT, trạng thái lịch không `DaDat`, hoặc sai HV/CN/trạng thái liên kết |
-| `57006–57008` | Đăng ký không hợp lệ/hết buổi, giữ chỗ vượt số buổi, hoặc lịch đã có chi tiết bất thường |
-| `57009–57011` | Công tác không hợp lệ, chính sách thiếu/trùng/sai, hoặc nguồn hóa đơn/giá thiếu/trùng/sai |
-| `57012` | Trùng khóa buổi tập/hoa hồng khi ghi |
-| `57030–57034` | Sửa tiến độ: sai đầu vào, buổi thiếu, liên kết đổi, sai PT, hoặc buổi chưa hoàn thành |
-| `57100–57102` | InBody: thiếu đầu vào, chỉ số không dương, hoặc BMI sau làm tròn không lưu được trong schema |
-| `57103–57104` | InBody: buổi thiếu hoặc liên kết thay đổi |
-| `57105–57107` | InBody: sai PT, sai HV, hoặc buổi chưa hoàn thành |
-| `57108–57109` | InBody: mã cần sửa không tồn tại hoặc không thuộc đúng PT/HV/buổi |
-| `57200–57203` | Đánh giá: sai đầu vào/sao, buổi thiếu hoặc liên kết thay đổi |
-| `57204–57206` | Đánh giá: sai hội viên, buổi chưa hoàn thành, hoặc đã đánh giá |
+| `58000` | Thiếu/sai mã PT hoặc lịch |
+| `58001–58002` | Lịch/đăng ký không tồn tại hoặc liên kết đổi |
+| `58003–58005` | Sai PT, trạng thái lịch không `DaDat`, hoặc sai HV/CN/trạng thái liên kết |
+| `58006–58008` | Đăng ký không hợp lệ/hết buổi, giữ chỗ vượt số buổi, hoặc lịch đã có chi tiết bất thường |
+| `58009–58011` | Công tác không hợp lệ, chính sách thiếu/trùng/sai, hoặc nguồn hóa đơn/giá thiếu/trùng/sai |
+| `58012` | Trùng khóa buổi tập/hoa hồng khi ghi |
+| `58030–58034` | Sửa tiến độ: sai đầu vào, buổi thiếu, liên kết đổi, sai PT, hoặc buổi chưa hoàn thành |
+| `58100–58102` | InBody: thiếu đầu vào, chỉ số không dương, hoặc BMI sau làm tròn không lưu được trong schema |
+| `58103–58104` | InBody: buổi thiếu hoặc liên kết thay đổi |
+| `58105–58107` | InBody: sai PT, sai HV, hoặc buổi chưa hoàn thành |
+| `58108–58109` | InBody: mã cần sửa không tồn tại hoặc không thuộc đúng PT/HV/buổi |
+| `58200–58203` | Đánh giá: sai đầu vào/sao, buổi thiếu hoặc liên kết thay đổi |
+| `58204–58206` | Đánh giá: sai hội viên, buổi chưa hoàn thành, hoặc đã đánh giá |
 
 ## Giới hạn và điểm cần ghép
 

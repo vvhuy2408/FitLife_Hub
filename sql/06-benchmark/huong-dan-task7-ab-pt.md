@@ -45,7 +45,8 @@ Lưu kết quả nhỏ trong `minh-chung/KB2/<ma-phep-do>/` và `minh-chung/KB6/
 
 ## 4. Điểm nguồn cần giữ rõ khi bàn giao
 
-- Báo cáo mục 2.1 (ghi chú ngày 13/11) và BR-PT07 bỏ quản lý chuyên môn/chứng chỉ PT. Word Task 7 còn yêu cầu chuyên môn/chứng chỉ; triển khai mới theo báo cáo, giữ rõ khác biệt để nhóm cập nhật phân công. `Final.sql` còn `HLV_CHUYEN_MON`, không tự xóa bảng nguồn trong phép thử index.
+- Báo cáo mục 2.1 (ghi chú ngày 13/11) và BR-PT07 bỏ quản lý chuyên môn/chứng chỉ PT. Word Task 7 còn yêu cầu chuyên môn/chứng chỉ; triển khai mới theo báo cáo, giữ rõ khác biệt để nhóm cập nhật phân công. `Final.sql` sau merge đã bỏ `HLV_CHUYEN_MON`; phép thử index không tạo lại bảng này hoặc tự xóa bảng nếu CSDL cũ còn giữ.
+- Mã lỗi riêng script A/B và các SP Task 7 Vỹ dùng `58xxx` sau merge để tránh trùng mã Task 6 mới. Lỗi A/B là `587xx`; guard transaction bên gọi vẫn dùng RAISERROR số `50000`.
 - `CHINH_SACH_HOA_HONG` vẫn xuất hiện ở báo cáo RB-REL-14 và `Final.sql`; ghi chú 13/11 không nói bỏ bảng này. Hoàn thành buổi phải dùng đúng điều kiện chính sách/nguồn giá theo bản nghiệp vụ được tích hợp. File A/B không tạo chính sách hoặc tự chốt cách tính mới.
 - Mẫu Task 3 cũ còn TODO và mô tả trạng thái tại ngày viết. Dùng hợp đồng/thủ tục Task 7 thực khi chạy, ghi tên và hash; không biến mô tả kỳ vọng trong mẫu thành kết quả đã đo.
 

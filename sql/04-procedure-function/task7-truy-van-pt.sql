@@ -76,9 +76,9 @@ AS
 BEGIN
     SET NOCOUNT ON;
     IF @MaHLV IS NULL OR @NgayTap IS NULL
-        THROW 57300, N'Cần MaHLV và NgayTap để xem lịch dạy.', 1;
+        THROW 58300, N'Cần MaHLV và NgayTap để xem lịch dạy.', 1;
     IF NOT EXISTS (SELECT 1 FROM dbo.HUAN_LUYEN_VIEN WHERE MaHLV = @MaHLV)
-        THROW 57301, N'Hồ sơ PT không tồn tại.', 1;
+        THROW 58301, N'Hồ sơ PT không tồn tại.', 1;
 
     SELECT lh.MaLichHen, lh.MaHLV, ns.HoTen AS HoTenHLV,
            lh.MaHV, hv.HoTen AS HoTenHoiVien, lh.MaDK, lh.MaCN,
@@ -103,13 +103,13 @@ BEGIN
     SET NOCOUNT ON;
     IF @MaHLV IS NULL OR NOT EXISTS
         (SELECT 1 FROM dbo.HUAN_LUYEN_VIEN WHERE MaHLV = @MaHLV)
-        THROW 57301, N'Hồ sơ PT không tồn tại.', 1;
+        THROW 58301, N'Hồ sơ PT không tồn tại.', 1;
     IF @Nam IS NULL OR @Nam NOT BETWEEN 1 AND 9999
        OR @Thang IS NULL OR @Thang NOT BETWEEN 1 AND 12
-        THROW 57302, N'Năm/tháng không hợp lệ.', 1;
+        THROW 58302, N'Năm/tháng không hợp lệ.', 1;
     SET @NgayBaoCao = ISNULL(@NgayBaoCao, CONVERT(DATE, DATEADD(HOUR, 7, SYSUTCDATETIME())));
     IF @NgayBaoCao < CONVERT(DATE, '00010331', 112)
-        THROW 57303, N'Ngày báo cáo không đủ 90 ngày trong miền DATE.', 1;
+        THROW 58303, N'Ngày báo cáo không đủ 90 ngày trong miền DATE.', 1;
 
     DECLARE @DauThang DATE = DATEFROMPARTS(@Nam, @Thang, 1);
     DECLARE @CuoiThang DATE = EOMONTH(@DauThang);
@@ -146,15 +146,15 @@ BEGIN
         WHERE ns.MaNV = @MaNguoiXem
           AND (cv.TenCV = N'GiamDoc' OR (cv.TenCV = N'QuanLy' AND ns.MaCN_HienTai = @MaCN))
     )
-        THROW 57304, N'Người xem không có quyền quản lý chi nhánh này.', 1;
+        THROW 58304, N'Người xem không có quyền quản lý chi nhánh này.', 1;
     IF NOT EXISTS (SELECT 1 FROM dbo.CHI_NHANH WHERE MaCN = @MaCN)
-        THROW 57305, N'Chi nhánh không tồn tại.', 1;
+        THROW 58305, N'Chi nhánh không tồn tại.', 1;
     IF @Nam IS NULL OR @Nam NOT BETWEEN 1 AND 9999
        OR @Thang IS NULL OR @Thang NOT BETWEEN 1 AND 12
-        THROW 57302, N'Năm/tháng không hợp lệ.', 1;
+        THROW 58302, N'Năm/tháng không hợp lệ.', 1;
     SET @NgayBaoCao = ISNULL(@NgayBaoCao, CONVERT(DATE, DATEADD(HOUR, 7, SYSUTCDATETIME())));
     IF @NgayBaoCao < CONVERT(DATE, '00010331', 112)
-        THROW 57303, N'Ngày báo cáo không đủ 90 ngày trong miền DATE.', 1;
+        THROW 58303, N'Ngày báo cáo không đủ 90 ngày trong miền DATE.', 1;
     DECLARE @DauThang DATE = DATEFROMPARTS(@Nam, @Thang, 1);
     DECLARE @CuoiThang DATE = EOMONTH(@DauThang);
     DECLARE @DauKPI DATE = DATEADD(DAY, -89, @NgayBaoCao);
@@ -172,7 +172,7 @@ BEGIN
     SET NOCOUNT ON;
     IF @MaHLV IS NULL OR NOT EXISTS
         (SELECT 1 FROM dbo.HUAN_LUYEN_VIEN WHERE MaHLV = @MaHLV)
-        THROW 57301, N'Hồ sơ PT không tồn tại.', 1;
+        THROW 58301, N'Hồ sơ PT không tồn tại.', 1;
     SET @NgayXem = ISNULL(@NgayXem, CONVERT(DATE, DATEADD(HOUR, 7, SYSUTCDATETIME())));
 
     SELECT dk.MaHV, hv.HoTen AS HoTenHoiVien, dk.MaDK, dk.MaGoi, g.TenGoi, dk.MaCN,
@@ -206,9 +206,9 @@ AS
 BEGIN
     SET NOCOUNT ON;
     IF @MaCN IS NULL OR @NgayTap IS NULL
-        THROW 57306, N'Cần chi nhánh và ngày tập để tra cứu PT.', 1;
+        THROW 58306, N'Cần chi nhánh và ngày tập để tra cứu PT.', 1;
     IF NOT EXISTS (SELECT 1 FROM dbo.CHI_NHANH WHERE MaCN = @MaCN AND TrangThai = N'HoatDong')
-        THROW 57305, N'Chi nhánh không tồn tại hoặc đang ngừng hoạt động.', 1;
+        THROW 58305, N'Chi nhánh không tồn tại hoặc đang ngừng hoạt động.', 1;
     SELECT h.MaHLV, ns.HoTen, h.HangHLV, h.TrangThai, @MaCN AS MaCN, cn.TenCN,
            @NgayTap AS NgayTap
     FROM dbo.HUAN_LUYEN_VIEN AS h
@@ -232,13 +232,13 @@ AS
 BEGIN
     SET NOCOUNT ON;
     IF @MaHV IS NULL OR @MaCN IS NULL OR @NgayTap IS NULL
-        THROW 57306, N'Cần hội viên, chi nhánh và ngày tập để tra cứu lịch.', 1;
+        THROW 58306, N'Cần hội viên, chi nhánh và ngày tập để tra cứu lịch.', 1;
     IF NOT EXISTS (SELECT 1 FROM dbo.HOI_VIEN WHERE MaHV = @MaHV)
-        THROW 57307, N'Hội viên không tồn tại.', 1;
+        THROW 58307, N'Hội viên không tồn tại.', 1;
     IF NOT EXISTS (SELECT 1 FROM dbo.CHI_NHANH WHERE MaCN = @MaCN AND TrangThai = N'HoatDong')
-        THROW 57305, N'Chi nhánh không tồn tại hoặc đang ngừng hoạt động.', 1;
+        THROW 58305, N'Chi nhánh không tồn tại hoặc đang ngừng hoạt động.', 1;
     IF @MaHLV IS NOT NULL AND NOT EXISTS (SELECT 1 FROM dbo.HUAN_LUYEN_VIEN WHERE MaHLV = @MaHLV)
-        THROW 57301, N'Hồ sơ PT không tồn tại.', 1;
+        THROW 58301, N'Hồ sơ PT không tồn tại.', 1;
     DECLARE @HienTaiVN DATETIME2(7) = DATEADD(HOUR, 7, SYSUTCDATETIME());
     SELECT h.MaHLV, ns.HoTen, h.HangHLV, @MaCN AS MaCN, @NgayTap AS NgayTap,
            ca.MaCa, ca.TenCa, ca.GioBatDau, ca.GioKetThuc

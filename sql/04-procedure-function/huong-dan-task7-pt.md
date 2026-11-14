@@ -1,12 +1,18 @@
 # Task 7 — Phần Vỹ: PT, buổi tập, InBody, đánh giá và mục tiêu
 
-Ngày thực hiện: 14/11/2026. Phiên bản: `task7-pt-v1`. Đã triển khai và kiểm thử trên CSDL cô lập; chưa nạp vào CSDL chung hoặc nhận review Huy.
+Ngày thực hiện: 14/11/2026. Phiên bản: `task7-pt-v2`, rà lại sau merge Task 6 tại `455e59b`. Đã triển khai và kiểm thử trên CSDL cô lập; chưa nạp vào CSDL chung hoặc nhận review Huy.
 
 ## Phạm vi và nguồn
 
 Nguồn phân công là `Task mức vật lí.docx` tại thư mục cha, phần “Task 7 — Hoàn thiện nghiệp vụ CSDL”, mục Vỹ. Quy tắc thiết kế lấy từ [báo cáo hiện hành](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md), nhất là mục 1.8, BR-PT/SES/INB/REV/GOAL, RB-REL-09/10/14 và từ điển dữ liệu; đối chiếu [đặc tả](../../docs/dac-ta/Dac_Ta_Nghiep_Vu_FitLife_Hub.md) và [Final.sql](../01-schema/Final.sql).
 
-Word còn giao hoàn thiện chuyên môn/chứng chỉ PT. Báo cáo ngày 13/11 đã bỏ nghiệp vụ này tại phần mở đầu mục 2 và BR-PT07; mục 2.2–2.4, 3.1 và DDL còn phiên bản cũ. Bản Task 7 không dùng hoặc bổ sung `HLV_CHUYEN_MON`, không tự xóa bảng/dữ liệu cũ. `CHUYEN_MON` của Spa và `CHINH_SACH_HOA_HONG` vẫn được giữ. Đây là điểm lệch nguồn đã xác định, không phải kết luận đã đồng bộ toàn bộ thiết kế.
+Word còn giao hoàn thiện chuyên môn/chứng chỉ PT. Báo cáo ngày 13/11 đã bỏ nghiệp vụ này tại phần mở đầu mục 2 và BR-PT07; mục 2.2–2.4 và 3.1 còn bản thiết kế cũ. Sau merge, `Final.sql` và `tables-pt.sql` đã bỏ `HLV_CHUYEN_MON`; `CHUYEN_MON` thuộc phần Spa của Huy. Bản Task 7 không cần bảng chứng chỉ; nếu CSDL cũ vẫn còn bảng này thì không tự xóa dữ liệu. `CHINH_SACH_HOA_HONG` vẫn được giữ. Đây không phải kết luận đã đồng bộ toàn bộ sơ đồ/tài liệu.
+
+## Điều chỉnh sau merge Task 6
+
+- `sp_HoanThanhBuoiPT` chấp nhận chi nhánh hóa đơn khác chi nhánh tập khi gia hạn PT. `sp_TaoDangKyGoi` giữ chi nhánh đăng ký PT cũ, còn hóa đơn online thuộc chi nhánh hồ sơ hội viên. Nguồn giá vẫn phải đúng hóa đơn/hội viên/gói; lịch, công tác, chính sách và hoa hồng vẫn phải đúng chi nhánh tập.
+- Mã lỗi riêng Task 7 Vỹ chuyển từ `57xxx` sang `58xxx` để tránh trùng mã báo cáo/thanh toán mới của Mỹ/Quyên. Tên và tham số SP giữ nguyên. Bảng ánh xạ mã lỗi phía API hoặc bộ thử dùng mã cũ phải được cập nhật; không sửa mã Task 6 của người khác. Các log/mục bàn giao v1 là lịch sử, không dùng làm bảng mã hiện tại.
+- Bộ thử cài thêm các thủ tục/trigger Task 6 thực của Huy, Quyên, Mỹ và Spa trong cùng CSDL GUID; kiểm luồng gia hạn khác chi nhánh, nguồn giá trước voucher và tương tác với danh mục ca Spa. Bộ cài PT vẫn chỉ cài phần PT; bộ cài hệ thống do Quyên ghép.
 
 ## Những phần đã làm
 
@@ -69,7 +75,7 @@ Tham số, tập kết quả, mã lỗi và EXEC mẫu của từng chức năng
 
 ## Dữ liệu nhỏ và luồng bàn giao
 
-Seed chung cần có chi nhánh hoạt động, nhân sự PT đúng chức vụ, hồ sơ HLV và đúng một kỳ công tác tại ngày tập; hội viên, hóa đơn và đăng ký PT đúng chủ/chi nhánh; ca hợp lệ. Có thể lấy các mã được bàn giao từ [seed Task 5 PT](../../data-gen/task5-pt.md). Các script cũ có dữ liệu chứng chỉ theo thiết kế trước; Task 7 không phụ thuộc chúng.
+Seed chung cần có chi nhánh hoạt động, nhân sự PT đúng chức vụ, hồ sơ HLV và đúng một kỳ công tác tại ngày tập; hội viên, hóa đơn và đăng ký PT đúng chủ; lịch đúng chi nhánh đăng ký, ca hợp lệ. Hóa đơn không bắt buộc cùng chi nhánh tập khi gia hạn giữ quyền PT cũ. Có thể lấy các mã được bàn giao từ [seed Task 5 PT](../../data-gen/task5-pt.md); bản seed sau merge đã bỏ dữ liệu chứng chỉ PT.
 
 Hoàn thành buổi cần đúng một dòng `CHI_TIET_HOA_DON` theo `(MaHD,MaGoi)`, lấy `DonGia` một đơn vị gói trước voucher, và đúng một chính sách theo chi nhánh/`GoiPT`/ngày tập, `HieuLuc`, `TyLeHoaHong=10`, `DonGia IS NULL`. Mỹ chuẩn bị chính sách; Quyên bảo vệ nguồn hóa đơn; Vỹ từ chối thiếu/trùng/sai nguồn, không tạo chính sách thay Mỹ. Gói 1.000.000đ/12 buổi cho các khoản đầu 8.333đ, 8.334đ, 8.333đ, tổng đủ 12 buổi là 100.000đ.
 
@@ -87,7 +93,7 @@ Luồng ghép: đặt → hoàn thành → lưu InBody → gửi đánh giá →
 
 DBA tạo database user, ánh xạ `sys.database_principals.sid` vào `dbo.PT_DANH_TINH_SQL`, rồi thêm đúng role. Bảng này chỉ hỗ trợ phân quyền, không thay mô hình tài khoản ứng dụng. Không tự tạo login, mật khẩu hoặc gán mã thật. Mẫu DBA nằm ở cuối [script quyền](task7-quyen-pt.sql).
 
-Các role bị từ chối đọc/ghi trực tiếp bảng nghiệp vụ PT, đăng ký và bảng ánh xạ; bị từ chối gọi SP `dbo` để giả mã chủ thể. Chuỗi quyền cùng chủ sở hữu `dbo` cho phép wrapper gọi SP nội bộ. Không có `EXECUTE AS OWNER` hoặc cấp quyền gọi helper `sp_DanhTinh` trực tiếp. User thiếu ánh xạ nhận `57500`, hồ sơ PT không hợp lệ `57501`, chức vụ quản lý không hợp lệ `57502`; lỗi SQL `229` biểu thị thao tác chưa được cấp quyền.
+Các role bị từ chối đọc/ghi trực tiếp bảng nghiệp vụ PT, đăng ký và bảng ánh xạ; bị từ chối gọi SP `dbo` để giả mã chủ thể. Chuỗi quyền cùng chủ sở hữu `dbo` cho phép wrapper gọi SP nội bộ. Không có `EXECUTE AS OWNER` hoặc cấp quyền gọi helper `sp_DanhTinh` trực tiếp. User thiếu ánh xạ nhận `58500`, hồ sơ PT không hợp lệ `58501`, chức vụ quản lý không hợp lệ `58502`; lỗi SQL `229` biểu thị thao tác chưa được cấp quyền.
 
 Kiểm thử dùng user `WITHOUT LOGIN` ít quyền và `EXECUTE AS USER`, không dùng quyền sysadmin/db_owner để kết luận các ca phân quyền đạt. Mô hình này yêu cầu user SQL riêng cho danh tính thử. API dùng một login chung cần tự xác thực và gắn danh tính ở lớp dịch vụ; không thể dùng ánh xạ một SID để đại diện đồng thời nhiều người. Việc viết/nối API thuộc Task 8.
 
@@ -100,21 +106,23 @@ Chạy từ gốc repo trên máy có SQL Server 2022 và `sqlcmd`, quyền tạ
 .\scripts\test-task6-pt.ps1 -ServerInstance '.\MSSQL2022'
 ```
 
-[test-task7-pt.ps1](../../scripts/test-task7-pt.ps1) dựng schema từ Final.sql trong CSDL GUID riêng, nạp dữ liệu tổng hợp, cài toàn bộ lớp PT và tự xóa đúng CSDL đó. Không sửa dữ liệu chung. [Bộ truy vấn](../../scripts/test-task7-truy-van-pt.sql) bổ sung 10 assertion và rollback fixture, chỉ chạy qua bộ thử Task 7.
+[test-task7-pt.ps1](../../scripts/test-task7-pt.ps1) dựng schema từ Final.sql trong CSDL GUID riêng, nạp dữ liệu tổng hợp, cài toàn bộ lớp PT cùng các đối tượng Task 6 liên quan và tự xóa đúng CSDL đó. Không sửa dữ liệu chung. Ba bộ SQL được gọi từ runner: [10 assertion truy vấn](../../scripts/test-task7-truy-van-pt.sql), [8 assertion tích hợp thanh toán/PT](../../scripts/test-task7-tich-hop-pt.sql) và [9 assertion tương thích Spa](../../scripts/test-task7-tuong-thich-spa.sql). Bộ truy vấn rollback fixture; hai bộ tích hợp giữ fixture riêng tới khi runner xóa CSDL.
 
 Kết quả ngày 14/11/2026, SQL Server 2022 Express `16.0.1220.3`, compatibility `160`:
 
 | Nhóm | Kết quả thực tế |
 | :--- | :--- |
-| Bộ Task 7 | 70/70 kiểm tra tích hợp đạt; gồm quyền thật, rollback do lỗi ghi hoa hồng, giá nguồn/chính sách, gọi lại, đủ 12 khoản, InBody, đánh giá, mục tiêu, trigger, guard transaction A/B, cài lại và bộ cài SQLCMD. [Log đầy đủ](../06-benchmark/ket-qua-task7-pt.txt). |
-| Truy vấn | 10/10 assertion trong bộ SQL đạt: tháng/KPI 90 ngày ở các biên, NULL khi chưa đánh giá, phạm vi chi nhánh/điều chuyển, tổng không nhân dòng, học viên, lịch và hồ sơ. Một bước trong 70 kiểm tra xác nhận bộ này kết thúc thành công. |
+| Bộ Task 7 | 74/74 kiểm tra tích hợp đạt sau merge `455e59b`; gồm quyền thật, rollback do lỗi ghi hoa hồng, giá nguồn/chính sách, gọi lại, đủ 12 khoản, InBody, đánh giá, mục tiêu, trigger, guard transaction A/B, cài lại, SQLCMD và ba bộ SQL riêng. [Log đầy đủ](../06-benchmark/ket-qua-task7-pt.txt). |
+| Truy vấn | 10/10 assertion trong bộ SQL đạt: tháng/KPI 90 ngày ở các biên, NULL khi chưa đánh giá, phạm vi chi nhánh/điều chuyển, tổng không nhân dòng, học viên, lịch và hồ sơ. Một bước trong 74 kiểm tra xác nhận bộ này kết thúc thành công. |
+| Thanh toán/PT | 8/8 assertion: gia hạn online có CN hóa đơn khác CN tập; voucher 100.000đ trên giá gói 1 triệu, thực trả 900.000đ/Loyalty 900 điểm; đổi giá danh mục sau bán nhưng hoa hồng vẫn 8.333đ; mua hai đơn vị tạo hai đăng ký và không nhân hoa hồng theo SoLuong; InBody/đánh giá và gọi báo cáo Mỹ giữ hoa hồng. Đây là luồng liên phân hệ trên fixture, chưa phải seed chung. |
+| Spa/ca chung | 9/9 assertion: đặt/hủy có MaChuyenMon, giữ/thu hồi phân công đúng thời điểm, vé chung đặt lại dịch vụ khác; trigger Vỹ chặn đổi giờ ca chỉ Spa tham chiếu; toàn bộ lịch/buổi/InBody/đánh giá/hoa hồng và bộ đếm PT giữ nguyên. |
 | Đồng thời | Hai phiên tranh ca, tranh buổi cuối, hoàn thành cùng lịch; DMV xác nhận cả hai chờ khóa trước giải phóng. Mỗi ca một thành công/một từ chối và trạng thái cuối đúng. |
 | A/B nhỏ | B thêm/chạy lại/khôi phục index đúng; giữ unique nghiệp vụ; KB2/KB6 cho cùng kết quả. Khi so KB2 bỏ mã IDENTITY mới sinh, giữ các trường nghiệp vụ và đối soát bộ đếm/giữ chỗ. Chưa thu số thời gian/reads/plan. |
 | Hồi quy Task 6 | 51/51 đạt trên bản Task 6 nguyên nguồn, gồm hủy đúng/quá hạn và biên 100 ns. [Log](../06-benchmark/ket-qua-task7-hoi-quy-task6-pt.txt). Bản có trigger/quyền mới đã thử đặt/hủy và hai ca tranh chấp trong bộ Task 7. |
 
 Lượt thử đầu Task 7 dừng vì bộ thử kỳ vọng lỗi AFTER trigger khi xóa buổi đã có dữ liệu con. SQL Server thực tế trả FK `547` trước khi chạy trigger. Đã sửa kỳ vọng đúng với cơ chế SQL Server; dữ liệu vẫn giữ nguyên. Các lượt kết thúc đều đã xóa CSDL thử của mình.
 
-Kiểm tra tĩnh cuối phiên: 9 SQL thực thi qua `TSql160Parser` với 0 lỗi; PowerShell parse 0 lỗi; 20 file trong phạm vi được đọc UTF-8 nghiêm ngặt; kiểm 61 liên kết trong các phần mới/sửa, 14 bảng Markdown, code fence và mã BR/RB theo báo cáo; `git diff --check` đạt. Bộ cài có 9 đường dẫn `:r` hợp lệ và đã được chạy bằng SQLCMD trong CSDL thử.
+Kiểm tra tĩnh: SQL thực thi qua `TSql160Parser`; PowerShell parse, UTF-8, liên kết thuộc phần sửa, bảng Markdown, code fence, mã BR/RB và `git diff --check`. Bộ cài có 9 đường dẫn `:r` hợp lệ và đã được chạy bằng SQLCMD trong CSDL thử. Mã lỗi SP/trigger riêng Task 7 Vỹ nằm ở dải 58xxx, không trùng dải các thủ tục Task 6 cài chung; bộ thử cũng kiểm tra điểm này.
 
 ## Giới hạn cần giữ khi tích hợp
 

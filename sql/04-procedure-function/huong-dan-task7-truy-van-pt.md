@@ -31,26 +31,28 @@ Với `sp_LuuMucTieuTapLuyen`, NULL ở cân nặng/hạn nghĩa là xóa thông
 - `SoBuoiKhaDung = SoBuoiConLai − COUNT(lịch DaDat của toàn đăng ký)`, kể cả lịch với PT khác và lịch quá ngày chưa xử lý. Chỉ trả khi giá trị lớn hơn 0, theo BR-SES02. `@NgayXem` chỉ lọc ngày bắt đầu/quan hệ lịch, các bộ đếm vẫn là dữ liệu hiện tại; đây không phải ảnh chụp lịch sử ở ngày xem.
 - Các truy vấn phục vụ tra cứu, không giữ chỗ. Kết quả ca trống có thể thay đổi trước khi đặt; `sp_DatLichHenPT` kiểm tra lại quyền lợi, công tác, trạng thái và tranh chấp trong transaction. Tra cứu ca trống chưa chứng minh hội viên có gói đủ điều kiện để đặt.
 - Báo cáo có hai tập kết quả là hai câu SELECT. Với mức cô lập mặc định, giao dịch khác có thể ghi giữa hai tập. Khi đối soát một lượt đo cần dùng bộ dữ liệu tĩnh hoặc môi trường cô lập; chưa cấu hình snapshot isolation cho CSDL chung.
-- Theo cập nhật ngày 13/11/2026 của báo cáo, không triển khai quản lý chuyên môn/chứng chỉ HLV dù Word Task 7 còn nhắc. `Final.sql` còn bảng cũ; các SQL mới không dùng, sửa hoặc xóa bảng này. Bản đặc tả CN09 còn nói tra chính sách theo hiệu lực; truy vấn ở đây theo BR-REV06 và RB-REL-14 mới hơn, dùng khoản hoa hồng đã ghi.
+- Theo cập nhật ngày 13/11/2026 của báo cáo, không triển khai quản lý chuyên môn/chứng chỉ HLV dù Word Task 7 còn nhắc. `Final.sql` sau merge đã bỏ `HLV_CHUYEN_MON`, chuyển `CHUYEN_MON` cho Spa; các truy vấn PT không phụ thuộc hai bảng này. Nếu CSDL cũ còn bảng chứng chỉ thì không tự xóa. Bản đặc tả CN09 còn nói tra chính sách theo hiệu lực; truy vấn ở đây theo BR-REV06 và RB-REL-14 mới hơn, dùng khoản hoa hồng đã ghi.
 
 Các tham số ngày mặc định lấy ngày Việt Nam bằng `SYSUTCDATETIME()+7`. `NgayTap`, `NgayDo`, hạn mục tiêu là ngày nghiệp vụ Việt Nam; không tự chuyển múi giờ lần nữa. Cho phép tháng 1–12 và năm 1–9999; ngày báo cáo sớm hơn 31/03/0001 bị từ chối vì không đủ miền lưu cửa sổ 90 ngày.
 
 ## Mã lỗi
 
+Sau merge Task 6, mã lỗi riêng Task 7 Vỹ chuyển từ `57xxx` sang `58xxx`; bảng dưới là mã hiện hành. Tên/tham số/tập kết quả SP giữ nguyên.
+
 | Mã | Ý nghĩa |
 | :--- | :--- |
-| `57300` | Thiếu PT/ngày xem lịch. |
-| `57301` | Không có hồ sơ PT. |
-| `57302` | Năm/tháng không hợp lệ. |
-| `57303` | Ngày báo cáo không đủ miền DATE để tính 90 ngày. |
-| `57304` | Người xem không có quyền quản lý chi nhánh yêu cầu. |
-| `57305` | Chi nhánh không tồn tại; tra cứu hồ sơ/ca còn yêu cầu chi nhánh hoạt động. |
-| `57306` | Thiếu đầu vào tra cứu hồ sơ/ca. |
-| `57307` | Hội viên tra cứu lịch không tồn tại. |
-| `57400` | Hội viên/loại mục tiêu/cân nặng/trạng thái không hợp lệ. |
-| `57401` | Tạo mới với trạng thái khác `DangThucHien`. |
-| `57402` | Hội viên không tồn tại. |
-| `57403` | Mục tiêu không tồn tại hoặc sai chủ. |
+| `58300` | Thiếu PT/ngày xem lịch. |
+| `58301` | Không có hồ sơ PT. |
+| `58302` | Năm/tháng không hợp lệ. |
+| `58303` | Ngày báo cáo không đủ miền DATE để tính 90 ngày. |
+| `58304` | Người xem không có quyền quản lý chi nhánh yêu cầu. |
+| `58305` | Chi nhánh không tồn tại; tra cứu hồ sơ/ca còn yêu cầu chi nhánh hoạt động. |
+| `58306` | Thiếu đầu vào tra cứu hồ sơ/ca. |
+| `58307` | Hội viên tra cứu lịch không tồn tại. |
+| `58400` | Hội viên/loại mục tiêu/cân nặng/trạng thái không hợp lệ. |
+| `58401` | Tạo mới với trạng thái khác `DangThucHien`. |
+| `58402` | Hội viên không tồn tại. |
+| `58403` | Mục tiêu không tồn tại hoặc sai chủ. |
 
 Lỗi transaction đang mở dùng `RAISERROR` mức 16 như thủ tục Task 6; không rollback giao dịch của bên gọi. Lỗi chuyển đổi/độ dài/kiểu dữ liệu phát sinh trước phần thân thủ tục có thể là mã SQL Server, cần lớp API xử lý cùng lỗi SQL.
 
@@ -62,7 +64,7 @@ Lỗi transaction đang mở dùng `RAISERROR` mức 16 như thủ tục Task 6;
 DECLARE @PT INT = NULL, @HV INT = NULL, @CN INT = NULL, @QuanLy INT = NULL;
 DECLARE @Ngay DATE = CONVERT(DATE, DATEADD(HOUR, 7, SYSUTCDATETIME()));
 IF @PT IS NULL OR @HV IS NULL OR @CN IS NULL OR @QuanLy IS NULL
-    THROW 57306, N'Điền mã thật từ seed thử trước khi chạy ví dụ.', 1;
+    THROW 58306, N'Điền mã thật từ seed thử trước khi chạy ví dụ.', 1;
 EXEC dbo.sp_XemLichDayPT @MaHLV = @PT, @NgayTap = @Ngay;
 EXEC dbo.sp_XemHocVienPT @MaHLV = @PT, @NgayXem = @Ngay;
 DECLARE @Nam INT = YEAR(@Ngay), @Thang INT = MONTH(@Ngay);

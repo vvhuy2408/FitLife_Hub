@@ -29,14 +29,14 @@ BEGIN
        OR @LoaiMucTieu NOT IN (N'Giảm mỡ', N'Tăng cơ', N'Giữ dáng')
        OR (@CanNangMucTieu IS NOT NULL AND @CanNangMucTieu <= 0)
        OR @TrangThai IS NULL OR @TrangThai NOT IN (N'DangThucHien', N'DatDuoc', N'Huy')
-        THROW 57400, N'Hội viên, loại mục tiêu, cân nặng hoặc trạng thái không hợp lệ.', 1;
+        THROW 58400, N'Hội viên, loại mục tiêu, cân nặng hoặc trạng thái không hợp lệ.', 1;
     IF @MaMucTieu IS NULL AND @TrangThai <> N'DangThucHien'
-        THROW 57401, N'Mục tiêu mới phải ở trạng thái DangThucHien.', 1;
+        THROW 58401, N'Mục tiêu mới phải ở trạng thái DangThucHien.', 1;
     DECLARE @MaMoi INT;
     BEGIN TRY
         BEGIN TRANSACTION;
         IF NOT EXISTS (SELECT 1 FROM dbo.HOI_VIEN WITH (HOLDLOCK) WHERE MaHV = @MaHV)
-            THROW 57402, N'Hội viên không tồn tại.', 1;
+            THROW 58402, N'Hội viên không tồn tại.', 1;
         IF @MaMucTieu IS NULL
         BEGIN
             INSERT dbo.MUC_TIEU_TAP_LUYEN
@@ -48,7 +48,7 @@ BEGIN
         BEGIN
             IF NOT EXISTS (SELECT 1 FROM dbo.MUC_TIEU_TAP_LUYEN WITH (UPDLOCK, HOLDLOCK)
                            WHERE MaMucTieu = @MaMucTieu AND MaHV = @MaHV)
-                THROW 57403, N'Mục tiêu không tồn tại hoặc không thuộc hội viên này.', 1;
+                THROW 58403, N'Mục tiêu không tồn tại hoặc không thuộc hội viên này.', 1;
             UPDATE dbo.MUC_TIEU_TAP_LUYEN
             SET LoaiMucTieu = @LoaiMucTieu, CanNangMucTieu = @CanNangMucTieu,
                 HanHoanThanh = @HanHoanThanh, TrangThai = @TrangThai
@@ -73,7 +73,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     IF @MaHV IS NULL OR NOT EXISTS (SELECT 1 FROM dbo.HOI_VIEN WHERE MaHV = @MaHV)
-        THROW 57402, N'Hội viên không tồn tại.', 1;
+        THROW 58402, N'Hội viên không tồn tại.', 1;
     SELECT MaMucTieu, MaHV, LoaiMucTieu, CanNangMucTieu, HanHoanThanh, TrangThai
     FROM dbo.MUC_TIEU_TAP_LUYEN
     WHERE MaHV = @MaHV
