@@ -202,9 +202,10 @@ BEGIN TRY
     UPDATE d SET HanSuDung = DATEADD(DAY, u.SoNgayHieuLuc, CAST(d.NgayDoiVN AS DATE))
     FROM @Doi d JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = d.MaUuDai;
 
-    INSERT INTO dbo.DOI_VOUCHER (MaTK, MaUuDai, NgayDoi, HanSuDung)
-    SELECT h.MaTK, d.MaUuDai, DATEADD(HOUR, -7, d.NgayDoiVN), d.HanSuDung
+    INSERT INTO dbo.DOI_VOUCHER (MaTK, MaUuDai, NgayDoi, HanSuDung, GiaTriGiam)
+    SELECT h.MaTK, d.MaUuDai, DATEADD(HOUR, -7, d.NgayDoiVN), d.HanSuDung, u.GiaTriGiam
     FROM @Doi d JOIN @HV h ON h.Nhan = d.NhanHV
+    JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = d.MaUuDai
     ORDER BY d.NgayDoiVN;
 
     UPDATE d SET MaDoi = dv.MaDoi
@@ -288,9 +289,9 @@ BEGIN TRY
     UPDATE p SET TongTien = x.Tong
     FROM @HD p JOIN (SELECT NhanHD, SUM(SoLuong * DonGia) AS Tong FROM @CT GROUP BY NhanHD) x ON x.NhanHD = p.Nhan;
 
-    UPDATE p SET MaDoi = d.MaDoi, GiamGia = u.GiaTriGiam
+    UPDATE p SET MaDoi = d.MaDoi, GiamGia = dv.GiaTriGiam
     FROM @HD p JOIN @Doi d ON d.Nhan = p.NhanDoi
-    JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = d.MaUuDai;
+    JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = d.MaDoi;
 
     IF EXISTS (SELECT 1 FROM @HD WHERE TongTien IS NULL)
         THROW 52110, N'Co hoa don khong co dong chi tiet.', 1;

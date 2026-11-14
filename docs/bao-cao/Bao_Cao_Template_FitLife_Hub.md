@@ -402,7 +402,7 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-BILL02:** Một nhân viên có thể lập nhiều hóa đơn; mỗi hóa đơn lập tại quầy do đúng một nhân viên lập. Lễ tân lập hóa đơn gói và vé Spa lẻ, Nhân viên bán hàng lập hóa đơn bán lẻ. Hóa đơn gia hạn trực tuyến do hệ thống tự lập nên không có nhân viên lập.
 - **BR-BILL03:** Một chi nhánh có nhiều hóa đơn; mỗi hóa đơn thuộc đúng một chi nhánh. Hóa đơn trực tuyến thuộc chi nhánh nơi hội viên đăng ký.
 - **BR-BILL04:** Một hóa đơn gồm ít nhất một dòng chi tiết; mỗi dòng chi tiết thuộc đúng một hóa đơn. Các dòng của một hóa đơn phải cùng loại: gói, vé Spa lẻ và sản phẩm không được gộp chung một hóa đơn, và mỗi vé Spa lẻ có hóa đơn riêng.
-- **BR-BILL05:** Một gói dịch vụ có thể xuất hiện trên nhiều hóa đơn, nhưng mỗi mã gói chỉ xuất hiện tối đa một dòng trong cùng một hóa đơn. Với Trọn gói/PT, mỗi đơn vị tạo một đăng ký. Vé Spa lẻ vẫn bán từng vé bằng hóa đơn riêng và không tạo đăng ký gói. Nếu cùng mã gói nhưng khác đơn giá thì tách hóa đơn.
+- **BR-BILL05:** Một gói dịch vụ có thể xuất hiện trên nhiều hóa đơn, nhưng mỗi mã gói chỉ xuất hiện tối đa một dòng trong cùng một hóa đơn. Với Trọn gói/PT, mỗi đơn vị tạo một đăng ký. Vé Spa lẻ vẫn bán từng vé bằng hóa đơn riêng và không tạo đăng ký gói.
 - **BR-BILL06:** Một sản phẩm có thể xuất hiện trên nhiều dòng chi tiết. Dòng sản phẩm tham chiếu đúng một sản phẩm.
 - **BR-BILL07:** Mỗi hóa đơn dùng tối đa một voucher; mỗi lượt đổi voucher dùng cho tối đa một hóa đơn.
 - **BR-BILL08:** Mỗi đăng ký gói do đúng một hóa đơn gói tạo ra. Một hóa đơn gói tại quầy tạo một hoặc nhiều đăng ký; mỗi đơn vị số lượng của mỗi dòng gói tạo một đăng ký. Hóa đơn gia hạn trực tuyến tạo đúng một đăng ký. Hóa đơn gia hạn gói thì mỗi lần gia hạn tạo một đăng ký mới, không sửa đăng ký cũ. Hóa đơn vé Spa lẻ và hóa đơn bán lẻ không tạo đăng ký nào.
@@ -420,11 +420,11 @@ Sau khi Huấn luyện viên bấm xác nhận hoàn thành ca dạy trên ứng
 - **BR-LOY01:** Mỗi hội viên có đúng một tài khoản Loyalty và mỗi tài khoản thuộc đúng một hội viên. Tài khoản được tạo khi đăng ký hội viên; hội viên mới bắt đầu ở hạng Silver với 0 điểm.
 - **BR-LOY02:** Mỗi hóa đơn gắn hội viên tạo đúng một dòng lịch sử loại. Mỗi dòng cộng điểm thuộc đúng một hóa đơn. Hóa đơn không gắn hội viên không tích điểm và không tạo dòng lịch sử điểm.
 - **BR-LOY03:** Một tài khoản Loyalty có thể có nhiều dòng lịch sử tích điểm hoặc chưa có dòng nào, mỗi dòng thuộc đúng một tài khoản.
-- **BR-LOY04:** Một hạng có nhiều tài khoản Loyalty; mỗi tài khoản thuộc đúng một hạng tại một thời điểm. Ngưỡng hạng theo chi tiêu 12 tháng dương lịch gần nhất (tháng hiện tại và 11 tháng trước): Silver từ 0 đến dưới 5.000.000 VNĐ; Gold từ 5.000.000 đến dưới 15.000.000 VNĐ; Platinum từ 15.000.000 VNĐ trở lên. Các khoảng ngưỡng liền nhau, không chồng lấn.
+- **BR-LOY04:** Một hạng có nhiều tài khoản Loyalty; mỗi tài khoản thuộc đúng một hạng tại một thời điểm. Ngưỡng hạng theo chi tiêu 12 tháng dương lịch gần nhất (tháng hiện tại và 11 tháng trước; tháng hiện tại là tháng chứa ngày chạy job xét hạng, theo giờ Việt Nam): Silver từ 0 đến dưới 5.000.000 VNĐ; Gold từ 5.000.000 đến dưới 15.000.000 VNĐ; Platinum từ 15.000.000 VNĐ trở lên. Các khoảng ngưỡng liền nhau, không chồng lấn.
 - **BR-LOY05:** Một tài khoản có thể có nhiều lần thay đổi hạng; mỗi bản ghi thay đổi hạng thuộc đúng một tài khoản, ghi nhận một hạng cũ và một hạng mới, ngày đổi. Một hạng có thể là hạng cũ hoặc hạng mới của nhiều lần thay đổi hạng và hạng mới phải khác hạng cũ.
 - **BR-LOY06:** Một tài khoản có thể đổi nhiều lượt voucher hoặc chưa đổi lượt nào, mỗi lượt đổi thuộc đúng một tài khoản. Một ưu đãi voucher có thể được đổi nhiều lần hoặc chưa ai đổi, mỗi lượt đổi thuộc đúng một ưu đãi.
 - **BR-LOY07:** Mỗi lượt đổi voucher thành công trừ điểm của tài khoản và tạo đúng một dòng lịch sử loại Đổi; mỗi dòng loại Đổi do đúng một lượt đổi tạo ra.
-- **BR-LOY08:** Mỗi lượt đổi tạo một voucher có mã riêng. Hạn sử dụng được chốt bằng ngày đổi cộng số ngày hiệu lực của ưu đãi tại lúc đổi.
+- **BR-LOY08:** Mỗi lượt đổi tạo một voucher có mã riêng. Giá trị giảm và hạn sử dụng được chốt ngay lúc đổi: giá trị giảm bằng giá trị giảm của ưu đãi tại lúc đổi; hạn sử dụng bằng ngày đổi cộng số ngày hiệu lực của ưu đãi tại lúc đổi. Ưu đãi bị sửa sau đó không làm thay đổi voucher đã đổi.
 - **BR-LOY09:** Voucher chỉ dùng một lần cho hóa đơn của chính hội viên đã đổi. Thời điểm lập hóa đơn không trước thời điểm đổi; voucher dùng được đến hết ngày hạn sử dụng, hết hạn từ 00:00 ngày kế tiếp.
 - **BR-LOY10:** Một hội viên có thể chưa có hoặc có nhiều dòng chi tiêu tháng; mỗi dòng chi tiêu tháng thuộc đúng một hội viên. Mỗi hội viên có tối đa một dòng chi tiêu cho mỗi tháng của mỗi năm, và chỉ có dòng ở những tháng phát sinh hóa đơn gắn hội viên đó.
 
@@ -509,7 +509,7 @@ Quy ước chung cho HLV và KTV: trước khi chuyển sang `DaNghiViec`, phả
 - **`LICH_SU_TICH_DIEM`** (`MaLSTD` [PK], `MaTK` [FK], `LoaiBienDong`, `SoDiem`, `MaHD` [FK], `MaDoi` [FK], `ThoiGian`)
 - **`LICH_SU_THAY_DOI_HANG`** (`MaLSH` [PK], `MaTK` [FK], `MaHangCu` [FK], `MaHangMoi` [FK], `NgayDoiHang`)
 - **`UU_DAI_VOUCHER`** (`MaUuDai` [PK], `TenUuDai`, `DiemCanDoi`, `GiaTriGiam`, `SoNgayHieuLuc`, `TrangThai`)
-- **`DOI_VOUCHER`** (`MaDoi` [PK], `MaTK` [FK], `MaUuDai` [FK], `NgayDoi`, `HanSuDung`)
+- **`DOI_VOUCHER`** (`MaDoi` [PK], `MaTK` [FK], `MaUuDai` [FK], `NgayDoi`, `HanSuDung`, `GiaTriGiam`)
 - **`CHI_TIEU_THANG_HOI_VIEN`** (`MaHV` [PK, FK], `Nam` [PK], `Thang` [PK], `TongChiTieu` [DER])
 
 
@@ -653,7 +653,7 @@ Quy ước chung cho HLV và KTV: trước khi chuyển sang `DaNghiViec`, phả
 | **KB08** | Báo cáo so sánh doanh thu 12 chi nhánh & gói bán chạy 6 tháng | **Yêu cầu 1 & 2:** Doanh thu toàn hệ thống, so sánh giữa các chi nhánh & Gói dịch vụ doanh thu cao nhất 6 tháng | `GOI_DICH_VU` (R), `SAN_PHAM` (R), `HOA_DON` (R), `CHI_TIET_HOA_DON` (R), `CHI_NHANH` (R) | 5 - 10 lượt đầu tháng + 1 lượt/ngày (lúc 01:00) | Ban Giám đốc xuất báo cáo so sánh tổng doanh thu giữa 12 chi nhánh và xếp hạng gói theo doanh thu thuần cao nhất toàn hệ thống trong 6 tháng gần nhất; phân biệt với bảng bán chạy theo số lượng. |
 | **CN16** | Thống kê tỷ lệ phân bổ hạng hội viên toàn chuỗi | **Yêu cầu 3:** Tỷ lệ phân bổ hạng hội viên (Silver / Gold / Platinum) | `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R) | Chạy trong Báo cáo chuỗi (1 lần/ngày lúc 01:00) + Báo cáo tháng (5 - 10 lượt nặng đầu tháng) | Biểu đồ tròn tỷ lệ phần trăm hội viên hạng Silver, Gold, Platinum trên tổng số 36.000 khách hàng toàn hệ thống. |
 | **KB04** | Điều chuyển PT, duy trì chính sách & Tổng hợp hoa hồng đã ghi | **Yêu cầu 4:** Quản lý nhân sự toàn hệ thống (điều chuyển, cập nhật lương, tính hoa hồng) *(Bài toán 5)* | `HUAN_LUYEN_VIEN` (R), `LICH_HEN_PT` (R), `CHI_TIET_BUOI_TAP` (R), `CHI_NHANH` (R), `NHAN_SU` (R/W), `LICH_SU_DIEU_CHUYEN` (R/W), `CHINH_SACH_HOA_HONG` (R/W), `HOA_HONG_BUOI_TAP` (R) | **4 - 8 lượt điều chuyển/tháng** + Chốt hoa hồng **ngày 01 hàng tháng** (nằm trong 5 - 10 báo cáo nặng đầu tháng) | Ban Giám đốc phê duyệt quyết định điều chuyển PT/nhân sự giữa các chi nhánh. Định kỳ ngày 01 hàng tháng tổng hợp các khoản hoa hồng đã ghi khi hoàn thành buổi tập; không tính lại theo giá/chính sách hiện tại. |
-| **CN21** | Job xét hạng Loyalty hằng đêm | **Vấn đề 4 của đề bài:** Chi phí tính toán lại hạng hội viên bị quá tải | `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `LICH_SU_THAY_DOI_HANG` (W), `CHI_TIEU_THANG_HOI_VIEN` (R) | **1 lần/đêm** (00:00), xử lý tối đa ~36.000 tài khoản | Tác vụ hệ thống chạy theo lô: cộng chi tiêu theo tháng của 12 tháng dương lịch gần nhất của từng hội viên (tháng cũ nhất tự ra khỏi cửa sổ khi sang tháng mới), đối chiếu ngưỡng hạng, cập nhật hạng hiện tại và ghi lịch sử khi hạng thay đổi. Chạy vào lúc 00:00. |
+| **CN21** | Job xét hạng Loyalty hằng đêm | **Vấn đề 4 của đề bài:** Chi phí tính toán lại hạng hội viên bị quá tải | `HANG_HOI_VIEN` (R), `TAI_KHOAN_LOYALTY` (R/W), `LICH_SU_THAY_DOI_HANG` (W), `CHI_TIEU_THANG_HOI_VIEN` (R) | **1 lần/đêm** (00:00), xử lý tối đa ~36.000 tài khoản | Tác vụ hệ thống chạy theo lô: cộng chi tiêu theo tháng của 12 tháng dương lịch gần nhất (tháng chứa ngày chạy job theo giờ Việt Nam và 11 tháng trước) của từng hội viên (tháng cũ nhất tự ra khỏi cửa sổ khi sang tháng mới), đối chiếu ngưỡng hạng, cập nhật hạng hiện tại và ghi lịch sử khi hạng thay đổi. Chạy vào lúc 00:00. |
 ---
 
 ## 3. Thiết kế mức Logic
@@ -694,7 +694,7 @@ PHÂN HỆ 3: HÓA ĐƠN, BÁN LẺ, KHO & LOYALTY (QUYÊN)
 23. HANG_HOI_VIEN (MaHang, TenHang, ChiTieuTu, ChiTieuDen)
 24. TAI_KHOAN_LOYALTY (MaTK, MaHV*, MaHang*, DiemHienTai)
 25. UU_DAI_VOUCHER (MaUuDai, TenUuDai, DiemCanDoi, GiaTriGiam, SoNgayHieuLuc, TrangThai)
-26. DOI_VOUCHER (MaDoi, MaTK*, MaUuDai*, NgayDoi, HanSuDung)
+26. DOI_VOUCHER (MaDoi, MaTK*, MaUuDai*, NgayDoi, HanSuDung, GiaTriGiam)
 27. HOA_DON (MaHD, NgayLap, MaHV*, MaNV*, MaCN*, KenhBan, PhuongThucTT, TongTien, GiamGia, ThanhTien, MaDoi*)
 28. CHI_TIET_HOA_DON (MaCTHD, MaHD*, MaGoi*, MaSP*, SoLuong, DonGia)
 29. LICH_SU_TICH_DIEM (MaLSTD, MaTK*, LoaiBienDong, SoDiem, MaHD*, MaDoi*, ThoiGian)
@@ -891,9 +891,9 @@ PHÂN HỆ 4: CƠ CẤU CHI NHÁNH & NHÂN SỰ (MỸ)
 26. **Bảng `DOI_VOUCHER`:**
    - **Khóa chính:** `MaDoi`.
    - **Tập phụ thuộc hàm:**
-     + $F_1: \text{MaDoi} \rightarrow \text{MaTK, MaUuDai, NgayDoi, HanSuDung}$
-   - **Đánh giá dạng chuẩn:** Đạt BCNF. `HanSuDung` được chốt lúc đổi và không đổi khi `SoNgayHieuLuc` của ưu đãi bị sửa sau này, nên không có phụ thuộc `(MaUuDai, NgayDoi) → HanSuDung`.
-   - **Quyết định giữ dữ liệu:** Lưu `HanSuDung` để voucher đã cấp giữ nguyên hạn khi chính sách ưu đãi thay đổi.
+     + $F_1: \text{MaDoi} \rightarrow \text{MaTK, MaUuDai, NgayDoi, HanSuDung, GiaTriGiam}$
+   - **Đánh giá dạng chuẩn:** Đạt BCNF. `HanSuDung` được chốt lúc đổi và không đổi khi `SoNgayHieuLuc` của ưu đãi bị sửa sau này, nên không có phụ thuộc `(MaUuDai, NgayDoi) → HanSuDung`. Tương tự, `GiaTriGiam` được chốt lúc đổi và không đổi khi giá trị giảm của ưu đãi bị sửa, nên không có phụ thuộc `MaUuDai → GiaTriGiam`.
+   - **Quyết định giữ dữ liệu:** Lưu `HanSuDung` và `GiaTriGiam` để voucher đã cấp giữ nguyên hạn và giá trị giảm khi chính sách ưu đãi thay đổi.
 
 27. **Bảng `HOA_DON`:**
    - **Khóa chính:** `MaHD`.
@@ -2170,6 +2170,7 @@ Từ điển dưới đây mô tả thiết kế mục tiêu sau quyết định
 | 3 | `MaUuDai` | `INT` | NOT NULL | **FK** | Tham chiếu `UU_DAI_VOUCHER(MaUuDai)` | Thuộc chính sách ưu đãi nào |
 | 4 | `NgayDoi` | `DATETIME2(0)` | NOT NULL | | `DEFAULT SYSUTCDATETIME()` | Thời điểm thực hiện đổi điểm |
 | 5 | `HanSuDung` | `DATE` | NOT NULL | | Stored Procedure đổi voucher tính = ngày đổi theo UTC+7 + `SoNgayHieuLuc` của ưu đãi tại lúc đổi; chốt lúc đổi, không đổi khi ưu đãi bị sửa | Ngày hết hạn của mã voucher |
+| 6 | `GiaTriGiam` | `DECIMAL(18,0)` | NOT NULL | | `CHECK (GiaTriGiam > 0)`; Stored Procedure đổi voucher chép `GiaTriGiam` của ưu đãi tại lúc đổi; chốt lúc đổi, không đổi khi ưu đãi bị sửa | Số tiền voucher được giảm trên hóa đơn |
 
 ##### 27. Bảng `HOA_DON` (Hóa đơn giao dịch thanh toán)
 | STT | Tên cột | Kiểu dữ liệu | Nullable | Khóa | Ràng buộc / Mặc định | Diễn giải ý nghĩa nghiệp vụ |
@@ -2358,7 +2359,7 @@ Từ điển dưới đây mô tả thiết kế mục tiêu sau quyết định
 | **3** | `SoBuoiConLai` | `DANG_KY_GOI` | Huy, Vỹ | `INT` | `SoBuoiTong - COUNT(BuoiTapHoanThanh)` | Trừ 1 qua **Transaction / Stored Procedure** khi xác nhận hoàn thành thành công, chống xác nhận lặp; đặt/hủy lịch không cộng hoặc trừ buổi (BR-PT06) |
 | **4** | `DiemHienTai` | `TAI_KHOAN_LOYALTY`| Quyên | `INT` | $\sum(\text{SoDiem})$ của các dòng `CongDiem` $-$ $\sum(\text{SoDiem})$ của các dòng `TruDiem` trong `LICH_SU_TICH_DIEM` của tài khoản | **Stored Procedure** thanh toán (cộng điểm) và **Stored Procedure** đổi voucher (trừ điểm) cập nhật trong cùng transaction với việc ghi `LICH_SU_TICH_DIEM`; Trigger chỉ chặn sửa trực tiếp cột này |
 | **5** | `TongChiTieu` | `CHI_TIEU_THANG_HOI_VIEN` | Quyên | `DECIMAL(18,0)` | $\sum(\text{ThanhTien})$ của các hóa đơn gắn hội viên, lập trong tháng đó | **Stored Procedure** thanh toán cộng dồn `ThanhTien` vào dòng của tháng (tạo dòng mới nếu chưa có) trong cùng transaction với hóa đơn (BR-LOY10) |
-| **6** | `MaHang` | `TAI_KHOAN_LOYALTY` | Quyên | `INT` | Hạng có `ChiTieuTu` ≤ tổng `TongChiTieu` của 12 tháng dương lịch gần nhất (tháng hiện tại và 11 tháng trước) < `ChiTieuDen` (`ChiTieuDen` NULL là không giới hạn), tính tại thời điểm chạy job | Cập nhật bởi **SQL Server Agent Job xét hạng hằng đêm** (00:00) theo lô; ghi `LICH_SU_THAY_DOI_HANG` khi hạng đổi. Không cập nhật khi thanh toán, nên trong ngày có thể chưa khớp với chi tiêu tháng vừa cộng |
+| **6** | `MaHang` | `TAI_KHOAN_LOYALTY` | Quyên | `INT` | Hạng có `ChiTieuTu` ≤ tổng `TongChiTieu` của 12 tháng dương lịch gần nhất (tháng chứa ngày chạy job theo UTC+7 và 11 tháng trước) < `ChiTieuDen` (`ChiTieuDen` NULL là không giới hạn), tính tại thời điểm chạy job | Cập nhật bởi **SQL Server Agent Job xét hạng hằng đêm** (00:00) theo lô; ghi `LICH_SU_THAY_DOI_HANG` khi hạng đổi. Không cập nhật khi thanh toán, nên trong ngày có thể chưa khớp với chi tiêu tháng vừa cộng |
 | **7** | `TyLeLapDay` | Kết quả truy vấn cho `CHI_NHANH` (không phải cột lưu) | Mỹ | `DECIMAL(5,2)` | $(\text{SoKhachDangTapUocTinh} / \text{SucChua}) \times 100\%$ | Tính theo thời gian thực qua **View / Stored Procedure**, ước lượng từ lượt check-in trong 1,5 giờ gần nhất; hệ thống không có dữ liệu check-out |
 | **8** | `NgayHetHan` | `DANG_KY_GOI` | Huy | `DATE`, cho phép NULL | Trọn gói: `DATEADD(MONTH, GOI_DICH_VU.ThoiHanThang, NgayBatDau)` theo BR-PKG03; PT: NULL | Tính và chốt trong transaction tạo đăng ký. Giữ nguyên đăng ký cũ; đổi thời hạn phải tạo mã gói mới theo BR-PKG07. |
 | **9** | `SoBuoiTong` | `DANG_KY_GOI` | Huy | `INT`, cho phép NULL | PT: lấy `GOI_DICH_VU.SoBuoiPT` tại lúc đăng ký; loại khác: NULL | Khởi tạo cùng đăng ký, không giảm theo buổi tập. Thay định mức phải tạo mã gói mới; chỉ `SoBuoiConLai` giảm khi hoàn thành. |

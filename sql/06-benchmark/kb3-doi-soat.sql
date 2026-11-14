@@ -57,12 +57,11 @@ FROM @HV h JOIN dbo.CHI_TIEU_THANG_HOI_VIEN ct ON ct.MaHV = h.MaHV
 WHERE h.Nhan IN ('HV_D', 'HV_E', 'HV_F', 'HV_G')
 ORDER BY h.Nhan, ct.Nam, ct.Thang;
 
-SELECT v.Nhan, v.MaDoi, v.NhanHV AS ChuVoucher, dv.HanSuDung, u.GiaTriGiam,
+SELECT v.Nhan, v.MaDoi, v.NhanHV AS ChuVoucher, dv.HanSuDung, dv.GiaTriGiam,
        (SELECT COUNT(*) FROM dbo.HOA_DON hd WHERE hd.MaDoi = v.MaDoi) AS SoHoaDonDangGan,
        (SELECT MIN(hd.MaHD) FROM dbo.HOA_DON hd WHERE hd.MaDoi = v.MaDoi) AS MaHDDangGan
 FROM @VC v
 LEFT JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = v.MaDoi
-LEFT JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = dv.MaUuDai
 ORDER BY v.Nhan;
 
 SELECT (SELECT COUNT(*) FROM dbo.HOA_DON) AS SoHoaDon,
@@ -149,9 +148,8 @@ SELECT KiemTra, DoiTuong, ChiTiet FROM (
            CONCAT(N'GiamGia=', h.GiamGia, N', MaDoi=', h.MaDoi)
     FROM dbo.HOA_DON h
     LEFT JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi
-    LEFT JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = dv.MaUuDai
     WHERE (h.MaDoi IS NULL AND h.GiamGia <> 0)
-       OR (h.MaDoi IS NOT NULL AND h.GiamGia <> CASE WHEN u.GiaTriGiam > h.TongTien THEN h.TongTien ELSE u.GiaTriGiam END)
+       OR (h.MaDoi IS NOT NULL AND h.GiamGia <> CASE WHEN dv.GiaTriGiam > h.TongTien THEN h.TongTien ELSE dv.GiaTriGiam END)
     UNION ALL
     SELECT N'07 Voucher sai chu/truoc luc doi/qua han', CONCAT('MaHD=', h.MaHD), CONCAT(N'MaDoi=', h.MaDoi)
     FROM dbo.HOA_DON h
