@@ -509,7 +509,7 @@ Quy ước chung cho HLV và KTV: trước khi chuyển sang `DaNghiViec`, phả
 - **`LICH_SU_TICH_DIEM`** (`MaLSTD` [PK], `MaTK` [FK], `LoaiBienDong`, `SoDiem`, `MaHD` [FK], `MaDoi` [FK], `ThoiGian`)
 - **`LICH_SU_THAY_DOI_HANG`** (`MaLSH` [PK], `MaTK` [FK], `MaHangCu` [FK], `MaHangMoi` [FK], `NgayDoiHang`)
 - **`UU_DAI_VOUCHER`** (`MaUuDai` [PK], `TenUuDai`, `DiemCanDoi`, `GiaTriGiam`, `SoNgayHieuLuc`, `TrangThai`)
-- **`DOI_VOUCHER`** (`MaDoi` [PK], `MaTK` [FK], `MaUuDai` [FK], `NgayDoi`, `HanSuDung`, `GiaTriGiam`)
+- **`DOI_VOUCHER`** (`MaDoi` [PK], `MaTK` [FK], `MaUuDai` [FK], `NgayDoi`, `HanSuDung`)
 - **`CHI_TIEU_THANG_HOI_VIEN`** (`MaHV` [PK, FK], `Nam` [PK], `Thang` [PK], `TongChiTieu` [DER])
 
 
@@ -694,7 +694,7 @@ PHÂN HỆ 3: HÓA ĐƠN, BÁN LẺ, KHO & LOYALTY (QUYÊN)
 23. HANG_HOI_VIEN (MaHang, TenHang, ChiTieuTu, ChiTieuDen)
 24. TAI_KHOAN_LOYALTY (MaTK, MaHV*, MaHang*, DiemHienTai)
 25. UU_DAI_VOUCHER (MaUuDai, TenUuDai, DiemCanDoi, GiaTriGiam, SoNgayHieuLuc, TrangThai)
-26. DOI_VOUCHER (MaDoi, MaTK*, MaUuDai*, NgayDoi, HanSuDung, GiaTriGiam)
+26. DOI_VOUCHER (MaDoi, MaTK*, MaUuDai*, NgayDoi, HanSuDung)
 27. HOA_DON (MaHD, NgayLap, MaHV*, MaNV*, MaCN*, KenhBan, PhuongThucTT, TongTien, GiamGia, ThanhTien, MaDoi*)
 28. CHI_TIET_HOA_DON (MaCTHD, MaHD*, MaGoi*, MaSP*, SoLuong, DonGia)
 29. LICH_SU_TICH_DIEM (MaLSTD, MaTK*, LoaiBienDong, SoDiem, MaHD*, MaDoi*, ThoiGian)
