@@ -1552,11 +1552,11 @@ Tạo **Covering Index** duy nhất trên cột `MaQR` kèm các cột `INCLUDE`
 | Số ca PT mỗi chi nhánh mỗi ngày | $1.540 / 12\text{ chi nhánh}$ | **~128** ca/ngày |
 | Số lượt hủy lịch hẹn PT mỗi ngày | $1.540 \times 10\%$ | **~150** lượt/ngày |
 ##### b) Phân tích Execution Plan & Xác định điểm nghẽn
-Xung đột khóa khi kiểm tra `COUNT(*) = 0` đồng thời gây lỗi ghi đè dữ liệu.
+Chưa thu Actual Execution Plan trên bộ dữ liệu lớn. Kiểm tra trống bằng SELECT riêng lẻ không bảo đảm chống trùng khi có nhiều yêu cầu; phải kiểm tra kết quả đồng thời và trạng thái cuối. Các tần suất ở bảng trên là giả định tải, không phải số đo thực nghiệm.
 ##### c) Đề xuất giải pháp tối ưu
-Thiết lập **Filtered Unique Index** trên `LICH_HEN_PT (MaHLV, NgayTap, KhungGioBatDau) WHERE TrangThai IN ('DaDat', 'XacNhan')` kết hợp mức cô lập giao dịch `SERIALIZABLE` hoặc gợi ý khóa `WITH (UPDLOCK, HOLDLOCK)`.
+Giữ hai unique filtered index theo `(MaHLV,NgayTap,MaCa)` và `(MaHV,NgayTap,MaCa)`, lọc `TrangThai <> N'DaHuy'`, ở cả A/B để bảo đảm toàn vẹn. Thủ tục đặt khóa dòng `DANG_KY_GOI` bằng `UPDLOCK,HOLDLOCK`, đếm toàn bộ lịch `DaDat` của đăng ký rồi mới thêm lịch. Đặt/hủy không trừ buổi. Phương án B thêm index đếm giữ chỗ theo `MaDK`; chưa kết luận hiệu quả trước khi đo. Xem [script A/B](../../sql/02-index/task7-pt-ab.sql) và [quy trình đo/khôi phục](../../sql/06-benchmark/huong-dan-task7-ab-pt.md).
 ##### d) Thực nghiệm đối chứng và Đánh giá kết quả
-*(Kết quả chạy Concurrency Test với 50 luồng đồng thời)*
+Ngày 14/11/2026 đã thử hai phiên tranh cùng PT/ngày/ca và hai ca tranh buổi khả dụng cuối của một đăng ký trên SQL Server 2022 Express 16.0.1220.3, compatibility 160, CSDL GUID cô lập từ Final.sql. DMV ghi nhận hai phiên chờ khóa; mỗi phép có đúng một thành công và một từ chối, chỉ một lịch được giữ, số buổi không giảm. Chưa thử 50 luồng hoặc đo latency/logical reads. [Log Task 7](../../sql/06-benchmark/ket-qua-task7-pt.txt) chứa đầu ra, DMV và các mốc UTC; đây chưa phải kết quả trên seed chung.
 
 ---
 
@@ -1578,6 +1578,19 @@ Tạo Composite Index sắp xếp theo ngày giảm dần (`NgayTap DESC`).
 ### 5.2. Phân hệ Huấn luyện viên & Vận hành phòng tập *(Thực hiện: Vỹ)*
 
 #### 5.2.1. Kịch bản KB6: Huấn luyện viên xem lịch dạy trong ngày và Cập nhật chỉ số InBody
+
+**Bản đề xuất cập nhật phần Vỹ theo Task 7, ngày 14/11/2026.** Nội dung dưới đây phản ánh SQL và kiểm thử cô lập đã thực hiện; chưa được Vỹ/Huy xác nhận hoặc đưa vào báo cáo chính. [Bàn giao đầy đủ](../../sql/04-procedure-function/huong-dan-task7-pt.md) có danh sách file, thứ tự cài, tham số, quyền gọi và giới hạn.
+
+| Phần triển khai | Hành vi và bằng chứng |
+| :--- | :--- |
+| Hoàn thành/tiến độ buổi | `sp_HoanThanhBuoiPT` khóa MaDK trước lịch, kiểm đúng PT và `DaDat`; đổi lịch, tạo chi tiết, trừ 1 và ghi hoa hồng cùng transaction. Khi còn 0 buổi, đăng ký sang `HetHan`. `sp_CapNhatTienDoBuoiPT` chỉ sửa nội dung/ghi chú, không trừ thêm buổi. |
+| Hoa hồng | Lấy đúng một dòng giá lúc bán trước voucher và chính sách hợp lệ theo chi nhánh/ngày tập. Phân bổ 10% bằng `C(k)-C(k-1)` làm tròn lũy kế; thử đủ 12 buổi gói 1 triệu được tổng 100.000đ. Không tính lại khoản lịch sử theo giá hiện tại. |
+| InBody/đánh giá | `sp_LuuInBody` thêm/sửa đúng mã đo, PT/HV/buổi hoàn thành, tính BMI; bổ sung không trừ buổi/ghi hoa hồng. `sp_GuiDanhGiaPT` đúng hội viên và buổi, sao 1–5, tối đa một lần. |
+| Truy vấn/mục tiêu | Lịch dạy theo PT/ngày; CN08/09 tính tháng và KPI d−89..d, chưa có đánh giá trả NULL; CN10 lọc đăng ký hợp lệ còn buổi khả dụng và lịch `DaDat` với PT từ ngày xem; CN20 tạo/sửa/xem mục tiêu của mình, đối chiếu InBody gần nhất. |
+| Quyền/ràng buộc | `pt_api` lấy danh tính từ SID database user đã ánh xạ, 3 role giới hạn hội viên/PT/chi nhánh. Không cấp gọi trực tiếp SP dbo hoặc đọc/ghi bảng cho các role này. CHECK trạng thái HLV và 6 trigger bổ sung bảo vệ lịch sử, buổi, InBody/đánh giá, HLV nghỉ và ca dạy. |
+
+Theo báo cáo/BR-PT07 ngày 13/11, đã bỏ quản lý chuyên môn/chứng chỉ PT dù Word còn giao phần này. SQL Task 7 không dùng hoặc tự xóa bảng `HLV_CHUYEN_MON` cũ. CN10 là cách hiểu triển khai cần review vì schema chưa có phân công PT–đăng ký thường trực. Các đường sửa công tác/chính sách/giá nguồn/quyền lợi dùng chung còn cần ghép với Mỹ/Quyên/Huy.
+
 ##### a) Đặt vấn đề và Phân tích tải truy vấn (Kèm bảng tần suất chi tiết)
 - **Bảng phân tích tần suất chi tiết (Mục 8.2 KB6 Đặc tả):**
 | Chỉ số đo lường | Công thức tính toán | Giá trị |
@@ -1586,10 +1599,20 @@ Tạo Composite Index sắp xếp theo ngày giảm dần (`NgayTap DESC`).
 | Số lượt xác nhận hoàn thành buổi tập | Bằng tổng số ca PT thành công | **~1.540** lượt/ngày |
 | Số lượt đo và nhập InBody mỗi ngày | $4.320\text{ HV} / 7\text{ ngày}$ | **~617** lượt/ngày |
 ##### b) Phân tích Execution Plan & Xác định điểm nghẽn
-`Key Lookup` trên bảng `CHI_SO_THE_HINH` khi lấy chỉ số lịch sử đo gần nhất của học viên.
+Chưa thu Actual Execution Plan nên chưa xác nhận có `Key Lookup` hoặc điểm nghẽn trên InBody. Bảng tần suất là giả định thiết kế; phép thử dữ liệu nhỏ chỉ kiểm tra tính đúng và quyền truy cập.
 ##### c) Đề xuất giải pháp tối ưu
-Tạo Filtered Index cho các ca dạy trong ngày và Composite Covering Index cho bảng InBody.
+Chuẩn bị index B trên `(MaHLV,NgayTap,MaCa,MaLichHen)` kèm các cột lịch cần trả; đo riêng SELECT xem lịch, giữ cùng dữ liệu/tham số và đối soát trước đo. Không đặt bộ lọc “hôm nay” phụ thuộc đồng hồ trong filtered index. Chưa chọn index tối ưu InBody hoặc kết luận B nhanh hơn.
 ##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+Bộ [test-task7-pt.ps1](../../scripts/test-task7-pt.ps1) đạt 70/70 kiểm tra trên CSDL GUID riêng, gồm [10 assertion truy vấn](../../scripts/test-task7-truy-van-pt.sql) được gọi ở một bước của bộ thử. Có ca thành công/từ chối, rollback do lỗi ghi hoa hồng, gọi lại hoàn thành/đánh giá, sửa InBody, quyền SQL ít quyền, đồng thời hoàn thành cùng lịch, đối soát A/B nhỏ và cài lại bằng SQLCMD. Bộ Task 6 nguyên nguồn chạy lại đạt 51/51 cho đặt/hủy và các biên giờ. [Log Task 7](../../sql/06-benchmark/ket-qua-task7-pt.txt), [log hồi quy](../../sql/06-benchmark/ket-qua-task7-hoi-quy-task6-pt.txt). Đã xóa các CSDL thử; chưa nạp seed chung, đo hiệu năng hoặc thu Actual Execution Plan.
+
+##### Nhật ký AI — Task 7 phần Vỹ
+
+Ngày sử dụng: 14/11/2026. Công cụ: Codex trong workspace FitLife Hub. Đây là bản ghi do AI chuẩn bị từ phiên làm việc, chưa phải đánh giá hoặc xác nhận của Vỹ.
+
+| Tác vụ / Mục đích | Prompt Input | Output | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Thực hiện Task 7 phần PT/Lịch tập/InBody, chuẩn bị SQL và kiểm thử. | “Đọc file này mà làm task 7 phần của tôi là Vỹ. nhớ liệt kê những phần bạn làm.” Tệp được chỉ định: `Task mức vật lí.docx` tại thư mục cha. | Bộ cài SQLCMD; SP hoàn thành/tiến độ, InBody, đánh giá, truy vấn và mục tiêu; quyền, trigger, index A/B, bộ thử và [bàn giao](../../sql/04-procedure-function/huong-dan-task7-pt.md). | AI đối chiếu báo cáo với DDL và Word, không triển khai chứng chỉ PT đã bị bỏ. Sửa đóng đăng ký khi hết buổi và guard transaction A/B. Sửa kỳ vọng bộ thử khi FK547 chạy trước AFTER trigger. Kết quả thực: 70 kiểm tra Task 7, 10 assertion truy vấn và 51 kiểm tra Task 6 đạt trên SQL Server 2022 cô lập; có log dẫn ở trên. Chưa có đánh giá cá nhân của Vỹ, review Huy hoặc kết quả seed chung; không ghi thành đóng góp tự làm/xác nhận của thành viên. |
 
 ---
 
