@@ -46,7 +46,7 @@ BEGIN TRY
         (1, N'GiamDoc',          3.00), -- Ban Giám đốc điều hành chuỗi
         (2, N'QuanLy',           2.00), -- Quản lý phụ trách cơ sở chi nhánh
         (3, N'PT',               1.50), -- Huấn luyện viên cá nhân (Personal Trainer)
-        (4, N'KTV_Spa',          1.20), -- Kỹ thuật viên trị liệu Spa / Sauna
+        (4, N'KTV_Spa',          1.20), -- Kỹ thuật viên massage Spa
         (5, N'LeTan',            1.00), -- Lễ tân tiếp đón, soát vé và thu ngân
         (6, N'NhanVienBanHang',  1.10); -- Chuyên viên tư vấn và phát triển hội viên
 

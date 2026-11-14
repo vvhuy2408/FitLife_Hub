@@ -335,7 +335,10 @@ CREATE TABLE LICH_SU_TICH_DIEM (
     CONSTRAINT PK_LICH_SU_TICH_DIEM PRIMARY KEY (MaLSTD),
     CONSTRAINT CK_LICH_SU_TICH_DIEM_LoaiBienDong
         CHECK (LoaiBienDong IN (N'CongDiem', N'TruDiem')),
-    CONSTRAINT CK_LICH_SU_TICH_DIEM_SoDiem CHECK (SoDiem > 0),
+    -- RB-ATT-15: dong cong diem duoc phep 0 diem; dong tru diem phai duong.
+    CONSTRAINT CK_LICH_SU_TICH_DIEM_SoDiem
+        CHECK ((LoaiBienDong = N'CongDiem' AND SoDiem >= 0)
+            OR (LoaiBienDong = N'TruDiem'  AND SoDiem > 0)),
     CONSTRAINT CK_LICH_SU_TICH_DIEM_Nguon
         CHECK ((LoaiBienDong = N'CongDiem' AND MaHD IS NOT NULL AND MaDoi IS NULL)
             OR (LoaiBienDong = N'TruDiem'  AND MaDoi IS NOT NULL AND MaHD IS NULL))
@@ -381,11 +384,11 @@ GO
 -- [BANG] PHAN HE 3 - HOI VIEN, GOI DICH VU, CHECK-IN, SPA (Huy)
 -- ============================================================
 /*
-    Task 1 - Huy: Hoi vien, Goi dich vu, Check-in va Spa (8 bang).
+    Task 1 - Huy: Hoi vien, Goi dich vu, Check-in va Spa (9 bang).
     Dich: SQL Server 2022; schema dbo.
 
     Chon CSDL thu/nghiep vu truoc khi chay. File nay khong tao CSDL.
-    Chay mot lan tren CSDL chua co 8 bang nay; khong tu xoa/ghi de bang cu.
+    Chay mot lan tren CSDL chua co 9 bang nay; khong tu xoa/ghi de bang cu.
     Chay tat ca tables-*.sql truoc, sau do moi chay foreign-keys-*.sql.
     Unique filtered index ben duoi bao dam nghiep vu, thuoc schema co so.
     Chua trien khai index tang toc, partition, procedure, trigger hay du lieu.
@@ -547,6 +550,15 @@ BEGIN TRY
     -- RB-DOM-22: dung chung mien trang thai voi HUAN_LUYEN_VIEN.
     -- Dieu kien nhan lich/kiem tra lich cho truoc khi nghi do procedure xu ly.
 
+    CREATE TABLE dbo.CHUYEN_MON
+    (
+        MaChuyenMon INT IDENTITY(1,1) NOT NULL,
+        TenChuyenMon NVARCHAR(100) NOT NULL,
+        LoaiChuyenMon NVARCHAR(50) NOT NULL,
+
+        CONSTRAINT PK_CHUYEN_MON PRIMARY KEY (MaChuyenMon)
+    );
+
     CREATE TABLE dbo.KTV_CHUYEN_MON
     (
         MaKTV           INT NOT NULL,
@@ -566,6 +578,7 @@ BEGIN TRY
         TrangThai   NVARCHAR(20) NOT NULL
             CONSTRAINT DF_LICH_HEN_SPA_TrangThai DEFAULT N'DaDat',
         ThoiDiemHuy DATETIME2(0) NULL,
+        MaChuyenMon INT NOT NULL,
         CONSTRAINT PK_LICH_HEN_SPA PRIMARY KEY (MaLichSpa),
         CONSTRAINT CK_LICH_HEN_SPA_TrangThai
             CHECK (TrangThai IN (N'DaDat', N'DaHoanThanh', N'DaHuy')),
@@ -614,15 +627,6 @@ GO
 BEGIN TRY
     BEGIN TRANSACTION;
 
-    CREATE TABLE dbo.CHUYEN_MON
-    (
-        MaChuyenMon INT IDENTITY(1,1) NOT NULL,
-        TenChuyenMon NVARCHAR(100) NOT NULL,
-        LoaiChuyenMon NVARCHAR(50) NOT NULL,
-
-        CONSTRAINT PK_CHUYEN_MON PRIMARY KEY (MaChuyenMon)
-    );
-
     CREATE TABLE dbo.HUAN_LUYEN_VIEN
     (
         -- PK đồng thời là FK đến NHAN_SU; không khai báo IDENTITY.
@@ -635,17 +639,6 @@ BEGIN TRY
         CONSTRAINT PK_HUAN_LUYEN_VIEN PRIMARY KEY (MaHLV),
         CONSTRAINT CK_HUAN_LUYEN_VIEN_HangHLV
             CHECK (HangHLV IN (N'Junior', N'Senior', N'Master'))
-    );
-
-    CREATE TABLE dbo.HLV_CHUYEN_MON
-    (
-        MaHLV INT NOT NULL,
-        MaChuyenMon INT NOT NULL,
-        -- Giữ NULL theo từ điển 4.1.2; BR-PT07 còn yêu cầu bắt buộc.
-        ChungChi NVARCHAR(150) NULL,
-        NgayCap DATE NULL,
-
-        CONSTRAINT PK_HLV_CHUYEN_MON PRIMARY KEY (MaHLV, MaChuyenMon)
     );
 
     CREATE TABLE dbo.CA_DAY
@@ -1073,6 +1066,9 @@ BEGIN TRY
     ALTER TABLE dbo.LICH_HEN_SPA WITH CHECK
         ADD CONSTRAINT FK_LICH_HEN_SPA_HOA_DON_MaHD
         FOREIGN KEY (MaHD) REFERENCES dbo.HOA_DON (MaHD);
+    ALTER TABLE dbo.LICH_HEN_SPA WITH CHECK
+        ADD CONSTRAINT FK_LICH_HEN_SPA_CHUYEN_MON_MaChuyenMon
+        FOREIGN KEY (MaChuyenMon) REFERENCES dbo.CHUYEN_MON (MaChuyenMon);
 
     COMMIT TRANSACTION;
 END TRY
@@ -1098,14 +1094,6 @@ BEGIN TRY
     ALTER TABLE dbo.HUAN_LUYEN_VIEN WITH CHECK
         ADD CONSTRAINT FK_HUAN_LUYEN_VIEN_NHAN_SU
         FOREIGN KEY (MaHLV) REFERENCES dbo.NHAN_SU (MaNV);
-
-    ALTER TABLE dbo.HLV_CHUYEN_MON WITH CHECK
-        ADD CONSTRAINT FK_HLV_CHUYEN_MON_HUAN_LUYEN_VIEN
-        FOREIGN KEY (MaHLV) REFERENCES dbo.HUAN_LUYEN_VIEN (MaHLV);
-
-    ALTER TABLE dbo.HLV_CHUYEN_MON WITH CHECK
-        ADD CONSTRAINT FK_HLV_CHUYEN_MON_CHUYEN_MON
-        FOREIGN KEY (MaChuyenMon) REFERENCES dbo.CHUYEN_MON (MaChuyenMon);
 
     ALTER TABLE dbo.LICH_HEN_PT WITH CHECK
         ADD CONSTRAINT FK_LICH_HEN_PT_HOI_VIEN

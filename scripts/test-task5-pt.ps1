@@ -45,8 +45,6 @@ function Snapshot {
     # So toàn bộ khóa/giá trị trong các bảng seed và quyền lợi nguồn; không dùng CHECKSUM.
     return [string](Scalar @'
 SELECT (SELECT * FROM dbo.HUAN_LUYEN_VIEN ORDER BY MaHLV FOR XML RAW('r'), ROOT('pt'))
- + (SELECT * FROM dbo.CHUYEN_MON ORDER BY MaChuyenMon FOR XML RAW('r'), ROOT('cm'))
- + (SELECT * FROM dbo.HLV_CHUYEN_MON ORDER BY MaHLV,MaChuyenMon FOR XML RAW('r'), ROOT('hc'))
  + (SELECT * FROM dbo.CA_DAY ORDER BY MaCa FOR XML RAW('r'), ROOT('ca'))
  + (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR XML RAW('r'), ROOT('lh'))
  + (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR XML RAW('r'), ROOT('dk'))
@@ -119,10 +117,10 @@ SELECT @CN AS CN,@CNKhac AS CNKhac,@PTA AS PTA,@PTB AS PTB,@LT AS LT,@CVPT AS CV
     $wrongRole = $catalogInputs.Clone(); $wrongRole.MaNVPT_A = $ids.LT
     Reject (FillInputs $catalogSeed $wrongRole) 53215 'Không tạo hồ sơ PT cho lễ tân có công tác hợp lệ'
     $overlap = Scalar "INSERT dbo.CA_DAY(TenCa,GioBatDau,GioKetThuc) VALUES(N'Ca ngoại lai','17:30','18:30'); SELECT CONVERT(INT,SCOPE_IDENTITY());"
-    Reject $catalog 53214 'Ca chồng giờ làm rollback cả hồ sơ/chuyên môn vừa thêm'
+    Reject $catalog 53214 'Ca chồng giờ làm rollback cả hồ sơ HLV vừa thêm'
     Sql "DELETE dbo.CA_DAY WHERE MaCa=$overlap;"
     $first = QueryAll $catalog; $codes = $first.Tables[0].Rows[0]
-    Check ((Scalar "SELECT CASE WHEN (SELECT COUNT(*) FROM dbo.HUAN_LUYEN_VIEN WHERE TrangThai=N'DangLamViec')=2 AND (SELECT COUNT(*) FROM dbo.HLV_CHUYEN_MON WHERE NULLIF(LTRIM(RTRIM(ChungChi)),N'') IS NOT NULL AND NgayCap<=CONVERT(DATE,DATEADD(HOUR,7,SYSUTCDATETIME())))=2 AND (SELECT COUNT(*) FROM dbo.CA_DAY)=2 THEN 1 ELSE 0 END;") -eq 1) 'Danh mục tạo hai PT/chứng chỉ hợp lệ và hai ca'
+    Check ((Scalar "SELECT CASE WHEN (SELECT COUNT(*) FROM dbo.HUAN_LUYEN_VIEN WHERE TrangThai=N'DangLamViec')=2 AND (SELECT COUNT(*) FROM dbo.CA_DAY)=2 THEN 1 ELSE 0 END;") -eq 1) 'Danh mục tạo hai PT hợp lệ và hai ca'
     $before = Snapshot; $again = QueryAll $catalog
     Check ((Snapshot) -ceq $before -and $again.Tables[0].Rows[0].MaCa_17 -eq $codes.MaCa_17 -and $again.Tables[0].Rows[0].MaCa_18 -eq $codes.MaCa_18) 'Chạy lại danh mục giữ nguyên mã/giá trị'
     $inputs = @{MaHLV_A=$ids.PTA;MaHLV_B=$ids.PTB;MaHV_A=$ids.HVA;MaHV_B=$ids.HVB;MaDK_A=$ids.DKA;MaDK_B=$ids.DKB;MaCN=$ids.CN;NgayTap=$day;MaCa17=$codes.MaCa_17;MaCa18=$codes.MaCa_18}

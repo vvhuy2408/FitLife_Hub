@@ -1,9 +1,9 @@
 /*
-    Task 1 - Huy: Hoi vien, Goi dich vu, Check-in va Spa (8 bang).
+    Task 1 - Huy: Hoi vien, Goi dich vu, Check-in va Spa (9 bang).
     Dich: SQL Server 2022; schema dbo.
 
     Chon CSDL thu/nghiep vu truoc khi chay. File nay khong tao CSDL.
-    Chay mot lan tren CSDL chua co 8 bang nay; khong tu xoa/ghi de bang cu.
+    Chay mot lan tren CSDL chua co 9 bang nay; khong tu xoa/ghi de bang cu.
     Chay tat ca tables-*.sql truoc, sau do moi chay foreign-keys-*.sql.
     Unique filtered index ben duoi bao dam nghiep vu, thuoc schema co so.
     Chua trien khai index tang toc, partition, procedure, trigger hay du lieu.
@@ -165,6 +165,15 @@ BEGIN TRY
     -- RB-DOM-22: dung chung mien trang thai voi HUAN_LUYEN_VIEN.
     -- Dieu kien nhan lich/kiem tra lich cho truoc khi nghi do procedure xu ly.
 
+    CREATE TABLE dbo.CHUYEN_MON
+    (
+        MaChuyenMon INT IDENTITY(1,1) NOT NULL,
+        TenChuyenMon NVARCHAR(100) NOT NULL,
+        LoaiChuyenMon NVARCHAR(50) NOT NULL,
+
+        CONSTRAINT PK_CHUYEN_MON PRIMARY KEY (MaChuyenMon)
+    );
+
     CREATE TABLE dbo.KTV_CHUYEN_MON
     (
         MaKTV           INT NOT NULL,
@@ -184,6 +193,7 @@ BEGIN TRY
         TrangThai   NVARCHAR(20) NOT NULL
             CONSTRAINT DF_LICH_HEN_SPA_TrangThai DEFAULT N'DaDat',
         ThoiDiemHuy DATETIME2(0) NULL,
+        MaChuyenMon INT NOT NULL,
         CONSTRAINT PK_LICH_HEN_SPA PRIMARY KEY (MaLichSpa),
         CONSTRAINT CK_LICH_HEN_SPA_TrangThai
             CHECK (TrangThai IN (N'DaDat', N'DaHoanThanh', N'DaHuy')),

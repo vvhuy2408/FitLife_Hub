@@ -7,16 +7,14 @@ Nguồn: phần quy ước và Task 1 trong `Task mức vật lí.docx` do Vỹ 
 ## File bàn giao và cách chạy
 
 1. Nhóm tạo/chọn CSDL đích trên SQL Server 2022, chọn đúng CSDL trong SSMS. Hai file không tự tạo database hoặc đặt lệnh `USE` vì chưa có tên database được nhóm xác nhận.
-2. Chạy [tables-pt.sql](tables-pt.sql) một lần để tạo 9 bảng. File này chưa có FK nên có thể chạy trước bảng của các thành viên khác.
-3. Sau khi nhóm chạy đủ file tạo bảng, chạy [foreign-keys-pt.sql](foreign-keys-pt.sql) để thêm 14 FK, gồm cả FK nội bộ và FK liên phân hệ.
+2. Chạy [tables-pt.sql](tables-pt.sql) một lần để tạo 7 bảng. File này chưa có FK nên có thể chạy trước bảng của các thành viên khác.
+3. Sau khi nhóm chạy đủ file tạo bảng, chạy [foreign-keys-pt.sql](foreign-keys-pt.sql) để thêm 12 FK, gồm cả FK nội bộ và FK liên phân hệ.
 
 Các file dùng schema `dbo`, có `GO`, chạy được bằng SSMS hoặc `sqlcmd`. Nếu dùng thư viện kết nối để thực thi, phải tách batch tại `GO`. Mỗi file có transaction riêng, rollback khi lỗi và báo lại lỗi; không có lệnh xóa hoặc ghi đè bảng. Không chạy lại trên cấu trúc đã có cùng tên.
 
 | Bảng Vỹ tạo | Khóa chính | Khóa duy nhất ngoài PK |
 | :--- | :--- | :--- |
-| `CHUYEN_MON` | `MaChuyenMon` | Không |
 | `HUAN_LUYEN_VIEN` | `MaHLV` (đồng thời FK đến `NHAN_SU.MaNV`) | Không |
-| `HLV_CHUYEN_MON` | `(MaHLV, MaChuyenMon)` | Không |
 | `CA_DAY` | `MaCa` | Không |
 | `LICH_HEN_PT` | `MaLichHen` | `(MaHLV, NgayTap, MaCa)` và `(MaHV, NgayTap, MaCa)` với lịch chưa hủy |
 | `CHI_TIET_BUOI_TAP` | `MaBuoiTap` | `MaLichHen` |
@@ -33,16 +31,15 @@ Hai chỉ mục duy nhất có lọc của `LICH_HEN_PT` nằm cùng file tạo 
 | `HOI_VIEN` | `MaHV` | `INT`, PK | Huy |
 | `DANG_KY_GOI` | `MaDK` | `INT`, PK | Huy |
 
-`CHUYEN_MON` và `CA_DAY` do Vỹ tạo để PT và Spa dùng chung. Các FK từ bảng Spa sang hai bảng này thuộc file của Huy. Bảng hoa hồng thuộc phần Mỹ.
+`CA_DAY` do Vỹ tạo để PT và Spa dùng chung. `CHUYEN_MON` thuộc phân hệ Spa. Bảng hoa hồng thuộc phần Mỹ.
 
 ## Lựa chọn cấu trúc và điểm cần đối soát
 
-- Giữ đủ 50 cột, kiểu dữ liệu, `IDENTITY` và tính NULL theo từ điển 4.1.2. Không tự đặt tên chuyên môn hoặc tên ca thành UNIQUE.
+- Giữ đủ 43 cột, kiểu dữ liệu, `IDENTITY` và tính NULL theo từ điển 4.1.2. Không tự đặt tên ca thành UNIQUE.
 - `CA_DAY` có CHECK giờ bắt đầu trước giờ kết thúc, ca đúng 3.600 giây và nằm trong 06:00–21:00 theo `BR-PT02`/`RB-ATT-05`. Các CHECK này không bảo đảm hai dòng ca khác nhau không chồng lấn.
-- `HangHLV` giới hạn `Junior`, `Senior`, `Master` theo mô tả ở 4.1.2. Báo cáo chưa liệt kê đủ miền `HUAN_LUYEN_VIEN.TrangThai` hoặc `CHUYEN_MON.LoaiChuyenMon`, nên chưa tự thêm CHECK danh sách cho hai cột này.
+- `HangHLV` giới hạn `Junior`, `Senior`, `Master` theo mô tả ở 4.1.2. Báo cáo chưa liệt kê đủ miền `HUAN_LUYEN_VIEN.TrangThai`, nên chưa tự thêm CHECK danh sách cho cột này.
 - `LICH_HEN_PT.ThoiDiemHuy` phải có khi `DaHuy`, phải NULL khi chưa hủy, theo mô tả 4.1.2. CHECK này chỉ kiểm tra hai cột trên một dòng; hạn hủy hai giờ vẫn cần thủ tục đọc `CA_DAY`.
 - Năm chỉ số InBody có CHECK dương theo `RB-DOM-15`; chưa tự thêm ngưỡng trên không có trong báo cáo. `BMI` là `DECIMAL(5,2) NOT NULL` thông thường. Theo mục 4.2, thủ tục nhập InBody sẽ tính `CanNang / (ChieuCao / 100)^2` và làm tròn để lưu; DDL hiện chưa bảo đảm công thức này. Phần Vỹ chưa có computed column được nguồn yêu cầu.
-- **Chứng chỉ còn mâu thuẫn:** `BR-PT07` ở 2.1.2.1 bắt buộc `ChungChi` và `NgayCap`, nhưng từ điển 4.1.2 cho phép NULL. Script giữ NULL theo từ điển để bàn giao cấu trúc; đây là lựa chọn triển khai tạm, chưa phải quyết định nhóm. Nếu nhóm chọn bắt buộc, cần đổi cả từ điển và hai cột sang NOT NULL.
 - **Hiệu lực PT còn lệch trong công thức:** `RB-REL-02` ở 3.4.1.2 còn so `NgayHetHan >= NgayTap`, trong khi PT theo `BR-PKG03`/4.1.1 có `NgayHetHan = NULL`. Không đưa phép so này vào DDL; thủ tục sau này cần kiểm tra đúng loại gói, trạng thái, ngày bắt đầu, số buổi khả dụng và chi nhánh.
 - **Mã RB trong từ điển bị dẫn nhầm:** dòng `MaBuoiTap` của InBody/đánh giá dẫn `RB-REL-04`, trong khi quy tắc đúng là `RB-REL-09`; dòng sao dẫn `RB-DOM-02`, trong khi đúng là `RB-DOM-06`. Script dùng nội dung và mã từ danh mục/đặc tả RB; chưa sửa báo cáo trong tác vụ này.
 
@@ -64,7 +61,7 @@ Các mục sau chỉ liệt kê để bàn giao đúng Task 1; chưa viết th�
 
 ## Trạng thái kiểm tra
 
-Đã đối chiếu tĩnh với phần Vỹ trong báo cáo: 9 bảng, 50 cột, 9 PK, 7 IDENTITY, 14 FK, 2 UNIQUE thông thường, 2 unique filtered index, 15 CHECK và 6 DEFAULT. Đã có lượt rà soát AI độc lập; chưa thay thế review của Huy.
+Đã đối chiếu tĩnh với phần Vỹ trong báo cáo: 7 bảng, 43 cột, 7 PK, 6 IDENTITY, 12 FK, 2 UNIQUE thông thường, 2 unique filtered index, 15 CHECK và 6 DEFAULT. Đã có lượt rà soát AI độc lập; chưa thay thế review của Huy.
 
 Ngày 06/11/2026, đã chạy cấu trúc trên SQL Server 2022 Express local, phiên bản `16.0.1210.3`, trong schema duy nhất ở `tempdb`. Khi kiểm tra, chỉ đổi tiền tố `dbo` sang schema cô lập và tách batch `GO`; bốn bảng đích của Huy/Mỹ được mô phỏng tối thiểu bằng cột PK kiểu INT. Đã xác nhận đủ bảng/cột/khóa, mọi FK được bật và trusted, các DEFAULT, dữ liệu Unicode, cho phép nhiều lần đo mỗi buổi, lịch hủy không chiếm ca và đặt lại sau hủy.
 

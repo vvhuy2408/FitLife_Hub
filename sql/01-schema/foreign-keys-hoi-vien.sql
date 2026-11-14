@@ -1,10 +1,10 @@
 /*
-    Task 1 - Huy: 18 khoa ngoai cua 8 bang.
+    Task 1 - Huy: 19 khoa ngoai cua 9 bang.
     Chay SAU khi da tao bang cua CA BON THANH VIEN trong cung CSDL/schema dbo.
     Bang dich ngoai phan Huy:
       My: CHI_NHANH(MaCN), NHAN_SU(MaNV), THIET_BI(MaThietBi).
       Quyen: HOA_DON(MaHD).
-      Vy: CHUYEN_MON(MaChuyenMon), CA_DAY(MaCa).
+      Vy: CA_DAY(MaCa). CHUYEN_MON thuộc phân hệ Spa.
     Moi cot dich tren la INT va phai co PK/UNIQUE tuong ung.
     Chay mot lan; khong tu bo qua FK cu hoac dung WITH NOCHECK.
     NO ACTION: khong tu dong xoa/sua lan truyen lich su nghiep vu.
@@ -95,6 +95,9 @@ BEGIN TRY
     ALTER TABLE dbo.LICH_HEN_SPA WITH CHECK
         ADD CONSTRAINT FK_LICH_HEN_SPA_HOA_DON_MaHD
         FOREIGN KEY (MaHD) REFERENCES dbo.HOA_DON (MaHD);
+    ALTER TABLE dbo.LICH_HEN_SPA WITH CHECK
+        ADD CONSTRAINT FK_LICH_HEN_SPA_CHUYEN_MON_MaChuyenMon
+        FOREIGN KEY (MaChuyenMon) REFERENCES dbo.CHUYEN_MON (MaChuyenMon);
 
     COMMIT TRANSACTION;
 END TRY

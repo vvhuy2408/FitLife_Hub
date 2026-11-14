@@ -5,7 +5,7 @@
       Mỹ:  dbo.NHAN_SU(MaNV), dbo.CHI_NHANH(MaCN).
     Các cột đích đều là INT có PK/UNIQUE theo báo cáo.
     Không tạo bảng của thành viên khác; không xóa/cập nhật dây chuyền.
-    WITH CHECK kiểm tra cả dữ liệu đã có. Nếu lỗi, toàn bộ 14 FK ở lần
+    WITH CHECK kiểm tra cả dữ liệu đã có. Nếu lỗi, toàn bộ 12 FK ở lần
     chạy này được rollback; không dùng WITH NOCHECK hoặc bỏ qua FK thiếu.
 */
 
@@ -20,14 +20,6 @@ BEGIN TRY
     ALTER TABLE dbo.HUAN_LUYEN_VIEN WITH CHECK
         ADD CONSTRAINT FK_HUAN_LUYEN_VIEN_NHAN_SU
         FOREIGN KEY (MaHLV) REFERENCES dbo.NHAN_SU (MaNV);
-
-    ALTER TABLE dbo.HLV_CHUYEN_MON WITH CHECK
-        ADD CONSTRAINT FK_HLV_CHUYEN_MON_HUAN_LUYEN_VIEN
-        FOREIGN KEY (MaHLV) REFERENCES dbo.HUAN_LUYEN_VIEN (MaHLV);
-
-    ALTER TABLE dbo.HLV_CHUYEN_MON WITH CHECK
-        ADD CONSTRAINT FK_HLV_CHUYEN_MON_CHUYEN_MON
-        FOREIGN KEY (MaChuyenMon) REFERENCES dbo.CHUYEN_MON (MaChuyenMon);
 
     ALTER TABLE dbo.LICH_HEN_PT WITH CHECK
         ADD CONSTRAINT FK_LICH_HEN_PT_HOI_VIEN
