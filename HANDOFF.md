@@ -1,5 +1,19 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 15/11/2026 — Bổ sung giá trị giảm đã chốt cho voucher trong ca thử PT
+
+- Nguồn: người dùng yêu cầu sửa INSERT DOI_VOUCHER tại scripts/test-task7-tich-hop-pt.sql, thêm GiaTriGiam ở cuối danh sách cột và 100000 ở cuối VALUES, rồi chạy lại bộ Task 7. Đã sửa đúng dòng này; giữ nguyên 8 file đang thay đổi từ lượt CN10, không merge/đổi nhánh hoặc sửa SQL của Quyên.
+- Nhánh làm việc còn Final.sql/helper voucher cũ; origin/main tại 83f6b90 đã có GiaTriGiam DECIMAL(18,0) NOT NULL/CHECK >0 và thủ tục đọc giá đã chốt từ DOI_VOUCHER. Để thử đúng schema mới mà không ghi đè working tree, đã sao chép scripts/sql sang thư mục tạm được bỏ qua bởi Git, thay riêng Final.sql và sp-thanh-toan-chung-hoa-don.sql bằng nội dung origin/main, đối chiếu Git blob rồi chạy nguyên test-task7-pt.ps1 trong bản sao đó.
+- Kết quả thực: 74/74 bước đạt trên SQL Server 2022 Express 16.0.1220.3, compatibility 160; gồm 17 assertion truy vấn (Bình/Chi hiện, Dũng không hiện), 8 thanh toán/PT và 9 Spa. Voucher giảm 100.000đ vẫn cho hóa đơn thực trả 900.000đ và hoa hồng theo giá gói trước voucher. Log Task 7 ghi nguồn phụ thuộc ở đầu. Đã xóa CSDL GUID thử; không nạp CSDL chung. Đây là kết quả ghép với schema origin/main trong bản sao, không khẳng định lệnh chạy trực tiếp trên schema local cũ sẽ thành công; cần đồng bộ các phụ thuộc mới khi tích hợp nhánh.
+
+## Cập nhật ngày 15/11/2026 — Sửa CN10 theo review Huy: giữ học viên đã tập với PT
+
+- Nguồn: người dùng chuyển review Huy yêu cầu giữ gói PT còn hiệu lực/còn buổi khả dụng; trong cùng đăng ký, học viên hiện nếu có lịch sắp tới với PT hoặc đã hoàn thành ít nhất một buổi với PT đó. Ba ca được yêu cầu: Bình có lịch sắp tới với An → hiện; Chi đã tập với An, chưa đặt tiếp → hiện; Dũng chỉ có lịch hủy với An → không hiện. Đầu phiên `task-07/vy`, HEAD `dc7d68b`, working tree sạch; không đổi nhánh, commit/push hoặc sửa phần khác.
+- `sp_XemHocVienPT` trước đây chỉ nhận DaDat/NgayTap >= NgayXem, nên loại Chi. Đã thêm nhánh HoanThanh trong cùng EXISTS theo MaDK, MaHV và MaHLV; giữ gói GoiPT/DangHoatDong/đã bắt đầu/không hạn tháng và SoBuoiConLai > COUNT(toàn bộ DaDat của đăng ký). Không thay tham số, tập kết quả, mã lỗi hoặc công thức buổi khả dụng. Review này xác định riêng CN10, không suy ra Huy đã duyệt toàn Task 7.
+- Bộ SQL truy vấn tăng từ 10 lên 17 assertion: cập nhật kỳ vọng đăng ký đã hoàn thành vẫn hiện, ba ca Bình/Chi/Dũng, không lan quan hệ sang đăng ký khác, sai PT/sai hội viên, đăng ký hủy và hết khả dụng. Runner in rõ kỳ vọng/thực tế ba ca và tổng assertion; fixture truy vấn rollback. Đã cập nhật hướng dẫn tổng `task7-pt-v3`, hướng dẫn truy vấn và đúng khu vực CN10/nhật ký AI trong Tham_Khao.md; không điền báo cáo chính.
+- Kết quả thực ngày 15/11: Task 7 đạt 74/74 bước trên SQL Server 2022 Express 16.0.1220.3, compatibility 160, CSDL GUID cô lập; gồm 17 assertion truy vấn, 8 thanh toán/PT và 9 Spa. Log xác nhận Bình=True, Chi=True, Dũng=False. Đã xóa đúng CSDL thử; lượt đầu dừng do fixture Chi dùng giá trị Nữ không thuộc CHECK HOI_VIEN (Nam/Nu/Khac), đã sửa riêng fixture thành Nu rồi chạy đạt. Không sửa schema hoặc trộn lỗi fixture thành lỗi nghiệp vụ.
+- [Log Task 7 hiện hành](sql/06-benchmark/ket-qua-task7-pt.txt) và [hướng dẫn v3](sql/04-procedure-function/huong-dan-task7-pt.md) lưu kết quả/cách dùng. Không chạy lại riêng bộ Task 6 51 ca vì không sửa đường đặt/hủy; kết quả ngày 14/11 giữ làm lịch sử. Chưa nạp CSDL chung hoặc nhận Huy xác nhận lại bản sửa; có thể gửi lại đúng SQL và ba ca đã đối soát để review.
+
 ## Cập nhật ngày 14/11/2026 — Rà Task 7 Vỹ sau merge Task 6 Huy/Quyên/Mỹ
 
 - Nguồn: người dùng báo main vừa nhận Task 6 từ các thành viên và yêu cầu kiểm tra/điều chỉnh Task 7 Vỹ. Đầu phiên `task-07/vy`, HEAD `455e59b` đã merge main local `4613b42`, working tree sạch. Đối chiếu với commit Task 7 `b26eba8`, báo cáo, DDL và thủ tục mới; không đổi nhánh, fetch, merge, commit/push hoặc sửa SQL của Huy/Quyên/Mỹ.

@@ -26,7 +26,7 @@ BEGIN TRY
     INSERT dbo.CHI_NHANH(TenCN,DiaChi,Sdt) VALUES(N'Task7Q A',N'Fixture rollback','0977000001'); SET @CNA=SCOPE_IDENTITY();
     INSERT dbo.CHI_NHANH(TenCN,DiaChi,Sdt) VALUES(N'Task7Q B',N'Fixture rollback','0977000002'); SET @CNB=SCOPE_IDENTITY();
     INSERT dbo.NHAN_SU(HoTen,NgaySinh,GioiTinh,Sdt,CCCD,MaChucVu,MaCN_HienTai,LuongCoBan,NgayVaoLam)
-    VALUES(N'Task7Q PT A','19900101',N'Nam','0977100001','770000000001',@CVPT,@CNB,10000000,'20200101'); SET @PTA=SCOPE_IDENTITY();
+    VALUES(N'Task7Q An','19900101',N'Nam','0977100001','770000000001',@CVPT,@CNB,10000000,'20200101'); SET @PTA=SCOPE_IDENTITY();
     INSERT dbo.NHAN_SU(HoTen,NgaySinh,GioiTinh,Sdt,CCCD,MaChucVu,MaCN_HienTai,LuongCoBan,NgayVaoLam)
     VALUES(N'Task7Q PT B','19900101',N'Nam','0977100002','770000000002',@CVPT,@CNA,10000000,'20200101'); SET @PTB=SCOPE_IDENTITY();
     INSERT dbo.NHAN_SU(HoTen,NgaySinh,GioiTinh,Sdt,CCCD,MaChucVu,MaCN_HienTai,LuongCoBan,NgayVaoLam)
@@ -112,9 +112,100 @@ BEGIN TRY
     DECLARE @HocVien TABLE(MaHV INT,HoTenHoiVien NVARCHAR(100),MaDK INT,MaGoi INT,TenGoi NVARCHAR(100),
         MaCN INT,NgayBatDau DATE,SoBuoiTong INT,SoBuoiConLai INT,SoLichDaDat BIGINT,SoBuoiKhaDung BIGINT);
     INSERT @HocVien EXEC dbo.sp_XemHocVienPT @MaHLV=@PTA,@NgayXem=@NgayXem;
-    IF (SELECT COUNT(*) FROM @HocVien)<>1 OR NOT EXISTS(SELECT 1 FROM @HocVien WHERE MaDK=@DKB
-        AND MaHV=@HVA AND SoBuoiConLai=10 AND SoLichDaDat=1 AND SoBuoiKhaDung=9)
-        THROW 58907,N'CN10 lấy nhầm học viên lịch cũ, hết buổi khả dụng hoặc sai tổng giữ chỗ.',1;
+    IF (SELECT COUNT(*) FROM @HocVien)<>2
+        OR NOT EXISTS(SELECT 1 FROM @HocVien WHERE MaDK=@DKA AND MaHV=@HVA
+            AND SoBuoiConLai=7 AND SoLichDaDat=1 AND SoBuoiKhaDung=6)
+        OR NOT EXISTS(SELECT 1 FROM @HocVien WHERE MaDK=@DKB AND MaHV=@HVA
+            AND SoBuoiConLai=10 AND SoLichDaDat=1 AND SoBuoiKhaDung=9)
+        THROW 58907,N'CN10 phải giữ đăng ký có buổi hoàn thành hoặc lịch sắp tới, loại hết buổi khả dụng và tính đúng giữ chỗ.',1;
+
+    -- Review Huy ngày 15/11: ba ca tách riêng, không đổi fixture tính hiệu suất ở trên.
+    DECLARE @HVBinh INT,@HVChi INT,@HVDung INT,@HDBinh INT,@HDChi INT,@HDDung INT;
+    DECLARE @DKBinh INT,@DKChi INT,@DKDung INT,@DKKhacPT INT,@DKSaiChu INT,@DKDaHuy INT;
+    DECLARE @LichChi INT,@BuoiChi INT,@LichDaHuy INT,@BuoiDaHuy INT;
+    INSERT dbo.HOI_VIEN(HoTen,SDT,CCCD,GioiTinh,NgaySinh,NgayDangKy,MaCN,MaNV)
+    VALUES(N'Task7Q Bình','0977200003','771000000003',N'Nam','20000101','20250101',@CNB,@QL); SET @HVBinh=SCOPE_IDENTITY();
+    INSERT dbo.HOI_VIEN(HoTen,SDT,CCCD,GioiTinh,NgaySinh,NgayDangKy,MaCN,MaNV)
+    VALUES(N'Task7Q Chi','0977200004','771000000004',N'Nu','20000101','20250101',@CNB,@QL); SET @HVChi=SCOPE_IDENTITY();
+    INSERT dbo.HOI_VIEN(HoTen,SDT,CCCD,GioiTinh,NgaySinh,NgayDangKy,MaCN,MaNV)
+    VALUES(N'Task7Q Dũng','0977200005','771000000005',N'Nam','20000101','20250101',@CNB,@QL); SET @HVDung=SCOPE_IDENTITY();
+    INSERT dbo.HOA_DON(NgayLap,MaHV,MaNV,MaCN,KenhBan,PhuongThucTT,TongTien,GiamGia)
+    VALUES('20261110',@HVBinh,@QL,@CNB,N'TaiQuay',N'TienMat',12000,0); SET @HDBinh=SCOPE_IDENTITY();
+    INSERT dbo.HOA_DON(NgayLap,MaHV,MaNV,MaCN,KenhBan,PhuongThucTT,TongTien,GiamGia)
+    VALUES('20261110',@HVChi,@QL,@CNB,N'TaiQuay',N'TienMat',12000,0); SET @HDChi=SCOPE_IDENTITY();
+    INSERT dbo.HOA_DON(NgayLap,MaHV,MaNV,MaCN,KenhBan,PhuongThucTT,TongTien,GiamGia)
+    VALUES('20261110',@HVDung,@QL,@CNB,N'TaiQuay',N'TienMat',12000,0); SET @HDDung=SCOPE_IDENTITY();
+    INSERT dbo.CHI_TIET_HOA_DON(MaHD,MaGoi,SoLuong,DonGia)
+    VALUES(@HDBinh,@Goi,1,12000),(@HDChi,@Goi,1,12000),(@HDDung,@Goi,1,12000);
+    INSERT dbo.DANG_KY_GOI(MaHV,MaGoi,MaHD,MaCN,NgayDangKy,NgayBatDau,SoBuoiTong,SoBuoiConLai)
+    VALUES(@HVBinh,@Goi,@HDBinh,@CNB,'20261110','20261110',12,12); SET @DKBinh=SCOPE_IDENTITY();
+    INSERT dbo.DANG_KY_GOI(MaHV,MaGoi,MaHD,MaCN,NgayDangKy,NgayBatDau,SoBuoiTong,SoBuoiConLai)
+    VALUES(@HVChi,@Goi,@HDChi,@CNB,'20261110','20261110',12,11); SET @DKChi=SCOPE_IDENTITY();
+    INSERT dbo.DANG_KY_GOI(MaHV,MaGoi,MaHD,MaCN,NgayDangKy,NgayBatDau,SoBuoiTong,SoBuoiConLai)
+    VALUES(@HVDung,@Goi,@HDDung,@CNB,'20261110','20261110',12,12); SET @DKDung=SCOPE_IDENTITY();
+    INSERT dbo.LICH_HEN_PT(MaHV,MaHLV,MaDK,MaCa,MaCN,NgayTap)
+    VALUES(@HVBinh,@PTA,@DKBinh,@Ca,@CNB,'20261122');
+    INSERT dbo.LICH_HEN_PT(MaHV,MaHLV,MaDK,MaCa,MaCN,NgayTap,TrangThai)
+    VALUES(@HVChi,@PTA,@DKChi,@Ca,@CNB,'20261112',N'HoanThanh'); SET @LichChi=SCOPE_IDENTITY();
+    INSERT dbo.CHI_TIET_BUOI_TAP(MaLichHen,NoiDungTap)
+    VALUES(@LichChi,N'Task7Q Chi đã tập với An; chưa đặt lịch tiếp'); SET @BuoiChi=SCOPE_IDENTITY();
+    INSERT dbo.HOA_HONG_BUOI_TAP(MaBuoiTap,MaHLV,MaCN,SoTienHoaHong)
+    VALUES(@BuoiChi,@PTA,@CNB,100);
+    INSERT dbo.LICH_HEN_PT(MaHV,MaHLV,MaDK,MaCa,MaCN,NgayTap,TrangThai,ThoiDiemHuy)
+    VALUES(@HVDung,@PTA,@DKDung,@Ca,@CNB,'20261123',N'DaHuy','20261114');
+
+    -- Cùng hội viên của An nhưng đăng ký này chỉ có lịch với PT B: không lan quyền theo MaHV.
+    INSERT dbo.DANG_KY_GOI(MaHV,MaGoi,MaHD,MaCN,NgayDangKy,NgayBatDau,SoBuoiTong,SoBuoiConLai)
+    VALUES(@HVA,@Goi,@HDA,@CNA,'20260101','20200101',12,12); SET @DKKhacPT=SCOPE_IDENTITY();
+    INSERT dbo.LICH_HEN_PT(MaHV,MaHLV,MaDK,MaCa,MaCN,NgayTap)
+    VALUES(@HVA,@PTB,@DKKhacPT,@Ca,@CNA,'20261124');
+    -- Dữ liệu lỗi có chủ ý: lịch trỏ đúng MaDK nhưng sai MaHV, để kiểm cả hai mã trong EXISTS.
+    INSERT dbo.DANG_KY_GOI(MaHV,MaGoi,MaHD,MaCN,NgayDangKy,NgayBatDau,SoBuoiTong,SoBuoiConLai)
+    VALUES(@HVA,@Goi,@HDB,@CNB,'20261110','20261110',12,12); SET @DKSaiChu=SCOPE_IDENTITY();
+    INSERT dbo.LICH_HEN_PT(MaHV,MaHLV,MaDK,MaCa,MaCN,NgayTap)
+    VALUES(@HVB,@PTA,@DKSaiChu,@Ca,@CNB,'20261126');
+    -- Đăng ký đã hủy vẫn phải bị loại dù từng hoàn thành buổi với An.
+    INSERT dbo.DANG_KY_GOI(MaHV,MaGoi,MaHD,MaCN,NgayDangKy,NgayBatDau,SoBuoiTong,SoBuoiConLai,TrangThai)
+    VALUES(@HVA,@Goi,@HDB,@CNB,'20261110','20261110',12,11,N'DaHuy'); SET @DKDaHuy=SCOPE_IDENTITY();
+    INSERT dbo.LICH_HEN_PT(MaHV,MaHLV,MaDK,MaCa,MaCN,NgayTap,TrangThai)
+    VALUES(@HVA,@PTA,@DKDaHuy,@Ca,@CNB,'20261113',N'HoanThanh'); SET @LichDaHuy=SCOPE_IDENTITY();
+    INSERT dbo.CHI_TIET_BUOI_TAP(MaLichHen,NoiDungTap)
+    VALUES(@LichDaHuy,N'Task7Q đăng ký đã hủy sau buổi'); SET @BuoiDaHuy=SCOPE_IDENTITY();
+    INSERT dbo.HOA_HONG_BUOI_TAP(MaBuoiTap,MaHLV,MaCN,SoTienHoaHong)
+    VALUES(@BuoiDaHuy,@PTA,@CNB,100);
+    UPDATE dbo.CHI_TIET_HOA_DON SET SoLuong=2 WHERE MaHD=@HDA AND MaGoi=@Goi;
+    UPDATE dbo.CHI_TIET_HOA_DON SET SoLuong=3 WHERE MaHD=@HDB AND MaGoi=@Goi;
+    UPDATE dbo.HOA_DON SET TongTien=24000 WHERE MaHD=@HDA;
+    UPDATE dbo.HOA_DON SET TongTien=36000 WHERE MaHD=@HDB;
+
+    DELETE FROM @HocVien;
+    INSERT @HocVien EXEC dbo.sp_XemHocVienPT @MaHLV=@PTA,@NgayXem=@NgayXem;
+    IF NOT EXISTS(SELECT 1 FROM @HocVien WHERE MaHV=@HVBinh AND MaDK=@DKBinh
+        AND SoBuoiConLai=12 AND SoLichDaDat=1 AND SoBuoiKhaDung=11)
+        THROW 58912,N'Bình có lịch DaDat sắp tới với An phải hiện.',1;
+    IF NOT EXISTS(SELECT 1 FROM @HocVien WHERE MaHV=@HVChi AND MaDK=@DKChi
+        AND SoBuoiConLai=11 AND SoLichDaDat=0 AND SoBuoiKhaDung=11)
+        THROW 58913,N'Chi đã hoàn thành với An, chưa đặt tiếp và còn buổi khả dụng phải hiện.',1;
+    IF EXISTS(SELECT 1 FROM @HocVien WHERE MaHV=@HVDung)
+        THROW 58914,N'Dũng chỉ có lịch DaHuy với An không được hiện.',1;
+    IF EXISTS(SELECT 1 FROM @HocVien WHERE MaDK=@DKKhacPT)
+        THROW 58915,N'Không lan quyền của An sang đăng ký khác cùng hội viên chỉ do PT B phụ trách.',1;
+    DECLARE @HocVienPTB TABLE(MaHV INT,HoTenHoiVien NVARCHAR(100),MaDK INT,MaGoi INT,TenGoi NVARCHAR(100),
+        MaCN INT,NgayBatDau DATE,SoBuoiTong INT,SoBuoiConLai INT,SoLichDaDat BIGINT,SoBuoiKhaDung BIGINT);
+    INSERT @HocVienPTB EXEC dbo.sp_XemHocVienPT @MaHLV=@PTB,@NgayXem=@NgayXem;
+    IF (SELECT COUNT(*) FROM @HocVienPTB)<>1
+        OR NOT EXISTS(SELECT 1 FROM @HocVienPTB WHERE MaDK=@DKKhacPT AND MaHV=@HVA)
+        THROW 58916,N'PT B chỉ được thấy đúng đăng ký mình phụ trách, không thấy học viên của An.',1;
+    IF EXISTS(SELECT 1 FROM @HocVien WHERE MaDK=@DKSaiChu)
+        THROW 58917,N'Lịch cùng MaDK nhưng sai MaHV không được tạo quyền xem.',1;
+    IF EXISTS(SELECT 1 FROM @HocVien WHERE MaDK=@DKDaHuy OR MaDK=@DKHet)
+        THROW 58918,N'Đăng ký hủy hoặc hết buổi khả dụng phải bị loại kể cả có liên hệ với An.',1;
+    SELECT v.TenHoiVien,v.KyVongHien,
+        CONVERT(BIT,CASE WHEN EXISTS(SELECT 1 FROM @HocVien h WHERE h.MaHV=v.MaHV AND h.MaDK=v.MaDK)
+            THEN 1 ELSE 0 END) AS ThucTeHien
+    FROM (VALUES(N'Bình',@HVBinh,@DKBinh,CONVERT(BIT,1)),
+        (N'Chi',@HVChi,@DKChi,CONVERT(BIT,1)),(N'Dũng',@HVDung,@DKDung,CONVERT(BIT,0)))
+        v(TenHoiVien,MaHV,MaDK,KyVongHien);
     DECLARE @LichRS TABLE(MaLichHen INT,MaHLV INT,HoTenHLV NVARCHAR(100),MaHV INT,HoTenHoiVien NVARCHAR(100),
         MaDK INT,MaCN INT,NgayTap DATE,MaCa INT,TenCa NVARCHAR(50),GioBatDau TIME(0),GioKetThuc TIME(0),
         TrangThai NVARCHAR(20),SoBuoiConLai INT,MaBuoiTap INT,NoiDungTap NVARCHAR(500),GhiChuTienDo NVARCHAR(500));
@@ -133,7 +224,7 @@ BEGIN TRY
     SET XACT_ABORT ON;
     IF @@TRANCOUNT<>0 OR EXISTS(SELECT 1 FROM dbo.CHI_NHANH WHERE TenCN IN(N'Task7Q A',N'Task7Q B'))
         THROW 58911,N'Fixture truy vấn chưa được rollback sạch.',1;
-    SELECT 10 AS SoKiemTraTruyVan, N'Đạt: tháng/KPI, NULL, hoa hồng, chi nhánh, quyền quản lý, học viên, lịch và hồ sơ' AS KetQua;
+    SELECT 17 AS SoKiemTraTruyVan, N'Đạt: tháng/KPI, NULL, hoa hồng, chi nhánh, quyền quản lý, CN10 Bình/Chi/Dũng và phạm vi đăng ký, lịch và hồ sơ' AS KetQua;
 END TRY
 BEGIN CATCH
     IF XACT_STATE()<>0 ROLLBACK TRANSACTION;

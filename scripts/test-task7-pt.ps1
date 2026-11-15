@@ -412,8 +412,17 @@ UPDATE dbo.CHI_TIET_HOA_DON SET DonGia=1000000 WHERE MaGoi=$($f.GoiPT);
     Reject "INSERT dbo.CA_DAY(TenCa,GioBatDau,GioKetThuc) VALUES(N'Chồng','17:30','18:30');" 58609 'Trigger chặn ca mới chồng giờ'
     Reject "UPDATE dbo.CA_DAY SET GioBatDau='16:00',GioKetThuc='17:00' WHERE MaCa=$($f.Ca17);" 58608 'Không sửa giờ ca đã có lịch'
     # SQL assert riêng kiểm tháng/KPI/chi nhánh/học viên, tự rollback fixture.
-    Batches (Get-Content -LiteralPath (Join-Path $repoRoot 'scripts/test-task7-truy-van-pt.sql') -Raw -Encoding UTF8)
-    Check ((Scalar 'SELECT @@TRANCOUNT;') -eq 0) 'Bộ assert truy vấn PT đạt và đóng transaction'
+    $queryTests=QueryAll (Get-Content -LiteralPath (Join-Path $repoRoot 'scripts/test-task7-truy-van-pt.sql') -Raw -Encoding UTF8)
+    $querySummary=@($queryTests.Tables | Where-Object { $_.Columns.Contains('SoKiemTraTruyVan') })[0].Rows[0]
+    Check ($querySummary.SoKiemTraTruyVan -gt 0 -and (Scalar 'SELECT @@TRANCOUNT;') -eq 0) 'Bộ assert truy vấn PT đạt và đóng transaction'
+    Write-Output ("  Assertion truy vấn PT: {0}" -f $querySummary.SoKiemTraTruyVan)
+    foreach($table in $queryTests.Tables) {
+        if($table.Columns.Contains('TenHoiVien') -and $table.Columns.Contains('ThucTeHien')) {
+            foreach($case in $table.Rows) {
+                Write-Output ("  CN10: {0}; kỳ vọng hiện={1}; thực tế hiện={2}" -f $case.TenHoiVien,$case.KyVongHien,$case.ThucTeHien)
+            }
+        }
+    }
     # Cài lại các đối tượng Task7 phải không mất dữ liệu hay quyền đã ánh xạ.
     $beforeReinstall=Snapshot
     foreach ($file in @('sp-hoan-thanh-buoi-pt.sql','sp-luu-inbody.sql','sp-gui-danh-gia-pt.sql','task7-truy-van-pt.sql','task7-muc-tieu-pt.sql','task7-quyen-pt.sql')) {

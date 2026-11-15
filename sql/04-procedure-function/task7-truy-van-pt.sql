@@ -194,7 +194,11 @@ BEGIN
       (
           SELECT 1 FROM dbo.LICH_HEN_PT AS lh
           WHERE lh.MaDK = dk.MaDK AND lh.MaHV = dk.MaHV
-            AND lh.MaHLV = @MaHLV AND lh.TrangThai = N'DaDat' AND lh.NgayTap >= @NgayXem
+            AND lh.MaHLV = @MaHLV
+            -- Review Huy 15/11: giữ quan hệ với PT đã dạy chính đăng ký này,
+            -- kể cả khi chưa đặt lịch tiếp; chỉ lịch hủy không tạo quan hệ.
+            AND ((lh.TrangThai = N'DaDat' AND lh.NgayTap >= @NgayXem)
+                 OR lh.TrangThai = N'HoanThanh')
       )
     ORDER BY dk.MaHV, dk.MaDK;
 END;
