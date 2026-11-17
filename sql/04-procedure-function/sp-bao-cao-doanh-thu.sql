@@ -1,28 +1,3 @@
-/*
-====================================================================================================
-    DỰ ÁN: FITLIFE HUB - HỆ THỐNG QUẢN LÝ VẬN HÀNH VÀ CHĂM SÓC KHÁCH HÀNG CHUỖI PHÒNG TẬP
-    TASK 6: THỦ TỤC VÀ HÀM NGHIỆP VỤ (STORED PROCEDURES & FUNCTIONS)
-    Phân hệ: Phân hệ 4 - Cơ cấu Chi nhánh, Nhân sự và Báo cáo (Châu Phụng Mỹ - 24127453)
-    Tên thủ tục: dbo.sp_BaoCaoDoanhThu
-    File: sql/04-procedure-function/sp-bao-cao-doanh-thu.sql
-
-    MỤC TIÊU NGHIỆP VỤ & RÀNG BUỘC THỰC THI:
-      - BR-REP02: Phân quyền truy cập báo cáo doanh thu theo cấp bậc:
-          + Ban Giám đốc (GiamDoc): Toàn quyền xem báo cáo từng chi nhánh hoặc xem toàn chuỗi (@MaCN = NULL).
-          + Quản lý chi nhánh (QuanLy): Chỉ được xem báo cáo tại chi nhánh mình trực tiếp phụ trách.
-          + Các vai trò khác (PT, KTV_Spa, LeTan, NhanVienBanHang): Bị từ chối truy cập.
-      - BR-REP03: Cách tính doanh thu:
-          + Doanh thu là tổng ThanhTien (TongTien - GiamGia) của các hóa đơn đã thanh toán trong kỳ.
-      - BR-REP06: Hạch toán doanh thu theo chi nhánh và kỳ báo cáo:
-          + Hóa đơn tại quầy (TaiQuay): Doanh thu tính cho chi nhánh phát sinh giao dịch (HOA_DON.MaCN).
-          + Hóa đơn trực tuyến (Online): Doanh thu tính cho chi nhánh nơi hội viên đăng ký hồ sơ (HOI_VIEN.MaCN).
-      - CHỐNG CỘNG LẶP DOANH THU (Anti Fan-out duplication):
-          + Tổng doanh thu báo cáo được tổng hợp trực tiếp từ bảng HOA_DON. Khi nối với CHI_TIET_HOA_DON,
-            tuyệt đối không nhân bản tổng tiền hóa đơn theo số lượng dòng chi tiết.
-      - RB-ATT-02 & RB-ATT-03: Bảo vệ số tiền nguồn (GiamGia <= TongTien, ThanhTien = TongTien - GiamGia).
-====================================================================================================
-*/
-
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
@@ -43,18 +18,14 @@ BEGIN
     SET CONCAT_NULL_YIELDS_NULL ON;
     SET NUMERIC_ROUNDABORT OFF;
 
-    -- =============================================================================================
     -- BƯỚC 1: KIỂM TRA TÍNH HỢP LỆ CỦA CÁC THAM SỐ ĐẦU VÀO
-    -- =============================================================================================
     IF @MaNV IS NULL OR @TuNgay IS NULL OR @DenNgay IS NULL
         THROW 57000, N'Báo cáo yêu cầu cung cấp đầy đủ: Mã nhân viên (@MaNV), Từ ngày (@TuNgay) và Đến ngày (@DenNgay).', 1;
 
     IF @TuNgay > @DenNgay
         THROW 57001, N'Khoảng thời gian không hợp lệ: Từ ngày (@TuNgay) không được lớn hơn Đến ngày (@DenNgay).', 1;
 
-    -- =============================================================================================
     -- BƯỚC 2: XÁC THỰC VÀ PHÂN QUYỀN TRUY CẬP (BR-REP02)
-    -- =============================================================================================
     DECLARE @TenCV NVARCHAR(50);
     DECLARE @MaCN_NhanSu INT;
     DECLARE @HoTenNV NVARCHAR(100);
@@ -88,23 +59,11 @@ BEGIN
     IF @MaCN IS NOT NULL AND NOT EXISTS (SELECT 1 FROM dbo.CHI_NHANH WITH (NOLOCK) WHERE MaCN = @MaCN)
         THROW 57006, N'Chi nhánh được yêu cầu (@MaCN) không tồn tại trong hệ thống FitLife Hub.', 1;
 
-    -- =============================================================================================
     -- BƯỚC 3: QUY ĐỔI MỐC THỜI GIAN THEO CHUẨN UTC ĐỂ TỐI ƯU HÓA TRUY VẤN (SARGABLE)
-    -- Dữ liệu NgayLap trong HOA_DON được lưu theo UTC (SYSUTCDATETIME()).
-    -- Nghiệp vụ Việt Nam hoạt động theo múi giờ UTC+7.
-    -- Ta quy đổi mốc bắt đầu ngày [00:00:00] và mốc kết thúc ngày [23:59:59] sang UTC:
-    --   @BatDauUTC  = @TuNgay 00:00:00 VN - 7 giờ
-    --   @KetThucUTC = @DenNgay 23:59:59 VN - 7 giờ
-    -- =============================================================================================
     DECLARE @BatDauUTC DATETIME2(0) = DATEADD(HOUR, -7, CONVERT(DATETIME2(0), @TuNgay));
     DECLARE @KetThucUTC DATETIME2(0) = DATEADD(SECOND, -1, DATEADD(DAY, 1, DATEADD(HOUR, -7, CONVERT(DATETIME2(0), @DenNgay))));
 
-    -- =============================================================================================
     -- BƯỚC 4: TẬP BẢN GHI HÓA ĐƠN HỢP LỆ VÀ HẠCH TOÁN CHI NHÁNH (BR-REP03, BR-REP06)
-    -- Quy tắc phân bổ chi nhánh:
-    --   - Hóa đơn Online: Ghi nhận về chi nhánh nơi hội viên đăng ký hồ sơ (HOI_VIEN.MaCN).
-    --   - Hóa đơn Tại quầy: Ghi nhận về chi nhánh nơi phát sinh hóa đơn (HOA_DON.MaCN).
-    -- =============================================================================================
     ;WITH HoaDonHopLe AS (
         SELECT 
             hd.MaHD,
@@ -133,11 +92,7 @@ BEGIN
         WHERE (@MaCN IS NULL OR MaCN_GhiNhan = @MaCN)
     )
 
-    -- =============================================================================================
     -- KẾT QUẢ 1: TỔNG QUAN DOANH THU KỲ BÁO CÁO (EXECUTIVE SUMMARY KPI)
-    -- Đảm bảo luôn trả về đúng 1 dòng (kể cả khi không có dữ liệu, trả về 0 thay vì rỗng hoặc NULL).
-    -- Doanh thu được tính trực tiếp từ HOA_DON.ThanhTien, ngăn chặn triệt để lỗi cộng lặp.
-    -- =============================================================================================
     SELECT 
         CASE 
             WHEN @MaCN IS NULL THEN N'Toàn hệ thống (12 chi nhánh)'
@@ -156,10 +111,7 @@ BEGIN
     FROM (SELECT 1 AS Dummy) d
     LEFT JOIN HoaDonPhuHop h ON 1 = 1;
 
-    -- =============================================================================================
     -- KẾT QUẢ 2: CƠ CẤU DOANH THU THEO KÊNH BÁN VÀ PHƯƠNG THỨC THANH TOÁN
-    -- Giúp ban quản lý đánh giá hiệu quả số hóa thanh toán (Online, Thẻ, VNPay vs Tiền mặt).
-    -- =============================================================================================
     ;WITH HoaDonHopLe AS (
         SELECT 
             hd.MaHD,
@@ -190,14 +142,7 @@ BEGIN
     GROUP BY h.KenhBan, h.PhuongThucTT
     ORDER BY DoanhThuThuan DESC;
 
-    -- =============================================================================================
     -- KẾT QUẢ 3: DOANH THU THEO NHÓM MẶT HÀNG (GÓI TẬP / DỊCH VỤ VS SẢN PHẨM BÁN LẺ)
-    -- CHỨNG MINH KỸ THUẬT:
-    --   Khi nối sang bảng CHI_TIET_HOA_DON, ta gom nhóm dòng chi tiết theo từng hóa đơn và phân loại,
-    --   phân bổ giảm giá theo tỷ lệ giá trị hàng (BR-REP03).
-    --   Tổng doanh thu thuần của các nhóm mặt hàng cộng lại bằng đúng DoanhThuThuan ở Kết quả 1.
-    --   Không bao giờ xảy ra tình trạng nhân đôi / nhân ba tổng tiền hóa đơn.
-    -- =============================================================================================
     ;WITH HoaDonHopLe AS (
         SELECT 
             hd.MaHD,
@@ -235,6 +180,36 @@ BEGIN
             ELSE N'Khác'
         END
     ORDER BY DoanhThuThuanPhanBo DESC;
+
+    -- KẾT QUẢ 4: DOANH THU THEO CHI NHÁNH VÀ THEO NGÀY (CỘNG HOA_DON.ThanhTien THEO CHI NHÁNH/NGÀY)
+    ;WITH HoaDonHopLe AS (
+        SELECT
+            hd.MaHD,
+            hd.TongTien,
+            hd.GiamGia,
+            hd.ThanhTien,
+            CONVERT(DATE, DATEADD(HOUR, 7, hd.NgayLap)) AS NgayLapVN,
+            CASE
+                WHEN hd.KenhBan = N'Online' AND hv.MaCN IS NOT NULL THEN hv.MaCN
+                ELSE hd.MaCN
+            END AS MaCN_GhiNhan
+        FROM dbo.HOA_DON hd WITH (NOLOCK)
+        LEFT JOIN dbo.HOI_VIEN hv WITH (NOLOCK) ON hd.MaHV = hv.MaHV
+        WHERE hd.NgayLap >= @BatDauUTC AND hd.NgayLap <= @KetThucUTC
+    )
+    SELECT
+        h.MaCN_GhiNhan AS MaCN,
+        cn.TenCN,
+        h.NgayLapVN AS Ngay,
+        COUNT(h.MaHD) AS SoHoaDon,
+        ISNULL(SUM(h.TongTien), 0) AS TongTienHang,
+        ISNULL(SUM(h.GiamGia), 0) AS TongGiamGia,
+        ISNULL(SUM(h.ThanhTien), 0) AS DoanhThuThuan
+    FROM HoaDonHopLe h
+    JOIN dbo.CHI_NHANH cn WITH (NOLOCK) ON h.MaCN_GhiNhan = cn.MaCN
+    WHERE (@MaCN IS NULL OR h.MaCN_GhiNhan = @MaCN)
+    GROUP BY h.MaCN_GhiNhan, cn.TenCN, h.NgayLapVN
+    ORDER BY h.MaCN_GhiNhan ASC, h.NgayLapVN ASC;
 
 END;
 GO

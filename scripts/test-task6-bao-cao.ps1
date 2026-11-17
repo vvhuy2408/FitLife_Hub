@@ -1,22 +1,3 @@
-<#
-====================================================================================================
-    DỰ ÁN: FITLIFE HUB - KIỂM THỬ TỰ ĐỘNG TASK 6 PHÂN HỆ BÁO CÁO (CHÂU PHỤNG MỸ - 24127453)
-    File: scripts/test-task6-bao-cao.ps1
-    Mục tiêu:
-      - Tạo CSDL thử nghiệm GUID riêng biệt từ Final.sql.
-      - Cài đặt thủ tục dbo.sp_BaoCaoDoanhThu.
-      - Nạp dữ liệu giả lập nhỏ (small synthetic dataset).
-      - Kiểm thử toàn diện 12 ca kiểm thử (TC01 - TC12) theo đặc tả:
-          + BR-REP02: Phân quyền Giám đốc vs Quản lý vs các vai trò khác.
-          + BR-REP03: Cách tính doanh thu và phân bổ chi tiết.
-          + BR-REP06: Hạch toán chi nhánh và hóa đơn online theo chi nhánh hội viên.
-          + Chống cộng lặp doanh thu (Anti Fan-out duplication).
-          + Khoảng không có dữ liệu và khoảng ngày không hợp lệ.
-          + Kiểm tra tính bất biến của dữ liệu sau giao dịch (Snapshot integrity).
-      - Tự động dọn dẹp và xóa CSDL sau khi hoàn tất.
-====================================================================================================
-#>
-
 param(
     [string]$ServerInstance = 'localhost'
 )
@@ -282,6 +263,71 @@ try {
     $afterHDSum = Exec-SqlTest "SELECT SUM(ThanhTien) FROM dbo.HOA_DON;"
     $afterCTCount = Exec-SqlTest "SELECT COUNT(*) FROM dbo.CHI_TIET_HOA_DON;"
     Check-Assert ($beforeHDSum -eq $afterHDSum -and $beforeCTCount -eq $afterCTCount) "TC12 - Dữ liệu sau báo cáo giữ nguyên vẹn 100% (Read-only guarantee)"
+
+    # TC13: Kiểm tra Kết quả 4 (Doanh thu theo chi nhánh / ngày)
+    # Giám đốc xem CN1: HD1 (10/10: 1M) + HD2 (15/10: 9M) + HD3 (20/10: 3M Online tính về CN1)
+    Check-Assert ($ds1.Tables.Count -ge 4) "TC13.1 - Thủ tục sp_BaoCaoDoanhThu trả về đầy đủ 4 Result Sets"
+    $tDaily = $ds1.Tables[3]
+    Check-Assert ($tDaily.Rows.Count -eq 3) "TC13.2 - Bảng chi tiết chi nhánh/ngày có đúng 3 mốc ngày phát sinh doanh thu"
+    $dailySum = 0
+    foreach ($r in $tDaily.Rows) { $dailySum += $r.DoanhThuThuan }
+    Check-Assert ($dailySum -eq 13000000) "TC13.3 - Tổng cộng doanh thu theo chi nhánh/ngày khớp đúng 13.000.000 VNĐ"
+
+    # Nạp thêm thủ tục sp_DatLichHenPT để kiểm thử điều chuyển công tác & đặt lịch PT
+    $spPTPath = Join-Path $repoRoot "sql\04-procedure-function\sp-dat-lich-hen-pt.sql"
+    if (Test-Path $spPTPath) {
+        Write-Host "--> Đang nạp thủ tục dbo.sp_DatLichHenPT để kiểm thử ca điều chuyển..." -ForegroundColor Yellow
+        $spPTSql = Get-Content -LiteralPath $spPTPath -Raw -Encoding UTF8
+        Run-Batches $spPTSql
+
+        # Chuẩn bị dữ liệu kiểm thử điều chuyển:
+        # PT (MaNV = 4) công tác tại CN1 từ 2026-10-01 đến 2026-10-14, và tại CN2 từ 2026-10-15
+        # Hội viên 1 có đăng ký gói PT 12 buổi (MaDK = 1, tại CN1)
+        # Hội viên 2 có đăng ký gói PT 12 buổi (MaDK = 2, tại CN2)
+        $prepPTSql = @'
+        IF NOT EXISTS (SELECT 1 FROM dbo.CA_DAY WHERE MaCa = 1)
+        BEGIN
+            SET IDENTITY_INSERT dbo.CA_DAY ON;
+            INSERT INTO dbo.CA_DAY (MaCa, TenCa, GioBatDau, GioKetThuc) VALUES (1, N'Ca 1 (08:00)', '08:00:00', '09:00:00');
+            SET IDENTITY_INSERT dbo.CA_DAY OFF;
+        END;
+
+        IF NOT EXISTS (SELECT 1 FROM dbo.HUAN_LUYEN_VIEN WHERE MaHLV = 4)
+            INSERT INTO dbo.HUAN_LUYEN_VIEN (MaHLV, HangHLV, TrangThai) VALUES (4, N'Senior', N'DangLamViec');
+
+        -- Thiết lập lịch sử điều chuyển cho PT (NV4)
+        DELETE FROM dbo.LICH_HEN_PT WHERE MaHLV = 4;
+        DELETE FROM dbo.LICH_SU_DIEU_CHUYEN WHERE MaNV = 4;
+        INSERT INTO dbo.LICH_SU_DIEU_CHUYEN (MaNV, MaCN, NgayBatDau, NgayKetThuc, MaNV_Duyet)
+        VALUES
+            (4, 1, '2026-10-01', '2026-10-14', 1),
+            (4, 2, '2026-10-15', NULL,         1);
+        UPDATE dbo.NHAN_SU SET MaCN_HienTai = 2 WHERE MaNV = 4;
+
+        -- Đảm bảo có đăng ký gói PT cho HV1 (CN1) và HV2 (CN2)
+        DELETE FROM dbo.DANG_KY_GOI WHERE MaDK IN (1, 2);
+        SET IDENTITY_INSERT dbo.DANG_KY_GOI ON;
+        INSERT INTO dbo.DANG_KY_GOI (MaDK, MaHV, MaGoi, MaHD, MaCN, NgayDangKy, NgayBatDau, NgayHetHan, SoBuoiTong, SoBuoiConLai, TrangThai)
+        VALUES
+            (1, 1, 2, 2, 1, '2026-10-01', '2026-10-01', NULL, 12, 12, N'DangHoatDong'),
+            (2, 2, 2, 4, 2, '2026-10-01', '2026-10-01', NULL, 12, 12, N'DangHoatDong');
+        SET IDENTITY_INSERT dbo.DANG_KY_GOI OFF;
+'@
+        Run-Batches $prepPTSql
+
+        # TC14: Kỳ công tác hợp lệ: PT đang ở CN1 ngày 2026-10-10 -> Đặt lịch thành công
+        Exec-SqlTest "EXEC dbo.sp_DatLichHenPT @MaHV = 1, @MaDK = 1, @MaHLV = 4, @MaCN = 1, @NgayTap = '2026-10-10', @MaCa = 1;"
+        $bookedCount = Exec-SqlTest "SELECT COUNT(*) FROM dbo.LICH_HEN_PT WHERE MaHLV = 4 AND MaCN = 1 AND NgayTap = '2026-10-10';"
+        Check-Assert ($bookedCount -eq 1) "TC14 - Đặt lịch PT tại đúng chi nhánh công tác hợp lệ thành công (CN1, ngày 10/10)"
+
+        # TC15: Ca làm lịch PT đã đặt sai chi nhánh:
+        # PT ở CN1 đến 14/10, chuyển sang CN2 từ 15/10.
+        # Thử đặt lịch PT tại CN2 vào ngày 2026-10-10 (Lúc này PT vẫn đang ở CN1) -> Bị chặn với lỗi 56009
+        Expect-Error "EXEC dbo.sp_DatLichHenPT @MaHV = 2, @MaDK = 2, @MaHLV = 4, @MaCN = 2, @NgayTap = '2026-10-10', @MaCa = 1;" 56009 "TC15.1 - Chặn đặt lịch sai chi nhánh: PT chưa chuyển sang CN2 vào ngày 10/10 (Mã lỗi 56009)"
+
+        # Thử đặt lịch PT tại CN1 vào ngày 2026-10-20 (Lúc này PT đã chuyển sang CN2) -> Bị chặn với lỗi 56009
+        Expect-Error "EXEC dbo.sp_DatLichHenPT @MaHV = 1, @MaDK = 1, @MaHLV = 4, @MaCN = 1, @NgayTap = '2026-10-20', @MaCa = 1;" 56009 "TC15.2 - Chặn đặt lịch sai chi nhánh: PT đã rời CN1 sang CN2 vào ngày 20/10 (Mã lỗi 56009)"
+    }
 
     Write-Host "================================================================================" -ForegroundColor Cyan
     Write-Host "  KẾT QUẢ: $script:passed ca kiểm thử đạt (PASS), $script:failed ca thất bại (FAIL)." -ForegroundColor Green
