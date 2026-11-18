@@ -10,6 +10,7 @@ Trên CSDL đã chạy [Final.sql](../01-schema/Final.sql):
 2. [sp-thanh-toan-chung-hoa-don.sql](sp-thanh-toan-chung-hoa-don.sql): kiểu bảng đầu vào và ba thủ tục dùng chung.
 3. [sp-thanh-toan-ban-le-hoa-don.sql](sp-thanh-toan-ban-le-hoa-don.sql): `sp_LapHoaDonBanLe`.
 4. [sp-thanh-toan-goi-hoa-don.sql](sp-thanh-toan-goi-hoa-don.sql): `sp_LapHoaDonGoi`.
+5. [sp-xet-hang-loyalty.sql](sp-xet-hang-loyalty.sql): `sp_XetHangLoyalty` (Task 7, độc lập với các file trên, chỉ cần Final.sql).
 
 Cần SQL Server 2022 trở lên, compatibility level 160 trở lên (thủ tục của Huy dùng `GENERATE_SERIES`).
 
@@ -23,6 +24,7 @@ Cần SQL Server 2022 trở lên, compatibility level 160 trở lên (thủ tụ
 | `sp_GhiLoyaltyHoaDon` | Cộng điểm (`ThanhTien / 1.000`, làm tròn xuống), ghi lịch sử, cộng chi tiêu tháng | BR-LOY02, BR-LOY10 |
 | `sp_LapHoaDonBanLe` | Hóa đơn sản phẩm tại quầy: gom dòng, khóa và kiểm tra tồn, trừ tồn một lần | BR-BILL01–04, BR-INV02, RB-REL-06 |
 | `sp_LapHoaDonGoi` | Hóa đơn Trọn gói/PT hoặc vé Spa; gọi `sp_TaoDangKyGoi` của Huy | BR-BILL01–05, BR-BILL08, RB-REL-11 |
+| `sp_XetHangLoyalty` | Xét hạng toàn bộ tài khoản theo chi tiêu tháng hiện tại (UTC+7) và 11 tháng trước; chỉ ghi lịch sử khi hạng đổi; job 00:00 gọi thủ tục này (CN21) | BR-LOY04, BR-LOY05 |
 
 Ba thủ tục dùng chung chỉ gọi từ bên trong transaction của hai thủ tục thanh toán.
 
@@ -65,6 +67,7 @@ EXEC dbo.sp_LapHoaDonGoi
 | 57101–57108 | Bán lẻ: phương thức sai, danh sách rỗng, dòng sai, chi nhánh/hội viên/sản phẩm không tồn tại, thiếu tồn, trừ tồn lệch |
 | 57201–57216 | Gói: phương thức/kênh sai, thiếu hội viên, danh sách sai, sai quy tắc Online/tại quầy, trộn loại, vé Spa sai, số đăng ký lệch |
 | 526xx | Lỗi từ `sp_TaoDangKyGoi` của Huy, báo lại nguyên vẹn |
+| 57301–57303 | Xét hạng: bảng ngưỡng hở/chồng, đang có lượt xét hạng khác chạy, tài khoản không xác định được hạng |
 
 ## Kiểm thử
 
@@ -77,6 +80,20 @@ EXEC dbo.sp_LapHoaDonGoi
 Ca thành công chạy trong transaction rồi rollback. Ca bị từ chối so "dấu vết" (số hóa đơn, chi tiết, đăng ký, lịch sử điểm, tổng tồn, tổng điểm, chi tiêu tháng) trước và sau. Script tạo tạm một gói vé Spa và xóa ở cuối.
 
 **Trạng thái:** đã chạy ngày 15/11/2026 trên CSDL `FitLife_Task5_Chung` (dựng bằng `scripts/nap-task5-chung.ps1`), đạt 23/23 tình huống. Chờ Mỹ review.
+
+### Xét hạng Loyalty (Task 7)
+
+```sql
+DECLARE @Xet INT, @Len INT, @Xuong INT;
+EXEC dbo.sp_XetHangLoyalty
+    @SoTaiKhoanXet = @Xet OUTPUT, @SoLenHang = @Len OUTPUT, @SoXuongHang = @Xuong OUTPUT;
+-- Kiểm thử hoặc chạy bù một đêm cụ thể: thêm @NgayChayUTC = '2026-11-19T17:00:00' (00:00 VN 20/11).
+```
+
+- Cửa sổ xét là tháng chứa ngày chạy theo giờ Việt Nam và 11 tháng trước, đọc `CHI_TIEU_THANG_HOI_VIEN`, không quét hóa đơn.
+- Chạy lại cùng đêm không đổi hạng và không thêm lịch sử. `sp_getapplock` chặn hai lượt xét hạng chạy cùng lúc.
+- [kb3-thu-xet-hang.sql](../06-benchmark/kb3-thu-xet-hang.sql) chạy 9 ca: lên hạng, xuống hạng do tháng cũ rời cửa sổ, giữ hạng ở đúng ngưỡng 5.000.000 và tháng đầu cửa sổ, sát dưới ngưỡng, đúng ngưỡng 15.000.000, không có chi tiêu, lịch sử ghi đúng, chạy lại cùng đêm, bảng ngưỡng bị hở. Mọi ca rollback, không để lại dữ liệu.
+- **Trạng thái:** đã chạy ngày 19/11/2026 trên CSDL `FitLife_Task5_Chung`, đạt 9/9 tình huống. Chờ Mỹ review.
 
 ## Giới hạn và việc còn mở
 
@@ -93,4 +110,4 @@ Ca thành công chạy trong transaction rồi rollback. Ca bị từ chối so 
   ```
 - **Chức vụ:** kiểm tra theo `NHAN_SU.MaChucVu` hiện tại; schema chưa lưu lịch sử đổi chức vụ.
 - **Transaction của bên gọi:** nếu bên gọi đã mở transaction, lỗi trong thủ tục rollback cả transaction đó.
-- **Chưa làm:** trigger bảo vệ đường ghi ngoài thủ tục (RB-REL-11, RB-REL-12), chặn sửa trực tiếp `DiemHienTai`, thủ tục đổi voucher `sp_DoiVoucherLoyalty`, job xét hạng hằng đêm, thử đồng thời và đo thời gian KB3.
+- **Chưa làm:** trigger bảo vệ đường ghi ngoài thủ tục (RB-REL-11, RB-REL-12), chặn sửa trực tiếp `DiemHienTai`, thủ tục đổi voucher `sp_DoiVoucherLoyalty`, cài job SQL Server Agent gọi `sp_XetHangLoyalty` lúc 00:00, thử đồng thời và đo thời gian KB3.
