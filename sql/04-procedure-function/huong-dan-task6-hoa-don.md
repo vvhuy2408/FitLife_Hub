@@ -76,7 +76,7 @@ EXEC dbo.sp_LapHoaDonGoi
 
 Ca thành công chạy trong transaction rồi rollback. Ca bị từ chối so "dấu vết" (số hóa đơn, chi tiết, đăng ký, lịch sử điểm, tổng tồn, tổng điểm, chi tiêu tháng) trước và sau. Script tạo tạm một gói vé Spa và xóa ở cuối.
 
-**Trạng thái:** chưa chạy. Ghi kết quả thực tế vào đây sau khi chạy trên CSDL Task 5 và nhờ Mỹ review.
+**Trạng thái:** đã chạy ngày 15/11/2026 trên CSDL `FitLife_Task5_Chung` (dựng bằng `scripts/nap-task5-chung.ps1`), đạt 23/23 tình huống. Chờ Mỹ review.
 
 ## Giới hạn và việc còn mở
 
