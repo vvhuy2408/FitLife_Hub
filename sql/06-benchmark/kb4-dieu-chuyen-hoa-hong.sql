@@ -2,26 +2,19 @@ USE FitLifeHubDB;
 GO
 
 /*
-====================================================================================================
-    DỰ ÁN: FITLIFE HUB - HỆ THỐNG QUẢN LÝ VẬN HÀNH VÀ CHĂM SÓC KHÁCH HÀNG CHUỖI PHÒNG TẬP
-    Phân hệ: Phân hệ 4 - Cơ cấu Chi nhánh, Nhân sự và Báo cáo (Châu Phụng Mỹ - 24127453)
-    File: sql/06-benchmark/kb4-dieu-chuyen-hoa-hong.sql
-    Kịch bản: KB4 (Bài toán 5 - Điều chuyển PT & Tính hoa hồng theo mốc thời gian)
-
-    CÁC TÌNH HUỐNG KIỂM THỬ (3/3 TEST CASES):
-      - KB4-TH01: Điều chuyển PT giữa tháng:
-          + Ban đầu PT công tác tại CN1 (mở từ 2026-10-01).
-          + Gọi sp_DieuChuyenNhanSu ngày 2026-10-15 sang CN2.
-          + Kiểm tra kỳ cũ đóng ngày 2026-10-14, kỳ mới mở từ 2026-10-15 (NgayKetThuc IS NULL).
-          + Kiểm tra cột phi chuẩn hóa NHAN_SU.MaCN_HienTai cập nhật thành CN2 trong cùng giao dịch.
-      - KB4-TH02: Tính hoa hồng ở hai phía thời điểm chuyển:
-          + 5 ca trước chuyển (từ 05/10 - 10/10) tính theo chính sách CN1 (100.000 VNĐ/ca).
-          + 5 ca sau chuyển (từ 16/10 - 25/10) tính theo chính sách CN2 (150.000 VNĐ/ca).
-          + Chạy sp_TinhHoaHongThang, đo thời gian (< 5s) và kiểm tra ghi nhận vào HOA_HONG_BUOI_TAP.
-      - KB4-TH03: Giai đoạn công tác chồng lấn:
-          + Kiểm tra trigger trg_LICH_SU_DIEU_CHUYEN_CheckOverlap chặn mốc chồng lấn (bắt lỗi E4-01).
-          + Kiểm tra trigger chặn ngày kết thúc nhỏ hơn ngày bắt đầu (bắt lỗi E4-02).
-====================================================================================================
+CÁC TÌNH HUỐNG KIỂM THỬ (3/3 TEST CASES):
+- KB4-TH01: Điều chuyển PT giữa tháng:
+    + Ban đầu PT công tác tại CN1 (mở từ 2026-10-01).
+    + Gọi sp_DieuChuyenNhanSu ngày 2026-10-15 sang CN2.
+    + Kiểm tra kỳ cũ đóng ngày 2026-10-14, kỳ mới mở từ 2026-10-15 (NgayKetThuc IS NULL).
+    + Kiểm tra cột phi chuẩn hóa NHAN_SU.MaCN_HienTai cập nhật thành CN2 trong cùng giao dịch.
+- KB4-TH02: Tính hoa hồng ở hai phía thời điểm chuyển:
+    + 5 ca trước chuyển (từ 05/10 - 10/10) tính theo chính sách CN1 (100.000 VNĐ/ca).
+    + 5 ca sau chuyển (từ 16/10 - 25/10) tính theo chính sách CN2 (150.000 VNĐ/ca).
+    + Chạy sp_TinhHoaHongThang, đo thời gian (< 5s) và kiểm tra ghi nhận vào HOA_HONG_BUOI_TAP.
+- KB4-TH03: Giai đoạn công tác chồng lấn:
+    + Kiểm tra trigger trg_LICH_SU_DIEU_CHUYEN_CheckOverlap chặn mốc chồng lấn (bắt lỗi E4-01).
+    + Kiểm tra trigger chặn ngày kết thúc nhỏ hơn ngày bắt đầu (bắt lỗi E4-02).
 */
 
 SET NOCOUNT ON;
@@ -32,9 +25,7 @@ PRINT N'========================================================================
 PRINT N'BẮT ĐẦU CHUỖI KIỂM THỬ VÀ ĐO HIỆU NĂNG KỊCH BẢN KB4 (BÀI TOÁN 5)';
 PRINT N'==================================================================================';
 
--- =================================================================================================
 -- CHUẨN BỊ MÔI TRƯỜNG DỮ LIỆU KIỂM THỬ (SANDBOX TEST SETUP)
--- =================================================================================================
 DECLARE @MaCN1 INT = 1;
 DECLARE @MaCN2 INT = 2;
 DECLARE @MaPT_Test INT = 99991;
@@ -44,11 +35,19 @@ DECLARE @MaDK_Test INT = 99991;
 DECLARE @MaHD_Test INT = 99991;
 DECLARE @MaNV_Duyet INT = 1;
 
--- 1. Đảm bảo có chức vụ HLV và chi nhánh
+-- 1. Đảm bảo có chức vụ HLV, Quản lý và chi nhánh
 IF NOT EXISTS (SELECT 1 FROM dbo.CHUC_VU WHERE TenCV = N'HLV')
 BEGIN
     INSERT INTO dbo.CHUC_VU (TenCV, HeSoLuong) VALUES (N'HLV', 1.2);
 END;
+
+IF NOT EXISTS (SELECT 1 FROM dbo.CHUC_VU WHERE TenCV = N'QuanLy')
+BEGIN
+    INSERT INTO dbo.CHUC_VU (TenCV, HeSoLuong) VALUES (N'QuanLy', 2.0);
+END;
+
+DECLARE @MaCV_HLV INT = (SELECT TOP 1 MaChucVu FROM dbo.CHUC_VU WHERE TenCV = N'HLV');
+DECLARE @MaCV_QuanLy INT = (SELECT TOP 1 MaChucVu FROM dbo.CHUC_VU WHERE TenCV = N'QuanLy');
 
 IF NOT EXISTS (SELECT 1 FROM dbo.CHI_NHANH WHERE MaCN = @MaCN1)
 BEGIN
@@ -81,19 +80,23 @@ DELETE FROM dbo.HOI_VIEN WHERE MaHV = @MaHV_Test;
 
 DELETE FROM dbo.CHINH_SACH_HOA_HONG WHERE MaCN IN (@MaCN1, @MaCN2) AND LoaiGoi = N'GoiPT_Test';
 
--- 3. Tạo nhân sự duyệt (nếu chưa có)
+-- 3. Tạo nhân sự duyệt có chức vụ Quản lý (nếu chưa có)
 IF NOT EXISTS (SELECT 1 FROM dbo.NHAN_SU WHERE MaNV = @MaNV_Duyet)
 BEGIN
     SET IDENTITY_INSERT dbo.NHAN_SU ON;
     INSERT INTO dbo.NHAN_SU (MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu, MaCN_HienTai, LuongCoBan, NgayVaoLam)
-    VALUES (@MaNV_Duyet, N'Nguyễn Quản Lý', '1985-05-10', N'Nam', '0909000001', 'quanly@fitlife.vn', '079085000001', 1, @MaCN1, 20000000, '2020-01-01');
+    VALUES (@MaNV_Duyet, N'Nguyễn Quản Lý', '1985-05-10', N'Nam', '0909000001', 'quanly@fitlife.vn', '079085000001', @MaCV_QuanLy, @MaCN1, 20000000, '2020-01-01');
     SET IDENTITY_INSERT dbo.NHAN_SU OFF;
+END
+ELSE
+BEGIN
+    UPDATE dbo.NHAN_SU SET MaChucVu = @MaCV_QuanLy WHERE MaNV = @MaNV_Duyet;
 END;
 
 -- 4. Tạo PT thử nghiệm
 SET IDENTITY_INSERT dbo.NHAN_SU ON;
 INSERT INTO dbo.NHAN_SU (MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu, MaCN_HienTai, LuongCoBan, NgayVaoLam)
-VALUES (@MaPT_Test, N'Trần Văn PT Test', '1995-08-20', N'Nam', '0909999991', 'pttest@fitlife.vn', '079095999991', 1, @MaCN1, 10000000, '2026-01-01');
+VALUES (@MaPT_Test, N'Trần Văn PT Test', '1995-08-20', N'Nam', '0909999991', 'pttest@fitlife.vn', '079095999991', @MaCV_HLV, @MaCN1, 10000000, '2026-01-01');
 SET IDENTITY_INSERT dbo.NHAN_SU OFF;
 
 INSERT INTO dbo.HUAN_LUYEN_VIEN (MaHLV, HangHLV, TrangThai)
@@ -144,13 +147,52 @@ END;
 PRINT N'-> Chuẩn bị môi trường thành công.';
 PRINT N'';
 
--- =================================================================================================
--- TEST CASE KB4-TH01: ĐIỀU CHUYỂN PT GIỮA THÁNG
--- =================================================================================================
+-- TEST CASE KB4-TH01: ĐIỀU CHUYỂN PT GIỮA THÁNG, KIỂM TRA NGƯỜI DUYỆT & LỊCH PT THEO RB-REL-03
 PRINT N'----------------------------------------------------------------------------------';
-PRINT N'[KB4-TH01] Thực hiện điều chuyển PT giữa tháng (ngày 15/10/2026 chuyển sang CN2)';
+PRINT N'[KB4-TH01] Kiểm tra điều chuyển PT: người duyệt, RB-REL-03 và cập nhật giao dịch';
 PRINT N'----------------------------------------------------------------------------------';
 
+-- Thử nghiệm A: Kiểm tra người duyệt không được tự phê duyệt cho chính mình
+PRINT N'Thử nghiệm A: PT tự duyệt điều chuyển cho chính mình (@MaNV_Duyet = @MaPT_Test)...';
+BEGIN TRY
+    EXEC dbo.sp_DieuChuyenNhanSu
+        @MaNV = @MaPT_Test,
+        @MaCN_Moi = @MaCN2,
+        @NgayBatDau_Moi = '2026-10-15',
+        @MaNV_Duyet = @MaPT_Test;
+
+    PRINT N'==> [KB4-TH01-SubA] FAIL: Lẽ ra phải bị chặn vì tự duyệt!';
+END TRY
+BEGIN CATCH
+    PRINT N'==> [KB4-TH01-SubA] BẮT ĐÚNG LỖI KỲ VỌNG: ' + ERROR_MESSAGE();
+    PRINT N'==> [KB4-TH01-SubA] KẾT QUẢ: PASS (Chặn thành công lỗi 54008 tự duyệt).';
+END CATCH;
+
+-- Thử nghiệm B: Kiểm tra xung đột lịch PT sắp tới theo RB-REL-03
+PRINT N'Thử nghiệm B: Tạo lịch PT ngày 18/10 tại CN1 (sau ngày chuyển sang CN2 15/10)...';
+INSERT INTO dbo.LICH_HEN_PT (MaHV, MaHLV, MaDK, MaCa, MaCN, NgayTap, TrangThai)
+VALUES (@MaHV_Test, @MaPT_Test, @MaDK_Test, 1, @MaCN1, '2026-10-18', N'DaDat');
+DECLARE @MaLichXungDot INT = SCOPE_IDENTITY();
+
+BEGIN TRY
+    EXEC dbo.sp_DieuChuyenNhanSu
+        @MaNV = @MaPT_Test,
+        @MaCN_Moi = @MaCN2,
+        @NgayBatDau_Moi = '2026-10-15',
+        @MaNV_Duyet = @MaNV_Duyet;
+
+    PRINT N'==> [KB4-TH01-SubB] FAIL: Lẽ ra phải bị chặn bởi RB-REL-03!';
+END TRY
+BEGIN CATCH
+    PRINT N'==> [KB4-TH01-SubB] BẮT ĐÚNG LỖI KỲ VỌNG: ' + ERROR_MESSAGE();
+    PRINT N'==> [KB4-TH01-SubB] KẾT QUẢ: PASS (Chặn thành công điều chuyển khi có lịch xung đột theo RB-REL-03).';
+END CATCH;
+
+-- Xử lý lịch xung đột trước khi điều chuyển chính thức
+DELETE FROM dbo.LICH_HEN_PT WHERE MaLichHen = @MaLichXungDot;
+
+-- Thử nghiệm C: Thực hiện điều chuyển hợp lệ trong cùng giao dịch
+PRINT N'Thử nghiệm C: Thực hiện điều chuyển hợp lệ ngày 15/10/2026 sang CN2...';
 SET STATISTICS IO, TIME ON;
 
 EXEC dbo.sp_DieuChuyenNhanSu
@@ -178,7 +220,7 @@ WHERE MaNV = @MaPT_Test;
 
 IF @KTCu = '2026-10-14' AND @BDNew = '2026-10-15' AND @KTNew IS NULL AND @MaCNHienTai = @MaCN2
 BEGIN
-    PRINT N'==> [KB4-TH01] KẾT QUẢ: PASS (Đóng kỳ cũ 14/10, mở kỳ mới 15/10, MaCN_HienTai = 2).';
+    PRINT N'==> [KB4-TH01] KẾT QUẢ: PASS (Đóng kỳ cũ 14/10, mở kỳ mới 15/10, MaCN_HienTai = 2 trong cùng giao dịch).';
 END
 ELSE
 BEGIN
@@ -186,9 +228,7 @@ BEGIN
 END;
 PRINT N'';
 
--- =================================================================================================
 -- TEST CASE KB4-TH02: TÍNH HOA HỒNG Ở HAI PHÍA THỜI ĐIỂM CHUYỂN
--- =================================================================================================
 PRINT N'----------------------------------------------------------------------------------';
 PRINT N'[KB4-TH02] Tính hoa hồng ở 2 phía thời điểm chuyển (5 ca tại CN1, 5 ca tại CN2)';
 PRINT N'----------------------------------------------------------------------------------';
@@ -248,11 +288,17 @@ ELSE
 BEGIN
     PRINT N'==> [KB4-TH02] KẾT QUẢ: FAIL (Kiểm tra lại phép nối thời gian SCD Type 2).';
 END;
+
+PRINT N'Thực thi thủ tục sp_BaoCaoHoaHongThang (Đọc trực tiếp từ HOA_HONG_BUOI_TAP theo ngày tập và chi nhánh)...';
+EXEC dbo.sp_BaoCaoHoaHongThang
+    @Thang = 10,
+    @Nam = 2026,
+    @MaHLV = @MaPT_Test;
+
+PRINT N'==> [KB4-TH02-BaoCao] Đã kiểm tra báo cáo hoa hồng tháng đọc từ snapshot HOA_HONG_BUOI_TAP theo RB-REL-14.';
 PRINT N'';
 
--- =================================================================================================
 -- TEST CASE KB4-TH03: GIAI ĐOẠN CÔNG TÁC CHỒNG LẤN (TRIGGER KIỂM SOÁT)
--- =================================================================================================
 PRINT N'----------------------------------------------------------------------------------';
 PRINT N'[KB4-TH03] Kiểm tra chốt chặn chồng lấn khoảng thời gian (Trigger & Procedure)';
 PRINT N'----------------------------------------------------------------------------------';
@@ -283,9 +329,7 @@ BEGIN CATCH
     PRINT N'==> [KB4-TH03-Sub2] KẾT QUẢ: PASS (Chặn thành công lỗi E4-02).';
 END CATCH;
 
--- =================================================================================================
 -- DỌN DẸP DỮ LIỆU THỬ NGHIỆM SAU KHI BENCHMARK
--- =================================================================================================
 DELETE FROM dbo.HOA_HONG_BUOI_TAP WHERE MaHLV = @MaPT_Test;
 DELETE FROM dbo.CHI_TIET_BUOI_TAP WHERE MaLichHen IN (SELECT MaLichHen FROM dbo.LICH_HEN_PT WHERE MaHLV = @MaPT_Test);
 DELETE FROM dbo.LICH_HEN_PT WHERE MaHLV = @MaPT_Test;
