@@ -11,6 +11,7 @@ Trên CSDL đã chạy [Final.sql](../01-schema/Final.sql):
 3. [sp-thanh-toan-ban-le-hoa-don.sql](sp-thanh-toan-ban-le-hoa-don.sql): `sp_LapHoaDonBanLe`.
 4. [sp-thanh-toan-goi-hoa-don.sql](sp-thanh-toan-goi-hoa-don.sql): `sp_LapHoaDonGoi`.
 5. [sp-xet-hang-loyalty.sql](sp-xet-hang-loyalty.sql): `sp_XetHangLoyalty` (Task 7, độc lập với các file trên, chỉ cần Final.sql).
+6. [task7-tra-cuu-ban-goi.sql](task7-tra-cuu-ban-goi.sql): 5 thủ tục chỉ đọc cho màn bán gói (Task 7, phục vụ web Task 8). Mô tả màn hình ở [huong-dan-task7-ban-goi.md](huong-dan-task7-ban-goi.md).
 
 Cần SQL Server 2022 trở lên, compatibility level 160 trở lên (thủ tục của Huy dùng `GENERATE_SERIES`).
 
@@ -56,6 +57,27 @@ EXEC dbo.sp_LapHoaDonGoi
 - Dòng trùng mã trong danh sách được gom thành một dòng chi tiết trước khi kiểm tra.
 - Đơn giá lấy từ `SAN_PHAM.GiaBan` và `GOI_DICH_VU.GiaTien` tại lúc lập.
 - Thanh toán không xét lại hạng; hạng do job hằng đêm xử lý.
+
+## Quyền gọi
+
+Theo báo cáo mục 1.8 (phân quyền vai trò), BR-BILL02, BR-STAFF01, BR-REP02 và đặc tả mục 1.5.4.1. Bảng này là quy định cho API; script tạo role và `GRANT` làm trong đợt 23–26/11.
+
+| Thủ tục | Lễ tân | NV bán hàng | Quản lý CN | Ban giám đốc | Hội viên | Job | Phạm vi | Căn cứ |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
+| `sp_LapHoaDonGoi` | ✓ | | | | ✓ | | Lễ tân: `TaiQuay`, chi nhánh và `MaNV` của chính mình. Hội viên: chỉ `Online` gia hạn, `MaHV` của chính mình | BR-BILL02, BR-BILL03, mục 1.8 |
+| `sp_LapHoaDonBanLe` | | ✓ | | | | | Chi nhánh và `MaNV` của chính mình | BR-BILL02, mục 1.8 |
+| `sp_XetHangLoyalty` | | | | | | ✓ | Job 00:00; quản trị CSDL gọi tay khi chạy bù | CN21 |
+| `sp_TimHoiVienBanGoi` | ✓ | | | | | | Toàn chuỗi, vì hội viên mua/gia hạn được ở chi nhánh khác | Mục 1.8 (lễ tân tra cứu thẻ hội viên) |
+| `sp_DanhSachGoiBan` | ✓ | | | | ✓ | | Toàn bộ danh mục gói | Mục 1.8 |
+| `sp_VoucherDungDuoc` | ✓ | | | | ✓ | | Lễ tân: hội viên đang thanh toán. Hội viên: của chính mình | BR-LOY09 |
+| `sp_DangKyCoTheGiaHan` | ✓ | | | | ✓ | | Lễ tân: hội viên đang thanh toán. Hội viên: của chính mình | Mục 1.8 (lễ tân xử lý gia hạn), BR-BILL02 |
+| `sp_XemHoaDon` | ✓ | ✓ | ✓ | ✓ | ✓ | | Lễ tân, NV bán hàng, quản lý: hóa đơn chi nhánh mình. Ban giám đốc: mọi chi nhánh. Hội viên: hóa đơn của chính mình | BR-STAFF01, BR-REP02, CN12 |
+| `sp_KiemTraNguoiLapHoaDon`, `sp_KiemTraVoucherHoaDon`, `sp_GhiLoyaltyHoaDon` | | | | | | | Nội bộ, không cấp quyền gọi trực tiếp; chỉ chạy qua thủ tục thanh toán | — |
+
+- `MaCN`, `MaNV`, `MaHV` lấy từ phiên đăng nhập ở API, không nhận từ form. Thủ tục thanh toán đã kiểm tra lễ tân/nhân viên bán hàng đúng chức vụ và đang công tác tại chi nhánh (57003, 57004).
+- Quản lý chi nhánh và ban giám đốc chỉ xem, không lập hóa đơn (BR-BILL02).
+- Giới hạn "chi nhánh mình" và "của chính mình" hiện kiểm tra ở API. Khi làm script quyền, cân nhắc thủ tục bọc theo danh tính đăng nhập như phần PT của Vỹ.
+- Không vai trò nào được ghi trực tiếp các bảng `HOA_DON`, `CHI_TIET_HOA_DON`, `TON_KHO`, `TAI_KHOAN_LOYALTY`, `LICH_SU_TICH_DIEM`, `CHI_TIEU_THANG_HOI_VIEN`, `LICH_SU_THAY_DOI_HANG`.
 
 ## Mã lỗi
 

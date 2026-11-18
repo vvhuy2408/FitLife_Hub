@@ -1,0 +1,155 @@
+-- Task 7 / Quyên. Truy vấn đọc cho màn bán gói của web demo Task 8
+-- (lễ tân tại quầy, hội viên gia hạn Online).
+-- Cài sau Final.sql. Chỉ đọc, không ghi dữ liệu. Ghi hóa đơn dùng dbo.sp_LapHoaDonGoi.
+-- Ngày nghiệp vụ theo giờ Việt Nam (UTC+7); thời điểm lưu UTC.
+
+-- ============================================================
+-- 1. Tìm hội viên: SĐT hoặc CCCD đúng, hoặc một phần họ tên
+-- ============================================================
+CREATE OR ALTER PROCEDURE dbo.sp_TimHoiVienBanGoi
+    @TuKhoa NVARCHAR(100)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @TuKhoa = LTRIM(RTRIM(@TuKhoa));
+    IF @TuKhoa IS NULL OR LEN(@TuKhoa) < 2
+        THROW 57401, N'Nhập ít nhất 2 ký tự để tìm hội viên.', 1;
+
+    SELECT TOP (20)
+           hv.MaHV, hv.HoTen, hv.SDT, hv.CCCD,
+           hv.MaCN, cn.TenCN AS ChiNhanhDangKy,
+           CASE WHEN EXISTS (SELECT 1 FROM dbo.THE_HOI_VIEN t
+                             WHERE t.MaHV = hv.MaHV AND t.TrangThai = N'DangHoatDong')
+                THEN 1 ELSE 0 END AS CoTheHoatDong,
+           h.TenHang, tk.DiemHienTai
+    FROM dbo.HOI_VIEN hv
+    JOIN dbo.CHI_NHANH cn ON cn.MaCN = hv.MaCN
+    LEFT JOIN dbo.TAI_KHOAN_LOYALTY tk ON tk.MaHV = hv.MaHV
+    LEFT JOIN dbo.HANG_HOI_VIEN h ON h.MaHang = tk.MaHang
+    WHERE hv.SDT = @TuKhoa
+       OR hv.CCCD = @TuKhoa
+       OR hv.HoTen LIKE N'%' + @TuKhoa + N'%'
+    ORDER BY IIF(hv.SDT = @TuKhoa OR hv.CCCD = @TuKhoa, 0, 1), hv.HoTen;
+END;
+GO
+
+-- ============================================================
+-- 2. Danh mục gói bán (Trọn gói, PT, vé Spa lẻ)
+-- ============================================================
+-- Schema chưa có cờ ngừng bán: trả mọi gói. @LoaiGoi NULL = tất cả.
+CREATE OR ALTER PROCEDURE dbo.sp_DanhSachGoiBan
+    @LoaiGoi NVARCHAR(50) = NULL      -- TronGoi / GoiPT / VeSpaLe
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT MaGoi, TenGoi, LoaiGoi, ThoiHanThang, SoBuoiPT, GiaTien
+    FROM dbo.GOI_DICH_VU
+    WHERE @LoaiGoi IS NULL OR LoaiGoi = @LoaiGoi
+    ORDER BY CASE LoaiGoi WHEN N'TronGoi' THEN 1 WHEN N'GoiPT' THEN 2 ELSE 3 END,
+             ThoiHanThang, SoBuoiPT, GiaTien;
+END;
+GO
+
+-- ============================================================
+-- 3. Voucher hội viên còn dùng được tại thời điểm lập
+-- ============================================================
+-- Cùng điều kiện với sp_KiemTraVoucherHoaDon: đã đổi, còn hạn đến hết ngày HanSuDung (VN), chưa dùng.
+CREATE OR ALTER PROCEDURE dbo.sp_VoucherDungDuoc
+    @MaHV       INT,
+    @ThoiDiemUTC DATETIME2(0) = NULL     -- NULL: giờ hệ thống
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @ThoiDiemUTC IS NULL SET @ThoiDiemUTC = SYSUTCDATETIME();
+    DECLARE @NgayVN DATE = CONVERT(DATE, DATEADD(HOUR, 7, @ThoiDiemUTC));
+
+    SELECT dv.MaDoi, u.TenUuDai, dv.GiaTriGiam, dv.HanSuDung,
+           DATEADD(HOUR, 7, dv.NgayDoi) AS NgayDoiVN
+    FROM dbo.DOI_VOUCHER dv
+    JOIN dbo.TAI_KHOAN_LOYALTY tk ON tk.MaTK = dv.MaTK
+    JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = dv.MaUuDai
+    WHERE tk.MaHV = @MaHV
+      AND dv.NgayDoi <= @ThoiDiemUTC
+      AND dv.HanSuDung >= @NgayVN
+      AND NOT EXISTS (SELECT 1 FROM dbo.HOA_DON h WHERE h.MaDoi = dv.MaDoi)
+    ORDER BY dv.HanSuDung, dv.GiaTriGiam DESC;
+END;
+GO
+
+-- ============================================================
+-- 4. Đăng ký có thể chọn để gia hạn
+-- ============================================================
+-- Cùng điều kiện cơ bản với sp_TaoDangKyGoi (lỗi 52609): đúng hội viên, Trọn gói hoặc PT,
+-- đã bắt đầu, chưa hủy. Gói mới phải cùng LoaiGoi với đăng ký chọn.
+CREATE OR ALTER PROCEDURE dbo.sp_DangKyCoTheGiaHan
+    @MaHV        INT,
+    @ThoiDiemUTC DATETIME2(0) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @ThoiDiemUTC IS NULL SET @ThoiDiemUTC = SYSUTCDATETIME();
+    DECLARE @NgayVN DATE = CONVERT(DATE, DATEADD(HOUR, 7, @ThoiDiemUTC));
+
+    SELECT dk.MaDK, g.TenGoi, g.LoaiGoi, dk.NgayBatDau, dk.NgayHetHan,
+           dk.SoBuoiTong, dk.SoBuoiConLai, dk.MaCN AS MaCN_PT, dk.TrangThai,
+           IIF(dk.TrangThai = N'DangHoatDong'
+               AND (dk.NgayHetHan >= @NgayVN OR dk.SoBuoiConLai > 0), 1, 0) AS ConHieuLuc
+    FROM dbo.DANG_KY_GOI dk
+    JOIN dbo.GOI_DICH_VU g ON g.MaGoi = dk.MaGoi
+    WHERE dk.MaHV = @MaHV
+      AND g.LoaiGoi IN (N'TronGoi', N'GoiPT')
+      AND dk.TrangThai <> N'DaHuy'
+      AND dk.NgayBatDau <= @NgayVN
+    ORDER BY ConHieuLuc DESC, dk.NgayBatDau DESC;
+END;
+GO
+
+-- ============================================================
+-- 5. Xem hóa đơn sau thanh toán: 3 bảng kết quả
+-- ============================================================
+-- Bảng 1: đầu hóa đơn và điểm cộng. Bảng 2: các dòng. Bảng 3: đăng ký gói tạo từ hóa đơn.
+CREATE OR ALTER PROCEDURE dbo.sp_XemHoaDon
+    @MaHD INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF NOT EXISTS (SELECT 1 FROM dbo.HOA_DON WHERE MaHD = @MaHD)
+        THROW 57402, N'Hóa đơn không tồn tại.', 1;
+
+    SELECT h.MaHD, DATEADD(HOUR, 7, h.NgayLap) AS NgayLapVN,
+           h.MaHV, hv.HoTen AS HoiVien, h.MaCN, cn.TenCN,
+           h.MaNV, ns.HoTen AS NguoiLap, h.KenhBan, h.PhuongThucTT,
+           h.TongTien, h.GiamGia, h.ThanhTien, h.MaDoi,
+           (SELECT SUM(SoDiem) FROM dbo.LICH_SU_TICH_DIEM l
+            WHERE l.MaHD = h.MaHD AND l.LoaiBienDong = N'CongDiem') AS DiemCong
+    FROM dbo.HOA_DON h
+    JOIN dbo.CHI_NHANH cn ON cn.MaCN = h.MaCN
+    LEFT JOIN dbo.HOI_VIEN hv ON hv.MaHV = h.MaHV
+    LEFT JOIN dbo.NHAN_SU ns ON ns.MaNV = h.MaNV
+    WHERE h.MaHD = @MaHD;
+
+    SELECT ct.MaCTHD, ct.MaGoi, ct.MaSP, COALESCE(g.TenGoi, sp.TenSP) AS TenHang,
+           ct.SoLuong, ct.DonGia, ct.SoLuong * ct.DonGia AS ThanhTienDong
+    FROM dbo.CHI_TIET_HOA_DON ct
+    LEFT JOIN dbo.GOI_DICH_VU g ON g.MaGoi = ct.MaGoi
+    LEFT JOIN dbo.SAN_PHAM sp ON sp.MaSP = ct.MaSP
+    WHERE ct.MaHD = @MaHD
+    ORDER BY ct.MaCTHD;
+
+    SELECT dk.MaDK, g.TenGoi, g.LoaiGoi, dk.NgayBatDau, dk.NgayHetHan,
+           dk.SoBuoiTong, dk.MaCN AS MaCN_PT
+    FROM dbo.DANG_KY_GOI dk
+    JOIN dbo.GOI_DICH_VU g ON g.MaGoi = dk.MaGoi
+    WHERE dk.MaHD = @MaHD
+    ORDER BY dk.MaDK;
+END;
+GO
+
+-- ============================================================
+-- Gọi thử trên FitLife_Task5_Chung (bỏ chú thích để chạy)
+-- ============================================================
+-- EXEC dbo.sp_TimHoiVienBanGoi @TuKhoa = N'0919300001';
+-- EXEC dbo.sp_DanhSachGoiBan;
+-- EXEC dbo.sp_VoucherDungDuoc @MaHV = 8;
+-- EXEC dbo.sp_DangKyCoTheGiaHan @MaHV = 8;
+-- EXEC dbo.sp_XemHoaDon @MaHD = 1;
