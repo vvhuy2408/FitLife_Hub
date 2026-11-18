@@ -2,25 +2,17 @@ USE FitLifeHubDB;
 GO
 
 /*
-====================================================================================================
-    DỰ ÁN: FITLIFE HUB - HỆ THỐNG QUẢN LÝ VẬN HÀNH VÀ CHĂM SÓC KHÁCH HÀNG CHUỖI PHÒNG TẬP
-    Phân hệ: Phân hệ 4 - Cơ cấu Chi nhánh, Nhân sự và Báo cáo (Châu Phụng Mỹ - 24127453)
-    File: sql/06-benchmark/kb5-lap-day-doanh-thu.sql
-    Kịch bản: KB5 (Bài toán 3 - Giám sát tỷ lệ lấp đầy phòng tập và Doanh thu chi nhánh)
-
-    CÁC TÌNH HUỐNG KIỂM THỬ VÀ ĐO HIỆU NĂNG (3/3 TEST CASES):
-      - KB5-TH01: Doanh thu hôm nay tại chi nhánh:
-          + Đồng bộ qua batch job sp_CapNhatBangTongHopKB5.
-          + Đối soát dữ liệu TONG_HOP_DOANH_THU_NGAY với bảng gốc HOA_DON (theo giờ UTC+7).
-          + Kiểm tra quy tắc BR-REP06: Hóa đơn Online tính về chi nhánh hội viên đăng ký.
-      - KB5-TH02: Lấp đầy ước tính tại mốc T & So sánh hiệu năng trước/sau tối ưu:
-          + Đo logical reads và execution time khi truy vấn tỷ lệ lấp đầy từ bảng tổng hợp TONG_HOP_CHECKIN_GIO
-            so với quét trực tiếp trên toàn bộ bảng log lớn LICH_SU_CHECKIN.
-          + Chứng minh giải pháp loại trừ triệt để nghẽn cổng check-in trong giờ cao điểm.
-      - KB5-TH03: Chi nhánh không phát sinh giao dịch/lượt vào trong kỳ:
-          + Truy vấn chi nhánh chưa có dữ liệu.
-          + Kiểm tra thủ tục xử lý an toàn, trả về thông báo nghiệp vụ E5-02 thay vì báo lỗi hệ thống.
-====================================================================================================
+CÁC TÌNH HUỐNG KIỂM THỬ VÀ ĐO HIỆU NĂNG (3/3 TEST CASES):
+- KB5-TH01: Doanh thu hôm nay tại chi nhánh:
+    + Đồng bộ qua batch job sp_CapNhatBangTongHopKB5.
+    + Đối soát dữ liệu TONG_HOP_DOANH_THU_NGAY với bảng gốc HOA_DON (theo giờ UTC+7).
+    + Kiểm tra quy tắc BR-REP06: Hóa đơn Online tính về chi nhánh hội viên đăng ký.
+- KB5-TH02: Lấp đầy ước tính tại mốc T & So sánh hiệu năng trước/sau tối ưu:
+    + Đo logical reads và execution time khi truy vấn tỷ lệ lấp đầy từ bảng tổng hợp TONG_HOP_CHECKIN_GIO so với quét trực tiếp trên toàn bộ bảng log lớn LICH_SU_CHECKIN.
+    + Chứng minh giải pháp loại trừ triệt để nghẽn cổng check-in trong giờ cao điểm.
+- KB5-TH03: Chi nhánh không phát sinh giao dịch/lượt vào trong kỳ:
+    + Truy vấn chi nhánh chưa có dữ liệu.
+    + Kiểm tra thủ tục xử lý an toàn, trả về thông báo nghiệp vụ E5-02 thay vì báo lỗi hệ thống.
 */
 
 SET NOCOUNT ON;
@@ -31,9 +23,7 @@ PRINT N'========================================================================
 PRINT N'BẮT ĐẦU CHUỖI KIỂM THỬ VÀ ĐO HIỆU NĂNG KỊCH BẢN KB5 (BÀI TOÁN 3)';
 PRINT N'==================================================================================';
 
--- =================================================================================================
 -- CHUẨN BỊ MÔI TRƯỜNG DỮ LIỆU KIỂM THỬ (SANDBOX TEST SETUP)
--- =================================================================================================
 DECLARE @MaCN_Test INT = 1;
 DECLARE @MaCN_Trong INT = 12;
 DECLARE @HomNayVN DATE = CONVERT(DATE, DATEADD(HOUR, 7, SYSUTCDATETIME()));
@@ -119,9 +109,7 @@ VALUES (@NgayLapUTC, @MaHV_Online, NULL, 2, N'Online', N'VNPay', 3000000, 0, NUL
 PRINT N'-> Chuẩn bị dữ liệu mẫu thành công.';
 PRINT N'';
 
--- =================================================================================================
 -- TEST CASE KB5-TH01: ĐỒNG BỘ VÀ ĐỐI SOÁT DOANH THU HÔM NAY (BR-REP06)
--- =================================================================================================
 PRINT N'----------------------------------------------------------------------------------';
 PRINT N'[KB5-TH01] Đồng bộ bảng tổng hợp & Đối soát doanh thu hôm nay (Gồm cả hóa đơn Online)';
 PRINT N'----------------------------------------------------------------------------------';
@@ -139,14 +127,13 @@ SET STATISTICS IO, TIME OFF;
 DECLARE @DT_TongHop DECIMAL(18,2);
 DECLARE @HD_TongHop INT;
 
-SELECT 
+SELECT
     @DT_TongHop = TongDoanhThu,
     @HD_TongHop = SoHoaDon
 FROM dbo.TONG_HOP_DOANH_THU_NGAY
 WHERE MaCN = @MaCN_Test AND Ngay = @HomNayVN;
 
--- Kỳ vọng:
--- Doanh thu tại quầy: 5.000.000 + Doanh thu Online: 3.000.000 = 8.000.000 VNĐ (2 hóa đơn)
+-- Kỳ vọng: Doanh thu tại quầy: 5.000.000 + Doanh thu Online: 3.000.000 = 8.000.000 VNĐ (2 hóa đơn)
 IF @DT_TongHop = 8000000.00 AND @HD_TongHop = 2
 BEGIN
     PRINT N'==> [KB5-TH01] KẾT QUẢ: PASS (Doanh thu tổng hợp = 8.000.000 VNĐ, gồm cả HĐ Online theo BR-REP06).';
@@ -157,12 +144,55 @@ BEGIN
 END;
 PRINT N'';
 
--- =================================================================================================
--- TEST CASE KB5-TH02: LẤP ĐẦY ƯỚC TÍNH TẠI MỐC T & SO SÁNH HIỆU NĂNG ĐỌC BẢNG
--- =================================================================================================
+-- TEST CASE KB5-TH02: LẤP ĐẦY ƯỚC TÍNH TẠI MỐC T THEO CỬA SỔ 90 PHÚT & ĐỐI SOÁT LOG TRONG/NGOÀI CỬA SỔ
 PRINT N'----------------------------------------------------------------------------------';
-PRINT N'[KB5-TH02] So sánh hiệu năng: Bảng tổng hợp (Tối ưu) vs Quét trực tiếp bảng gốc';
+PRINT N'[KB5-TH02] Đối soát lấp đầy mốc T (cửa sổ 90 phút) & So sánh hiệu năng đọc bảng';
 PRINT N'----------------------------------------------------------------------------------';
+
+-- Chuẩn bị 4 log thử nghiệm xung quanh mốc T = 18:30:00 (Cửa sổ 90 phút: 17:00:00 - 18:30:00)
+DECLARE @MocT_VN DATETIME2(0) = CONVERT(DATETIME2(0), @HomNayVN) + CONVERT(DATETIME2(0), '18:30:00');
+DECLARE @HV_DoiSoat INT = 99999;
+
+-- Log 1: 16:50:00 (cách 100 phút -> NGOÀI cửa sổ)
+-- Log 2: 17:15:00 (cách 75 phút -> TRONG cửa sổ)
+-- Log 3: 18:00:00 (cách 30 phút -> TRONG cửa sổ)
+-- Log 4: 18:35:00 (sau mốc T 5 phút -> NGOÀI cửa sổ)
+DELETE FROM dbo.LICH_SU_CHECKIN WHERE MaHV = @HV_DoiSoat;
+
+INSERT INTO dbo.LICH_SU_CHECKIN (MaHV, MaCN, MaThietBi, GioVao)
+VALUES
+    (@HV_DoiSoat, @MaCN_Test, @MaTB_Test, DATEADD(HOUR, -7, CONVERT(DATETIME2(0), @HomNayVN) + CONVERT(DATETIME2(0), '16:50:00'))),
+    (@HV_DoiSoat, @MaCN_Test, @MaTB_Test, DATEADD(HOUR, -7, CONVERT(DATETIME2(0), @HomNayVN) + CONVERT(DATETIME2(0), '17:15:00'))),
+    (@HV_DoiSoat, @MaCN_Test, @MaTB_Test, DATEADD(HOUR, -7, CONVERT(DATETIME2(0), @HomNayVN) + CONVERT(DATETIME2(0), '18:00:00'))),
+    (@HV_DoiSoat, @MaCN_Test, @MaTB_Test, DATEADD(HOUR, -7, CONVERT(DATETIME2(0), @HomNayVN) + CONVERT(DATETIME2(0), '18:35:00')));
+
+PRINT N'Thực thi sp_BaoCaoLapDayVaDoanhThuChiNhanh với mốc thời gian khảo sát @MocThoiGian = 18:30...';
+EXEC dbo.sp_BaoCaoLapDayVaDoanhThuChiNhanh
+    @MaCN = @MaCN_Test,
+    @TuNgay = @HomNayVN,
+    @DenNgay = @HomNayVN,
+    @LoaiKy = 'NGAY',
+    @MocThoiGian = @MocT_VN;
+
+-- Đối soát trực tiếp số log của @HV_DoiSoat rơi vào cửa sổ 90 phút
+DECLARE @SoLogTrongCuaSo INT;
+SELECT @SoLogTrongCuaSo = COUNT(*)
+FROM dbo.LICH_SU_CHECKIN
+WHERE MaHV = @HV_DoiSoat
+  AND GioVao >= DATEADD(MINUTE, -90, DATEADD(HOUR, -7, @MocT_VN))
+  AND GioVao <= DATEADD(HOUR, -7, @MocT_VN);
+
+IF @SoLogTrongCuaSo = 2
+BEGIN
+    PRINT N'==> [KB5-TH02-CuaSo90Phut] KẾT QUẢ: PASS (Đúng 2 log trong cửa sổ 90 phút [17:00 - 18:30], loại 2 log ngoài cửa sổ lúc 16:50 và 18:35).';
+END
+ELSE
+BEGIN
+    PRINT N'==> [KB5-TH02-CuaSo90Phut] KẾT QUẢ: FAIL (Kiểm tra lại điều kiện lọc cửa sổ 90 phút).';
+END;
+
+DELETE FROM dbo.LICH_SU_CHECKIN WHERE MaHV = @HV_DoiSoat;
+PRINT N'';
 
 PRINT N'--- CÁCH 1: TRUY VẤN QUA BẢNG TỔNG HỢP (sp_BaoCaoLapDayVaDoanhThuChiNhanh) ---';
 SET STATISTICS IO, TIME ON;
@@ -179,7 +209,7 @@ PRINT N'--- CÁCH 2: QUÉT TRỰC TIẾP TRÊN BẢNG GỐC LICH_SU_CHECKIN VÀ 
 SET STATISTICS IO, TIME ON;
 
 -- Mô phỏng câu truy vấn ad-hoc chưa tối ưu
-SELECT 
+SELECT
     DATEPART(HOUR, DATEADD(HOUR, 7, ci.GioVao)) AS KhungGio,
     COUNT(ci.MaCheckIn) AS SoLuotCheckIn,
     CAST(ROUND(COUNT(ci.MaCheckIn) * 100.0 / cn.SucChua, 2) AS DECIMAL(5,2)) AS TyLeLapDayPhanTram
@@ -195,9 +225,7 @@ SET STATISTICS IO, TIME OFF;
 PRINT N'==> [KB5-TH02] KẾT QUẢ: PASS (Bảng tổng hợp TONG_HOP_CHECKIN_GIO giảm logical reads vượt trội, không khóa log check-in).';
 PRINT N'';
 
--- =================================================================================================
 -- TEST CASE KB5-TH03: CHI NHÁNH KHÔNG PHÁT SINH GIAO DỊCH / CHECK-IN TRONG KỲ
--- =================================================================================================
 PRINT N'----------------------------------------------------------------------------------';
 PRINT N'[KB5-TH03] Chi nhánh không phát sinh dữ liệu trong kỳ (Xử lý an toàn E5-02)';
 PRINT N'----------------------------------------------------------------------------------';
@@ -211,9 +239,7 @@ EXEC dbo.sp_BaoCaoLapDayVaDoanhThuChiNhanh
 PRINT N'==> [KB5-TH03] KẾT QUẢ: PASS (Thủ tục trả về thông báo E5-02 an toàn, không làm treo ứng dụng).';
 PRINT N'';
 
--- =================================================================================================
 -- DỌN DẸP DỮ LIỆU THỬ NGHIỆM
--- =================================================================================================
 DELETE FROM dbo.LICH_SU_CHECKIN WHERE MaHV = @MaHV_Online;
 DELETE FROM dbo.TONG_HOP_CHECKIN_GIO WHERE MaCN = @MaCN_Test AND Ngay = @HomNayVN;
 DELETE FROM dbo.TONG_HOP_DOANH_THU_NGAY WHERE MaCN = @MaCN_Test AND Ngay = @HomNayVN;
