@@ -10,7 +10,7 @@ export function createApp({ repository, identities, authenticate }) {
     res.set('Cache-Control', 'no-store');
     next();
   });
-  // Không bật CORS. React local dùng Vite proxy cùng origin.
+  // Mỹ mount API vào backend chung hoặc dùng proxy cùng origin của web.
   app.use('/api/pt', express.json({ limit: '16kb', strict: true }));
   app.use('/api/pt', createPtRouter({ repository, authenticate: authenticate ?? createDemoAuthentication(identities) }));
   app.use((req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Không có chức năng này.' } }));

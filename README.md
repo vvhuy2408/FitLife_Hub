@@ -48,4 +48,4 @@ Task 6 phần Vỹ có thủ tục đặt và hủy lịch PT cùng bộ kiểm 
 
 Task 7 phần Vỹ bổ sung hoàn thành buổi/hoa hồng, InBody, đánh giá, lịch dạy, hiệu suất, học viên, mục tiêu, quyền và trigger: [danh sách phần đã làm, thứ tự cài và kết quả kiểm thử](sql/04-procedure-function/huong-dan-task7-pt.md). Đã thử trên CSDL cô lập; chưa tích hợp seed chung hoặc đo hiệu năng Task 9.
 
-Task 08 phần Vỹ có mô-đun React/Node.js đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody: [hướng dẫn chạy local, hợp đồng API và kết quả thử HTTP với SQL Server](web/task8-pt/README.md). Có thể ghép vào khung web chung của Mỹ.
+Task 08 phần Vỹ chuẩn bị luồng và API Node.js đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody để Mỹ xây dựng giao diện: [luồng thao tác, hợp đồng API và kết quả thử HTTP với SQL Server](web/task8-pt/README.md).
