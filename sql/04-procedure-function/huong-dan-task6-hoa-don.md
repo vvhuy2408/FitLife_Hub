@@ -10,6 +10,8 @@ Trên CSDL đã chạy [Final.sql](../01-schema/Final.sql):
 2. [sp-thanh-toan-chung-hoa-don.sql](sp-thanh-toan-chung-hoa-don.sql): kiểu bảng đầu vào và ba thủ tục dùng chung.
 3. [sp-thanh-toan-ban-le-hoa-don.sql](sp-thanh-toan-ban-le-hoa-don.sql): `sp_LapHoaDonBanLe`.
 4. [sp-thanh-toan-goi-hoa-don.sql](sp-thanh-toan-goi-hoa-don.sql): `sp_LapHoaDonGoi`.
+5. [sp-xet-hang-loyalty.sql](sp-xet-hang-loyalty.sql): `sp_XetHangLoyalty` (Task 7, độc lập với các file trên, chỉ cần Final.sql).
+6. [task7-tra-cuu-ban-goi.sql](task7-tra-cuu-ban-goi.sql): 5 thủ tục chỉ đọc cho màn bán gói (Task 7, phục vụ web Task 8). Mô tả màn hình ở [huong-dan-task7-ban-goi.md](huong-dan-task7-ban-goi.md).
 
 Cần SQL Server 2022 trở lên, compatibility level 160 trở lên (thủ tục của Huy dùng `GENERATE_SERIES`).
 
@@ -23,6 +25,7 @@ Cần SQL Server 2022 trở lên, compatibility level 160 trở lên (thủ tụ
 | `sp_GhiLoyaltyHoaDon` | Cộng điểm (`ThanhTien / 1.000`, làm tròn xuống), ghi lịch sử, cộng chi tiêu tháng | BR-LOY02, BR-LOY10 |
 | `sp_LapHoaDonBanLe` | Hóa đơn sản phẩm tại quầy: gom dòng, khóa và kiểm tra tồn, trừ tồn một lần | BR-BILL01–04, BR-INV02, RB-REL-06 |
 | `sp_LapHoaDonGoi` | Hóa đơn Trọn gói/PT hoặc vé Spa; gọi `sp_TaoDangKyGoi` của Huy | BR-BILL01–05, BR-BILL08, RB-REL-11 |
+| `sp_XetHangLoyalty` | Xét hạng toàn bộ tài khoản theo chi tiêu tháng hiện tại (UTC+7) và 11 tháng trước; chỉ ghi lịch sử khi hạng đổi; job 00:00 gọi thủ tục này (CN21) | BR-LOY04, BR-LOY05 |
 
 Ba thủ tục dùng chung chỉ gọi từ bên trong transaction của hai thủ tục thanh toán.
 
@@ -55,6 +58,27 @@ EXEC dbo.sp_LapHoaDonGoi
 - Đơn giá lấy từ `SAN_PHAM.GiaBan` và `GOI_DICH_VU.GiaTien` tại lúc lập.
 - Thanh toán không xét lại hạng; hạng do job hằng đêm xử lý.
 
+## Quyền gọi
+
+Theo báo cáo mục 1.8 (phân quyền vai trò), BR-BILL02, BR-STAFF01, BR-REP02 và đặc tả mục 1.5.4.1. Bảng này là quy định cho API; script tạo role và `GRANT` làm trong đợt 23–26/11.
+
+| Thủ tục | Lễ tân | NV bán hàng | Quản lý CN | Ban giám đốc | Hội viên | Job | Phạm vi | Căn cứ |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
+| `sp_LapHoaDonGoi` | ✓ | | | | ✓ | | Lễ tân: `TaiQuay`, chi nhánh và `MaNV` của chính mình. Hội viên: chỉ `Online` gia hạn, `MaHV` của chính mình | BR-BILL02, BR-BILL03, mục 1.8 |
+| `sp_LapHoaDonBanLe` | | ✓ | | | | | Chi nhánh và `MaNV` của chính mình | BR-BILL02, mục 1.8 |
+| `sp_XetHangLoyalty` | | | | | | ✓ | Job 00:00; quản trị CSDL gọi tay khi chạy bù | CN21 |
+| `sp_TimHoiVienBanGoi` | ✓ | | | | | | Toàn chuỗi, vì hội viên mua/gia hạn được ở chi nhánh khác | Mục 1.8 (lễ tân tra cứu thẻ hội viên) |
+| `sp_DanhSachGoiBan` | ✓ | | | | ✓ | | Toàn bộ danh mục gói | Mục 1.8 |
+| `sp_VoucherDungDuoc` | ✓ | | | | ✓ | | Lễ tân: hội viên đang thanh toán. Hội viên: của chính mình | BR-LOY09 |
+| `sp_DangKyCoTheGiaHan` | ✓ | | | | ✓ | | Lễ tân: hội viên đang thanh toán. Hội viên: của chính mình | Mục 1.8 (lễ tân xử lý gia hạn), BR-BILL02 |
+| `sp_XemHoaDon` | ✓ | ✓ | ✓ | ✓ | ✓ | | Lễ tân, NV bán hàng, quản lý: hóa đơn chi nhánh mình. Ban giám đốc: mọi chi nhánh. Hội viên: hóa đơn của chính mình | BR-STAFF01, BR-REP02, CN12 |
+| `sp_KiemTraNguoiLapHoaDon`, `sp_KiemTraVoucherHoaDon`, `sp_GhiLoyaltyHoaDon` | | | | | | | Nội bộ, không cấp quyền gọi trực tiếp; chỉ chạy qua thủ tục thanh toán | — |
+
+- `MaCN`, `MaNV`, `MaHV` lấy từ phiên đăng nhập ở API, không nhận từ form. Thủ tục thanh toán đã kiểm tra lễ tân/nhân viên bán hàng đúng chức vụ và đang công tác tại chi nhánh (57003, 57004).
+- Quản lý chi nhánh và ban giám đốc chỉ xem, không lập hóa đơn (BR-BILL02).
+- Giới hạn "chi nhánh mình" và "của chính mình" hiện kiểm tra ở API. Khi làm script quyền, cân nhắc thủ tục bọc theo danh tính đăng nhập như phần PT của Vỹ.
+- Không vai trò nào được ghi trực tiếp các bảng `HOA_DON`, `CHI_TIET_HOA_DON`, `TON_KHO`, `TAI_KHOAN_LOYALTY`, `LICH_SU_TICH_DIEM`, `CHI_TIEU_THANG_HOI_VIEN`, `LICH_SU_THAY_DOI_HANG`.
+
 ## Mã lỗi
 
 | Mã | Ý nghĩa |
@@ -65,6 +89,7 @@ EXEC dbo.sp_LapHoaDonGoi
 | 57101–57108 | Bán lẻ: phương thức sai, danh sách rỗng, dòng sai, chi nhánh/hội viên/sản phẩm không tồn tại, thiếu tồn, trừ tồn lệch |
 | 57201–57216 | Gói: phương thức/kênh sai, thiếu hội viên, danh sách sai, sai quy tắc Online/tại quầy, trộn loại, vé Spa sai, số đăng ký lệch |
 | 526xx | Lỗi từ `sp_TaoDangKyGoi` của Huy, báo lại nguyên vẹn |
+| 57301–57303 | Xét hạng: bảng ngưỡng hở/chồng, đang có lượt xét hạng khác chạy, tài khoản không xác định được hạng |
 
 ## Kiểm thử
 
@@ -76,7 +101,21 @@ EXEC dbo.sp_LapHoaDonGoi
 
 Ca thành công chạy trong transaction rồi rollback. Ca bị từ chối so "dấu vết" (số hóa đơn, chi tiết, đăng ký, lịch sử điểm, tổng tồn, tổng điểm, chi tiêu tháng) trước và sau. Script tạo tạm một gói vé Spa và xóa ở cuối.
 
-**Trạng thái:** chưa chạy. Ghi kết quả thực tế vào đây sau khi chạy trên CSDL Task 5 và nhờ Mỹ review.
+**Trạng thái:** đã chạy ngày 15/11/2026 trên CSDL `FitLife_Task5_Chung` (dựng bằng `scripts/nap-task5-chung.ps1`), đạt 23/23 tình huống. Chờ Mỹ review.
+
+### Xét hạng Loyalty (Task 7)
+
+```sql
+DECLARE @Xet INT, @Len INT, @Xuong INT;
+EXEC dbo.sp_XetHangLoyalty
+    @SoTaiKhoanXet = @Xet OUTPUT, @SoLenHang = @Len OUTPUT, @SoXuongHang = @Xuong OUTPUT;
+-- Kiểm thử hoặc chạy bù một đêm cụ thể: thêm @NgayChayUTC = '2026-11-19T17:00:00' (00:00 VN 20/11).
+```
+
+- Cửa sổ xét là tháng chứa ngày chạy theo giờ Việt Nam và 11 tháng trước, đọc `CHI_TIEU_THANG_HOI_VIEN`, không quét hóa đơn.
+- Chạy lại cùng đêm không đổi hạng và không thêm lịch sử. `sp_getapplock` chặn hai lượt xét hạng chạy cùng lúc.
+- [kb3-thu-xet-hang.sql](../06-benchmark/kb3-thu-xet-hang.sql) chạy 9 ca: lên hạng, xuống hạng do tháng cũ rời cửa sổ, giữ hạng ở đúng ngưỡng 5.000.000 và tháng đầu cửa sổ, sát dưới ngưỡng, đúng ngưỡng 15.000.000, không có chi tiêu, lịch sử ghi đúng, chạy lại cùng đêm, bảng ngưỡng bị hở. Mọi ca rollback, không để lại dữ liệu.
+- **Trạng thái:** đã chạy ngày 19/11/2026 trên CSDL `FitLife_Task5_Chung`, đạt 9/9 tình huống. Chờ Mỹ review.
 
 ## Giới hạn và việc còn mở
 
@@ -93,4 +132,4 @@ Ca thành công chạy trong transaction rồi rollback. Ca bị từ chối so 
   ```
 - **Chức vụ:** kiểm tra theo `NHAN_SU.MaChucVu` hiện tại; schema chưa lưu lịch sử đổi chức vụ.
 - **Transaction của bên gọi:** nếu bên gọi đã mở transaction, lỗi trong thủ tục rollback cả transaction đó.
-- **Chưa làm:** trigger bảo vệ đường ghi ngoài thủ tục (RB-REL-11, RB-REL-12), chặn sửa trực tiếp `DiemHienTai`, thủ tục đổi voucher `sp_DoiVoucherLoyalty`, job xét hạng hằng đêm, thử đồng thời và đo thời gian KB3.
+- **Chưa làm:** trigger bảo vệ đường ghi ngoài thủ tục (RB-REL-11, RB-REL-12), chặn sửa trực tiếp `DiemHienTai`, thủ tục đổi voucher `sp_DoiVoucherLoyalty`, cài job SQL Server Agent gọi `sp_XetHangLoyalty` lúc 00:00, thử đồng thời và đo thời gian KB3.
