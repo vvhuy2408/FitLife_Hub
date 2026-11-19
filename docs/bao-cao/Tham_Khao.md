@@ -1698,6 +1698,20 @@ Quét toàn bộ bảng hóa đơn và chi tiết hóa đơn khổng lồ, gây 
 ### 6.2. Phân hệ Nhân viên & Huấn luyện viên
 - Giao diện Lễ tân quét QR check-in cổng kiểm soát, màn hình POS Bán lẻ trừ tồn kho tức thời, Portal Huấn luyện viên xem ca dạy và nhập kết quả InBody.
 
+#### Task 08 — Phần Vỹ: màn hội viên đặt PT và màn PT
+
+Nội dung AI đề xuất ngày 19/11/2026 để Vỹ chọn đưa vào báo cáo, chưa phải xác nhận của nhóm. [Mô-đun và hướng dẫn bàn giao](../../web/task8-pt/README.md) dùng React, API Node.js và SQL Server 2022 theo phân công Word. Màn hội viên chọn đăng ký PT, ngày và PT/ca trống, đặt hoặc hủy lịch của mình. Màn PT xem lịch theo ngày, hoàn thành buổi do mình phụ trách, thêm hoặc sửa InBody của buổi đã hoàn thành. API lịch sử/đánh giá, hóa đơn và báo cáo không thuộc phạm vi Task 08 Vỹ.
+
+API xác thực danh tính tại máy chủ, kiểm tra vai trò và kiểu dữ liệu trước khi gọi SP hoặc truy vấn có tham số; SP kiểm tra quyền sở hữu đối tượng khi đặt/hủy, hoàn thành và lưu InBody. Các truy vấn hỗ trợ lọc theo chủ thể đã xác thực. Mã người gọi không lấy từ body/query của trình duyệt. Bản local dùng token thử ánh xạ sang hội viên/PT ở máy chủ; đây là bộ nối demo riêng, chưa phải đăng nhập chung của nhóm. Khi ghép khung Mỹ, thay middleware xác thực và dùng `PtModule embedded`; không dùng một SID SQL chung để đại diện nhiều người qua wrapper Task 7.
+
+Các thủ tục Task 6/7 tiếp tục xử lý giao dịch: đặt/hủy không trừ buổi; hoàn thành đổi trạng thái, tạo chi tiết, trừ một buổi và ghi hoa hồng; InBody tính BMI tại SQL và không trừ thêm buổi. Trình duyệt hiển thị thông báo ca trùng, lỗi quyền và trạng thái sau giao dịch; không tự gửi lại lệnh ghi khi kết quả chưa rõ. Sửa lần đo dùng đúng mã `MaInBody` thay vì thêm lại.
+
+[Log HTTP + SQL thật](../../web/task8-pt/test/ket-qua-tich-hop.txt) ngày 19/11 ghi 16 ca con đạt trên SQL Server `16.0.1220.3`, compatibility `160`, CSDL GUID riêng (Node đếm thêm ca tổng thành 17). Hai yêu cầu tranh cùng ca cho một 201 và một 409; hoàn thành đưa số buổi 12 xuống 11, tạo một chi tiết và hoa hồng 8.333đ theo giá bán; thêm/sửa InBody giữ 11 buổi, một hoa hồng và một bản đo, BMI 22,49 → 23,53. 29 kiểm tra client/API/xác thực và build React đã đạt. Thời gian trong log không dùng làm số đo Task 9. Chưa có kết quả ghép khung Mỹ, seed chung, SQL service login ít quyền hoặc demo đủ năm vai trò; không coi kết quả mô-đun riêng là hoàn thành web toàn nhóm.
+
+| Tác vụ / Mục đích | Kiến thức truyền cho AI (Prompt Input) | Kết quả nhận được (Output) | Đánh giá và Điều chỉnh |
+| :--- | :--- | :--- | :--- |
+| Hỗ trợ Task 08 phần Vỹ: nối màn đặt/hủy PT, lịch dạy, hoàn thành và InBody | Người dùng xác nhận là Vỹ, chỉ yêu cầu phần mình; Word Task 8, báo cáo/đặc tả, bàn giao và SQL Task 6/7 hiện hành | Mô-đun React có thể nhúng, Express router, repository gọi SQL có tham số, token demo local, hướng dẫn API và bộ kiểm thử HTTP/SQL thật | AI đối chiếu BR-PT/SES/INB và các phụ thuộc giá/công tác/chính sách; không thêm điều kiện gói Trọn gói hoặc chứng chỉ PT từ đặc tả cũ. Sửa cấu hình chứng chỉ ở runner sau lượt kết nối lỗi; dùng Rollup WASM chính thức vì Windows chặn bản native. Kết quả thử lưu trong log; Vỹ và reviewer chưa cung cấp đánh giá/xác nhận, chưa chạy trên bản chung. |
+
 ### 6.3. Phân hệ Quản lý & Ban Giám đốc (Admin Dashboard)
 - Dashboard hiển thị tỷ lệ lấp đầy trực tiếp của 12 chi nhánh trên bản đồ số, biểu đồ so sánh doanh thu và quản lý quyết định điều chuyển nhân sự.
 
