@@ -29,6 +29,9 @@ data-gen/output/
 .vscode/
 .idea/
 
+# Bàn giao context riêng trên máy cá nhân
+/HANDOFF.md
+
 # Môi trường Python
 __pycache__/
 *.pyc
