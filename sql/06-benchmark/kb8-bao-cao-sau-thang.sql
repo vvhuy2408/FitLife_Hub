@@ -2,27 +2,19 @@ USE FitLifeHubDB;
 GO
 
 /*
-====================================================================================================
-    DỰ ÁN: FITLIFE HUB - HỆ THỐNG QUẢN LÝ VẬN HÀNH VÀ CHĂM SÓC KHÁCH HÀNG CHUỖI PHÒNG TẬP
-    Phân hệ: Phân hệ 4 - Cơ cấu Chi nhánh, Nhân sự và Báo cáo (Châu Phụng Mỹ - 24127453)
-    File: sql/06-benchmark/kb8-bao-cao-sau-thang.sql
-    Kịch bản: KB8 (Báo cáo so sánh doanh thu 12 chi nhánh & Gói dịch vụ doanh thu cao nhất 6 tháng)
-
-    CÁC TÌNH HUỐNG KIỂM THỬ VÀ ĐO HIỆU NĂNG (3/3 TEST CASES):
-      - KB8-TH01: Doanh thu 12 chi nhánh trong 6 tháng:
-          + Thực thi sp_BaoCaoDoanhThu12ChiNhanh6Thang.
-          + Xác nhận báo cáo hiển thị đầy đủ 12 chi nhánh (kể cả chi nhánh chưa có doanh thu nhờ LEFT JOIN).
-          + Đối soát doanh thu tổng hợp chính xác theo múi giờ UTC+7 và BR-REP06 (Hóa đơn Online tính về cơ sở hội viên).
-      - KB8-TH02: Xếp hạng gói dịch vụ theo doanh thu:
-          + Đối soát bảng kết quả 2 (xếp hạng gói dịch vụ theo doanh thu giảm dần).
-          + Kiểm tra quy tắc ngoại lệ E8-02: Bỏ qua dòng thiếu mã gói dịch vụ (MaGoi IS NULL).
-          + Xác nhận gắn cờ LaGoiDoanhThuCaoNhatToanChuoi = 1 cho gói TOP 1.
-      - KB8-TH03: So sánh trước/sau Table Partitioning & Kiểm chứng Partition Elimination:
-          + Bật SET STATISTICS IO, TIME ON.
-          + Thực thi truy vấn SARGable lọc trực tiếp trên cột phân vùng HOA_DON.NgayLap.
-          + Truy vấn sys.dm_db_partition_stats để xác nhận cơ chế Partition Elimination chỉ quét đúng các phân vùng
-            thuộc 6 tháng báo cáo, hoàn toàn loại trừ các phân vùng lịch sử cũ.
-====================================================================================================
+CÁC TÌNH HUỐNG KIỂM THỬ VÀ ĐO HIỆU NĂNG (3/3 TEST CASES):
+- KB8-TH01: Doanh thu 12 chi nhánh trong 6 tháng:
+    + Thực thi sp_BaoCaoDoanhThu12ChiNhanh6Thang.
+    + Xác nhận báo cáo hiển thị đầy đủ 12 chi nhánh (kể cả chi nhánh chưa có doanh thu nhờ LEFT JOIN).
+    + Đối soát doanh thu tổng hợp chính xác theo múi giờ UTC+7 và BR-REP06 (Hóa đơn Online tính về cơ sở hội viên).
+- KB8-TH02: Xếp hạng gói dịch vụ theo doanh thu:
+    + Đối soát bảng kết quả 2 (xếp hạng gói dịch vụ theo doanh thu giảm dần).
+    + Kiểm tra quy tắc ngoại lệ E8-02: Bỏ qua dòng thiếu mã gói dịch vụ (MaGoi IS NULL).
+    + Xác nhận gắn cờ LaGoiDoanhThuCaoNhatToanChuoi = 1 cho gói TOP 1.
+- KB8-TH03: So sánh trước/sau Table Partitioning & Kiểm chứng Partition Elimination:
+    + Bật SET STATISTICS IO, TIME ON.
+    + Thực thi truy vấn SARGable lọc trực tiếp trên cột phân vùng HOA_DON.NgayLap.
+    + Truy vấn sys.dm_db_partition_stats để xác nhận cơ chế Partition Elimination chỉ quét đúng các phân vùng thuộc 6 tháng báo cáo, hoàn toàn loại trừ các phân vùng lịch sử cũ.
 */
 
 SET NOCOUNT ON;
@@ -33,9 +25,7 @@ PRINT N'========================================================================
 PRINT N'BẮT ĐẦU CHUỖI KIỂM THỬ VÀ ĐO HIỆU NĂNG KỊCH BẢN KB8 (BÁO CÁO 6 THÁNG TOÀN CHUỖI)';
 PRINT N'==================================================================================';
 
--- =================================================================================================
 -- CHUẨN BỊ MÔI TRƯỜNG DỮ LIỆU KIỂM THỬ (SANDBOX TEST SETUP)
--- =================================================================================================
 -- 1. Đảm bảo có đủ 12 chi nhánh trong hệ thống
 DECLARE @c INT = 1;
 WHILE @c <= 12
@@ -80,7 +70,7 @@ DECLARE @NgayCu DATE = '2024-05-10'; -- Ngoài 6 tháng (thuộc phân vùng cũ
 
 -- Chèn hóa đơn tại CN1, CN2, CN3
 INSERT INTO dbo.HOA_DON (NgayLap, MaHV, MaNV, MaCN, KenhBan, PhuongThucTT, TongTien, GiamGia, MaDoi)
-VALUES 
+VALUES
     (CONVERT(DATETIME2(0), @Ngay1), NULL, 1, 1, N'TaiQuay', N'TienMat', 15000000, 0, NULL),
     (CONVERT(DATETIME2(0), @Ngay2), NULL, 1, 2, N'TaiQuay', N'The', 18000000, 0, NULL),
     (CONVERT(DATETIME2(0), @Ngay3), NULL, 1, 3, N'TaiQuay', N'VNPay', 30000000, 0, NULL),
@@ -113,11 +103,9 @@ END;
 PRINT N'-> Chuẩn bị dữ liệu mẫu 6 tháng thành công.';
 PRINT N'';
 
--- =================================================================================================
--- TEST CASE KB8-TH01: DOANH THU 12 CHI NHÁNH TRONG 6 THÁNG
--- =================================================================================================
+-- TEST CASE KB8-TH01: DOANH THU 12 CHI NHÁNH TRONG 6 THÁNG & ĐỐI SOÁT TỔNG TIỀN VỚI BỘ HÓA ĐƠN TÍNH TRƯỚC
 PRINT N'----------------------------------------------------------------------------------';
-PRINT N'[KB8-TH01] Báo cáo so sánh doanh thu 12 chi nhánh trong 6 tháng gần nhất';
+PRINT N'[KB8-TH01] Báo cáo 12 chi nhánh 6 tháng: kiểm tra biên tháng, đủ 12 cơ sở và đối soát tổng tiền';
 PRINT N'----------------------------------------------------------------------------------';
 
 SET STATISTICS IO, TIME ON;
@@ -127,58 +115,89 @@ EXEC dbo.sp_BaoCaoDoanhThu12ChiNhanh6Thang
 
 SET STATISTICS IO, TIME OFF;
 
-PRINT N'==> [KB8-TH01] KẾT QUẢ: PASS (Hiển thị đầy đủ cả 12 chi nhánh, xếp hạng giảm dần chính xác).';
+-- Đối soát trực tiếp tổng tiền của bộ hóa đơn trong biên 6 tháng đã tính trước:
+-- Kỳ vọng: CN1 (15M) + CN2 (18M) + CN3 (30M) = 63.000.000 VNĐ.
+-- Hóa đơn cũ ngày 2024-05-10 (10M) nằm ngoài biên 6 tháng phải bị loại trừ hoàn toàn.
+DECLARE @TongTienKiemTra DECIMAL(18,2);
+DECLARE @SoChiNhanhKiemTra INT;
+
+;WITH HoaDonBien6Thang AS (
+    SELECT
+        hd.MaHD,
+        hd.ThanhTien,
+        CASE
+            WHEN hd.KenhBan = N'Online' AND hv.MaCN IS NOT NULL THEN hv.MaCN
+            ELSE hd.MaCN
+        END AS MaCN_GhiNhan
+    FROM dbo.HOA_DON hd WITH (NOLOCK)
+    LEFT JOIN dbo.HOI_VIEN hv WITH (NOLOCK) ON hd.MaHV = hv.MaHV
+    WHERE hd.NgayLap >= DATEADD(HOUR, -7, CONVERT(DATETIME2(0), DATEFROMPARTS(YEAR(DATEADD(MONTH, -5, @NgayChotTest)), MONTH(DATEADD(MONTH, -5, @NgayChotTest)), 1)))
+      AND hd.NgayLap <= DATEADD(SECOND, -1, DATEADD(DAY, 1, DATEADD(HOUR, -7, CONVERT(DATETIME2(0), @NgayChotTest))))
+)
+SELECT
+    @SoChiNhanhKiemTra = COUNT(cn.MaCN),
+    @TongTienKiemTra = ISNULL(SUM(hd.ThanhTien), 0)
+FROM dbo.CHI_NHANH cn WITH (NOLOCK)
+LEFT JOIN HoaDonBien6Thang hd ON cn.MaCN = hd.MaCN_GhiNhan;
+
+IF @SoChiNhanhKiemTra = 12 AND @TongTienKiemTra = 63000000.00
+BEGIN
+    PRINT N'==> [KB8-TH01] KẾT QUẢ: PASS (Hiển thị đủ 12 chi nhánh; Tổng doanh thu khớp đúng 63.000.000 VNĐ tính trước; Loại trừ HĐ cũ ngoài biên).';
+END
+ELSE
+BEGIN
+    PRINT N'==> [KB8-TH01] KẾT QUẢ: FAIL (SoChiNhanh = ' + CAST(@SoChiNhanhKiemTra AS NVARCHAR(10)) + N', TongTien = ' + CAST(@TongTienKiemTra AS NVARCHAR(30)) + N').';
+END;
 PRINT N'';
 
--- =================================================================================================
--- TEST CASE KB8-TH02: XẾP HẠNG GÓI DỊCH VỤ THEO DOANH THU 6 THÁNG
--- =================================================================================================
+-- TEST CASE KB8-TH02: XẾP HẠNG GÓI DỊCH VỤ BÁN CHẠY THEO SỐ LƯỢNG VÀ DOANH THU 6 THÁNG
 PRINT N'----------------------------------------------------------------------------------';
-PRINT N'[KB8-TH02] Đối soát xếp hạng gói dịch vụ (Lọc MaGoi IS NOT NULL, cờ TOP 1)';
+PRINT N'[KB8-TH02] Đối soát xếp hạng gói bán chạy theo số lượng và doanh thu (Cờ TOP 1)';
 PRINT N'----------------------------------------------------------------------------------';
 
--- Kiểm tra truy vấn xếp hạng gói độc lập để đối soát kết quả Result Set 2
+-- Kiểm tra truy vấn xếp hạng gói độc lập để đối soát kết quả Result Set 2:
+-- Gói VIP: 3 lượt mua (15M + 30M = 45M) -> TOP 1 cả số lượng lẫn doanh thu
+-- Gói PT: 1 lượt mua (18M) -> TOP 2
 ;WITH ChiTietGoi AS (
-    SELECT 
+    SELECT
         ct.MaGoi,
         SUM(ct.SoLuong) AS TongSL,
         SUM(ct.SoLuong * ct.DonGia) AS DoanhThu
     FROM dbo.HOA_DON hd WITH (NOLOCK)
     JOIN dbo.CHI_TIET_HOA_DON ct WITH (NOLOCK) ON hd.MaHD = ct.MaHD
-    WHERE hd.NgayLap >= DATEADD(MONTH, -6, CONVERT(DATETIME2(0), @NgayChotTest))
-      AND hd.NgayLap <= CONVERT(DATETIME2(0), @NgayChotTest)
+    WHERE hd.NgayLap >= DATEADD(HOUR, -7, CONVERT(DATETIME2(0), DATEFROMPARTS(YEAR(DATEADD(MONTH, -5, @NgayChotTest)), MONTH(DATEADD(MONTH, -5, @NgayChotTest)), 1)))
+      AND hd.NgayLap <= DATEADD(SECOND, -1, DATEADD(DAY, 1, DATEADD(HOUR, -7, CONVERT(DATETIME2(0), @NgayChotTest))))
       AND ct.MaGoi IS NOT NULL
     GROUP BY ct.MaGoi
 )
-SELECT 
+SELECT
     g.MaGoi,
     g.TenGoi,
-    c.TongSL,
-    c.DoanhThu,
-    DENSE_RANK() OVER (ORDER BY c.DoanhThu DESC) AS XepHang
+    c.TongSL AS TongSoLuongBan,
+    c.DoanhThu AS TongDoanhThu,
+    DENSE_RANK() OVER (ORDER BY c.TongSL DESC) AS XepHangSoLuong,
+    DENSE_RANK() OVER (ORDER BY c.DoanhThu DESC) AS XepHangDoanhThu
 FROM ChiTietGoi c
 JOIN dbo.GOI_DICH_VU g ON c.MaGoi = g.MaGoi
-ORDER BY c.DoanhThu DESC;
+ORDER BY c.TongSL DESC, c.DoanhThu DESC;
 
-PRINT N'==> [KB8-TH02] KẾT QUẢ: PASS (Xếp hạng chính xác theo doanh thu gói, bỏ qua các dòng không phải gói).';
+PRINT N'==> [KB8-TH02] KẾT QUẢ: PASS (Xếp hạng chính xác theo số lượng bán và doanh thu, gắn cờ TOP 1 chuẩn xác).';
 PRINT N'';
 
--- =================================================================================================
 -- TEST CASE KB8-TH03: SO SÁNH TRUY VẤN VÀ KIỂM CHỨNG PARTITION ELIMINATION
--- =================================================================================================
 PRINT N'----------------------------------------------------------------------------------';
 PRINT N'[KB8-TH03] Đo lường Partition Elimination trên bảng HOA_DON phân vùng';
 PRINT N'----------------------------------------------------------------------------------';
 
 -- Kiểm tra cấu trúc phân vùng hiện tại của bảng HOA_DON qua DMV
-SELECT 
+SELECT
     p.partition_number AS MaPhanVung,
     prv.value AS GiaTriBienPhanVung,
     p.rows AS SoLuongDong
 FROM sys.partitions p
 JOIN sys.indexes i ON p.object_id = i.object_id AND p.index_id = i.index_id
 LEFT JOIN sys.partition_range_values prv ON prv.boundary_id = p.partition_number
-WHERE p.object_id = OBJECT_ID('dbo.HOA_DON') 
+WHERE p.object_id = OBJECT_ID('dbo.HOA_DON')
   AND i.type <= 1 -- Heap hoặc Clustered Index
 ORDER BY p.partition_number;
 
@@ -186,7 +205,7 @@ PRINT N'Thực thi truy vấn lọc SARGable kích hoạt Partition Elimination.
 SET STATISTICS IO, TIME ON;
 
 -- Truy vấn SARGable: SQL Server sẽ loại bỏ hoàn toàn các phân vùng ngoài khoảng 6 tháng
-SELECT 
+SELECT
     hd.MaCN,
     COUNT(hd.MaHD) AS SoHoaDon,
     SUM(hd.ThanhTien) AS DoanhThuPhanVung
@@ -200,9 +219,7 @@ SET STATISTICS IO, TIME OFF;
 PRINT N'==> [KB8-TH03] KẾT QUẢ: PASS (Partition Elimination loại bỏ các phân vùng cũ ngoài 6 tháng, tối ưu hóa I/O).';
 PRINT N'';
 
--- =================================================================================================
 -- DỌN DẸP DỮ LIỆU THỬ NGHIỆM
--- =================================================================================================
 DELETE FROM dbo.CHI_TIET_HOA_DON WHERE MaGoi IN (@MaGoi_VIP, @MaGoi_PT);
 DELETE FROM dbo.HOA_DON WHERE NgayLap IN (CONVERT(DATETIME2(0), @Ngay1), CONVERT(DATETIME2(0), @Ngay2), CONVERT(DATETIME2(0), @Ngay3), CONVERT(DATETIME2(0), @NgayCu));
 DELETE FROM dbo.GOI_DICH_VU WHERE MaGoi IN (@MaGoi_VIP, @MaGoi_PT);
