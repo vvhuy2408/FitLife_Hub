@@ -1,6 +1,7 @@
 -- Chỉ chạy trên CSDL thử mới nạp từ nap-task5-chung.ps1, tên bắt đầu FitLife_Task7_.
 -- Cài sp_TaoDangKyGoi và sp_KiemTraCheckIn trước khi chạy.
 -- Mô phỏng đầu vào thanh toán tại quầy, dùng đồng hồ thật của SQL Server.
+-- Chạy toàn bộ KB1/KB7 bằng test-task7-demo.ps1 (nạp seed mới, ghép thủ tục PT).
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 
@@ -59,3 +60,36 @@ SELECT @MaHD AS MaHD, dk.MaDK, dk.MaHV, dk.MaGoi, @Gia AS GiaThanhToan,
     dk.NgayBatDau, dk.NgayHetHan, @LogTruoc AS LogTruoc,
     (SELECT COUNT_BIG(*) FROM dbo.LICH_SU_CHECKIN) AS LogSau
 FROM dbo.DANG_KY_GOI dk WHERE dk.MaHD = @MaHD;
+
+-- KB1-PT: chỉ gói PT cấp quyền; chụp đúng đăng ký trước/sau quét.
+DECLARE @QRPT VARCHAR(255) = 'T5-HUY-PT_A', @HVPT INT, @DKPT INT, @CNPT INT;
+DECLARE @BuoiTruoc INT, @LogPTTruoc BIGINT, @LogPTMax BIGINT;
+SELECT @HVPT = MaHV FROM dbo.THE_HOI_VIEN
+WHERE MaQR = @QRPT AND TrangThai = N'DangHoatDong';
+IF (SELECT COUNT(*) FROM dbo.DANG_KY_GOI WHERE MaHV = @HVPT) <> 1
+    THROW 52975, N'Ca PT cần đúng một đăng ký, không có gói khác cấp quyền.', 1;
+SELECT @DKPT = dk.MaDK, @CNPT = dk.MaCN, @BuoiTruoc = dk.SoBuoiConLai
+FROM dbo.DANG_KY_GOI dk JOIN dbo.GOI_DICH_VU g ON g.MaGoi = dk.MaGoi
+WHERE dk.MaHV = @HVPT AND g.LoaiGoi = N'GoiPT' AND dk.TrangThai = N'DangHoatDong'
+    AND dk.NgayBatDau <= @NgayVN AND dk.SoBuoiConLai > 0 AND dk.NgayHetHan IS NULL;
+IF @DKPT IS NULL OR @CNPT <> @MaCN
+    THROW 52976, N'Cần gói PT còn buổi, đã bắt đầu và đúng chi nhánh cổng.', 1;
+SELECT @LogPTTruoc = COUNT_BIG(*), @LogPTMax = COALESCE(MAX(MaCheckIn), 0)
+FROM dbo.LICH_SU_CHECKIN;
+-- Không INSERT EXEC: SQL Server tạo transaction bao, thủ tục sẽ từ chối.
+-- Runner đọc result set trực tiếp và đối chiếu mã log với dòng mới này.
+EXEC dbo.sp_KiemTraCheckIn @MaQR = @QRPT, @MaThietBi = @MaCong;
+IF NOT EXISTS (SELECT 1 FROM dbo.LICH_SU_CHECKIN ci
+        WHERE ci.MaCheckIn > @LogPTMax AND ci.MaHV = @HVPT AND ci.MaCN = @CNPT AND ci.MaThietBi = @MaCong)
+    OR (SELECT COUNT_BIG(*) FROM dbo.LICH_SU_CHECKIN) <> @LogPTTruoc + 1
+    THROW 52977, N'Check-in bằng PT phải trả OK và tạo đúng một log khớp phản hồi.', 1;
+IF NOT EXISTS (SELECT 1 FROM dbo.DANG_KY_GOI
+    WHERE MaDK = @DKPT AND SoBuoiConLai = @BuoiTruoc)
+    THROW 52978, N'Check-in không được trừ buổi PT.', 1;
+SELECT N'KB1_PT_KHONG_TRU_BUOI' AS CaThu, @HVPT AS MaHV, @DKPT AS MaDK,
+    @BuoiTruoc AS SoBuoiTruoc, dk.SoBuoiConLai AS SoBuoiSau,
+    @LogPTTruoc AS LogTruoc, (SELECT COUNT_BIG(*) FROM dbo.LICH_SU_CHECKIN) AS LogSau,
+    ci.MaCheckIn, ci.MaCN, ci.MaThietBi, ci.GioVao AS GioVaoUTC
+FROM dbo.DANG_KY_GOI dk
+JOIN dbo.LICH_SU_CHECKIN ci ON ci.MaHV = dk.MaHV AND ci.MaCheckIn > @LogPTMax
+WHERE dk.MaDK = @DKPT;
