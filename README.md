@@ -46,4 +46,6 @@ Bộ dữ liệu nhỏ phần PT của Task 5 dùng hai script INSERT theo mã �
 
 Task 6 phần Vỹ có thủ tục đặt và hủy lịch PT cùng bộ kiểm thử dữ liệu nhỏ: [hướng dẫn cài và gọi thủ tục PT](sql/04-procedure-function/huong-dan-task6-pt.md).
 
+Task 7 phần Huy bổ sung CN01, CN04–CN07, phối hợp gia hạn CN03 và quyền hội viên/lễ tân/quản lý/cổng: [thứ tự cài, cách gọi, seed và kiểm thử](sql/04-procedure-function/huong-dan-task7-hoi-vien.md).
+
 Task 7 phần Vỹ bổ sung hoàn thành buổi/hoa hồng, InBody, đánh giá, lịch dạy, hiệu suất, học viên, mục tiêu, quyền và trigger: [danh sách phần đã làm, thứ tự cài và kết quả kiểm thử](sql/04-procedure-function/huong-dan-task7-pt.md). Đã thử trên CSDL cô lập; chưa tích hợp seed chung hoặc đo hiệu năng Task 9.
