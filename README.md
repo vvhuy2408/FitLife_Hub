@@ -42,6 +42,8 @@ scripts/ Script hỗ trợ (xuất PDF)
 
 Script trong data-gen/ dùng seed cố định để mọi thành viên sinh cùng một bộ dữ liệu. File dữ liệu sinh ra nằm trong data-gen/output/ và không được commit.
 
+Task 9 phần Huy có [bộ sinh và đối soát hội viên, đăng ký/thẻ và log check-in lớn](data-gen/task9-hoi-vien.md), kèm runner CSDL cô lập, bảng mã gửi Quyên/Vỹ và manifest mẫu KB1/KB7. Hóa đơn trong runner là fixture riêng; ghép bộ chung cần hóa đơn của Quyên và lịch sử PT của Vỹ.
+
 Bộ dữ liệu nhỏ phần PT của Task 5 dùng hai script INSERT theo mã được nhóm bàn giao: [hướng dẫn PT, ca và lịch tập](data-gen/task5-pt.md). Nạp danh mục PT/ca sau dữ liệu Mỹ, rồi nạp lịch sau đăng ký PT của Huy; chưa có mã thật thì các script dừng ở bước kiểm tra đầu vào.
 
 Task 6 phần Vỹ có thủ tục đặt và hủy lịch PT cùng bộ kiểm thử dữ liệu nhỏ: [hướng dẫn cài và gọi thủ tục PT](sql/04-procedure-function/huong-dan-task6-pt.md).
