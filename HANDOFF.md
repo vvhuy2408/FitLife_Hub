@@ -1,5 +1,14 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 19/11/2026 — Task 08 phần Vỹ: luồng và API bàn giao Mỹ
+
+- Nguồn hiện hành: người dùng chốt trực tiếp Task 08 chỉ chuẩn bị luồng để Mỹ code web, không tạo UI. Đã bỏ phần React, Vite, cấu hình/build frontend và cập nhật hướng dẫn theo phạm vi mới; giữ API, kiểm thử và hợp đồng dữ liệu PT/InBody. Phân công Word và các kết quả lượt trước không thay thế chỉ dẫn mới này.
+- [Bàn giao Task 08 Vỹ](web/task8-pt/README.md) mô tả luồng đặt/hủy PT, xem lịch dạy, hoàn thành buổi và thêm/sửa InBody để Mỹ triển khai giao diện. API dùng lại SP Task 6/7, giữ tên cột/mã lỗi, SQL có tham số và lấy danh tính từ middleware máy chủ. SP giữ quyền sở hữu đối tượng, số buổi, hoa hồng và BMI; không tự retry lệnh ghi khi kết quả chưa rõ.
+- Giữ bộ chạy API local, token thử do máy chủ cấu hình, `.env.example`, SQL login/Windows Authentication và [role service](web/task8-pt/server/quyen-service-pt.sql) chỉ SELECT chín bảng/EXECUTE sáu SP. Mỹ cần ghép xác thực chung và mã seed Quyên bàn giao. Không tạo login/user thật hoặc sửa schema/SP của các thành viên.
+- Bằng chứng HTTP + SQL trước khi thu gọn: [log ngày 19/11](web/task8-pt/test/ket-qua-tich-hop.txt) đạt 16/16 ca con (Node đếm cả ca tổng thành 17), SQL Server 2022 `16.0.1220.3`, compatibility `160`, ODBC 17. Ca trống/lịch hẹn đúng chủ; hai HTTP tranh ca cho một 201/một 409; hoàn thành 12→11 buổi, một chi tiết và hoa hồng 8.333đ; lặp bị từ chối; thêm/sửa InBody giữ 11 buổi, một hoa hồng/một lần đo. Role service đã kiểm metadata bằng user WITHOUT LOGIN. CSDL GUID của mỗi lượt đã được xóa, không nạp/sửa CSDL chung. Đây không phải benchmark Task 9.
+- Sau bỏ frontend, `npm test` đạt 23/23 ca API/xác thực; `npm ls` chỉ còn Express, mssql và msnodesqlv8. Con số 29 và build React thuộc phiên bản UI trước đã bỏ, không dùng làm kết quả hiện hành. Không chạy lại SQL vì logic API và SQL không đổi; [runner SQL](scripts/test-task8-pt.ps1) cùng log được giữ để chạy lại khi cần.
+- Chỉ cập nhật liên kết README, đúng tiểu mục Task 08 và nhật ký AI bốn cột trong [Tham_Khao.md](docs/bao-cao/Tham_Khao.md); không điền báo cáo chính hoặc cập nhật Drive/Jira. Phần hiện hành chưa có bằng chứng tích hợp giao diện Mỹ, seed chung, SQL service login thật hoặc xác nhận của reviewer. Bước tiếp theo là Mỹ dùng hợp đồng API/luồng đã bàn giao để code web và phối hợp chạy trên bản chung.
+
 ## Cập nhật ngày 15/11/2026 — Bổ sung giá trị giảm đã chốt cho voucher trong ca thử PT
 
 - Nguồn: người dùng yêu cầu sửa INSERT DOI_VOUCHER tại scripts/test-task7-tich-hop-pt.sql, thêm GiaTriGiam ở cuối danh sách cột và 100000 ở cuối VALUES, rồi chạy lại bộ Task 7. Đã sửa đúng dòng này; giữ nguyên 8 file đang thay đổi từ lượt CN10, không merge/đổi nhánh hoặc sửa SQL của Quyên.
