@@ -1,0 +1,22 @@
+{
+  "name": "fitlife-hub-task8-pt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "server": "node --env-file-if-exists=.env server/start.mjs",
+    "test": "node --test test/backend-pt.test.mjs test/auth.test.mjs",
+    "test:sql": "node --test test/sql-integration.test.mjs",
+    "account": "node server/create-demo-account.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mssql": "^12.0.0"
+  },
+  "optionalDependencies": {
+    "msnodesqlv8": "^5.1.0"
+  }
+}
