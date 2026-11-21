@@ -24,7 +24,8 @@ Mở trình duyệt tại `http://localhost:5173`.
 |:---|:---|:---|:---|
 | **Quyên** | Bán Gói Dịch Vụ | `src/features/ban-goi/api.js` | KB3: Bán gói mới, Gia hạn, Vé Spa lẻ, Voucher, Hóa đơn |
 | **Huy** | Check-in & Hội viên | `src/features/check-in/api.js` | KB1: Cổng kiểm soát QR |
-| **Huy & Vỹ** | Hội viên | `src/features/hoi-vien/api.js` | KB7: Hồ sơ, Lịch sử CI; KB2: Đặt/Hủy lịch PT, InBody |
+| **Huy** | Hội viên | `src/features/hoi-vien/api.js` | KB7: Gói sở hữu, lịch sử check-in, buổi tập, đánh giá và xem InBody |
+| **Vỹ** | Đặt/Hủy lịch PT | `src/features/hoi-vien/api-pt.js` | KB2: Lịch hẹn, ca trống, đặt/hủy PT |
 | **Vỹ** | PT | `src/features/pt/api.js` | KB6: Lịch dạy, Hoàn thành buổi tập, InBody |
 | **Mỹ** | Báo cáo | `src/features/bao-cao/api.js` | KB4,5,8: Lấp đầy, Doanh thu, 12 CN 6 tháng, Hoa hồng |
 
@@ -39,7 +40,15 @@ export const USE_MOCK = false          // ← tắt mock
 export const BASE_URL = '/api'         // ← URL backend Express
 ```
 
-Toàn bộ hàm sẽ tự động gọi đúng endpoint `fetch` / `axios` đã có sẵn trong file.
+Các file đã có sẵn lời gọi `fetch` mẫu. Khi nối backend, từng thành viên cần đối chiếu endpoint, dữ liệu gửi/nhận và xác thực với API của mình; việc tách component chưa xác nhận tích hợp backend.
+
+### Chia phần trang Hội viên cho Huy và Vỹ
+
+- **Huy** sửa [HoiVienPage.jsx](src/features/hoi-vien/HoiVienPage.jsx) và [api.js](src/features/hoi-vien/api.js): gói đang sở hữu, lịch sử check-in, buổi tập, đánh giá và xem InBody.
+- **Vỹ** sửa [DatLichPTTab.jsx](src/features/hoi-vien/DatLichPTTab.jsx) và [api-pt.js](src/features/hoi-vien/api-pt.js): toàn bộ tab đặt/hủy PT, gồm state, tải lịch hẹn, ca trống và xử lý đặt/hủy.
+- Trang cha truyền `maHV` (mã hội viên) và `dsGoi` (mảng đăng ký gói) cho tab PT. Nếu cần đổi hai props này, Huy và Vỹ thống nhất trước.
+- Tab PT được giữ mount và ẩn bằng `hidden` khi chọn tab khác để giữ ngày, gói, ca đang chọn và trạng thái lịch hẹn.
+- `api.js` và `api-pt.js` có `USE_MOCK`/`BASE_URL` riêng. Mỗi người cấu hình file của mình khi ghép; frontend hiện vẫn dùng mock.
 
 ---
 
@@ -53,7 +62,7 @@ web/frontend/
 │   ├── features/
 │   │   ├── ban-goi/               ← Quyên (KB3)
 │   │   ├── check-in/              ← Huy (KB1)
-│   │   ├── hoi-vien/              ← Huy & Vỹ (KB7, KB2)
+│   │   ├── hoi-vien/              ← Huy (HoiVienPage.jsx, api.js); Vỹ (DatLichPTTab.jsx, api-pt.js)
 │   │   ├── pt/                    ← Vỹ (KB6)
 │   │   └── bao-cao/               ← Mỹ (KB4, KB5, KB8)
 │   └── mock/index.js              ← Dữ liệu mock chung (khớp 100% cấu trúc API)
