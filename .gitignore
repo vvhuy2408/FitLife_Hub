@@ -41,3 +41,14 @@ venv/
 
 # Ảnh chụp màn hình tạm
 docs/bao-cao/images/tmp/
+
+# Frontend & Node.js (web/frontend/)
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
