@@ -1,0 +1,32 @@
+Task8 PT integration; UTC 2026-11-19T03:21:14.9215502Z
+Nguồn: Final.sql và thủ tục/trigger PT thật trong working tree. Dữ liệu tổng hợp, không phải seed chung hoặc benchmark.
+PASS: user WITHOUT LOGIN trong role service có EXECUTE/SELECT cần thiết, không INSERT InBody/UPDATE đăng ký/đọc ánh xạ SID.
+SQL Server 16.0.1220.3; compatibility 160; CSDL GUID riêng; ODBC ODBC Driver 17 for SQL Server.
+▶ Task8 Vỹ: HTTP nối thủ tục PT thật trong SQL Server 2022
+  ✔ Bảo vệ API: thiếu token 401, hội viên không vào lịch dạy PT (25.9053ms)
+  ✔ Hội viên chỉ nhận đăng ký PT của mình (45.9622ms)
+  ✔ Tra ca trống lấy đúng chi nhánh của đăng ký và từ chối đăng ký người khác (114.1395ms)
+  ✔ Đặt lịch HTTP thành công, giữ chỗ và chưa trừ buổi (97.2614ms)
+  ✔ Màn lịch hẹn trả đúng hội viên, ngày/giờ và không lộ lịch cho tài khoản khác (27.7243ms)
+  ✔ Không cho truyền danh tính người gọi trong JSON hoặc dùng gói người khác (18.3557ms)
+  ✔ Hội viên khác không được hủy lịch (24.255ms)
+  ✔ Chủ lịch hủy đúng hạn, lịch lưu DaHuy và số buổi giữ 12 (25.6977ms)
+  ✔ Hai HTTP đồng thời tranh cùng PT/ngày/ca: đúng một 201, một 409 (27.8874ms)
+  ✔ Lịch dạy lấy PT từ token; PT B không thấy lịch của PT A (21.8077ms)
+  ✔ Chỉ PT phụ trách được hoàn thành; từ chối sai PT và vai trò hội viên (74.0027ms)
+  ✔ Hoàn thành HTTP trừ đúng một buổi, tạo một chi tiết và hoa hồng 8.333đ theo giá bán (61.4533ms)
+  ✔ Gửi hoàn thành lần hai trả 409 và toàn bộ dữ liệu giữ nguyên (13.2323ms)
+  ✔ InBody từ chối sai PT, sai hội viên và số đo không hợp lệ (45.2401ms)
+  ✔ Thêm InBody HTTP tính BMI 22,49; không trừ buổi hoặc ghi thêm hoa hồng (27.3149ms)
+  ✔ Sửa đúng lần đo InBody tính lại BMI 23,53; không tạo bản đo/hoa hồng mới (43.9074ms)
+✔ Task8 Vỹ: HTTP nối thủ tục PT thật trong SQL Server 2022 (856.4741ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 949.942
+PASS: kiểm thử HTTP + SQL thật kết thúc thành công.
+PASS: đã xóa đúng CSDL GUID do lượt thử tạo; không nạp/sửa CSDL chung.

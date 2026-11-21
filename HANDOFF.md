@@ -1,5 +1,15 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 21/11/2026 — Khởi tạo Frontend React + Vite + Tailwind CSS (web/frontend/)
+
+- Nguồn: Huy yêu cầu dựng khung UI hoàn chỉnh để 4 thành viên tự nối API vào mà không đụng code nhau.
+- Đã tạo toàn bộ 27 file tại `web/frontend/`: cấu hình Vite/Tailwind, 5 module feature, 5 file `api.js` chờ sẵn, mock data chung, layout dùng chung, toast chuẩn hóa và README hướng dẫn.
+- Mặc định `USE_MOCK = true` trong mỗi `api.js` — UI chạy demo ngay không cần backend. Đổi `USE_MOCK = false` để nối SP thực.
+- Vị trí `api.js` theo thành viên: Quyên → `ban-goi/api.js`, Huy → `check-in/api.js`, Huy & Vỹ → `hoi-vien/api.js`, Vỹ → `pt/api.js`, Mỹ → `bao-cao/api.js`.
+- Màn hình KB5 dùng Recharts `BarChart` biểu đồ 24 khung giờ lấp đầy; cột màu xanh/vàng/đỏ theo ngưỡng công suất. Modal cảnh báo `54007` (RB-REL-03) khi điều chuyển PT bị xung đột lịch.
+- Giới hạn: chưa có `npm install` thực tế trong repo (Node.js không trong sandbox); thành viên cần chạy `npm install` lần đầu. Không commit, không push; working tree giữ nguyên.
+- Bước tiếp theo: thành viên `cd web/frontend && npm install && npm run dev`, kiểm tra giao diện, rồi đổi `USE_MOCK = false` và điền `BASE_URL` backend.
+
 ## Cập nhật ngày 19/11/2026 — Task 08 phần Vỹ: luồng và API bàn giao Mỹ
 
 - Nguồn hiện hành: người dùng chốt trực tiếp Task 08 chỉ chuẩn bị luồng để Mỹ code web, không tạo UI. Đã bỏ phần React, Vite, cấu hình/build frontend và cập nhật hướng dẫn theo phạm vi mới; giữ API, kiểm thử và hợp đồng dữ liệu PT/InBody. Phân công Word và các kết quả lượt trước không thay thế chỉ dẫn mới này.
