@@ -1,3 +1,7 @@
+-- Thủ tục ghi vào bảng có filtered index/cột tính toán cần QUOTED_IDENTIFIER ON lúc tạo (lỗi 1934).
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
 -- Task 7 / Quyên. Truy vấn đọc cho màn bán gói của web demo Task 8
 -- (lễ tân tại quầy, hội viên gia hạn Online).
 -- Cài sau Final.sql. Chỉ đọc, không ghi dữ liệu. Ghi hóa đơn dùng dbo.sp_LapHoaDonGoi.
@@ -13,7 +17,7 @@ BEGIN
     SET NOCOUNT ON;
     SET @TuKhoa = LTRIM(RTRIM(@TuKhoa));
     IF @TuKhoa IS NULL OR LEN(@TuKhoa) < 2
-        THROW 57401, N'Nhập ít nhất 2 ký tự để tìm hội viên.', 1;
+        THROW 59401, N'Nhập ít nhất 2 ký tự để tìm hội viên.', 1;
 
     SELECT TOP (20)
            hv.MaHV, hv.HoTen, hv.SDT, hv.CCCD,
@@ -114,7 +118,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     IF NOT EXISTS (SELECT 1 FROM dbo.HOA_DON WHERE MaHD = @MaHD)
-        THROW 57402, N'Hóa đơn không tồn tại.', 1;
+        THROW 59402, N'Hóa đơn không tồn tại.', 1;
 
     SELECT h.MaHD, DATEADD(HOUR, 7, h.NgayLap) AS NgayLapVN,
            h.MaHV, hv.HoTen AS HoiVien, h.MaCN, cn.TenCN,

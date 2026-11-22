@@ -1,3 +1,7 @@
+-- Thủ tục ghi vào bảng có filtered index/cột tính toán cần QUOTED_IDENTIFIER ON lúc tạo (lỗi 1934).
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
 -- KB3 / Quyên. Thử sp_XetHangLoyalty (CN21) trên CSDL Task 5.
 -- Cài trước: Final.sql, dữ liệu Task 5, sp-xet-hang-loyalty.sql.
 -- Mốc chạy: 00:00 giờ Việt Nam ngày 20/11/2026, cửa sổ xét 12/2025–11/2026.
@@ -9,16 +13,16 @@ SET XACT_ABORT OFF;   -- để TRY/CATCH của script ghi nhận lỗi rồi ch�
 GO
 
 IF @@TRANCOUNT <> 0
-    THROW 57390, N'Kết thúc transaction đang mở trước khi chạy script thử.', 1;
+    THROW 59390, N'Kết thúc transaction đang mở trước khi chạy script thử.', 1;
 IF OBJECT_ID(N'dbo.sp_XetHangLoyalty') IS NULL
-    THROW 57391, N'Chưa cài sp_XetHangLoyalty.', 1;
+    THROW 59391, N'Chưa cài sp_XetHangLoyalty.', 1;
 
 DECLARE @Moc DATETIME2(0) = '2026-11-19T17:00:00';   -- 00:00 VN 20/11/2026
 DECLARE @Silver INT = (SELECT MaHang FROM dbo.HANG_HOI_VIEN WHERE TenHang = N'Silver');
 DECLARE @Gold   INT = (SELECT MaHang FROM dbo.HANG_HOI_VIEN WHERE TenHang = N'Gold');
 DECLARE @Plat   INT = (SELECT MaHang FROM dbo.HANG_HOI_VIEN WHERE TenHang = N'Platinum');
 IF @Silver IS NULL OR @Gold IS NULL OR @Plat IS NULL
-    THROW 57392, N'Thiếu hạng Silver/Gold/Platinum trong dữ liệu Task 5.', 1;
+    THROW 59392, N'Thiếu hạng Silver/Gold/Platinum trong dữ liệu Task 5.', 1;
 
 -- Kết quả lưu trong biến bảng để không bị rollback cùng dữ liệu thử.
 DECLARE @KQ TABLE (STT INT IDENTITY(1,1), TH NVARCHAR(10), MoTa NVARCHAR(200),
@@ -31,7 +35,7 @@ SELECT TOP (6) ROW_NUMBER() OVER (ORDER BY MaTK), MaTK, MaHV
 FROM dbo.TAI_KHOAN_LOYALTY
 ORDER BY MaTK;
 IF (SELECT COUNT(*) FROM @F) < 6
-    THROW 57393, N'Cần ít nhất 6 tài khoản Loyalty trong dữ liệu Task 5.', 1;
+    THROW 59393, N'Cần ít nhất 6 tài khoản Loyalty trong dữ liệu Task 5.', 1;
 
 UPDATE f
 SET TH = v.TH, MoTa = v.MoTa, HangDau = v.HangDau, KyVong = v.KyVong
@@ -144,7 +148,7 @@ SELECT @DV1 = CONCAT(N'LS=', (SELECT COUNT(*) FROM dbo.LICH_SU_THAY_DOI_HANG),
 
 INSERT @KQ (TH, MoTa, KyVong, ThucTe)
 VALUES (N'TH09', N'Bảng ngưỡng bị hở: từ chối, dữ liệu không đổi',
-        N'Lỗi 57301; dữ liệu không đổi',
+        N'Lỗi 59301; dữ liệu không đổi',
         CONCAT(@Loi, IIF(@DV0 = @DV1, N'; dữ liệu không đổi', N'; DỮ LIỆU BỊ ĐỔI')));
 
 -- ============================================================

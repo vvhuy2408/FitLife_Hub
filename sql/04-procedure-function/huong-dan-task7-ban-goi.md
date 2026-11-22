@@ -102,16 +102,16 @@ Thủ tục báo lỗi bằng `THROW` với mã và câu tiếng Việt. Web hi�
 
 | Mã | Khi nào | Cách xử lý trên form |
 | --- | --- | --- |
-| 57003, 57004 | Tài khoản đăng nhập không phải lễ tân hoặc không công tác ở chi nhánh | Báo lỗi phân quyền |
-| 57013–57016 | Voucher sai chủ, chưa tới lúc dùng, hết hạn, đã dùng | Bỏ chọn voucher, tải lại danh sách voucher |
-| 57201, 57207 | Phương thức sai; Online chọn tiền mặt | Chặn sẵn trên form |
-| 57204, 57205 | Chưa chọn gói hoặc số lượng ≤ 0 | Chặn sẵn trên form |
-| 57214, 57215 | Trộn vé Spa với gói tập; vé Spa số lượng khác 1 | Chặn sẵn trên form |
+| 59003, 59004 | Tài khoản đăng nhập không phải lễ tân hoặc không công tác ở chi nhánh | Báo lỗi phân quyền |
+| 59013–59016 | Voucher sai chủ, chưa tới lúc dùng, hết hạn, đã dùng | Bỏ chọn voucher, tải lại danh sách voucher |
+| 59201, 59207 | Phương thức sai; Online chọn tiền mặt | Chặn sẵn trên form |
+| 59204, 59205 | Chưa chọn gói hoặc số lượng ≤ 0 | Chặn sẵn trên form |
+| 59214, 59215 | Trộn vé Spa với gói tập; vé Spa số lượng khác 1 | Chặn sẵn trên form |
 | 52606 | Online mà không chọn đăng ký gia hạn | Bắt chọn đăng ký |
 | 52607 | Online nhưng hội viên không có thẻ hoạt động | Báo liên hệ quầy |
 | 52608, 52609 | Gia hạn nhiều gói, khác loại, đăng ký chưa bắt đầu hoặc đã hủy | Lọc danh sách gói theo loại của đăng ký |
 | 52610 | Mua mới Trọn gói khi còn Trọn gói hiệu lực | Gợi ý chuyển sang gia hạn |
-| 57401, 57402 | Từ khóa tìm quá ngắn; hóa đơn không tồn tại | Báo lỗi |
+| 59401, 59402 | Từ khóa tìm quá ngắn; hóa đơn không tồn tại | Báo lỗi |
 
 Danh sách đầy đủ ở mục "Mã lỗi" của [huong-dan-task6-hoa-don.md](huong-dan-task6-hoa-don.md).
 
