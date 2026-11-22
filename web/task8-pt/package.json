@@ -18,5 +18,8 @@
   },
   "optionalDependencies": {
     "msnodesqlv8": "^5.1.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
   }
 }

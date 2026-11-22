@@ -1,6 +1,6 @@
-# Task 08 — Vỹ: luồng và API bàn giao Mỹ
+# Task 08 — Vỹ: API, màn PT và bằng chứng local
 
-Theo yêu cầu người dùng ngày 19/11/2026, Vỹ chuẩn bị luồng nghiệp vụ, API và kết quả kiểm thử để Mỹ code web chung. Thư mục này chỉ còn backend Node.js gọi SQL Server 2022; giao diện React, cấu hình Vite và bản build đã được bỏ.
+Ngày 19/11/2026, phần Vỹ được thu gọn thành luồng/API để Mỹ dựng web chung. Theo yêu cầu chạy lại và chụp ảnh ngày 23/11/2026, đã nối tab đặt lịch và màn PT trong [frontend chung](../frontend/README.md) với backend ở thư mục này. Phạm vi là đặt/hủy, lịch dạy, hoàn thành và thêm/sửa InBody của Vỹ.
 
 Nguồn nghiệp vụ: [báo cáo đang làm](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md), [đặc tả](../../docs/dac-ta/Dac_Ta_Nghiep_Vu_FitLife_Hub.md) và [SQL Task 6/7 PT](../../sql/04-procedure-function/huong-dan-task7-pt.md). Vỹ bàn giao đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody. API lịch sử/đánh giá thuộc Huy; Mỹ làm giao diện và ghép web chung.
 
@@ -102,6 +102,21 @@ npm test
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt.ps1
 ```
 
-`npm test` còn 23 ca backend/xác thực: phạm vi hội viên/PT, giả mạo ID, kiểu/ngày/độ dài/độ chính xác, mã lỗi và bind InBody. [Runner SQL](../../scripts/test-task8-pt.ps1) dựng CSDL GUID từ Final.sql, cài SP/trigger thật, nạp fixture, gọi HTTP rồi tự xóa đúng CSDL đó. [Log lượt SQL đã chạy](test/ket-qua-tich-hop.txt) giữ 16 ca con đạt (17 khi tính ca tổng) trước khi bỏ UI: tranh ca một 201/một 409; hoàn thành 12→11 buổi, một chi tiết/một hoa hồng 8.333đ; thêm/sửa InBody không trừ thêm buổi hoặc tạo thêm hoa hồng.
+`npm test` có 23 ca backend/xác thực: phạm vi hội viên/PT, giả mạo ID, kiểu/ngày/độ dài/độ chính xác, mã lỗi và bind InBody. [Runner SQL](../../scripts/test-task8-pt.ps1) dựng CSDL GUID từ Final.sql, cài SP/trigger thật, nạp fixture, gọi HTTP rồi tự xóa đúng CSDL đó. [Log chạy lại ngày 23/11/2026](test/ket-qua-tich-hop.txt) có 16 ca con đạt (17 khi tính ca tổng): tranh ca một 201/một 409; hoàn thành 12→11 buổi, một chi tiết/một hoa hồng 8.333đ; thêm/sửa InBody không trừ thêm buổi hoặc tạo thêm hoa hồng. Phần cuối log ghi riêng kết quả bốn bước UI.
 
-Đây là phần luồng/API bàn giao cho Mỹ, chưa phải kết quả tích hợp khung web/đăng nhập/seed chung. Bộ HTTP đã dùng Windows user đủ quyền; role service chỉ mới kiểm tra metadata bằng user WITHOUT LOGIN, chưa thử HTTP qua SQL service login thật. Không dùng thời gian kiểm thử làm benchmark Task 9.
+Đây là phần Vỹ chạy local, chưa phải kết quả tích hợp đăng nhập/seed chung. Bộ HTTP dùng Windows user đủ quyền; role service kiểm tra metadata bằng user WITHOUT LOGIN, chưa thử HTTP qua SQL service login thật. Không dùng thời gian kiểm thử làm benchmark Task 9.
+
+## Chạy lại và chụp ảnh sau đối soát SQL
+
+Cài dependencies ở cả `web/task8-pt` và `web/frontend` bằng `npm ci`. Cần Microsoft Edge local (hoặc đặt `PT_BROWSER_PATH` trỏ tới trình duyệt Chromium tương thích). `playwright-core` chỉ điều khiển trình duyệt đã cài, không tải thêm bộ trình duyệt.
+
+```powershell
+# Từ gốc repository
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt.ps1 -CaptureUi
+```
+
+Runner dựng CSDL GUID riêng từ schema/SP/trigger hiện tại, chạy 16 ca HTTP, rồi mở React và thao tác đặt lịch → PT hoàn thành → thêm/sửa InBody. Token chỉ giữ trong bộ nhớ và sessionStorage của profile thử. Mỗi ảnh được chụp **sau** truy vấn SQL xác nhận trạng thái, số buổi, số chi tiết, hoa hồng và số đo; không sửa dữ liệu để tạo ảnh. Ngày thử UI kế tiếp ngày fixture HTTP để tránh trùng ca; bộ đếm trước UI đọc trực tiếp từ SQL.
+
+Khi đạt cả bốn bước, lưu `01-dat-lich.png`, `02-hoan-thanh.png`, `03-inbody.png`, `04-sua-inbody.png`, `ket-qua-thu.md` và `doi-soat-sql.json` trong `docs/bao-cao/images/task8-vy/YYYY-MM-DD/`. JSON giữ câu truy vấn, tham số, dữ liệu trả về, mốc kiểm tra/chụp và SHA-256 của ảnh/mã nguồn. Log tổng tại [ket-qua-tich-hop.txt](test/ket-qua-tich-hop.txt). Sau chạy, tự đóng API/Vite/trình duyệt và xóa CSDL, profile, cache và ảnh trung gian do lượt đó tạo.
+
+Ảnh cắt đúng vùng PT/đặt lịch để loại các vùng còn mock trong khung chung. Kết quả này dùng fixture tổng hợp trên SQL Server local; chưa xác nhận seed chung hoặc demo toàn hệ thống. Xem [kết quả và chú thích ảnh ngày 23/11/2026](../../docs/bao-cao/images/task8-vy/2026-11-23/ket-qua-thu.md).

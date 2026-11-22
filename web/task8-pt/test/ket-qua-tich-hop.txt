@@ -1,25 +1,25 @@
-Task8 PT integration; UTC 2026-11-19T03:21:14.9215502Z
+Task8 PT integration; UTC 2026-11-22T18:22:00.3698415Z
 Nguồn: Final.sql và thủ tục/trigger PT thật trong working tree. Dữ liệu tổng hợp, không phải seed chung hoặc benchmark.
 PASS: user WITHOUT LOGIN trong role service có EXECUTE/SELECT cần thiết, không INSERT InBody/UPDATE đăng ký/đọc ánh xạ SID.
 SQL Server 16.0.1220.3; compatibility 160; CSDL GUID riêng; ODBC ODBC Driver 17 for SQL Server.
 ▶ Task8 Vỹ: HTTP nối thủ tục PT thật trong SQL Server 2022
-  ✔ Bảo vệ API: thiếu token 401, hội viên không vào lịch dạy PT (25.9053ms)
-  ✔ Hội viên chỉ nhận đăng ký PT của mình (45.9622ms)
-  ✔ Tra ca trống lấy đúng chi nhánh của đăng ký và từ chối đăng ký người khác (114.1395ms)
-  ✔ Đặt lịch HTTP thành công, giữ chỗ và chưa trừ buổi (97.2614ms)
-  ✔ Màn lịch hẹn trả đúng hội viên, ngày/giờ và không lộ lịch cho tài khoản khác (27.7243ms)
-  ✔ Không cho truyền danh tính người gọi trong JSON hoặc dùng gói người khác (18.3557ms)
-  ✔ Hội viên khác không được hủy lịch (24.255ms)
-  ✔ Chủ lịch hủy đúng hạn, lịch lưu DaHuy và số buổi giữ 12 (25.6977ms)
-  ✔ Hai HTTP đồng thời tranh cùng PT/ngày/ca: đúng một 201, một 409 (27.8874ms)
-  ✔ Lịch dạy lấy PT từ token; PT B không thấy lịch của PT A (21.8077ms)
-  ✔ Chỉ PT phụ trách được hoàn thành; từ chối sai PT và vai trò hội viên (74.0027ms)
-  ✔ Hoàn thành HTTP trừ đúng một buổi, tạo một chi tiết và hoa hồng 8.333đ theo giá bán (61.4533ms)
-  ✔ Gửi hoàn thành lần hai trả 409 và toàn bộ dữ liệu giữ nguyên (13.2323ms)
-  ✔ InBody từ chối sai PT, sai hội viên và số đo không hợp lệ (45.2401ms)
-  ✔ Thêm InBody HTTP tính BMI 22,49; không trừ buổi hoặc ghi thêm hoa hồng (27.3149ms)
-  ✔ Sửa đúng lần đo InBody tính lại BMI 23,53; không tạo bản đo/hoa hồng mới (43.9074ms)
-✔ Task8 Vỹ: HTTP nối thủ tục PT thật trong SQL Server 2022 (856.4741ms)
+  ✔ Bảo vệ API: thiếu token 401, hội viên không vào lịch dạy PT (28.7694ms)
+  ✔ Hội viên chỉ nhận đăng ký PT của mình (53.482ms)
+  ✔ Tra ca trống lấy đúng chi nhánh của đăng ký và từ chối đăng ký người khác (138.5085ms)
+  ✔ Đặt lịch HTTP thành công, giữ chỗ và chưa trừ buổi (214.015ms)
+  ✔ Màn lịch hẹn trả đúng hội viên, ngày/giờ và không lộ lịch cho tài khoản khác (47.0522ms)
+  ✔ Không cho truyền danh tính người gọi trong JSON hoặc dùng gói người khác (30.3213ms)
+  ✔ Hội viên khác không được hủy lịch (43.8923ms)
+  ✔ Chủ lịch hủy đúng hạn, lịch lưu DaHuy và số buổi giữ 12 (49.1463ms)
+  ✔ Hai HTTP đồng thời tranh cùng PT/ngày/ca: đúng một 201, một 409 (42.9899ms)
+  ✔ Lịch dạy lấy PT từ token; PT B không thấy lịch của PT A (23.5356ms)
+  ✔ Chỉ PT phụ trách được hoàn thành; từ chối sai PT và vai trò hội viên (85.7198ms)
+  ✔ Hoàn thành HTTP trừ đúng một buổi, tạo một chi tiết và hoa hồng 8.333đ theo giá bán (89.3516ms)
+  ✔ Gửi hoàn thành lần hai trả 409 và toàn bộ dữ liệu giữ nguyên (15.0286ms)
+  ✔ InBody từ chối sai PT, sai hội viên và số đo không hợp lệ (47.7553ms)
+  ✔ Thêm InBody HTTP tính BMI 22,49; không trừ buổi hoặc ghi thêm hoa hồng (26.6912ms)
+  ✔ Sửa đúng lần đo InBody tính lại BMI 23,53; không tạo bản đo/hoa hồng mới (43.7166ms)
+✔ Task8 Vỹ: HTTP nối thủ tục PT thật trong SQL Server 2022 (1369.8597ms)
 ℹ tests 17
 ℹ suites 0
 ℹ pass 17
@@ -27,6 +27,12 @@ SQL Server 16.0.1220.3; compatibility 160; CSDL GUID riêng; ODBC ODBC Driver 17
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 949.942
+ℹ duration_ms 1582.7372
+PASS UI/SQL: đặt lịch 3, DaDat, số buổi giữ 11; đã chụp ảnh sau đối soát SQL.
+PASS UI/SQL: buổi 2, 11->10, một chi tiết/một hoa hồng 8334đ.
+PASS UI/SQL: InBody 2, BMI 22.49; số buổi/chi tiết/hoa hồng không đổi.
+PASS UI/SQL: sửa cùng InBody 2, BMI 23.53; đã lưu 4 ảnh, JSON đối soát SQL và ket-qua-thu.md.
+Bằng chứng: docs/bao-cao/images/task8-vy/2026-11-23
+PASS: đã đóng API/Vite/trình duyệt và xóa profile/cache/ảnh trung gian của lượt thử.
 PASS: kiểm thử HTTP + SQL thật kết thúc thành công.
 PASS: đã xóa đúng CSDL GUID do lượt thử tạo; không nạp/sửa CSDL chung.

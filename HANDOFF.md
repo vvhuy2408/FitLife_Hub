@@ -1,5 +1,13 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 23/11/2026 — Task 8 Vỹ: chạy UI local và lưu ảnh đã đối soát SQL
+
+- Nguồn: người dùng xác nhận là Vỹ, yêu cầu chạy lại đặt lịch → PT hoàn thành → nhập InBody trên local, lưu ảnh/kết quả sau xác minh SQL và dọn file không cần. Đầu phiên nhánh `task-08/vy`, working tree sạch. Word được đọc làm bối cảnh, không dùng để mở rộng thành toàn bộ Task 7/8/9.
+- Frontend thực tế còn mock; đã nối `hoi-vien/DatLichPTTab.jsx`, `hoi-vien/api-pt.js`, `pt/PtPage.jsx`, `pt/api.js` qua helper `pt/client.js`. Chế độ thật dùng `VITE_PT_USE_MOCK=false`, token local trong sessionStorage và danh tính/đăng ký từ API. Sửa payload, URL, cột InBody và tải lại trạng thái/số buổi từ SQL. Proxy riêng `/api/pt` tới 3008; các phần khác giữ cấu hình cũ.
+- [Runner](scripts/test-task8-pt.ps1) thêm `-CaptureUi`; [mã chụp](web/task8-pt/test/ui-sql-evidence.mjs) mở API/Vite/Edge nền trên CSDL GUID, kiểm SQL trước từng ảnh. [Kết quả, ảnh và chú thích](docs/bao-cao/images/task8-vy/2026-11-23/ket-qua-thu.md), [JSON truy vấn/kết quả/hash](docs/bao-cao/images/task8-vy/2026-11-23/doi-soat-sql.json), [log lượt hiện hành](web/task8-pt/test/ket-qua-tich-hop.txt) được giữ. Đã đạt 16/16 ca HTTP (17 tính ca tổng) và bốn bước UI gồm sửa InBody; BMI 22,49 → 23,53, InBody không trừ buổi/ghi hoa hồng thêm. Số buổi UI bắt đầu theo baseline SQL sau bộ HTTP, không mặc định 12.
+- Kiểm tra API/xác thực đạt 23/23; frontend build đạt với cảnh báo bundle >500 kB. Runner đóng API/Vite/browser, xóa đúng CSDL GUID và profile/cache/ảnh trung gian. Giữ dependencies cần chạy lại; dọn bản build tạm. Không sửa schema/SP, báo cáo chính, Drive/Jira; không commit/push/đổi nhánh.
+- Giới hạn: fixture tổng hợp, Windows SQL user đủ quyền, token demo; chưa thử seed/đăng nhập chung hoặc SQL service login thật. Ảnh chỉ chụp vùng Vỹ, loại khung tài khoản và phần Huy còn mock. Ngày tập fixture ở tương lai; SQL chưa quy định mốc giờ sớm nhất hoàn thành nên phép thử chỉ chứng minh giao dịch/trạng thái hiện hành. Cần Mỹ ghép xác thực và seed chung khi tích hợp, không coi đây là xác nhận hoàn tất web toàn nhóm.
+
 ## Cập nhật ngày 22/11/2026 — Task 7 phần Quyên (SCRUM-82): chức năng bổ sung, quyền và job
 
 - Nguồn: Quyên yêu cầu làm SCRUM-82 (CN02, CN03, CN11–CN13, CN15, CN17, CN21, job Loyalty 00:00, quyền dùng chung) trước phần web Task 8. Nhánh `task-07/quyen`; không commit, không đổi nhánh, không sửa file của thành viên khác.
