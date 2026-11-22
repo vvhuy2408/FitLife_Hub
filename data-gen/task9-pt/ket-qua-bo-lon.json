@@ -1,0 +1,589 @@
+{
+    "PhienBan":  "task9-pt-v1",
+    "CheDo":  "BoLon",
+    "BatDauUTC":  "2026-11-22T18:54:24.9651200Z",
+    "TrangThai":  "Dat",
+    "TenCsdl":  "FitLife_Task9_PT_Test_1a99acaa402f445e8c40b6cdf36e0d55",
+    "ServerInstance":  ".\\MSSQL2022",
+    "ThamSo":  {
+                   "TuNgay":  "2025-11-23",
+                   "DenNgay":  "2026-11-22",
+                   "NgayChot":  "2026-11-23",
+                   "SoHoiVien":  4320,
+                   "SoBuoiMoiNgay":  1540,
+                   "SoLichHuyMoiNgay":  150,
+                   "SoLichCho":  384
+               },
+    "MoiTruong":  {
+                      "PhienBanSQL":  "16.0.1220.3",
+                      "Edition":  "Express Edition (64-bit)",
+                      "Compatibility":  160
+                  },
+    "SoDangKyNguon":  47520,
+    "SHA256":  {
+                   "sql/01-schema/Final.sql":  "8EC6F0A222713C729C603AA327A2428244707CBF5E4C43283778D2A0DF26D338",
+                   "data-gen/task9-pt/sinh-pt.sql":  "E97843882C6C9F13FF9955C43C849887A084CF33A9DA9E89BF8482FBDF01E53C",
+                   "data-gen/task9-pt/fixture-nen.sql":  "ACF68B60AFA8341780F4C054A707AD73E3AB8855A153ED3225CE4EC09D183F04",
+                   "data-gen/task9-pt/doi-soat.sql":  "DC53380228D74FE8ACF3A4E5B7FB735A5776BA41684ACE18E8117B06A669BC63",
+                   "scripts/tao-task9-pt.ps1":  "B0C2404A210AB5F928E25DF35AE94BA092ACEAA86860586421426954CCDAD090"
+               },
+    "SoDong":  [
+                   {
+                       "TenBang":  "CHI_SO_THE_HINH",
+                       "SoDong":  226180
+                   },
+                   {
+                       "TenBang":  "CHI_TIET_BUOI_TAP",
+                       "SoDong":  562100
+                   },
+                   {
+                       "TenBang":  "HOA_HONG_BUOI_TAP",
+                       "SoDong":  562100
+                   },
+                   {
+                       "TenBang":  "LICH_HEN_PT",
+                       "SoDong":  617234
+                   }
+               ],
+    "MaMau":  [
+                  {
+                      "Loai":  "KB2_CaTrong",
+                      "MaHV":  884,
+                      "MaHLV":  116,
+                      "MaDK":  9724,
+                      "MaLichHen":  null,
+                      "MaBuoiTap":  null,
+                      "MaInBody":  null,
+                      "NgayTap":  "2026-11-25T00:00:00",
+                      "MaCa":  3,
+                      "MaCN":  4
+                  },
+                  {
+                      "Loai":  "KB6_DaDat",
+                      "MaHV":  501,
+                      "MaHLV":  117,
+                      "MaDK":  5511,
+                      "MaLichHen":  616851,
+                      "MaBuoiTap":  null,
+                      "MaInBody":  null,
+                      "NgayTap":  "2026-11-24T00:00:00",
+                      "MaCa":  2,
+                      "MaCN":  4
+                  },
+                  {
+                      "Loai":  "KB6_DaDat",
+                      "MaHV":  502,
+                      "MaHLV":  118,
+                      "MaDK":  5522,
+                      "MaLichHen":  616852,
+                      "MaBuoiTap":  null,
+                      "MaInBody":  null,
+                      "NgayTap":  "2026-11-24T00:00:00",
+                      "MaCa":  2,
+                      "MaCN":  4
+                  },
+                  {
+                      "Loai":  "KB6_DaDat",
+                      "MaHV":  503,
+                      "MaHLV":  119,
+                      "MaDK":  5533,
+                      "MaLichHen":  616853,
+                      "MaBuoiTap":  null,
+                      "MaInBody":  null,
+                      "NgayTap":  "2026-11-24T00:00:00",
+                      "MaCa":  2,
+                      "MaCN":  4
+                  },
+                  {
+                      "Loai":  "KB6_DaHuy",
+                      "MaHV":  1,
+                      "MaHLV":  1,
+                      "MaDK":  1,
+                      "MaLichHen":  562101,
+                      "MaBuoiTap":  null,
+                      "MaInBody":  null,
+                      "NgayTap":  "2025-11-23T00:00:00",
+                      "MaCa":  1,
+                      "MaCN":  1
+                  },
+                  {
+                      "Loai":  "KB6_DaHuy",
+                      "MaHV":  2,
+                      "MaHLV":  2,
+                      "MaDK":  12,
+                      "MaLichHen":  562102,
+                      "MaBuoiTap":  null,
+                      "MaInBody":  null,
+                      "NgayTap":  "2025-11-23T00:00:00",
+                      "MaCa":  1,
+                      "MaCN":  1
+                  },
+                  {
+                      "Loai":  "KB6_DaHuy",
+                      "MaHV":  3,
+                      "MaHLV":  3,
+                      "MaDK":  23,
+                      "MaLichHen":  562103,
+                      "MaBuoiTap":  null,
+                      "MaInBody":  null,
+                      "NgayTap":  "2025-11-23T00:00:00",
+                      "MaCa":  1,
+                      "MaCN":  1
+                  },
+                  {
+                      "Loai":  "KB6_HoanThanh",
+                      "MaHV":  1,
+                      "MaHLV":  1,
+                      "MaDK":  1,
+                      "MaLichHen":  1,
+                      "MaBuoiTap":  1,
+                      "MaInBody":  1,
+                      "NgayTap":  "2025-11-23T00:00:00",
+                      "MaCa":  1,
+                      "MaCN":  1
+                  },
+                  {
+                      "Loai":  "KB6_HoanThanh",
+                      "MaHV":  2,
+                      "MaHLV":  2,
+                      "MaDK":  12,
+                      "MaLichHen":  2,
+                      "MaBuoiTap":  2,
+                      "MaInBody":  54,
+                      "NgayTap":  "2025-11-23T00:00:00",
+                      "MaCa":  1,
+                      "MaCN":  1
+                  },
+                  {
+                      "Loai":  "KB6_HoanThanh",
+                      "MaHV":  3,
+                      "MaHLV":  3,
+                      "MaDK":  23,
+                      "MaLichHen":  3,
+                      "MaBuoiTap":  3,
+                      "MaInBody":  107,
+                      "NgayTap":  "2025-11-23T00:00:00",
+                      "MaCa":  1,
+                      "MaCN":  1
+                  }
+              ],
+    "TheoThang":  [
+                      {
+                          "Nam":  2025,
+                          "Thang":  11,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  1200
+                      },
+                      {
+                          "Nam":  2025,
+                          "Thang":  11,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  12320
+                      },
+                      {
+                          "Nam":  2025,
+                          "Thang":  12,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4650
+                      },
+                      {
+                          "Nam":  2025,
+                          "Thang":  12,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  47740
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  1,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4650
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  1,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  47740
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  2,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4200
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  2,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  43120
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  3,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4650
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  3,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  47740
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  4,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4500
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  4,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  46200
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  5,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4650
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  5,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  47740
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  6,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4500
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  6,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  46200
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  7,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4650
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  7,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  47740
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  8,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4650
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  8,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  47740
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  9,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4500
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  9,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  46200
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  10,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  4650
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  10,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  47740
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  11,
+                          "TrangThai":  "DaDat",
+                          "SoDong":  384
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  11,
+                          "TrangThai":  "DaHuy",
+                          "SoDong":  3300
+                      },
+                      {
+                          "Nam":  2026,
+                          "Thang":  11,
+                          "TrangThai":  "HoanThanh",
+                          "SoDong":  33880
+                      }
+                  ],
+    "TheoChiNhanh":  [
+                         {
+                             "MaCN":  1,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  1,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4914
+                         },
+                         {
+                             "MaCN":  1,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  49984
+                         },
+                         {
+                             "MaCN":  2,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  2,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4882
+                         },
+                         {
+                             "MaCN":  2,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  49984
+                         },
+                         {
+                             "MaCN":  3,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  3,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4878
+                         },
+                         {
+                             "MaCN":  3,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  49984
+                         },
+                         {
+                             "MaCN":  4,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  4,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4432
+                         },
+                         {
+                             "MaCN":  4,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  45812
+                         },
+                         {
+                             "MaCN":  5,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  5,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4356
+                         },
+                         {
+                             "MaCN":  5,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  45792
+                         },
+                         {
+                             "MaCN":  6,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  6,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4340
+                         },
+                         {
+                             "MaCN":  6,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  45792
+                         },
+                         {
+                             "MaCN":  7,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  7,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4446
+                         },
+                         {
+                             "MaCN":  7,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  45792
+                         },
+                         {
+                             "MaCN":  8,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  8,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4512
+                         },
+                         {
+                             "MaCN":  8,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  45792
+                         },
+                         {
+                             "MaCN":  9,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  9,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4484
+                         },
+                         {
+                             "MaCN":  9,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  45792
+                         },
+                         {
+                             "MaCN":  10,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  10,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4488
+                         },
+                         {
+                             "MaCN":  10,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  45792
+                         },
+                         {
+                             "MaCN":  11,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  11,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4552
+                         },
+                         {
+                             "MaCN":  11,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  45792
+                         },
+                         {
+                             "MaCN":  12,
+                             "TrangThai":  "DaDat",
+                             "SoDong":  32
+                         },
+                         {
+                             "MaCN":  12,
+                             "TrangThai":  "DaHuy",
+                             "SoDong":  4466
+                         },
+                         {
+                             "MaCN":  12,
+                             "TrangThai":  "HoanThanh",
+                             "SoDong":  45792
+                         }
+                     ],
+    "KiemTra":  [
+                    {
+                        "PhepKiem":  "01_SoLichTheoCongThuc",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "02_SoBuoiHoanThanh",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "03_MoiHoanThanhMotChiTiet",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "04_SoDuVaGiuCho",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "05_InBodyDungChuVaBMI",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "06_ToiDaMotDoMoiKy7Ngay",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "07_DuKyInBodyCoBuoiTap",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "08_HuyTruocCaItNhat2Gio",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "09_HoaHongDungNguonVaLamTron",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "10_LichDungDangKy",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "11_KhongTrungCaPT",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "12_KhongTrungCaHoiVien",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "13_SoDongTungNgayTrangThai",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "14_NgayVaSoLichCho",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "15_DuSoLichCho",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "16_CongTacTaiNgayTap",
+                        "SoLoi":  0
+                    },
+                    {
+                        "PhepKiem":  "17_ChinhSachTaiNgayTap",
+                        "SoLoi":  0
+                    }
+                ],
+    "GoiLai":  "TuChoi_KhongDoiSoDongVaSoDu",
+    "CsdlDaXoa":  false,
+    "KetThucUTC":  "2026-11-22T18:57:32.7349916Z"
+}
