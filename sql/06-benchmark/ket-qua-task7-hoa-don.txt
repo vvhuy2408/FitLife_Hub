@@ -1,0 +1,85 @@
+# Kết quả chạy scripts/test-task7-hoa-don.ps1 (Task 7 Quyên, SCRUM-82)
+# Ngày 22/11/2026, máy Quyên, lệnh: powershell -ExecutionPolicy Bypass -File scripts\test-task7-hoa-don.ps1 -ServerInstance .
+# CSDL GUID cô lập, đã xóa sau chạy. Không phải seed chung hoặc benchmark.
+
+SQL Server 17.0.1000.7, compatibility 160, CSDL thử FitLife_Task7_HD_Test_9c1972d5b4464f099c427a669599abe3
+Collation máy chủ: Vietnamese_CI_AS; collation CSDL thử: Vietnamese_CI_AS
+PASS: CN11: NV bán hàng CN A thấy 4 sản phẩm; sản phẩm chưa có dòng tồn hiện 0
+PASS: CN11: lọc theo danh mục phụ kiện còn 2 sản phẩm (BR-CN11-05)
+PASS: CN11: tìm theo từ khóa 'whey' trả đúng sản phẩm Whey (mong đợi MaSP 1; thực tế [1:Whey T7HD])
+PASS: CN11: tìm không dấu 'nuoc' khớp 'Nước khoáng' và 'Bình nước' (thực tế [4:Bình nước T7HD, 2:Nước khoáng T7HD])
+PASS: CN11: tồn kho mỗi chi nhánh độc lập (CN B whey = 7)
+PASS: CN11: NV CN A không tra được tồn CN B (BR-CN11-04); mong đợi/thực tế lỗi 59602/59602, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN11: NV đã hết kỳ công tác bị từ chối; mong đợi/thực tế lỗi 59602/59602, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN11: lễ tân không dùng chức năng tra tồn kho; mong đợi/thực tế lỗi 59602/59602, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN11: danh mục không tồn tại; mong đợi/thực tế lỗi 59603/59603, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: phiếu nhập trả tồn trước/sau đúng (whey 10->15, bình nước 0->3)
+PASS: CN17: nhập cộng tồn, tạo dòng tồn mới cho sản phẩm chưa có, ghi phiếu và 2 dòng phiếu
+PASS: CN17: phiếu CN A không đổi tồn CN B (BR-INV02)
+PASS: CN17: điều chỉnh tăng/giảm trong một phiếu, tồn về đúng 0, lưu lý do
+PASS: CN17: loại phiếu sai (RB-DOM-11); mong đợi/thực tế lỗi 59611/59611, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: điều chỉnh thiếu lý do (RB-ATT-09); mong đợi/thực tế lỗi 59612/59612, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: phiếu không có dòng (BR-INV05); mong đợi/thực tế lỗi 59613/59613, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: dòng thiếu số lượng; mong đợi/thực tế lỗi 59614/59614, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: phiếu nhập có số lượng âm (RB-DOM-10); mong đợi/thực tế lỗi 59615/59615, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: điều chỉnh số lượng 0 (RB-DOM-10); mong đợi/thực tế lỗi 59616/59616, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: một sản phẩm lặp hai dòng (RB-TUP-08), không gom thành 0; mong đợi/thực tế lỗi 59617/59617, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: sản phẩm không tồn tại; mong đợi/thực tế lỗi 59619/59619, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: lễ tân không lập phiếu kho (BR-INV04); mong đợi/thực tế lỗi 59620/59620, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: NV CN B lập phiếu cho CN A (RB-REL-13); mong đợi/thực tế lỗi 59621/59621, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: NV đã hết kỳ công tác; mong đợi/thực tế lỗi 59621/59621, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: điều chỉnh làm tồn âm thì rollback cả phiếu, kể cả dòng hợp lệ (RB-DOM-09); mong đợi/thực tế lỗi 59622/59622, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN17: giảm sản phẩm chưa có dòng tồn tại chi nhánh; mong đợi/thực tế lỗi 59622/59622, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN11/CN17: bán lẻ khách vãng lai trừ đúng tồn vừa nhập (3 -> 1)
+PASS: CN15: quản lý CN A xem đủ sản phẩm, đánh dấu sắp hết (<=1), tổng theo danh mục kể cả danh mục trống
+PASS: CN15: giám đốc xem được chi nhánh khác (giả định cần nhóm xác nhận)
+PASS: CN15: quản lý CN A không xem CN B (BR-CN15-01); mong đợi/thực tế lỗi 59804/59804, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN15: nhân viên bán hàng không xem báo cáo; mong đợi/thực tế lỗi 59803/59803, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN15: ngưỡng âm; mong đợi/thực tế lỗi 59801/59801, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN15: chi nhánh không tồn tại; mong đợi/thực tế lỗi 59802/59802, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN13: danh sách chỉ gồm ưu đãi KhaDung, hội viên 50 điểm chưa đủ đổi
+PASS: CN13: đổi 300 điểm, còn 700; hạn dùng = ngày đổi (giờ VN) + 30 (BR-LOY08)
+PASS: CN13: ghi đúng một dòng TruDiem gắn lượt đổi, chốt giá trị giảm 50.000 (RB-ATT-15, BR-LOY07)
+PASS: CN13: sửa ưu đãi sau khi đổi không đổi voucher đã chốt (BR-LOY08)
+PASS: CN13: voucher vừa đổi xuất hiện trong danh sách dùng được khi thanh toán
+PASS: CN13: không đủ điểm (BR-CN13-01); mong đợi/thực tế lỗi 59505/59505, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN13: ưu đãi ngừng đổi; mong đợi/thực tế lỗi 59504/59504, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN13: ưu đãi không tồn tại; mong đợi/thực tế lỗi 59503/59503, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN13: hội viên chưa có tài khoản Loyalty; mong đợi/thực tế lỗi 59502/59502, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN13: hội viên không tồn tại; mong đợi/thực tế lỗi 59501/59501, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN13: lỗi giữa chừng thì rollback cả lượt đổi, không mất điểm; mong đợi/thực tế lỗi 59999/59999, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN12: tổng quan đúng hạng, điểm, chi tiêu 12 tháng (bỏ tháng thứ 13), còn thiếu 2 triệu lên Gold
+PASS: CN12: 2 tháng chi tiêu trong cửa sổ, lịch sử điểm hiện -300 kèm tên ưu đãi, chưa đổi hạng
+PASS: CN12: hội viên không tồn tại; mong đợi/thực tế lỗi 59701/59701, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN12: hội viên chưa có tài khoản Loyalty; mong đợi/thực tế lỗi 59702/59702, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN12: số dòng lịch sử ngoài 1–500; mong đợi/thực tế lỗi 59703/59703, dữ liệu giữ nguyên, giao dịch đóng
+PASS: CN21: chi tiêu 12 tháng 5,5 triệu lên Gold, ghi một dòng lịch sử
+PASS: CN21: chạy lại cùng đêm không ghi thêm gì
+PASS: CN12: sau job hiện hạng Gold, còn thiếu 9,5 triệu lên Platinum, lịch sử 1 lần lên hạng
+SKIP: máy có SQL Server Agent; không tạo job thật trong lượt kiểm thử. Cài job-xet-hang-loyalty.sql thủ công.
+PASS: Quyền/CN02: lễ tân bán gói qua hd_api (lỗi: )
+PASS: Quyền/CN02: hóa đơn ghi đúng chi nhánh và lễ tân đang đăng nhập, tạo 1 đăng ký
+PASS: Quyền/CN03: hội viên gia hạn online qua hd_api (lỗi: )
+PASS: Quyền/CN03: hóa đơn online không có nhân viên, thuộc chi nhánh hội viên; đăng ký mới nối sau đăng ký cũ
+PASS: CN02/CN03: mỗi hóa đơn 600.000đ cộng 600 điểm (700 -> 1.900)
+PASS: Quyền/CN13: hội viên đổi voucher cho chính mình (1.900 -> 1.600)
+PASS: Quyền/CN12: hội viên xem tài khoản của chính mình
+PASS: Quyền: hội viên không đọc trực tiếp bảng HOA_DON (lỗi 229)
+PASS: Quyền: hội viên không gọi thẳng thủ tục dbo để đổi điểm thay người khác (lỗi 229)
+PASS: Quyền: hội viên không có quyền tra tồn kho (lỗi 229)
+PASS: Quyền: user chưa ánh xạ danh tính bị từ chối (lỗi 59921)
+PASS: Quyền: hội viên xem hóa đơn của mình
+PASS: Quyền: hội viên khác không xem được hóa đơn (lỗi 59925)
+PASS: Quyền: nhân viên chi nhánh A xem hóa đơn chi nhánh A
+PASS: Quyền/CN11: NV bán hàng tra tồn chi nhánh mình qua hd_api
+PASS: Quyền/CN17: phiếu kho lấy chi nhánh và người lập từ danh tính (lỗi: )
+PASS: Quyền/CN11: lễ tân không được cấp quyền tra tồn kho (lỗi 229)
+PASS: Quyền/CN13: lễ tân không đổi điểm thay hội viên (lỗi 229)
+PASS: Quyền/CN15: quản lý xem báo cáo chi nhánh mình
+PASS: Quyền/CN15: quản lý không xem chi nhánh khác (lỗi 59804)
+PASS: Quyền: login dịch vụ API gọi được thủ tục nghiệp vụ (lỗi: )
+PASS: Quyền: login dịch vụ API không đọc trực tiếp bảng (lỗi 229)
+PASS: Quyền: login dịch vụ API không chạy xét hạng (lỗi 229)
+PASS: Cài lại hai file Task 7 không đổi dữ liệu
+Đã xóa đúng CSDL thử của lượt này: FitLife_Task7_HD_Test_9c1972d5b4464f099c427a669599abe3
+SUCCESS: 76 kiểm tra Task 7 Quyên trên CSDL cô lập; không phải dữ liệu chung hoặc benchmark.
