@@ -1,5 +1,16 @@
 # Bàn giao context đồ án FitLife Hub
 
+## Cập nhật ngày 22/11/2026 — Task 7 phần Quyên (SCRUM-82): chức năng bổ sung, quyền và job
+
+- Nguồn: Quyên yêu cầu làm SCRUM-82 (CN02, CN03, CN11–CN13, CN15, CN17, CN21, job Loyalty 00:00, quyền dùng chung) trước phần web Task 8. Nhánh `task-07/quyen`; không commit, không đổi nhánh, không sửa file của thành viên khác.
+- Thêm [task7-kho-loyalty.sql](sql/04-procedure-function/task7-kho-loyalty.sql): `sp_TraCuuTonKho` (CN11), `sp_LapPhieuKho` + kiểu `DS_DONG_PHIEU_KHO` (CN17), `sp_BaoCaoTonKho` (CN15), `sp_TraCuuLoyaltyHoiVien` (CN12), `sp_DanhSachUuDaiDoiDuoc`, `sp_DoiDiemLayVoucher` (CN13), hàm `fn_CongTacNhanSu`. CN02/CN03/bán lẻ/xét hạng dùng lại thủ tục đã có.
+- Thêm [task7-quyen-hoa-don.sql](sql/04-procedure-function/task7-quyen-hoa-don.sql): schema `hd_api` (16 thủ tục bọc lấy danh tính từ database user qua `DANH_TINH_SQL`), 6 role `flh_*`, role `flh_api` cho login dịch vụ web, DENY đọc/ghi bảng dbo. Thêm [job-xet-hang-loyalty.sql](sql/07-job/job-xet-hang-loyalty.sql) (thư mục mới `sql/07-job`); bản Express chỉ in hướng dẫn.
+- Thêm [hướng dẫn bàn giao](sql/04-procedure-function/huong-dan-task7-hoa-don.md) và [bộ kiểm thử](scripts/test-task7-hoa-don.ps1) 76 kiểm tra trên CSDL GUID cô lập.
+- Thêm so khớp tên sản phẩm không phân biệt hoa/thường và dấu ở `sp_TraCuuTonKho`. 
+- Thêm SET QUOTED_IDENTIFIER ON ở đầu 7 file SQL.
+- Quyên chốt 22/11: giám đốc xem CN15 mọi chi nhánh; CN12 giữ chi tiêu 12 tháng tính đến lúc xem, web thêm ghi chú hạng cập nhật 00:00.
+- Quyên chốt 22/11: chuyển mã lỗi của mình từ 57xxx sang 59xxx (Mỹ dùng 57000–57006 trước); job dùng 5997x để tránh 59950–59959 trong bộ thử của Vỹ. Đã đổi trong các thủ tục thanh toán Task 6, xét hạng, tra cứu bán gói, Task 7 mới, KB3 benchmark và hướng dẫn. Còn mở: 58001 của Mỹ trùng `sp_HoanThanhBuoiPT` của Vỹ; gộp bảng ánh xạ/role với phần PT của Vỹ ở đợt 27–29/11.
+
 ## Cập nhật ngày 21/11/2026 — Khởi tạo Frontend React + Vite + Tailwind CSS (web/frontend/)
 
 - Nguồn: Huy yêu cầu dựng khung UI hoàn chỉnh để 4 thành viên tự nối API vào mà không đụng code nhau.
