@@ -1,0 +1,26 @@
+
+> fitlife-task8-hoi-vien@1.0.0 test
+> node --test test/backend.test.mjs test/frontend-client.test.mjs
+
+✔ Unauthenticated and client-declared identities cannot access data (43.3932ms)
+✔ History belongs to authenticated member; staff has no member-history access (18.5141ms)
+✔ History validates real dates, range, unknown fields and INT IDs (6.1679ms)
+✔ Gate authorization limits staff branch and binds device token to one gate (21.8048ms)
+✔ QR input preserves case/whitespace and rejects overflow, Unicode and spoofed scope (6.7471ms)
+✔ Rating uses authenticated member and validates stars/text/body (7.4134ms)
+✔ SQL business errors preserve known codes without exposing SQL (4.7404ms)
+✔ Transport/server errors are distinct from business gate denial; invalid JSON is bounded (3.887ms)
+✔ Normalization keeps dates and BIGINT log IDs; repository binds inputs, never interpolates QR (0.4879ms)
+✔ Huy router leaves PT, sales and reports for their owners when mounted together (5.9926ms)
+✔ Frontend sends token and adapts data envelope to existing pages (19.6569ms)
+✔ Frontend preserves business error code/message and rejects invalid response (1.5588ms)
+✔ Lost write response never retries and explains uncertain outcome (0.4006ms)
+✔ Read cancellation is distinguishable and timeout does not retry a write (19.5536ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 360.5458

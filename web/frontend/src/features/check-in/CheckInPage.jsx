@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { QrCode, CheckCircle, XCircle, Camera, Zap, Clock } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
-import { checkIn, getCheckInLog } from './api'
+import { checkIn, getCheckInLog, getThietBi, USE_MOCK } from './api'
+import HuyConnection from '../HuyConnection'
+import { useHuySession } from '../huy-session'
 
 const MA_KET_QUA_MSG = {
   DAU_VAO_KHONG_HOP_LE: 'Thiếu hoặc sai dữ liệu quét.',
@@ -10,55 +12,78 @@ const MA_KET_QUA_MSG = {
   GOI_KHONG_DU_DIEU_KIEN: 'Hội viên chưa có gói đủ điều kiện để vào cổng. Vé Spa lẻ không cấp quyền check-in.',
 }
 
-const THIET_BI = [
-  { MaThietBi: 1, TenThietBi: 'Thiết bị #1 — Cổng chính CN01' },
-  { MaThietBi: 2, TenThietBi: 'Thiết bị #2 — Cổng phụ CN01' },
-  { MaThietBi: 3, TenThietBi: 'Thiết bị #3 — Lối ra CN01' },
-]
-
 const TEST_QR = [
-  { label: 'QR Hợp lệ',    value: 'T5-HUY-TRON-HOAT_DONG', color: 'bg-emerald-100 text-emerald-700' },
+  { label: 'QR Hợp lệ',    value: 'T5-HUY-TRON_HOP_LE', color: 'bg-emerald-100 text-emerald-700' },
   { label: 'Gói hết hạn',  value: 'T5-HUY-TRON_HET_HAN',   color: 'bg-amber-100 text-amber-700' },
   { label: 'Thẻ bị khóa',  value: 'T5-HUY-THE_KHOA',       color: 'bg-red-100 text-red-700' },
 ]
 
 export default function CheckInPage() {
-  const { addToast, setApiLatency } = useApp()
-  const [maThietBi, setMaThietBi] = useState(1)
+  const { addToast, setApiLatency, currentAccount } = useApp()
+  const session = useHuySession()
+  const connected = USE_MOCK || session?.account.id === currentAccount.id
+  const canOperate = connected && (USE_MOCK || ['LeTan', 'QuanLy', 'ThietBi'].includes(currentAccount.role))
+  const dataKey = `${currentAccount.id}-${session?.generation ?? 0}`
+  const [dataOwner, setDataOwner] = useState(null)
+  const [logOwner, setLogOwner] = useState(null)
+  const [devices, setDevices] = useState([])
+  const [reload, setReload] = useState(0)
+  const busy = useRef(false)
+  const context = useRef(null)
+  context.current = { session, account: currentAccount.id }
+  const [maThietBi, setMaThietBi] = useState(null)
   const [maQR, setMaQR] = useState('')
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [logs, setLogs] = useState([])
 
   useEffect(() => {
-    getCheckInLog(maThietBi).then(r => setLogs(r.data || []))
-  }, [maThietBi])
+    const controller = new AbortController()
+    setDevices([]); setMaThietBi(null); setLogs([]); setResult(null)
+    if (canOperate) getThietBi({ signal: controller.signal }).then(r => {
+      if (!controller.signal.aborted) { setDevices(r.data); setDataOwner(dataKey); setMaThietBi(r.data[0]?.MaThietBi ?? null) }
+    }).catch(e => { if (!controller.signal.aborted) addToast({ type: 'error', message: e.message, code: e.code }) })
+    return () => controller.abort()
+  }, [canOperate, session, currentAccount.id])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setLogs([]); setResult(null)
+    if (canOperate && maThietBi) getCheckInLog(maThietBi, { signal: controller.signal }).then(r => {
+      if (!controller.signal.aborted) { setLogs(r.data); setLogOwner(`${dataKey}-${maThietBi}`) }
+    }).catch(e => { if (!controller.signal.aborted) addToast({ type: 'error', message: e.message, code: e.code }) })
+    return () => controller.abort()
+  }, [canOperate, session, currentAccount.id, maThietBi, reload])
 
   async function handleCheckIn(qr = maQR) {
-    if (!qr.trim()) {
-      addToast({ type: 'warning', title: 'Thiếu mã QR', message: 'Vui lòng nhập hoặc quét mã QR.' })
-      return
-    }
-    setLoading(true)
-    const t0 = Date.now()
-    const r = await checkIn({ MaQR: qr.trim(), MaThietBi: maThietBi })
-    setApiLatency(Date.now() - t0)
-    setLoading(false)
-    setResult(r)
-    if (r.DuocVao) {
-      setLogs(prev => [{ MaCheckIn: r.MaCheckIn, MaHV: r.MaHV, MaThietBi: r.MaThietBi, GioVaoUTC: r.GioVaoUTC, MaKetQua: 'OK' }, ...prev.slice(0, 9)])
-    }
+    if (!canOperate || !maThietBi || busy.current) return
+    if (!qr.trim()) { addToast({ type: 'warning', message: 'Vui lòng nhập mã QR.' }); return }
+    busy.current = true; setLoading(true); setResult(null)
+    const owner = context.current, t0 = Date.now()
+    try {
+      const r = await checkIn({ MaQR: qr, MaThietBi: maThietBi })
+      if (context.current.session !== owner.session || context.current.account !== owner.account) return
+      setApiLatency(Date.now() - t0); setResult(r); setLogOwner(`${dataKey}-${maThietBi}`)
+      if (r.DuocVao) setLogs(prev => [{ ...r, MaKetQua: 'OK' }, ...prev.filter(row => row.MaCheckIn !== r.MaCheckIn)].slice(0, 20))
+    } catch (e) {
+      if (context.current.session === owner.session && context.current.account === owner.account)
+        addToast({ type: 'error', title: 'Chưa nhận được kết quả check-in', message: e.message, code: e.code })
+    } finally { busy.current = false; setLoading(false) }
   }
 
   return (
-    <div className="flex gap-6 h-full">
+    <div className="flex flex-col gap-4">
+      <HuyConnection />
+      {!canOperate && <p className="text-sm text-slate-500">Kết nối bằng tài khoản lễ tân, quản lý chi nhánh hoặc cổng để thực hiện check-in.</p>}
+      <div className="flex gap-6">
       {/* ── Cột trái ── */}
       <div className="flex-[45] flex flex-col gap-4">
         <div className="card p-5">
           <label className="label">Chọn cổng kiểm soát</label>
           <select className="input-field mb-4"
-            value={maThietBi} onChange={e => setMaThietBi(parseInt(e.target.value))}>
-            {THIET_BI.map(t => <option key={t.MaThietBi} value={t.MaThietBi}>{t.TenThietBi}</option>)}
+            value={maThietBi ?? ''} disabled={!canOperate || loading} onChange={e => setMaThietBi(parseInt(e.target.value))}>
+            {!devices.length && <option value="">Chưa có cổng</option>}
+            {(canOperate && dataOwner === dataKey ? devices : []).map(t => <option key={t.MaThietBi} value={t.MaThietBi}>{t.TenThietBi}</option>)}
           </select>
 
           {/* Camera giả lập */}
@@ -80,14 +105,14 @@ export default function CheckInPage() {
               value={maQR} onChange={e => setMaQR(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleCheckIn()}
             />
-            <button className="btn-primary px-5 flex items-center gap-2" onClick={() => handleCheckIn()} disabled={loading}>
+            <button className="btn-primary px-5 flex items-center gap-2" onClick={() => handleCheckIn()} disabled={loading || !canOperate || !maThietBi}>
               <QrCode className="w-4 h-4" />
               {loading ? '...' : 'Quét'}
             </button>
           </div>
 
           <div className="flex gap-2 flex-wrap">
-            {TEST_QR.map(t => (
+            {USE_MOCK && TEST_QR.map(t => (
               <button key={t.value}
                 className={`badge cursor-pointer hover:opacity-80 transition ${t.color}`}
                 onClick={() => { setMaQR(t.value); handleCheckIn(t.value) }}
@@ -102,7 +127,7 @@ export default function CheckInPage() {
       {/* ── Cột phải ── */}
       <div className="flex-[55] flex flex-col gap-4">
         {/* Banner kết quả */}
-        {result ? (
+        {canOperate && dataOwner === dataKey && result ? (
           <div className={`card p-6 border-2 ${result.DuocVao ? 'border-emerald-400 bg-emerald-50' : 'border-red-400 bg-red-50'}`}>
             <div className="flex items-center gap-4">
               {result.DuocVao
@@ -128,7 +153,7 @@ export default function CheckInPage() {
                   ['MaHV', result.MaHV],
                   ['MaCN', result.MaCN],
                   ['MaThietBi', result.MaThietBi],
-                  ['GioVaoUTC', result.GioVaoUTC ? new Date(result.GioVaoUTC).toLocaleTimeString('vi-VN') : '—'],
+                  ['GioVaoUTC', result.GioVaoUTC ? new Date(result.GioVaoUTC).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—'],
                 ].map(([k, v]) => (
                   <div key={k} className="bg-white rounded-lg p-3 border border-emerald-200">
                     <div className="text-xs text-slate-400 mb-0.5">{k}</div>
@@ -148,8 +173,9 @@ export default function CheckInPage() {
 
         {/* Nhật ký */}
         <div className="card p-5">
+          <button className="btn-secondary mb-3" onClick={() => setReload(n => n + 1)} disabled={!canOperate || loading || !maThietBi}>Tải lại nhật ký</button>
           <h3 className="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-accent" /> Nhật ký check-in gần đây trong ca
+            <Clock className="w-4 h-4 text-accent" /> 20 lượt check-in gần nhất tại cổng
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
@@ -159,12 +185,12 @@ export default function CheckInPage() {
                 ))}
               </tr></thead>
               <tbody>
-                {logs.map((l, i) => (
+                {(canOperate && logOwner === `${dataKey}-${maThietBi}` ? logs : []).map((l, i) => (
                   <tr key={i} className="border-b border-slate-50 hover:bg-slate-50">
                     <td className="py-2 font-mono">{l.MaCheckIn}</td>
                     <td>{l.MaHV}</td>
                     <td>{l.MaThietBi}</td>
-                    <td>{l.GioVaoUTC ? new Date(l.GioVaoUTC).toLocaleTimeString('vi-VN') : '—'}</td>
+                    <td>{l.GioVaoUTC ? new Date(l.GioVaoUTC).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—'}</td>
                     <td>
                       <span className={`badge ${l.MaKetQua === 'OK' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
                         {l.MaKetQua}
@@ -176,6 +202,7 @@ export default function CheckInPage() {
             </table>
           </div>
         </div>
+      </div>
       </div>
     </div>
   )

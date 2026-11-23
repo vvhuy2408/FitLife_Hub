@@ -1,0 +1,16 @@
+{
+  "name": "fitlife-task8-hoi-vien",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "server": "node --env-file-if-exists=.env server/start.mjs",
+    "account": "node server/create-account.mjs",
+    "demo:setup": "node server/setup-demo.mjs",
+    "test": "node --test test/backend.test.mjs test/frontend-client.test.mjs",
+    "test:sql": "node --test test/sql.test.mjs"
+  },
+  "dependencies": { "express": "^5.1.0", "mssql": "^12.0.0" },
+  "optionalDependencies": { "msnodesqlv8": "^5.1.0" }
+}
