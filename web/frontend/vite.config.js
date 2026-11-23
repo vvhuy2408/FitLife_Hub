@@ -6,12 +6,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api/pt': {
-        target: process.env.PT_API_TARGET || 'http://127.0.0.1:3008',
-        changeOrigin: true,
-      },
       '/api': {
-        target: 'http://localhost:3000',
+        target: process.env.API_PROXY_TARGET || 'http://127.0.0.1:3000',
         changeOrigin: true,
       }
     }

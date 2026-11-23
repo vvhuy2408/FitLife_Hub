@@ -1,9 +1,9 @@
 {
-  "createdAtUTC": "2026-11-22T18:22:04.411Z",
+  "createdAtUTC": "2026-11-23T05:10:04.702Z",
   "timezone": "Asia/Saigon",
   "source": "Final.sql và SP/trigger PT trong working tree; fixture tổng hợp trong CSDL GUID local.",
   "scope": "Giao diện đặt lịch/PT/InBody của Vỹ; ảnh cắt khỏi khung tài khoản và phân hệ còn mock. Không phải seed chung hoặc benchmark.",
-  "database": "FitLife_Task8_PT_Test_836a464660db45bea7e0d750140283c4",
+  "database": "FitLife_Task8_PT_Test_1f8a5cee5952441e98abc80429ebd753",
   "odbcDriver": "ODBC Driver 17 for SQL Server",
   "fixture": {
     "maHV": 1,
@@ -22,7 +22,7 @@
   "queries": [
     {
       "label": "Môi trường SQL",
-      "queriedAtUTC": "2026-11-22T18:22:04.532Z",
+      "queriedAtUTC": "2026-11-23T05:10:04.847Z",
       "sql": "SELECT CONVERT(NVARCHAR(128),SERVERPROPERTY('ProductVersion')) AS ProductVersion,\n    CONVERT(NVARCHAR(128),SERVERPROPERTY('Edition')) AS Edition,\n    (SELECT compatibility_level FROM sys.databases WHERE name=DB_NAME()) AS CompatibilityLevel;",
       "parameters": {},
       "rows": [
@@ -35,7 +35,7 @@
     },
     {
       "label": "Đăng ký trước khi chạy giao diện",
-      "queriedAtUTC": "2026-11-22T18:22:04.539Z",
+      "queriedAtUTC": "2026-11-23T05:10:04.856Z",
       "sql": "SELECT d.MaDK,d.MaHV,d.SoBuoiTong,d.SoBuoiConLai,\n    ct.DonGia AS DonGiaLucBan,cs.TyLeHoaHong\n    FROM dbo.DANG_KY_GOI d JOIN dbo.CHI_TIET_HOA_DON ct ON ct.MaHD=d.MaHD AND ct.MaGoi=d.MaGoi\n    JOIN dbo.CHINH_SACH_HOA_HONG cs ON cs.MaCN=d.MaCN AND cs.LoaiGoi=N'GoiPT'\n    WHERE d.MaDK=@dk;",
       "parameters": {
         "dk": 1
@@ -53,7 +53,7 @@
     },
     {
       "label": "Sau đặt lịch qua React",
-      "queriedAtUTC": "2026-11-22T18:22:12.328Z",
+      "queriedAtUTC": "2026-11-23T05:10:26.327Z",
       "sql": "SELECT l.MaLichHen,l.MaDK,l.MaHV,l.MaHLV,l.MaCN,\n  CONVERT(CHAR(10),l.NgayTap,23) AS NgayTap,l.TrangThai,d.SoBuoiTong,d.SoBuoiConLai,\n  b.MaBuoiTap,b.NoiDungTap,b.GhiChuTienDo,\n  (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP WHERE MaLichHen=l.MaLichHen) AS SoChiTiet,\n  (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP WHERE MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n  (SELECT SUM(SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP WHERE MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n  (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH WHERE MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n  FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n  LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen\n  WHERE l.MaLichHen=@lich;",
       "parameters": {
         "lich": 3
@@ -81,7 +81,7 @@
     },
     {
       "label": "Sau PT xác nhận hoàn thành qua React",
-      "queriedAtUTC": "2026-11-22T18:22:14.282Z",
+      "queriedAtUTC": "2026-11-23T05:10:28.551Z",
       "sql": "SELECT l.MaLichHen,l.MaDK,l.MaHV,l.MaHLV,l.MaCN,\n  CONVERT(CHAR(10),l.NgayTap,23) AS NgayTap,l.TrangThai,d.SoBuoiTong,d.SoBuoiConLai,\n  b.MaBuoiTap,b.NoiDungTap,b.GhiChuTienDo,\n  (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP WHERE MaLichHen=l.MaLichHen) AS SoChiTiet,\n  (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP WHERE MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n  (SELECT SUM(SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP WHERE MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n  (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH WHERE MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n  FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n  LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen\n  WHERE l.MaLichHen=@lich;",
       "parameters": {
         "lich": 3
@@ -109,7 +109,7 @@
     },
     {
       "label": "Sau thêm InBody qua React",
-      "queriedAtUTC": "2026-11-22T18:22:14.759Z",
+      "queriedAtUTC": "2026-11-23T05:10:29.025Z",
       "sql": "SELECT l.MaLichHen,l.MaDK,l.MaHV,l.MaHLV,l.MaCN,\n  CONVERT(CHAR(10),l.NgayTap,23) AS NgayTap,l.TrangThai,d.SoBuoiTong,d.SoBuoiConLai,\n  b.MaBuoiTap,b.NoiDungTap,b.GhiChuTienDo,\n  (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP WHERE MaLichHen=l.MaLichHen) AS SoChiTiet,\n  (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP WHERE MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n  (SELECT SUM(SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP WHERE MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n  (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH WHERE MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n  FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n  LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen\n  WHERE l.MaLichHen=@lich;",
       "parameters": {
         "lich": 3
@@ -137,7 +137,7 @@
     },
     {
       "label": "Số đo sau thêm InBody",
-      "queriedAtUTC": "2026-11-22T18:22:14.766Z",
+      "queriedAtUTC": "2026-11-23T05:10:29.033Z",
       "sql": "SELECT MaInBody,MaBuoiTap,MaHV,MaHLV,CONVERT(CHAR(10),NgayDo,23) AS NgayDo,\n  ChieuCao,CanNang,TyLeMo_PBF,KhoiLuongCo_SMM,BMI,GhiChu\n  FROM dbo.CHI_SO_THE_HINH WHERE MaBuoiTap=@buoi ORDER BY MaInBody;",
       "parameters": {
         "buoi": 2
@@ -160,7 +160,7 @@
     },
     {
       "label": "Sau sửa InBody qua React",
-      "queriedAtUTC": "2026-11-22T18:22:15.180Z",
+      "queriedAtUTC": "2026-11-23T05:10:29.364Z",
       "sql": "SELECT l.MaLichHen,l.MaDK,l.MaHV,l.MaHLV,l.MaCN,\n  CONVERT(CHAR(10),l.NgayTap,23) AS NgayTap,l.TrangThai,d.SoBuoiTong,d.SoBuoiConLai,\n  b.MaBuoiTap,b.NoiDungTap,b.GhiChuTienDo,\n  (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP WHERE MaLichHen=l.MaLichHen) AS SoChiTiet,\n  (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP WHERE MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n  (SELECT SUM(SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP WHERE MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n  (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH WHERE MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n  FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n  LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen\n  WHERE l.MaLichHen=@lich;",
       "parameters": {
         "lich": 3
@@ -188,7 +188,7 @@
     },
     {
       "label": "Số đo sau sửa InBody",
-      "queriedAtUTC": "2026-11-22T18:22:15.198Z",
+      "queriedAtUTC": "2026-11-23T05:10:29.367Z",
       "sql": "SELECT MaInBody,MaBuoiTap,MaHV,MaHLV,CONVERT(CHAR(10),NgayDo,23) AS NgayDo,\n  ChieuCao,CanNang,TyLeMo_PBF,KhoiLuongCo_SMM,BMI,GhiChu\n  FROM dbo.CHI_SO_THE_HINH WHERE MaBuoiTap=@buoi ORDER BY MaInBody;",
       "parameters": {
         "buoi": 2
@@ -232,7 +232,7 @@
         "TienHoaHong": null,
         "SoLanDo": 0
       },
-      "verifiedAtUTC": "2026-11-22T18:22:12.359Z"
+      "verifiedAtUTC": "2026-11-23T05:10:26.346Z"
     },
     {
       "step": "PT hoàn thành",
@@ -256,7 +256,7 @@
         "SoLanDo": 0
       },
       "expectedCommission": 8334,
-      "verifiedAtUTC": "2026-11-22T18:22:14.334Z"
+      "verifiedAtUTC": "2026-11-23T05:10:28.600Z"
     },
     {
       "step": "Thêm InBody",
@@ -292,7 +292,7 @@
         "BMI": 22.49,
         "GhiChu": "Đo sau buổi tập PT, dữ liệu thử local."
       },
-      "verifiedAtUTC": "2026-11-22T18:22:14.779Z"
+      "verifiedAtUTC": "2026-11-23T05:10:29.050Z"
     },
     {
       "step": "Sửa InBody",
@@ -328,32 +328,32 @@
         "BMI": 23.53,
         "GhiChu": "Đo sau buổi tập PT, dữ liệu thử local."
       },
-      "verifiedAtUTC": "2026-11-22T18:22:15.235Z"
+      "verifiedAtUTC": "2026-11-23T05:10:29.375Z"
     }
   ],
   "images": [
     {
       "file": "01-dat-lich.png",
       "sha256": "e367fc51d3682d6f24de4dbb797a7d8e81514caa90e803d44ef5ae3266023ebf",
-      "capturedAtUTC": "2026-11-22T18:22:12.588Z",
+      "capturedAtUTC": "2026-11-23T05:10:26.537Z",
       "verifiedStage": "Đặt lịch"
     },
     {
       "file": "02-hoan-thanh.png",
       "sha256": "8456572200d51e2b852c40e1fae74bf64e886d2a5afa07bff291ec45365bcd4f",
-      "capturedAtUTC": "2026-11-22T18:22:14.515Z",
+      "capturedAtUTC": "2026-11-23T05:10:28.773Z",
       "verifiedStage": "PT hoàn thành"
     },
     {
       "file": "03-inbody.png",
       "sha256": "a8cc4a863244fb80b3e03f041fe7030f27065fd2a213a6d624ba9a649b6062be",
-      "capturedAtUTC": "2026-11-22T18:22:14.935Z",
+      "capturedAtUTC": "2026-11-23T05:10:29.199Z",
       "verifiedStage": "Thêm InBody"
     },
     {
       "file": "04-sua-inbody.png",
       "sha256": "bc9c97a56cb9148ba1bcf5a55356c90dd4531d9adaa749016c1ef2130279c5a8",
-      "capturedAtUTC": "2026-11-22T18:22:15.436Z",
+      "capturedAtUTC": "2026-11-23T05:10:29.525Z",
       "verifiedStage": "Sửa InBody"
     }
   ],
@@ -399,35 +399,39 @@
       "sha256": "888278d7184735503afa2d76bea54e64c686e5d9864e1c258bb3f96599617ad9"
     },
     {
-      "path": "web/task8-pt/server/quyen-service-pt.sql",
+      "path": "web/backend/src/modules/pt/quyen-service-pt.sql",
       "sha256": "ba905b73720d0185c883a5bbd777c78baf1cb2d8ff267a1df09b15883f45a1c7"
     },
     {
-      "path": "web/task8-pt/server/app.mjs",
-      "sha256": "8e6ce697620defa3c2082d113b1d0bcdb7d91b4835a4a886e4016018f45ffc8d"
+      "path": "web/backend/src/app.mjs",
+      "sha256": "d72191aadc3ac389106d2e094bfb8b1e34d79ddd8c59fa1f0719a3f3dfb97bf6"
     },
     {
-      "path": "web/task8-pt/server/auth.mjs",
+      "path": "web/backend/src/server.mjs",
+      "sha256": "1c918c058913e627c0fefe302e9b9a865602424d32e1d02a8f3962575d03a0e7"
+    },
+    {
+      "path": "web/backend/src/middleware/auth.mjs",
       "sha256": "9e88f1c219f0bce76d19bc11333b5c5843421f7077843ec7a6a2d26c22d6ebcf"
     },
     {
-      "path": "web/task8-pt/server/database.mjs",
+      "path": "web/backend/src/db/database.mjs",
       "sha256": "1475487b2644209195970e2dd6af8d45eb26f555669c9ca851839326d326bfe0"
     },
     {
-      "path": "web/task8-pt/server/pt/router.mjs",
+      "path": "web/backend/src/modules/pt/router.mjs",
       "sha256": "33738eba2b274364d427b96070286169a52619c05b33039df448a5c35c0a354f"
     },
     {
-      "path": "web/task8-pt/server/pt/repository.mjs",
+      "path": "web/backend/src/modules/pt/repository.mjs",
       "sha256": "840ef6a093eca71521552bd89bfe429ac07b0078ebabc528a17d2c621442de07"
     },
     {
-      "path": "web/task8-pt/server/pt/validation.mjs",
+      "path": "web/backend/src/modules/pt/validation.mjs",
       "sha256": "2111e2f1739699affcaef60a7836faf87f284883e5a05e734fbbdc3b95010224"
     },
     {
-      "path": "web/task8-pt/server/pt/errors.mjs",
+      "path": "web/backend/src/modules/pt/errors.mjs",
       "sha256": "dbcb57ef4c9d3f5010c041a6131dbb8d486990e74b8284c6641e92ca1e133151"
     },
     {
@@ -448,23 +452,23 @@
     },
     {
       "path": "web/frontend/src/features/pt/client.js",
-      "sha256": "4b759680e1f88c26b1fac7d18bb92af87c0279b8250162c4b88754e21761938d"
+      "sha256": "5f8fdf9ab156664a6e8c295f0b21d1d27f2e957e0a17b03f14b3bafe06faff58"
     },
     {
       "path": "web/frontend/vite.config.js",
-      "sha256": "d792703b46df7aebb0efa05aae1c26dc278fda75f88d03aad024f5acd5ca6b0c"
+      "sha256": "8d82f83d22df4b3842cfb54732bf062ed30c01cc4dfa0b2f245edee6ba3e7097"
     },
     {
       "path": "scripts/test-task8-pt.ps1",
-      "sha256": "e046ff9507deb58cc7e0e29678cbfbea891b8e269ad09a53ebcf48e0e4322384"
+      "sha256": "6b8c6f5563915ed26b6cdb7ff272c218a8bd17390c958ffb5c6f623d441d4892"
     },
     {
-      "path": "web/task8-pt/test/sql-integration.test.mjs",
-      "sha256": "272d23382e51a8bcee1fdd24da4d8ba75921797bb73ba0b53e1d6518507dc076"
+      "path": "web/backend/test/sql-integration.test.mjs",
+      "sha256": "9462c1b49e18443cf6cbb88b8eaa0aa27b6147cbee74dcd50ce82cc3c69bb1b1"
     },
     {
-      "path": "web/task8-pt/test/ui-sql-evidence.mjs",
-      "sha256": "0926f270754e0f2e128226903434ff0316c74138d8894f4f64c1fb5569683af1"
+      "path": "web/backend/test/ui-sql-evidence.mjs",
+      "sha256": "fb72380ea561669bf8632dc41cec3008bb1459f9b96b61e9b14949bee1585432"
     }
   ],
   "sqlServer": {
@@ -481,5 +485,5 @@
     "TyLeHoaHong": 10
   },
   "pageErrors": [],
-  "completedAtUTC": "2026-11-22T18:22:15.436Z"
+  "completedAtUTC": "2026-11-23T05:10:29.526Z"
 }

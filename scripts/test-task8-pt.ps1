@@ -1,5 +1,5 @@
 ﻿<# Task 8 — Vỹ: kiểm thử HTTP thật trên CSDL GUID do chính lượt chạy tạo.
-Không nạp hoặc sửa CSDL chung. Cần SQL Server 2022, Node và dependencies web/task8-pt.
+Không nạp hoặc sửa CSDL chung. Cần SQL Server 2022, Node và dependencies web/backend.
 #>
 param(
     [string]$ServerInstance = '.\MSSQL2022',
@@ -10,7 +10,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$appRoot = Join-Path $repoRoot 'web/task8-pt'
+$appRoot = Join-Path $repoRoot 'web/backend'
 if (-not $LogPath) { $LogPath = Join-Path $appRoot 'test/ket-qua-tich-hop.txt' }
 if (-not $EvidenceDirectory) {
     $localDate = [DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(7)).ToString('yyyy-MM-dd')
@@ -62,7 +62,7 @@ function SetTestEnvironment([string]$name, [string]$value) {
 
 try {
     if (-not (Test-Path -LiteralPath (Join-Path $appRoot 'node_modules/mssql/package.json'))) {
-        throw 'Chưa cài dependencies. Chạy npm ci trong web/task8-pt trước.'
+        throw 'Chưa cài dependencies. Chạy npm ci trong web/backend trước.'
     }
     if ($CaptureUi) {
         if (-not (Test-Path -LiteralPath (Join-Path $appRoot 'node_modules/playwright-core/package.json')) -or
@@ -90,7 +90,7 @@ try {
         Batches (Get-Content -LiteralPath (Join-Path $repoRoot "sql/04-procedure-function/$file") -Raw -Encoding UTF8)
     }
     Batches (Get-Content -LiteralPath (Join-Path $repoRoot 'sql/05-trigger/task7-bao-ve-pt.sql') -Raw -Encoding UTF8)
-    Batches (Get-Content -LiteralPath (Join-Path $appRoot 'server/quyen-service-pt.sql') -Raw -Encoding UTF8)
+    Batches (Get-Content -LiteralPath (Join-Path $appRoot 'src/modules/pt/quyen-service-pt.sql') -Raw -Encoding UTF8)
     Sql 'CREATE USER task8_service_probe WITHOUT LOGIN; ALTER ROLE flh_task8_service_pt ADD MEMBER task8_service_probe;'
     $limitedRights = [int](Scalar @'
 EXECUTE AS USER=N'task8_service_probe';

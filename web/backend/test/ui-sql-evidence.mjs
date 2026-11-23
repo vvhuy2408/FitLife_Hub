@@ -8,9 +8,9 @@ import { dirname, resolve, relative, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { createServer as createViteServer } from '../../frontend/node_modules/vite/dist/node/index.js';
-import { connectDatabase } from '../server/database.mjs';
-import { createApp } from '../server/app.mjs';
-import { createSqlPtRepository } from '../server/pt/repository.mjs';
+import { connectDatabase } from '../src/db/database.mjs';
+import { createApp } from '../src/app.mjs';
+import { createSqlPtRepository } from '../src/modules/pt/repository.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const originalCwd = process.cwd();
@@ -51,9 +51,9 @@ const sourceFiles = [
     'sp-gui-danh-gia-pt.sql', 'task7-truy-van-pt.sql', 'task7-muc-tieu-pt.sql', 'task7-quyen-pt.sql']
     .map((name) => `sql/04-procedure-function/${name}`),
   'sql/05-trigger/task7-bao-ve-pt.sql',
-  'web/task8-pt/server/quyen-service-pt.sql',
-  ...['app.mjs', 'auth.mjs', 'database.mjs', 'pt/router.mjs', 'pt/repository.mjs', 'pt/validation.mjs', 'pt/errors.mjs']
-    .map((name) => `web/task8-pt/server/${name}`),
+  'web/backend/src/modules/pt/quyen-service-pt.sql',
+  ...['app.mjs', 'server.mjs', 'middleware/auth.mjs', 'db/database.mjs', 'modules/pt/router.mjs', 'modules/pt/repository.mjs', 'modules/pt/validation.mjs', 'modules/pt/errors.mjs']
+    .map((name) => `web/backend/src/${name}`),
   'web/frontend/src/features/hoi-vien/DatLichPTTab.jsx',
   'web/frontend/src/features/hoi-vien/api-pt.js',
   'web/frontend/src/features/pt/PtPage.jsx',
@@ -61,8 +61,8 @@ const sourceFiles = [
   'web/frontend/src/features/pt/client.js',
   'web/frontend/vite.config.js',
   'scripts/test-task8-pt.ps1',
-  'web/task8-pt/test/sql-integration.test.mjs',
-  'web/task8-pt/test/ui-sql-evidence.mjs',
+  'web/backend/test/sql-integration.test.mjs',
+  'web/backend/test/ui-sql-evidence.mjs',
 ];
 let pool;
 let sql;
@@ -252,7 +252,7 @@ try {
   await writeFile(join(artifactTemp, 'doi-soat-sql.json'), JSON.stringify(evidence, null, 2) + '\n', 'utf8');
   const runDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(evidence.createdAtUTC));
   const number = (value) => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(value);
-  const logLink = relative(output, join(repoRoot, 'web/task8-pt/test/ket-qua-tich-hop.txt')).replaceAll('\\', '/');
+  const logLink = relative(output, join(repoRoot, 'web/backend/test/ket-qua-tich-hop.txt')).replaceAll('\\', '/');
   const tableRow = (label, status, current, measure) => `| ${label} | ${status} | \`${current.TrangThai}\` | ${current.SoBuoiConLai} | ${current.SoChiTiet} | ${current.SoHoaHong} | ${current.TienHoaHong == null ? '—' : number(current.TienHoaHong)} | ${current.SoLanDo} | ${measure ? number(measure.BMI) : '—'} |`;
   const resultMarkdown = `# Task 8 — Vỹ: kết quả thử local ngày ${runDate}
 

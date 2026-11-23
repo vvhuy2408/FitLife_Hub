@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
-import { createApp } from '../server/app.mjs';
-import { hashToken, validateIdentities } from '../server/auth.mjs';
+import { createApp } from '../src/app.mjs';
+import { hashToken, validateIdentities } from '../src/middleware/auth.mjs';
 
 const token = randomBytes(32).toString('base64url');
 const identities = [{ tokenHash: hashToken(token), role: 'HoiVien', maHV: 42 }];

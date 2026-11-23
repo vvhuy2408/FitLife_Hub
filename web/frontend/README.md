@@ -54,20 +54,20 @@ Các file đã có sẵn lời gọi `fetch` mẫu. Khi nối backend, từng th
 
 ### Chạy phần Vỹ với API PT thật
 
-Khởi động [backend PT](../task8-pt/README.md) trên cổng 3008 và tạo token local cho hội viên/PT có thật trong CSDL đã cấu hình. Từ `web/frontend`, chạy PowerShell:
+Khởi động [backend chung](../backend/README.md) trên cổng 3000 và tạo token local cho hội viên/PT có thật trong CSDL đã cấu hình. Từ `web/frontend`, chạy PowerShell:
 
 ```powershell
 $env:VITE_PT_USE_MOCK = 'false'
 npm run dev
 ```
 
-Vite chuyển `/api/pt` sang `http://127.0.0.1:3008`; có thể đặt `PT_API_TARGET` nếu dùng cổng khác. Proxy `/api` của các phần khác giữ cổng 3000.
+Vite chuyển toàn bộ `/api` sang backend chung `http://127.0.0.1:3000`; có thể đặt `API_PROXY_TARGET` nếu dùng cổng khác. Module PT dùng tiền tố `/api/pt` trên cùng server.
 
 Trong DevTools của tab local, đặt `sessionStorage.setItem('fitlife.pt.token', '<token local>')` rồi tải lại trang. Dùng tab trình duyệt riêng cho hội viên và PT. Token phải được backend cấp đúng danh tính; Role Switcher của khung demo chỉ đổi giao diện, không cấp quyền API. Không đưa token lên URL, ảnh báo cáo hoặc Git.
 
 Chọn **Hội Viên → Đặt & Hủy lịch PT** hoặc **Lịch Dạy PT**. Mã hội viên/PT trong vùng Vỹ lấy từ API. Các thẻ gói phía trên, lịch sử và tên tài khoản của khung chung vẫn có thể là mock; ảnh bằng chứng chỉ chụp vùng Vỹ đã đối soát SQL.
 
-Để tự dựng CSDL thử, thao tác và chụp ảnh, từ gốc repo chạy `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt.ps1 -CaptureUi`. Xem [hướng dẫn bằng chứng](../task8-pt/README.md#chạy-lại-và-chụp-ảnh-sau-đối-soát-sql).
+Để tự dựng CSDL thử, thao tác và chụp ảnh, từ gốc repo chạy `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt.ps1 -CaptureUi`. Xem [hướng dẫn bằng chứng](../backend/README.md#chạy-lại-và-chụp-ảnh-sau-đối-soát-sql).
 
 ---
 
