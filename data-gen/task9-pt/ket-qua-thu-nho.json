@@ -1,9 +1,9 @@
 {
     "PhienBan":  "task9-pt-v1",
     "CheDo":  "ThuNho",
-    "BatDauUTC":  "2026-11-22T18:54:15.5021139Z",
+    "BatDauUTC":  "2026-11-23T06:53:41.4918688Z",
     "TrangThai":  "Dat",
-    "TenCsdl":  "FitLife_Task9_PT_Test_b947d9fb895a4c028f45fa2c5eed36eb",
+    "TenCsdl":  "FitLife_Task9_PT_Test_23a60c5059714d8199a70f99f9113330",
     "ServerInstance":  ".\\MSSQL2022",
     "ThamSo":  {
                    "TuNgay":  "2026-10-26",
@@ -22,11 +22,34 @@
     "SoDangKyNguon":  96,
     "SHA256":  {
                    "sql/01-schema/Final.sql":  "8EC6F0A222713C729C603AA327A2428244707CBF5E4C43283778D2A0DF26D338",
-                   "data-gen/task9-pt/sinh-pt.sql":  "E97843882C6C9F13FF9955C43C849887A084CF33A9DA9E89BF8482FBDF01E53C",
-                   "data-gen/task9-pt/fixture-nen.sql":  "ACF68B60AFA8341780F4C054A707AD73E3AB8855A153ED3225CE4EC09D183F04",
-                   "data-gen/task9-pt/doi-soat.sql":  "DC53380228D74FE8ACF3A4E5B7FB735A5776BA41684ACE18E8117B06A669BC63",
-                   "scripts/tao-task9-pt.ps1":  "B0C2404A210AB5F928E25DF35AE94BA092ACEAA86860586421426954CCDAD090"
+                   "data-gen/task9-pt/sinh-pt.sql":  "23EB36A82EEBCA3BDCFB823DCBE883A4CA7E16507805E916604538EE61922BCC",
+                   "data-gen/task9-pt/fixture-nen.sql":  "3B7478B063A845C17295A23AE135221413D97F15CB4AF7F3E95FDBC7E4B964E8",
+                   "data-gen/task9-pt/doi-soat.sql":  "EB722FB87D377CAA306386DAF25B97104724F649A6B212535D74F53FEB8E81BB",
+                   "scripts/tao-task9-pt.ps1":  "2526BA19D3708F4DCFEA111373DA9DDF756A21401A619D16C16331229A891A06",
+                   "sql/04-procedure-function/sp-dat-lich-hen-pt.sql":  "B035D4420473000CD1D7C4EDBD7EBBC4FECFE5686B3D4C5B5E43DB343AD72AEC",
+                   "sql/04-procedure-function/sp-huy-lich-hen-pt.sql":  "649C452302207F27C0DDC59F19F5B0D894B880656DE9A0830AF437EFD9276771",
+                   "sql/04-procedure-function/sp-hoan-thanh-buoi-pt.sql":  "6C48A3842F7C0B1FDE408BE2A285CD3FEBC7B134A65817FD3938795FF9C07932",
+                   "sql/04-procedure-function/sp-luu-inbody.sql":  "BCC061548D8976651A3817409E5C09971D3E4E3E73E67DF7E62306DCAC092A73",
+                   "sql/04-procedure-function/task7-truy-van-pt.sql":  "7F4EEE2D871137AAC2BBCC85626A91C7F1671F5572D1648F4E09457E3AA81980",
+                   "sql/05-trigger/task7-bao-ve-pt.sql":  "888278D7184735503AFA2D76BEA54E64C686E5D9864E1C258BB3F96599617AD9",
+                   "sql/05-trigger/trg-giu-quyen-loi-goi-hoi-vien.sql":  "0A0DC25103C25C5F5612F28E87BCC01DE4232911C6AC7958195CD56975E3B67E"
                },
+    "SHA256NoiDung":  {
+                          "sql/01-schema/Final.sql":  "8F6670E22015875CF1C86E2D6FE23BBFA50E2225836DABB9EB5955EEBCB6DD12",
+                          "data-gen/task9-pt/sinh-pt.sql":  "E97843882C6C9F13FF9955C43C849887A084CF33A9DA9E89BF8482FBDF01E53C",
+                          "data-gen/task9-pt/fixture-nen.sql":  "ACF68B60AFA8341780F4C054A707AD73E3AB8855A153ED3225CE4EC09D183F04",
+                          "data-gen/task9-pt/doi-soat.sql":  "DC53380228D74FE8ACF3A4E5B7FB735A5776BA41684ACE18E8117B06A669BC63",
+                          "scripts/tao-task9-pt.ps1":  "64474E0221589E5007F137CD52CD59A5BB2538E9C7D1AEE04A6423AE573F0E21",
+                          "sql/04-procedure-function/sp-dat-lich-hen-pt.sql":  "32F615CAC78A0BD394AAF0935B8D4E8B1DA5911B7C916CA5CFDA5A75FE8532CB",
+                          "sql/04-procedure-function/sp-huy-lich-hen-pt.sql":  "E88DB1333D586B2CC5712AFDA4F8964AC2DDE0E5EABA010514AEAC2FA3E910B5",
+                          "sql/04-procedure-function/sp-hoan-thanh-buoi-pt.sql":  "E8989F5B7AB8DC29C85D1CB6BCCB12AAD03C22A94480801ED76B9E58DE3E11FD",
+                          "sql/04-procedure-function/sp-luu-inbody.sql":  "FF6B9856EABB8C7F3CBF1B3F4EF49F36C7FBEA56EC9B29D6402E5F9968F16BB4",
+                          "sql/04-procedure-function/task7-truy-van-pt.sql":  "67F220AF2DF45F60AEDD34689F63F0DF278B07C20EB9FB891E450E5B5E53813D",
+                          "sql/05-trigger/task7-bao-ve-pt.sql":  "2E63D099B12CDAE235D631393FE687C5D23E503BC4D0CE03FBE64AC832AE6755",
+                          "sql/05-trigger/trg-giu-quyen-loi-goi-hoi-vien.sql":  "DD5A1007EA5EAC44D109FC4027E056A4B26B1A88BD8C8F032640F1DD66A8961F"
+                      },
+    "QuyUocHashNoiDung":  "UTF-8 không BOM; CRLF đổi thành LF; giữ nguyên nội dung và khoảng trắng khác.",
+    "Nguon":  "Các file trong working tree tại lúc chạy; không suy ra chỉ từ commit hoặc tên nhánh.",
     "ThuRollback":  "LoiInBody_HoanNguyenLichBuoiHoaHongVaSoDu",
     "SoDong":  [
                    {
@@ -299,5 +322,5 @@
                 ],
     "GoiLai":  "TuChoi_KhongDoiSoDongVaSoDu",
     "CsdlDaXoa":  true,
-    "KetThucUTC":  "2026-11-22T18:54:18.9508343Z"
+    "KetThucUTC":  "2026-11-23T06:53:46.6142532Z"
 }

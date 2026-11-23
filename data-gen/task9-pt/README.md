@@ -74,12 +74,14 @@ Tên CSDL trong lệnh là ví dụ, phải thay bằng CSDL dữ liệu thử c
 
 Mỗi lượt xuất vào `data-gen/output/task9-pt/<chế độ>/`, hoặc thư mục chỉ định bằng `-OutputDirectory`:
 
-- `ket-qua.json`: phiên bản, tên CSDL, kỳ dữ liệu, hash script, số dòng, mã mẫu, tổng theo tháng/chi nhánh và kết quả kiểm tra.
+- `ket-qua.json`: phiên bản, tên CSDL, kỳ dữ liệu, hash nguồn, số dòng, mã mẫu, tổng theo tháng/chi nhánh và kết quả kiểm tra.
 - `phan-bo.json`: số lịch theo tháng × chi nhánh × trạng thái.
 - `anh-xa-nguon.csv`: mã nguồn thực tế của lượt chạy, phục vụ ghép/đối chiếu.
 - `kiem-thu.txt`: log thành công/lỗi; không phải log đo tốc độ.
 
 Thư mục output bị Git bỏ qua. Khi chuyển sang máy khác, gửi script và file kết quả của **lượt chạy tại CSDL đích**; muốn giữ dữ liệu fixture thì dùng backup SQL Server theo cách nhóm thống nhất. Script sinh xác định theo đầu vào, nhưng không cam kết mã IDENTITY giống nhau trên các CSDL.
+
+Từ lượt rà nhánh ngày 23/11, kết quả lưu hash của các file schema, bộ sinh, thủ tục và trigger trong repo. `SHA256` đối chiếu từng byte; `SHA256NoiDung` đọc UTF-8, bỏ BOM và đổi CRLF thành LF trước khi tính, để Git checkout trên Windows không gây báo lệch nội dung. Quy ước được ghi trong `QuyUocHashNoiDung`; các khoảng trắng khác vẫn được giữ nguyên. Chế độ `Ghep` không xác nhận định nghĩa SP/trigger đang cài trên CSDL đích.
 
 Trong `MaMau`, nhóm `KB6_HoanThanh` có mã lịch/buổi/InBody để truy vết; `KB6_DaDat` là lịch chờ; `KB6_DaHuy` chứng minh lịch hủy không có chi tiết. Mẫu KB2 được mô tả theo `Loai` trong kết quả. Không dùng các mã này để ghi thử vào dữ liệu gốc mà chưa chuẩn bị bản khôi phục cho lượt đo.
 
@@ -93,6 +95,10 @@ SELECT i.* FROM dbo.CHI_SO_THE_HINH AS i WHERE i.MaHV = 1 ORDER BY i.NgayDo, i.M
 ## 5. Kết quả đã chạy ngày 23/11/2026
 
 [Bộ nhỏ](ket-qua-thu-nho.json) đạt 17/17 phép đối soát: 652 lịch, 560 buổi, 560 khoản hoa hồng, 192 InBody; ca lỗi InBody hoàn nguyên đúng toàn bộ lượt sinh. CSDL nhỏ đã xóa. [Bộ lớn](ket-qua-bo-lon.json) đạt 17/17 với số dòng ở mục 2; gọi lại ở cả hai quy mô bị từ chối, không thay đổi số dòng hoặc số dư. Môi trường thực: SQL Server 2022 Express `16.0.1220.3`, compatibility `160`.
+
+Rà lại trên nhánh `task-09/vy`, HEAD `f1c1e80`, ngày 23/11/2026: so với commit Task 9 `6d4e74b`, schema, thủ tục/trigger PT và logic sinh không đổi; web đã chuyển sang `web/backend/`. Bộ sinh gọi trực tiếp SQL nên tiếp tục dùng được với cấu trúc này. Đã chạy lại bộ nhỏ và cập nhật JSON bằng chứng: 17/17 đạt, lỗi ghi InBody hoàn nguyên đúng, gọi lại bị từ chối và giữ nguyên số dư/số dòng. Các file đầu ra thử đã được dọn sau khi lưu bằng chứng.
+
+Kết quả bộ lớn và mã mẫu bên dưới thuộc lượt sinh trước; lần rà nhánh này kiểm tra bằng bộ nhỏ. Hash trong JSON bộ lớn là hash byte của lượt cũ: ba SQL khớp khi đổi CRLF về LF; runner cũ khớp thêm BOM UTF-8. Runner hiện bổ sung thông tin nguồn/hash, còn số lượng và cách sinh PT/InBody giữ nguyên.
 
 Bộ lớn hiện giữ trên instance `.\MSSQL2022`, CSDL `FitLife_Task9_PT_Test_1a99acaa402f445e8c40b6cdf36e0d55`. Các mã dưới đây chỉ có ý nghĩa trong CSDL này:
 

@@ -58,6 +58,13 @@ function Batches([string]$text) {
     foreach($batch in [regex]::Split($text,'(?im)^\s*GO\s*\r?$')) { if($batch.Trim()) { Sql $batch } }
 }
 function ReadRepo([string]$path) { Get-Content -LiteralPath (Join-Path $repo $path) -Raw -Encoding UTF8 }
+function ContentHash([string]$path) {
+    # Hash nội dung UTF-8, bỏ BOM và chuẩn hóa CRLF thành LF để đối chiếu sau checkout.
+    $body=[IO.File]::ReadAllText((Join-Path $repo $path),[Text.UTF8Encoding]::new($false,$true)).Replace("`r`n","`n")
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try { return ([BitConverter]::ToString($sha.ComputeHash([Text.UTF8Encoding]::new($false).GetBytes($body))) -replace '-','') }
+    finally { $sha.Dispose() }
+}
 function SqlErrorNumbers($errorRecord) {
     $ex=$errorRecord.Exception
     while($ex) {
@@ -147,7 +154,18 @@ CREATE TABLE #Task9PTPhanBo(Nam int,Thang int,MaCN int,TrangThai nvarchar(20),So
     $sourceRows | Export-Csv -LiteralPath (Join-Path $OutputDirectory 'anh-xa-nguon.csv') -NoTypeInformation -Encoding UTF8
     $report['SoDangKyNguon']=$sourceRows.Count
     $report['SHA256']=[ordered]@{}
-    foreach($file in @('sql/01-schema/Final.sql','data-gen/task9-pt/sinh-pt.sql','data-gen/task9-pt/fixture-nen.sql','data-gen/task9-pt/doi-soat.sql','scripts/tao-task9-pt.ps1')) { $report['SHA256'][$file]=(Get-FileHash -LiteralPath (Join-Path $repo $file) -Algorithm SHA256).Hash }
+    $report['SHA256NoiDung']=[ordered]@{}
+    $report['QuyUocHashNoiDung']='UTF-8 không BOM; CRLF đổi thành LF; giữ nguyên nội dung và khoảng trắng khác.'
+    $report['Nguon']='Các file trong working tree tại lúc chạy; không suy ra chỉ từ commit hoặc tên nhánh.'
+    $dependencyFiles=@('sql/01-schema/Final.sql','data-gen/task9-pt/sinh-pt.sql','data-gen/task9-pt/fixture-nen.sql','data-gen/task9-pt/doi-soat.sql','scripts/tao-task9-pt.ps1',
+        'sql/04-procedure-function/sp-dat-lich-hen-pt.sql','sql/04-procedure-function/sp-huy-lich-hen-pt.sql',
+        'sql/04-procedure-function/sp-hoan-thanh-buoi-pt.sql','sql/04-procedure-function/sp-luu-inbody.sql',
+        'sql/04-procedure-function/task7-truy-van-pt.sql','sql/05-trigger/task7-bao-ve-pt.sql',
+        'sql/05-trigger/trg-giu-quyen-loi-goi-hoi-vien.sql')
+    foreach($file in $dependencyFiles) {
+        $report['SHA256'][$file]=(Get-FileHash -LiteralPath (Join-Path $repo $file) -Algorithm SHA256).Hash
+        $report['SHA256NoiDung'][$file]=ContentHash $file
+    }
     if($CheDo -eq 'ThuNho') {
         # Cố ý gây lỗi sau khi đã ghi lịch/buổi/hoa hồng và trừ số dư.
         Sql "CREATE TRIGGER dbo.trg_Task9_ProbeRollback ON dbo.CHI_SO_THE_HINH AFTER INSERT AS THROW 60190,N'Fixture rollback Task9',1;"
