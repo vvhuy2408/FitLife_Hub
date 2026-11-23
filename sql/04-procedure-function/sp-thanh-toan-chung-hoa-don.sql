@@ -1,7 +1,11 @@
+-- Thủ tục ghi vào bảng có filtered index/cột tính toán cần QUOTED_IDENTIFIER ON lúc tạo (lỗi 1934).
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
 -- Task 6 / Quyên. Phần dùng chung của thanh toán: kiểu bảng đầu vào, kiểm tra người lập,
 -- kiểm tra voucher và ghi Loyalty. Cài sau Final.sql, trước hai file thanh toán bán lẻ/gói.
 -- Thời điểm lưu theo UTC; ngày nghiệp vụ tính theo UTC+7.
--- Mã lỗi phần chung: 570xx.
+-- Mã lỗi phần chung: 590xx.
 
 -- ============================================================
 -- 1. Kiểu bảng truyền danh sách dòng hóa đơn vào thủ tục
@@ -41,7 +45,7 @@ BEGIN
     DECLARE @NgayVN DATE = CONVERT(DATE, DATEADD(HOUR, 7, @NgayLapUTC));
 
     IF @MaNV IS NULL
-        THROW 57001, N'Hóa đơn tại quầy phải có nhân viên lập (RB-ATT-13).', 1;
+        THROW 59001, N'Hóa đơn tại quầy phải có nhân viên lập (RB-ATT-13).', 1;
 
     IF NOT EXISTS (
         SELECT 1
@@ -51,7 +55,7 @@ BEGIN
           AND cv.TenCV = @TenCV
           AND ns.NgayVaoLam <= @NgayVN
     )
-        THROW 57003, N'Nhân viên không tồn tại, sai chức vụ lập loại hóa đơn này hoặc chưa vào làm (BR-BILL02).', 1;
+        THROW 59003, N'Nhân viên không tồn tại, sai chức vụ lập loại hóa đơn này hoặc chưa vào làm (BR-BILL02).', 1;
 
     IF NOT EXISTS (
         SELECT 1
@@ -61,7 +65,7 @@ BEGIN
           AND NgayBatDau <= @NgayVN
           AND (NgayKetThuc IS NULL OR NgayKetThuc >= @NgayVN)
     )
-        THROW 57004, N'Nhân viên không công tác tại chi nhánh vào ngày lập hóa đơn (RB-REL-12).', 1;
+        THROW 59004, N'Nhân viên không công tác tại chi nhánh vào ngày lập hóa đơn (RB-REL-12).', 1;
 END;
 GO
 
@@ -69,7 +73,7 @@ GO
 -- 3. Kiểm tra voucher và tính giảm giá (BR-LOY09, BR-BILL07, RB-REL-08)
 -- ============================================================
 -- @MaDoi NULL: không dùng voucher, @GiamGia = 0.
--- Giảm giá = giá trị ưu đãi, không vượt tổng tiền (RB-ATT-02).
+-- Giảm giá = giá trị giảm đã chốt trên lượt đổi (BR-LOY08), không vượt tổng tiền (RB-ATT-02).
 -- Khóa lượt đổi và kiểm tra chưa dùng; unique filtered index UQ_HOA_DON_MaDoi chặn tiếp khi đồng thời.
 CREATE OR ALTER PROCEDURE dbo.sp_KiemTraVoucherHoaDon
     @MaDoi      INT,
@@ -87,37 +91,36 @@ BEGIN
         RETURN;
 
     IF XACT_STATE() <> 1
-        THROW 57010, N'Kiểm tra voucher phải chạy trong transaction thanh toán.', 1;
+        THROW 59010, N'Kiểm tra voucher phải chạy trong transaction thanh toán.', 1;
 
     IF @MaHV IS NULL
-        THROW 57011, N'Khách vãng lai không được dùng voucher (BR-LOY09).', 1;
+        THROW 59011, N'Khách vãng lai không được dùng voucher (BR-LOY09).', 1;
 
     DECLARE @MaHVChu INT, @NgayDoi DATETIME2(0), @HanSuDung DATE, @GiaTriGiam DECIMAL(18,0);
 
     SELECT @MaHVChu    = tk.MaHV,
            @NgayDoi    = dv.NgayDoi,
            @HanSuDung  = dv.HanSuDung,
-           @GiaTriGiam = ud.GiaTriGiam
+           @GiaTriGiam = dv.GiaTriGiam
     FROM dbo.DOI_VOUCHER dv WITH (UPDLOCK, HOLDLOCK)
     JOIN dbo.TAI_KHOAN_LOYALTY tk ON tk.MaTK = dv.MaTK
-    JOIN dbo.UU_DAI_VOUCHER ud ON ud.MaUuDai = dv.MaUuDai
     WHERE dv.MaDoi = @MaDoi;
 
     IF @NgayDoi IS NULL
-        THROW 57012, N'Voucher không tồn tại.', 1;
+        THROW 59012, N'Voucher không tồn tại.', 1;
 
     IF @MaHVChu <> @MaHV
-        THROW 57013, N'Voucher không thuộc hội viên của hóa đơn (RB-REL-08).', 1;
+        THROW 59013, N'Voucher không thuộc hội viên của hóa đơn (RB-REL-08).', 1;
 
     IF @NgayLapUTC < @NgayDoi
-        THROW 57014, N'Hóa đơn không được lập trước thời điểm đổi voucher (RB-REL-08).', 1;
+        THROW 59014, N'Hóa đơn không được lập trước thời điểm đổi voucher (RB-REL-08).', 1;
 
     -- Dùng được đến hết ngày HanSuDung theo giờ Việt Nam.
     IF CONVERT(DATE, DATEADD(HOUR, 7, @NgayLapUTC)) > @HanSuDung
-        THROW 57015, N'Voucher đã hết hạn sử dụng (BR-LOY09).', 1;
+        THROW 59015, N'Voucher đã hết hạn sử dụng (BR-LOY09).', 1;
 
     IF EXISTS (SELECT 1 FROM dbo.HOA_DON WITH (UPDLOCK, HOLDLOCK) WHERE MaDoi = @MaDoi)
-        THROW 57016, N'Voucher đã được dùng cho hóa đơn khác (BR-BILL07).', 1;
+        THROW 59016, N'Voucher đã được dùng cho hóa đơn khác (BR-BILL07).', 1;
 
     SET @GiamGia = CASE WHEN @GiaTriGiam > @TongTien THEN @TongTien ELSE @GiaTriGiam END;
 END;
@@ -138,7 +141,7 @@ BEGIN
     SET XACT_ABORT ON;
 
     IF XACT_STATE() <> 1
-        THROW 57020, N'Ghi Loyalty phải chạy trong transaction thanh toán.', 1;
+        THROW 59020, N'Ghi Loyalty phải chạy trong transaction thanh toán.', 1;
 
     DECLARE @MaHV INT, @ThanhTien DECIMAL(18,0), @NgayLap DATETIME2(0);
 
@@ -147,7 +150,7 @@ BEGIN
     WHERE MaHD = @MaHD;
 
     IF @NgayLap IS NULL
-        THROW 57021, N'Không tìm thấy hóa đơn để ghi Loyalty.', 1;
+        THROW 59021, N'Không tìm thấy hóa đơn để ghi Loyalty.', 1;
 
     IF @MaHV IS NULL
         RETURN;
@@ -158,7 +161,7 @@ BEGIN
     WHERE MaHV = @MaHV;
 
     IF @MaTK IS NULL
-        THROW 57022, N'Hội viên chưa có tài khoản Loyalty (BR-LOY01).', 1;
+        THROW 59022, N'Hội viên chưa có tài khoản Loyalty (BR-LOY01).', 1;
 
     DECLARE @Diem INT = CONVERT(INT, FLOOR(@ThanhTien / 1000));
 

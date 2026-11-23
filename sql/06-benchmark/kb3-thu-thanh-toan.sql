@@ -1,3 +1,7 @@
+-- Thủ tục ghi vào bảng có filtered index/cột tính toán cần QUOTED_IDENTIFIER ON lúc tạo (lỗi 1934).
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
 -- KB3 / Quyên. Thử nghiệp vụ Task 6: thanh toán bán lẻ, gói, vé Spa, voucher và Loyalty.
 -- Chạy trên CSDL thử đã nạp Task 5 (kb3-doi-soat.sql phần 2 trả 0 dòng) và đã cài:
 --   Final.sql, sp-tao-dang-ky-goi-hoi-vien.sql, trg-giu-quyen-loi-goi-hoi-vien.sql,
@@ -32,11 +36,11 @@ GO
 SET XACT_ABORT OFF;   -- để TRY/CATCH của script ghi nhận lỗi rồi chạy ca tiếp theo
 
 IF @@TRANCOUNT <> 0
-    THROW 57900, N'Kết thúc transaction đang mở trước khi chạy script thử.', 1;
+    THROW 59900, N'Kết thúc transaction đang mở trước khi chạy script thử.', 1;
 
 IF OBJECT_ID(N'dbo.sp_LapHoaDonBanLe') IS NULL OR OBJECT_ID(N'dbo.sp_LapHoaDonGoi') IS NULL
    OR OBJECT_ID(N'dbo.sp_TaoDangKyGoi') IS NULL
-    THROW 57901, N'Chưa cài đủ thủ tục thanh toán và sp_TaoDangKyGoi.', 1;
+    THROW 59901, N'Chưa cài đủ thủ tục thanh toán và sp_TaoDangKyGoi.', 1;
 
 -- ============================================================
 -- 0. Chuẩn bị mã thật từ dữ liệu Task 5
@@ -99,15 +103,14 @@ SELECT @VC_SAI_CHU = dv.MaDoi FROM dbo.DOI_VOUCHER dv JOIN dbo.TAI_KHOAN_LOYALTY
 WHERE tk.MaHV = @HV_C AND dv.NgayDoi = '2026-10-25T02:00:00';
 
 DECLARE @GiamHopLe DECIMAL(18,0) = (
-    SELECT ud.GiaTriGiam FROM dbo.DOI_VOUCHER dv
-    JOIN dbo.UU_DAI_VOUCHER ud ON ud.MaUuDai = dv.MaUuDai
+    SELECT dv.GiaTriGiam FROM dbo.DOI_VOUCHER dv
     WHERE dv.MaDoi = @VC_HOP_LE);
 
 IF @HV_A IS NULL OR @HV_B IS NULL OR @HV_C IS NULL OR @CN IS NULL
    OR @SP_A IS NULL OR @SP_B IS NULL OR @GoiTron IS NULL OR @GoiPT IS NULL
    OR @NVBan IS NULL OR @NVBanKhac IS NULL OR @NVLeTan IS NULL
    OR @VC_HET_HAN IS NULL OR @VC_DA_DUNG IS NULL OR @VC_HOP_LE IS NULL OR @VC_SAI_CHU IS NULL
-    THROW 57902, N'Thiếu dữ liệu Task 5 (hội viên KB3, sản phẩm, gói T5-HUY, nhân sự hoặc voucher). Nạp lại theo task5-chung.md.', 1;
+    THROW 59902, N'Thiếu dữ liệu Task 5 (hội viên KB3, sản phẩm, gói T5-HUY, nhân sự hoặc voucher). Nạp lại theo task5-chung.md.', 1;
 
 -- Gói vé Spa tạm cho các ca vé Spa
 IF NOT EXISTS (SELECT 1 FROM dbo.GOI_DICH_VU WHERE TenGoi = N'KB3-THU Vé Spa lẻ')
@@ -127,7 +130,7 @@ DECLARE @CTB0 DECIMAL(18,0) = ISNULL((SELECT TongChiTieu FROM dbo.CHI_TIEU_THANG
     WHERE MaHV = @HV_B AND Nam = YEAR(@NgayVN) AND Thang = MONTH(@NgayVN)), 0);
 
 IF @TonB0 IS NULL OR @TonB0 < 1 OR @TonA0 IS NULL OR @TonA0 < 3
-    THROW 57903, N'Tồn SP_A cần ≥ 3 và SP_B cần ≥ 1 tại chi nhánh thử.', 1;
+    THROW 59903, N'Tồn SP_A cần ≥ 3 và SP_B cần ≥ 1 tại chi nhánh thử.', 1;
 
 SELECT @CN AS MaCN, @NVBan AS NVBanHang, @NVBanKhac AS NVBanHangCNKhac, @NVLeTan AS LeTan,
        @HV_A AS HV_A, @HV_B AS HV_B, @SP_A AS SP_A, @SP_B AS SP_B,
@@ -251,9 +254,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH05', N'Thiếu tồn: mua SP_B vượt tồn 1 cái', N'Lỗi 57107; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH05', N'Thiếu tồn: mua SP_B vượt tồn 1 cái', N'Lỗi 59107; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57107 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59107 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH06. Thiếu tồn khi gom dòng: từng dòng không vượt tồn, tổng thì vượt
 DELETE @DSP; INSERT @DSP VALUES (@SP_B, 1), (@SP_B, @TonB0);
@@ -265,9 +268,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH06', N'Thiếu tồn sau khi gom 2 dòng SP_B', N'Lỗi 57107; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH06', N'Thiếu tồn sau khi gom 2 dòng SP_B', N'Lỗi 59107; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57107 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59107 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH07. Voucher sai chủ
 DELETE @DSP; INSERT @DSP VALUES (@SP_A, 1);
@@ -279,9 +282,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH07', N'HV_A dùng voucher của HV_C', N'Lỗi 57013; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH07', N'HV_A dùng voucher của HV_C', N'Lỗi 59013; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57013 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59013 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH08. Voucher hết hạn
 EXEC #DauVet @DV = @Truoc OUTPUT; SET @Loi = 0;
@@ -292,9 +295,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH08', N'Voucher hết hạn (VC_HET_HAN)', N'Lỗi 57015; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH08', N'Voucher hết hạn (VC_HET_HAN)', N'Lỗi 59015; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57015 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59015 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH09. Voucher đã dùng
 -- VC_DA_DUNG hết hạn ngày 04/11/2026, nên ca này dùng mốc 20/10/2026 (còn hạn)
@@ -308,9 +311,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH09', N'Voucher đã dùng (VC_DA_DUNG)', N'Lỗi 57016; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH09', N'Voucher đã dùng (VC_DA_DUNG)', N'Lỗi 59016; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57016 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59016 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH10. Khách vãng lai dùng voucher
 EXEC #DauVet @DV = @Truoc OUTPUT; SET @Loi = 0;
@@ -321,9 +324,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH10', N'Khách vãng lai dùng voucher', N'Lỗi 57011; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH10', N'Khách vãng lai dùng voucher', N'Lỗi 59011; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57011 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59011 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH11. Nhân viên bán hàng của chi nhánh khác
 EXEC #DauVet @DV = @Truoc OUTPUT; SET @Loi = 0;
@@ -334,9 +337,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH11', N'NV bán hàng chi nhánh khác lập hóa đơn', N'Lỗi 57004; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH11', N'NV bán hàng chi nhánh khác lập hóa đơn', N'Lỗi 59004; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57004 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59004 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH12. Lễ tân lập hóa đơn bán lẻ (sai vai trò)
 EXEC #DauVet @DV = @Truoc OUTPUT; SET @Loi = 0;
@@ -347,9 +350,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH12', N'Lễ tân lập hóa đơn bán lẻ', N'Lỗi 57003; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH12', N'Lễ tân lập hóa đơn bán lẻ', N'Lỗi 59003; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57003 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59003 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH13. Phương thức thanh toán không hợp lệ
 EXEC #DauVet @DV = @Truoc OUTPUT; SET @Loi = 0;
@@ -360,9 +363,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH13', N'Phương thức thanh toán ViDienTu', N'Lỗi 57101; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH13', N'Phương thức thanh toán ViDienTu', N'Lỗi 59101; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57101 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59101 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- ============================================================
 -- B. GÓI VÀ VÉ SPA
@@ -468,9 +471,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH18', N'Hóa đơn trộn Trọn gói và vé Spa', N'Lỗi 57214; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH18', N'Hóa đơn trộn Trọn gói và vé Spa', N'Lỗi 59214; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57214 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59214 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH19. Vé Spa số lượng 2 trong một hóa đơn
 DELETE @DSG; INSERT @DSG VALUES (@GoiSpa, 2);
@@ -483,9 +486,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH19', N'Hai vé Spa trong một hóa đơn', N'Lỗi 57215; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH19', N'Hai vé Spa trong một hóa đơn', N'Lỗi 59215; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57215 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59215 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH20. Hóa đơn gói không có hội viên
 DELETE @DSG; INSERT @DSG VALUES (@GoiTron, 1);
@@ -498,9 +501,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH20', N'Hóa đơn gói không gắn hội viên', N'Lỗi 57203; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH20', N'Hóa đơn gói không gắn hội viên', N'Lỗi 59203; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57203 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59203 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH21. Nhân viên bán hàng lập hóa đơn gói (sai vai trò)
 EXEC #DauVet @DV = @Truoc OUTPUT; SET @Loi = 0;
@@ -512,9 +515,9 @@ END TRY
 BEGIN CATCH SET @Loi = ERROR_NUMBER(); END CATCH;
 IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
 EXEC #DauVet @DV = @Sau OUTPUT;
-INSERT #KQ VALUES (N'TH21', N'NV bán hàng lập hóa đơn gói', N'Lỗi 57003; dữ liệu không đổi',
+INSERT #KQ VALUES (N'TH21', N'NV bán hàng lập hóa đơn gói', N'Lỗi 59003; dữ liệu không đổi',
     CONCAT(N'Lỗi ', @Loi, IIF(@Truoc = @Sau, N'; dữ liệu không đổi', N'; DỮ LIỆU ĐÃ ĐỔI')),
-    IIF(@Loi = 57003 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
+    IIF(@Loi = 59003 AND @Truoc = @Sau, N'Đạt', N'KHÔNG ĐẠT'));
 
 -- TH22. Lỗi ở bước cuối hủy toàn bộ: mua mới Online.
 -- Hóa đơn và chi tiết đã được ghi, rồi sp_TaoDangKyGoi từ chối (chỉ cho Online khi gia hạn).

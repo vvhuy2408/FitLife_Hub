@@ -29,6 +29,10 @@ data-gen/output/
 .vscode/
 .idea/
 
+# Bàn giao context riêng trên máy cá nhân
+/HANDOFF.md
+HANDOFF-4.md
+
 # Môi trường Python
 __pycache__/
 *.pyc
@@ -37,3 +41,14 @@ venv/
 
 # Ảnh chụp màn hình tạm
 docs/bao-cao/images/tmp/
+
+# Frontend & Node.js (web/frontend/)
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
