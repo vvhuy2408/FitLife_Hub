@@ -1,4 +1,4 @@
-<# Kiểm tra lỗi/biên trên CSDL GUID do runner tạo. Thay đổi thử luôn ROLLBACK.
+﻿<# Kiểm tra lỗi/biên trên CSDL GUID do runner tạo. Thay đổi thử luôn ROLLBACK.
 Đối soát trong transaction dùng bản SQL trong bộ nhớ chỉ bỏ guard transaction;
 giữ nguyên toàn bộ phép kiểm dữ liệu. Không sửa script hoặc dữ liệu lưu bền.
 #>
@@ -67,6 +67,8 @@ SELECT @HV,c.MaCN,c.MaThietBi,x.T FROM task9_huy.Cong c CROSS JOIN
   Check (@($data.Tables[0].Rows | Where-Object {$_.GioVao -lt $lower -or $_.GioVao -ge $upper}).Count -eq 0) 'KB7 excludes lower-1s and exact upper bound'
  } finally {$null=Query 'IF @@TRANCOUNT>0 ROLLBACK;'}
  $finalAudit=Query $audit;Check $true 'Full audit passes after all rollback tests'
+ $beforeSessions=(Query 'SELECT COUNT(*) N FROM dbo.CHI_TIET_BUOI_TAP;').Tables[0].Rows[0].N
+ . (Join-Path $PSScriptRoot 'task9-thu-khoang-kb7.ps1')
  # KB1 dùng file tham chiếu chỉ đọc, ở mốc T cố định; không đo toàn giao dịch.
  foreach($member in $finalAudit.Tables[4].Rows) {
   $q=Get-Content (Join-Path $repo 'sql/06-benchmark/kb1-xac-thuc.sql') -Raw -Encoding UTF8

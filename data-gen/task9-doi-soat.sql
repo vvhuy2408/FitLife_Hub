@@ -80,13 +80,29 @@ SELECT * INTO #Mau FROM (
 ) b UNION ALL SELECT * FROM (
  SELECT TOP(1) 'RONG' VaiTro,MaHV,SoLuot FROM #TanSuat WHERE SoLuot=0 ORDER BY STT
 ) c;
+-- Manifest riêng hai cửa sổ; tổng số lượt dùng chọn mẫu không thay số dòng truy vấn.
+DECLARE @Ngan DATE=CASE WHEN DATEADD(DAY,-7,@Den)<@Tu THEN @Tu ELSE DATEADD(DAY,-7,@Den) END;
 SELECT m.*,th.MaQR,cg.MaThietBi,@Den MocTVN,@Tu TuNgayDai,
- CASE WHEN DATEADD(DAY,-7,@Den)<@Tu THEN @Tu ELSE DATEADD(DAY,-7,@Den) END TuNgayNgan,@Den DenNgayLoaiTru,
+ @Ngan TuNgayNgan,@Den DenNgayLoaiTru,
  (SELECT COUNT(*) FROM dbo.DANG_KY_GOI d WHERE d.MaHV=m.MaHV) SoGoi,
- (SELECT COUNT(*) FROM dbo.LICH_HEN_PT lh JOIN dbo.CHI_TIET_BUOI_TAP bt ON bt.MaLichHen=lh.MaLichHen WHERE lh.MaHV=m.MaHV AND lh.TrangThai=N'HoanThanh') SoBuoiPT,
- (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH cs WHERE cs.MaHV=m.MaHV) SoInBody,
+ (SELECT COUNT(*) FROM dbo.LICH_SU_CHECKIN l WHERE l.MaHV=m.MaHV
+   AND l.GioVao>=DATEADD(HOUR,-7,CONVERT(DATETIME2(0),@Tu)) AND l.GioVao<DATEADD(HOUR,-7,CONVERT(DATETIME2(0),@Den))) SoLuotDai,
+ (SELECT COUNT(*) FROM dbo.LICH_SU_CHECKIN l WHERE l.MaHV=m.MaHV
+   AND l.GioVao>=DATEADD(HOUR,-7,CONVERT(DATETIME2(0),@Ngan)) AND l.GioVao<DATEADD(HOUR,-7,CONVERT(DATETIME2(0),@Den))) SoLuotNgan,
  (SELECT COUNT(*) FROM dbo.LICH_HEN_PT lh JOIN dbo.CHI_TIET_BUOI_TAP bt ON bt.MaLichHen=lh.MaLichHen
- JOIN dbo.DANH_GIA_PT dg ON dg.MaBuoiTap=bt.MaBuoiTap WHERE lh.MaHV=m.MaHV) SoDanhGia
+   JOIN dbo.NHAN_SU ns ON ns.MaNV=lh.MaHLV LEFT JOIN dbo.DANH_GIA_PT dg ON dg.MaBuoiTap=bt.MaBuoiTap
+   WHERE lh.MaHV=m.MaHV AND lh.TrangThai=N'HoanThanh' AND lh.NgayTap>=@Tu AND lh.NgayTap<@Den) SoBuoiPTDai,
+ (SELECT COUNT(*) FROM dbo.LICH_HEN_PT lh JOIN dbo.CHI_TIET_BUOI_TAP bt ON bt.MaLichHen=lh.MaLichHen
+   JOIN dbo.NHAN_SU ns ON ns.MaNV=lh.MaHLV LEFT JOIN dbo.DANH_GIA_PT dg ON dg.MaBuoiTap=bt.MaBuoiTap
+   WHERE lh.MaHV=m.MaHV AND lh.TrangThai=N'HoanThanh' AND lh.NgayTap>=@Ngan AND lh.NgayTap<@Den) SoBuoiPTNgan,
+ (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH cs WHERE cs.MaHV=m.MaHV AND cs.NgayDo>=@Tu AND cs.NgayDo<@Den) SoInBodyDai,
+ (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH cs WHERE cs.MaHV=m.MaHV AND cs.NgayDo>=@Ngan AND cs.NgayDo<@Den) SoInBodyNgan,
+ (SELECT COUNT(*) FROM dbo.LICH_HEN_PT lh JOIN dbo.CHI_TIET_BUOI_TAP bt ON bt.MaLichHen=lh.MaLichHen
+   JOIN dbo.DANH_GIA_PT dg ON dg.MaBuoiTap=bt.MaBuoiTap
+   WHERE lh.MaHV=m.MaHV AND lh.TrangThai=N'HoanThanh' AND lh.NgayTap>=@Tu AND lh.NgayTap<@Den) SoDanhGiaDai,
+ (SELECT COUNT(*) FROM dbo.LICH_HEN_PT lh JOIN dbo.CHI_TIET_BUOI_TAP bt ON bt.MaLichHen=lh.MaLichHen
+   JOIN dbo.DANH_GIA_PT dg ON dg.MaBuoiTap=bt.MaBuoiTap
+   WHERE lh.MaHV=m.MaHV AND lh.TrangThai=N'HoanThanh' AND lh.NgayTap>=@Ngan AND lh.NgayTap<@Den) SoDanhGiaNgan
 FROM #Mau m JOIN dbo.THE_HOI_VIEN th ON th.MaHV=m.MaHV AND th.MaQR LIKE 'T9-HUY-%'
 CROSS JOIN (SELECT TOP(1) MaThietBi FROM task9_huy.Cong ORDER BY STT) cg ORDER BY m.VaiTro;
 SELECT N'PT_INBODY_DANHGIA' PhuThuoc,

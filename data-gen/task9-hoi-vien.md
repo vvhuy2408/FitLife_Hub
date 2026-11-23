@@ -4,7 +4,7 @@ Phạm vi: hội viên/gói → nhận hóa đơn → đăng ký/thẻ → log c
 
 ## Cách chạy độc lập
 
-Chạy PowerShell tại thư mục gốc repo, dùng tài khoản Windows có quyền tạo CSDL trên SQL Server đã cài. Runner luôn tạo tên `FitLife_Task9_Huy_<GUID>` mới và giữ lại CSDL/minh chứng; không nhận tên CSDL nhóm để ghi vào.
+Chạy Windows PowerShell 5.1 hoặc PowerShell 7 tại thư mục gốc repo, dùng tài khoản Windows có quyền tạo CSDL trên SQL Server đã cài. Runner luôn tạo tên `FitLife_Task9_Huy_<GUID>` mới và giữ lại CSDL/minh chứng; không nhận tên CSDL nhóm để ghi vào.
 
 ```powershell
 # Thử nhỏ trước: 120 hội viên, 300 đăng ký, 4.200 log trong 7 ngày.
@@ -58,8 +58,8 @@ Runner ghi vào `../_artifacts/task9-huy-<GUID>/`. Các file CSV/JSON sinh ra kh
 - `moi-truong-0.json`: máy, phiên bản/edition SQL Server, compatibility. `nguon-sha256.json`: SHA-256 các file SQL đã dùng. `ket-qua.txt`: transcript.
 - `doi-soat-0.json`: số lỗi theo tiêu chí; phải bằng 0. Kiểm số lượng, liên kết, tiền/số lượng gói trong hóa đơn, quyền lịch sử, cổng/chi nhánh/giờ mở, bộ đếm PT và trạng thái FK/CHECK.
 - `doi-soat-1.json`: số dòng từng bảng của Huy; `doi-soat-2.json`: theo tháng VN/chi nhánh; `doi-soat-3.json`: theo giờ VN.
-- `doi-soat-4.json`: mã mẫu `IT`, `NHIEU`, `RONG`, QR/cổng, T, khoảng ngắn/dài và số dòng thực tế từng nhánh. `doi-soat-5.json` ghi rõ phụ thuộc PT, không chuyển số dòng 0 thành kết luận đã đủ dữ liệu PT.
-- `kb7-*.json`: kết quả chạy các file SELECT thật, đối chiếu số dòng theo manifest; chưa phải số đo hiệu năng. Truy vấn không thay phân quyền API.
+- `doi-soat-4.json`: mã mẫu `IT`, `NHIEU`, `RONG`, QR/cổng, T, khoảng ngắn/dài và số dòng thực tế từng nhánh. Từ bản sửa 23/11, dùng `SoLuotNgan/Dai`, `SoBuoiPTNgan/Dai`, `SoInBodyNgan/Dai`, `SoDanhGiaNgan/Dai`; `SoGoi` là snapshot chung hai khoảng. `SoLuot` giữ làm tổng lượt để chọn mẫu, không dùng thay số dòng của cửa sổ ngắn. `doi-soat-5.json` ghi rõ phụ thuộc PT, không chuyển số dòng 0 thành kết luận đã đủ dữ liệu PT.
+- `kb7-<vai trò>-<Ngan/Dai>-<nhánh>-0.json`: kết quả SELECT thật; `kb7-so-dong-theo-khoang-0.json/csv` ghi ngày, số dòng manifest/thực tế của từng mẫu, khoảng và nhánh; chưa phải số đo hiệu năng. Truy vấn không thay phân quyền API.
 
 Kiểm tra thêm lỗi/biên trên CSDL nhỏ do runner vừa tạo:
 
@@ -86,3 +86,16 @@ Các đường dẫn `_artifacts` là minh chứng local trong thư mục cha, k
 ## Phần còn chờ
 
 Chờ Quyên ghép hóa đơn/Loyalty thật, Vỹ cung cấp lịch sử PT/InBody/đánh giá có dữ liệu dương tính và review, Mỹ đối soát báo cáo từ log. Bản này hoàn thành bộ sinh và đối soát riêng phần Huy; không xác nhận bộ lớn toàn nhóm đã chốt. Phép đo A/B, index/partition, logical reads, CPU, elapsed và Actual Execution Plan thuộc phần tiếp theo của Task 9, chưa thực hiện trong bàn giao này.
+
+## Kiểm tra review ngày 23/11/2026
+
+Cả hai ý review đúng trên commit `ae880fd` của `task-09/huy`.
+
+- Runner UTF-8 không BOM có dấu tiếng Việt. Windows PowerShell `5.1.26100.9818` đọc mặc định sai mã và báo `Unexpected token` tại dòng 15. Đã lưu runner, script kiểm thử và hai helper Task 9 bằng **UTF-8 có BOM**; không bắt buộc người dùng cài PowerShell 7. Khi sửa file nhớ giữ BOM. Đọc SQL vẫn ghi rõ `-Encoding UTF8`.
+- Bản cũ có ngày ngắn/dài trong manifest nhưng chỉ kiểm truy vấn ở khoảng dài. Tổng PT/InBody/đánh giá không lọc ngày nên có thể lệch khi ghép dữ liệu Vỹ. Đã thay bằng số đếm riêng từng khoảng, dùng `NgayTap` cho buổi PT/đánh giá, `NgayDo` cho InBody và biên VN đổi UTC cho check-in. Buổi chưa đánh giá vẫn được đếm ở nhánh PT vì dùng LEFT JOIN; nhiều lần InBody vẫn là nhiều dòng.
+- Trường `SoBuoiPT`, `SoInBody`, `SoDanhGia` không phân biệt khoảng ở manifest cũ được thay bằng các trường hậu tố `Ngan`/`Dai`. Không sửa các truy vấn benchmark. Nhánh GOI không lọc ngày; cùng một số `SoGoi` cho cả hai khoảng.
+- Runner chạy cả hai cửa sổ qua [helper đối chiếu](../scripts/task9-kiem-tra-kb7.ps1), lưu kết quả từng nhánh và bảng số dòng riêng. Bộ nhỏ chỉ có 7 ngày nên ngắn/dài bằng nhau; dùng fixture bổ sung có khoảng dài 01/10–01/11 và ngắn 25/10–01/11 để phát hiện lỗi đếm.
+
+Runner trên Windows PowerShell 5.1 đạt **39/39**, [tổng kết](../../_artifacts/task9-huy-985cf2e594a742719bf46b6b14f46a05/tong-ket.json), [bảng số dòng](../../_artifacts/task9-huy-985cf2e594a742719bf46b6b14f46a05/kb7-so-dong-theo-khoang-0.json). Lượt kiểm PowerShell 7 cũng đạt 39/39. Bộ lỗi/biên mở rộng đạt **26/26**, trong đó fixture độc lập có PT ngắn/dài **2/3**, InBody **3/4**, đánh giá **0/1**, dữ liệu đúng cận dưới được lấy và đúng cận trên bị loại; [kết quả](../../_artifacts/task9-huy-985cf2e594a742719bf46b6b14f46a05/kiem-tra-loi-bien.json), [số dòng fixture](../../_artifacts/task9-huy-985cf2e594a742719bf46b6b14f46a05/kb7-fixture-theo-khoang.json). Fixture PT chỉ để kiểm SELECT và rollback sau chạy; không thay dữ liệu nghiệp vụ Vỹ.
+
+Đã kiểm chỉ đọc lại trên bộ lớn 1.656.000 log còn giữ từ 20/11, không sinh lại. Đạt **38/38** (14 tiêu chí audit và 24 so sánh KB7, không chạy lại DBCC trong lượt chỉ đọc này). Mẫu ít MaHV 18306 có **1/22** lượt ngắn/dài; mẫu nhiều MaHV 1 có **11/138**; mẫu rỗng 36001 có **0/0**. [Manifest mới](../../_artifacts/task9-review-large-20261123/ma-mau.json), [bảng đối chiếu](../../_artifacts/task9-review-large-20261123/so-dong.json), [tổng kết](../../_artifacts/task9-review-large-20261123/tong-ket.json). Bộ lớn chưa ghép PT/InBody dương tính nên các số đó vẫn 0; kiểm cửa sổ dương tính dựa vào fixture rollback riêng, không coi đó là đã hoàn tất tích hợp dữ liệu nhóm.

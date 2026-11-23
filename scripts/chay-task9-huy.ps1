@@ -1,4 +1,4 @@
-<# Tạo CSDL GUID mới, giữ CSDL/minh chứng. Không ghi CSDL nhóm, không đo A/B.
+﻿<# Tạo CSDL GUID mới, giữ CSDL/minh chứng. Không ghi CSDL nhóm, không đo A/B.
 Fixture hóa đơn chỉ để thử độc lập pipeline Huy; Quyên thay bằng hóa đơn thật khi ghép.
 #>
 param(
@@ -79,22 +79,13 @@ try {
  foreach($row in $audit.Tables[0].Rows) {Check ($row.SoLoi -eq 0) $row.TieuChi}
  $constraint=Query 'DBCC CHECKCONSTRAINTS WITH ALL_CONSTRAINTS;'
  Check ((@($constraint.Tables | Where-Object {$_.Rows.Count -gt 0})).Count -eq 0) 'DBCC CHECKCONSTRAINTS'
- # Chạy các file KB7 thật; so số dòng với phép đếm độc lập.
- foreach($m in $audit.Tables[4].Rows) {
-  foreach($branch in @('checkin','goi','pt-danh-gia','inbody')) {
-   $relative="sql/06-benchmark/kb7-$branch.sql";$path=Join-Path $repo $relative
-   $sources.Add([pscustomobject]@{Path=$relative;SHA256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash})
-   $query=Get-Content -LiteralPath $path -Raw -Encoding UTF8
-   $query=$query.Replace('DECLARE @MaHV INT = NULL;',"DECLARE @MaHV INT = $($m.MaHV);")
-   $query=$query.Replace("'20261025'",$config.TuNgay).Replace("'20261101'",$config.DenNgay)
-   $data=Query $query
-   $expected=switch($branch){'checkin'{$m.SoLuot};'goi'{$m.SoGoi};'pt-danh-gia'{$m.SoBuoiPT};'inbody'{$m.SoInBody}}
-   Check ($data.Tables[0].Rows.Count -eq $expected) "KB7 $($m.VaiTro) $branch = $expected rows"
-   Save-Data $data "kb7-$($m.VaiTro)-$branch"
-  }
- }
+ # Chạy đủ hai khoảng trên các file KB7 thật. Nhánh GOI luôn trả snapshot toàn bộ.
+ foreach($file in @('scripts/chay-task9-huy.ps1','scripts/task9-kiem-tra-kb7.ps1','sql/06-benchmark/kb7-checkin.sql','sql/06-benchmark/kb7-goi.sql','sql/06-benchmark/kb7-pt-danh-gia.sql','sql/06-benchmark/kb7-inbody.sql')) { $sources.Add([pscustomobject]@{Path=$file;SHA256=(Get-FileHash -LiteralPath (Join-Path $repo $file) -Algorithm SHA256).Hash}) }
+ . (Join-Path $PSScriptRoot 'task9-kiem-tra-kb7.ps1')
+ $history=Test-Kb7Windows $audit.Tables[4] -SaveResults
+ Save-Data $history 'kb7-so-dong-theo-khoang'
  # Lưu trạng thái hoàn tất; số đo ở đây là thời gian chuẩn bị, không phải benchmark.
- $summary=[ordered]@{Status='PASS';Database=$name;Server=$ServerInstance;QuyMo=$QuyMo;Config=$config;Checks=$checks;
+ $summary=[ordered]@{PowerShellVersion=$PSVersionTable.PSVersion.ToString();Status='PASS';Database=$name;Server=$ServerInstance;QuyMo=$QuyMo;Config=$config;Checks=$checks;
   StartedUTC=$started.ToString('o');FinishedUTC=[datetime]::UtcNow.ToString('o');
   Scope='Huy generation and reconciliation only; isolated invoice fixture; PT history pending Vy; no A/B measured'}
  $summary | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $OutputDirectory 'tong-ket.json') -Encoding UTF8
