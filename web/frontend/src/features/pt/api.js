@@ -2,56 +2,46 @@
 // FILE: src/features/pt/api.js
 // Phụ trách: Vỹ (KB6 — Lịch dạy, Hoàn thành buổi tập, InBody)
 // ================================================================
-export const USE_MOCK = true
+export const USE_MOCK = import.meta.env.VITE_PT_USE_MOCK !== 'false'
 export const BASE_URL = '/api'
 
 import { MOCK_LICH_HEN_PT, MOCK_INBODY } from '../../mock'
+import { requestPt } from './client'
 
-const delay = (ms = 350) => new Promise(r => setTimeout(r, ms))
+export async function getPtSession() {
+  if (USE_MOCK) return { success: true, data: { role: 'PT', maHLV: 77704 } }
+  return requestPt('/session')
+}
 
-export async function getLichDayPT(maHLV, ngayTap) {
-  await delay()
+// Mã PT lấy từ token ở máy chủ; giữ tham số cũ để component gọi tương thích.
+export async function getLichDayPT(_maHLV, ngayTap) {
   if (USE_MOCK) return { success: true, data: MOCK_LICH_HEN_PT.filter(l => !ngayTap || l.NgayTap === ngayTap) }
-  const res = await fetch(`${BASE_URL}/pt/lich-day?maHLV=${maHLV}&ngayTap=${ngayTap}`)
-  return res.json()
+  const query = new URLSearchParams({ ngayTap })
+  return requestPt(`/lich-day?${query}`)
 }
 
 export async function hoanThanhBuoiTap(maLichHen, payload) {
-  await delay(500)
   if (USE_MOCK) return { success: true, data: { MaBuoiTap: Date.now() } }
-  const res = await fetch(`${BASE_URL}/pt/lich-hen/${maLichHen}/hoan-thanh`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  })
-  return res.json()
+  return requestPt(`/lich-hen/${maLichHen}/hoan-thanh`, { method: 'POST', body: payload })
 }
 
 export async function getInBodyBuoiTap(maBuoiTap) {
-  await delay()
-  if (USE_MOCK) return { success: true, data: MOCK_INBODY }
-  const res = await fetch(`${BASE_URL}/pt/buoi-tap/${maBuoiTap}/inbody`)
-  return res.json()
+  if (USE_MOCK) return { success: true, data: MOCK_INBODY.map(ib => ({
+    ...ib,
+    TyLeMo_PBF: ib.TyLeMo_PBF ?? ib.TyLeMoPBF,
+    KhoiLuongCo_SMM: ib.KhoiLuongCo_SMM ?? ib.KhoiLuongCoSMM,
+  })) }
+  return requestPt(`/buoi-tap/${maBuoiTap}/inbody`)
 }
 
 export async function themInBody(maBuoiTap, payload) {
-  await delay(400)
-  if (USE_MOCK) return { success: true, data: { MaInBody: Date.now(), BMI: (payload.canNang / ((payload.chieuCao/100)**2)).toFixed(1) } }
-  const res = await fetch(`${BASE_URL}/pt/buoi-tap/${maBuoiTap}/inbody`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  })
-  return res.json()
+  if (USE_MOCK) return { success: true, data: {
+    MaInBody: Date.now(), BMI: Number((Number(payload.canNang) / ((Number(payload.chieuCao) / 100) ** 2)).toFixed(2)),
+  } }
+  return requestPt(`/buoi-tap/${maBuoiTap}/inbody`, { method: 'POST', body: payload })
 }
 
-export async function capNhatInBody(maInBody, payload) {
-  await delay(400)
-  if (USE_MOCK) return { success: true }
-  const res = await fetch(`${BASE_URL}/pt/inbody/${maInBody}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  })
-  return res.json()
+export async function capNhatInBody(maInBody, payload, maBuoiTap) {
+  if (USE_MOCK) return { success: true, data: { MaInBody: maInBody } }
+  return requestPt(`/buoi-tap/${maBuoiTap}/inbody/${maInBody}`, { method: 'PUT', body: payload })
 }

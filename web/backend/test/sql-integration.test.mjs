@@ -14,9 +14,9 @@ test('Task8 Vỹ: HTTP nối thủ tục PT thật trong SQL Server 2022', {
   for (const key of ['maHV', 'maHV2', 'maHLV', 'maHLV2', 'maDK', 'maDK2', 'maCN', 'maCa', 'maCa2']) {
     assert.ok(Number.isSafeInteger(f[key]) && f[key] > 0, `Fixture ${key} hợp lệ`);
   }
-  const { connectDatabase } = await import('../server/database.mjs');
-  const { createSqlPtRepository } = await import('../server/pt/repository.mjs');
-  const { createApp } = await import('../server/app.mjs');
+  const { connectDatabase } = await import('../src/db/database.mjs');
+  const { createSqlPtRepository } = await import('../src/modules/pt/repository.mjs');
+  const { createApp } = await import('../src/app.mjs');
   const { pool, sql } = await connectDatabase();
   let server;
   t.after(async () => {

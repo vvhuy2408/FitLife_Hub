@@ -1,6 +1,6 @@
 import express from 'express';
-import { createPtRouter } from './pt/router.mjs';
-import { createDemoAuthentication } from './auth.mjs';
+import { createPtRouter } from './modules/pt/router.mjs';
+import { createDemoAuthentication } from './middleware/auth.mjs';
 
 export function createApp({ repository, identities, authenticate }) {
   const app = express();
