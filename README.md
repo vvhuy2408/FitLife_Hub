@@ -50,4 +50,6 @@ Task 7 phần Vỹ bổ sung hoàn thành buổi/hoa hồng, InBody, đánh giá
 
 Task 9 phần Vỹ có [bộ sinh lịch PT, buổi tập và InBody](data-gen/task9-pt/README.md), kèm hướng dẫn chạy, số dòng và mã mẫu bàn giao Quyên. Đã kiểm tra trên CSDL cô lập; chưa ghép seed chung hoặc đo hiệu năng A/B.
 
+[Bộ đo Task 9 KB2/KB6](sql/06-benchmark/task9-pt/README.md) đã đối soát A/B trên fixture nhỏ, giữ unique filtered index và lưu riêng tranh ca/tranh buổi cuối. Chế độ đo chính thức từ 24/11/2026 mới thu năm lượt và Actual Plan riêng; ngày 23/11 chưa có số đo chính thức.
+
 Web dùng chung hai thư mục: [frontend React](web/frontend/README.md) và [backend Node.js](web/backend/README.md). Module PT của Vỹ nằm trong `web/backend/src/modules/pt/`; đặt/hủy lịch, xem lịch dạy, hoàn thành buổi và InBody gọi SQL Server thật. [Ảnh và kết quả ngày 23/11/2026](docs/bao-cao/images/task8-vy/2026-11-23/ket-qua-thu.md) dùng fixture cô lập; chưa xác nhận seed/đăng nhập chung.
