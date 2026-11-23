@@ -1,4 +1,4 @@
-import { ApiError } from './errors.mjs';
+import { ApiError } from './api-errors.mjs';
 export function fields(value, allowed) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(k => !allowed.includes(k)))
     throw new ApiError(400, 'VALIDATION', 'Yêu cầu thiếu dữ liệu hoặc chứa trường ngoài hợp đồng API.');

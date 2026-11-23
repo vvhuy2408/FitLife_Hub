@@ -2,11 +2,14 @@ import assert from 'node:assert/strict';
 import { randomUUID, randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { connectDatabase } from '../server/database.mjs';
-import { createSqlRepository } from '../server/repository.mjs';
-import { createApp } from '../server/app.mjs';
-import { hashToken } from '../server/auth.mjs';
-import { createHuyClient } from '../../frontend/src/features/huy-client.mjs';
+import { connectDatabase } from '../../src/db/database.mjs';
+import { createMemberRepository } from '../../src/modules/hoi-vien/repository.mjs';
+import { createCheckInRepository } from '../../src/modules/check-in/repository.mjs';
+import { createSessionRepository } from '../../src/db/session-repository.mjs';
+import { createSqlPtRepository } from '../../src/modules/pt/repository.mjs';
+import { createApp } from '../../src/app.mjs';
+import { hashToken } from '../../src/middleware/auth.mjs';
+import { createHuyClient } from '../../../frontend/src/features/huy-client.mjs';
 
 test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch sử và đánh giá đúng chủ', { timeout: 120000 }, async t => {
   const name = 'FitLife_Task8_Huy_Test_' + randomUUID().replaceAll('-', '');
@@ -22,14 +25,14 @@ test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch
     connection = await connectDatabase({ ...env, MSSQL_DATABASE: name });
     const version = (await connection.pool.request().query("SELECT @@VERSION AS Version, compatibility_level AS Compat FROM sys.databases WHERE name=DB_NAME();")).recordset[0];
     console.log(`Database: ${name}; SQL: ${version.Version.split('\n')[0]}; compatibility: ${version.Compat}`);
-    const ddl = await file('../../../sql/01-schema/Final.sql');
+    const ddl = await file('../../../../sql/01-schema/Final.sql');
     const prefix = /^\s*USE\s+master\s*;?\s*GO\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*GO\s*USE\s+FitLifeHubDB\s*;?\s*GO\s*/i;
     assert.ok(prefix.test(ddl), 'Final.sql preamble must match before creating test schema');
     const body = ddl.replace(prefix, ''); assert.ok(!/\b(?:USE\s|CREATE\s+DATABASE)/i.test(body));
     await batches(body);
     for (const path of ['sp-kiem-tra-check-in-hoi-vien.sql', 'sp-tao-dang-ky-goi-hoi-vien.sql', 'sp-thanh-toan-chung-hoa-don.sql', 'sp-thanh-toan-goi-hoa-don.sql', 'sp-gui-danh-gia-pt.sql'])
-      await batches(await file('../../../sql/04-procedure-function/' + path));
-    await batches(await file('../server/quyen-service.sql'));
+      await batches(await file('../../../../sql/04-procedure-function/' + path));
+    await batches(await file('../../src/modules/hoi-vien/quyen-service-huy.sql'));
     await batches(await file('./fixture.sql'));
     const tokens = Object.fromEntries(['staff','member','other','empty','device'].map(k => [k, randomBytes(32).toString('base64url')]));
     const identities = [
@@ -37,7 +40,12 @@ test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch
       ...[['member',1],['other',2],['empty',3]].map(([key,maHV]) => ({ role:'HoiVien',maHV,tokenHash:hashToken(tokens[key]) })),
       { role:'ThietBi', maThietBi:2, tokenHash:hashToken(tokens.device) },
     ];
-    const app = createApp({ identities, repository:createSqlRepository(connection.pool,connection.sql) });
+    const app = createApp({ identities,
+      ptRepository:createSqlPtRepository(connection.pool,connection.sql),
+      checkInRepository:createCheckInRepository(connection.pool,connection.sql),
+      memberRepository:createMemberRepository(connection.pool,connection.sql),
+      sessionRepository:createSessionRepository(connection.pool,connection.sql),
+    });
     server = await new Promise(resolve => { const listener = app.listen(0,'127.0.0.1',() => resolve(listener)); });
     const baseUrl = `http://127.0.0.1:${server.address().port}/api`;
     const client = actor => createHuyClient({ baseUrl, getToken:() => tokens[actor] });
@@ -62,6 +70,10 @@ test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch
       assert.deepEqual((await staff('/check-in/thiet-bi')).data.map(g=>g.MaThietBi),[1,3]);
       await assert.rejects(scan('TASK8-A',2),e=>e.status===403);
       await assert.rejects(scan('TASK8-A',1,client('device')),e=>e.status===403);
+      // Cùng một token hội viên truy cập được hai module trên một app/pool chung.
+      const [ptSession, ptRegistrations] = await Promise.all([other('/pt/session'),other('/pt/dang-ky')]);
+      assert.equal(ptSession.data.maHV,2); assert.equal(ptRegistrations.data.length,1);
+      await assert.rejects(staff('/pt/session'),e=>e.status===401);
     });
     await t.test('Không quyền gói, thẻ khóa, cổng hỏng: từ chối và không ghi log', async () => {
       for (const [qr,gate,code] of [['TASK8-A',1,'GOI_KHONG_DU_DIEU_KIEN'],['TASK8-LOCKED',1,'THE_KHONG_HOP_LE'],['TASK8-A',3,'CONG_KHONG_HOP_LE']]) {

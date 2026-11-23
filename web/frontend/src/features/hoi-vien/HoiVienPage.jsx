@@ -15,6 +15,7 @@ import { useHuySession } from '../huy-session'
 
 const vnDay = value => new Date(value + 7 * 3600000).toISOString().slice(0, 10)
 const TABS = ['Đặt & Hủy lịch PT', 'Lịch sử Check-in', 'Buổi tập, Đánh giá & InBody']
+const EMPTY_PT_PACKAGES = []
 
 export default function HoiVienPage() {
   const { addToast, setApiLatency, currentAccount } = useApp()
@@ -136,8 +137,8 @@ export default function HoiVienPage() {
         <div className="p-5">
           {/* Giữ tab PT được mount để không mất lựa chọn khi chuyển tab. */}
           <div hidden={activeTab !== 0}>
-            {currentAccount.MaHV
-              ? <DatLichPTTab key={currentAccount.MaHV} maHV={currentAccount.MaHV} dsGoi={visible ? dsGoi : USE_PT_MOCK ? MOCK_DANG_KY : []} />
+            {(!USE_PT_MOCK || currentAccount.MaHV)
+              ? <DatLichPTTab key={USE_PT_MOCK ? currentAccount.MaHV : 'pt-session'} maHV={currentAccount.MaHV} dsGoi={visible ? dsGoi : USE_PT_MOCK ? MOCK_DANG_KY : EMPTY_PT_PACKAGES} />
               : <p className="text-sm text-slate-500">Chọn tài khoản hội viên để đặt lịch PT.</p>}
           </div>
 

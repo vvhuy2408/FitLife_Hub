@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { test, before, after, beforeEach } from 'node:test';
 import express from 'express';
-import { createApp, createHuyRouter } from '../server/app.mjs';
-import { hashToken } from '../server/auth.mjs';
-import { normalizeRow, createSqlRepository } from '../server/repository.mjs';
+import { createApp as createSharedApp } from '../../src/app.mjs';
+import { createMemberRouter } from '../../src/modules/hoi-vien/router.mjs';
+import { hashToken, validateIdentities } from '../../src/middleware/auth.mjs';
+import { normalizeRow } from '../../src/utils/sql-results.mjs';
+import { createCheckInRepository } from '../../src/modules/check-in/repository.mjs';
 let server, base, failure, writes, reads;
 const tokens = { member: 'm'.repeat(40), staff: 's'.repeat(40), device: 'd'.repeat(40) };
 const identities = [
@@ -23,7 +25,7 @@ const repository = {
   rate: async (hv, data) => { writes.push([hv, data]); if (failure) throw failure; return { MaDanhGia: 99 }; },
 };
 before(async () => {
-  const app = createApp({ repository, identities });
+  const app = createSharedApp({ checkInRepository: repository, memberRepository: repository, sessionRepository: repository, identities });
   server = await new Promise(resolve => { const listener = app.listen(0, '127.0.0.1', () => resolve(listener)); });
   base = `http://127.0.0.1:${server.address().port}/api`;
 });
@@ -95,16 +97,37 @@ test('Normalization keeps dates and BIGINT log IDs; repository binds inputs, nev
   const params = [];
   const sql = { Int: 'INT', VarChar: n => `VARCHAR(${n})` };
   const req = { input(name, type, value) { params.push([name, type, value]); return this }, async execute(name) { assert.equal(name, 'dbo.sp_KiemTraCheckIn'); return { recordset: [{ DuocVao: false }] } } };
-  const repo = createSqlRepository({ request: () => req }, sql);
+  const repo = createCheckInRepository({ request: () => req }, sql);
   await repo.checkIn({ MaQR: "'; DROP TABLE X;--", MaThietBi: 1 });
   assert.deepEqual(params, [['MaQR', 'VARCHAR(8000)', "'; DROP TABLE X;--"], ['MaThietBi', 'INT', 1]]);
 });
 test('Huy router leaves PT, sales and reports for their owners when mounted together', async () => {
   const app = express();
-  app.use('/api', createHuyRouter({ repository, authenticate() { throw new Error('Must not authenticate other modules'); } }));
+  app.use('/api', createMemberRouter({ repository, sessionRepository: repository, authenticate() { throw new Error('Must not authenticate other modules'); } }));
   for (const path of ['/pt/demo', '/hoa-don/goi', '/bao-cao/demo']) app.get('/api' + path, (_req,res) => res.json({ owner: 'other' }));
   const listener = await new Promise(resolve => { const value = app.listen(0,'127.0.0.1',()=>resolve(value)); });
   try {
     for (const path of ['/pt/demo', '/hoa-don/goi', '/bao-cao/demo']) assert.equal((await fetch(`http://127.0.0.1:${listener.address().port}/api${path}`)).status,200);
   } finally { listener.closeAllConnections(); await new Promise(resolve=>listener.close(resolve)); }
+});
+test('Shared identity store validates all supported roles and rejects missing branch or duplicate hash', () => {
+  const staff = { role:'LeTan',maNV:21,maCN:1,tokenHash:hashToken('staff') };
+  const pt = { role:'PT',maHLV:31,tokenHash:hashToken('pt') };
+  assert.equal(validateIdentities([...identities,pt]).length,4);
+  assert.deepEqual(validateIdentities([{...staff,role:'QuanLy'}])[0],{...staff,role:'QuanLy'});
+  for(const input of [[{...staff,maCN:0}],[{...staff,maCN:undefined}],[{...pt,maHLV:'31'}],[staff,{...staff,tokenHash:staff.tokenHash.toUpperCase()}]])
+    assert.throws(()=>validateIdentities(input));
+});
+test('One app accepts the same member credential in PT and Huy while preserving role boundaries', async () => {
+  const ptToken='p'.repeat(40);
+  const app=createSharedApp({ ptRepository:{getRegistrations:async maHV=>[{MaHV:maHV}]},checkInRepository:repository,
+    memberRepository:repository,sessionRepository:repository,
+    identities:[...identities,{role:'PT',maHLV:31,tokenHash:hashToken(ptToken)}] });
+  const listener=await new Promise(resolve=>{const value=app.listen(0,'127.0.0.1',()=>resolve(value));});
+  const base=`http://127.0.0.1:${listener.address().port}/api`;
+  try {
+    for(const path of ['/pt/dang-ky','/hoi-vien/11/dang-ky']) assert.equal((await fetch(base+path,{headers:{Authorization:`Bearer ${tokens.member}`}})).status,200);
+    assert.equal((await fetch(base+'/pt/session',{headers:{Authorization:`Bearer ${tokens.staff}`}})).status,401);
+    assert.equal((await fetch(base+'/hoi-vien/11/dang-ky',{headers:{Authorization:`Bearer ${ptToken}`}})).status,403);
+  } finally {listener.closeAllConnections();await new Promise(resolve=>listener.close(resolve));}
 });

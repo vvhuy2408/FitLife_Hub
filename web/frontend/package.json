@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:huy": "node --test test/huy-pages.test.mjs"
+    "test:huy": "node --test --test-concurrency=1 test/huy-pages.test.mjs test/pt-parent.test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

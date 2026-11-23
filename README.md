@@ -52,4 +52,4 @@ Task 9 phần Vỹ có [bộ sinh lịch PT, buổi tập và InBody](data-gen/t
 
 Web dùng chung hai thư mục: [frontend React](web/frontend/README.md) và [backend Node.js](web/backend/README.md). Module PT của Vỹ nằm trong `web/backend/src/modules/pt/`; đặt/hủy lịch, xem lịch dạy, hoàn thành buổi và InBody gọi SQL Server thật. [Ảnh và kết quả ngày 23/11/2026](docs/bao-cao/images/task8-vy/2026-11-23/ket-qua-thu.md) dùng fixture cô lập; chưa xác nhận seed/đăng nhập chung.
 
-Task 08 phần Huy có API check-in, lịch sử và đánh giá hội viên nối vào frontend chung; đang điều chỉnh theo cấu trúc backend mới.
+Task 08 phần Huy có API check-in, lịch sử và đánh giá tại `web/backend/src/modules/check-in/` và `hoi-vien/`, dùng chung server, pool SQL và xác thực với PT: [cách chạy và kiểm thử](web/backend/docs/huy.md).

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createHuyClient } from '../../frontend/src/features/huy-client.mjs';
+import { createHuyClient } from '../../../frontend/src/features/huy-client.mjs';
 test('Frontend sends token and adapts data envelope to existing pages', async () => {
   let captured;
   const client = createHuyClient({ getToken: () => 'token', fetchImpl: async (...args) => { captured = args; return Response.json({ data: { DuocVao: true } }); } });

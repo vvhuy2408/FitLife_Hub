@@ -1,15 +1,15 @@
 # Backend chung FitLife Hub
 
-Web chỉ dùng hai thư mục `web/frontend/` và `web/backend/`. Theo yêu cầu của Vỹ ngày 23/11/2026, API PT/InBody đã chuyển vào backend chung. Một server Node.js cổng 3000 phục vụ tiền tố `/api`; phần Vỹ hiện cung cấp `/api/pt`. Các module của thành viên khác được giữ chỗ để ghép tiếp, chưa được triển khai hoặc xác nhận chạy trong lượt này.
+Web chỉ dùng hai thư mục `web/frontend/` và `web/backend/`. Theo yêu cầu của Vỹ ngày 23/11/2026, API PT/InBody đã chuyển vào backend chung. Một server Node.js cổng 3000 phục vụ tiền tố `/api`; phần Vỹ hiện cung cấp `/api/pt`. Phần Huy đã ghép check-in, lịch sử và đánh giá hội viên; module bán gói/báo cáo vẫn giữ chỗ cho Quyên/Mỹ.
 
 ## Cấu trúc và phần phụ trách
 
 - `src/app.mjs`, `src/server.mjs`: ghép router và khởi động server chung.
 - `src/db/database.mjs`: kết nối SQL Server và pool dùng chung.
-- `src/middleware/auth.mjs`: xác thực token demo; có thể thay bằng middleware đăng nhập chung khi tích hợp.
+- `src/middleware/auth.mjs`: xác thực token demo chung cho HoiVien, PT, LeTan, QuanLy và ThietBi; có thể thay bằng đăng nhập chung. Hồ sơ/công tác và phạm vi Huy kiểm tra qua `src/db/session-repository.mjs`.
 - `src/scripts/create-demo-account.mjs`: tạo danh tính thử local.
 - `src/modules/pt/`: đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody của Vỹ; có script quyền dịch vụ.
-- `src/modules/check-in/`, `src/modules/hoi-vien/`: vị trí phần Huy, chưa ghép.
+- `src/modules/check-in/`, `src/modules/hoi-vien/`: check-in, gói đang sở hữu, lịch sử và đánh giá của Huy; xem [hợp đồng và ca thử Huy](docs/huy.md).
 - `src/modules/ban-goi/`: vị trí phần Quyên, chưa ghép.
 - `src/modules/bao-cao/`: vị trí phần Mỹ, chưa ghép.
 - `src/config/`, `src/utils/`: vị trí cấu hình và tiện ích dùng chung khi cần.
@@ -104,7 +104,7 @@ npm run account -- PT 201
 npm run server
 ```
 
-Script ghi hash vào `.local/identities.json`, token vào file `.local/token-…txt` riêng và chỉ in đường dẫn. Gửi token ở header `Authorization: Bearer <token>` bằng công cụ thử HTTP. Không đưa token lên URL hoặc Git. File `.local/` và `.env` được bỏ qua; token chỉ dùng thử local, không tự hết hạn. Xóa dòng hash và khởi động lại backend để thu hồi. Khi ghép đăng nhập chung, thay middleware token demo bằng xác thực chung. Backend bind `http://127.0.0.1:3000`, module PT dùng `/api/pt`; frontend chạy bằng Vite.
+Script ghi hash vào `.local/identities.json`, token vào file `.local/token-…txt` riêng và chỉ in đường dẫn. Gửi token ở header `Authorization: Bearer <token>` bằng công cụ thử HTTP. Không đưa token lên URL hoặc Git. File `.local/` và `.env` được bỏ qua; token chỉ dùng thử local, không tự hết hạn. Xóa dòng hash và khởi động lại backend để thu hồi. Khi ghép đăng nhập chung, thay middleware token demo bằng xác thực chung. Cấu hình mới dùng `DEMO_IDENTITIES_FILE`; tên biến cũ `PT_DEMO_IDENTITIES_FILE` vẫn được hỗ trợ. Backend bind `http://127.0.0.1:3000`, module PT dùng `/api/pt`; frontend chạy bằng Vite.
 
 ## Kiểm thử và trạng thái
 
@@ -115,7 +115,7 @@ npm test
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt.ps1
 ```
 
-`npm test` có 23 ca backend/xác thực: phạm vi hội viên/PT, giả mạo ID, kiểu/ngày/độ dài/độ chính xác, mã lỗi và bind InBody. [Runner SQL](../../scripts/test-task8-pt.ps1) dựng CSDL GUID từ Final.sql, cài SP/trigger thật, nạp fixture, gọi HTTP rồi tự xóa đúng CSDL đó. [Log chạy lại ngày 23/11/2026](test/ket-qua-tich-hop.txt) có 16 ca con đạt (17 khi tính ca tổng): tranh ca một 201/một 409; hoàn thành 12→11 buổi, một chi tiết/một hoa hồng 8.333đ; thêm/sửa InBody không trừ thêm buổi hoặc tạo thêm hoa hồng. Phần cuối log ghi riêng kết quả bốn bước UI.
+`npm test` giữ 23 ca backend/xác thực PT và thêm 16 ca API/client/ghép module Huy. Các ca PT gồm: phạm vi hội viên/PT, giả mạo ID, kiểu/ngày/độ dài/độ chính xác, mã lỗi và bind InBody. [Runner SQL](../../scripts/test-task8-pt.ps1) dựng CSDL GUID từ Final.sql, cài SP/trigger thật, nạp fixture, gọi HTTP rồi tự xóa đúng CSDL đó. [Log chạy lại ngày 23/11/2026](test/ket-qua-tich-hop.txt) có 16 ca con đạt (17 khi tính ca tổng): tranh ca một 201/một 409; hoàn thành 12→11 buổi, một chi tiết/một hoa hồng 8.333đ; thêm/sửa InBody không trừ thêm buổi hoặc tạo thêm hoa hồng. Phần cuối log ghi riêng kết quả bốn bước UI.
 
 Đây là phần Vỹ chạy local, chưa phải kết quả tích hợp đăng nhập/seed chung. Bộ HTTP dùng Windows user đủ quyền; role service kiểm tra metadata bằng user WITHOUT LOGIN, chưa thử HTTP qua SQL service login thật. Không dùng thời gian kiểm thử làm benchmark Task 9.
 
@@ -133,3 +133,11 @@ Runner dựng CSDL GUID riêng từ schema/SP/trigger hiện tại, chạy 16 ca
 Khi đạt cả bốn bước, lưu `01-dat-lich.png`, `02-hoan-thanh.png`, `03-inbody.png`, `04-sua-inbody.png`, `ket-qua-thu.md` và `doi-soat-sql.json` trong `docs/bao-cao/images/task8-vy/YYYY-MM-DD/`. JSON giữ câu truy vấn, tham số, dữ liệu trả về, mốc kiểm tra/chụp và SHA-256 của ảnh/mã nguồn. Log tổng tại [ket-qua-tich-hop.txt](test/ket-qua-tich-hop.txt). Sau chạy, tự đóng API/Vite/trình duyệt và xóa CSDL, profile, cache và ảnh trung gian do lượt đó tạo.
 
 Ảnh cắt đúng vùng PT/đặt lịch để loại các vùng còn mock trong khung chung. Kết quả này dùng fixture tổng hợp trên SQL Server local; chưa xác nhận seed chung hoặc demo toàn hệ thống. Xem [kết quả và chú thích ảnh ngày 23/11/2026](../../docs/bao-cao/images/task8-vy/2026-11-23/ket-qua-thu.md).
+
+## Phần Huy trên cùng backend
+
+Xem [hướng dẫn Huy](docs/huy.md) để chạy check-in, lịch sử/đánh giá, tạo demo riêng hoặc cấu hình seed nhóm. `src/server.mjs` tạo cả repository Huy/PT bằng cùng pool SQL; API dùng chung cổng 3000 và định dạng `{data}` / `{error:{code,message}}`. User SQL dịch vụ cần các quyền tương ứng của module sẽ chạy; chưa thử HTTP qua login ít quyền thật.
+
+`npm run test:sql:huy` tạo/xóa CSDL GUID độc lập cho Huy; `npm run demo:setup:huy` tạo CSDL demo được giữ để thử giao diện, chỉ chạy khi chưa có cấu hình local. Không cần chạy lại setup nếu đã chuyển cấu hình từ backend Huy cũ.
+
+Để kiểm tra tương thích PT trên SQL Server mới hơn 2022, runner có `-AllowNewerServer`; mặc định vẫn yêu cầu 2022. Kết quả của lượt ghép Huy ở [log SQL 2025 riêng](test/huy/ket-qua-pt-sql2025.txt), không thay thế log và ảnh gốc của Vỹ.

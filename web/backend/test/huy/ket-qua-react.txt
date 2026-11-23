@@ -1,0 +1,15 @@
+
+> fitlife-hub-frontend@1.0.0 test:huy
+> node --test --test-concurrency=1 test/huy-pages.test.mjs test/pt-parent.test.mjs
+
+✔ Check-in page uses real gates, blocks duplicate clicks, recovers from lost response and clears old identity data (996.6109ms)
+✔ Member page runs independently of PT backend, maps InBody, saves rating, reloads and hides another identity (52.7439ms)
+✔ Trang Hội viên giữ tab PT thật độc lập với phiên Huy và tài khoản demo của khung (988.0762ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7775.2791

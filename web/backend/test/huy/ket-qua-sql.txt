@@ -23,3 +23,13 @@ Dropped test database: FitLife_Task8_Huy_Test_2ee66d1e04124dc49dba137b3ac2ca5c
 ℹ skipped 0
 ℹ todo 0
 ℹ duration_ms 5781.6451
+
+
+Bản ghi sau chuyển vào backend chung ngày 23/11/2026:
+Lệnh đã chạy: npm run test:sql:huy (web/backend).
+SQL Server 2025 17.0.1155.3; compatibility 160.
+CSDL lần thử: FitLife_Task8_Huy_Test_7320192466e048cfae22f4a638f0c240, đã xóa trong finally.
+Kết quả: 8 nhóm con đạt, Node đếm cả ca tổng thành 9/9; không có ca bỏ qua.
+Đã kiểm thêm cùng token hội viên gọi được /api/pt/session, /api/pt/dang-ky và API hội viên trên cùng app/pool;
+token lễ tân không được dùng PT. Mua gói qua SP Quyên → đăng ký → check-in vẫn ghi đúng một log.
+Phần console phía trên là lượt trước khi chuyển thư mục; không dùng tên package cũ làm cấu hình chạy hiện tại.

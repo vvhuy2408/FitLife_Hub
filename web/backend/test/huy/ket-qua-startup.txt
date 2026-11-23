@@ -1,0 +1,11 @@
+Kiểm tra sau ghép main ngày 23/11/2026
+Nhánh task-08/huy; main đã ghép: a86d371.
+Khởi động thực: web/backend npm run server trên cổng thử 3012,
+web/frontend npm run dev -- --host 127.0.0.1 --port 5174 --strictPort,
+API_PROXY_TARGET=http://127.0.0.1:3012.
+Dùng cấu hình/token local đã chuyển từ backend Huy cũ; token không được ghi trong log.
+HTTP 200: /, /src/index.css, /src/features/hoi-vien/HoiVienPage.jsx,
+/api/huy/session (lễ tân), /api/check-in/thiet-bi (lễ tân),
+/api/hoi-vien/1/dang-ky (hội viên), /api/pt/session (cùng token hội viên).
+Không gọi lệnh ghi dữ liệu; chỉ đọc CSDL demo riêng đã có.
+Đây là kiểm tra HTTP/dev server, không phải kiểm tra trực quan trong trình duyệt.

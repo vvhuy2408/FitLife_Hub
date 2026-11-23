@@ -6,7 +6,8 @@ param(
     [string]$OdbcDriver = 'ODBC Driver 17 for SQL Server',
     [string]$LogPath = '',
     [switch]$CaptureUi,
-    [string]$EvidenceDirectory = ''
+    [string]$EvidenceDirectory = '',
+    [switch]$AllowNewerServer
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
@@ -105,7 +106,10 @@ REVERT;
     if ($limitedRights -ne 1) { throw 'Role service PT chưa có đúng phạm vi quyền cần kiểm tra.' }
     Evidence 'PASS: user WITHOUT LOGIN trong role service có EXECUTE/SELECT cần thiết, không INSERT InBody/UPDATE đăng ký/đọc ánh xạ SID.'
     $version = [string](Scalar "SELECT CONVERT(NVARCHAR(128),SERVERPROPERTY('ProductVersion'));")
-    if ($version -notlike '16.*') { throw 'Bộ thử này yêu cầu SQL Server 2022.' }
+    if ($version -notlike '16.*') {
+        if (-not $AllowNewerServer -or ([version]$version).Major -lt 17) { throw 'Bộ thử này yêu cầu SQL Server 2022. Dùng -AllowNewerServer để kiểm tra tương thích trên bản mới hơn.' }
+        Evidence 'LƯU Ý: chạy kiểm tra tương thích trên bản SQL mới hơn; kết quả không phải bằng chứng chạy SQL Server 2022.'
+    }
     Evidence "SQL Server $version; compatibility 160; CSDL GUID riêng; ODBC $OdbcDriver."
     $fixtureJson = [string](Scalar @'
 DECLARE @CVPT INT,@CVLT INT,@CN INT,@PTA INT,@PTB INT,@LT INT,
