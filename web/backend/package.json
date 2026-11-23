@@ -1,5 +1,5 @@
 {
-  "name": "fitlife-hub-task8-pt",
+  "name": "fitlife-hub-backend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -7,10 +7,11 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "server": "node --env-file-if-exists=.env server/start.mjs",
+    "server": "node --env-file-if-exists=.env src/server.mjs",
     "test": "node --test test/backend-pt.test.mjs test/auth.test.mjs",
     "test:sql": "node --test test/sql-integration.test.mjs",
-    "account": "node server/create-demo-account.mjs"
+    "account": "node src/scripts/create-demo-account.mjs",
+    "start": "node --env-file-if-exists=.env src/server.mjs"
   },
   "dependencies": {
     "express": "^5.1.0",
@@ -18,5 +19,8 @@
   },
   "optionalDependencies": {
     "msnodesqlv8": "^5.1.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
   }
 }
