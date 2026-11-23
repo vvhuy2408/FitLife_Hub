@@ -65,12 +65,23 @@ BEGIN
 END;
 GO
 CREATE OR ALTER PROCEDURE hv_api.sp_TraCuuTinhTrangGoi
- @MaHV INT=NULL,@SDT VARCHAR(15)=NULL,@CCCD VARCHAR(20)=NULL,@MaQR VARCHAR(255)=NULL
+ @MaHV INT=NULL,@SDT VARCHAR(15)=NULL,@CCCD VARCHAR(20)=NULL,@MaQR VARCHAR(255)=NULL,@MaThe INT=NULL
 AS
 BEGIN
  SET NOCOUNT ON;
  DECLARE @NV INT,@CN INT,@Role NVARCHAR(50); EXEC hv_api.sp_DanhTinh @Loai='NhanVien',@MaNV=@NV OUTPUT,@MaCN=@CN OUTPUT,@VaiTro=@Role OUTPUT; IF @Role<>N'LeTan' THROW 59405,N'Chỉ lễ tân tra cứu định danh toàn chuỗi.',1;
- EXEC dbo.sp_TraCuuTinhTrangGoi @MaHV=@MaHV,@SDT=@SDT,@CCCD=@CCCD,@MaQR=@MaQR;
+ EXEC dbo.sp_TraCuuTinhTrangGoi @MaHV=@MaHV,@SDT=@SDT,@CCCD=@CCCD,@MaQR=@MaQR,@MaThe=@MaThe;
+END;
+GO
+-- Kết quả sơ bộ của Quyên; chọn MaHV rồi gọi tra cứu chi tiết đúng một định danh.
+CREATE OR ALTER PROCEDURE hv_api.sp_TimHoiVienTheoTen @TuKhoa NVARCHAR(100)
+AS
+BEGIN
+ SET NOCOUNT ON;
+ DECLARE @NV INT,@CN INT,@Role NVARCHAR(50);
+ EXEC hv_api.sp_DanhTinh @Loai='NhanVien',@MaNV=@NV OUTPUT,@MaCN=@CN OUTPUT,@VaiTro=@Role OUTPUT;
+ IF @Role<>N'LeTan' THROW 59405,N'Chỉ lễ tân tìm hội viên theo tên.',1;
+ EXEC dbo.sp_TimHoiVienBanGoi @TuKhoa=@TuKhoa;
 END;
 GO
 CREATE OR ALTER PROCEDURE hv_api.sp_DanhSachCheckInTheoGio
@@ -157,6 +168,7 @@ GO
 GRANT EXECUTE ON OBJECT::hv_api.sp_DangKyHoiVien TO flh_task7_le_tan;
 GRANT EXECUTE ON OBJECT::hv_api.sp_QuanLyTheHoiVien TO flh_task7_le_tan;
 GRANT EXECUTE ON OBJECT::hv_api.sp_TraCuuTinhTrangGoi TO flh_task7_le_tan;
+GRANT EXECUTE ON OBJECT::hv_api.sp_TimHoiVienTheoTen TO flh_task7_le_tan;
 GRANT EXECUTE ON OBJECT::hv_api.sp_DanhSachCheckInTheoGio TO flh_task7_quan_ly_hoi_vien;
 GRANT EXECUTE ON OBJECT::hv_api.sp_HoiVienCanChamSoc TO flh_task7_quan_ly_hoi_vien;
 GRANT EXECUTE ON OBJECT::hv_api.sp_XemGoiCuaToi TO flh_task7_hoi_vien;
@@ -275,3 +287,7 @@ DENY EXECUTE ON OBJECT::dbo.sp_KiemTraCheckIn TO flh_task7_cong;
 DENY EXECUTE ON OBJECT::dbo.sp_TaoDangKyGoi TO flh_task7_cong;
 DENY EXECUTE ON OBJECT::dbo.sp_LapHoaDonGoi TO flh_task7_cong;
 GO
+DENY EXECUTE ON OBJECT::dbo.sp_TimHoiVienBanGoi TO flh_task7_hoi_vien;
+DENY EXECUTE ON OBJECT::dbo.sp_TimHoiVienBanGoi TO flh_task7_le_tan;
+DENY EXECUTE ON OBJECT::dbo.sp_TimHoiVienBanGoi TO flh_task7_quan_ly_hoi_vien;
+DENY EXECUTE ON OBJECT::dbo.sp_TimHoiVienBanGoi TO flh_task7_cong;

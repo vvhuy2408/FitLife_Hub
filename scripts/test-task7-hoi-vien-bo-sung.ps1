@@ -65,7 +65,7 @@ try{
  $db.Open()
  $env=(Query "SELECT @@VERSION Version,SERVERPROPERTY('ProductVersion') ProductVersion,SERVERPROPERTY('MachineName') MachineName,(SELECT compatibility_level FROM sys.databases WHERE name=DB_NAME()) Compatibility;").Tables[0].Rows[0]
  @{Version=$env.Version;ProductVersion=$env.ProductVersion;Machine=$env.MachineName;Compatibility=$env.Compatibility} | ConvertTo-Json | Set-Content (Join-Path $OutputDirectory 'moi-truong.json') -Encoding UTF8
- foreach($file in @('sql/04-procedure-function/sp-tao-dang-ky-goi-hoi-vien.sql','sql/05-trigger/trg-giu-quyen-loi-goi-hoi-vien.sql','sql/04-procedure-function/sp-kiem-tra-check-in-hoi-vien.sql','sql/04-procedure-function/sp-thanh-toan-chung-hoa-don.sql','sql/04-procedure-function/sp-thanh-toan-goi-hoa-don.sql','sql/04-procedure-function/sp-dat-lich-hen-spa.sql','sql/04-procedure-function/sp-huy-lich-hen-spa.sql','sql/05-trigger/trg-giu-phan-cong-lich-spa.sql','sql/04-procedure-function/task7-hoi-vien-the.sql','sql/04-procedure-function/task7-tra-cuu-hoi-vien.sql','sql/04-procedure-function/task7-quyen-hoi-vien.sql')){$null=Run-File $file}
+ foreach($file in @('sql/04-procedure-function/sp-tao-dang-ky-goi-hoi-vien.sql','sql/05-trigger/trg-giu-quyen-loi-goi-hoi-vien.sql','sql/04-procedure-function/sp-kiem-tra-check-in-hoi-vien.sql','sql/04-procedure-function/sp-thanh-toan-chung-hoa-don.sql','sql/04-procedure-function/sp-thanh-toan-goi-hoa-don.sql','sql/04-procedure-function/task7-tra-cuu-ban-goi.sql','sql/04-procedure-function/sp-dat-lich-hen-spa.sql','sql/04-procedure-function/sp-huy-lich-hen-spa.sql','sql/05-trigger/trg-giu-phan-cong-lich-spa.sql','sql/04-procedure-function/task7-hoi-vien-the.sql','sql/04-procedure-function/task7-tra-cuu-hoi-vien.sql','sql/04-procedure-function/task7-quyen-hoi-vien.sql')){$null=Run-File $file}
  $seed=Run-File 'data-gen/task7-hoi-vien-bo-sung.sql'
  $m=@{};foreach($row in $seed.Tables[0].Rows){$m[$row.Ten]=[int]$row.Ma}
  $m | ConvertTo-Json | Set-Content (Join-Path $OutputDirectory 'ma-mau.json') -Encoding UTF8
@@ -160,6 +160,7 @@ INSERT dbo.HV_DANH_TINH_SQL(PrincipalSid,Loai,MaThietBi) SELECT sid,'Cong',1 FRO
  Race "SELECT MaHD FROM dbo.HOA_DON WITH(UPDLOCK,HOLDLOCK) WHERE MaHD=$($m.VE_4);" $one $two 'tranh-cung-ve'
  Check ((Query "SELECT COUNT(*) N FROM dbo.LICH_HEN_SPA WHERE MaHD=$($m.VE_4) AND TrangThai=N'DaDat';").Tables[0].Rows[0].N -eq 1) 'One actual appointment after ticket race'
  Check ((Query "SELECT SoBuoiConLai FROM dbo.DANG_KY_GOI WHERE MaDK=$($m.DK_B);").Tables[0].Rows[0].SoBuoiConLai -eq 12) 'Spa and check-in leave PT balance unchanged'
+ . (Join-Path $PSScriptRoot 'test-task7-hoi-vien-review.ps1')
  Check ((Query 'SELECT @@TRANCOUNT N;').Tables[0].Rows[0].N -eq 0) 'No transaction leak'
  $constraint=Query 'DBCC CHECKCONSTRAINTS WITH ALL_CONSTRAINTS;'
  Check (@($constraint.Tables|Where-Object {$_.Rows.Count -gt 0}).Count -eq 0) 'All FK and CHECK constraints pass'

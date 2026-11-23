@@ -1,6 +1,6 @@
 # Task 7 — Chức năng bổ sung và quyền của Huy
 
-Phiên bản `task7-hoi-vien-v1`, ngày 20/11/2026. Phạm vi thẻ Jira: CN01, CN04–CN07 và phối hợp gia hạn CN03. Nguồn: [Task mức vật lí](https://docs.google.com/document/d/1h3XpW390-X94S38uXVKm8uXky6ogvPOZkra0vC9Hn1M/edit), phần Huy 23–29/11; BR/RB lấy theo [báo cáo](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md), không lấy hướng dẫn cũ về chuyên môn HLV làm thiết kế hiện hành.
+Phiên bản `task7-hoi-vien-v2`, cập nhật ngày 23/11/2026 sau review; kết quả v1 ngày 20/11 giữ làm lịch sử. Phạm vi thẻ Jira: CN01, CN04–CN07 và phối hợp gia hạn CN03. Nguồn: [Task mức vật lí](https://docs.google.com/document/d/1h3XpW390-X94S38uXVKm8uXky6ogvPOZkra0vC9Hn1M/edit), phần Huy 23–29/11; BR/RB lấy theo [báo cáo](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md), không lấy hướng dẫn cũ về chuyên môn HLV làm thiết kế hiện hành.
 
 ## Phần đã triển khai
 
@@ -9,7 +9,7 @@ Phiên bản `task7-hoi-vien-v1`, ngày 20/11/2026. Phạm vi thẻ Jira: CN01, 
 - CN04: `dbo.sp_DanhSachCheckInTheoGio` trả danh sách chi tiết và tổng theo giờ. Khoảng giờ VN `[TuGio,DenGio)`, cho phép `DenGio=24`; chuyển sang UTC trước khi lọc `GioVao`. Số lượt và số hội viên riêng biệt không phải số người đang hiện diện vì hệ thống không có check-out.
 - CN05: `dbo.sp_HoiVienCanChamSoc` trả một dòng/đăng ký đang có hiệu lực, cờ `SapHet` và `LauNgayChuaQuayLai`. Trọn gói sắp hết trong `[hôm nay,hôm nay+7]`; PT còn 1–3 buổi. Đã từng đến thì từ 30 ngày không check-in; chưa từng đến thì gói đang hiệu lực đã bắt đầu trên 30 ngày. Lần check-in cuối lấy toàn chuỗi để tránh gọi nhầm người vừa tập ở chi nhánh khác. Trọn gói chăm sóc theo chi nhánh hồ sơ; PT theo chi nhánh đăng ký. Đây là cách xác định phạm vi của v1 cần nhóm giữ thống nhất khi ghép báo cáo.
 - CN06: dùng lại đặt/đổi/hủy Spa và trigger bảo vệ phân công hiện có. Thêm tra ca trống theo dịch vụ/ngày/chi nhánh và lịch riêng hội viên. Danh sách ca là thông tin tại thời điểm đọc; thủ tục đặt vẫn kiểm tra lại trong transaction. Đổi lịch truyền `@MaLichSpa` hiện tại vào chính thủ tục đặt. Vé đã hoàn thành vẫn không được dùng lại; hủy đúng hạn giải phóng vé.
-- CN07: `dbo.sp_TraCuuTinhTrangGoi` nhận đúng một MaHV/SĐT/CCCD/QR, trả hồ sơ/thẻ và tất cả đăng ký, trạng thái hiệu lực và số buổi PT khả dụng sau giữ chỗ. Lễ tân tra toàn chuỗi theo BR-MBR07. Tìm tên sơ bộ dùng lại `dbo.sp_TimHoiVienBanGoi` của Quyên qua lớp gọi đã phân quyền; role mới không được cấp thủ tục tìm tên này tự động.
+- CN07: `dbo.sp_TraCuuTinhTrangGoi` nhận đúng một MaHV/SĐT/CCCD/QR/MaThe, trả hồ sơ/thẻ và tất cả đăng ký, trạng thái hiệu lực và số buổi PT khả dụng sau giữ chỗ. Lễ tân tra toàn chuỗi theo BR-MBR07. Tìm tên sơ bộ dùng `hv_api.sp_TimHoiVienTheoTen` của Huy bọc `dbo.sp_TimHoiVienBanGoi` của Quyên; chỉ role lễ tân được gọi. Điểm gọi dbo vẫn bị DENY để tránh bỏ qua kiểm tra danh tính.
 - KB7: `dbo.sp_XemLichSuHoiVien` trả bốn result set theo thứ tự check-in, buổi PT/đánh giá, InBody, đăng ký gói. Giữ một dòng/buổi, tách InBody để không nhân dòng. Ba nhánh lịch sử có lọc `[TuNgayVN,DenNgayVN)`; đăng ký là snapshot toàn bộ tại trạng thái hiện tại.
 
 QR ở tầng SQL là định danh duy nhất `NEWID()` cho thẻ. Cơ chế QR động/token và xác thực thiết bị ở ứng dụng cần lớp API; SQL không tự sinh token động. Hệ thống không có bảng danh tính ứng dụng: bộ quyền SQL dưới đây yêu cầu ánh xạ user riêng.
@@ -62,6 +62,8 @@ EXEC hv_api.sp_DangKyHoiVien N'Nguyễn Văn A','0981234567','079123456789',
  '20000101',N'Nam',NULL,@HV OUTPUT;
 EXEC hv_api.sp_QuanLyTheHoiVien @MaHV=@HV,@ThaoTac='CAP'; -- chỉ sau khi đã mua gói
 EXEC hv_api.sp_TraCuuTinhTrangGoi @SDT='0981234567';
+EXEC hv_api.sp_TraCuuTinhTrangGoi @MaThe=123; -- dùng một định danh cho mỗi lần gọi
+EXEC hv_api.sp_TimHoiVienTheoTen @TuKhoa=N'Nguyễn Văn';
 
 -- Quản lý: chi nhánh mặc định lấy từ danh tính, đầu cuối giờ bị loại.
 EXEC hv_api.sp_DanhSachCheckInTheoGio @NgayVN='20261120',@TuGio=17,@DenGio=20;
@@ -93,6 +95,49 @@ Chạy từ PowerShell với quyền tạo CSDL thử và xem DMV để quan sá
 ```
 
 Runner dựng CSDL `FitLife_Task7_Huy_<GUID>` từ seed Task 5 và [seed bổ sung](../../data-gen/task7-hoi-vien-bo-sung.sql), giữ CSDL/minh chứng trong `../_artifacts/task7-huy-<GUID>/`. Kiểm lỗi tạo Loyalty có rollback hồ sơ, unique/tuổi, cấp/khóa/mở thẻ, gia hạn Online và invoice rollback, SQL user ít quyền, scope hội viên/chi nhánh, các biên CN04/CN05, Spa sai chủ và dùng lại vé. Hai ca đồng thời tranh ca/tranh vé có blocker, hai request chờ khóa qua DMV, một thành công/một từ chối và thời gian UTC riêng. [Fixture CN05](../../scripts/task7-hoi-vien-cham-soc-fixture.sql) chỉ tạo lịch sử để thử ranh giới, không phải nguồn dữ liệu nhóm.
+
+## Bổ sung theo review ngày 23/11/2026
+
+- CN07 thêm `@MaThe INT=NULL` ở cuối chữ ký của cả dbo và hv_api, giữ tương thích bốn tham số cũ. MaThe cũng tham gia quy tắc đúng một định danh. Không tìm thấy thẻ thì trả rỗng, không rơi sang hội viên khác.
+- Thêm `hv_api.sp_TimHoiVienTheoTen @TuKhoa` chỉ cho lễ tân; dùng kết quả sơ bộ của Quyên rồi chọn MaHV để tra chi tiết. Bộ cài đã nạp `task7-tra-cuu-ban-goi.sql` trước lớp quyền. Không cần cấp EXECUTE thẳng SP dbo cho lễ tân.
+- Trigger `trg_GiuTrangThaiKtvLichSpa` trả `56214` khi cho KTV nghỉ nhưng còn lịch DaDat chưa bắt đầu. Trigger `trg_GiuCongTacKtvLichSpa` trả `56215` nếu INSERT/UPDATE/DELETE công tác khiến lịch tương lai thiếu đúng một giai đoạn hợp lệ tại đúng chi nhánh. Hỗ trợ câu lệnh nhiều dòng; khi từ chối, giữ nguyên lịch/công tác/trạng thái. Không tự hủy hoặc chuyển lịch cho hội viên.
+- Đường đặt Spa cũng đòi đúng một kỳ công tác tại ngày hẹn. Khi đã giải quyết lịch, có thể cho nghỉ; điều chuyển có hiệu lực sau tất cả lịch cũ vẫn được phép. Dữ liệu lịch sử đã qua không bị ép theo trạng thái/công tác hiện tại.
+
+### Điểm phối hợp với Mỹ
+
+Đã thử nguyên thủ tục `sp_DieuChuyenNhanSu` và trigger chống chồng công tác từ `origin/main` commit `b044c3ae66a54371ad819a238328930d53ce7001` trong CSDL cô lập, chỉ bỏ `USE FitLifeHubDB` để chọn đúng CSDL thử. Không sửa mã Mỹ trong nhánh Huy. Thủ tục Mỹ đóng kỳ cũ trước khi mở kỳ mới: trigger Spa sẽ từ chối ngay khi bước đóng kỳ làm lịch sắp tới mất công tác, và toàn giao dịch điều chuyển rollback.
+
+Mỹ cần xử lý/dời lịch xung đột trước khi chuyển. Để tránh đảo thứ tự khóa khi đặt lịch và điều chuyển chạy cùng lúc, thống nhất khóa `KY_THUAT_VIEN` bằng UPDLOCK/HOLDLOCK trước khi ghi `LICH_SU_DIEU_CHUYEN`, theo thứ tự MaKTV nếu nhiều người. Bản thủ tục Mỹ đã thử chưa bổ sung khóa này; trigger vẫn bảo vệ tính đúng, nhưng thao tác trực tiếp ngược thứ tự có thể bị SQL Server chọn làm deadlock victim. Chưa đo hoặc xác nhận luồng đồng thời điều chuyển–đặt lịch trên bản nhóm; không diễn giải hai ca tranh ca/tranh vé thành kết quả cho luồng này.
+
+Chạy [đối soát Spa chỉ đọc](../../scripts/task7-doi-soat-spa.sql) trước và sau cài trên CSDL thử chung, điền `@CsdlThu`. `SoLichCanXuLy` phải bằng 0. Trigger mới không tự sửa các lịch vốn đã sai trước khi cài; kết quả chi tiết chỉ ra lịch sai trạng thái/công tác/chuyên môn để Mỹ/Huy xử lý.
+
+### Seed để Quyên nạp vào CSDL thử chung
+
+Dùng [task7-hoi-vien-tich-hop.sql](../../data-gen/task7-hoi-vien-tich-hop.sql); seed `task7-hoi-vien-bo-sung.sql` cũ vẫn chỉ dành cho runner. Seed tích hợp không kiểm tiền tố tên CSDL, không dùng mã nhân sự/gói cố định và không tự cấp chuyên môn hay tạo hồ sơ KTV thay Mỹ.
+
+- Cài bộ SQL trên CSDL thử đã có schema và dữ liệu nền Mỹ/Quyên. Từ mã nhóm bàn giao, chọn hai chi nhánh hoạt động, lễ tân đúng công tác tại mỗi nơi, KTV đang làm việc ở chi nhánh đầu vào ngày demo, chuyên môn đã được Mỹ phân công, một ca và ba mã gói đúng loại.
+- Mở **bản sao** file seed trong SSMS; điền `@CsdlThu`, `@MaCN`, `@MaLeTan`, `@MaCNKhac`, `@MaLeTanKhac`, `@MaKTV`, `@MaChuyenMon`, `@MaCa`, `@MaGoiTron`, `@MaGoiPT`, `@MaGoiSpa` bằng mã thật rồi chạy cả file. Không sửa SQL nguồn để mặc định mã máy mình cho toàn nhóm.
+- Vùng định danh dành riêng: SĐT `0987200001/0987200002`, CCCD `999720000001/999720000002`. Trùng định danh mà không có manifest thì seed dừng, không tái sử dụng hồ sơ nhóm. Bộ mã seed `T7-HUY-TICH-HOP-V1` chỉ dùng một lần trong mỗi CSDL; nạp lại cùng cấu hình trả mã cũ, không mua lại gói/vé.
+- Seed tạo hai hội viên/Loyalty, hai đăng ký, hai thẻ và bốn hóa đơn vé Spa qua SP thanh toán thật của Quyên. Hồ sơ/thẻ là fixture ghi trong transaction, không thay bài kiểm thử CN01; hóa đơn, chi tiết, điểm và chi tiêu vẫn do thủ tục thanh toán xử lý. Lỗi sẽ rollback toàn bộ lượt nạp. Không có user/login mới hoặc lịch hẹn Spa tự đặt trong seed.
+- Lưu 20 mã trả về từ `dbo.T7_HUY_BAN_GIAO` cùng result set trạng thái/ngày demo. Hội viên B thực sự có chi nhánh hồ sơ khác A, để thử lễ tân tra cứu MaThe/tên khác chi nhánh. Dùng `VE_1..VE_4`, KTV, CM, CA và ngày đề xuất để đặt/đổi/hủy Spa; không đoán mã IDENTITY.
+- Mã lỗi seed `59510–59519` giải thích thiếu cấu hình/nền, khóa seed, manifest khác, sai KTV/gói hoặc trùng định danh. Seed không tự mua thêm vé khi chạy lại; nếu cần gói demo mới, thống nhất bộ định danh/phiên bản tiếp theo với Quyên.
+
+Khi chạy trên CSDL chung thực tế, lưu phiên bản schema/SP, SHA-256 seed đã điền, cấu hình đầu vào, ngày VN/UTC, 20 mã manifest, transcript, đối soát trước/sau và kết quả từng ca. Có thể truy vấn lại mã:
+
+```sql
+SELECT Khoa,Ma FROM dbo.T7_HUY_BAN_GIAO
+WHERE BoSeed='T7-HUY-TICH-HOP-V1' ORDER BY Khoa;
+```
+
+### Kết quả review đã chạy
+
+Bộ mở rộng đạt **85/85**, SQL Server 2025 `17.0.1155.3`, compatibility 160. [Tổng kết](../../../_artifacts/task7-huy-3035846de6b74330b6d43a3dc72ee68e/tong-ket.json), [transcript](../../../_artifacts/task7-huy-3035846de6b74330b6d43a3dc72ee68e/ket-qua.txt), [biên 2 giờ](../../../_artifacts/task7-huy-3035846de6b74330b6d43a3dc72ee68e/bien-spa-2-gio.json), [nguồn công tác Mỹ](../../../_artifacts/task7-huy-3035846de6b74330b6d43a3dc72ee68e/nguon-cong-tac-my.json).
+
+Hồi quy ngày 23/11 đạt lại **53/53** sau thay đổi trigger/công tác; [log](../../../_artifacts/task7-huy-review-hoi-quy-task6.txt). Bộ cài SQLCMD v2 chạy thành công trên bản ghép thử. Đối soát Spa chỉ đọc trên cả hai CSDL thử đều trả 0 lịch cần xử lý; đã lưu các file `*-doi-soat.sql/txt` trong thư mục minh chứng của lượt 85 ca.
+
+Đã thử MaThe không có/đầu vào mơ hồ, lễ tân tra MaThe/tên khác chi nhánh, hội viên bị chặn tìm tên, CN05 PT còn 1/3/4 buổi; hủy và đổi đúng mốc 2 giờ, trước/quá mốc 100 ns; nghỉ việc, rút ngắn/xóa công tác, gọi SP điều chuyển Mỹ khi còn lịch và sau khi xử lý lịch. Kiểm biên dùng **bản clone SP trong CSDL thử**, chỉ thay tên và đồng hồ cố định; không thêm tham số giả giờ vào SP thật. Các clone được xóa sau ca thử. Lượt đầu fixture biên trùng ca với fixture tranh chấp cũ; đã tách ngày và chạy lại bộ mới đạt.
+
+Seed tích hợp đã được thử trong bản ghép **mới** `FitLife_Ghep_Huy_96a4b2a9ceb24ef8b354512c977cd4a6`, dùng chi nhánh 2/3 và lễ tân 50/51 thay cho mã mặc định 1/49 của runner cũ. Đạt kiểm đầu vào không ghi dở, nạp lặp không nhân dữ liệu, liên kết hóa đơn/thẻ/đăng ký và tra MaThe khác chi nhánh; [cấu hình, mã và số lượng](../../../_artifacts/task7-huy-3035846de6b74330b6d43a3dc72ee68e/ban-ghep-thu.json). Đây là bản ghép thử local, **chưa phải CSDL chung nhóm đang dùng**; chưa có xác nhận tích hợp từ Mỹ/Quyên.
 
 ## Trạng thái bàn giao
 
