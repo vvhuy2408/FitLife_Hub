@@ -190,6 +190,29 @@ try {
   const pt = await createPage(tokens.pt, /^Lịch Dạy PT \(KB6\)/);
   await pt.getByTestId('pt-date').fill(day);
   await pt.getByTestId(`pt-lesson-${schedule}`).click();
+  await pt.getByTestId('complete-content').fill('Bản nháp của lịch trước khi đổi ngày');
+  await pt.getByTestId('complete-progress').fill('Không được mang tiến độ này sang lựa chọn mới');
+  const emptyDate = new Date(`${day}T00:00:00Z`);
+  emptyDate.setUTCDate(emptyDate.getUTCDate() + 1);
+  const emptyDay = emptyDate.toISOString().slice(0, 10);
+  const emptyScheduleResponse = pt.waitForResponse((response) => {
+    const url = new URL(response.url());
+    return response.request().method() === 'GET' && url.pathname === '/api/pt/lich-day' && url.searchParams.get('ngayTap') === emptyDay;
+  });
+  await pt.getByTestId('pt-date').fill(emptyDay);
+  const emptySchedule = await emptyScheduleResponse;
+  assert.equal(emptySchedule.status(), 200);
+  assert.deepEqual((await emptySchedule.json()).data, [], 'Ngày riêng chưa có lịch dạy');
+  await pt.waitForFunction(() => {
+    const content = document.querySelector('[data-testid="complete-content"]');
+    const progress = document.querySelector('[data-testid="complete-progress"]');
+    return content?.disabled && progress?.disabled && content.value === '' && progress.value === '';
+  });
+  await pt.getByTestId('pt-date').fill(day);
+  await pt.getByTestId(`pt-lesson-${schedule}`).click();
+  assert.equal(await pt.getByTestId('complete-content').inputValue(), '', 'Chọn lại lịch không mang nội dung bản nháp cũ');
+  assert.equal(await pt.getByTestId('complete-progress').inputValue(), '', 'Chọn lại lịch không mang tiến độ bản nháp cũ');
+  console.log('PASS UI: đổi sang ngày trống rồi chọn lại lịch đã xóa bản nháp nội dung và tiến độ.');
   await pt.getByTestId('complete-content').fill('Tập chân và kiểm tra kỹ thuật squat');
   await pt.getByTestId('complete-progress').fill('Hoàn thành buổi tập; theo dõi số đo InBody sau buổi.');
   const completedResponse = await clickAndRead(pt, pt.getByTestId('complete-submit'), 'POST', `/lich-hen/${schedule}/hoan-thanh`);

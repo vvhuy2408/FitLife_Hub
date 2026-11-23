@@ -56,6 +56,12 @@ export default function PtPage() {
   }, [ngayTap, session])
 
   useEffect(() => {
+    // Bản nháp chỉ thuộc lịch đang chọn; tránh ghi nội dung sang buổi khác.
+    setNoiDungTap('')
+    setGhiChuTienDo('')
+  }, [selLich?.MaLichHen])
+
+  useEffect(() => {
     let active = true
     setEditingInBody(null)
     setInBodyForm({ ngayDo: '', chieuCao: '', canNang: '', tyLeMoPBF: '', khoiLuongCoSMM: '', ghiChu: '' })

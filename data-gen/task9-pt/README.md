@@ -2,6 +2,8 @@
 
 Phạm vi theo yêu cầu ngày 23/11/2026: sinh lịch PT, buổi tập và InBody cho KB2/KB6; bàn giao script, số dòng và mã mẫu. Chưa thực hiện đo A/B, kiểm thử tranh chấp trên bộ lớn hoặc điền kết quả tối ưu vào báo cáo.
 
+Bước tiếp theo được chuẩn bị trong [bộ đo KB2/KB6](../../sql/06-benchmark/task9-pt/README.md): đã đối soát A/B và hai ca đồng thời trên fixture nhỏ ngày 23/11; runner chỉ thu số đo chính thức từ 24/11/2026.
+
 ## 1. File bàn giao và thứ tự chạy
 
 | File | Công dụng |

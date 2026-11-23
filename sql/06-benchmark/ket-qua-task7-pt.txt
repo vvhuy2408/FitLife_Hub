@@ -1,22 +1,21 @@
-﻿Nguồn thử: Task7 working tree (gồm CN10 và fixture GiaTriGiam=100000); Final.sql và sp-thanh-toan-chung-hoa-don.sql từ origin/main 83f6b90, đã đối chiếu Git blob; chạy trong bản sao tạm.
 PASS: SQL Server 2022, compatibility 160
 PASS: Mã lỗi Task7 Vỹ không trùng các thủ tục Task6 cài chung
-Environment: SQL Server 16.0.1220.3; Express Edition (64-bit); compatibility 160; isolated DB FitLife_Task7_PT_Test_d70c7bf6b43c4f978306592ba7db7739
-  Chờ khóa: blocker=54; sessions=[55,56]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
-  DMV: session=55; blocker=54; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 8:72057594048675840 (61a06abd401c); chain=[55 -> 54]
-  DMV: session=56; blocker=55; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 8:72057594048675840 (61a06abd401c); chain=[56 -> 55 -> 54]
+Environment: SQL Server 16.0.1220.3; Express Edition (64-bit); compatibility 160; isolated DB FitLife_Task7_PT_Test_b309297ee36444069c6c079c4adee3a7
+  Chờ khóa: blocker=66; sessions=[67,69]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
+  DMV: session=67; blocker=66; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 10:72057594048675840 (61a06abd401c); chain=[67 -> 66]
+  DMV: session=69; blocker=67; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 10:72057594048675840 (61a06abd401c); chain=[69 -> 67 -> 66]
 PASS: KB2 tranh buổi khả dụng cuối ở hai ca: quan sát cả hai phiên chờ khóa đăng ký trước khi giải phóng (thực tế 2/2; xem DMV ở trên)
 PASS: KB2 tranh buổi khả dụng cuối ở hai ca: mong đợi một thành công/một từ chối, thực tế mã [0,56007], không còn giao dịch mở
-  EXEC: 2026-11-15T14:07:57.6042314 → 2026-11-15T14:07:57.8556698; lỗi=0
-  EXEC: 2026-11-15T14:07:57.6162238 → 2026-11-15T14:07:57.8561846; lỗi=56007
+  EXEC: 2026-11-23T17:08:18.1408880 → 2026-11-23T17:08:18.3424656; lỗi=0
+  EXEC: 2026-11-23T17:08:18.1462675 → 2026-11-23T17:08:18.3424656; lỗi=56007
 PASS: Tranh buổi cuối: đúng 1 giữ chỗ, chưa trừ buổi
-  Chờ khóa: blocker=54; sessions=[55,56]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
-  DMV: session=55; blocker=54; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 8:72057594048675840 (61a06abd401c); chain=[55 -> 54]
-  DMV: session=56; blocker=54; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 8:72057594048675840 (98ec012aa510); chain=[56 -> 54]
+  Chờ khóa: blocker=66; sessions=[67,68]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
+  DMV: session=67; blocker=66; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 10:72057594048675840 (61a06abd401c); chain=[67 -> 66]
+  DMV: session=68; blocker=66; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 10:72057594048675840 (98ec012aa510); chain=[68 -> 66]
 PASS: KB2 hai hội viên tranh PT/ngày/ca: quan sát cả hai phiên chờ khóa đăng ký trước khi giải phóng (thực tế 2/2; xem DMV ở trên)
-PASS: KB2 hai hội viên tranh PT/ngày/ca: mong đợi một thành công/một từ chối, thực tế mã [56013,0], không còn giao dịch mở
-  EXEC: 2026-11-15T14:07:58.0156899 → 2026-11-15T14:07:58.1487840; lỗi=56013
-  EXEC: 2026-11-15T14:07:58.0260053 → 2026-11-15T14:07:58.1477520; lỗi=0
+PASS: KB2 hai hội viên tranh PT/ngày/ca: mong đợi một thành công/một từ chối, thực tế mã [56011,0], không còn giao dịch mở
+  EXEC: 2026-11-23T17:08:18.4428847 → 2026-11-23T17:08:18.5839470; lỗi=56011
+  EXEC: 2026-11-23T17:08:18.4458869 → 2026-11-23T17:08:18.5714397; lỗi=0
 PASS: Tranh ca PT: đúng 1 lịch, các bộ đếm giữ nguyên
 PASS: Hoàn thành thiếu PT; mong đợi/thực tế lỗi 58000/58000, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Hoàn thành lịch không tồn tại; mong đợi/thực tế lỗi 58001/58001, dữ liệu giữ nguyên, giao dịch đóng
@@ -51,13 +50,13 @@ PASS: Trigger chặn InBody sai chủ; mong đợi/thực tế lỗi 58603/58603
 PASS: Trigger chặn tạo buổi dưới lịch DaDat; mong đợi/thực tế lỗi 58602/58602, dữ liệu giữ nguyên, giao dịch đóng
 PASS: Đủ 12 khoản hoa hồng chính xác theo làm tròn lũy kế
 PASS: Đủ 12 buổi: tổng 100.000đ, số buổi 0 và gói HetHan
-  Chờ khóa: blocker=54; sessions=[55,56]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
-  DMV: session=55; blocker=54; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 8:72057594048675840 (98ec012aa510); chain=[55 -> 54]
-  DMV: session=56; blocker=55; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 8:72057594048675840 (98ec012aa510); chain=[56 -> 55 -> 54]
+  Chờ khóa: blocker=66; sessions=[67,68]; waiting=2/2; readerTasks=[WaitingForActivation,WaitingForActivation]
+  DMV: session=67; blocker=66; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 10:72057594048675840 (98ec012aa510); chain=[67 -> 66]
+  DMV: session=68; blocker=67; status=suspended; wait_type=LCK_M_U; wait_resource=KEY: 10:72057594048675840 (98ec012aa510); chain=[68 -> 67 -> 66]
 PASS: Hai PT request hoàn thành cùng lịch: quan sát cả hai phiên chờ khóa đăng ký trước khi giải phóng (thực tế 2/2; xem DMV ở trên)
 PASS: Hai PT request hoàn thành cùng lịch: mong đợi một thành công/một từ chối, thực tế mã [0,58004], không còn giao dịch mở
-  EXEC: 2026-11-15T14:07:59.1364196 → 2026-11-15T14:07:59.3132681; lỗi=0
-  EXEC: 2026-11-15T14:07:59.1420001 → 2026-11-15T14:07:59.3143018; lỗi=58004
+  EXEC: 2026-11-23T17:08:19.2856086 → 2026-11-23T17:08:19.4387946; lỗi=0
+  EXEC: 2026-11-23T17:08:19.2881150 → 2026-11-23T17:08:19.4387946; lỗi=58004
 PASS: Sau xác nhận đồng thời chỉ 1 buổi, 1 lần trừ
 PASS: Tạo mục tiêu đúng hội viên đang thực hiện
 PASS: Không sửa mục tiêu hội viên khác; mong đợi/thực tế lỗi 58403/58403, dữ liệu giữ nguyên, giao dịch đóng
@@ -95,5 +94,5 @@ PASS: Tích hợp thanh toán/gia hạn khác chi nhánh -> đặt -> hoàn thà
   Assertion tích hợp PT: 8
 PASS: Task7 CA_DAY tương thích đặt/hủy Spa có MaChuyenMon và bảo vệ ca chỉ Spa tham chiếu
   Assertion tương thích Spa: 9
-Đã xóa đúng CSDL thử của lượt này: FitLife_Task7_PT_Test_d70c7bf6b43c4f978306592ba7db7739
+Đã xóa đúng CSDL thử của lượt này: FitLife_Task7_PT_Test_b309297ee36444069c6c079c4adee3a7
 SUCCESS: 74 kiểm tra tích hợp PT cô lập; không phải dữ liệu chung, review nhóm hoặc benchmark hiệu năng.
