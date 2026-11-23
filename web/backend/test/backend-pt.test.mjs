@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import express from 'express';
-import { createPtRouter } from '../server/pt/router.mjs';
-import { createSqlPtRepository } from '../server/pt/repository.mjs';
-import { toApiError } from '../server/pt/errors.mjs';
+import { createPtRouter } from '../src/modules/pt/router.mjs';
+import { createSqlPtRepository } from '../src/modules/pt/repository.mjs';
+import { toApiError } from '../src/modules/pt/errors.mjs';
 
 let server, baseUrl;
 let calls = [], sqlFailure = null;

@@ -1,8 +1,8 @@
 import { resolve } from 'node:path';
 import { createApp } from './app.mjs';
-import { readIdentities } from './auth.mjs';
-import { connectDatabase } from './database.mjs';
-import { createSqlPtRepository } from './pt/repository.mjs';
+import { readIdentities } from './middleware/auth.mjs';
+import { connectDatabase } from './db/database.mjs';
+import { createSqlPtRepository } from './modules/pt/repository.mjs';
 
 let pool;
 try {
@@ -10,10 +10,10 @@ try {
   const connection = await connectDatabase();
   pool = connection.pool;
   const app = createApp({ identities, repository: createSqlPtRepository(pool, connection.sql) });
-  const port = Number(process.env.PORT || 3008);
+  const port = Number(process.env.PORT || 3000);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT không hợp lệ.');
   const server = app.listen(port, '127.0.0.1', () => {
-    process.stdout.write(`API PT local: http://127.0.0.1:${port}/api/pt\n`);
+    process.stdout.write(`Backend local: http://127.0.0.1:${port}/api/pt\n`);
   });
   server.on('error', async () => {
     process.stderr.write('Không mở được cổng API PT. Kiểm tra PORT.\n');

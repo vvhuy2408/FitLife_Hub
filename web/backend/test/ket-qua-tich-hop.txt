@@ -1,0 +1,38 @@
+Task8 PT integration; UTC 2026-11-23T05:10:01.4565534Z
+Nguồn: Final.sql và thủ tục/trigger PT thật trong working tree. Dữ liệu tổng hợp, không phải seed chung hoặc benchmark.
+PASS: user WITHOUT LOGIN trong role service có EXECUTE/SELECT cần thiết, không INSERT InBody/UPDATE đăng ký/đọc ánh xạ SID.
+SQL Server 16.0.1220.3; compatibility 160; CSDL GUID riêng; ODBC ODBC Driver 17 for SQL Server.
+▶ Task8 Vỹ: HTTP nối thủ tục PT thật trong SQL Server 2022
+  ✔ Bảo vệ API: thiếu token 401, hội viên không vào lịch dạy PT (26.5636ms)
+  ✔ Hội viên chỉ nhận đăng ký PT của mình (67.5596ms)
+  ✔ Tra ca trống lấy đúng chi nhánh của đăng ký và từ chối đăng ký người khác (132.442ms)
+  ✔ Đặt lịch HTTP thành công, giữ chỗ và chưa trừ buổi (116.9863ms)
+  ✔ Màn lịch hẹn trả đúng hội viên, ngày/giờ và không lộ lịch cho tài khoản khác (37.9058ms)
+  ✔ Không cho truyền danh tính người gọi trong JSON hoặc dùng gói người khác (21.4991ms)
+  ✔ Hội viên khác không được hủy lịch (34.2188ms)
+  ✔ Chủ lịch hủy đúng hạn, lịch lưu DaHuy và số buổi giữ 12 (29.1918ms)
+  ✔ Hai HTTP đồng thời tranh cùng PT/ngày/ca: đúng một 201, một 409 (28.9852ms)
+  ✔ Lịch dạy lấy PT từ token; PT B không thấy lịch của PT A (25.3623ms)
+  ✔ Chỉ PT phụ trách được hoàn thành; từ chối sai PT và vai trò hội viên (96.0045ms)
+  ✔ Hoàn thành HTTP trừ đúng một buổi, tạo một chi tiết và hoa hồng 8.333đ theo giá bán (77.7039ms)
+  ✔ Gửi hoàn thành lần hai trả 409 và toàn bộ dữ liệu giữ nguyên (14.8438ms)
+  ✔ InBody từ chối sai PT, sai hội viên và số đo không hợp lệ (52.8963ms)
+  ✔ Thêm InBody HTTP tính BMI 22,49; không trừ buổi hoặc ghi thêm hoa hồng (30.8959ms)
+  ✔ Sửa đúng lần đo InBody tính lại BMI 23,53; không tạo bản đo/hoa hồng mới (45.0061ms)
+✔ Task8 Vỹ: HTTP nối thủ tục PT thật trong SQL Server 2022 (1187.1746ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1295.009
+PASS UI/SQL: đặt lịch 3, DaDat, số buổi giữ 11; đã chụp ảnh sau đối soát SQL.
+PASS UI/SQL: buổi 2, 11->10, một chi tiết/một hoa hồng 8334đ.
+PASS UI/SQL: InBody 2, BMI 22.49; số buổi/chi tiết/hoa hồng không đổi.
+PASS UI/SQL: sửa cùng InBody 2, BMI 23.53; đã lưu 4 ảnh, JSON đối soát SQL và ket-qua-thu.md.
+Bằng chứng: docs/bao-cao/images/task8-vy/2026-11-23
+PASS: đã đóng API/Vite/trình duyệt và xóa profile/cache/ảnh trung gian của lượt thử.
+PASS: kiểm thử HTTP + SQL thật kết thúc thành công.
+PASS: đã xóa đúng CSDL GUID do lượt thử tạo; không nạp/sửa CSDL chung.

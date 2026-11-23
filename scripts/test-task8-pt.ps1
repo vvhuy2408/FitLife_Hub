@@ -1,15 +1,21 @@
 ﻿<# Task 8 — Vỹ: kiểm thử HTTP thật trên CSDL GUID do chính lượt chạy tạo.
-Không nạp hoặc sửa CSDL chung. Cần SQL Server 2022, Node và dependencies web/task8-pt.
+Không nạp hoặc sửa CSDL chung. Cần SQL Server 2022, Node và dependencies web/backend.
 #>
 param(
     [string]$ServerInstance = '.\MSSQL2022',
     [string]$OdbcDriver = 'ODBC Driver 17 for SQL Server',
-    [string]$LogPath = ''
+    [string]$LogPath = '',
+    [switch]$CaptureUi,
+    [string]$EvidenceDirectory = ''
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$appRoot = Join-Path $repoRoot 'web/task8-pt'
+$appRoot = Join-Path $repoRoot 'web/backend'
 if (-not $LogPath) { $LogPath = Join-Path $appRoot 'test/ket-qua-tich-hop.txt' }
+if (-not $EvidenceDirectory) {
+    $localDate = [DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(7)).ToString('yyyy-MM-dd')
+    $EvidenceDirectory = Join-Path $repoRoot "docs/bao-cao/images/task8-vy/$localDate"
+}
 $testDb = 'FitLife_Task8_PT_Test_' + [guid]::NewGuid().ToString('N')
 $created = $false
 $db = $null
@@ -56,7 +62,13 @@ function SetTestEnvironment([string]$name, [string]$value) {
 
 try {
     if (-not (Test-Path -LiteralPath (Join-Path $appRoot 'node_modules/mssql/package.json'))) {
-        throw 'Chưa cài dependencies. Chạy npm ci trong web/task8-pt trước.'
+        throw 'Chưa cài dependencies. Chạy npm ci trong web/backend trước.'
+    }
+    if ($CaptureUi) {
+        if (-not (Test-Path -LiteralPath (Join-Path $appRoot 'node_modules/playwright-core/package.json')) -or
+            -not (Test-Path -LiteralPath (Join-Path $repoRoot 'web/frontend/node_modules/vite/package.json'))) {
+            throw 'Chụp UI cần dependencies frontend và playwright-core; xem README Task 8 trước khi chạy.'
+        }
     }
     $raw = Get-Content -LiteralPath (Join-Path $repoRoot 'sql/01-schema/Final.sql') -Raw -Encoding UTF8
     $prefix = [regex]::new('(?is)\A\s*USE\s+master\s*;?\s*\r?\n\s*GO\s*\r?\n\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*\r?\n\s*GO\s*\r?\n\s*USE\s+FitLifeHubDB\s*;\s*\r?\n\s*GO\s*\r?\n')
@@ -78,7 +90,7 @@ try {
         Batches (Get-Content -LiteralPath (Join-Path $repoRoot "sql/04-procedure-function/$file") -Raw -Encoding UTF8)
     }
     Batches (Get-Content -LiteralPath (Join-Path $repoRoot 'sql/05-trigger/task7-bao-ve-pt.sql') -Raw -Encoding UTF8)
-    Batches (Get-Content -LiteralPath (Join-Path $appRoot 'server/quyen-service-pt.sql') -Raw -Encoding UTF8)
+    Batches (Get-Content -LiteralPath (Join-Path $appRoot 'src/modules/pt/quyen-service-pt.sql') -Raw -Encoding UTF8)
     Sql 'CREATE USER task8_service_probe WITHOUT LOGIN; ALTER ROLE flh_task8_service_pt ADD MEMBER task8_service_probe;'
     $limitedRights = [int](Scalar @'
 EXECUTE AS USER=N'task8_service_probe';
@@ -152,6 +164,14 @@ FOR JSON PATH,WITHOUT_ARRAY_WRAPPER;
         $nodeExit = $LASTEXITCODE
         $ErrorActionPreference = $savedPreference
         if ($nodeExit -ne 0) { throw "Node integration tests thất bại, exit code $nodeExit." }
+        if ($CaptureUi) {
+            SetTestEnvironment 'PT_EVIDENCE_DIR' ([System.IO.Path]::GetFullPath($EvidenceDirectory))
+            $ErrorActionPreference = 'Continue'
+            & node test/ui-sql-evidence.mjs 2>&1 | ForEach-Object { Evidence ([string]$_) }
+            $uiExit = $LASTEXITCODE
+            $ErrorActionPreference = $savedPreference
+            if ($uiExit -ne 0) { throw "Kiểm thử giao diện/ảnh SQL thất bại, exit code $uiExit." }
+        }
     } finally { Pop-Location }
     Evidence 'PASS: kiểm thử HTTP + SQL thật kết thúc thành công.'
 } catch {

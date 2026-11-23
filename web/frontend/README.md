@@ -16,6 +16,8 @@ Mở trình duyệt tại `http://localhost:5173`.
 
 > **Lưu ý:** Mặc định `USE_MOCK = true` trong mỗi file `api.js` — UI chạy hoàn toàn với mock data, không cần kết nối backend.
 
+Riêng phần Vỹ đã có chế độ gọi API thật bằng `VITE_PT_USE_MOCK=false`; xem cách chạy bên dưới. Các màn của thành viên khác vẫn theo cấu hình riêng.
+
 ---
 
 ## Vị trí file `api.js` của từng thành viên
@@ -46,9 +48,26 @@ Các file đã có sẵn lời gọi `fetch` mẫu. Khi nối backend, từng th
 
 - **Huy** sửa [HoiVienPage.jsx](src/features/hoi-vien/HoiVienPage.jsx) và [api.js](src/features/hoi-vien/api.js): gói đang sở hữu, lịch sử check-in, buổi tập, đánh giá và xem InBody.
 - **Vỹ** sửa [DatLichPTTab.jsx](src/features/hoi-vien/DatLichPTTab.jsx) và [api-pt.js](src/features/hoi-vien/api-pt.js): toàn bộ tab đặt/hủy PT, gồm state, tải lịch hẹn, ca trống và xử lý đặt/hủy.
-- Trang cha truyền `maHV` (mã hội viên) và `dsGoi` (mảng đăng ký gói) cho tab PT. Nếu cần đổi hai props này, Huy và Vỹ thống nhất trước.
+- Trang cha truyền `maHV` và `dsGoi` cho chế độ mock. Khi gọi API thật, tab PT tự lấy danh tính từ `/api/pt/session` và đăng ký từ `/api/pt/dang-ky`; không dùng gói mock của trang cha để đặt lịch.
 - Tab PT được giữ mount và ẩn bằng `hidden` khi chọn tab khác để giữ ngày, gói, ca đang chọn và trạng thái lịch hẹn.
 - `api.js` và `api-pt.js` có `USE_MOCK`/`BASE_URL` riêng. Mỗi người cấu hình file của mình khi ghép; frontend hiện vẫn dùng mock.
+
+### Chạy phần Vỹ với API PT thật
+
+Khởi động [backend chung](../backend/README.md) trên cổng 3000 và tạo token local cho hội viên/PT có thật trong CSDL đã cấu hình. Từ `web/frontend`, chạy PowerShell:
+
+```powershell
+$env:VITE_PT_USE_MOCK = 'false'
+npm run dev
+```
+
+Vite chuyển toàn bộ `/api` sang backend chung `http://127.0.0.1:3000`; có thể đặt `API_PROXY_TARGET` nếu dùng cổng khác. Module PT dùng tiền tố `/api/pt` trên cùng server.
+
+Trong DevTools của tab local, đặt `sessionStorage.setItem('fitlife.pt.token', '<token local>')` rồi tải lại trang. Dùng tab trình duyệt riêng cho hội viên và PT. Token phải được backend cấp đúng danh tính; Role Switcher của khung demo chỉ đổi giao diện, không cấp quyền API. Không đưa token lên URL, ảnh báo cáo hoặc Git.
+
+Chọn **Hội Viên → Đặt & Hủy lịch PT** hoặc **Lịch Dạy PT**. Mã hội viên/PT trong vùng Vỹ lấy từ API. Các thẻ gói phía trên, lịch sử và tên tài khoản của khung chung vẫn có thể là mock; ảnh bằng chứng chỉ chụp vùng Vỹ đã đối soát SQL.
+
+Để tự dựng CSDL thử, thao tác và chụp ảnh, từ gốc repo chạy `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt.ps1 -CaptureUi`. Xem [hướng dẫn bằng chứng](../backend/README.md#chạy-lại-và-chụp-ảnh-sau-đối-soát-sql).
 
 ---
 

@@ -1,32 +1,135 @@
 # Backend chung FitLife Hub
 
-Huy chốt ngày 23/11/2026: đặt backend Node.js dùng chung tại `web/backend/`, ngang cấp với `web/frontend/`.
-
-Hiện tại đây là khung thư mục để nhóm ghép code. Chưa có server chạy, kết nối SQL hoặc API nghiệp vụ trong thư mục này.
+Web chỉ dùng hai thư mục `web/frontend/` và `web/backend/`. Theo yêu cầu của Vỹ ngày 23/11/2026, API PT/InBody đã chuyển vào backend chung. Một server Node.js cổng 3000 phục vụ tiền tố `/api`; phần Vỹ hiện cung cấp `/api/pt`. Các module của thành viên khác được giữ chỗ để ghép tiếp, chưa được triển khai hoặc xác nhận chạy trong lượt này.
 
 ## Cấu trúc và phần phụ trách
 
-- `src/config/`: cấu hình ứng dụng và đọc biến môi trường.
-- `src/db/`: kết nối SQL Server và pool dùng chung. Môi trường mục tiêu là SQL Server 2022, compatibility 160.
-- `src/middleware/`: xác thực người dùng, kiểm tra quyền và xử lý lỗi dùng chung.
-- `src/utils/`: các hàm hỗ trợ dùng chung, gồm chuẩn hóa kết quả API khi tích hợp.
-- `src/modules/check-in/`: API check-in của Huy.
-- `src/modules/hoi-vien/`: API hội viên, gói đang sở hữu, lịch sử, đánh giá và Spa của Huy; phối hợp thủ tục PT của Vỹ khi cần.
-- `src/modules/pt/`: API đặt/hủy lịch PT, lịch dạy, hoàn thành buổi và InBody của Vỹ.
-- `src/modules/ban-goi/`: API bán gói, hóa đơn, voucher và các chức năng bán hàng của Quyên.
-- `src/modules/bao-cao/`: API báo cáo và phạm vi chi nhánh của Mỹ.
-- `test/`: kiểm thử backend chung và tích hợp các module.
+- `src/app.mjs`, `src/server.mjs`: ghép router và khởi động server chung.
+- `src/db/database.mjs`: kết nối SQL Server và pool dùng chung.
+- `src/middleware/auth.mjs`: xác thực token demo; có thể thay bằng middleware đăng nhập chung khi tích hợp.
+- `src/scripts/create-demo-account.mjs`: tạo danh tính thử local.
+- `src/modules/pt/`: đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody của Vỹ; có script quyền dịch vụ.
+- `src/modules/check-in/`, `src/modules/hoi-vien/`: vị trí phần Huy, chưa ghép.
+- `src/modules/ban-goi/`: vị trí phần Quyên, chưa ghép.
+- `src/modules/bao-cao/`: vị trí phần Mỹ, chưa ghép.
+- `src/config/`, `src/utils/`: vị trí cấu hình và tiện ích dùng chung khi cần.
+- `test/`: bộ kiểm thử API, HTTP/SQL và UI; không chứa token hoặc cấu hình thật.
 
-Các file `.gitkeep` giữ thư mục trống trong Git; có thể bỏ khi thư mục đã có code.
+Nguồn nghiệp vụ: [báo cáo đang làm](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md), [đặc tả](../../docs/dac-ta/Dac_Ta_Nghiep_Vu_FitLife_Hub.md) và [SQL Task 6/7 PT](../../sql/04-procedure-function/huong-dan-task7-pt.md). Vỹ bàn giao đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody. API lịch sử/đánh giá thuộc Huy; Mỹ làm giao diện và ghép web chung.
 
-## Cách ghép tiếp
+## Luồng để Mỹ nối giao diện
 
-- Bổ sung `package.json`, `src/app.mjs` để ghép middleware/router và `src/server.mjs` để khởi động một server Node.js chung. Chốt cấu hình chạy khi thực hiện bước này.
-- Chuyển và điều chỉnh code từ `web/task8-pt/server/` sang module `pt/` và các phần dùng chung tương ứng. Cấu trúc hiện tại chưa chuyển hoặc xóa code PT cũ.
-- Giữ giao diện và các hàm gọi API trong `web/frontend/src/features/`; các file `api.js` ở frontend gửi HTTP, không kết nối SQL trực tiếp.
-- Khi ghép xong, đổi proxy `/api` của frontend về backend chung. Proxy hiện tại chưa được sửa.
-- Lấy danh tính người gọi từ phiên/token được backend xác thực; kiểm tra quyền và chủ sở hữu trước khi thực hiện nghiệp vụ. Mã học viên hoặc PT được chọn trong yêu cầu là dữ liệu nghiệp vụ, cần kiểm tra riêng.
-- Thống nhất định dạng phản hồi với lớp gọi API ở frontend, gồm dữ liệu thành công và mã/thông báo lỗi. Nếu dùng hợp đồng khác nhau giữa các module, giữ lớp chuyển đổi rõ ràng.
-- Cấu hình thật và token local nằm trong `.env` hoặc `.local/`, được Git bỏ qua. Chỉ thêm `.env.example` với giá trị mẫu khi cấu hình kết nối đã được chốt.
+| Luồng / vai trò | Thứ tự gọi và dữ liệu cần dùng | Kết quả, lỗi cần hiển thị |
+| :--- | :--- | :--- |
+| Đặt lịch / Hội viên | Lấy đăng ký của mình → chọn `MaDK`, ngày → lấy ca trống → chọn PT/ca → đặt → tải lại đăng ký và lịch hẹn | Đặt thành công có `MaLichHen`, trạng thái `DaDat`; số buổi còn lại giữ nguyên, số buổi khả dụng giảm do giữ chỗ. Trùng ca trả 409 (`56011`/`56013`): báo lỗi và tải lại ca trống. |
+| Hủy lịch / Hội viên | Lấy lịch hẹn của mình → chọn lịch `DaDat` → hủy → tải lại lịch và số buổi khả dụng | Lịch `DaHuy`, giải phóng giữ chỗ, số buổi còn lại giữ nguyên. Hủy trước giờ bắt đầu ít nhất hai giờ; quá hạn trả 409 (`56104`), sai chủ trả 403. |
+| Hoàn thành / PT | Chọn ngày → lấy lịch dạy của mình → chọn lịch `DaDat` → nhập nội dung/tiến độ tùy chọn → xác nhận → giữ `MaBuoiTap` và tải lại lịch | Lịch `HoanThanh`; SQL tạo một chi tiết, trừ đúng một buổi và ghi một khoản hoa hồng trong cùng giao dịch. Gọi lại trả 409 (`58004`); PT khác trả 403 (`58003`). |
+| Thêm/sửa InBody / PT | Chọn buổi đã hoàn thành → lấy các lần đo → thêm bằng POST hoặc chọn đúng `MaInBody` để sửa bằng PUT → tải lại lần đo | Hiển thị BMI do SQL trả. Giữ mã đo sau POST để lần sửa tiếp theo dùng PUT. Số buổi/hoa hồng giữ nguyên. Sai PT/hội viên trả 403; dữ liệu ngoài miền trả 400. |
 
-Sau khi ghép, chạy lại frontend → backend chung → SQL Server 2022 trước khi chốt tích hợp.
+Sau lỗi mạng/timeout, đọc lại lịch hoặc lần đo để xác định lệnh trước đã ghi hay chưa; không tự gửi lại lệnh ghi. Mỗi người chỉ thao tác trong phạm vi danh tính đã xác thực. Chưa có quy tắc giờ sớm nhất được hoàn thành trong SQL hiện hành, nên API không tự thêm điều kiện giờ này.
+
+## Hợp đồng API
+
+Tiền tố `/api/pt`. Thành công trả `{ "data": ... }`; lỗi trả `{ "error": { "code": "56011", "message": "…" } }`. Kết quả giữ tên cột SQL như `MaLichHen`, `SoBuoiConLai`. Mảng được trả cho các GET danh sách, một dòng cho thao tác ghi.
+
+| Method và đường dẫn | Vai trò | Query/body | Đầu ra chính |
+| :--- | :--- | :--- | :--- |
+| `GET /session` | Hội viên/PT | Không | `{role,maHV}` hoặc `{role,maHLV}` đã xác thực |
+| `GET /dang-ky` | Hội viên | Không | Đăng ký PT đang hoạt động, còn buổi; `MaDK`, `TenGoi`, `MaCN`, `TenCN`, `NgayBatDau`, `SoBuoiConLai`, `SoBuoiDaDat`, `SoBuoiKhaDung` |
+| `GET /lich-hen` | Hội viên | `tuNgay`, `denNgay` | Lịch của mình trong khoảng tối đa 93 ngày, gồm ngày/giờ/PT/trạng thái |
+| `GET /ca-trong` | Hội viên | `maDK`, `ngayTap` | PT/ca trống tại chi nhánh suy từ đăng ký đúng chủ: `MaHLV`, `HoTen`, `MaCa`, `TenCa`, `GioBatDau`, `GioKetThuc` |
+| `POST /lich-hen` | Hội viên | `{maDK,maHLV,maCN,ngayTap,maCa}` | 201; dòng đặt lịch và `MaLichHen` |
+| `POST /lich-hen/:maLichHen/huy` | Hội viên | `{}` | 200; dòng kết quả hủy |
+| `GET /lich-day` | PT | `ngayTap` | Lịch của mình, gồm `MaHV`, `MaBuoiTap`, trạng thái, nội dung, số buổi còn lại |
+| `POST /lich-hen/:maLichHen/hoan-thanh` | PT | `{noiDungTap?,ghiChuTienDo?}` | 200; mã buổi, trạng thái, số buổi còn lại, hoa hồng |
+| `GET /buoi-tap/:maBuoiTap/inbody` | PT | Không | Các lần đo của đúng buổi mình phụ trách đã hoàn thành |
+| `POST /buoi-tap/:maBuoiTap/inbody` | PT | Body InBody bên dưới | 201; `MaInBody`, `BMI`, `ThaoTac` |
+| `PUT /buoi-tap/:maBuoiTap/inbody/:maInBody` | PT | Cùng body InBody | 200; sửa đúng lần đo |
+
+Body InBody minh họa; thay mã bằng dữ liệu thật:
+
+```json
+{
+  "maHV": 101,
+  "ngayDo": "2026-11-19",
+  "chieuCao": "170.00",
+  "canNang": "68.00",
+  "tyLeMoPBF": "18.50",
+  "khoiLuongCoSMM": "30.00",
+  "ghiChu": null
+}
+```
+
+ID trong JSON là số nguyên dương thuộc `INT`; ngày có dạng `YYYY-MM-DD` hợp lệ. Chỉ số nhận số hoặc chuỗi thập phân dấu chấm, dương, tối đa `999.99`, không quá hai chữ số thập phân. Nội dung/tiến độ tối đa 500 đơn vị UTF-16; ghi chú InBody tối đa 255, tương ứng `NVARCHAR`. Không gửi BMI; văn bản tùy chọn nhận `null`.
+
+HTTP 400: đầu vào sai; 401: chưa xác thực; 403: sai quyền/chủ thể; 404: không tìm thấy; 409: xung đột trạng thái/điều kiện nghiệp vụ; 503: kết nối/timeout. Giữ `error.code` để đối chiếu ca thử và hiển thị `error.message` tiếng Việt; không hiện raw exception hoặc câu SQL.
+
+## Ghép module vào backend chung
+
+[Router](src/modules/pt/router.mjs) xuất `createPtRouter({repository,authenticate})`. Middleware của web chung xác thực session/token rồi gắn `req.principal={role:'HoiVien',maHV}` hoặc `{role:'PT',maHLV}`. Không lấy mã người gọi/vai trò từ body, query hoặc header tự khai. Riêng `maHLV` khi đặt là PT được chọn; `maHV` của InBody là học viên được đo, được SP kiểm tra lại.
+
+Mỹ dùng pool chung hoặc [connectDatabase()](src/db/database.mjs), tạo repository bằng cùng driver module rồi mount sau JSON parser:
+
+```js
+import express from 'express';
+import { createPtRouter } from './src/modules/pt/router.mjs';
+import { createSqlPtRepository } from './src/modules/pt/repository.mjs';
+
+app.use('/api/pt', express.json({ limit: '16kb' }), createPtRouter({
+  repository: createSqlPtRepository(pool, sql),
+  authenticate: authenticateSession
+}));
+```
+
+`app`, `pool`, `sql`, `authenticateSession` do backend chung cung cấp; đường import tùy nơi ghép file. Node kiểm tra danh tính/vai trò/kiểu dữ liệu, SP kiểm tra quyền sở hữu và giao dịch. Shared SQL login là tài khoản dịch vụ, không dùng ánh xạ SID Task 7 để thay danh tính nhiều người dùng. Web gọi cùng origin hoặc qua proxy của khung chung; API này không tự bật CORS.
+
+## Chạy backend chung trên local
+
+Cần Node.js 22.12 trở lên, SQL Server 2022 và CSDL nhỏ đã có schema/FK, seed, [bộ SP/trigger PT](../../sql/04-procedure-function/cai-task7-pt.sql). Windows Authentication cần ODBC Driver 17 for SQL Server và gói tùy chọn `msnodesqlv8`.
+
+```powershell
+# Từ gốc repo
+Set-Location web/backend
+npm ci
+Copy-Item .env.example .env
+```
+
+Điền `.env` theo CSDL thật. Mẫu dùng Windows Authentication tại `.\MSSQL2022`; trust chứng chỉ chỉ dùng cho máy local có chứng chỉ tự ký. SQL login dùng `MSSQL_DRIVER=tedious`, trusted connection `false`, `MSSQL_USER`/`MSSQL_PASSWORD`; nếu dùng `MSSQL_PORT` thì đặt server là host, không kèm instance. `MSSQL_PORT` chưa áp dụng nhánh Windows Authentication.
+
+DBA cấp user dịch vụ vào [role service PT](src/modules/pt/quyen-service-pt.sql): SELECT chín bảng và EXECUTE sáu SP, không cấp DML trực tiếp. Mã hội viên/PT phải lấy từ seed Quyên bàn giao. Để thử module PT, tạo token bằng các lệnh sau sau khi thay mã ví dụ:
+
+```powershell
+npm run account -- HoiVien 101
+npm run account -- PT 201
+npm run server
+```
+
+Script ghi hash vào `.local/identities.json`, token vào file `.local/token-…txt` riêng và chỉ in đường dẫn. Gửi token ở header `Authorization: Bearer <token>` bằng công cụ thử HTTP. Không đưa token lên URL hoặc Git. File `.local/` và `.env` được bỏ qua; token chỉ dùng thử local, không tự hết hạn. Xóa dòng hash và khởi động lại backend để thu hồi. Khi ghép đăng nhập chung, thay middleware token demo bằng xác thực chung. Backend bind `http://127.0.0.1:3000`, module PT dùng `/api/pt`; frontend chạy bằng Vite.
+
+## Kiểm thử và trạng thái
+
+```powershell
+# Từ web/backend
+npm test
+# Từ gốc repo, thử HTTP với SQL trong CSDL GUID riêng
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt.ps1
+```
+
+`npm test` có 23 ca backend/xác thực: phạm vi hội viên/PT, giả mạo ID, kiểu/ngày/độ dài/độ chính xác, mã lỗi và bind InBody. [Runner SQL](../../scripts/test-task8-pt.ps1) dựng CSDL GUID từ Final.sql, cài SP/trigger thật, nạp fixture, gọi HTTP rồi tự xóa đúng CSDL đó. [Log chạy lại ngày 23/11/2026](test/ket-qua-tich-hop.txt) có 16 ca con đạt (17 khi tính ca tổng): tranh ca một 201/một 409; hoàn thành 12→11 buổi, một chi tiết/một hoa hồng 8.333đ; thêm/sửa InBody không trừ thêm buổi hoặc tạo thêm hoa hồng. Phần cuối log ghi riêng kết quả bốn bước UI.
+
+Đây là phần Vỹ chạy local, chưa phải kết quả tích hợp đăng nhập/seed chung. Bộ HTTP dùng Windows user đủ quyền; role service kiểm tra metadata bằng user WITHOUT LOGIN, chưa thử HTTP qua SQL service login thật. Không dùng thời gian kiểm thử làm benchmark Task 9.
+
+## Chạy lại và chụp ảnh sau đối soát SQL
+
+Cài dependencies ở cả `web/backend` và `web/frontend` bằng `npm ci`. Cần Microsoft Edge local (hoặc đặt `PT_BROWSER_PATH` trỏ tới trình duyệt Chromium tương thích). `playwright-core` chỉ điều khiển trình duyệt đã cài, không tải thêm bộ trình duyệt.
+
+```powershell
+# Từ gốc repository
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt.ps1 -CaptureUi
+```
+
+Runner dựng CSDL GUID riêng từ schema/SP/trigger hiện tại, chạy 16 ca HTTP, rồi mở React và thao tác đặt lịch → PT hoàn thành → thêm/sửa InBody. Token chỉ giữ trong bộ nhớ và sessionStorage của profile thử. Mỗi ảnh được chụp **sau** truy vấn SQL xác nhận trạng thái, số buổi, số chi tiết, hoa hồng và số đo; không sửa dữ liệu để tạo ảnh. Ngày thử UI kế tiếp ngày fixture HTTP để tránh trùng ca; bộ đếm trước UI đọc trực tiếp từ SQL.
+
+Khi đạt cả bốn bước, lưu `01-dat-lich.png`, `02-hoan-thanh.png`, `03-inbody.png`, `04-sua-inbody.png`, `ket-qua-thu.md` và `doi-soat-sql.json` trong `docs/bao-cao/images/task8-vy/YYYY-MM-DD/`. JSON giữ câu truy vấn, tham số, dữ liệu trả về, mốc kiểm tra/chụp và SHA-256 của ảnh/mã nguồn. Log tổng tại [ket-qua-tich-hop.txt](test/ket-qua-tich-hop.txt). Sau chạy, tự đóng API/Vite/trình duyệt và xóa CSDL, profile, cache và ảnh trung gian do lượt đó tạo.
+
+Ảnh cắt đúng vùng PT/đặt lịch để loại các vùng còn mock trong khung chung. Kết quả này dùng fixture tổng hợp trên SQL Server local; chưa xác nhận seed chung hoặc demo toàn hệ thống. Xem [kết quả và chú thích ảnh ngày 23/11/2026](../../docs/bao-cao/images/task8-vy/2026-11-23/ket-qua-thu.md).
