@@ -1,6 +1,6 @@
 # Task 7 — Chức năng bổ sung và quyền của Huy
 
-Phiên bản `task7-hoi-vien-v2`, cập nhật ngày 23/11/2026 sau review; kết quả v1 ngày 20/11 giữ làm lịch sử. Phạm vi thẻ Jira: CN01, CN04–CN07 và phối hợp gia hạn CN03. Nguồn: [Task mức vật lí](https://docs.google.com/document/d/1h3XpW390-X94S38uXVKm8uXky6ogvPOZkra0vC9Hn1M/edit), phần Huy 23–29/11; BR/RB lấy theo [báo cáo](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md), không lấy hướng dẫn cũ về chuyên môn HLV làm thiết kế hiện hành.
+Phiên bản `task7-hoi-vien-v3`, cập nhật ngày 23/11/2026 sau review; kết quả v1 ngày 20/11 giữ làm lịch sử. Phạm vi thẻ Jira: CN01, CN04–CN07 và phối hợp gia hạn CN03. Nguồn: [Task mức vật lí](https://docs.google.com/document/d/1h3XpW390-X94S38uXVKm8uXky6ogvPOZkra0vC9Hn1M/edit), phần Huy 23–29/11; BR/RB lấy theo [báo cáo](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md), không lấy hướng dẫn cũ về chuyên môn HLV làm thiết kế hiện hành.
 
 ## Phần đã triển khai
 
@@ -100,7 +100,7 @@ Runner dựng CSDL `FitLife_Task7_Huy_<GUID>` từ seed Task 5 và [seed bổ su
 
 - CN07 thêm `@MaThe INT=NULL` ở cuối chữ ký của cả dbo và hv_api, giữ tương thích bốn tham số cũ. MaThe cũng tham gia quy tắc đúng một định danh. Không tìm thấy thẻ thì trả rỗng, không rơi sang hội viên khác.
 - Thêm `hv_api.sp_TimHoiVienTheoTen @TuKhoa` chỉ cho lễ tân; dùng kết quả sơ bộ của Quyên rồi chọn MaHV để tra chi tiết. Bộ cài đã nạp `task7-tra-cuu-ban-goi.sql` trước lớp quyền. Không cần cấp EXECUTE thẳng SP dbo cho lễ tân.
-- Trigger `trg_GiuTrangThaiKtvLichSpa` trả `56214` khi cho KTV nghỉ nhưng còn lịch DaDat chưa bắt đầu. Trigger `trg_GiuCongTacKtvLichSpa` trả `56215` nếu INSERT/UPDATE/DELETE công tác khiến lịch tương lai thiếu đúng một giai đoạn hợp lệ tại đúng chi nhánh. Hỗ trợ câu lệnh nhiều dòng; khi từ chối, giữ nguyên lịch/công tác/trạng thái. Không tự hủy hoặc chuyển lịch cho hội viên.
+- Trigger `trg_GiuTrangThaiKtvLichSpa` trả `56214` khi cho KTV nghỉ nhưng còn lịch DaDat chưa bắt đầu. Trigger `trg_GiuCongTacKtvLichSpa` trả `56215` nếu INSERT/UPDATE/DELETE công tác khiến lịch DaDat chưa bắt đầu hoặc lịch DaHoanThanh thiếu đúng một giai đoạn hợp lệ tại đúng chi nhánh/ngày phục vụ. Hỗ trợ câu lệnh nhiều dòng; khi từ chối, giữ nguyên lịch/công tác/trạng thái. Không tự hủy hoặc chuyển lịch cho hội viên.
 - Đường đặt Spa cũng đòi đúng một kỳ công tác tại ngày hẹn. Khi đã giải quyết lịch, có thể cho nghỉ; điều chuyển có hiệu lực sau tất cả lịch cũ vẫn được phép. Dữ liệu lịch sử đã qua không bị ép theo trạng thái/công tác hiện tại.
 
 ### Điểm phối hợp với Mỹ
@@ -138,6 +138,18 @@ Hồi quy ngày 23/11 đạt lại **53/53** sau thay đổi trigger/công tác;
 Đã thử MaThe không có/đầu vào mơ hồ, lễ tân tra MaThe/tên khác chi nhánh, hội viên bị chặn tìm tên, CN05 PT còn 1/3/4 buổi; hủy và đổi đúng mốc 2 giờ, trước/quá mốc 100 ns; nghỉ việc, rút ngắn/xóa công tác, gọi SP điều chuyển Mỹ khi còn lịch và sau khi xử lý lịch. Kiểm biên dùng **bản clone SP trong CSDL thử**, chỉ thay tên và đồng hồ cố định; không thêm tham số giả giờ vào SP thật. Các clone được xóa sau ca thử. Lượt đầu fixture biên trùng ca với fixture tranh chấp cũ; đã tách ngày và chạy lại bộ mới đạt.
 
 Seed tích hợp đã được thử trong bản ghép **mới** `FitLife_Ghep_Huy_96a4b2a9ceb24ef8b354512c977cd4a6`, dùng chi nhánh 2/3 và lễ tân 50/51 thay cho mã mặc định 1/49 của runner cũ. Đạt kiểm đầu vào không ghi dở, nạp lặp không nhân dữ liệu, liên kết hóa đơn/thẻ/đăng ký và tra MaThe khác chi nhánh; [cấu hình, mã và số lượng](../../../_artifacts/task7-huy-3035846de6b74330b6d43a3dc72ee68e/ban-ghep-thu.json). Đây là bản ghép thử local, **chưa phải CSDL chung nhóm đang dùng**; chưa có xác nhận tích hợp từ Mỹ/Quyên.
+
+## Bảo toàn kỳ công tác cho lịch Spa đã hoàn thành — 23/11/2026
+
+Review bổ sung đúng: bản v2 chỉ xét DaDat chưa bắt đầu, nên xóa/rút ngắn kỳ cũ có thể làm lịch DaHoanThanh mất công tác hợp lệ theo RB-REL-04. Bản v3 thêm DaHoanThanh vào trigger công tác, không giới hạn bởi ngày hiện tại. Giữ mã lỗi `56215`; kiểm cả tập nhân sự cũ/mới khi thay đổi nhiều dòng. Không đổi điều kiện nghỉ việc/chuyên môn hiện tại thành ràng buộc hồi tố của dịch vụ đã hoàn thành.
+
+[Đối soát Spa](../../scripts/task7-doi-soat-spa.sql) cũng kiểm công tác cho lịch đã hoàn thành. Với lịch sử, không yêu cầu KTV hiện đang làm việc hoặc vẫn còn phân công chuyên môn cũ. Nếu bản chung đã có lịch sử mất công tác, đối soát sẽ liệt kê để nhóm xác minh/khôi phục đúng kỳ; không tự thêm kỳ hoặc sửa lịch sử bằng dữ liệu suy đoán.
+
+Bộ cuối đạt **97/97** trên SQL Server 2025 `17.0.1155.3`, compatibility 160; [tổng kết](../../../_artifacts/task7-huy-fee5b4fba9364ffca5db21bbe5d37829/tong-ket.json), [minh chứng lịch sử](../../../_artifacts/task7-huy-fee5b4fba9364ffca5db21bbe5d37829/spa-lich-su-cong-tac.json), [transcript](../../../_artifacts/task7-huy-fee5b4fba9364ffca5db21bbe5d37829/ket-qua.txt). CSDL cô lập giữ lại `FitLife_Task7_Huy_fee5b4fba9364ffca5db21bbe5d37829`.
+
+[Ca thử lịch sử](../../scripts/test-task7-spa-lich-su-cong-tac.ps1) dựng vé mua qua SP Quyên và lịch Spa hoàn thành ở ngày quá khứ trong CSDL thử. Đã chặn xóa/rút ngắn kỳ công tác cũ, đổi chi nhánh kỳ cũ và xóa nhiều kỳ trong một lệnh; đối chiếu dữ liệu trước/sau cho thấy rollback đầy đủ. Tiếp đó điều chuyển về sau bằng SP Mỹ và cho nghỉ khi đã giải quyết lịch tương lai đều được phép, giữ nguyên lịch hoàn thành và kỳ cũ. Không sửa core điều chuyển của Mỹ hoặc tự hủy lịch cho khách.
+
+Đây là kết quả CSDL thử mới, chưa chạy trên CSDL chung thực tế, chưa kiểm lại native SQL Server 2022 hoặc nhận reviewer xác nhận. Bản sửa hiện local trên `task-07/huy`, chưa commit/push lượt này.
 
 ## Trạng thái bàn giao
 

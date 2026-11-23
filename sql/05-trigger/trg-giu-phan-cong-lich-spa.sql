@@ -42,6 +42,7 @@ END;
 GO
 -- Bảo vệ mọi INSERT/UPDATE/DELETE công tác, không thay thủ tục điều chuyển của Mỹ.
 -- Với câu lệnh nhiều nhân sự: kiểm đủ cả mã cũ lẫn mã mới.
+-- RB-REL-04: giữ kỳ công tác của lịch đã hoàn thành, không phụ thuộc ngày hiện tại.
 -- Đường điều chuyển nên khóa dòng KTV trước công tác như đường đặt lịch;
 -- nếu sửa trực tiếp theo thứ tự ngược, SQL có thể hủy một giao dịch do deadlock.
 CREATE OR ALTER TRIGGER dbo.trg_GiuCongTacKtvLichSpa
@@ -57,13 +58,13 @@ BEGIN
     IF EXISTS (
         SELECT 1 FROM dbo.LICH_HEN_SPA l WITH(UPDLOCK,HOLDLOCK)
         JOIN @Affected a ON a.MaNV=l.MaKTV JOIN dbo.CA_DAY c WITH(HOLDLOCK) ON c.MaCa=l.MaCa
-        WHERE l.TrangThai=N'DaDat'
+        WHERE (l.TrangThai=N'DaHoanThanh' OR (l.TrangThai=N'DaDat'
           AND DATEADD(SECOND,DATEDIFF(SECOND,CONVERT(TIME(0),'00:00'),c.GioBatDau),CONVERT(DATETIME2(7),l.NgayHen))
-              >=DATEADD(HOUR,7,SYSUTCDATETIME())
+              >=DATEADD(HOUR,7,SYSUTCDATETIME())))
           AND (1<>(SELECT COUNT_BIG(*) FROM dbo.LICH_SU_DIEU_CHUYEN dc WITH(UPDLOCK,HOLDLOCK)
                     WHERE dc.MaNV=l.MaKTV AND dc.NgayBatDau<=l.NgayHen AND (dc.NgayKetThuc IS NULL OR dc.NgayKetThuc>=l.NgayHen))
                OR NOT EXISTS(SELECT 1 FROM dbo.LICH_SU_DIEU_CHUYEN dc WITH(UPDLOCK,HOLDLOCK)
                     WHERE dc.MaNV=l.MaKTV AND dc.MaCN=l.MaCN AND dc.NgayBatDau<=l.NgayHen AND (dc.NgayKetThuc IS NULL OR dc.NgayKetThuc>=l.NgayHen)))
-    ) THROW 56215,N'Đổi công tác làm lịch Spa sắp tới mất KTV hợp lệ; xử lý lịch trước.',1;
+    ) THROW 56215,N'Đổi công tác làm mất kỳ hợp lệ của lịch Spa đã hoàn thành hoặc lịch sắp tới; giữ lịch sử và xử lý lịch tương lai trước.',1;
 END;
 GO

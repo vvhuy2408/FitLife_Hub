@@ -105,4 +105,5 @@ foreach($row in $future.Rows){$null=Query "EXEC dbo.sp_HuyLichHenSpa $($row.MaHV
 $null=Query "UPDATE dbo.KY_THUAT_VIEN SET TrangThai=N'DaNghiViec' WHERE MaKTV=$($m.KTV);"
 Check ((Query "SELECT TrangThai FROM dbo.KY_THUAT_VIEN WHERE MaKTV=$($m.KTV);").Tables[0].Rows[0].TrangThai -eq 'DaNghiViec') 'Retirement allowed after all future appointments handled'
 Expect "EXECUTE AS USER='t7_a'; $spa" 56202 'Retired technician cannot receive new appointment'
+. (Join-Path $PSScriptRoot 'test-task7-spa-lich-su-cong-tac.ps1')
 . (Join-Path $PSScriptRoot 'test-task7-seed-tich-hop.ps1')
