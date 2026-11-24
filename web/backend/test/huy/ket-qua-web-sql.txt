@@ -1,0 +1,15 @@
+
+> fitlife-hub-backend@1.0.0 test:web:huy
+> node --test test/huy/web-sql.test.mjs
+
+PASS 3 ca React/HTTP/SQL; SQL 17.0.1155.3; evidence ket-qua-web-sql.json
+Dropped isolated web test database: FitLife_Task8_Huy_Web_de2d1b2491584609b174eb738cff7676
+✔ React check-in → HTTP → SQL: gói mới, Trọn gói hết hạn, PT và nhật ký trả chậm (6937.7713ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7363.1013

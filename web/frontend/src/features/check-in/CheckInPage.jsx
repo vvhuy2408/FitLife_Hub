@@ -29,9 +29,12 @@ export default function CheckInPage() {
   const [devices, setDevices] = useState([])
   const [reload, setReload] = useState(0)
   const busy = useRef(false)
+  // Mỗi lần tải/ghi thành công tạo một phiên bản mới của nhật ký.
+  // GET gửi trước lần ghi không được thay thế dòng vừa quét.
+  const logRevision = useRef(0)
   const context = useRef(null)
-  context.current = { session, account: currentAccount.id }
   const [maThietBi, setMaThietBi] = useState(null)
+  context.current = { session, account: currentAccount.id, gate: maThietBi }
   const [maQR, setMaQR] = useState('')
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -48,10 +51,11 @@ export default function CheckInPage() {
 
   useEffect(() => {
     const controller = new AbortController()
+    const revision = ++logRevision.current
     setLogs([]); setResult(null)
     if (canOperate && maThietBi) getCheckInLog(maThietBi, { signal: controller.signal }).then(r => {
-      if (!controller.signal.aborted) { setLogs(r.data); setLogOwner(`${dataKey}-${maThietBi}`) }
-    }).catch(e => { if (!controller.signal.aborted) addToast({ type: 'error', message: e.message, code: e.code }) })
+      if (!controller.signal.aborted && revision === logRevision.current) { setLogs(r.data); setLogOwner(`${dataKey}-${maThietBi}`) }
+    }).catch(e => { if (!controller.signal.aborted && revision === logRevision.current) addToast({ type: 'error', message: e.message, code: e.code }) })
     return () => controller.abort()
   }, [canOperate, session, currentAccount.id, maThietBi, reload])
 
@@ -62,9 +66,12 @@ export default function CheckInPage() {
     const owner = context.current, t0 = Date.now()
     try {
       const r = await checkIn({ MaQR: qr, MaThietBi: maThietBi })
-      if (context.current.session !== owner.session || context.current.account !== owner.account) return
+      if (context.current.session !== owner.session || context.current.account !== owner.account || context.current.gate !== owner.gate) return
       setApiLatency(Date.now() - t0); setResult(r); setLogOwner(`${dataKey}-${maThietBi}`)
-      if (r.DuocVao) setLogs(prev => [{ ...r, MaKetQua: 'OK' }, ...prev.filter(row => row.MaCheckIn !== r.MaCheckIn)].slice(0, 20))
+      if (r.DuocVao) {
+        ++logRevision.current
+        setLogs(prev => [{ ...r, MaKetQua: 'OK' }, ...prev.filter(row => row.MaCheckIn !== r.MaCheckIn)].slice(0, 20))
+      }
     } catch (e) {
       if (context.current.session === owner.session && context.current.account === owner.account)
         addToast({ type: 'error', title: 'Chưa nhận được kết quả check-in', message: e.message, code: e.code })

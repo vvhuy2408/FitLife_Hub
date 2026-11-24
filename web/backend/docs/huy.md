@@ -113,3 +113,19 @@ Kết quả ngày 23/11/2026 lưu tại [API/client](../test/huy/ket-qua-api.txt
 - Màn bán gói của Quyên và báo cáo Mỹ vẫn theo trạng thái được main bàn giao; chưa coi đây là nghiệm thu toàn hệ thống hoặc seed chung.
 
 Kết quả lượt ghép main: backend 39/39, tương tác React 3/3, HTTP/SQL Huy 8 nhóm (Node đếm 9/9), HTTP/SQL PT 16 ca (Node đếm 17/17), build đạt. Các lượt SQL dùng SQL Server 2025 compatibility 160.
+
+## Sửa nhật ký và kiểm thử check-in ngày 24/11/2026
+
+- `CheckInPage.jsx` gắn phiên bản cho lần tải nhật ký. Khi quét thành công, phiên bản đổi để phản hồi GET gửi trước đó không ghi đè dòng mới. Lần tải lại do người dùng yêu cầu sau đó vẫn được nhận. Kết quả quét cũng kiểm tra lại tài khoản và cổng đang chọn.
+- `npm run test:huy` tại `web/frontend` đạt 6/6, gồm hai ca phản hồi chậm (tải ban đầu và bấm tải lại), ca từ chối đúng thông báo, cùng các ca hồi quy Huy/PT trước đó. [Log React](../test/huy/ket-qua-react.txt).
+- `npm run test:web:huy` tại `web/backend` thao tác trên component Check-in thật bằng React TestRenderer, gửi HTTP đến backend chung và đối chiếu SQL Server thật. Đây là kiểm thử trang React/API/SQL tự động, **không phải chạy trình duyệt**.
+- Ba ca SQL/web đạt: Trọn gói vừa chuẩn bị bằng SP thanh toán được vào và thêm đúng một log; Trọn gói hết hạn bị từ chối, hiện đúng thông báo và không thêm log; PT hợp lệ thêm một log, số buổi giữ 10. Ca hết hạn cố ý giữ cờ `DangHoatDong` để xác nhận SQL xét ngày hết hạn, không chỉ nhìn cờ trạng thái. Có giữ phản hồi nhật ký cũ tới sau quét thành công để kiểm tra lỗi ghi đè trên HTTP/SQL thật.
+- [Kết quả console](../test/huy/ket-qua-web-sql.txt) và [dữ liệu đối chiếu](../test/huy/ket-qua-web-sql.json) lưu ngày giờ, môi trường, hash nguồn/fixture, `MaHD`, `MaDK`, `MaCheckIn`, nội dung hiển thị và dữ liệu trước/sau từng ca. CSDL GUID được xóa sau chạy. SQL Server thực tế là 2025 `17.0.1155.3`, compatibility 160; chưa có kết quả 2022 cho phần Huy.
+- Chưa thử luồng bán gói trên giao diện; chờ Quyên nối API. Gói mới trong ca thử được chuẩn bị bằng SP thật ở fixture. Không dùng kết quả này làm minh chứng seed chung hoặc hoàn thành mốc cũ.
+- Đã thử mở Edge để kiểm tra trực tiếp, nhưng Computer Use dừng vì không xác định được URL trình duyệt Windows đủ chắc chắn để áp dụng chính sách. Chưa có ảnh hay kết quả thao tác trực tiếp trong trình duyệt của lượt này. Không dùng kết quả React TestRenderer thay cho bằng chứng trình duyệt.
+
+Để người chạy tự kiểm tra bằng trình duyệt, từ `web/backend` dùng `npm run demo:web-checkin` trong terminal tương tác. Script dựng fixture riêng và web tại `http://127.0.0.1:5176`, ghi token local vào `.local/web-test-token.txt`. Kết nối tại màn Check-in, chọn cổng A, thử `TASK8-A`, `TASK8-EXPIRED`, `TASK8-B`. Không thử màn bán gói vì vẫn chờ API Quyên. Trong terminal, nhập `{"action":"snapshot","label":"sau-ca-thu"}` để lưu SQL hiện tại vào `.local/browser-evidence.json`; tự ghi rõ thao tác/ảnh tương ứng khi review. Kết thúc bằng `{"action":"close"}` để đóng server và xóa đúng CSDL fixture. File local này chưa phải kết quả đã được agent kiểm tra trong trình duyệt.
+
+| Công việc/Mục đích | Đầu vào Prompt | Đầu ra | Đánh giá và điều chỉnh |
+| --- | --- | --- | --- |
+| Sửa lỗi nhật ký và kiểm thử check-in riêng phần Huy | Huy yêu cầu sửa phản hồi nhật ký cũ ghi đè, bổ sung kiểm thử web; chờ Quyên nối bán gói | Kiểm soát phiên bản phản hồi, hồi quy React và trang React → HTTP → SQL, fixture Trọn gói hết hạn/PT, log và JSON đối chiếu | 6 ca React và 3 ca trang/API/SQL đạt, build đạt. Chưa có ảnh trình duyệt vì Computer Use bị dừng; chưa kiểm chứng UI bán gói, seed nhóm hoặc SQL Server 2022. |

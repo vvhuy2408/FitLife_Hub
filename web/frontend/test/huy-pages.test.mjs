@@ -80,3 +80,55 @@ test('Member page runs independently of PT backend, maps InBody, saves rating, r
     assert.ok(!text(tree.toJSON()).includes('Session A'));
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });
+
+for (const trigger of ['initial', 'manual-reload']) test(`Successful scan survives a stale ${trigger} log response; explicit reload still works`, async () => {
+  disconnectHuy(); let logCalls = 0, resolveOldLog;
+  globalThis.fetch = async url => {
+    const path = new URL(url, 'http://local').pathname;
+    if (path === '/api/huy/session') return Response.json({ data: { role:'LeTan',MaNV:1,MaCN:1,HoTen:'Staff',TenCN:'A' } });
+    if (path === '/api/check-in/thiet-bi') return Response.json({ data:[{MaThietBi:9,TenThietBi:'Gate'}] });
+    if (path === '/api/check-in/log') {
+      logCalls++;
+      if (logCalls === (trigger === 'initial' ? 1 : 2)) return new Promise(resolve => { resolveOldLog = resolve; });
+      return Response.json({ data: logCalls > (trigger === 'initial' ? 1 : 2) ? [{MaCheckIn:'SCAN-123',MaHV:1,MaThietBi:9,MaKetQua:'OK'}] : [] });
+    }
+    if (path === '/api/check-in') return Response.json({ data:{DuocVao:true,MaKetQua:'OK',MaCheckIn:'SCAN-123',MaHV:1,MaCN:1,MaThietBi:9} });
+    throw new Error(path);
+  };
+  const {tree} = await mount(CheckInPage);
+  const rows = () => tree.root.findByType('tbody').findAllByType('tr').map(text);
+  try {
+    await connect(tree, 'staff-token');
+    if (trigger === 'manual-reload') await act(async () => button(tree.root,'Tải lại nhật ký').props.onClick());
+    assert.ok(resolveOldLog, 'Old GET is still pending before scan');
+    await act(async () => tree.root.findByProps({placeholder:'T5-HUY-TRON_HET_HAN'}).props.onChange({target:{value:'QR'}}));
+    await act(async () => button(tree.root,'Quét').props.onClick());
+    assert.ok(rows().some(row => row.includes('SCAN-123')));
+    await act(async () => resolveOldLog(Response.json({data:[]})));
+    assert.ok(rows().some(row => row.includes('SCAN-123')), 'Late GET must not overwrite successful scan');
+    await act(async () => button(tree.root,'Tải lại nhật ký').props.onClick());
+    assert.equal(logCalls, trigger === 'initial' ? 2 : 3);
+    assert.equal(rows().filter(row => row.includes('SCAN-123')).length,1,'Fresh reload is accepted without duplicate rows');
+  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+});
+
+test('Denied scan shows the package message and does not append a log row', async () => {
+  disconnectHuy();
+  globalThis.fetch = async url => {
+    const path = new URL(url,'http://local').pathname;
+    if(path === '/api/huy/session') return Response.json({data:{role:'LeTan',MaNV:1,MaCN:1,HoTen:'Staff',TenCN:'A'}});
+    if(path === '/api/check-in/thiet-bi') return Response.json({data:[{MaThietBi:9,TenThietBi:'Gate'}]});
+    if(path === '/api/check-in/log') return Response.json({data:[]});
+    if(path === '/api/check-in') return Response.json({data:{DuocVao:false,MaKetQua:'GOI_KHONG_DU_DIEU_KIEN',MaCheckIn:null}});
+    throw new Error(path);
+  };
+  const {tree}=await mount(CheckInPage);
+  try {
+    await connect(tree,'staff-token');
+    await act(async()=>tree.root.findByProps({placeholder:'T5-HUY-TRON_HET_HAN'}).props.onChange({target:{value:'EXPIRED'}}));
+    await act(async()=>button(tree.root,'Quét').props.onClick());
+    assert.ok(text(tree.toJSON()).includes('TỪ CHỐI VÀO CỔNG'));
+    assert.ok(text(tree.toJSON()).includes('Hội viên chưa có gói đủ điều kiện'));
+    assert.equal(tree.root.findByType('tbody').findAllByType('tr').length,0);
+  } finally {await act(async()=>tree.unmount());disconnectHuy();}
+});
