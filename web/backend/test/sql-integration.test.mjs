@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 
 // Runner PowerShell cung cấp duy nhất fixture của CSDL GUID do lượt đó tạo.
 // npm test thông thường bỏ qua bộ này; chạy scripts/test-task8-pt.ps1 để thử SQL thật.
-test('Task8 Vỹ: HTTP nối thủ tục PT thật trong SQL Server 2022', {
+test('Task8 Vỹ: HTTP nối thủ tục PT thật; phiên bản SQL được runner ghi trong log', {
   skip: !process.env.PT_TEST_FIXTURE,
   timeout: 120_000,
 }, async (t) => {

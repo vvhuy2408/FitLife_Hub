@@ -1,18 +1,38 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Clock, Dumbbell, Activity, Star } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import Modal from '../../components/Modal'
 import DatLichPTTab from './DatLichPTTab'
 import {
   getDangKyGoi, getLichSuCheckIn,
-  getBuoiTap, guiDanhGia, getInBody,
+  getBuoiTap, guiDanhGia, getInBody, USE_MOCK,
 } from './api'
 
+import { USE_MOCK as USE_PT_MOCK } from './api-pt'
+import { MOCK_DANG_KY } from '../../mock'
+import HuyConnection from '../HuyConnection'
+import { useHuySession } from '../huy-session'
+
+const vnDay = value => new Date(value + 7 * 3600000).toISOString().slice(0, 10)
 const TABS = ['Đặt & Hủy lịch PT', 'Lịch sử Check-in', 'Buổi tập, Đánh giá & InBody']
+const EMPTY_PT_PACKAGES = []
 
 export default function HoiVienPage() {
   const { addToast, setApiLatency, currentAccount } = useApp()
-  const maHV = currentAccount.MaHV || 6
+  const session = useHuySession()
+  const canRead = USE_MOCK || (session?.account.id === currentAccount.id && currentAccount.role === 'HoiVien')
+  const maHV = canRead ? currentAccount.MaHV : null
+  const dataKey = `${maHV}-${currentAccount.id}-${session?.generation ?? 0}`
+  const [range, setRange] = useState({ tuNgay: vnDay(Date.now() - 89 * 86400000), denNgay: vnDay(Date.now()) })
+  const [draftRange, setDraftRange] = useState(range)
+  const [reload, setReload] = useState(0)
+  const [loadError, setLoadError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [loadedFor, setLoadedFor] = useState(null)
+  const [ratingLoading, setRatingLoading] = useState(false)
+  const ratingBusy = useRef(false)
+  const owner = useRef(null)
+  owner.current = { maHV, session }
 
   const [dsGoi, setDsGoi] = useState([])
   const [activeTab, setActiveTab] = useState(0)
@@ -26,33 +46,58 @@ export default function HoiVienPage() {
   const [nhanXet, setNhanXet] = useState('')
 
   useEffect(() => {
-    const t0 = Date.now()
+    const controller = new AbortController()
+    setDsGoi([]); setCheckInLog([]); setBuoiTap([]); setInBody([])
+    setDanhGiaModal(null); setLoadedFor(null); setLoadError('')
+    if (!canRead || !maHV) return () => controller.abort()
+    setLoading(true)
+    const t0 = Date.now(), options = { signal: controller.signal }
     Promise.all([
-      getDangKyGoi(maHV),
-      getLichSuCheckIn(maHV, '2026-10-01', '2026-12-31'),
-      getBuoiTap(maHV),
-      getInBody(maHV),
+      getDangKyGoi(maHV, options),
+      getLichSuCheckIn(maHV, range.tuNgay, range.denNgay, options),
+      getBuoiTap(maHV, range.tuNgay, range.denNgay, options),
+      getInBody(maHV, range.tuNgay, range.denNgay, options),
     ]).then(([goi, ci, bt, ib]) => {
-      setDsGoi(goi.data || [])
-      setCheckInLog(ci.data || [])
-      setBuoiTap(bt.data || [])
-      setInBody(ib.data || [])
-      setApiLatency(Date.now() - t0)
-    })
-  }, [maHV])
+      if (controller.signal.aborted) return
+      setDsGoi(goi.data); setCheckInLog(ci.data); setBuoiTap(bt.data); setInBody(ib.data)
+      setLoadedFor(dataKey); setApiLatency(Date.now() - t0)
+    }).catch(e => { if (!controller.signal.aborted) setLoadError(e.message) })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    return () => controller.abort()
+  }, [maHV, canRead, session, range, reload, dataKey])
 
   async function handleGuiDanhGia() {
-    if (!danhGiaModal) return
-    const r = await guiDanhGia(danhGiaModal.MaBuoiTap, { soSao, nhanXet })
-    if (r.success) {
-      setBuoiTap(prev => prev.map(b => b.MaBuoiTap === danhGiaModal.MaBuoiTap ? { ...b, DaDanhGia: 1 } : b))
-      addToast({ type: 'success', message: 'Đã gửi đánh giá thành công. Cảm ơn bạn!' })
-      setDanhGiaModal(null)
-    }
+    if (!danhGiaModal || !canRead || ratingBusy.current) return
+    ratingBusy.current = true; setRatingLoading(true)
+    const context = owner.current
+    try {
+      await guiDanhGia(danhGiaModal.MaBuoiTap, { soSao, nhanXet })
+      if (owner.current.maHV !== context.maHV || owner.current.session !== context.session) return
+      addToast({ type: 'success', message: 'Đã gửi đánh giá thành công.' })
+      setDanhGiaModal(null); setReload(n => n + 1)
+    } catch (e) {
+      if (owner.current.maHV === context.maHV && owner.current.session === context.session) {
+        addToast({ type: 'error', message: e.message, code: e.code })
+        if (e.code === '58206') { setDanhGiaModal(null); setReload(n => n + 1) }
+      }
+    } finally { ratingBusy.current = false; setRatingLoading(false) }
   }
+
+  const visible = canRead && loadedFor === dataKey
 
   return (
     <div className="flex flex-col gap-6">
+      <HuyConnection />
+      {!canRead && <p className="text-sm text-slate-500">Kết nối bằng tài khoản hội viên để xem lịch sử và gửi đánh giá của mình.</p>}
+      {canRead && <form className="card p-4 flex flex-wrap items-end gap-3" onSubmit={e => { e.preventDefault(); setRange({ ...draftRange }); setReload(n => n + 1) }}>
+        <div><label className="label">Từ ngày</label><input type="date" className="input-field" required value={draftRange.tuNgay} onChange={e => setDraftRange(r => ({ ...r, tuNgay: e.target.value }))} /></div>
+        <div><label className="label">Đến ngày</label><input type="date" className="input-field" required value={draftRange.denNgay} onChange={e => setDraftRange(r => ({ ...r, denNgay: e.target.value }))} /></div>
+        <button className="btn-primary" disabled={loading}>{loading ? 'Đang tải...' : 'Tải lịch sử'}</button>
+      </form>}
+      {loadError && canRead && <p className="text-sm text-red-600" role="alert">{loadError}</p>}
+      {visible && <>
+      {!dsGoi.length && <p className="text-sm text-slate-500">Chưa có đăng ký gói.</p>}
+      {!checkInLog.length && !buoiTap.length && !inBody.length && <p className="text-sm text-slate-500">Không có lịch sử trong khoảng ngày đã chọn.</p>}
       {/* Thẻ gói tập */}
       <div>
         <h2 className="text-sm font-bold text-slate-700 mb-3">Gói dịch vụ đang sở hữu</h2>
@@ -66,10 +111,10 @@ export default function HoiVienPage() {
                 </span>
               </div>
               <div className="text-xs text-slate-500 space-y-1">
-                <div>Chi nhánh: <span className="font-medium text-slate-700">{dk.TenCN}</span></div>
-                <div>Hiệu lực: <span className="font-medium">{dk.NgayBatDau} → {dk.NgayHetHan}</span></div>
+                <div>Chi nhánh: <span className="font-medium text-slate-700">{dk.LoaiGoi === 'TronGoi' ? 'Toàn chuỗi' : dk.TenCN}</span></div>
+                <div>Hiệu lực: <span className="font-medium">{dk.NgayBatDau} → {dk.NgayHetHan || 'Theo số buổi'}</span></div>
                 {dk.SoBuoiConLai != null && (
-                  <div>Còn <span className="text-accent font-bold text-sm">{dk.SoBuoiConLai}</span> buổi / Đã đặt {dk.SoBuoiDaDat}</div>
+                  <div>Còn <span className="text-accent font-bold text-sm">{dk.SoBuoiConLai}</span> buổi / Đã đặt {dk.SoBuoiDaDat} / Khả dụng {dk.SoBuoiKhaDung}</div>
                 )}
               </div>
               <div className="text-xs text-slate-400 mt-2 font-mono">MaDK: {dk.MaDK}</div>
@@ -77,6 +122,8 @@ export default function HoiVienPage() {
           ))}
         </div>
       </div>
+
+      </>}
 
       {/* Tabs */}
       <div className="card overflow-hidden">
@@ -90,11 +137,13 @@ export default function HoiVienPage() {
         <div className="p-5">
           {/* Giữ tab PT được mount để không mất lựa chọn khi chuyển tab. */}
           <div hidden={activeTab !== 0}>
-            <DatLichPTTab maHV={maHV} dsGoi={dsGoi} />
+            {(!USE_PT_MOCK || currentAccount.MaHV)
+              ? <DatLichPTTab key={USE_PT_MOCK ? currentAccount.MaHV : 'pt-session'} maHV={currentAccount.MaHV} dsGoi={visible ? dsGoi : USE_PT_MOCK ? MOCK_DANG_KY : EMPTY_PT_PACKAGES} />
+              : <p className="text-sm text-slate-500">Chọn tài khoản hội viên để đặt lịch PT.</p>}
           </div>
 
           {/* Tab 2: Lịch sử check-in */}
-          {activeTab === 1 && (
+          {activeTab === 1 && visible && (
             <div>
               <h3 className="font-bold text-slate-700 mb-4 flex items-center gap-2">
                 <Clock className="w-4 h-4 text-accent" /> Lịch sử Check-in
@@ -109,9 +158,9 @@ export default function HoiVienPage() {
                   {checkInLog.map((l, i) => (
                     <tr key={i} className="border-b border-slate-50 hover:bg-slate-50">
                       <td className="py-2 font-mono text-xs">{l.MaCheckIn}</td>
-                      <td className="text-xs">FitLife Quận 1</td>
+                      <td className="text-xs">{l.TenCN || `Chi nhánh ${l.MaCN}`}</td>
                       <td className="text-xs">{l.MaThietBi}</td>
-                      <td className="text-xs">{l.GioVaoUTC ? new Date(l.GioVaoUTC).toLocaleString('vi-VN') : '—'}</td>
+                      <td className="text-xs">{l.GioVaoUTC ? new Date(l.GioVaoUTC).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -120,7 +169,7 @@ export default function HoiVienPage() {
           )}
 
           {/* Tab 3: Buổi tập & InBody */}
-          {activeTab === 2 && (
+          {activeTab === 2 && visible && (
             <div className="space-y-6">
               <div>
                 <h3 className="font-bold text-slate-700 mb-3 flex items-center gap-2">
@@ -136,9 +185,9 @@ export default function HoiVienPage() {
                         </div>
                         <div className="flex items-center gap-2">
                           {b.DaDanhGia
-                            ? <span className="badge bg-emerald-100 text-emerald-700 text-xs">Đã đánh giá</span>
+                            ? <span className="badge bg-emerald-100 text-emerald-700 text-xs">Đã đánh giá {b.SoSao ? `· ${b.SoSao}/5` : ''}</span>
                             : (
-                              <button onClick={() => setDanhGiaModal(b)}
+                              <button onClick={() => { setDanhGiaModal(b); setSoSao(5); setNhanXet('') }}
                                 className="flex items-center gap-1 text-xs text-amber-600 hover:text-amber-700 font-semibold">
                                 <Star className="w-3 h-3" /> Gửi đánh giá
                               </button>
@@ -183,7 +232,7 @@ export default function HoiVienPage() {
       </div>
 
       {/* Modal đánh giá */}
-      <Modal open={!!danhGiaModal} onClose={() => setDanhGiaModal(null)} title="Đánh giá buổi tập">
+      <Modal open={visible && !!danhGiaModal} onClose={() => setDanhGiaModal(null)} title="Đánh giá buổi tập">
         <div className="space-y-4">
           <div>
             <label className="label">Số sao</label>
@@ -197,10 +246,10 @@ export default function HoiVienPage() {
           </div>
           <div>
             <label className="label">Nhận xét</label>
-            <textarea className="input-field" rows={3} value={nhanXet}
+            <textarea className="input-field" rows={3} maxLength={500} value={nhanXet}
               onChange={e => setNhanXet(e.target.value)} placeholder="Nhập nhận xét về buổi tập..." />
           </div>
-          <button className="btn-primary w-full" onClick={handleGuiDanhGia}>Gửi đánh giá</button>
+          <button className="btn-primary w-full" disabled={ratingLoading} onClick={handleGuiDanhGia}>{ratingLoading ? 'Đang gửi...' : 'Gửi đánh giá'}</button>
         </div>
       </Modal>
     </div>
