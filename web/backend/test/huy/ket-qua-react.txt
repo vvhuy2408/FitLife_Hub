@@ -1,0 +1,19 @@
+
+> fitlife-hub-frontend@1.0.0 test:huy
+> node --test --test-concurrency=1 test/huy-pages.test.mjs test/pt-parent.test.mjs
+
+✔ Check-in page uses real gates, blocks duplicate clicks, recovers from lost response and clears old identity data (753.0898ms)
+✔ Member page runs independently of PT backend, maps InBody, saves rating, reloads and hides another identity (35.7296ms)
+✔ Successful scan survives a stale initial log response; explicit reload still works (6.2673ms)
+✔ Successful scan survives a stale manual-reload log response; explicit reload still works (6.2229ms)
+✔ Denied scan shows the package message and does not append a log row (6.4314ms)
+WebSocket server error: Port is already in use
+✔ Trang Hội viên giữ tab PT thật độc lập với phiên Huy và tài khoản demo của khung (625.4848ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8118.6711

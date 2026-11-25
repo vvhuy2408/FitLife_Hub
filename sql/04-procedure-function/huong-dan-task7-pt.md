@@ -1,6 +1,6 @@
 # Task 7 — Phần Vỹ: PT, buổi tập, InBody, đánh giá và mục tiêu
 
-Ngày thực hiện ban đầu: 14/11/2026; cập nhật 15/11/2026. Phiên bản: `task7-pt-v3`, áp dụng review CN10 của Huy sau bản v2 rà merge Task 6 tại `455e59b`. Đã triển khai trên CSDL cô lập; review được chuyển trong chat chỉ xác định thay đổi CN10, chưa phải xác nhận lại toàn bộ Task 7 hoặc tích hợp CSDL chung.
+Ngày thực hiện ban đầu: 14/11/2026; cập nhật kết quả chạy lại ngày 24/11/2026 (giờ Việt Nam). Phiên bản: `task7-pt-v3`, áp dụng review CN10 của Huy sau bản v2 rà merge Task 6 tại `455e59b`. Đã triển khai và kiểm thử lại trên CSDL cô lập bằng mã hiện có trong working tree; review được chuyển trong chat chỉ xác định thay đổi CN10, chưa phải xác nhận lại toàn bộ Task 7 hoặc tích hợp CSDL chung.
 
 ## Phạm vi và nguồn
 
@@ -101,7 +101,7 @@ Kiểm thử dùng user `WITHOUT LOGIN` ít quyền và `EXECUTE AS USER`, khôn
 
 ## Kiểm thử và bằng chứng
 
-Fixture voucher đã thêm `DOI_VOUCHER.GiaTriGiam = 100000` theo schema mới của Quyên trên `origin/main` (`83f6b90`). Lượt kiểm tra ngày 15/11 ghép phần Vỹ hiện tại với `Final.sql` và helper `sp-thanh-toan-chung-hoa-don.sql` từ ref này trong bản sao tạm, đối chiếu Git blob và đạt 74/74; log ghi rõ nguồn ở đầu. Nhánh local chưa nhận hai phụ thuộc mới nên cần đồng bộ schema/helper khi tích hợp trước khi chạy trực tiếp bằng các lệnh dưới đây; bản thử không merge hoặc ghi đè working tree.
+Ngày 24/11/2026 (giờ Việt Nam), chạy trực tiếp hai runner dưới đây với `Final.sql`, helper thanh toán và các script nghiệp vụ hiện có trong working tree. Bộ Task 7 đạt 74/74; hồi quy Task 6 đạt 51/51. Fixture voucher dùng `DOI_VOUCHER.GiaTriGiam = 100000`, phù hợp schema hiện tại; không cần ghép file từ ref khác. Hai runner dựng và đã xóa đúng hai CSDL GUID của lượt thử, không nạp hoặc sửa CSDL chung. Đây là kiểm thử trên fixture tổng hợp, chưa phải kết quả seed chung, benchmark hoặc review của nhóm.
 
 Chạy từ gốc repo trên máy có SQL Server 2022 và `sqlcmd`, quyền tạo/xóa CSDL thử, tạo user và đọc DMV:
 
@@ -112,11 +112,11 @@ Chạy từ gốc repo trên máy có SQL Server 2022 và `sqlcmd`, quyền tạ
 
 [test-task7-pt.ps1](../../scripts/test-task7-pt.ps1) dựng schema từ Final.sql trong CSDL GUID riêng, nạp dữ liệu tổng hợp, cài toàn bộ lớp PT cùng các đối tượng Task 6 liên quan và tự xóa đúng CSDL đó. Không sửa dữ liệu chung. Ba bộ SQL được gọi từ runner: [17 assertion truy vấn](../../scripts/test-task7-truy-van-pt.sql), [8 assertion tích hợp thanh toán/PT](../../scripts/test-task7-tich-hop-pt.sql) và [9 assertion tương thích Spa](../../scripts/test-task7-tuong-thich-spa.sql). Bộ truy vấn rollback fixture; hai bộ tích hợp giữ fixture riêng tới khi runner xóa CSDL.
 
-Kết quả Task 7 chạy lại ngày 15/11/2026 sau review CN10, SQL Server 2022 Express `16.0.1220.3`, compatibility `160`; bộ hồi quy Task 6 giữ kết quả ngày 14/11:
+Kết quả Task 7 và hồi quy Task 6 chạy lại ngày 24/11/2026 (giờ Việt Nam), SQL Server 2022 Express `16.0.1220.3`, compatibility `160`:
 
 | Nhóm | Kết quả thực tế |
 | :--- | :--- |
-| Bộ Task 7 | 74/74 kiểm tra tích hợp đạt trên bản v3 sửa CN10; gồm quyền thật, rollback do lỗi ghi hoa hồng, giá nguồn/chính sách, gọi lại, đủ 12 khoản, InBody, đánh giá, mục tiêu, trigger, guard transaction A/B, cài lại, SQLCMD và ba bộ SQL riêng. [Log đầy đủ](../06-benchmark/ket-qua-task7-pt.txt). |
+| Bộ Task 7 | 74/74 kiểm tra tích hợp đạt trên working tree hiện tại, gồm bản v3 sửa CN10; thử quyền bằng user ít quyền, rollback do lỗi ghi hoa hồng, giá nguồn/chính sách, gọi lại, đủ 12 khoản, InBody, đánh giá, mục tiêu, trigger, guard transaction A/B, cài lại, SQLCMD và ba bộ SQL riêng. [Log đầy đủ](../06-benchmark/ket-qua-task7-pt.txt). |
 | Truy vấn | 17/17 assertion trong bộ SQL đạt: 10 kiểm tra cũ đã cập nhật CN10 và 7 kiểm tra thêm cho Bình/Chi/Dũng, cùng đăng ký/sai PT/sai hội viên/đăng ký hủy/hết khả dụng. Các phép tính tháng/KPI, NULL, phạm vi chi nhánh, lịch và hồ sơ vẫn đạt. Một bước trong 74 kiểm tra xác nhận bộ này kết thúc thành công; log in riêng kỳ vọng/thực tế của ba ca Huy nêu. |
 | Thanh toán/PT | 8/8 assertion: gia hạn online có CN hóa đơn khác CN tập; voucher 100.000đ trên giá gói 1 triệu, thực trả 900.000đ/Loyalty 900 điểm; đổi giá danh mục sau bán nhưng hoa hồng vẫn 8.333đ; mua hai đơn vị tạo hai đăng ký và không nhân hoa hồng theo SoLuong; InBody/đánh giá và gọi báo cáo Mỹ giữ hoa hồng. Đây là luồng liên phân hệ trên fixture, chưa phải seed chung. |
 | Spa/ca chung | 9/9 assertion: đặt/hủy có MaChuyenMon, giữ/thu hồi phân công đúng thời điểm, vé chung đặt lại dịch vụ khác; trigger Vỹ chặn đổi giờ ca chỉ Spa tham chiếu; toàn bộ lịch/buổi/InBody/đánh giá/hoa hồng và bộ đếm PT giữ nguyên. |

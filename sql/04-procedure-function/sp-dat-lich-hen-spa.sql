@@ -61,7 +61,11 @@ BEGIN
         )
             THROW 56202, N'Kỹ thuật viên đang nghỉ hoặc không được phân công dịch vụ này.', 1;
 
-        IF NOT EXISTS (
+        IF 1 <> (
+            SELECT COUNT_BIG(*) FROM dbo.LICH_SU_DIEU_CHUYEN WITH (HOLDLOCK)
+            WHERE MaNV = @MaKTV AND NgayBatDau <= @NgayHen
+              AND (NgayKetThuc IS NULL OR NgayKetThuc >= @NgayHen)
+        ) OR NOT EXISTS (
             SELECT 1 FROM dbo.LICH_SU_DIEU_CHUYEN WITH (HOLDLOCK)
             WHERE MaNV = @MaKTV AND MaCN = @MaCN AND NgayBatDau <= @NgayHen
               AND (NgayKetThuc IS NULL OR NgayKetThuc >= @NgayHen)
