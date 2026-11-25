@@ -42,6 +42,8 @@ venv/
 # Ảnh chụp màn hình tạm
 docs/bao-cao/images/tmp/
 
+phan-he-4.md
+
 # Frontend & Node.js (web/frontend/)
 node_modules/
 dist/
