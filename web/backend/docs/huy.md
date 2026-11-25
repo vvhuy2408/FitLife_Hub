@@ -126,6 +126,12 @@ Kết quả lượt ghép main: backend 39/39, tương tác React 3/3, HTTP/SQL 
 
 Để người chạy tự kiểm tra bằng trình duyệt, từ `web/backend` dùng `npm run demo:web-checkin` trong terminal tương tác. Script dựng fixture riêng và web tại `http://127.0.0.1:5176`, ghi token local vào `.local/web-test-token.txt`. Kết nối tại màn Check-in, chọn cổng A, thử `TASK8-A`, `TASK8-EXPIRED`, `TASK8-B`. Không thử màn bán gói vì vẫn chờ API Quyên. Trong terminal, nhập `{"action":"snapshot","label":"sau-ca-thu"}` để lưu SQL hiện tại vào `.local/browser-evidence.json`; tự ghi rõ thao tác/ảnh tương ứng khi review. Kết thúc bằng `{"action":"close"}` để đóng server và xóa đúng CSDL fixture. File local này chưa phải kết quả đã được agent kiểm tra trong trình duyệt.
 
+### Sửa điều kiện ngày hết hạn — 25/11/2026
+
+Test so sánh `NgayHetHan` với ngày hiện tại theo UTC+7, dùng giờ `SYSUTCDATETIME()` từ SQL Server; đã bỏ điều kiện phải hết hạn hơn 24 giờ. Gói có ngày hết hạn là hôm qua được xem là hết hạn ngay từ 00:00 ngày hôm nay tại Việt Nam. Gói hết hạn hôm nay vẫn chưa bị coi là hết hạn trong ngày đó, đúng với SP check-in.
+
+`npm run test:web:huy` đạt 2/2 bài kiểm thử: hồi quy ngày tại 00:00, trước 07:00, tại 07:00, cuối ngày và chuyển năm; cùng bài trang React/HTTP/SQL gồm ba ca check-in trước đó. Log/JSON đối chiếu được cập nhật bằng lượt chạy 25/11 trên SQL Server 2025 compatibility 160; CSDL thử được xóa sau chạy.
+
 | Công việc/Mục đích | Đầu vào Prompt | Đầu ra | Đánh giá và điều chỉnh |
 | --- | --- | --- | --- |
 | Sửa lỗi nhật ký và kiểm thử check-in riêng phần Huy | Huy yêu cầu sửa phản hồi nhật ký cũ ghi đè, bổ sung kiểm thử web; chờ Quyên nối bán gói | Kiểm soát phiên bản phản hồi, hồi quy React và trang React → HTTP → SQL, fixture Trọn gói hết hạn/PT, log và JSON đối chiếu | 6 ca React và 3 ca trang/API/SQL đạt, build đạt. Chưa có ảnh trình duyệt vì Computer Use bị dừng; chưa kiểm chứng UI bán gói, seed nhóm hoặc SQL Server 2022. |

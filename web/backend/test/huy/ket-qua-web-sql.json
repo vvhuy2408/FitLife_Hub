@@ -1,9 +1,9 @@
 {
-  "createdAtUTC": "2026-11-24T07:32:13.993Z",
+  "createdAtUTC": "2026-11-25T04:04:41.191Z",
   "server": "localhost",
   "version": "17.0.1155.3",
   "compatibility": 160,
-  "database": "FitLife_Task8_Huy_Web_de2d1b2491584609b174eb738cff7676",
+  "database": "FitLife_Task8_Huy_Web_9b0bd29d733d4c5b98aab8b12ad2860e",
   "sourceHashes": {
     "../../../../sql/01-schema/Final.sql": "8ec6f0a222713c729c603aa327a2428244707cbf5e4c43283778d2a0df26d338",
     "../../../../sql/04-procedure-function/sp-kiem-tra-check-in-hoi-vien.sql": "ce2ee9d0b26026ba2f97ba00b95ad1d18487c979e6a69dbe30a65eda492fbd28",
@@ -13,7 +13,7 @@
     "../../../../sql/04-procedure-function/sp-gui-danh-gia-pt.sql": "1b8583f8d1d1889e8c7a1488a5f1b60302c25c4ec687fcffdd18bc8e157b1bc1",
     "./fixture.sql": "ac37d83e363301b01c46fdb7dc26716ddb0a902b7ee7e4eca51ab63c797c850f",
     "./web-fixture.mjs": "f4e156b362875c52834261c31cf1d676eabce081bf9608bfbfc002a257846d43",
-    "./web-sql.test.mjs": "838f79b87934395d305aa0d2ba37b8d60cd65497ea387dfb85d1fe104a090b32",
+    "./web-sql.test.mjs": "fce4c873ba3fad5cf5f52a20bf24e2d0f0ab9e9e53b2e87187a3501112ff49ce",
     "../../../frontend/src/features/check-in/CheckInPage.jsx": "9cc42e9dc2236268838eaba887f648c2b489c526a45aa58561385430f8225005",
     "../../../frontend/src/features/check-in/api.js": "ff5b50fba33b91e82b3d54acc095e194671cf49bed21b3dd5e8499773e83394f",
     "../../src/modules/check-in/router.mjs": "5b87a3bd45d4f3f2a012d9945f132485456f0b11e100a064122ed3e92db24565",
@@ -31,7 +31,7 @@
             "MaHD": 1,
             "MaDK": 1,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 0,
             "TrangThai": "HetHan"
@@ -41,7 +41,7 @@
             "MaHD": 2,
             "MaDK": 2,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 10,
             "TrangThai": "DangHoatDong"
@@ -51,8 +51,8 @@
             "MaHD": 3,
             "MaDK": 3,
             "MaGoi": 1,
-            "NgayBatDau": "2026-07-24T00:00:00.000Z",
-            "NgayHetHan": "2026-11-23T00:00:00.000Z",
+            "NgayBatDau": "2026-07-25T00:00:00.000Z",
+            "NgayHetHan": "2026-11-24T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           },
@@ -61,8 +61,8 @@
             "MaHD": 4,
             "MaDK": 4,
             "MaGoi": 1,
-            "NgayBatDau": "2026-11-24T00:00:00.000Z",
-            "NgayHetHan": "2027-02-24T00:00:00.000Z",
+            "NgayBatDau": "2026-11-25T00:00:00.000Z",
+            "NgayHetHan": "2027-02-25T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           }
@@ -76,7 +76,7 @@
             "MaHD": 1,
             "MaDK": 1,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 0,
             "TrangThai": "HetHan"
@@ -86,7 +86,7 @@
             "MaHD": 2,
             "MaDK": 2,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 10,
             "TrangThai": "DangHoatDong"
@@ -96,8 +96,8 @@
             "MaHD": 3,
             "MaDK": 3,
             "MaGoi": 1,
-            "NgayBatDau": "2026-07-24T00:00:00.000Z",
-            "NgayHetHan": "2026-11-23T00:00:00.000Z",
+            "NgayBatDau": "2026-07-25T00:00:00.000Z",
+            "NgayHetHan": "2026-11-24T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           },
@@ -106,8 +106,8 @@
             "MaHD": 4,
             "MaDK": 4,
             "MaGoi": 1,
-            "NgayBatDau": "2026-11-24T00:00:00.000Z",
-            "NgayHetHan": "2027-02-24T00:00:00.000Z",
+            "NgayBatDau": "2026-11-25T00:00:00.000Z",
+            "NgayHetHan": "2027-02-25T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           }
@@ -118,11 +118,11 @@
             "MaHV": 1,
             "MaCN": 1,
             "MaThietBi": 1,
-            "GioVao": "2026-11-24T07:32:15.000Z"
+            "GioVao": "2026-11-25T04:04:48.000Z"
           }
         ]
       },
-      "screen": "Đã kết nối: Lễ tân thử · LeTan · Test ANgắt kết nốiChọn cổng kiểm soátCổng ACổng hỏngCamera giả lậpDùng ô nhập tay bên dướiNhập mã QR thủ côngQuétĐƯỢC PHÉP VÀO (OK)MaCheckIn1MaHV1MaCN1MaThietBi1GioVaoUTC14:32:15Tải lại nhật ký 20 lượt check-in gần nhất tại cổngMaCheckInMaHVMaThietBiGiờ vàoKết quả11114:32:15OK",
+      "screen": "Đã kết nối: Lễ tân thử · LeTan · Test ANgắt kết nốiChọn cổng kiểm soátCổng ACổng hỏngCamera giả lậpDùng ô nhập tay bên dướiNhập mã QR thủ côngQuétĐƯỢC PHÉP VÀO (OK)MaCheckIn1MaHV1MaCN1MaThietBi1GioVaoUTC11:04:48Tải lại nhật ký 20 lượt check-in gần nhất tại cổngMaCheckInMaHVMaThietBiGiờ vàoKết quả11111:04:48OK",
       "passed": true
     },
     {
@@ -134,7 +134,7 @@
             "MaHD": 1,
             "MaDK": 1,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 0,
             "TrangThai": "HetHan"
@@ -144,7 +144,7 @@
             "MaHD": 2,
             "MaDK": 2,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 10,
             "TrangThai": "DangHoatDong"
@@ -154,8 +154,8 @@
             "MaHD": 3,
             "MaDK": 3,
             "MaGoi": 1,
-            "NgayBatDau": "2026-07-24T00:00:00.000Z",
-            "NgayHetHan": "2026-11-23T00:00:00.000Z",
+            "NgayBatDau": "2026-07-25T00:00:00.000Z",
+            "NgayHetHan": "2026-11-24T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           },
@@ -164,8 +164,8 @@
             "MaHD": 4,
             "MaDK": 4,
             "MaGoi": 1,
-            "NgayBatDau": "2026-11-24T00:00:00.000Z",
-            "NgayHetHan": "2027-02-24T00:00:00.000Z",
+            "NgayBatDau": "2026-11-25T00:00:00.000Z",
+            "NgayHetHan": "2027-02-25T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           }
@@ -176,7 +176,7 @@
             "MaHV": 1,
             "MaCN": 1,
             "MaThietBi": 1,
-            "GioVao": "2026-11-24T07:32:15.000Z"
+            "GioVao": "2026-11-25T04:04:48.000Z"
           }
         ]
       },
@@ -187,7 +187,7 @@
             "MaHD": 1,
             "MaDK": 1,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 0,
             "TrangThai": "HetHan"
@@ -197,7 +197,7 @@
             "MaHD": 2,
             "MaDK": 2,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 10,
             "TrangThai": "DangHoatDong"
@@ -207,8 +207,8 @@
             "MaHD": 3,
             "MaDK": 3,
             "MaGoi": 1,
-            "NgayBatDau": "2026-07-24T00:00:00.000Z",
-            "NgayHetHan": "2026-11-23T00:00:00.000Z",
+            "NgayBatDau": "2026-07-25T00:00:00.000Z",
+            "NgayHetHan": "2026-11-24T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           },
@@ -217,8 +217,8 @@
             "MaHD": 4,
             "MaDK": 4,
             "MaGoi": 1,
-            "NgayBatDau": "2026-11-24T00:00:00.000Z",
-            "NgayHetHan": "2027-02-24T00:00:00.000Z",
+            "NgayBatDau": "2026-11-25T00:00:00.000Z",
+            "NgayHetHan": "2027-02-25T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           }
@@ -229,11 +229,11 @@
             "MaHV": 1,
             "MaCN": 1,
             "MaThietBi": 1,
-            "GioVao": "2026-11-24T07:32:15.000Z"
+            "GioVao": "2026-11-25T04:04:48.000Z"
           }
         ]
       },
-      "screen": "Đã kết nối: Lễ tân thử · LeTan · Test ANgắt kết nốiChọn cổng kiểm soátCổng ACổng hỏngCamera giả lậpDùng ô nhập tay bên dướiNhập mã QR thủ côngQuétTỪ CHỐI VÀO CỔNGGOI_KHONG_DU_DIEU_KIENHội viên chưa có gói đủ điều kiện để vào cổng. Vé Spa lẻ không cấp quyền check-in.Tải lại nhật ký 20 lượt check-in gần nhất tại cổngMaCheckInMaHVMaThietBiGiờ vàoKết quả11114:32:15OK",
+      "screen": "Đã kết nối: Lễ tân thử · LeTan · Test ANgắt kết nốiChọn cổng kiểm soátCổng ACổng hỏngCamera giả lậpDùng ô nhập tay bên dướiNhập mã QR thủ côngQuétTỪ CHỐI VÀO CỔNGGOI_KHONG_DU_DIEU_KIENHội viên chưa có gói đủ điều kiện để vào cổng. Vé Spa lẻ không cấp quyền check-in.Tải lại nhật ký 20 lượt check-in gần nhất tại cổngMaCheckInMaHVMaThietBiGiờ vàoKết quả11111:04:48OK",
       "passed": true
     },
     {
@@ -245,7 +245,7 @@
             "MaHD": 1,
             "MaDK": 1,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 0,
             "TrangThai": "HetHan"
@@ -255,7 +255,7 @@
             "MaHD": 2,
             "MaDK": 2,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 10,
             "TrangThai": "DangHoatDong"
@@ -265,8 +265,8 @@
             "MaHD": 3,
             "MaDK": 3,
             "MaGoi": 1,
-            "NgayBatDau": "2026-07-24T00:00:00.000Z",
-            "NgayHetHan": "2026-11-23T00:00:00.000Z",
+            "NgayBatDau": "2026-07-25T00:00:00.000Z",
+            "NgayHetHan": "2026-11-24T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           },
@@ -275,8 +275,8 @@
             "MaHD": 4,
             "MaDK": 4,
             "MaGoi": 1,
-            "NgayBatDau": "2026-11-24T00:00:00.000Z",
-            "NgayHetHan": "2027-02-24T00:00:00.000Z",
+            "NgayBatDau": "2026-11-25T00:00:00.000Z",
+            "NgayHetHan": "2027-02-25T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           }
@@ -287,7 +287,7 @@
             "MaHV": 1,
             "MaCN": 1,
             "MaThietBi": 1,
-            "GioVao": "2026-11-24T07:32:15.000Z"
+            "GioVao": "2026-11-25T04:04:48.000Z"
           }
         ]
       },
@@ -298,7 +298,7 @@
             "MaHD": 1,
             "MaDK": 1,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 0,
             "TrangThai": "HetHan"
@@ -308,7 +308,7 @@
             "MaHD": 2,
             "MaDK": 2,
             "MaGoi": 2,
-            "NgayBatDau": "2026-10-25T00:00:00.000Z",
+            "NgayBatDau": "2026-10-26T00:00:00.000Z",
             "NgayHetHan": null,
             "SoBuoiConLai": 10,
             "TrangThai": "DangHoatDong"
@@ -318,8 +318,8 @@
             "MaHD": 3,
             "MaDK": 3,
             "MaGoi": 1,
-            "NgayBatDau": "2026-07-24T00:00:00.000Z",
-            "NgayHetHan": "2026-11-23T00:00:00.000Z",
+            "NgayBatDau": "2026-07-25T00:00:00.000Z",
+            "NgayHetHan": "2026-11-24T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           },
@@ -328,8 +328,8 @@
             "MaHD": 4,
             "MaDK": 4,
             "MaGoi": 1,
-            "NgayBatDau": "2026-11-24T00:00:00.000Z",
-            "NgayHetHan": "2027-02-24T00:00:00.000Z",
+            "NgayBatDau": "2026-11-25T00:00:00.000Z",
+            "NgayHetHan": "2027-02-25T00:00:00.000Z",
             "SoBuoiConLai": null,
             "TrangThai": "DangHoatDong"
           }
@@ -340,24 +340,24 @@
             "MaHV": 1,
             "MaCN": 1,
             "MaThietBi": 1,
-            "GioVao": "2026-11-24T07:32:15.000Z"
+            "GioVao": "2026-11-25T04:04:48.000Z"
           },
           {
             "MaCheckIn": "2",
             "MaHV": 2,
             "MaCN": 1,
             "MaThietBi": 1,
-            "GioVao": "2026-11-24T07:32:15.000Z"
+            "GioVao": "2026-11-25T04:04:48.000Z"
           }
         ]
       },
-      "screen": "Đã kết nối: Lễ tân thử · LeTan · Test ANgắt kết nốiChọn cổng kiểm soátCổng ACổng hỏngCamera giả lậpDùng ô nhập tay bên dướiNhập mã QR thủ côngQuétĐƯỢC PHÉP VÀO (OK)MaCheckIn2MaHV2MaCN1MaThietBi1GioVaoUTC14:32:15Tải lại nhật ký 20 lượt check-in gần nhất tại cổngMaCheckInMaHVMaThietBiGiờ vàoKết quả22114:32:15OK11114:32:15OK",
+      "screen": "Đã kết nối: Lễ tân thử · LeTan · Test ANgắt kết nốiChọn cổng kiểm soátCổng ACổng hỏngCamera giả lậpDùng ô nhập tay bên dướiNhập mã QR thủ côngQuétĐƯỢC PHÉP VÀO (OK)MaCheckIn2MaHV2MaCN1MaThietBi1GioVaoUTC11:04:48Tải lại nhật ký 20 lượt check-in gần nhất tại cổngMaCheckInMaHVMaThietBiGiờ vàoKết quả22111:04:48OK11111:04:48OK",
       "passed": true
     }
   ],
   "cleanup": {
     "databaseRemoved": true,
-    "completedAtUTC": "2026-11-24T07:32:18.819Z"
+    "completedAtUTC": "2026-11-25T04:04:51.653Z"
   },
   "passed": true
 }

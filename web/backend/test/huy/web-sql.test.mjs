@@ -7,6 +7,23 @@ import React from '../../../frontend/node_modules/react/index.js';
 import TestRenderer,{ act } from '../../../frontend/node_modules/react-test-renderer/index.js';
 import {createWebFixture} from './web-fixture.mjs';
 
+function assertExpiredOnVietnamDate(expiryDate, currentUtc) {
+  // SQL DATE được driver trả dưới dạng 00:00 UTC; so sánh ngày, không xét đủ 24 giờ.
+  const expiryDay = new Date(expiryDate).toISOString().slice(0, 10);
+  const todayVN = new Date(new Date(currentUtc).getTime() + 7 * 3600000).toISOString().slice(0, 10);
+  assert.ok(expiryDay < todayVN, `Ngày hết hạn ${expiryDay} phải trước ngày Việt Nam ${todayVN}`);
+}
+
+test('Gói hết hạn theo ngày Việt Nam đúng cả trước 07:00 và tại biên ngày', () => {
+  const expiry = '2026-11-24T00:00:00.000Z';
+  for (const utc of ['2026-11-24T17:00:00Z', '2026-11-24T23:59:59Z', '2026-11-25T00:00:00Z', '2026-11-25T16:59:59Z'])
+    assertExpiredOnVietnamDate(expiry, utc);
+  // Trong chính ngày hết hạn, gói vẫn có thể dùng tới hết ngày Việt Nam.
+  assert.throws(() => assertExpiredOnVietnamDate(expiry, '2026-11-24T16:59:59Z'));
+  assert.throws(() => assertExpiredOnVietnamDate('2026-11-25', '2026-11-24T23:59:59Z'));
+  assertExpiredOnVietnamDate('2026-12-31', '2026-12-31T17:00:00Z');
+});
+
 test('React check-in → HTTP → SQL: gói mới, Trọn gói hết hạn, PT và nhật ký trả chậm', {timeout:120000}, async()=>{
   const fixture=await createWebFixture();let vite,tree;
   const prior={fetch:globalThis.fetch,document:globalThis.document,cwd:process.cwd()};
@@ -41,7 +58,8 @@ test('React check-in → HTTP → SQL: gói mới, Trọn gói hết hạn, PT v
     const before=await fixture.snapshot();assert.equal(before.logs.length,0);
     const expired=before.registrations.find(row=>row.MaHV===4);
     assert.equal(expired.TrangThai,'DangHoatDong');
-    assert.ok(new Date(expired.NgayHetHan).getTime()<Date.now()-24*3600000);
+    const [{ CurrentUtc }] = await fixture.query('SELECT SYSUTCDATETIME() AS CurrentUtc;');
+    assertExpiredOnVietnamDate(expired.NgayHetHan, CurrentUtc);
     await scan('TASK8-A');const fresh=await fixture.snapshot();
     assert.equal(fresh.logs.length,1);assert.equal(fresh.logs[0].MaHV,1);assert.ok(rows()[0].includes(fresh.logs[0].MaCheckIn));
     assert.ok(text(tree.toJSON()).includes('ĐƯỢC PHÉP VÀO'));
