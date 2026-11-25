@@ -14,7 +14,7 @@ npm run dev
 
 Mở trình duyệt tại `http://localhost:5173`.
 
-> **Lưu ý:** Mặc định `USE_MOCK = true` trong mỗi file `api.js` — UI chạy hoàn toàn với mock data, không cần kết nối backend.
+> **Phần Huy (check-in và lịch sử/đánh giá hội viên) mặc định dùng API thật.** Xem [cách chạy API, demo SQL riêng và token](../backend/docs/huy.md). Có thể đặt `VITE_HUY_USE_MOCK=true` để xem minh họa. Bán gói, đặt/hủy PT, lịch dạy PT và báo cáo vẫn có cấu hình mock riêng của người phụ trách.
 
 Riêng phần Vỹ đã có chế độ gọi API thật bằng `VITE_PT_USE_MOCK=false`; xem cách chạy bên dưới. Các màn của thành viên khác vẫn theo cấu hình riêng.
 
@@ -44,13 +44,15 @@ export const BASE_URL = '/api'         // ← URL backend Express
 
 Các file đã có sẵn lời gọi `fetch` mẫu. Khi nối backend, từng thành viên cần đối chiếu endpoint, dữ liệu gửi/nhận và xác thực với API của mình; việc tách component chưa xác nhận tích hợp backend.
 
+Riêng Huy dùng biến Vite trong [.env.example](.env.example), ô kết nối token local và client dùng chung trong `src/features/huy-client.mjs`. Không cần sửa hằng `USE_MOCK` trong từng file Huy. Phần Huy chạy trên backend chung cổng 3000, dùng chung pool SQL và danh tính với PT. `npm run test:huy` kiểm tra tương tác React của hai màn Huy.
+
 ### Chia phần trang Hội viên cho Huy và Vỹ
 
 - **Huy** sửa [HoiVienPage.jsx](src/features/hoi-vien/HoiVienPage.jsx) và [api.js](src/features/hoi-vien/api.js): gói đang sở hữu, lịch sử check-in, buổi tập, đánh giá và xem InBody.
 - **Vỹ** sửa [DatLichPTTab.jsx](src/features/hoi-vien/DatLichPTTab.jsx) và [api-pt.js](src/features/hoi-vien/api-pt.js): toàn bộ tab đặt/hủy PT, gồm state, tải lịch hẹn, ca trống và xử lý đặt/hủy.
 - Trang cha truyền `maHV` và `dsGoi` cho chế độ mock. Khi gọi API thật, tab PT tự lấy danh tính từ `/api/pt/session` và đăng ký từ `/api/pt/dang-ky`; không dùng gói mock của trang cha để đặt lịch.
 - Tab PT được giữ mount và ẩn bằng `hidden` khi chọn tab khác để giữ ngày, gói, ca đang chọn và trạng thái lịch hẹn.
-- `api.js` và `api-pt.js` có `USE_MOCK`/`BASE_URL` riêng. Mỗi người cấu hình file của mình khi ghép; frontend hiện vẫn dùng mock.
+- Phần Huy cấu hình bằng `VITE_HUY_*`; `api-pt.js` giữ cấu hình riêng của Vỹ. Khi Vỹ dùng mock, tab PT vẫn có gói minh họa mà không cần API Huy. Khi Vỹ tắt mock, tab PT tự lấy phiên và đăng ký từ API PT, không phụ thuộc trạng thái kết nối Huy. Tab PT thật vẫn mở được khi tài khoản demo của khung chưa có MaHV.
 
 ### Chạy phần Vỹ với API PT thật
 
