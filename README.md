@@ -52,9 +52,9 @@ Task 7 phần Huy bổ sung CN01, CN04–CN07, phối hợp gia hạn CN03 và q
 
 Task 7 phần Vỹ bổ sung hoàn thành buổi/hoa hồng, InBody, đánh giá, lịch dạy, hiệu suất, học viên, mục tiêu, quyền và trigger: [danh sách phần đã làm, thứ tự cài và kết quả kiểm thử](sql/04-procedure-function/huong-dan-task7-pt.md). Đã thử trên CSDL cô lập; chưa tích hợp seed chung hoặc đo hiệu năng Task 9.
 
-Task 9 phần Vỹ có [bộ sinh lịch PT, buổi tập và InBody](data-gen/task9-pt/README.md), kèm hướng dẫn chạy, số dòng và mã mẫu bàn giao Quyên. Đã kiểm tra trên CSDL cô lập; chưa ghép seed chung hoặc đo hiệu năng A/B.
+Task 9 phần Vỹ có [bộ sinh lịch PT, buổi tập và InBody](data-gen/task9-pt/README.md), kèm hướng dẫn chạy, số dòng và mã mẫu bàn giao Quyên. Đã kiểm tra trên CSDL cô lập; chưa ghép seed chung.
 
-[Bộ đo Task 9 KB2/KB6](sql/06-benchmark/task9-pt/README.md) đã đối soát A/B trên fixture nhỏ, giữ unique filtered index và lưu riêng tranh ca/tranh buổi cuối. Chế độ đo chính thức từ 24/11/2026 mới thu năm lượt và Actual Plan riêng; ngày 23/11 chưa có số đo chính thức.
+[Bộ đo Task 9 KB2/KB6](sql/06-benchmark/task9-pt/README.md) đã đo lượt đầu ngày 26/11/2026 sau đối soát A/B trên bộ lớn: 20 mẫu đo, 26 Actual Plan, giữ hai unique filtered index và lưu riêng tranh ca/tranh buổi cuối. Đã khôi phục dữ liệu/index và dọn file tạm; kết luận giới hạn ở bộ giả lập và tham số của lượt đầu.
 
 Web dùng chung hai thư mục: [frontend React](web/frontend/README.md) và [backend Node.js](web/backend/README.md). Module PT của Vỹ nằm trong `web/backend/src/modules/pt/`; đặt/hủy lịch, xem lịch dạy, hoàn thành buổi và InBody gọi SQL Server thật. [Ảnh và kết quả ngày 23/11/2026](docs/bao-cao/images/task8-vy/2026-11-23/ket-qua-thu.md) dùng fixture cô lập; chưa xác nhận seed/đăng nhập chung.
 

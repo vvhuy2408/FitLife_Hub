@@ -1,8 +1,8 @@
 # Task 9 — Vỹ: dữ liệu PT và InBody bàn giao Quyên
 
-Phạm vi theo yêu cầu ngày 23/11/2026: sinh lịch PT, buổi tập và InBody cho KB2/KB6; bàn giao script, số dòng và mã mẫu. Chưa thực hiện đo A/B, kiểm thử tranh chấp trên bộ lớn hoặc điền kết quả tối ưu vào báo cáo.
+Phạm vi bộ sinh theo yêu cầu ngày 23/11/2026: sinh lịch PT, buổi tập và InBody cho KB2/KB6; bàn giao script, số dòng và mã mẫu. Kết quả đo nằm trong bộ đo riêng bên dưới; chưa điền kết quả tối ưu vào báo cáo chính.
 
-Bước tiếp theo được chuẩn bị trong [bộ đo KB2/KB6](../../sql/06-benchmark/task9-pt/README.md): đã đối soát A/B và hai ca đồng thời trên fixture nhỏ ngày 23/11; runner chỉ thu số đo chính thức từ 24/11/2026.
+[Bộ đo KB2/KB6](../../sql/06-benchmark/task9-pt/README.md) đã đối soát và đo lượt đầu trên bộ lớn ngày 26/11/2026, giữ hai unique filtered index. Có 20 mẫu đo, 26 Actual Plan và kết quả riêng hai ca đồng thời; dữ liệu/index đã khôi phục sau chạy.
 
 ## 1. File bàn giao và thứ tự chạy
 
@@ -119,7 +119,7 @@ Sau bàn giao đã dọn các file đầu ra của lượt nhỏ và bản JSON/
 
 17 phép đối soát kiểm công thức số dòng, từng ngày/trạng thái, số dư/giữ chỗ, chủ thể và BMI, đủ kỳ InBody, hủy đúng hạn, hoa hồng theo giá bán/làm tròn, liên kết đăng ký, trùng ca, công tác và chính sách. Chế độ `ThuNho` còn cố ý làm lỗi tại bước ghi InBody để xác nhận rollback cả lịch/buổi/hoa hồng/số dư. Fixture thử gọi lại phải bị từ chối và giữ nguyên bốn bảng sự kiện cùng số dư.
 
-Kết quả trên CSDL GUID chỉ chứng minh bộ sinh chạy được với schema/thủ tục/trigger PT hiện tại. Chưa có bằng chứng Quyên nhận/ghép bộ lớn, chưa kiểm toàn bộ trigger mới của các thành viên và chưa có kết quả A/B, Actual Execution Plan hoặc thông lượng tranh chấp. Mã nền Task 5 hiện có chỉ đủ seed nhỏ; cần ánh xạ nền lớn để tích hợp.
+Kết quả trên CSDL GUID chỉ chứng minh bộ sinh chạy được với schema/thủ tục/trigger PT hiện tại. Chưa có bằng chứng Quyên nhận/ghép bộ lớn hoặc kiểm toàn bộ trigger mới của các thành viên. Số đo A/B và Actual Plan ngày 26/11 được lưu trong bộ đo riêng; ca chờ khóa có kiểm soát chưa chứng minh thông lượng tranh chấp tự nhiên. Mã nền Task 5 hiện có chỉ đủ seed nhỏ; cần ánh xạ nền lớn để tích hợp.
 
 | Tác vụ / Mục đích | Kiến thức truyền cho AI (Prompt Input) | Kết quả nhận được (Output) | Đánh giá và Điều chỉnh |
 | --- | --- | --- | --- |
