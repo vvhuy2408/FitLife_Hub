@@ -109,7 +109,13 @@ try {
     $db=Connection $TenCsdl; $db.Open()
     Sql 'SET ANSI_NULLS ON; SET QUOTED_IDENTIFIER ON; SET ANSI_PADDING ON; SET ANSI_WARNINGS ON; SET ARITHABORT ON; SET CONCAT_NULL_YIELDS_NULL ON; SET NUMERIC_ROUNDABORT OFF;'
     $report['MoiTruong']=@(Rows "SELECT CONVERT(nvarchar(128),SERVERPROPERTY('ProductVersion')) AS PhienBanSQL, CONVERT(nvarchar(128),SERVERPROPERTY('Edition')) AS Edition, compatibility_level AS Compatibility FROM sys.databases WHERE name=DB_NAME();")[0]
-    if($report['MoiTruong'].PhienBanSQL -notlike '16.*' -or $report['MoiTruong'].Compatibility -ne 160) { throw 'Bộ sinh này yêu cầu SQL Server 2022, compatibility 160.' }
+    $phienBanSQL=$report['MoiTruong'].PhienBanSQL
+    $compatibility=$report['MoiTruong'].Compatibility
+    # Nhận thêm SQL Server 17.x; Ghep giữ nguyên compatibility của CSDL đích.
+    if($phienBanSQL -notmatch '^(16|17)\.' -or
+       ($compatibility -ne 160 -and -not ($phienBanSQL -like '17.*' -and $compatibility -eq 170))) {
+        throw "Bộ sinh này yêu cầu SQL Server 16.x với compatibility 160 hoặc 17.x với compatibility 160/170. Hiện tại: SQL Server $phienBanSQL, compatibility $compatibility."
+    }
     if($created) {
         $raw=ReadRepo 'sql/01-schema/Final.sql'
         $prefix=[regex]::new('(?is)\A\s*USE\s+master\s*;?\s*\r?\n\s*GO\s*\r?\n\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*\r?\n\s*GO\s*\r?\n\s*USE\s+FitLifeHubDB\s*;\s*\r?\n\s*GO\s*\r?\n')
