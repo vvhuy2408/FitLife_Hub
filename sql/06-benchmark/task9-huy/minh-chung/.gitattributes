@@ -1,0 +1,2 @@
+# Preserve original bytes, including whitespace emitted by the tools.
+scrum-96-20261125-final-*/** -text -whitespace

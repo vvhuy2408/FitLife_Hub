@@ -45,6 +45,6 @@ Tất cả 7 ca khớp số dòng và toàn bộ nội dung/thứ tự giữa A 
 
 - [Số đo 70 lượt và trung vị](minh-chung/ket-qua.json). Bốn Actual Plan đại diện: KB7 nhiều lượt 92 ngày [A](minh-chung/KB7-NHIEU-Dai-A-plan-1.sqlplan), [B](minh-chung/KB7-NHIEU-Dai-B-plan-1.sqlplan) và KB1 xác thực hợp lệ [A](minh-chung/KB1-NHIEU-A-plan-1.sqlplan), [B](minh-chung/KB1-NHIEU-B-plan-1.sqlplan). Hash trong JSON tính từ byte file trên checkout dùng để chạy, có thể khác nếu Git đổi kiểu xuống dòng.
 
-- `../_artifacts/scrum-96-20261125-final-nho/`: kết quả đối chiếu A/B bộ nhỏ.
-- `../_artifacts/scrum-96-20261125-final-lon/`: 70 log lượt đo, 14 log làm nóng, 14 file `.sqlplan`, SQL đã điền tham số, kết quả A/B, `moi-truong.json`, `so-do.csv`, `trung-vi.csv` và hash nguồn trong `tong-ket.json`. Đường dẫn tính từ gốc repo, nằm ngoài Git.
+- [Bộ nhỏ](minh-chung/scrum-96-20261125-final-nho/) lưu kết quả đối chiếu 7 ca A/B, SQL đã điền tham số, `tham-so.json`, `moi-truong.json` và `tong-ket.json`. Lượt này chỉ đối soát kết quả.
+- [Bộ lớn](minh-chung/scrum-96-20261125-final-lon/) có kết quả A/B, tham số, môi trường, 70 log STATISTICS gốc, 14 log làm nóng, đủ 14 Actual Plan, `so-do.csv` và `trung-vi.csv`. Để đối chiếu một số đo, ghép mã ca, bản A/B và số lượt trong [so-do.csv](minh-chung/scrum-96-20261125-final-lon/so-do.csv) với tên log `<ca>-<bản>-run<lượt>.txt`. Các file của hai bộ giữ nguyên byte gốc để đối chiếu SHA-256.
 - CSDL thử bộ lớn còn giữ lại: `FitLife_Task9_Huy_287fb887f95945cd84303a09f1a2f6c0`. Dùng lượt mới nếu muốn giữ nguyên minh chứng đã có.
