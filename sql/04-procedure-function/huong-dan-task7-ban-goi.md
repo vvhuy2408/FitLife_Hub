@@ -22,7 +22,7 @@ Mô tả màn hình bán gói để dựng web demo. Mọi thao tác gọi thủ
 1. **Tìm hội viên.** Ô tìm theo SĐT, CCCD hoặc tên → `EXEC dbo.sp_TimHoiVienBanGoi @TuKhoa`.
    Hiện: họ tên, SĐT, chi nhánh đăng ký, thẻ đang hoạt động (có/không), hạng, điểm. Chọn một hội viên.
 2. **Chọn loại giao dịch:** Mua mới / Gia hạn / Vé Spa lẻ.
-3. **Gia hạn:** hiện danh sách `EXEC dbo.sp_DangKyCoTheGiaHan @MaHV` (gói, ngày bắt đầu, ngày hết hạn, số buổi còn lại, còn hiệu lực). Chọn một đăng ký → `MaDKGiaHan`.
+3. **Gia hạn:** hiện danh sách `EXEC dbo.sp_DangKyCoTheGiaHan @MaHV` (gói, ngày bắt đầu, ngày hết hạn, số buổi còn lại, còn hiệu lực, `ChuaBatDau`), gồm cả Trọn gói đã mua trước chưa bắt đầu. Web hiện một dòng Trọn gói: gói có `NgayHetHan` xa nhất nếu còn hiệu lực, nếu không thì gói hết hạn gần nhất; khi gia hạn gửi `MaDKGiaHan` là đăng ký đã bắt đầu có hạn xa nhất. Gói PT hiện từng dòng, ẩn PT hết buổi nếu còn PT cùng chi nhánh.
 4. **Chọn gói.** `EXEC dbo.sp_DanhSachGoiBan @LoaiGoi` (để trống = tất cả). Hiện tên, loại, thời hạn tháng hoặc số buổi PT, giá.
    - Mua mới: chọn một hoặc nhiều gói Trọn gói/PT, mỗi gói có số lượng.
    - Gia hạn: đúng **1 gói, số lượng 1, cùng loại** với đăng ký đã chọn (Trọn gói ↔ Trọn gói, PT ↔ PT).
@@ -110,7 +110,7 @@ Thủ tục báo lỗi bằng `THROW` với mã và câu tiếng Việt. Web hi�
 | 52606 | Online mà không chọn đăng ký gia hạn | Bắt chọn đăng ký |
 | 52607 | Online nhưng hội viên không có thẻ hoạt động | Báo liên hệ quầy |
 | 52608, 52609 | Gia hạn nhiều gói, khác loại, đăng ký chưa bắt đầu hoặc đã hủy | Lọc danh sách gói theo loại của đăng ký |
-| 52610 | Mua mới Trọn gói khi còn Trọn gói hiệu lực | Gợi ý chuyển sang gia hạn |
+| 52610 | Gia hạn một Trọn gói đã hết hạn trong khi hội viên còn Trọn gói khác hiệu lực (mua mới không bị chặn, bắt đầu từ hôm nay; web cảnh báo dùng Gia hạn) | Gợi ý chọn đăng ký còn hiệu lực để gia hạn |
 | 59401, 59402 | Từ khóa tìm quá ngắn; hóa đơn không tồn tại | Báo lỗi |
 
 Danh sách đầy đủ ở mục "Mã lỗi" của [huong-dan-task6-hoa-don.md](huong-dan-task6-hoa-don.md).

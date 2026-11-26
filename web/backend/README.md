@@ -10,7 +10,7 @@ Web chỉ dùng hai thư mục `web/frontend/` và `web/backend/`. Theo yêu c�
 - `src/scripts/create-demo-account.mjs`: tạo danh tính thử local.
 - `src/modules/pt/`: đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody của Vỹ; có script quyền dịch vụ.
 - `src/modules/check-in/`, `src/modules/hoi-vien/`: check-in, gói đang sở hữu, lịch sử và đánh giá của Huy; xem [hợp đồng và ca thử Huy](docs/huy.md).
-- `src/modules/ban-goi/`: vị trí phần Quyên, chưa ghép.
+- `src/modules/ban-goi/`: bán gói tại quầy và gia hạn Online của Quyên (`/api/ban-goi`); xem [hướng dẫn Quyên](docs/quyen.md).
 - `src/modules/bao-cao/`: vị trí phần Mỹ, chưa ghép.
 - `src/config/`, `src/utils/`: vị trí cấu hình và tiện ích dùng chung khi cần.
 - `test/`: bộ kiểm thử API, HTTP/SQL và UI; không chứa token hoặc cấu hình thật.
