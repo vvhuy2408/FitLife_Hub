@@ -16,6 +16,18 @@ import { useHuySession } from '../huy-session'
 const vnDay = value => new Date(value + 7 * 3600000).toISOString().slice(0, 10)
 const TABS = ['Đặt & Hủy lịch PT', 'Lịch sử Check-in', 'Buổi tập, Đánh giá & InBody']
 const EMPTY_PT_PACKAGES = []
+const NHAN_HIEU_LUC = {
+  ConHieuLuc: 'Còn hiệu lực',
+  ChuaBatDau: 'Chưa bắt đầu',
+  HetHan: 'Hết hạn',
+  HetBuoi: 'Hết buổi',
+  KhongHieuLuc: 'Không còn hiệu lực',
+}
+const NHAN_HOP_DONG = {
+  DangHoatDong: 'Đang hoạt động',
+  HetHan: 'Hết hạn',
+  DaHuy: 'Đã hủy',
+}
 
 export default function HoiVienPage() {
   const { addToast, setApiLatency, currentAccount } = useApp()
@@ -106,15 +118,19 @@ export default function HoiVienPage() {
             <div key={dk.MaDK} className="card p-4">
               <div className="flex items-start justify-between mb-2">
                 <div className="font-bold text-slate-800 text-sm leading-tight">{dk.TenGoi}</div>
-                <span className={`badge text-xs ${dk.TrangThai === 'DangHoatDong' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
-                  {dk.TrangThai === 'DangHoatDong' ? 'Đang hoạt động' : dk.TrangThai}
+                <span className={`badge text-xs ${dk.TinhTrangSuDung === 'ConHieuLuc' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
+                  {NHAN_HIEU_LUC[dk.TinhTrangSuDung] ?? 'Chưa xác định hiệu lực'}
                 </span>
               </div>
               <div className="text-xs text-slate-500 space-y-1">
                 <div>Chi nhánh: <span className="font-medium text-slate-700">{dk.LoaiGoi === 'TronGoi' ? 'Toàn chuỗi' : dk.TenCN}</span></div>
-                <div>Hiệu lực: <span className="font-medium">{dk.NgayBatDau} → {dk.NgayHetHan || 'Theo số buổi'}</span></div>
+                <div>Trạng thái hợp đồng: <span className="font-medium">{NHAN_HOP_DONG[dk.TrangThai] ?? dk.TrangThai}</span></div>
+                <div>Thời hạn: <span className="font-medium">{dk.NgayBatDau} → {dk.NgayHetHan || 'Theo số buổi'}</span></div>
                 {dk.SoBuoiConLai != null && (
                   <div>Còn <span className="text-accent font-bold text-sm">{dk.SoBuoiConLai}</span> buổi / Đã đặt {dk.SoBuoiDaDat} / Khả dụng {dk.SoBuoiKhaDung}</div>
+                )}
+                {dk.LoaiGoi === 'GoiPT' && dk.TinhTrangSuDung === 'ConHieuLuc' && dk.SoBuoiKhaDung === 0 && (
+                  <div className="font-medium text-amber-700">Không còn buổi để đặt</div>
                 )}
               </div>
               <div className="text-xs text-slate-400 mt-2 font-mono">MaDK: {dk.MaDK}</div>

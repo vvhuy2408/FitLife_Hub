@@ -59,13 +59,15 @@ Thành công: `{ "data": ... }`. Lỗi HTTP 400/401/403/404/409/413/500/503: `{ 
 | `GET /api/check-in/thiet-bi` | Lễ tân/quản lý: cổng thuộc chi nhánh; token thiết bị: đúng một cổng |
 | `POST /api/check-in` | Body `{MaQR,MaThietBi}`; không nhận mã hội viên/chi nhánh tự khai |
 | `GET /api/check-in/log?MaThietBi=...` | 20 log mới nhất tại cổng được cấp quyền |
-| `GET /api/hoi-vien/:maHV/dang-ky` | Hội viên chỉ xem đăng ký của mình; đủ cả Trọn gói/PT, có số buổi đã đặt/khả dụng |
+| `GET /api/hoi-vien/:maHV/dang-ky` | Hội viên chỉ xem đăng ký của mình; trả trạng thái hợp đồng, hiệu lực sử dụng theo ngày Việt Nam và số buổi đã đặt/khả dụng |
 | `GET /api/hoi-vien/:maHV/check-in?tuNgay=...&denNgay=...` | Lịch sử của mình theo ngày Việt Nam |
 | `GET /api/hoi-vien/:maHV/buoi-tap?tuNgay=...&denNgay=...` | Buổi đã hoàn thành, giữ buổi chưa đánh giá |
 | `GET /api/hoi-vien/:maHV/inbody?tuNgay=...&denNgay=...` | Mỗi lần đo là một dòng; không gộp các lần đo cùng buổi |
 | `POST /api/buoi-tap/:maBuoiTap/danh-gia` | Hội viên, body `{soSao:1..5,nhanXet?:string|null}`; nhận xét tối đa 500 ký tự |
 
 Khoảng ngày API **gồm cả hai ngày**, tối đa 366 ngày. Với check-in, query đổi biên ngày Việt Nam sang UTC rồi dùng khoảng nửa mở, tránh bỏ sót cuối ngày. Đây là cách nhận tham số của màn UI; các script benchmark KB7 gốc vẫn giữ quy ước `[TuNgay,DenNgay)`.
+
+API đăng ký giữ nguyên `TrangThai` của hợp đồng và trả thêm `TinhTrangSuDung`: `ConHieuLuc`, `ChuaBatDau`, `HetHan`, `HetBuoi` hoặc `KhongHieuLuc`. Gói Trọn gói có hiệu lực đến hết ngày `NgayHetHan` theo giờ Việt Nam. Gói PT còn hiệu lực khi đã tới ngày bắt đầu và còn buổi, với điều kiện hợp đồng đang hoạt động. `SoBuoiKhaDung` là số buổi còn lại sau khi trừ lịch đã giữ chỗ, dùng để biết còn đặt được hay không.
 
 Check-in bị từ chối theo nghiệp vụ vẫn trả HTTP 200, `data.DuocVao=false` và một trong `DAU_VAO_KHONG_HOP_LE`, `CONG_KHONG_HOP_LE`, `THE_KHONG_HOP_LE`, `GOI_KHONG_DU_DIEU_KIEN`. Frontend phân biệt kết quả này với lỗi mạng/SQL. Giữ nguyên mã `58202/58204/58205/58206` khi đánh giá không tồn tại/sai chủ/chưa hoàn thành/đã đánh giá.
 
