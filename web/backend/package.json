@@ -8,11 +8,12 @@
   },
   "scripts": {
     "server": "node --env-file-if-exists=.env src/server.mjs",
-    "test": "node --test test/backend-pt.test.mjs test/auth.test.mjs test/huy/backend.test.mjs test/huy/frontend-client.test.mjs",
+    "test": "node --test test/backend-pt.test.mjs test/auth.test.mjs test/huy/backend.test.mjs test/huy/frontend-client.test.mjs test/quyen/ban-goi.test.mjs",
     "test:sql": "node --test test/sql-integration.test.mjs",
     "account": "node src/scripts/create-demo-account.mjs",
     "start": "node --env-file-if-exists=.env src/server.mjs",
     "test:huy": "node --test test/huy/backend.test.mjs test/huy/frontend-client.test.mjs",
+    "test:quyen": "node --test test/quyen/ban-goi.test.mjs",
     "test:sql:huy": "node --test test/huy/sql.test.mjs",
     "demo:setup:huy": "node src/scripts/setup-huy-demo.mjs",
     "test:web:huy": "node --test test/huy/web-sql.test.mjs",
