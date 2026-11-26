@@ -1,6 +1,6 @@
 # Task 09 — Vỹ: đo KB2/KB6, lượt đầu ngày 26/11/2026
 
-Đã đo lượt đầu ngày **26/11/2026**, sau khi đối soát lại A/B trên bộ lớn. Đủ **20 mẫu đo**, **26 file Actual Plan**, hai thử nghiệm tranh chấp lưu riêng và trạng thái dữ liệu/index đã khôi phục. Kết quả, nguồn và giới hạn ở mục 6. Bộ chuẩn bị/đối soát ngày 23/11 được giữ ở mục 7 để truy vết.
+Đã đo lượt đầu ngày **26/11/2026**, sau khi đối soát lại A/B trên bộ lớn. Đủ **20 mẫu đo**, **26 file Actual Plan**, hai thử nghiệm tranh chấp lưu riêng và trạng thái dữ liệu/index đã khôi phục. Kết quả, nguồn và giới hạn ở mục 6; rà nhánh mới ngày 27/11 ở mục 7. Bộ chuẩn bị/đối soát ngày 23/11 được giữ ở mục 8 để truy vết.
 
 ## 1. Phạm vi và phiên bản A/B
 
@@ -117,7 +117,24 @@ Bốn JSON đều xác nhận hai phiên chờ khóa có kiểm soát, kết qu�
 
 **Giới hạn:** đây là lượt đầu, cùng một bộ dữ liệu đã làm nóng và một bộ tham số. Lịch chờ chỉ có 384 dòng trên tổng lịch lớn nên index lọc có lợi rõ ở mẫu này. Chưa đo tải lạnh, p95, nhiều người dùng tự nhiên, nhiều mức mật độ giữ chỗ hoặc seed chung. Kết quả hỗ trợ tiếp tục đánh giá gói B; chưa phải kết luận tối ưu cuối hay xác nhận của reviewer. Chưa điền kết quả vào báo cáo chính.
 
-## 7. Bằng chứng chuẩn bị ngày 23/11/2026
+## 7. Rà lại sau bổ sung các nhánh ngày 27/11/2026
+
+Đã đối chiếu HEAD `d21bfc13` với nguồn thực thi được ghi trong manifest lượt đầu: **8/8 hash nội dung nguồn đo vẫn khớp**, gồm schema, hai SP, trigger PT, script index và ba script đo. **26/26 plan vẫn đủ và khớp hash**. Thay đổi mở SQL Server `17.x` nằm ở bộ sinh `tao-task9-pt.ps1`, không đổi phương án A/B hoặc hai SP được đo. Vì vậy giữ nguyên số đo ngày 26/11; không tạo lượt đo mới chỉ để phản ánh merge không ảnh hưởng phép đo.
+
+[Bản kết quả ghép chung của Quyên](../../../data-gen/task9-hoa-don/ket-qua-bo-lon.json) ghi nhận ghép PT đạt, nhưng là bộ dữ liệu/môi trường khác:
+
+| Nội dung | Lượt đo riêng ngày 26/11 | Bộ chung theo bàn giao Quyên |
+| --- | --- | --- |
+| Engine/compatibility | `16.0.1220.3` / `160` | `17.0.1000.7` / `160` |
+| CSDL | `FitLife_Task9_PT_Test_1a99acaa402f445e8c40b6cdf36e0d55` | `FitLife_Task9_Chung_Lon_be96301836c0`, máy `ntqqqq` |
+| Lịch / buổi / InBody | 617.234 / 562.100 / 226.180 | 121.164 / 109.800 / 94.200 |
+| Chứng cứ | 20 mẫu đo, 26 Actual Plan, hai ca tranh chấp A/B | JSON tổng `Status=PASS`, `PT.Status=PASS`; chưa có số đo KB2/KB6 cho bộ này |
+
+Không truyền trực tiếp manifest bộ chung vào lệnh `Do` hiện tại: runner chỉ nhận manifest PT/CSDL GUID riêng, SQL Server `16.x`/`160`, ít nhất 500.000 lịch và buổi, cùng đăng ký còn đúng một buổi cho ca tranh buổi cuối. Bộ chung không đáp ứng hợp đồng đó. Giữ các guard; không hạ quy mô tối thiểu, sửa số buổi hoặc đổi tên CSDL để vượt kiểm tra. Nếu chọn bộ chung cho phép thử tiếp theo, cần chuẩn bị bản CSDL đo riêng, trường hợp buổi cuối hợp lệ và một manifest/phạm vi đo mới, giữ kết quả tách biệt với lượt đầu.
+
+Lần rà này đọc source/manifest/plan trong repo, không chạy lại SQL, không sửa dữ liệu hoặc tạo file thử. Chưa có tệp chi tiết 17 phép đối soát PT của bộ chung trong repo nên chỉ ghi nhận trạng thái theo JSON tổng; không suy thành kiểm chứng độc lập trên máy Vỹ.
+
+## 8. Bằng chứng chuẩn bị ngày 23/11/2026
 
 - [Đối soát A/B và kiểm bộ thu plan](doi-soat.json): đạt trên fixture nhỏ, A/B trả cùng dữ liệu, giữ hai unique filtered index, khôi phục index và xóa CSDL thử.
 - [Tranh ca](doi-soat-tranh-ca.json): mỗi bản A/B có đúng một thành công và một lỗi trùng ca (`56011` hoặc `56013`). Thứ tự phiên thắng/thua và đường phát hiện trùng có thể đổi ở lần sau.
@@ -131,3 +148,4 @@ Chưa có review/xác nhận của nhóm, số đo trên seed chung, p95 hoặc 
 | --- | --- | --- | --- |
 | Task 09 Vỹ: chuẩn bị đo KB2/KB6 từ 24/11 | Yêu cầu giữ unique filtered index trong A/B, lưu riêng tranh ca và tranh buổi cuối; đối chiếu Word, báo cáo, bộ đo chung và SP/trigger thực | Runner có chặn ngày, bộ thu số liệu/Actual Plan, hai ca đồng thời, JSON đối soát và hướng dẫn | Đối soát tự động trên fixture đạt; giữ số liệu/plan chính thức ở trạng thái chưa thu ngày 23/11. Đã dọn CSDL và file thử, giữ JSON bằng chứng; chưa có đánh giá/xác nhận của Vỹ hoặc reviewer. |
 | Task 09 Vỹ: đo lượt đầu ngày 26/11/2026 | Người dùng yêu cầu tiếp tục đo khi A/B đã đối soát, giữ unique index, lưu riêng hai ca tranh chấp và dọn file thừa | Đối soát lại trên bộ lớn; 20 mẫu đo, 26 Actual Plan, 4 JSON tranh chấp, môi trường/hash/median và giải thích plan ở mục 6 | Lượt chạy đạt và trạng thái đã khôi phục; giữ nguyên dữ liệu/số đo thật, tách bằng chứng chuẩn bị. Kết luận giới hạn ở dữ liệu đã làm nóng/tham số đã chọn; chưa có đánh giá/xác nhận của Vỹ hoặc reviewer. |
+| Rà nhánh bổ sung ngày 27/11/2026 | Người dùng yêu cầu kiểm tra ảnh hưởng tới Task 09 Vỹ và điều chỉnh nếu cần | 8 hash nguồn và 26 plan cũ vẫn khớp; ghi nhận bộ chung mới và các khác biệt engine/quy mô/manifest | Chỉ chỉnh tài liệu nguồn và giới hạn; không đo lại khi logic đo không đổi, không gắn số đo cũ cho bộ chung, không tự nới guard. Chưa có review nhóm hoặc phép đo trên bộ chung. |

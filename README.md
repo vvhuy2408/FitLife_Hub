@@ -50,9 +50,9 @@ Task 6 phần Vỹ có thủ tục đặt và hủy lịch PT cùng bộ kiểm 
 
 Task 7 phần Huy bổ sung CN01, CN04–CN07, phối hợp gia hạn CN03 và quyền hội viên/lễ tân/quản lý/cổng: [thứ tự cài, cách gọi, seed và kiểm thử](sql/04-procedure-function/huong-dan-task7-hoi-vien.md).
 
-Task 7 phần Vỹ bổ sung hoàn thành buổi/hoa hồng, InBody, đánh giá, lịch dạy, hiệu suất, học viên, mục tiêu, quyền và trigger: [danh sách phần đã làm, thứ tự cài và kết quả kiểm thử](sql/04-procedure-function/huong-dan-task7-pt.md). Đã thử trên CSDL cô lập; chưa tích hợp seed chung hoặc đo hiệu năng Task 9.
+Task 7 phần Vỹ bổ sung hoàn thành buổi/hoa hồng, InBody, đánh giá, lịch dạy, hiệu suất, học viên, mục tiêu, quyền và trigger: [danh sách phần đã làm, thứ tự cài và kết quả kiểm thử](sql/04-procedure-function/huong-dan-task7-pt.md). Đã thử trên CSDL cô lập; chưa xác nhận tích hợp đầy đủ Task 7 trên seed chung.
 
-Task 9 phần Vỹ có [bộ sinh lịch PT, buổi tập và InBody](data-gen/task9-pt/README.md), kèm hướng dẫn chạy, số dòng và mã mẫu bàn giao Quyên. Đã kiểm tra trên CSDL cô lập; chưa ghép seed chung.
+Task 9 phần Vỹ có [bộ sinh lịch PT, buổi tập và InBody](data-gen/task9-pt/README.md), kèm hướng dẫn chạy, số dòng và mã mẫu bàn giao Quyên. [Bản bàn giao bộ chung của Quyên](data-gen/task9-hoa-don/ket-qua-bo-lon.json) đã ghi nhận ghép PT đạt trên SQL Server 17.x; đây là bộ dữ liệu khác với bộ riêng dùng đo KB2/KB6 ngày 26/11.
 
 [Bộ đo Task 9 KB2/KB6](sql/06-benchmark/task9-pt/README.md) đã đo lượt đầu ngày 26/11/2026 sau đối soát A/B trên bộ lớn: 20 mẫu đo, 26 Actual Plan, giữ hai unique filtered index và lưu riêng tranh ca/tranh buổi cuối. Đã khôi phục dữ liệu/index và dọn file tạm; kết luận giới hạn ở bộ giả lập và tham số của lượt đầu.
 

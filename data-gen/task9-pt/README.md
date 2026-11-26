@@ -15,7 +15,7 @@ Phạm vi bộ sinh theo yêu cầu ngày 23/11/2026: sinh lịch PT, buổi t�
 
 Chạy từ gốc repository bằng Windows PowerShell 5.1 và Windows Authentication. Bộ sinh nhận SQL Server 2022 (`16.x`), compatibility `160`, hoặc SQL Server 2025 (`17.x`), compatibility `160`/`170` ([bảng phiên bản và compatibility của Microsoft](https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-compatibility-level?view=sql-server-ver17)). `ThuNho`/`BoLon` vẫn tạo CSDL ở mức `160`; `Ghep` giữ nguyên mức của CSDL đích. Mặc định instance `.\MSSQL2022`; đổi `-ServerInstance` nếu máy khác. Không cần Python hoặc thư viện cài thêm.
 
-Bổ sung ngày 26/11/2026 theo yêu cầu gỡ chặn ghép dữ liệu trên SQL Server `17.x`: đã mở kiểm tra môi trường trong bộ sinh; chưa có kết quả chạy ghép trên máy SQL Server `17.x`. Bộ đo riêng `do-task9-pt.ps1` vẫn yêu cầu `16.x`/`160`.
+Bổ sung ngày 26/11/2026 theo yêu cầu gỡ chặn ghép dữ liệu trên SQL Server `17.x`: đã mở kiểm tra môi trường trong bộ sinh. Khi rà nhánh ngày 27/11, [kết quả bộ chung do Quyên bàn giao](../task9-hoa-don/ket-qua-bo-lon.json) đã ghi nhận `Status=PASS`, `PT.Status=PASS` trên `17.0.1000.7`, compatibility `160`. Đây là kết quả trên máy Quyên theo tệp bàn giao, không phải lượt chạy lại trên máy Vỹ. Bộ đo riêng `do-task9-pt.ps1` vẫn yêu cầu `16.x`/`160`.
 
 Thử nhỏ trước; mặc định tự xóa đúng CSDL GUID do lượt chạy tạo:
 
@@ -74,6 +74,18 @@ Tên CSDL trong lệnh là ví dụ, phải thay bằng CSDL dữ liệu thử c
 
 `Ghep` chỉ thêm lịch/buổi/InBody/hoa hồng và cập nhật số dư/trạng thái của đăng ký đã ánh xạ. Script không sửa hóa đơn, công tác, chính sách, schema hoặc index. Giao dịch sinh thành công được commit trước bước đối soát/xuất file. Nếu mất kết nối hoặc bước sau commit lỗi, kiểm tra CSDL và log trước khi chạy tiếp; không tự xóa/reset hoặc nạp lại. Chạy lại trên nguồn đã dùng bị từ chối, không phải chế độ cập nhật seed.
 
+### Bộ chung mới được ghi nhận khi rà ngày 27/11/2026
+
+[Runner ghép chung](../../scripts/tao-task9-chung.ps1) gọi bộ sinh PT bằng `Ghep`, nhận CSV từ [script ánh xạ của Quyên](../task9-hoa-don/lam-anh-xa-pt.sql). Cấu hình PT của bộ chung là 3.600 hội viên dùng gói 36 buổi, 02/05–31/10/2026, 600 buổi hoàn thành/ngày, 60 lịch hủy/ngày và 384 lịch chờ. Theo JSON bàn giao, CSDL `FitLife_Task9_Chung_Lon_be96301836c0` trên máy `ntqqqq`, instance `localhost`, có:
+
+| Nội dung PT trong bộ chung | Số dòng |
+| --- | ---: |
+| `LICH_HEN_PT` | 121.164 |
+| `CHI_TIET_BUOI_TAP`, `HOA_HONG_BUOI_TAP` | 109.800 mỗi bảng |
+| `CHI_SO_THE_HINH` | 94.200 |
+
+Tệp tổng ghi 50/50 tiêu chí chung đạt và trạng thái PT đạt. Tệp chi tiết PT được chỉ đến bằng `pt-vy/ket-qua.json` trong output trên máy chạy; bản `ket-qua-bo-lon-pt.json` mà README Quyên nhắc chưa có trong repo hiện tại. Vì vậy lần rà này xác minh nội dung tệp tổng và hợp đồng gọi script, chưa kiểm độc lập đầy đủ 17 tiêu chí PT của lượt ghép đó. Không lấy mã mẫu hoặc số dòng của bộ riêng 617.234 lịch để dùng thay bộ chung.
+
 ## 4. Số dòng, phân bố và mã mẫu
 
 Mỗi lượt xuất vào `data-gen/output/task9-pt/<chế độ>/`, hoặc thư mục chỉ định bằng `-OutputDirectory`:
@@ -121,8 +133,9 @@ Sau bàn giao đã dọn các file đầu ra của lượt nhỏ và bản JSON/
 
 17 phép đối soát kiểm công thức số dòng, từng ngày/trạng thái, số dư/giữ chỗ, chủ thể và BMI, đủ kỳ InBody, hủy đúng hạn, hoa hồng theo giá bán/làm tròn, liên kết đăng ký, trùng ca, công tác và chính sách. Chế độ `ThuNho` còn cố ý làm lỗi tại bước ghi InBody để xác nhận rollback cả lịch/buổi/hoa hồng/số dư. Fixture thử gọi lại phải bị từ chối và giữ nguyên bốn bảng sự kiện cùng số dư.
 
-Kết quả trên CSDL GUID chỉ chứng minh bộ sinh chạy được với schema/thủ tục/trigger PT hiện tại. Chưa có bằng chứng Quyên nhận/ghép bộ lớn hoặc kiểm toàn bộ trigger mới của các thành viên. Số đo A/B và Actual Plan ngày 26/11 được lưu trong bộ đo riêng; ca chờ khóa có kiểm soát chưa chứng minh thông lượng tranh chấp tự nhiên. Mã nền Task 5 hiện có chỉ đủ seed nhỏ; cần ánh xạ nền lớn để tích hợp.
+Kết quả trên CSDL GUID chứng minh bộ sinh chạy được với schema/thủ tục/trigger PT của lượt thử. Bản bàn giao mới của Quyên đã ghi nhận ghép PT vào bộ chung như mục 3; chưa có xác nhận reviewer hoặc kiểm độc lập mọi trigger/tiêu chí trên máy đó. Số đo A/B và Actual Plan ngày 26/11 thuộc bộ riêng; ca chờ khóa có kiểm soát chưa chứng minh thông lượng tranh chấp tự nhiên. Bộ chung có quy mô và engine khác, cần phép đo riêng nếu chọn dùng cho KB2/KB6.
 
 | Tác vụ / Mục đích | Kiến thức truyền cho AI (Prompt Input) | Kết quả nhận được (Output) | Đánh giá và Điều chỉnh |
 | --- | --- | --- | --- |
 | Task 9 phần Vỹ: sinh dữ liệu PT/InBody | Yêu cầu trực tiếp ngày 23/11 chỉ làm dữ liệu và bàn giao; đối chiếu phân công Word, báo cáo KB2/KB6, Final.sql và SP/trigger thực | Bộ sinh, fixture độc lập, đối soát, hướng dẫn ghép và kết quả chạy lưu theo phiên bản | Dùng kỳ 7 ngày theo hội viên, giữ số dư và hoa hồng nhất quán, tách fixture khỏi nền chung. Bằng chứng chạy ghi trong kết quả; chưa có đánh giá/xác nhận của Vỹ hoặc Quyên. |
+| Rà lại sau bổ sung các nhánh ngày 27/11/2026 | Đối chiếu thay đổi Git, 8 hash nguồn bộ đo và kết quả bộ chung mới của Quyên | Ghi nhận kết quả ghép PT trên SQL Server 17.x, cập nhật quy mô/nguồn chứng cứ, phân biệt với lượt đo riêng ngày 26/11 | Không đổi logic hoặc số đo cũ; chưa có bản JSON chi tiết 17 tiêu chí PT của bộ chung trong repo, không tự khẳng định đã chạy lại hoặc được reviewer xác nhận. |
