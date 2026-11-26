@@ -126,3 +126,54 @@ export const MOCK_CA_TRONG = [
   { MaHLV: 77704, HoTen: 'Võ Văn Thắng', MaCa: 3, TenCa: 'Buổi tối', GioBatDau: '18:00', GioKetThuc: '19:30', ConTrong: true },
   { MaHLV: 77705, HoTen: 'Lê Minh Trí',  MaCa: 2, TenCa: 'Buổi chiều', GioBatDau: '14:00', GioKetThuc: '15:30', ConTrong: true },
 ]
+
+export const MOCK_BAN_CHAY_CN14 = {
+  tongQuan: { TongSoHoaDon: 142, TongDoanhThuThuan: 285000000, TongSoGoiDaBan: 85, TongSoSanPhamDaBan: 198 },
+  topGoi: [
+    { XepHang: 1, MaGoi: 3, TenGoi: 'Trọn Gói 12 Tháng', LoaiGoi: 'TronGoi', GiaNiemYet: 3600000, TongSoLuongBan: 35, TongDoanhThuThuan: 126000000, DoanhThuTrungBinhMoiLuot: 3600000 },
+    { XepHang: 2, MaGoi: 5, TenGoi: 'Gói PT 20 Buổi', LoaiGoi: 'PT', GiaNiemYet: 4500000, TongSoLuongBan: 28, TongDoanhThuThuan: 126000000, DoanhThuTrungBinhMoiLuot: 4500000 },
+    { XepHang: 3, MaGoi: 2, TenGoi: 'Trọn Gói 6 Tháng', LoaiGoi: 'TronGoi', GiaNiemYet: 2100000, TongSoLuongBan: 22, TongDoanhThuThuan: 46200000, DoanhThuTrungBinhMoiLuot: 2100000 },
+  ],
+  topSanPham: [
+    { XepHang: 1, MaSP: 101, TenSP: 'Whey Protein Isolate 2kg', TenDanhMuc: 'Thực phẩm bổ sung', GiaNiemYet: 1450000, TongSoLuongBan: 64, TongDoanhThuThuan: 92800000, DoanhThuTrungBinhMoiSP: 1450000 },
+    { XepHang: 2, MaSP: 102, TenSP: 'BCAA Phục Hồi 300g', TenDanhMuc: 'Thực phẩm bổ sung', GiaNiemYet: 650000, TongSoLuongBan: 45, TongDoanhThuThuan: 29250000, DoanhThuTrungBinhMoiSP: 650000 },
+    { XepHang: 3, MaSP: 105, TenSP: 'Bình lắc giữ nhiệt FitLife 700ml', TenDanhMuc: 'Phụ kiện', GiaNiemYet: 180000, TongSoLuongBan: 38, TongDoanhThuThuan: 6840000, DoanhThuTrungBinhMoiSP: 180000 },
+  ],
+};
+
+export const MOCK_PHAN_BO_HANG_CN16 = {
+  tongQuan: { PhamViThongKe: 'Toàn hệ thống (12 chi nhánh)', TongSoHoiVienLoyalty: 36000, TongDiemTichLuy: 18540000, DiemTrungBinhMoiHoiVien: 515.0 },
+  phanBoHang: [
+    { MaHang: 1, TenHang: 'Silver', ChiTieuTu: 0, ChiTieuDen: 5000000, HeSoTichDiem: 1.0, UuDaiGiamGia: 0, SoLuongHoiVien: 21600, TyLePhanTram: 60.00, TongDiemTichLuyHang: 4320000, DiemTrungBinhHang: 200.0 },
+    { MaHang: 2, TenHang: 'Gold', ChiTieuTu: 5000001, ChiTieuDen: 20000000, HeSoTichDiem: 1.5, UuDaiGiamGia: 5, SoLuongHoiVien: 10800, TyLePhanTram: 30.00, TongDiemTichLuyHang: 8640000, DiemTrungBinhHang: 800.0 },
+    { MaHang: 3, TenHang: 'Platinum', ChiTieuTu: 20000001, ChiTieuDen: 999999999, HeSoTichDiem: 2.0, UuDaiGiamGia: 10, SoLuongHoiVien: 3600, TyLePhanTram: 10.00, TongDiemTichLuyHang: 5580000, DiemTrungBinhHang: 1550.0 },
+  ],
+};
+
+export const MOCK_NHAN_SU_LICH_SU_CN18 = {
+  tongQuan: { PhamViTraCuu: 'FitLife Quận 1', TongNhanSuHienTai: 28, SoLuongPT: 12, SoLuongKTVSpa: 6, SoLuongLeTan: 8, SoLuongQuanLy: 2, SoLuongKhac: 0 },
+  nhanSuHienTai: [
+    { MaNV: 77704, HoTen: 'Võ Văn Thắng', GioiTinh: 'Nam', NgaySinh: '1996-08-14', Sdt: '0909123456', Email: 'thang.vo@fitlife.vn', ChucVu: 'PT', TenChiNhanhHienTai: 'FitLife Quận 1', NgayVaoLam: '2025-01-15', LuongCoBan: 12000000, NgayBatDauTaiCNHienTai: '2026-10-15', SoNgayCongTacTaiCN: 41, NguoiDuyetDieuChuyenGannhat: 'Ban Giám đốc' },
+    { MaNV: 2, HoTen: 'Lê Văn Quản Lý', GioiTinh: 'Nam', NgaySinh: '1990-03-20', Sdt: '0909888111', Email: 'quanly.q1@fitlife.vn', ChucVu: 'QuanLy', TenChiNhanhHienTai: 'FitLife Quận 1', NgayVaoLam: '2024-06-01', LuongCoBan: 25000000, NgayBatDauTaiCNHienTai: '2024-06-01', SoNgayCongTacTaiCN: 908, NguoiDuyetDieuChuyenGannhat: 'Ban Giám đốc' },
+  ],
+  lichSuDieuChuyen: [
+    { MaDieuChuyen: 101, MaNV: 77704, HoTenNV: 'Võ Văn Thắng', ChucVu: 'PT', MaChiNhanh: 1, TenChiNhanh: 'FitLife Quận 1', NgayBatDau: '2026-10-15', NgayKetThuc: null, LaBanGhiDangMo: 1, SoNgayCongTacTrongKy: 41, HoTenNguoiDuyet: 'Trần Ban Giám Đốc', TrangThaiGiaiDoan: 'Đang công tác tại đây', PhanLoaiLichSu: 'HienTai' },
+    { MaDieuChuyen: 92, MaNV: 77704, HoTenNV: 'Võ Văn Thắng', ChucVu: 'PT', MaChiNhanh: 2, TenChiNhanh: 'FitLife Quận 7', NgayBatDau: '2026-01-15', NgayKetThuc: '2026-10-14', LaBanGhiDangMo: 0, SoNgayCongTacTrongKy: 272, HoTenNguoiDuyet: 'Trần Ban Giám Đốc', TrangThaiGiaiDoan: 'Giai đoạn công tác trước', PhanLoaiLichSu: 'ChiNhanhKhac' },
+  ],
+};
+
+export const MOCK_THIET_BI_CN19 = {
+  tongQuan: { PhamViThongKe: 'FitLife Quận 1', TongSoThietBi: 45, SoThietBiDangHoatDong: 42, SoThietBiDangBaoTri: 2, SoThietBiBiHong: 1, SoLuongMayTap: 36, SoLuongThietBiCong: 6, SoLuongKhac: 3, SoThietBiQuaHanBaoTri: 1, SoThietBiSapDenHanBaoTri: 3 },
+  danhSachThietBi: [
+    { MaThietBi: 1, TenThietBi: 'Cổng kiểm soát thẻ từ QR #1', TenChiNhanh: 'FitLife Quận 1', LoaiThietBi: 'ThietBiCong', TrangThaiHoatDong: 'DangHoatDong', NgayBaoTriGanNhat: '2026-09-01', HanBaoTriTiepTheo: '2026-12-01', CanhBaoBaoTri: 'Bình thường', MucDoUuTienBaoTri: 0 },
+    { MaThietBi: 2, TenThietBi: 'Máy chạy bộ Matrix T70', TenChiNhanh: 'FitLife Quận 1', LoaiThietBi: 'MayTap', TrangThaiHoatDong: 'BaoTri', NgayBaoTriGanNhat: '2026-10-01', HanBaoTriTiepTheo: '2026-11-20', CanhBaoBaoTri: 'Đang trong quy trình bảo trì', MucDoUuTienBaoTri: 2 },
+    { MaThietBi: 5, TenThietBi: 'Máy ép ngực đa năng LifeFitness', TenChiNhanh: 'FitLife Quận 1', LoaiThietBi: 'MayTap', TrangThaiHoatDong: 'Hong', NgayBaoTriGanNhat: '2026-08-15', HanBaoTriTiepTheo: '2026-11-10', CanhBaoBaoTri: 'Hư hỏng nghiêm trọng - Cần thay thế/sửa gấp', MucDoUuTienBaoTri: 3 },
+    { MaThietBi: 8, TenThietBi: 'Máy đạp xe có tựa lưng Technogym', TenChiNhanh: 'FitLife Quận 1', LoaiThietBi: 'MayTap', TrangThaiHoatDong: 'DangHoatDong', NgayBaoTriGanNhat: '2026-08-25', HanBaoTriTiepTheo: '2026-11-28', CanhBaoBaoTri: 'Sắp đến hạn bảo trì (trong 7 ngày)', MucDoUuTienBaoTri: 1 },
+  ],
+};
+
+export const MOCK_CHINH_SACH_HOA_HONG = [
+  { MaChinhSach: 1, MaChiNhanh: 1, TenChiNhanh: 'FitLife Quận 1', LoaiGoi: 'GoiPT', DonGiaHoaHong: null, TyLeHoaHongPhanTram: 10.0, NgayHieuLuc: '2026-01-01', NgayHetHieuLuc: null, TrangThai: 'HieuLuc', HoTenNguoiDuyet: 'Ban Giám đốc', TinhTrangHieuLucKhaoSat: 'Đang có hiệu lực áp dụng', HinhThucHoaHong: 'Theo tỷ lệ gói (10%)' },
+  { MaChinhSach: 2, MaChiNhanh: 2, TenChiNhanh: 'FitLife Quận 7', LoaiGoi: 'GoiPT', DonGiaHoaHong: null, TyLeHoaHongPhanTram: 10.0, NgayHieuLuc: '2026-01-01', NgayHetHieuLuc: null, TrangThai: 'HieuLuc', HoTenNguoiDuyet: 'Ban Giám đốc', TinhTrangHieuLucKhaoSat: 'Đang có hiệu lực áp dụng', HinhThucHoaHong: 'Theo tỷ lệ gói (10%)' },
+  { MaChinhSach: 15, MaChiNhanh: 1, TenChiNhanh: 'FitLife Quận 1', LoaiGoi: 'GoiPT_VIP', DonGiaHoaHong: 200000, TyLeHoaHongPhanTram: null, NgayHieuLuc: '2026-12-01', NgayHetHieuLuc: '2027-06-30', TrangThai: 'ChoDuyet', HoTenNguoiDuyet: null, TinhTrangHieuLucKhaoSat: 'Đang chờ Giám đốc duyệt', HinhThucHoaHong: 'Đơn giá cố định' },
+];

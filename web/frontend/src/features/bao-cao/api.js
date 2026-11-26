@@ -1,18 +1,22 @@
 // ================================================================
 // FILE: src/features/bao-cao/api.js
-// Phụ trách: Mỹ (KB4, KB5, KB8 — Báo cáo & Phân tích)
+// Phụ trách: Mỹ (KB4, KB5, KB8, CN14, CN16, CN18, CN19 & Chính sách hoa hồng)
 // ================================================================
-export const USE_MOCK = true
+export const USE_MOCK = false
 export const BASE_URL = '/api'
 
-import { MOCK_12_CHI_NHANH, MOCK_TOP_GOI, MOCK_CHECKIN_KHUNG_GIO, MOCK_HOA_HONG, MOCK_NHAN_SU } from '../../mock'
+import {
+  MOCK_12_CHI_NHANH, MOCK_TOP_GOI, MOCK_CHECKIN_KHUNG_GIO, MOCK_HOA_HONG, MOCK_NHAN_SU,
+  MOCK_BAN_CHAY_CN14, MOCK_PHAN_BO_HANG_CN16, MOCK_NHAN_SU_LICH_SU_CN18,
+  MOCK_THIET_BI_CN19, MOCK_CHINH_SACH_HOA_HONG
+} from '../../mock'
 
-const delay = (ms = 400) => new Promise(r => setTimeout(r, ms))
+const delay = (ms = 300) => new Promise(r => setTimeout(r, ms))
 
 /** KB5 — sp_BaoCaoLapDayVaDoanhThuChiNhanh */
 export async function baoCaoLapDayDoanhThu({ MaCN, TuNgay, DenNgay, LoaiKy, MocThoiGian }) {
-  await delay()
   if (USE_MOCK) {
+    await delay()
     const mocT = MocThoiGian ? new Date(MocThoiGian) : new Date()
     const h = mocT.getHours()
     const start = Math.max(0, h - 1)
@@ -32,20 +36,22 @@ export async function baoCaoLapDayDoanhThu({ MaCN, TuNgay, DenNgay, LoaiKy, MocT
       kpiDoanhThu: { TongSoHoaDon: 47, TongDoanhThu: 285000000 },
     }
   }
-  const params = new URLSearchParams({ MaCN, TuNgay, DenNgay, LoaiKy, ...(MocThoiGian ? { MocThoiGian } : {}) })
+  const params = new URLSearchParams({ ...(MaCN ? { MaCN } : {}), ...(TuNgay ? { TuNgay } : {}), ...(DenNgay ? { DenNgay } : {}), ...(LoaiKy ? { LoaiKy } : {}), ...(MocThoiGian ? { MocThoiGian } : {}) })
   const res = await fetch(`${BASE_URL}/bao-cao/lap-day-doanh-thu?${params}`)
   return res.json()
 }
 
 /** KB8 — sp_BaoCaoDoanhThu12ChiNhanh6Thang */
 export async function baoCao12ChiNhanh6Thang({ NgayChot }) {
-  await delay()
-  if (USE_MOCK) return {
-    success: true,
-    chiNhanh: MOCK_12_CHI_NHANH,
-    topGoi: MOCK_TOP_GOI,
-    tuNgay: '2026-05-21',
-    denNgay: NgayChot || '2026-11-21',
+  if (USE_MOCK) {
+    await delay()
+    return {
+      success: true,
+      chiNhanh: MOCK_12_CHI_NHANH,
+      topGoi: MOCK_TOP_GOI,
+      tuNgay: '2026-05-21',
+      denNgay: NgayChot || '2026-11-21',
+    }
   }
   const res = await fetch(`${BASE_URL}/bao-cao/12-chi-nhanh-6-thang?NgayChot=${NgayChot || ''}`)
   return res.json()
@@ -53,8 +59,8 @@ export async function baoCao12ChiNhanh6Thang({ NgayChot }) {
 
 /** KB4 — sp_DieuChuyenNhanSu */
 export async function dieuChuyenNhanSu(payload) {
-  await delay(600)
   if (USE_MOCK) {
+    await delay(500)
     if (payload.MaNV === payload.MaNV_Duyet) {
       return { success: false, code: '54008', message: 'Người duyệt không được trùng với nhân sự cần điều chuyển.' }
     }
@@ -81,17 +87,19 @@ export async function dieuChuyenNhanSu(payload) {
 
 /** KB4 — sp_BaoCaoHoaHongThang */
 export async function baoCaoHoaHongThang({ Thang, Nam, MaCN }) {
-  await delay()
-  if (USE_MOCK) return {
-    success: true,
-    kpi: { TongBuoiTapToanHeThong: 462, TongHoaHongChiTra: 46200000, SoHLVDuocChiTra: 38 },
-    tongHop: MOCK_HOA_HONG,
-    chiTietDieuChuyen: MOCK_HOA_HONG.map((h, i) => ({
-      MaBuoiTap: 100 + i, NgayTap: `2026-${String(Thang).padStart(2,'0')}-${10 + i * 5}`,
-      TenGoi: 'Gói PT 10 Buổi', MaCN: h.MaCN, TenChiNhanh: h.TenChiNhanh,
-      SoTienHoaHong: h.TongHoaHong / h.SoBuoiHoanThanh,
-      ThoiGianGhiNhan: new Date().toISOString(),
-    })),
+  if (USE_MOCK) {
+    await delay()
+    return {
+      success: true,
+      kpi: { TongBuoiTapToanHeThong: 462, TongHoaHongChiTra: 46200000, SoHLVDuocChiTra: 38 },
+      tongHop: MOCK_HOA_HONG,
+      chiTietDieuChuyen: MOCK_HOA_HONG.map((h, i) => ({
+        MaBuoiTap: 100 + i, NgayTap: `2026-${String(Thang).padStart(2,'0')}-${10 + i * 5}`,
+        TenGoi: 'Gói PT 10 Buổi', MaCN: h.MaCN, TenChiNhanh: h.TenChiNhanh,
+        SoTienHoaHong: h.TongHoaHong / h.SoBuoiHoanThanh,
+        ThoiGianGhiNhan: new Date().toISOString(),
+      })),
+    }
   }
   const res = await fetch(`${BASE_URL}/bao-cao/hoa-hong-thang?Thang=${Thang}&Nam=${Nam}&MaCN=${MaCN || ''}`)
   return res.json()
@@ -99,8 +107,145 @@ export async function baoCaoHoaHongThang({ Thang, Nam, MaCN }) {
 
 /** Danh sách nhân sự */
 export async function getDanhSachNhanSu() {
-  await delay(200)
-  if (USE_MOCK) return { success: true, data: MOCK_NHAN_SU }
+  if (USE_MOCK) {
+    await delay(150)
+    return { success: true, data: MOCK_NHAN_SU }
+  }
   const res = await fetch(`${BASE_URL}/nhan-su`)
+  return res.json()
+}
+
+/** CN14 — sp_ThongKeGoiVaSanPhamBanChay */
+export async function thongKeBanChayCN14({ MaNV, MaCN, TuNgay, DenNgay, TopGoi = 5, TopSanPham = 10 }) {
+  if (USE_MOCK) {
+    await delay()
+    return { success: true, ...MOCK_BAN_CHAY_CN14 }
+  }
+  const params = new URLSearchParams({
+    ...(MaNV ? { MaNV } : {}), ...(MaCN ? { MaCN } : {}),
+    ...(TuNgay ? { TuNgay } : {}), ...(DenNgay ? { DenNgay } : {}),
+    TopGoi, TopSanPham
+  })
+  const res = await fetch(`${BASE_URL}/bao-cao/ban-chay?${params}`)
+  return res.json()
+}
+
+/** CN16 — sp_ThongKePhanBoHangHoiVien */
+export async function thongKePhanBoHangCN16({ MaNV, MaCN }) {
+  if (USE_MOCK) {
+    await delay()
+    return { success: true, ...MOCK_PHAN_BO_HANG_CN16 }
+  }
+  const params = new URLSearchParams({ ...(MaNV ? { MaNV } : {}), ...(MaCN ? { MaCN } : {}) })
+  const res = await fetch(`${BASE_URL}/bao-cao/phan-bo-hang?${params}`)
+  return res.json()
+}
+
+/** CN18 — sp_DanhSachNhanSuVaLichSuDieuChuyen */
+export async function danhSachNhanSuVaLichSuCN18({ MaNV, MaCN, MaNV_CanXem, CheDoXem = 'TatCa' }) {
+  if (USE_MOCK) {
+    await delay()
+    return { success: true, ...MOCK_NHAN_SU_LICH_SU_CN18 }
+  }
+  const params = new URLSearchParams({
+    ...(MaNV ? { MaNV } : {}), ...(MaCN ? { MaCN } : {}),
+    ...(MaNV_CanXem ? { MaNV_CanXem } : {}), CheDoXem
+  })
+  const res = await fetch(`${BASE_URL}/bao-cao/nhan-su-dieu-chuyen?${params}`)
+  return res.json()
+}
+
+/** CN19 — sp_DanhSachThietBiVaBaoTri */
+export async function danhSachThietBiVaBaoTriCN19({ MaNV, MaCN, Loai, TrangThai }) {
+  if (USE_MOCK) {
+    await delay()
+    return { success: true, ...MOCK_THIET_BI_CN19 }
+  }
+  const params = new URLSearchParams({
+    ...(MaNV ? { MaNV } : {}), ...(MaCN ? { MaCN } : {}),
+    ...(Loai ? { Loai } : {}), ...(TrangThai ? { TrangThai } : {})
+  })
+  const res = await fetch(`${BASE_URL}/bao-cao/thiet-bi?${params}`)
+  return res.json()
+}
+
+/** CN19 — sp_CapNhatTrangThaiThietBi */
+export async function capNhatTrangThaiThietBi(payload) {
+  if (USE_MOCK) {
+    await delay(300)
+    return { success: true, data: { ...payload, ThongBao: 'Cập nhật tình trạng thiết bị thành công.' } }
+  }
+  const res = await fetch(`${BASE_URL}/bao-cao/thiet-bi/cap-nhat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  return res.json()
+}
+
+/** Quản lý chính sách hoa hồng: Tra cứu */
+export async function traCuuChinhSachHoaHong({ MaNV, MaCN, LoaiGoi, NgayKhaoSat, TrangThai }) {
+  if (USE_MOCK) {
+    await delay()
+    return { success: true, data: MOCK_CHINH_SACH_HOA_HONG }
+  }
+  const params = new URLSearchParams({
+    ...(MaNV ? { MaNV } : {}), ...(MaCN ? { MaCN } : {}),
+    ...(LoaiGoi ? { LoaiGoi } : {}), ...(NgayKhaoSat ? { NgayKhaoSat } : {}),
+    ...(TrangThai ? { TrangThai } : {})
+  })
+  const res = await fetch(`${BASE_URL}/bao-cao/chinh-sach-hoa-hong?${params}`)
+  return res.json()
+}
+
+/** Quản lý chính sách hoa hồng: Lập / Đề xuất */
+export async function lapChinhSachHoaHong(payload) {
+  if (USE_MOCK) {
+    await delay(400)
+    return { success: true, data: [{ ...payload, MaChinhSach: Date.now(), TrangThai: payload.BanHanhNgay ? 'HieuLuc' : 'ChoDuyet' }] }
+  }
+  const res = await fetch(`${BASE_URL}/bao-cao/chinh-sach-hoa-hong/lap`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  return res.json()
+}
+
+/** Quản lý chính sách hoa hồng: Duyệt / Xử lý */
+export async function pheDuyetChinhSachHoaHong(payload) {
+  if (USE_MOCK) {
+    await delay(400)
+    return { success: true, data: { ...payload, ThongBao: 'Xử lý chính sách hoa hồng thành công.' } }
+  }
+  const res = await fetch(`${BASE_URL}/bao-cao/chinh-sach-hoa-hong/duyet`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  return res.json()
+}
+
+/** Job 01:00 — Kích hoạt tổng hợp KB5 */
+export async function chayJobTongHopKB5(payload) {
+  if (USE_MOCK) {
+    await delay(600)
+    return {
+      success: true,
+      data: {
+        TuNgay: payload.TuNgay || '2026-10-14',
+        DenNgay: payload.DenNgay || '2026-10-14',
+        SoBanGhiDoanhThuDongBo: 12,
+        SoBanGhiCheckInDongBo: 288,
+        ThoiGianThucThiUTC: new Date().toISOString(),
+        TrangThai: 'Đồng bộ dữ liệu bảng tổng hợp KB5 thành công mỹ mãn.',
+      }
+    }
+  }
+  const res = await fetch(`${BASE_URL}/bao-cao/tong-hop-kb5`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
   return res.json()
 }

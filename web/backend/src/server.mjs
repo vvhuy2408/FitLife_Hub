@@ -5,6 +5,7 @@ import { connectDatabase } from './db/database.mjs';
 import { createSqlPtRepository } from './modules/pt/repository.mjs';
 import { createCheckInRepository } from './modules/check-in/repository.mjs';
 import { createMemberRepository } from './modules/hoi-vien/repository.mjs';
+import { createBaoCaoRepository } from './modules/bao-cao/repository.mjs';
 import { createSessionRepository } from './db/session-repository.mjs';
 
 let pool;
@@ -16,6 +17,7 @@ try {
     ptRepository: createSqlPtRepository(pool, connection.sql),
     checkInRepository: createCheckInRepository(pool, connection.sql),
     memberRepository: createMemberRepository(pool, connection.sql),
+    baoCaoRepository: createBaoCaoRepository(pool, connection.sql),
     sessionRepository: createSessionRepository(pool, connection.sql),
   });
   const port = Number(process.env.PORT || 3000);

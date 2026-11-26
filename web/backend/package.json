@@ -8,7 +8,7 @@
   },
   "scripts": {
     "server": "node --env-file-if-exists=.env src/server.mjs",
-    "test": "node --test test/backend-pt.test.mjs test/auth.test.mjs test/huy/backend.test.mjs test/huy/frontend-client.test.mjs",
+    "test": "node --test test/backend-pt.test.mjs test/auth.test.mjs test/huy/backend.test.mjs test/huy/frontend-client.test.mjs test/backend-baocao.test.mjs",
     "test:sql": "node --test test/sql-integration.test.mjs",
     "account": "node src/scripts/create-demo-account.mjs",
     "start": "node --env-file-if-exists=.env src/server.mjs",

@@ -9,7 +9,7 @@ export function validateIdentities(identities) {
   }
   const hashes = new Set();
   return identities.map(identity => {
-    const idField = { HoiVien: 'maHV', PT: 'maHLV', LeTan: 'maNV', QuanLy: 'maNV', ThietBi: 'maThietBi' }[identity.role];
+    const idField = { HoiVien: 'maHV', PT: 'maHLV', LeTan: 'maNV', QuanLy: 'maNV', GiamDoc: 'maNV', ThietBi: 'maThietBi' }[identity.role];
     const id = idField && identity[idField];
     const branchScoped = ['LeTan', 'QuanLy'].includes(identity.role);
     if (!idField || !Number.isInteger(id) || id <= 0 || id > 2147483647 ||
