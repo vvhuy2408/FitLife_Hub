@@ -130,12 +130,16 @@ BEGIN
            h.MaHV, hv.HoTen AS HoiVien, h.MaCN, cn.TenCN,
            h.MaNV, ns.HoTen AS NguoiLap, h.KenhBan, h.PhuongThucTT,
            h.TongTien, h.GiamGia, h.ThanhTien, h.MaDoi,
+           -- Task 8 (SCRUM-90): giá trị đã chốt trên lượt đổi; GiamGia có thể nhỏ hơn khi voucher lớn hơn tiền hàng.
+           u.TenUuDai AS TenVoucher, dv.GiaTriGiam AS GiaTriVoucher,
            (SELECT SUM(SoDiem) FROM dbo.LICH_SU_TICH_DIEM l
             WHERE l.MaHD = h.MaHD AND l.LoaiBienDong = N'CongDiem') AS DiemCong
     FROM dbo.HOA_DON h
     JOIN dbo.CHI_NHANH cn ON cn.MaCN = h.MaCN
     LEFT JOIN dbo.HOI_VIEN hv ON hv.MaHV = h.MaHV
     LEFT JOIN dbo.NHAN_SU ns ON ns.MaNV = h.MaNV
+    LEFT JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi
+    LEFT JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = dv.MaUuDai
     WHERE h.MaHD = @MaHD;
 
     SELECT ct.MaCTHD, ct.MaGoi, ct.MaSP, COALESCE(g.TenGoi, sp.TenSP) AS TenHang,
@@ -156,6 +160,39 @@ END;
 GO
 
 -- ============================================================
+-- 6. Hóa đơn gần đây của một hội viên (Task 8, SCRUM-90)
+-- ============================================================
+-- Màn lễ tân xem lại hóa đơn của hội viên đang chọn: đối chiếu voucher đã dùng và tra lại
+-- trước khi thanh toán lần hai khi mất phản hồi. Chỉ đọc.
+-- @MaCN NULL: mọi chi nhánh (hội viên xem của mình). Lễ tân: API truyền chi nhánh trong phiên,
+-- cùng phạm vi với xem một hóa đơn.
+-- Mã lỗi 59411 (59403–59406 đã dùng ở task7-quyen-hoi-vien.sql).
+CREATE OR ALTER PROCEDURE dbo.sp_HoaDonCuaHoiVien
+    @MaHV   INT,
+    @MaCN   INT = NULL,
+    @SoDong INT = 10
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @SoDong IS NULL OR @SoDong < 1 OR @SoDong > 50
+        THROW 59411, N'Số hóa đơn cần xem phải từ 1 đến 50.', 1;
+
+    SELECT TOP (@SoDong)
+           h.MaHD, DATEADD(HOUR, 7, h.NgayLap) AS NgayLapVN, h.MaCN, cn.TenCN,
+           h.KenhBan, h.PhuongThucTT, h.TongTien, h.GiamGia, h.ThanhTien,
+           h.MaDoi, u.TenUuDai AS TenVoucher,
+           (SELECT COUNT(*) FROM dbo.DANG_KY_GOI dk WHERE dk.MaHD = h.MaHD) AS SoDangKy
+    FROM dbo.HOA_DON h
+    JOIN dbo.CHI_NHANH cn ON cn.MaCN = h.MaCN
+    LEFT JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi
+    LEFT JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = dv.MaUuDai
+    WHERE h.MaHV = @MaHV
+      AND (@MaCN IS NULL OR h.MaCN = @MaCN)
+    ORDER BY h.NgayLap DESC, h.MaHD DESC;
+END;
+GO
+
+-- ============================================================
 -- Gọi thử trên FitLife_Task5_Chung (bỏ chú thích để chạy)
 -- ============================================================
 -- EXEC dbo.sp_TimHoiVienBanGoi @TuKhoa = N'0919300001';
@@ -163,3 +200,4 @@ GO
 -- EXEC dbo.sp_VoucherDungDuoc @MaHV = 8;
 -- EXEC dbo.sp_DangKyCoTheGiaHan @MaHV = 8;
 -- EXEC dbo.sp_XemHoaDon @MaHD = 1;
+-- EXEC dbo.sp_HoaDonCuaHoiVien @MaHV = 8, @MaCN = 1, @SoDong = 10;

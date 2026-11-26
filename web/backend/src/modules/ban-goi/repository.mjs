@@ -1,5 +1,6 @@
 // Repository bán gói (Quyên). Chỉ gọi thủ tục SQL có sẵn; API không tự INSERT/UPDATE bảng.
 // Thủ tục: task7-tra-cuu-ban-goi.sql và sp-thanh-toan-goi-hoa-don.sql (sql/04-procedure-function).
+// sp_XemHoaDon trả thêm TenVoucher, GiaTriVoucher khi hóa đơn dùng voucher (SCRUM-90).
 const dateOnly = new Set(['NgayBatDau', 'NgayHetHan', 'HanSuDung']);
 const vnDateTime = new Set(['NgayLapVN', 'NgayDoiVN']);
 
@@ -50,6 +51,14 @@ export function createBanGoiRepository(pool, sql) {
         .execute('dbo.sp_LapHoaDonGoi');
       if (!Number.isInteger(result.output.MaHD)) throw new Error('sp_LapHoaDonGoi không trả MaHD.');
       return { MaHD: result.output.MaHD, SoDangKyTao: result.output.SoDangKyTao };
+    },
+    // Hóa đơn gần đây của hội viên (SCRUM-90). maCN null: mọi chi nhánh.
+    async hoaDonCuaHoiVien(maHV, maCN, soDong) {
+      return table(await request()
+        .input('MaHV', sql.Int, maHV)
+        .input('MaCN', sql.Int, maCN ?? null)
+        .input('SoDong', sql.Int, soDong)
+        .execute('dbo.sp_HoaDonCuaHoiVien'));
     },
     // sp_XemHoaDon trả 3 bảng: đầu hóa đơn, dòng hóa đơn, đăng ký tạo ra.
     async xemHoaDon(maHD) {

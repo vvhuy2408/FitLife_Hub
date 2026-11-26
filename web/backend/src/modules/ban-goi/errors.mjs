@@ -40,6 +40,7 @@ const businessErrors = {
   52610: [409, 'Hội viên còn Trọn gói khác đang hiệu lực. Hãy chọn đăng ký còn hiệu lực đó để gia hạn.'],
   59401: [400, 'Nhập ít nhất 2 ký tự để tìm hội viên.'],
   59402: [404, 'Hóa đơn không tồn tại.'],
+  59411: [400, 'Số hóa đơn cần xem phải từ 1 đến 50.'],
   // Hai yêu cầu dùng cùng voucher cùng lúc: unique index UQ_HOA_DON_MaDoi chặn yêu cầu sau.
   2601: [409, 'Voucher vừa được dùng cho hóa đơn khác. Hãy tải lại danh sách voucher.'],
   2627: [409, 'Dữ liệu vừa được ghi bởi yêu cầu khác. Hãy tải lại rồi thử lại.'],

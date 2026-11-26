@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
-import { Search, ShoppingCart, Tag, CreditCard, CheckCircle, User, FileText } from 'lucide-react'
+import { Search, ShoppingCart, Tag, CreditCard, CheckCircle, User, FileText, AlertTriangle, RefreshCw } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
-import { timHoiVien, danhSachGoiBan, voucherDungDuoc, lapHoaDon, danhSachGiaHan, xemHoaDon, USE_MOCK } from './api'
+import { timHoiVien, danhSachGoiBan, voucherDungDuoc, lapHoaDon, danhSachGiaHan, xemHoaDon, hoaDonCuaHoiVien, USE_MOCK } from './api'
 
 // Màn bán gói tại quầy (Quyên, KB3). Nối API /api/ban-goi → sp_LapHoaDonGoi.
 // Chi nhánh và lễ tân lập hóa đơn lấy từ token đã kết nối, không nhập trên form.
@@ -85,6 +85,10 @@ export default function BanGoiPage() {
   const [hoaDon, setHoaDon] = useState(null)
   const [paying, setPaying] = useState(false)
   const [maHDTra, setMaHDTra] = useState('')
+  const [dsHoaDon, setDsHoaDon] = useState([])
+  const [taiHoaDon, setTaiHoaDon] = useState(false)
+  // Hội viên đang chọn: bỏ kết quả trả về muộn của hội viên trước, tránh áp voucher sai chủ (59013).
+  const hvHienTai = useRef(null)
   const paid = useRef(false)
 
   function showError(e, title) {
@@ -95,7 +99,8 @@ export default function BanGoiPage() {
   useEffect(() => {
     const controller = new AbortController()
     setKetQuaTim([]); setHoiVien(null); setGoiChon([]); setVouChon(null); setVouchers([])
-    setDsGiaHan([]); setMaDKGiaHan(null); setHoaDon(null); setDsGoi([])
+    setDsGiaHan([]); setMaDKGiaHan(null); setHoaDon(null); setDsGoi([]); setDsHoaDon([])
+    hvHienTai.current = null
     if (!isLeTan) return () => controller.abort()
     const t0 = Date.now()
     danhSachGoiBan({ signal: controller.signal }).then(r => {
@@ -107,12 +112,29 @@ export default function BanGoiPage() {
 
   async function taiDuLieuHoiVien(hv) {
     const [v, gh] = await Promise.all([voucherDungDuoc(hv.MaHV), danhSachGiaHan(hv.MaHV)])
+    if (hvHienTai.current !== hv.MaHV) return
     setVouchers(v.data || []); setDsGiaHan(gh.data || [])
   }
 
+  // Hóa đơn gần đây tại chi nhánh (sp_HoaDonCuaHoiVien). Tải riêng: lỗi ở đây không chặn bán gói.
+  async function taiHoaDonHoiVien(hv) {
+    setTaiHoaDon(true)
+    try {
+      const r = await hoaDonCuaHoiVien(hv.MaHV)
+      if (hvHienTai.current === hv.MaHV) setDsHoaDon(r.data || [])
+    } catch (e) {
+      if (hvHienTai.current === hv.MaHV) { setDsHoaDon([]); showError(e, 'Không tải được hóa đơn của hội viên') }
+    } finally { setTaiHoaDon(false) }
+  }
+
   async function chonHoiVien(hv) {
+    hvHienTai.current = hv.MaHV
     setHoiVien(hv); setHoaDon(null); setGoiChon([]); setVouChon(null); setMaDKGiaHan(null)
-    try { await taiDuLieuHoiVien(hv) } catch (e) { showError(e, 'Không tải được voucher/gói gia hạn') }
+    setVouchers([]); setDsGiaHan([]); setDsHoaDon([])
+    await Promise.all([
+      taiDuLieuHoiVien(hv).catch(e => showError(e, 'Không tải được voucher/gói gia hạn')),
+      taiHoaDonHoiVien(hv),
+    ])
   }
 
   async function handleSearch() {
@@ -126,7 +148,10 @@ export default function BanGoiPage() {
       const ds = r.data || []
       setKetQuaTim(ds)
       if (ds.length === 1) await chonHoiVien(ds[0])
-      else { setHoiVien(null); setGoiChon([]) }
+      else {
+        hvHienTai.current = null
+        setHoiVien(null); setGoiChon([]); setVouChon(null); setVouchers([]); setDsGiaHan([]); setDsHoaDon([])
+      }
       if (!ds.length) addToast({ type: 'warning', title: 'Không tìm thấy', message: 'Không có hội viên khớp với thông tin tìm kiếm.' })
     } catch (e) { showError(e, 'Lỗi tìm hội viên') }
     finally { setLoading(false) }
@@ -165,6 +190,8 @@ export default function BanGoiPage() {
   // Tạm tính để hiển thị; số chính thức lấy từ hóa đơn sau khi lưu.
   const giamGia = vouChon ? Math.min(Number(vouChon.GiaTriGiam), tongTien) : 0
   const thanhTien = Math.max(0, tongTien - giamGia)
+  // Voucher lớn hơn tiền hàng: SQL chỉ giảm bằng tổng tiền (sp_KiemTraVoucherHoaDon), voucher vẫn tính là đã dùng.
+  const voucherVuotTien = !!vouChon && goiChon.length > 0 && Number(vouChon.GiaTriGiam) > tongTien
 
   const goiHienThi = dsGoi.filter(g => {
     if (tab === 'VeSpaLe') return g.LoaiGoi === 'VeSpaLe'
@@ -197,9 +224,13 @@ export default function BanGoiPage() {
       addToast({ type: r.data.CanhBao ? 'warning' : 'success', title: 'Thanh toán thành công',
         message: r.data.CanhBao || `Hóa đơn #${r.data.MaHD}, tạo ${r.data.SoDangKyTao ?? 0} đăng ký, +${r.data.DiemCong ?? 0} điểm.` })
       taiDuLieuHoiVien(hoiVien).catch(() => {})
+      taiHoaDonHoiVien(hoiVien)
     } catch (e) {
-      if (e.uncertain) addToast({ type: 'warning', title: 'Chưa rõ kết quả thanh toán', code: e.code,
-        message: 'Không nhận được phản hồi. Tra lại hóa đơn hoặc gói của hội viên trước khi thanh toán lại.' })
+      if (e.uncertain) {
+        addToast({ type: 'warning', title: 'Chưa rõ kết quả thanh toán', code: e.code,
+          message: 'Không nhận được phản hồi. Xem mục "Hóa đơn gần đây" (bấm Tải lại) trước khi thanh toán lại.' })
+        taiHoaDonHoiVien(hoiVien)
+      }
       else showError(e, 'Không lập được hóa đơn')
       if (VOUCHER_ERRORS.includes(e.code)) {
         setVouChon(null)
@@ -208,13 +239,17 @@ export default function BanGoiPage() {
     } finally { paid.current = false; setPaying(false) }
   }
 
+  async function moHoaDon(maHD) {
+    try {
+      const r = await xemHoaDon(maHD)
+      if (r.data) setHoaDon(r.data)
+    } catch (e) { showError(e, 'Không xem được hóa đơn') }
+  }
+
   async function handleTraHoaDon(event) {
     event.preventDefault()
     if (!/^[1-9]\d{0,9}$/.test(maHDTra.trim())) { addToast({ type: 'warning', message: 'Mã hóa đơn phải là số nguyên dương.' }); return }
-    try {
-      const r = await xemHoaDon(Number(maHDTra.trim()))
-      if (r.data) setHoaDon(r.data)
-    } catch (e) { showError(e, 'Không xem được hóa đơn') }
+    await moHoaDon(Number(maHDTra.trim()))
   }
 
   if (!isLeTan) {
@@ -414,7 +449,10 @@ export default function BanGoiPage() {
           )}
 
           <div>
-            <label className="label flex items-center gap-1"><Tag className="w-3 h-3" /> Áp dụng voucher</label>
+            <label className="label flex items-center gap-1">
+              <Tag className="w-3 h-3" /> Áp dụng voucher
+              {hoiVien && <span className="font-normal text-slate-400">({vouchers.length} dùng được)</span>}
+            </label>
             <select className="input-field"
               value={vouChon?.MaDoi || ''}
               onChange={e => setVouChon(vouchers.find(v => v.MaDoi === Number(e.target.value)) || null)}
@@ -427,6 +465,18 @@ export default function BanGoiPage() {
                 </option>
               ))}
             </select>
+            {hoiVien && vouchers.length === 0 && (
+              <div className="text-xs text-slate-500 mt-1">Hội viên chưa có voucher còn hạn và chưa dùng.</div>
+            )}
+            {vouChon && (
+              <div className="text-xs text-slate-500 mt-1">Hạn dùng {vouChon.HanSuDung} · MaDoi {vouChon.MaDoi} · mỗi voucher chỉ dùng cho một hóa đơn.</div>
+            )}
+            {voucherVuotTien && (
+              <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2 flex gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                <span>Voucher {formatVND(vouChon.GiaTriGiam)} lớn hơn tiền hàng: chỉ giảm {formatVND(tongTien)}, phần dư không hoàn lại và voucher không dùng lại được.</span>
+              </div>
+            )}
           </div>
 
           <div>
@@ -511,6 +561,13 @@ export default function BanGoiPage() {
               <div className="text-xs space-y-1 mb-2">
                 <div className="flex justify-between"><span>Tổng tiền</span><span>{formatVND(hoaDon.TongTien)}</span></div>
                 <div className="flex justify-between text-red-500"><span>Giảm giá</span><span>−{formatVND(hoaDon.GiamGia)}</span></div>
+                {hoaDon.MaDoi != null && (
+                  <div className="text-slate-500">
+                    Voucher: {hoaDon.TenVoucher || 'Lượt đổi'} · MaDoi {hoaDon.MaDoi}
+                    {hoaDon.GiaTriVoucher != null && <> · giá trị {formatVND(hoaDon.GiaTriVoucher)}</>}
+                    {hoaDon.GiaTriVoucher != null && Number(hoaDon.GiaTriVoucher) > Number(hoaDon.GiamGia) && <> (chỉ giảm bằng tiền hàng)</>}
+                  </div>
+                )}
               </div>
             )}
             <div className="flex justify-between font-bold text-slate-800 mb-2">
@@ -528,6 +585,45 @@ export default function BanGoiPage() {
                 ))}
               </div>
             )}
+          </div>
+        )}
+
+        {hoiVien && (
+          <div className="card p-5">
+            <div className="flex items-center gap-2 mb-3">
+              <FileText className="w-4 h-4 text-accent" />
+              <h3 className="text-sm font-bold text-slate-700">Hóa đơn gần đây tại chi nhánh</h3>
+              <button type="button" className="ml-auto text-xs text-accent flex items-center gap-1 disabled:opacity-50"
+                onClick={() => taiHoaDonHoiVien(hoiVien)} disabled={taiHoaDon}>
+                <RefreshCw className="w-3 h-3" />{taiHoaDon ? 'Đang tải...' : 'Tải lại'}
+              </button>
+            </div>
+            {dsHoaDon.length === 0
+              ? <div className="text-xs text-slate-500">{taiHoaDon ? 'Đang tải hóa đơn...' : 'Hội viên chưa có hóa đơn tại chi nhánh này.'}</div>
+              : (
+                <table className="w-full text-xs">
+                  <thead><tr className="text-slate-500 border-b border-slate-100">
+                    <th className="text-left pb-1">Mã HĐ</th>
+                    <th className="text-left pb-1">Ngày lập</th>
+                    <th className="text-right pb-1">Thành tiền</th>
+                    <th className="text-left pb-1 pl-2">Voucher</th>
+                    <th />
+                  </tr></thead>
+                  <tbody>
+                    {dsHoaDon.map(hd => (
+                      <tr key={hd.MaHD} className={`border-b border-slate-50 ${hoaDon?.MaHD === hd.MaHD ? 'bg-accent-light' : ''}`}>
+                        <td className="py-1 font-mono">#{hd.MaHD}</td>
+                        <td>{hd.NgayLapVN}</td>
+                        <td className="text-right font-semibold">{formatVND(hd.ThanhTien)}</td>
+                        <td className="pl-2 truncate max-w-[8rem]">{hd.MaDoi != null ? (hd.TenVoucher || `MaDoi ${hd.MaDoi}`) : '—'}</td>
+                        <td className="text-right">
+                          <button type="button" className="text-accent hover:underline" onClick={() => moHoaDon(hd.MaHD)}>Mở</button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
           </div>
         )}
       </div>

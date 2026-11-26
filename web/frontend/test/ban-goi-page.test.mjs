@@ -43,6 +43,7 @@ test('Lễ tân bán gói PT: gửi đúng payload, không gửi chi nhánh/ngư
     if (path === '/api/ban-goi/hoi-vien') { assert.equal(u.searchParams.get('tuKhoa'), '0919300001'); return Response.json({ data: [HV] }); }
     if (path === '/api/ban-goi/hoi-vien/8/voucher') { voucherLoads++; return Response.json({ data: [{ MaDoi: 3, TenUuDai: 'Giảm 100k', GiaTriGiam: 100000, HanSuDung: '2026-12-31' }] }); }
     if (path === '/api/ban-goi/hoi-vien/8/gia-han') return Response.json({ data: [] });
+    if (path === '/api/ban-goi/hoi-vien/8/hoa-don') return Response.json({ data: [] });
     if (path === '/api/ban-goi/hoa-don' && options.method === 'POST') {
       posts.push(JSON.parse(options.body));
       if (posts.length === 1) return Response.json({ error: { code: '59016', message: 'Voucher đã được dùng cho hóa đơn khác.' } }, { status: 409 });
@@ -119,6 +120,7 @@ test('Gia hạn gộp chuỗi Trọn gói còn hiệu lực, hiện ngày cuối
     if (path === '/api/ban-goi/hoi-vien') return Response.json({ data: [HV] });
     if (path === '/api/ban-goi/hoi-vien/8/voucher') return Response.json({ data: [] });
     if (path === '/api/ban-goi/hoi-vien/8/gia-han') return Response.json({ data: GIA_HAN });
+    if (path === '/api/ban-goi/hoi-vien/8/hoa-don') return Response.json({ data: [] });
     if (path === '/api/ban-goi/hoa-don' && options.method === 'POST') { posts.push(JSON.parse(options.body)); return Response.json({ data: { MaHD: 1, ChiTiet: [], DangKyMoi: [] } }, { status: 201 }); }
     throw new Error('Unexpected path: ' + path);
   };
@@ -143,6 +145,93 @@ test('Gia hạn gộp chuỗi Trọn gói còn hiệu lực, hiện ngày cuối
     assert.ok(text(tree.toJSON()).includes('dự kiến bắt đầu từ 2027-05-28'));
     await act(async () => { await button(tree.root, 'Thanh toán').props.onClick(); });
     assert.equal(posts[0].maDKGiaHan, 12, 'hiện MaDK 17 nhưng gửi MaDK đã bắt đầu; SQL tự nối tiếp');
+  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+});
+
+const vnd = n => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(n);
+const session = { role: 'LeTan', MaNV: 49, MaCN: 1, HoTen: 'Lễ tân A', TenCN: 'CN 1' };
+
+test('SCRUM-90: voucher lớn hơn tiền hàng được cảnh báo, hóa đơn hiện voucher, danh sách hóa đơn gần đây mở được hóa đơn', async () => {
+  disconnectHuy(); const posts = []; let listLoads = 0;
+  const VOUCHER = [{ MaDoi: 9, TenUuDai: 'Giảm 2 triệu', GiaTriGiam: 2000000, HanSuDung: '2026-12-31' }];
+  const HD880 = { MaHD: 880, NgayLapVN: '2026-11-20 09:00', MaCN: 1, ThanhTien: 500000, MaDoi: null, TenVoucher: null, SoDangKy: 1 };
+  const HD901 = { MaHD: 901, NgayLapVN: '2026-11-26 10:00', MaCN: 1, ThanhTien: 0, MaDoi: 9, TenVoucher: 'Giảm 2 triệu', SoDangKy: 0 };
+  globalThis.fetch = async (url, options = {}) => {
+    const path = new URL(url, 'http://local').pathname;
+    if (path === '/api/huy/session') return Response.json({ data: session });
+    if (path === '/api/ban-goi/goi') return Response.json({ data: GOI });
+    if (path === '/api/ban-goi/hoi-vien') return Response.json({ data: [HV] });
+    if (path === '/api/ban-goi/hoi-vien/8/voucher') return Response.json({ data: posts.length ? [] : VOUCHER });
+    if (path === '/api/ban-goi/hoi-vien/8/gia-han') return Response.json({ data: [] });
+    if (path === '/api/ban-goi/hoi-vien/8/hoa-don') { listLoads++; return Response.json({ data: posts.length ? [HD901, HD880] : [HD880] }); }
+    if (path === '/api/ban-goi/hoa-don/880') return Response.json({ data: { ...HD880, TongTien: 500000, GiamGia: 0, DiemCong: 500,
+      ChiTiet: [{ TenHang: 'Trọn gói 1 tháng', SoLuong: 1, ThanhTienDong: 500000 }], DangKyMoi: [{ MaDK: 70, TenGoi: 'Trọn gói 1 tháng', NgayBatDau: '2026-11-20' }] } });
+    if (path === '/api/ban-goi/hoa-don' && options.method === 'POST') {
+      posts.push(JSON.parse(options.body));
+      return Response.json({ data: { MaHD: 901, NgayLapVN: '2026-11-26 10:00', TongTien: 150000, GiamGia: 150000, ThanhTien: 0, DiemCong: 0,
+        MaDoi: 9, TenVoucher: 'Giảm 2 triệu', GiaTriVoucher: 2000000, SoDangKyTao: 0,
+        ChiTiet: [{ TenHang: 'Vé Spa', SoLuong: 1, ThanhTienDong: 150000 }], DangKyMoi: [] } }, { status: 201 });
+    }
+    throw new Error('Unexpected path: ' + path);
+  };
+  const app = await mount(), { tree } = app;
+  try {
+    await connect(tree, 'l'.repeat(40));
+    await act(async () => tree.root.findByProps({ placeholder: 'Nhập SĐT, CCCD hoặc họ tên hội viên...' }).props.onChange({ target: { value: '0919300001' } }));
+    await act(async () => { await button(tree.root, 'Tìm').props.onClick(); });
+    let json = text(tree.toJSON());
+    assert.ok(json.includes('(1 dùng được)') && json.includes('Hóa đơn gần đây tại chi nhánh') && json.includes('#880'));
+    await act(async () => button(tree.root, 'Vé Spa lẻ').props.onClick());
+    const spa = tree.root.findAll(n => n.type === 'div' && typeof n.props.onClick === 'function' && text(n).includes('Vé Spa'))[0];
+    await act(async () => spa.props.onClick());
+    await act(async () => tree.root.findByType('select').props.onChange({ target: { value: '9' } }));
+    json = text(tree.toJSON());
+    assert.ok(json.includes('lớn hơn tiền hàng') && json.includes('chỉ giảm ' + vnd(150000)), 'cảnh báo voucher lớn hơn tiền hàng');
+    assert.ok(json.includes('Khách phải trả (tạm tính)' + vnd(0)), 'tạm tính 0đ, không âm');
+    await act(async () => { await button(tree.root, 'Thanh toán').props.onClick(); });
+    assert.deepEqual(posts[0], { maHV: 8, phuongThucTT: 'TienMat', danhSachGoi: [{ maGoi: 7, soLuong: 1 }], maDoi: 9, maDKGiaHan: null });
+    json = text(tree.toJSON());
+    assert.ok(json.includes('Hóa đơn #901') && json.includes('Voucher: Giảm 2 triệu · MaDoi 9') && json.includes('(chỉ giảm bằng tiền hàng)'));
+    assert.ok(json.includes('(0 dùng được)') && json.includes('chưa có voucher còn hạn'), 'voucher đã dùng biến khỏi danh sách');
+    assert.equal(listLoads, 2, 'thanh toán xong tải lại hóa đơn gần đây');
+    assert.ok(json.includes('#901'));
+    const mo880 = tree.root.findAll(n => n.type === 'tr' && text(n).includes('#880'))[0].findByType('button');
+    await act(async () => { await mo880.props.onClick(); });
+    json = text(tree.toJSON());
+    assert.ok(json.includes('Hóa đơn #880') && json.includes('MaDK 70') && !json.includes('Hóa đơn #901'));
+    assert.ok(!app.context.toasts.some(t => t.type === 'error'), 'không có lỗi ngoài dự kiến');
+  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+});
+
+test('SCRUM-90: đổi hội viên nhanh không lấy voucher của hội viên trước; lỗi tải hóa đơn không chặn voucher', async () => {
+  disconnectHuy(); let releaseA;
+  const HV2 = { ...HV, MaHV: 9, HoTen: 'HV B', SDT: '0919300002' };
+  globalThis.fetch = async url => {
+    const path = new URL(url, 'http://local').pathname;
+    if (path === '/api/huy/session') return Response.json({ data: session });
+    if (path === '/api/ban-goi/goi') return Response.json({ data: GOI });
+    if (path === '/api/ban-goi/hoi-vien') return Response.json({ data: [HV, HV2] });
+    if (path === '/api/ban-goi/hoi-vien/8/voucher') return new Promise(resolve => { releaseA = () => resolve(Response.json({ data: [{ MaDoi: 3, TenUuDai: 'Voucher của A', GiaTriGiam: 100000, HanSuDung: '2026-12-31' }] })); });
+    if (path === '/api/ban-goi/hoi-vien/9/voucher') return Response.json({ data: [{ MaDoi: 4, TenUuDai: 'Voucher của B', GiaTriGiam: 50000, HanSuDung: '2026-12-31' }] });
+    if (/^\/api\/ban-goi\/hoi-vien\/\d+\/gia-han$/.test(path)) return Response.json({ data: [] });
+    if (path === '/api/ban-goi/hoi-vien/8/hoa-don') return Response.json({ data: [] });
+    if (path === '/api/ban-goi/hoi-vien/9/hoa-don') return Response.json({ error: { code: 'INTERNAL_ERROR', message: 'Lỗi thử' } }, { status: 500 });
+    throw new Error('Unexpected path: ' + path);
+  };
+  const app = await mount(), { tree } = app;
+  try {
+    await connect(tree, 'l'.repeat(40));
+    await act(async () => tree.root.findByProps({ placeholder: 'Nhập SĐT, CCCD hoặc họ tên hội viên...' }).props.onChange({ target: { value: 'HV' } }));
+    await act(async () => { await button(tree.root, 'Tìm').props.onClick(); });
+    const pick = name => tree.root.findAllByType('button').find(n => text(n).startsWith(name));
+    let pendingA;
+    await act(async () => { pendingA = pick('HV A').props.onClick(); });
+    await act(async () => { await pick('HV B').props.onClick(); });
+    await act(async () => { releaseA(); await pendingA; });
+    const options = tree.root.findAllByType('option').map(text);
+    assert.ok(options.some(o => o.includes('Voucher của B')), 'hiện voucher của hội viên đang chọn');
+    assert.ok(!options.some(o => o.includes('Voucher của A')), 'không hiện voucher trả về muộn của hội viên trước');
+    assert.ok(app.context.toasts.some(t => t.type === 'error' && t.title === 'Không tải được hóa đơn của hội viên'));
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });
 

@@ -24,6 +24,7 @@ const repository = {
   danhSachGoi: async loai => { calls.push(['goi', loai]); return [{ MaGoi: 1 }]; },
   voucherDungDuoc: async maHV => { calls.push(['voucher', maHV]); return []; },
   dangKyGiaHan: async maHV => { calls.push(['giaHan', maHV]); return []; },
+  hoaDonCuaHoiVien: async (maHV, maCN, soDong) => { calls.push(['dsHoaDon', maHV, maCN, soDong]); return [{ MaHD: 900, MaDoi: 5, TenVoucher: 'Giảm 100k' }]; },
   lapHoaDonGoi: async input => { calls.push(['lap', input]); if (failure) throw failure; return { MaHD: 900, SoDangKyTao: 1 }; },
   xemHoaDon: async maHD => {
     calls.push(['xem', maHD]);
@@ -154,6 +155,33 @@ test('Xem hóa đơn theo phạm vi chi nhánh lễ tân / hội viên sở hữ
   assert.equal(missing.status, 404);
   assert.deepEqual(otherBranch.body, missing.body);
   assert.equal((await api('/hoa-don/777', { actor: 'member' })).status, 404);
+});
+
+test('SCRUM-90 hóa đơn gần đây: lễ tân chỉ chi nhánh trong token, hội viên chỉ của mình, kiểm tra soDong', async () => {
+  const r = await api('/hoi-vien/12/hoa-don');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.data[0].TenVoucher, 'Giảm 100k');
+  assert.equal((await api('/hoi-vien/12/hoa-don?soDong=50')).status, 200);
+  assert.equal((await api('/hoi-vien/8/hoa-don', { actor: 'member' })).status, 200);
+  assert.equal((await api('/hoi-vien/12/hoa-don', { actor: 'member' })).status, 403);
+  for (const bad of ['0', '51', '1.5', 'abc', '07'])
+    assert.equal((await api('/hoi-vien/12/hoa-don?soDong=' + bad)).status, 400, bad);
+  assert.equal((await api('/hoi-vien/12/hoa-don?maCN=2')).status, 400, 'không nhận chi nhánh từ query');
+  assert.equal((await api('/hoi-vien/12/hoa-don', { actor: 'manager' })).status, 403);
+  assert.deepEqual(calls, [['dsHoaDon', 12, 1, 10], ['dsHoaDon', 12, 1, 50], ['dsHoaDon', 8, null, 10]]);
+});
+
+test('SCRUM-90 mọi lỗi voucher trả 4xx có mã để màn lễ tân bỏ chọn và tải lại voucher', async () => {
+  for (const [number, status] of [[59011, 400], [59012, 409], [59013, 409], [59014, 409], [59015, 409], [59016, 409], [2601, 409], [59411, 400]]) {
+    failure = sqlError(number);
+    const r = await api('/hoa-don', { method: 'POST', body: { ...banGoi, maDoi: 5 } });
+    assert.equal(r.status, status, String(number));
+    assert.equal(r.body.error.code, String(number));
+    assert.match(r.body.error.message, number === 59411 ? /từ 1 đến 50/ : /[Vv]oucher/);
+  }
+  assert.ok(calls.every(c => c[0] === 'lap' && c[1].maDoi === 5), 'maDoi được chuyển nguyên xuống thủ tục');
+  for (const maDoi of [0, -1, 'abc', 1.5])
+    assert.equal((await api('/hoa-don', { method: 'POST', body: { ...banGoi, maDoi } })).status, 400, String(maDoi));
 });
 
 test('Chuẩn hóa ngày: DATE thành YYYY-MM-DD, giờ VN thành YYYY-MM-DD HH:mm', () => {

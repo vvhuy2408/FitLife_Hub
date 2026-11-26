@@ -57,6 +57,20 @@ export function createBanGoiRouter({ repository, sessionRepository, authenticate
     res.json({ data: await repository.dangKyGiaHan(maHV) });
   });
 
+  // Hóa đơn gần đây của hội viên (SCRUM-90). Lễ tân chỉ thấy hóa đơn chi nhánh mình,
+  // cùng phạm vi với GET /hoa-don/:maHD; hội viên thấy hóa đơn của mình ở mọi chi nhánh.
+  router.get('/hoi-vien/:maHV/hoa-don', async (req, res) => {
+    const maHV = hoiVienDuocXem(req); fields(req.query, ['soDong']);
+    let soDong = 10;
+    if (req.query.soDong !== undefined) {
+      if (typeof req.query.soDong !== 'string' || !/^[1-9]\d?$/.test(req.query.soDong) || Number(req.query.soDong) > 50)
+        throw new ApiError(400, 'VALIDATION', 'Số hóa đơn cần xem phải từ 1 đến 50.');
+      soDong = Number(req.query.soDong);
+    }
+    const maCN = req.principal.role === 'LeTan' ? req.principal.maCN : null;
+    res.json({ data: await repository.hoaDonCuaHoiVien(maHV, maCN, soDong) });
+  });
+
   router.post('/hoa-don', async (req, res) => {
     const p = req.principal;
     fields(req.query, []);
