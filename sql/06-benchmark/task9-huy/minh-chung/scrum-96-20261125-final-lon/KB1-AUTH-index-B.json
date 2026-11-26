@@ -1,0 +1,16 @@
+﻿[
+    {
+        "name":  "PK_DANG_KY_GOI",
+        "type_desc":  "CLUSTERED",
+        "is_unique":  true,
+        "is_disabled":  false,
+        "filter_definition":  null
+    },
+    {
+        "name":  "IX_T9_HUY_KB1_DangKy_HV_TrangThai",
+        "type_desc":  "NONCLUSTERED",
+        "is_unique":  false,
+        "is_disabled":  false,
+        "filter_definition":  null
+    }
+]
