@@ -6,8 +6,18 @@ export function createMemberRepository(pool, sql) {
   return {
     async getRegistrations(maHV) {
       return rows(await request().input('MaHV', sql.Int, maHV).query(`
+        DECLARE @NgayVN DATE = CONVERT(DATE, DATEADD(HOUR, 7, SYSUTCDATETIME()));
         SELECT dk.MaDK,dk.MaHV,dk.MaGoi,g.TenGoi,g.LoaiGoi,dk.MaCN,cn.TenCN,
           dk.NgayDangKy,dk.NgayBatDau,dk.NgayHetHan,dk.SoBuoiTong,dk.SoBuoiConLai,dk.TrangThai,
+          CASE
+            WHEN dk.TrangThai <> N'DangHoatDong' THEN N'KhongHieuLuc'
+            WHEN dk.NgayBatDau > @NgayVN THEN N'ChuaBatDau'
+            WHEN g.LoaiGoi = N'TronGoi' AND dk.NgayHetHan < @NgayVN THEN N'HetHan'
+            WHEN g.LoaiGoi = N'GoiPT' AND dk.SoBuoiConLai = 0 THEN N'HetBuoi'
+            WHEN (g.LoaiGoi = N'TronGoi' AND dk.NgayHetHan >= @NgayVN)
+              OR (g.LoaiGoi = N'GoiPT' AND dk.SoBuoiConLai > 0) THEN N'ConHieuLuc'
+            ELSE N'KhongHieuLuc'
+          END AS TinhTrangSuDung,
           giu.SoBuoiDaDat,dk.SoBuoiConLai-giu.SoBuoiDaDat AS SoBuoiKhaDung
         FROM dbo.DANG_KY_GOI dk JOIN dbo.GOI_DICH_VU g ON g.MaGoi=dk.MaGoi
         LEFT JOIN dbo.CHI_NHANH cn ON cn.MaCN=dk.MaCN

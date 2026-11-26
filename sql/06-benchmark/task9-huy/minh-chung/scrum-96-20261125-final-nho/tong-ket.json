@@ -1,0 +1,19 @@
+﻿{
+    "Status":  "PASS",
+    "Database":  "FitLife_Task9_Huy_7bf03c46807045e6b217855d984a5174",
+    "Scale":  "Nho",
+    "Comparisons":  7,
+    "MeasuredRuns":  0,
+    "SeedManifestSha256":  "6A8F7FB72866F00512109310B49E221724A61FCDE55BA37408732CBF113D1234",
+    "SmallEvidenceSha256":  {
+
+                            },
+    "SourceHashes":  {
+                         "scripts/do-task9-huy.ps1":  "C199579E234F0C41C8B20427B4B6C0DC986FFB316DB5EB5024AAA53DB0A93F97",
+                         "sql/01-schema/Final.sql":  "8EC6F0A222713C729C603AA327A2428244707CBF5E4C43283778D2A0DF26D338",
+                         "sql/06-benchmark/kb7-checkin.sql":  "0EBBB55CECE1139BDEC446E65989C827451D62A1222592132704680611C014EF",
+                         "sql/02-index/task9-huy-kb7-ab.sql":  "52FAB90FB1DFFEF00C2DBDF9E9DC6AEB005DD4314F6BAB8DC7387F525FC151AD",
+                         "sql/06-benchmark/kb1-xac-thuc.sql":  "2DD3B38A492C80A51AC3BDAF0A4F625958744FF570AF0936B10CB99F94BAC00C",
+                         "sql/02-index/task9-huy-kb1-ab.sql":  "C58C5693DA6D7FAF222F2079F962F6E846C5335D724320627F284D47D74E831B"
+                     }
+}

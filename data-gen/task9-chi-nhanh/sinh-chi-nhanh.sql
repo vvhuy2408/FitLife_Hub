@@ -226,8 +226,8 @@ BEGIN TRY
 
         IF NOT EXISTS (SELECT 1 FROM dbo.KY_THUAT_VIEN WHERE MaKTV = @MaKTV)
         BEGIN
-            INSERT INTO dbo.KY_THUAT_VIEN (MaKTV, ChuyenMon, TrangThai)
-            VALUES (@MaKTV, N'Massage Thụy Điển & Thảo Dược', N'DangLamViec');
+            INSERT INTO dbo.KY_THUAT_VIEN (MaKTV, TrangThai)
+            VALUES (@MaKTV, N'DangLamViec');
         END;
 
         SET @k = @k + 1;

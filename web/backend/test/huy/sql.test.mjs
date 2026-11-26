@@ -125,6 +125,40 @@ test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch
       assert.equal(await scalar('SELECT COUNT(*) N FROM dbo.DANH_GIA_PT'),1);
       assert.equal(await scalar('SELECT SoBuoiConLai FROM dbo.DANG_KY_GOI WHERE MaDK=1'),0);
     });
+    await t.test('Hiệu lực gói theo ngày Việt Nam tách khỏi hợp đồng và số buổi đặt được', async () => {
+      const db = connection.pool;
+      await db.request().query(`DECLARE @NgayVN DATE=CONVERT(DATE,DATEADD(HOUR,7,SYSUTCDATETIME()));
+        INSERT dbo.HOA_DON(MaHV,MaNV,MaCN,KenhBan,PhuongThucTT,TongTien,GiamGia)
+          VALUES(3,1,1,N'TaiQuay',N'TienMat',1200000,0);
+        DECLARE @HD INT=SCOPE_IDENTITY();
+        INSERT dbo.CHI_TIET_HOA_DON(MaHD,MaGoi,SoLuong,DonGia) VALUES(@HD,1,1,1200000);
+        INSERT dbo.DANG_KY_GOI(MaHV,MaGoi,MaHD,NgayBatDau,NgayHetHan,TrangThai)
+          VALUES(3,1,@HD,DATEADD(DAY,-10,@NgayVN),DATEADD(DAY,-1,@NgayVN),N'DangHoatDong');`);
+      const getTronGoi = async () => (await empty('/hoi-vien/3/dang-ky')).data[0];
+      const expired = await getTronGoi();
+      assert.equal(expired.TrangThai, 'DangHoatDong');
+      assert.equal(expired.TinhTrangSuDung, 'HetHan');
+      await db.request().query(`UPDATE dbo.DANG_KY_GOI SET NgayHetHan=CONVERT(DATE,DATEADD(HOUR,7,SYSUTCDATETIME())) WHERE MaHV=3;`);
+      assert.equal((await getTronGoi()).TinhTrangSuDung, 'ConHieuLuc');
+      await db.request().query(`DECLARE @NgayVN DATE=CONVERT(DATE,DATEADD(HOUR,7,SYSUTCDATETIME()));
+        UPDATE dbo.DANG_KY_GOI SET NgayBatDau=DATEADD(DAY,1,@NgayVN),NgayHetHan=DATEADD(DAY,10,@NgayVN) WHERE MaHV=3;`);
+      assert.equal((await getTronGoi()).TinhTrangSuDung, 'ChuaBatDau');
+      await db.request().query(`UPDATE dbo.DANG_KY_GOI SET TrangThai=N'DaHuy' WHERE MaHV=3;`);
+      const cancelled = await getTronGoi();
+      assert.equal(cancelled.TrangThai, 'DaHuy');
+      assert.equal(cancelled.TinhTrangSuDung, 'KhongHieuLuc');
+
+      const getPt = async () => (await other('/hoi-vien/2/dang-ky')).data[0];
+      await db.request().query(`UPDATE dbo.DANG_KY_GOI SET SoBuoiConLai=0 WHERE MaDK=2;`);
+      assert.equal((await getPt()).TinhTrangSuDung, 'HetBuoi');
+      await db.request().query(`UPDATE dbo.DANG_KY_GOI SET SoBuoiConLai=1 WHERE MaDK=2;
+        INSERT dbo.LICH_HEN_PT(MaHV,MaHLV,MaDK,MaCa,MaCN,NgayTap,TrangThai)
+        VALUES(2,2,2,1,1,DATEADD(DAY,7,CONVERT(DATE,DATEADD(HOUR,7,SYSUTCDATETIME()))),N'DaDat');`);
+      const reserved = await getPt();
+      assert.equal(reserved.SoBuoiConLai, 1);
+      assert.equal(reserved.SoBuoiKhaDung, 0);
+      assert.equal(reserved.TinhTrangSuDung, 'ConHieuLuc');
+    });
   } finally {
     if (server) { server.closeAllConnections(); await new Promise(resolve=>server.close(resolve)); }
     await connection?.pool.close();

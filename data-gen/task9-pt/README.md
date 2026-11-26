@@ -13,7 +13,9 @@ Phạm vi bộ sinh theo yêu cầu ngày 23/11/2026: sinh lịch PT, buổi t�
 | [doi-soat.sql](doi-soat.sql) | 17 phép đối soát sau nạp, chỉ đọc |
 | [fixture-nen.sql](fixture-nen.sql) | Nền tổng hợp dùng riêng để kiểm chứng bộ sinh trong CSDL GUID trống |
 
-Chạy từ gốc repository bằng Windows PowerShell 5.1, Windows Authentication và SQL Server 2022, compatibility 160. Mặc định instance `.\MSSQL2022`; đổi `-ServerInstance` nếu máy khác. Không cần Python hoặc thư viện cài thêm.
+Chạy từ gốc repository bằng Windows PowerShell 5.1 và Windows Authentication. Bộ sinh nhận SQL Server 2022 (`16.x`), compatibility `160`, hoặc SQL Server 2025 (`17.x`), compatibility `160`/`170` ([bảng phiên bản và compatibility của Microsoft](https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-compatibility-level?view=sql-server-ver17)). `ThuNho`/`BoLon` vẫn tạo CSDL ở mức `160`; `Ghep` giữ nguyên mức của CSDL đích. Mặc định instance `.\MSSQL2022`; đổi `-ServerInstance` nếu máy khác. Không cần Python hoặc thư viện cài thêm.
+
+Bổ sung ngày 26/11/2026 theo yêu cầu gỡ chặn ghép dữ liệu trên SQL Server `17.x`: đã mở kiểm tra môi trường trong bộ sinh; chưa có kết quả chạy ghép trên máy SQL Server `17.x`. Bộ đo riêng `do-task9-pt.ps1` vẫn yêu cầu `16.x`/`160`.
 
 Thử nhỏ trước; mặc định tự xóa đúng CSDL GUID do lượt chạy tạo:
 

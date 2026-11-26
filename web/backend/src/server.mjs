@@ -5,6 +5,7 @@ import { connectDatabase } from './db/database.mjs';
 import { createSqlPtRepository } from './modules/pt/repository.mjs';
 import { createCheckInRepository } from './modules/check-in/repository.mjs';
 import { createMemberRepository } from './modules/hoi-vien/repository.mjs';
+import { createBanGoiRepository } from './modules/ban-goi/repository.mjs';
 import { createSessionRepository } from './db/session-repository.mjs';
 
 let pool;
@@ -16,12 +17,13 @@ try {
     ptRepository: createSqlPtRepository(pool, connection.sql),
     checkInRepository: createCheckInRepository(pool, connection.sql),
     memberRepository: createMemberRepository(pool, connection.sql),
+    banGoiRepository: createBanGoiRepository(pool, connection.sql),
     sessionRepository: createSessionRepository(pool, connection.sql),
   });
   const port = Number(process.env.PORT || 3000);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT không hợp lệ.');
   const server = app.listen(port, '127.0.0.1', () => {
-    process.stdout.write(`Backend local: http://127.0.0.1:${port}/api (PT, check-in, hội viên)\n`);
+    process.stdout.write(`Backend local: http://127.0.0.1:${port}/api (PT, check-in, hội viên, bán gói)\n`);
   });
   server.on('error', async () => {
     process.stderr.write('Không mở được cổng backend. Kiểm tra PORT.\n');

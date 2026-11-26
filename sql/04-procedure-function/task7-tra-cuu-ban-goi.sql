@@ -85,6 +85,10 @@ GO
 -- ============================================================
 -- Cùng điều kiện cơ bản với sp_TaoDangKyGoi (lỗi 52609): đúng hội viên, Trọn gói hoặc PT,
 -- đã bắt đầu, chưa hủy. Gói mới phải cùng LoaiGoi với đăng ký chọn.
+-- Task 8 (26/11/2026): trả thêm Trọn gói đã mua trước nhưng chưa bắt đầu (ChuaBatDau = 1).
+-- Trọn gói mua sau luôn nối tiếp (sp_TaoDangKyGoi), nên NgayHetHan xa nhất là ngày cuối khách
+-- còn được tập; web hiện dòng đó. Không dùng dòng ChuaBatDau = 1 làm MaDKGiaHan vì
+-- sp_TaoDangKyGoi chỉ nhận đăng ký đã bắt đầu.
 CREATE OR ALTER PROCEDURE dbo.sp_DangKyCoTheGiaHan
     @MaHV        INT,
     @ThoiDiemUTC DATETIME2(0) = NULL
@@ -97,13 +101,15 @@ BEGIN
     SELECT dk.MaDK, g.TenGoi, g.LoaiGoi, dk.NgayBatDau, dk.NgayHetHan,
            dk.SoBuoiTong, dk.SoBuoiConLai, dk.MaCN AS MaCN_PT, dk.TrangThai,
            IIF(dk.TrangThai = N'DangHoatDong'
-               AND (dk.NgayHetHan >= @NgayVN OR dk.SoBuoiConLai > 0), 1, 0) AS ConHieuLuc
+               AND (dk.NgayHetHan >= @NgayVN OR dk.SoBuoiConLai > 0), 1, 0) AS ConHieuLuc,
+           IIF(dk.NgayBatDau > @NgayVN, 1, 0) AS ChuaBatDau
     FROM dbo.DANG_KY_GOI dk
     JOIN dbo.GOI_DICH_VU g ON g.MaGoi = dk.MaGoi
     WHERE dk.MaHV = @MaHV
       AND g.LoaiGoi IN (N'TronGoi', N'GoiPT')
       AND dk.TrangThai <> N'DaHuy'
-      AND dk.NgayBatDau <= @NgayVN
+      AND (dk.NgayBatDau <= @NgayVN
+           OR (g.LoaiGoi = N'TronGoi' AND dk.TrangThai = N'DangHoatDong'))
     ORDER BY ConHieuLuc DESC, dk.NgayBatDau DESC;
 END;
 GO
