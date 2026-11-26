@@ -67,6 +67,7 @@ web-test-token.txt
 ket-qua-web-sql.json
 
 # NPM & Package manager logs
+.vite/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

@@ -1,3 +1,7 @@
+-- Thủ tục ghi vào bảng có filtered index/cột tính toán cần QUOTED_IDENTIFIER ON lúc tạo (lỗi 1934).
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
 -- Task 6 / Quyên. Thanh toán hóa đơn bán lẻ sản phẩm tại quầy (CN11, KB3).
 -- Cài sau Final.sql và sp-thanh-toan-chung-hoa-don.sql.
 
@@ -21,13 +25,13 @@ BEGIN
 
     -- ===== A. Kiểm tra đầu vào không cần đọc bảng =====
     IF @PhuongThucTT IS NULL OR @PhuongThucTT NOT IN (N'TienMat', N'The', N'VNPay')
-        THROW 57101, N'Phương thức thanh toán phải là TienMat, The hoặc VNPay (RB-DOM-07).', 1;
+        THROW 59101, N'Phương thức thanh toán phải là TienMat, The hoặc VNPay (RB-DOM-07).', 1;
 
     IF NOT EXISTS (SELECT 1 FROM @DanhSachSP)
-        THROW 57102, N'Hóa đơn phải có ít nhất một sản phẩm (BR-BILL04).', 1;
+        THROW 59102, N'Hóa đơn phải có ít nhất một sản phẩm (BR-BILL04).', 1;
 
     IF EXISTS (SELECT 1 FROM @DanhSachSP WHERE MaSP IS NULL OR SoLuong IS NULL OR SoLuong <= 0)
-        THROW 57103, N'Mỗi dòng phải có mã sản phẩm và số lượng lớn hơn 0 (RB-DOM-10).', 1;
+        THROW 59103, N'Mỗi dòng phải có mã sản phẩm và số lượng lớn hơn 0 (RB-DOM-10).', 1;
 
     -- Gom các dòng cùng sản phẩm trước khi kiểm tra tồn (RB-REL-06).
     DECLARE @Gom TABLE
@@ -49,10 +53,10 @@ BEGIN
 
         -- ===== B. Chi nhánh, hội viên, người lập =====
         IF NOT EXISTS (SELECT 1 FROM dbo.CHI_NHANH WHERE MaCN = @MaCN)
-            THROW 57104, N'Chi nhánh không tồn tại.', 1;
+            THROW 59104, N'Chi nhánh không tồn tại.', 1;
 
         IF @MaHV IS NOT NULL AND NOT EXISTS (SELECT 1 FROM dbo.HOI_VIEN WHERE MaHV = @MaHV)
-            THROW 57105, N'Hội viên không tồn tại.', 1;
+            THROW 59105, N'Hội viên không tồn tại.', 1;
 
         EXEC dbo.sp_KiemTraNguoiLapHoaDon
             @MaNV = @MaNV, @MaCN = @MaCN, @NgayLapUTC = @NgayLapUTC, @TenCV = N'NhanVienBanHang';
@@ -64,7 +68,7 @@ BEGIN
         JOIN dbo.SAN_PHAM sp ON sp.MaSP = g.MaSP;
 
         IF EXISTS (SELECT 1 FROM @Gom WHERE DonGia IS NULL)
-            THROW 57106, N'Có sản phẩm không tồn tại.', 1;
+            THROW 59106, N'Có sản phẩm không tồn tại.', 1;
 
         -- ===== D. Khóa và kiểm tra tồn của chi nhánh (RB-REL-06) =====
         -- UPDLOCK + HOLDLOCK giữ dòng tồn đến hết transaction để giao dịch khác không bán chồng.
@@ -80,7 +84,7 @@ BEGIN
                 + STRING_AGG(CONCAT(N'MaSP ', MaSP, N' cần ', SoLuong, N', còn ', ISNULL(TonTruoc, 0)), N'; ')
             FROM @Gom
             WHERE TonTruoc IS NULL OR TonTruoc < SoLuong;
-            THROW 57107, @Msg, 1;
+            THROW 59107, @Msg, 1;
         END;
 
         -- ===== E. Tính tiền và voucher =====
@@ -110,7 +114,7 @@ BEGIN
 
         SET @SoDong = @@ROWCOUNT;
         IF @SoDong <> (SELECT COUNT(*) FROM @Gom)
-            THROW 57108, N'Số dòng tồn kho được trừ không khớp số sản phẩm bán.', 1;
+            THROW 59108, N'Số dòng tồn kho được trừ không khớp số sản phẩm bán.', 1;
 
         -- ===== H. Điểm và chi tiêu tháng (không xét hạng) =====
         EXEC dbo.sp_GhiLoyaltyHoaDon @MaHD = @MaHD;

@@ -68,6 +68,8 @@
 
 - Before editing, inspect `git status` and relevant diffs. Preserve existing changes, including untracked files. Do not reset, clean, commit, push, or switch branches just to complete documentation work.
 - Make small changes within scope. Do not build an application, generate data, run SQL, or edit diagrams for a documentation/context-only task.
+- After testing or generating data, remove temporary and duplicate files created by the task. Keep the required scripts, handoff outputs, and verification evidence. Vỹ requested this cleanup on 23/11/2026.
+- Web code uses only `web/frontend/` and `web/backend/`. Place each member's API under the corresponding `web/backend/src/modules/` directory and use the shared backend; do not create a separate backend folder for a task or member. Vỹ confirmed this structure on 23/11/2026.
 - Use UTF-8 Markdown, file-relative links, and clear headings. When adding sections, check relevant links and the table of contents.
 - For documentation changes, check paths, code fences, table/section counts, identifiers, and `git diff --check`. No application build/test command is established in the repository; do not invent test results.
 - When decisions or progress change materially, update `HANDOFF.md` with the date, source, and actual status. Update durable rules in `AGENTS.md` only when working practices change.

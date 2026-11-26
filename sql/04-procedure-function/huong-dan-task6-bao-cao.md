@@ -124,6 +124,9 @@ Bộ script kiểm thử tự động tại [test-task6-bao-cao.ps1](../../scrip
 | **TC10** | Khoảng thời gian không có dữ liệu | `TuNgay='2026-09-01', DenNgay='2026-09-30'` | Trả về 1 dòng an toàn: `SoHoaDon=0, DoanhThu=0` | Trả về 0 hóa đơn, 0 VNĐ | <span style="color:green">**PASS**</span> |
 | **TC11** | Khoảng ngày không hợp lệ | `TuNgay='2026-10-31', DenNgay='2026-10-01'` | Bị từ chối với mã lỗi `57001` | Bắt đúng mã lỗi `57001` | <span style="color:green">**PASS**</span> |
 | **TC12** | Kiểm tra tính bất biến của dữ liệu (Snapshot) | So sánh tổng hóa đơn và chi tiết trước vs sau | Dữ liệu CSDL không bị thay đổi (Read-only) | Khớp 100% dữ liệu gốc | <span style="color:green">**PASS**</span> |
+| **TC13** | Doanh thu theo chi nhánh và theo ngày (Kết quả 4) | `MaNV=1, MaCN=1, 2026-10-01 -> 2026-10-31` | Trả về 3 dòng theo ngày (10/10: 1M, 15/10: 9M, 20/10: 3M Online), Tổng = 13M | Khớp 3 mốc ngày, Tổng = 13.000.000 VNĐ | <span style="color:green">**PASS**</span> |
+| **TC14** | Đặt lịch PT theo đúng kỳ công tác hợp lệ | `MaHLV=4 (CN1: 01/10-14/10), MaCN=1, NgayTap='2026-10-10'` | Đặt lịch thành công tại CN1 | Thành công, ghi nhận lịch DaDat | <span style="color:green">**PASS**</span> |
+| **TC15** | Chặn ca làm lịch PT đặt sai chi nhánh (Mã 56009) | `MaHLV=4` đặt tại CN2 ngày 10/10 (chưa chuyển) hoặc CN1 ngày 20/10 (đã chuyển) | Bị từ chối với mã lỗi `56009` | Bắt đúng mã lỗi `56009` | <span style="color:green">**PASS**</span> |
 
 ---
 

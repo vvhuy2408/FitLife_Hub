@@ -74,7 +74,7 @@ Theo báo cáo mục 1.8 (phân quyền vai trò), BR-BILL02, BR-STAFF01, BR-REP
 | `sp_XemHoaDon` | ✓ | ✓ | ✓ | ✓ | ✓ | | Lễ tân, NV bán hàng, quản lý: hóa đơn chi nhánh mình. Ban giám đốc: mọi chi nhánh. Hội viên: hóa đơn của chính mình | BR-STAFF01, BR-REP02, CN12 |
 | `sp_KiemTraNguoiLapHoaDon`, `sp_KiemTraVoucherHoaDon`, `sp_GhiLoyaltyHoaDon` | | | | | | | Nội bộ, không cấp quyền gọi trực tiếp; chỉ chạy qua thủ tục thanh toán | — |
 
-- `MaCN`, `MaNV`, `MaHV` lấy từ phiên đăng nhập ở API, không nhận từ form. Thủ tục thanh toán đã kiểm tra lễ tân/nhân viên bán hàng đúng chức vụ và đang công tác tại chi nhánh (57003, 57004).
+- `MaCN`, `MaNV`, `MaHV` lấy từ phiên đăng nhập ở API, không nhận từ form. Thủ tục thanh toán đã kiểm tra lễ tân/nhân viên bán hàng đúng chức vụ và đang công tác tại chi nhánh (59003, 59004).
 - Quản lý chi nhánh và ban giám đốc chỉ xem, không lập hóa đơn (BR-BILL02).
 - Giới hạn "chi nhánh mình" và "của chính mình" hiện kiểm tra ở API. Khi làm script quyền, cân nhắc thủ tục bọc theo danh tính đăng nhập như phần PT của Vỹ.
 - Không vai trò nào được ghi trực tiếp các bảng `HOA_DON`, `CHI_TIET_HOA_DON`, `TON_KHO`, `TAI_KHOAN_LOYALTY`, `LICH_SU_TICH_DIEM`, `CHI_TIEU_THANG_HOI_VIEN`, `LICH_SU_THAY_DOI_HANG`.
@@ -83,13 +83,13 @@ Theo báo cáo mục 1.8 (phân quyền vai trò), BR-BILL02, BR-STAFF01, BR-REP
 
 | Mã | Ý nghĩa |
 | --- | --- |
-| 57001, 57003, 57004 | Thiếu nhân viên tại quầy; sai chức vụ hoặc chưa vào làm; không công tác tại chi nhánh |
-| 57010–57016 | Voucher: ngoài transaction, khách vãng lai, không tồn tại, sai chủ, lập trước lúc đổi, hết hạn, đã dùng |
-| 57020–57022 | Loyalty: ngoài transaction, không thấy hóa đơn, hội viên chưa có tài khoản |
-| 57101–57108 | Bán lẻ: phương thức sai, danh sách rỗng, dòng sai, chi nhánh/hội viên/sản phẩm không tồn tại, thiếu tồn, trừ tồn lệch |
-| 57201–57216 | Gói: phương thức/kênh sai, thiếu hội viên, danh sách sai, sai quy tắc Online/tại quầy, trộn loại, vé Spa sai, số đăng ký lệch |
+| 59001, 59003, 59004 | Thiếu nhân viên tại quầy; sai chức vụ hoặc chưa vào làm; không công tác tại chi nhánh |
+| 59010–59016 | Voucher: ngoài transaction, khách vãng lai, không tồn tại, sai chủ, lập trước lúc đổi, hết hạn, đã dùng |
+| 59020–59022 | Loyalty: ngoài transaction, không thấy hóa đơn, hội viên chưa có tài khoản |
+| 59101–59108 | Bán lẻ: phương thức sai, danh sách rỗng, dòng sai, chi nhánh/hội viên/sản phẩm không tồn tại, thiếu tồn, trừ tồn lệch |
+| 59201–59216 | Gói: phương thức/kênh sai, thiếu hội viên, danh sách sai, sai quy tắc Online/tại quầy, trộn loại, vé Spa sai, số đăng ký lệch |
 | 526xx | Lỗi từ `sp_TaoDangKyGoi` của Huy, báo lại nguyên vẹn |
-| 57301–57303 | Xét hạng: bảng ngưỡng hở/chồng, đang có lượt xét hạng khác chạy, tài khoản không xác định được hạng |
+| 59301–59303 | Xét hạng: bảng ngưỡng hở/chồng, đang có lượt xét hạng khác chạy, tài khoản không xác định được hạng |
 
 ## Kiểm thử
 
