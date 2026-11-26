@@ -1,5 +1,5 @@
 -- Task 9 / Quyên. Sinh hóa đơn, chi tiết, voucher, Loyalty, chi tiêu tháng và kho cho bộ dữ liệu lớn.
--- Phiên bản: task9-quyen-v1. Chạy SAU bước 1 của Huy (task9-hoi-vien-goi.sql) và TRƯỚC bước 2 (task9-dang-ky-the.sql).
+-- Phiên bản: task9-quyen-v2 (v2: băm/thứ tự theo khóa cố định, không theo IDENTITY). Chạy SAU bước 1 của Huy (task9-hoi-vien-goi.sql) và TRƯỚC bước 2 (task9-dang-ky-the.sql).
 -- Nếu chưa có schema task9_huy: chỉ sinh bán lẻ/vé Spa cho hội viên đã có, không lập hóa đơn gói.
 --
 -- Quy ước thời gian: ngày nghiệp vụ theo giờ Việt Nam (UTC+7); DATETIME2 lưu UTC.
@@ -54,7 +54,7 @@ SELECT CONVERT(BIGINT, CONVERT(BINARY(4), HASHBYTES(''SHA2_256'',
         PhienBan VARCHAR(30) NOT NULL, Seed INT NOT NULL, TuNgay DATE NOT NULL, DenNgay DATE NOT NULL,
         BanLeMoiNgay INT NOT NULL, SpaMoiNgay INT NOT NULL, TyLeVangLai INT NOT NULL, BuocDiemDoi INT NOT NULL,
         BatDauUTC DATETIME2(0) NOT NULL);
-    INSERT task9_quyen.CauHinh VALUES ('task9-quyen-v1', @Seed, @TuNgay, @DenNgay, @BanLeMoiNgay,
+    INSERT task9_quyen.CauHinh VALUES ('task9-quyen-v2', @Seed, @TuNgay, @DenNgay, @BanLeMoiNgay,
         @SpaMoiNgay, @TyLeVangLai, @BuocDiemDoi, SYSUTCDATETIME());
 
     CREATE TABLE task9_quyen.So (N INT NOT NULL PRIMARY KEY);
@@ -181,13 +181,23 @@ BEGIN TRY
        OR NOT EXISTS (SELECT 1 FROM task9_quyen.ChiNhanh)
         THROW 59711, N'Mỗi chi nhánh hoạt động cần một lễ tân và một nhân viên bán hàng công tác suốt cửa sổ dữ liệu (từ ngày trước @TuNgay).', 1;
 
-    -- Hội viên tham gia bán lẻ/Spa: đăng ký trước cửa sổ. STT theo MaHV, cùng thứ tự với task9_huy.HoiVien.
+    -- Hội viên tham gia bán lẻ/Spa: đăng ký trước cửa sổ. STT lấy theo khóa cố định task9_huy.HoiVien.STT khi có
+    -- (MaHV là IDENTITY, thứ tự cấp không bảo đảm giữa các lượt); không có bộ của Huy thì theo MaHV.
     CREATE TABLE task9_quyen.HoiVien (STT INT NOT NULL PRIMARY KEY, MaHV INT NOT NULL UNIQUE, MaTK INT NOT NULL,
         STTCN INT NOT NULL);
-    INSERT task9_quyen.HoiVien (STT, MaHV, MaTK, STTCN)
-    SELECT x.STT, x.MaHV, tk.MaTK, (x.STT - 1) % (SELECT COUNT(*) FROM task9_quyen.ChiNhanh) + 1
-    FROM (SELECT ROW_NUMBER() OVER (ORDER BY MaHV) AS STT, MaHV FROM dbo.HOI_VIEN WHERE NgayDangKy <= @TuUTC) x
-    JOIN dbo.TAI_KHOAN_LOYALTY tk ON tk.MaHV = x.MaHV;
+    DECLARE @SoCNHV INT = (SELECT COUNT(*) FROM task9_quyen.ChiNhanh);
+    IF OBJECT_ID('task9_huy.HoiVien') IS NOT NULL
+        INSERT task9_quyen.HoiVien (STT, MaHV, MaTK, STTCN)
+        SELECT x.STT, x.MaHV, tk.MaTK, (x.STT - 1) % @SoCNHV + 1
+        FROM (SELECT ROW_NUMBER() OVER (ORDER BY h.STT) AS STT, hv.MaHV
+              FROM task9_huy.HoiVien h JOIN dbo.HOI_VIEN hv ON hv.MaHV = h.MaHV
+              WHERE hv.NgayDangKy <= @TuUTC) x
+        JOIN dbo.TAI_KHOAN_LOYALTY tk ON tk.MaHV = x.MaHV;
+    ELSE
+        INSERT task9_quyen.HoiVien (STT, MaHV, MaTK, STTCN)
+        SELECT x.STT, x.MaHV, tk.MaTK, (x.STT - 1) % @SoCNHV + 1
+        FROM (SELECT ROW_NUMBER() OVER (ORDER BY MaHV) AS STT, MaHV FROM dbo.HOI_VIEN WHERE NgayDangKy <= @TuUTC) x
+        JOIN dbo.TAI_KHOAN_LOYALTY tk ON tk.MaHV = x.MaHV;
     IF (SELECT COUNT(*) FROM task9_quyen.HoiVien) < 100
         THROW 59712, N'Cần ít nhất 100 hội viên đăng ký trước @TuNgay (chạy bước 1 của Huy trước).', 1;
 
@@ -401,6 +411,8 @@ GO
 -- số dư không thể âm; lô 5 vẫn kiểm tra lại theo thời gian.
 -- 75% voucher được dùng ở hóa đơn bán lẻ/Spa đầu tiên của chủ sau lúc đổi và còn hạn (đến hết HanSuDung VN).
 -- GiamGia = MIN(GiaTriGiam, TongTien) theo quy tắc voucher lớn hơn tiền hàng đã chốt.
+-- Mọi phép băm và thứ tự hòa dùng khóa cố định của bộ sinh (K của kế hoạch bán lẻ/Spa, 1.000.000.000 + STT
+-- yêu cầu gói của Huy), không dùng MaHD/MaDoi vì IDENTITY không bảo đảm thứ tự cấp giữa các lượt.
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 DECLARE @Seed INT, @DenNgay DATE, @Buoc INT;
@@ -410,21 +422,26 @@ DECLARE @DenUTC DATETIME2(0) = DATEADD(HOUR, -7, CONVERT(DATETIME2(0), @DenNgay)
 BEGIN TRY
     BEGIN TRANSACTION;
 
-    SELECT hd.MaHD, hd.MaHV, hd.NgayLap,
-           SUM(CONVERT(BIGINT, FLOOR(hd.TongTien / 1000))) OVER (PARTITION BY hd.MaHV ORDER BY hd.NgayLap, hd.MaHD
+    SELECT hd.MaHD, hd.MaHV, hd.NgayLap, x.Khoa,
+           SUM(CONVERT(BIGINT, FLOOR(hd.TongTien / 1000))) OVER (PARTITION BY hd.MaHV ORDER BY hd.NgayLap, x.Khoa
                ROWS UNBOUNDED PRECEDING) AS DiemGop
     INTO #Gop
     FROM dbo.HOA_DON hd
     JOIN task9_quyen.HoiVien hv ON hv.MaHV = hd.MaHV
+    LEFT JOIN task9_quyen.KeHoach k ON k.MaHD = hd.MaHD
+    LEFT JOIN task9_quyen.HoaDonGoi g ON g.MaHD = hd.MaHD
+    CROSS APPLY (SELECT COALESCE(k.K, 1000000000 + CONVERT(BIGINT, g.STT)) AS Khoa) x
     WHERE hv.STT % 3 = 0;
+    IF EXISTS (SELECT 1 FROM #Gop WHERE Khoa IS NULL)
+        THROW 59740, N'Có hóa đơn hội viên không thuộc bộ sinh; không xác định được khóa cố định.', 1;
 
-    SELECT g.MaHD, g.MaHV, DATEADD(HOUR, 1, g.NgayLap) AS NgayDoi, u.MaUuDai, u.GiaTriGiam,
+    SELECT g.MaHD, g.Khoa, g.MaHV, DATEADD(HOUR, 1, g.NgayLap) AS NgayDoi, u.MaUuDai, u.GiaTriGiam,
            DATEADD(DAY, u.SoNgay, CONVERT(DATE, DATEADD(HOUR, 8, g.NgayLap))) AS HanSuDung
     INTO #KeHoachDoi
-    FROM (SELECT MaHD, MaHV, NgayLap, DiemGop / @Buoc AS Moc,
-                 LAG(DiemGop / @Buoc, 1, 0) OVER (PARTITION BY MaHV ORDER BY NgayLap, MaHD) AS MocTruoc
+    FROM (SELECT MaHD, Khoa, MaHV, NgayLap, DiemGop / @Buoc AS Moc,
+                 LAG(DiemGop / @Buoc, 1, 0) OVER (PARTITION BY MaHV ORDER BY NgayLap, Khoa) AS MocTruoc
           FROM #Gop) g
-    CROSS APPLY task9_quyen.H(g.MaHD, 21, @Seed) h
+    CROSS APPLY task9_quyen.H(g.Khoa, 21, @Seed) h
     JOIN task9_quyen.UuDai u ON u.STT = CONVERT(INT, h.V % 3)
     WHERE g.Moc > g.MocTruoc AND DATEADD(HOUR, 1, g.NgayLap) < @DenUTC;
 
@@ -437,21 +454,24 @@ BEGIN TRY
         VALUES (s.MaTK, s.MaUuDai, s.NgayDoi, s.HanSuDung, s.GiaTriGiam)
     OUTPUT s.MaHD, inserted.MaDoi INTO #MapDoi (MaHDNguon, MaDoi);
 
-    CREATE TABLE task9_quyen.Doi (MaDoi INT NOT NULL PRIMARY KEY, MaHDNguon INT NOT NULL, MaHDDung INT NULL);
-    INSERT task9_quyen.Doi (MaDoi, MaHDNguon) SELECT MaDoi, MaHDNguon FROM #MapDoi;
+    CREATE TABLE task9_quyen.Doi (MaDoi INT NOT NULL PRIMARY KEY, MaHDNguon INT NOT NULL, KhoaNguon BIGINT NOT NULL,
+        MaHDDung INT NULL);
+    INSERT task9_quyen.Doi (MaDoi, MaHDNguon, KhoaNguon)
+    SELECT m.MaDoi, m.MaHDNguon, k.Khoa FROM #MapDoi m JOIN #KeHoachDoi k ON k.MaHD = m.MaHDNguon;
 
     -- Chọn hóa đơn dùng: hóa đơn bán lẻ/Spa đầu tiên của chủ sau lúc đổi, còn hạn. Một hóa đơn nhận tối đa 1 voucher.
     ;WITH UngVien AS (
-        SELECT dv.MaDoi, k.MaHD,
-               ROW_NUMBER() OVER (PARTITION BY dv.MaDoi ORDER BY k.NgayLap, k.MaHD) AS ThuTu
-        FROM dbo.DOI_VOUCHER dv
+        SELECT d.MaDoi, d.KhoaNguon, dv.NgayDoi, k.MaHD,
+               ROW_NUMBER() OVER (PARTITION BY d.MaDoi ORDER BY k.NgayLap, k.K) AS ThuTu
+        FROM task9_quyen.Doi d
+        JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = d.MaDoi
         JOIN dbo.TAI_KHOAN_LOYALTY tk ON tk.MaTK = dv.MaTK
-        CROSS APPLY task9_quyen.H(dv.MaDoi, 22, @Seed) h
+        CROSS APPLY task9_quyen.H(d.KhoaNguon, 22, @Seed) h
         JOIN task9_quyen.KeHoach k ON k.MaHV = tk.MaHV AND k.NgayLap > dv.NgayDoi
              AND k.NgayVN <= dv.HanSuDung
         WHERE h.V % 100 < 75
     ), DauTien AS (
-        SELECT MaDoi, MaHD, ROW_NUMBER() OVER (PARTITION BY MaHD ORDER BY MaDoi) AS ThuTuHD
+        SELECT MaDoi, MaHD, ROW_NUMBER() OVER (PARTITION BY MaHD ORDER BY NgayDoi, KhoaNguon) AS ThuTuHD
         FROM UngVien WHERE ThuTu = 1
     )
     UPDATE d SET MaHDDung = x.MaHD
@@ -738,21 +758,23 @@ JOIN dbo.HANG_HOI_VIEN c ON c.MaHang = l.MaHangCu JOIN dbo.HANG_HOI_VIEN m ON m.
 WHERE m.ChiTieuTu > c.ChiTieuTu ORDER BY l.NgayDoiHang DESC, l.MaLSH;
 INSERT #MaMau SELECT TOP (1) N'VOUCHER_CON_HAN_CHUA_DUNG', tk.MaHV, dv.MaTK, NULL, dv.MaDoi, CONCAT(N'HanSuDung=', dv.HanSuDung)
 FROM dbo.DOI_VOUCHER dv JOIN dbo.TAI_KHOAN_LOYALTY tk ON tk.MaTK = dv.MaTK
+JOIN task9_quyen.Doi d ON d.MaDoi = dv.MaDoi
 WHERE dv.HanSuDung >= @DenNgay AND NOT EXISTS (SELECT 1 FROM dbo.HOA_DON h WHERE h.MaDoi = dv.MaDoi)
-ORDER BY dv.HanSuDung DESC, dv.MaDoi;
+ORDER BY dv.HanSuDung DESC, d.KhoaNguon;
 INSERT #MaMau SELECT TOP (1) N'VOUCHER_HET_HAN_CHUA_DUNG', tk.MaHV, dv.MaTK, NULL, dv.MaDoi, CONCAT(N'HanSuDung=', dv.HanSuDung)
 FROM dbo.DOI_VOUCHER dv JOIN dbo.TAI_KHOAN_LOYALTY tk ON tk.MaTK = dv.MaTK
+JOIN task9_quyen.Doi d ON d.MaDoi = dv.MaDoi
 WHERE dv.HanSuDung < @DenNgay AND NOT EXISTS (SELECT 1 FROM dbo.HOA_DON h WHERE h.MaDoi = dv.MaDoi)
-ORDER BY dv.MaDoi;
+ORDER BY dv.NgayDoi, d.KhoaNguon;
 INSERT #MaMau SELECT TOP (1) N'VOUCHER_DA_DUNG', h.MaHV, dv.MaTK, h.MaHD, dv.MaDoi, CONCAT(N'GiamGia=', h.GiamGia)
-FROM dbo.HOA_DON h JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi
-WHERE h.GiamGia < h.TongTien ORDER BY h.MaHD;
+FROM dbo.HOA_DON h JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi JOIN task9_quyen.KeHoach k ON k.MaHD = h.MaHD
+WHERE h.GiamGia < h.TongTien ORDER BY k.K;
 INSERT #MaMau SELECT TOP (1) N'VOUCHER_LON_HON_TIEN_HANG', h.MaHV, dv.MaTK, h.MaHD, dv.MaDoi,
        CONCAT(N'TongTien=', h.TongTien, N'; GiaTriGiam=', dv.GiaTriGiam, N'; ThanhTien=', h.ThanhTien)
-FROM dbo.HOA_DON h JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi
-WHERE dv.GiaTriGiam > h.TongTien ORDER BY h.MaHD;
+FROM dbo.HOA_DON h JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi JOIN task9_quyen.KeHoach k ON k.MaHD = h.MaHD
+WHERE dv.GiaTriGiam > h.TongTien ORDER BY k.K;
 INSERT #MaMau SELECT TOP (1) N'HOA_DON_VANG_LAI', NULL, NULL, h.MaHD, NULL, CONCAT(N'MaCN=', h.MaCN)
-FROM dbo.HOA_DON h WHERE h.MaHV IS NULL ORDER BY h.MaHD DESC;
+FROM dbo.HOA_DON h JOIN task9_quyen.KeHoach k ON k.MaHD = h.MaHD WHERE h.MaHV IS NULL ORDER BY k.K DESC;
 SELECT Loai, MaHV, MaTK, MaHD, MaDoi, GhiChu FROM #MaMau ORDER BY Loai;
 
 -- Nhân viên lập và một sản phẩm còn tồn tại mỗi chi nhánh để gọi thử thủ tục thanh toán/bán lẻ.

@@ -2,9 +2,9 @@
     "PhienBan":  "task9-chung-v1",
     "Status":  "PASS",
     "QuyMo":  "Lon",
-    "TenCsdl":  "FitLife_Task9_Chung_Lon_c492ad92edf5",
+    "TenCsdl":  "FitLife_Task9_Chung_Lon_be96301836c0",
     "ServerInstance":  "localhost",
-    "StartedUTC":  "2026-11-26T10:43:32.5840259Z",
+    "StartedUTC":  "2026-11-26T15:55:56.8707980Z",
     "PowerShell":  "5.1.26100.9818",
     "CauHinh":  {
                     "My":  "BoLon",
@@ -12,7 +12,7 @@
                                 "TuNgay":  "\u002720260801\u0027",
                                 "DenNgay":  "\u002720261101\u0027",
                                 "MaNVHoSo":  411,
-                                "CsdlThu":  "N\u0027FitLife_Task9_Chung_Lon_c492ad92edf5\u0027",
+                                "CsdlThu":  "N\u0027FitLife_Task9_Chung_Lon_be96301836c0\u0027",
                                 "SoHoatDong":  36000,
                                 "SoDangKy":  200000,
                                 "LuotMoiNgay":  18000,
@@ -25,7 +25,7 @@
                                   "TuNgay":  "\u002720241101\u0027",
                                   "DenNgay":  "\u002720261101\u0027",
                                   "TyLeVangLai":  8,
-                                  "CsdlThu":  "N\u0027FitLife_Task9_Chung_Lon_c492ad92edf5\u0027",
+                                  "CsdlThu":  "N\u0027FitLife_Task9_Chung_Lon_be96301836c0\u0027",
                                   "BuocDiemDoi":  5000,
                                   "BanLeMoiNgay":  650,
                                   "Seed":  20261123
@@ -46,57 +46,67 @@
     "Buoc":  [
                  {
                      "Buoc":  "Schema Final.sql",
-                     "GiayChay":  0.3,
-                     "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
-                 },
-                 {
-                     "Buoc":  "Thủ tục và trigger đã chốt",
-                     "GiayChay":  0.6,
-                     "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
-                 },
-                 {
-                     "Buoc":  "Mỹ: chi nhánh, nhân sự, điều chuyển, hoa hồng (BoLon)",
                      "GiayChay":  0.4,
                      "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
                  },
                  {
+                     "Buoc":  "Thủ tục và trigger đã chốt",
+                     "GiayChay":  0.7,
+                     "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
+                 },
+                 {
+                     "Buoc":  "Mỹ: chi nhánh, nhân sự, điều chuyển, hoa hồng (BoLon)",
+                     "GiayChay":  0.5,
+                     "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
+                 },
+                 {
                      "Buoc":  "Huy bước 1: hội viên, gói, yêu cầu hóa đơn",
-                     "GiayChay":  2.9,
+                     "GiayChay":  3.2,
                      "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
                  },
                  {
                      "Buoc":  "Quyên: hóa đơn, voucher, Loyalty, chi tiêu tháng, kho",
-                     "GiayChay":  101.1,
+                     "GiayChay":  101.4,
                      "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
                  },
                  {
                      "Buoc":  "Huy bước 2: đăng ký gói và thẻ từ hóa đơn thật",
-                     "GiayChay":  4.4,
+                     "GiayChay":  5.6,
                      "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
                  },
                  {
                      "Buoc":  "Huy bước 3: log check-in",
-                     "GiayChay":  18.3,
+                     "GiayChay":  20.2,
+                     "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
+                 },
+                 {
+                     "Buoc":  "Ánh xạ nguồn PT cho Vỹ",
+                     "GiayChay":  0.3,
+                     "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
+                 },
+                 {
+                     "Buoc":  "Vỹ Ghep: lịch PT, buổi tập, hoa hồng, InBody",
+                     "GiayChay":  22.2,
                      "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
                  },
                  {
                      "Buoc":  "Đối soát Huy",
-                     "GiayChay":  8.5,
+                     "GiayChay":  10.6,
                      "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
                  },
                  {
                      "Buoc":  "Đối soát Quyên",
-                     "GiayChay":  14.5,
+                     "GiayChay":  17.6,
                      "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
                  },
                  {
                      "Buoc":  "Gọi lại job xét hạng tại đêm chốt (rollback)",
-                     "GiayChay":  0.8,
+                     "GiayChay":  1,
                      "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
                  },
                  {
                      "Buoc":  "DBCC CHECKCONSTRAINTS và FK tin cậy",
-                     "GiayChay":  4.3,
+                     "GiayChay":  5.4,
                      "Ghi":  "Thời gian nạp, không phải số đo hiệu năng"
                  }
              ],
@@ -581,8 +591,8 @@
                   },
                   {
                       "Path":  "data-gen/task9-hoa-don/sinh-hoa-don.sql",
-                      "SHA256":  "005FC74AEE7A0B43E2061FDC4D23ED3FCAA1A822D6952E23D0B7D03B2A87802A",
-                      "SHA256NoiDung":  "005fc74aee7a0b43e2061fdc4d23ed3fcaa1a822d6952e23d0b7d03b2a87802a"
+                      "SHA256":  "2113BB281232CC2158CF5A45286F836CBFF5311261537BD57F32062AE0C58663",
+                      "SHA256NoiDung":  "2113bb281232cc2158cf5a45286f836cbff5311261537bd57f32062ae0c58663"
                   },
                   {
                       "Path":  "data-gen/task9-dang-ky-the.sql",
@@ -593,6 +603,26 @@
                       "Path":  "data-gen/task9-checkin.sql",
                       "SHA256":  "508C0386C8954A9A71E2571B95B98499DA1E73ABEAC57C27AA2A8EA4D0765F3B",
                       "SHA256NoiDung":  "7c65700d45ed79458716336fa78591e40bab51575c27ee4037795ee3bf817aa0"
+                  },
+                  {
+                      "Path":  "data-gen/task9-hoa-don/lam-anh-xa-pt.sql",
+                      "SHA256":  "1C2498B310911F7FB7B8224450DD760C16A494E83DD42260D14D4D4FCA77FA4F",
+                      "SHA256NoiDung":  "1c2498b310911f7fb7b8224450dd760c16a494e83dd42260d14d4d4fca77fa4f"
+                  },
+                  {
+                      "Path":  "scripts/tao-task9-pt.ps1",
+                      "SHA256":  "55DA9A9DA70F062512EB44E55BC850D71A604CFE4EC43470C49F6ACB060EEF3F",
+                      "SHA256NoiDung":  "04248276fc1d8dcd897637602bce4e88fb18cf6de6f56e4fd3b2f2af9495f78b"
+                  },
+                  {
+                      "Path":  "data-gen/task9-pt/sinh-pt.sql",
+                      "SHA256":  "23EB36A82EEBCA3BDCFB823DCBE883A4CA7E16507805E916604538EE61922BCC",
+                      "SHA256NoiDung":  "e97843882c6c9f13ff9955c43c849887a084cf33a9da9e89bf8482fbdf01e53c"
+                  },
+                  {
+                      "Path":  "data-gen/task9-pt/doi-soat.sql",
+                      "SHA256":  "EB722FB87D377CAA306386DAF25B97104724F649A6B212535D74F53FEB8E81BB",
+                      "SHA256NoiDung":  "dc53380228d74fe8acf3a4e5b7fb735a5776ba41684ace18e8117b06a669bc63"
                   },
                   {
                       "Path":  "data-gen/task9-doi-soat.sql",
@@ -606,7 +636,7 @@
                   },
                   {
                       "Path":  "scripts/tao-task9-chung.ps1",
-                      "SHA256":  "D12BB26A2A7B4E980144136BE8350E7C9B8581645B6A0DA4067755B666F3E652",
+                      "SHA256":  "338609452A655185D8601418D4D2C9E617FF22D717833140E8D71970D91998C1",
                       "SHA256NoiDung":  "cb445a65ffe648ea44505da58e6d391d28a8705d2bf8c2882d230b92bbfee9b4"
                   }
               ],
@@ -629,9 +659,9 @@
                          "Loai":  "HOA_DON_VANG_LAI",
                          "MaHV":  null,
                          "MaTK":  null,
-                         "MaHD":  805885,
+                         "MaHD":  797385,
                          "MaDoi":  null,
-                         "GhiChu":  "MaCN=3"
+                         "GhiChu":  "MaCN=6"
                      },
                      {
                          "Loai":  "HV_IT_HOA_DON",
@@ -651,11 +681,11 @@
                      },
                      {
                          "Loai":  "LEN_HANG_GAN_NHAT",
-                         "MaHV":  2946,
-                         "MaTK":  2946,
+                         "MaHV":  3143,
+                         "MaTK":  3143,
                          "MaHD":  null,
                          "MaDoi":  null,
-                         "GhiChu":  "MaLSH=35104; NgayDoiHangUTC=2026-10-31T17:00:00"
+                         "GhiChu":  "MaLSH=35108; NgayDoiHangUTC=2026-10-31T17:00:00"
                      },
                      {
                          "Loai":  "SAT_DUOI_GOLD",
@@ -675,43 +705,43 @@
                      },
                      {
                          "Loai":  "SAT_TREN_GOLD",
-                         "MaHV":  10772,
-                         "MaTK":  10772,
+                         "MaHV":  7248,
+                         "MaTK":  7248,
                          "MaHD":  null,
                          "MaDoi":  null,
                          "GhiChu":  "ChiTieu12T=5000000"
                      },
                      {
                          "Loai":  "VOUCHER_CON_HAN_CHUA_DUNG",
-                         "MaHV":  15924,
-                         "MaTK":  15924,
+                         "MaHV":  16590,
+                         "MaTK":  16590,
                          "MaHD":  null,
-                         "MaDoi":  931,
+                         "MaDoi":  7816,
                          "GhiChu":  "HanSuDung=2026-11-30"
                      },
                      {
                          "Loai":  "VOUCHER_DA_DUNG",
-                         "MaHV":  1035,
-                         "MaTK":  1035,
-                         "MaHD":  219864,
-                         "MaDoi":  9390,
+                         "MaHV":  225,
+                         "MaTK":  225,
+                         "MaHD":  238354,
+                         "MaDoi":  9639,
                          "GhiChu":  "GiamGia=50000"
                      },
                      {
                          "Loai":  "VOUCHER_HET_HAN_CHUA_DUNG",
-                         "MaHV":  1737,
-                         "MaTK":  1737,
+                         "MaHV":  1230,
+                         "MaTK":  1230,
                          "MaHD":  null,
-                         "MaDoi":  3,
-                         "GhiChu":  "HanSuDung=2026-05-31"
+                         "MaDoi":  757,
+                         "GhiChu":  "HanSuDung=2024-12-23"
                      },
                      {
                          "Loai":  "VOUCHER_LON_HON_TIEN_HANG",
-                         "MaHV":  1419,
-                         "MaTK":  1419,
-                         "MaHD":  202358,
-                         "MaDoi":  786,
-                         "GhiChu":  "TongTien=30000; GiaTriGiam=300000; ThanhTien=0"
+                         "MaHV":  756,
+                         "MaTK":  756,
+                         "MaHD":  221003,
+                         "MaDoi":  12098,
+                         "GhiChu":  "TongTien=70000; GiaTriGiam=100000; ThanhTien=0"
                      },
                      {
                          "Loai":  "XUONG_HANG_GAN_NHAT",
@@ -719,7 +749,7 @@
                          "MaTK":  1604,
                          "MaHD":  null,
                          "MaDoi":  null,
-                         "GhiChu":  "MaLSH=35002; NgayDoiHangUTC=2026-10-31T17:00:00"
+                         "GhiChu":  "MaLSH=34996; NgayDoiHangUTC=2026-10-31T17:00:00"
                      }
                  ],
     "NhanVienMau":  [
@@ -796,7 +826,11 @@
                             "MaSP_ConTon":  1
                         }
                     ],
-    "PT":  "BoQua theo tham số -BoQuaPT",
+    "PT":  {
+               "Status":  "PASS",
+               "SoHoiVienPT":  3600,
+               "KetQua":  "pt-vy/ket-qua.json"
+           },
     "SoDongQuyen":  [
                         {
                             "Bang":  "HOA_DON",
@@ -820,7 +854,7 @@
                         },
                         {
                             "Bang":  "LICH_SU_THAY_DOI_HANG",
-                            "SoDong":  35784
+                            "SoDong":  35760
                         },
                         {
                             "Bang":  "CHI_TIEU_THANG_HOI_VIEN",
@@ -842,7 +876,7 @@
     "PhanBoHang":  [
                        {
                            "TenHang":  "Silver",
-                           "SoTaiKhoan":  72637
+                           "SoTaiKhoan":  72631
                        },
                        {
                            "TenHang":  "Gold",
@@ -850,61 +884,61 @@
                        },
                        {
                            "TenHang":  "Platinum",
-                           "SoTaiKhoan":  815
+                           "SoTaiKhoan":  821
                        }
                    ],
     "DoiHang":  [
                     {
                         "HangCu":  "Silver",
                         "HangMoi":  "Gold",
-                        "SoLan":  19270
+                        "SoLan":  19259
                     },
                     {
                         "HangCu":  "Gold",
                         "HangMoi":  "Silver",
-                        "SoLan":  11907
+                        "SoLan":  11890
                     },
                     {
                         "HangCu":  "Gold",
                         "HangMoi":  "Platinum",
-                        "SoLan":  2711
+                        "SoLan":  2716
                     },
                     {
                         "HangCu":  "Platinum",
                         "HangMoi":  "Gold",
-                        "SoLan":  1896
+                        "SoLan":  1895
                     }
                 ],
     "Voucher":  [
                     {
                         "TenUuDai":  "T9-QUYEN Giảm 50.000đ",
-                        "SoLuotDoi":  4891,
-                        "DaDung":  1774,
-                        "HetHanChuaDung":  2979,
-                        "ConHanChuaDung":  138,
-                        "GiamHetTienHang":  358
+                        "SoLuotDoi":  4914,
+                        "DaDung":  1755,
+                        "HetHanChuaDung":  3013,
+                        "ConHanChuaDung":  146,
+                        "GiamHetTienHang":  369
                     },
                     {
                         "TenUuDai":  "T9-QUYEN Giảm 100.000đ",
-                        "SoLuotDoi":  4958,
-                        "DaDung":  1717,
-                        "HetHanChuaDung":  3106,
-                        "ConHanChuaDung":  135,
-                        "GiamHetTienHang":  612
+                        "SoLuotDoi":  4891,
+                        "DaDung":  1706,
+                        "HetHanChuaDung":  3058,
+                        "ConHanChuaDung":  127,
+                        "GiamHetTienHang":  590
                     },
                     {
                         "TenUuDai":  "T9-QUYEN Giảm 300.000đ",
-                        "SoLuotDoi":  4784,
-                        "DaDung":  1716,
-                        "HetHanChuaDung":  2951,
-                        "ConHanChuaDung":  117,
-                        "GiamHetTienHang":  878
+                        "SoLuotDoi":  4828,
+                        "DaDung":  1679,
+                        "HetHanChuaDung":  3024,
+                        "ConHanChuaDung":  125,
+                        "GiamHetTienHang":  885
                     }
                 ],
     "SoDong":  [
                    {
                        "Bang":  "CA_DAY",
-                       "SoDong":  0
+                       "SoDong":  15
                    },
                    {
                        "Bang":  "CHI_NHANH",
@@ -912,11 +946,11 @@
                    },
                    {
                        "Bang":  "CHI_SO_THE_HINH",
-                       "SoDong":  0
+                       "SoDong":  94200
                    },
                    {
                        "Bang":  "CHI_TIET_BUOI_TAP",
-                       "SoDong":  0
+                       "SoDong":  109800
                    },
                    {
                        "Bang":  "CHI_TIET_HOA_DON",
@@ -976,7 +1010,7 @@
                    },
                    {
                        "Bang":  "HOA_HONG_BUOI_TAP",
-                       "SoDong":  0
+                       "SoDong":  109800
                    },
                    {
                        "Bang":  "HOI_VIEN",
@@ -996,7 +1030,7 @@
                    },
                    {
                        "Bang":  "LICH_HEN_PT",
-                       "SoDong":  0
+                       "SoDong":  121164
                    },
                    {
                        "Bang":  "LICH_HEN_SPA",
@@ -1016,7 +1050,7 @@
                    },
                    {
                        "Bang":  "LICH_SU_THAY_DOI_HANG",
-                       "SoDong":  35784
+                       "SoDong":  35760
                    },
                    {
                        "Bang":  "MUC_TIEU_TAP_LUYEN",
@@ -1063,6 +1097,6 @@
                        "SoDong":  3
                    }
                ],
-    "FinishedUTC":  "2026-11-26T10:46:09.3212268Z",
+    "FinishedUTC":  "2026-11-26T15:59:06.7635252Z",
     "GhiChu":  "Giữ CSDL để tra cứu và đo. Thời gian từng bước là thời gian nạp, không phải số đo A/B."
 }
