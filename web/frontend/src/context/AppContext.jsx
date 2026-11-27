@@ -40,6 +40,16 @@ export const DEMO_ACCOUNTS = [
     TenCN: 'FitLife Quận 1',
   },
   {
+    // Bán lẻ CN11 (Quyên). Mã minh họa; MaNV thật lấy từ token đã kết nối.
+    id: 'nv-ban-hang',
+    label: 'NV bán hàng CN01',
+    name: 'Nhân viên bán hàng',
+    role: 'NhanVienBanHang',
+    MaNV: 423,
+    MaCN: 1,
+    TenCN: 'FitLife Quận 1',
+  },
+  {
     id: 'giam-doc',
     label: 'Giám đốc',
     name: 'Phạm Thị Giám',
@@ -52,6 +62,8 @@ export const DEMO_ACCOUNTS = [
 
 export const ACTIVE_PAGE_LABELS = {
   'ban-goi': 'Bán Gói Dịch Vụ (KB3)',
+  'ban-le': 'Bán Lẻ Sản Phẩm (CN11)',
+  'phieu-kho': 'Nhập và Điều Chỉnh Kho (CN17)',
   'check-in': 'Kiểm Soát Cổng Check-in (KB1)',
   'hoi-vien': 'Hồ Sơ & Dịch Vụ Hội Viên (KB2 & KB7)',
   'pt': 'Lịch Dạy & Chỉ Số PT (KB6)',
@@ -64,6 +76,7 @@ export const ROLE_ALLOWED_PAGES = {
   PT: ['hoi-vien', 'pt'],
   LeTan: ['check-in', 'hoi-vien', 'ban-goi'],
   QuanLy: ['check-in', 'hoi-vien', 'ban-goi', 'bao-cao'],
+  NhanVienBanHang: ['ban-le', 'phieu-kho'],
   GiamDoc: ['bao-cao'],
 }
 

@@ -3,7 +3,7 @@
 Mô tả màn hình bán gói để dựng web demo. Mọi thao tác gọi thủ tục SQL có sẵn; web không tự INSERT/UPDATE bảng.
 
 - Ghi hóa đơn: `dbo.sp_LapHoaDonGoi` ([sp-thanh-toan-goi-hoa-don.sql](sp-thanh-toan-goi-hoa-don.sql)).
-- Đọc dữ liệu cho màn hình: 5 thủ tục trong [task7-tra-cuu-ban-goi.sql](task7-tra-cuu-ban-goi.sql).
+- Đọc dữ liệu cho màn hình: 6 thủ tục trong [task7-tra-cuu-ban-goi.sql](task7-tra-cuu-ban-goi.sql) (`sp_HoaDonCuaHoiVien` thêm ở SCRUM-90).
 - Cài trên CSDL đã có Final.sql, dữ liệu Task 5 và các file thanh toán theo [huong-dan-task6-hoa-don.md](huong-dan-task6-hoa-don.md), sau đó chạy `task7-tra-cuu-ban-goi.sql`.
 
 ## 1. Vai trò và thao tác
@@ -90,11 +90,13 @@ Mọi bước (hóa đơn, chi tiết, đăng ký gói, voucher, điểm, chi ti
 
 | Bảng | Cột chính | Hiển thị |
 | --- | --- | --- |
-| 1. Đầu hóa đơn | `MaHD`, `NgayLapVN`, `HoiVien`, `TenCN`, `NguoiLap`, `KenhBan`, `PhuongThucTT`, `TongTien`, `GiamGia`, `ThanhTien`, `DiemCong` | Thông tin hóa đơn, số tiền, điểm được cộng |
+| 1. Đầu hóa đơn | `MaHD`, `NgayLapVN`, `HoiVien`, `TenCN`, `NguoiLap`, `KenhBan`, `PhuongThucTT`, `TongTien`, `GiamGia`, `ThanhTien`, `MaDoi`, `TenVoucher`, `GiaTriVoucher`, `DiemCong` | Thông tin hóa đơn, số tiền, voucher đã dùng (`GiamGia` có thể nhỏ hơn `GiaTriVoucher` khi voucher lớn hơn tiền hàng), điểm được cộng |
 | 2. Dòng hóa đơn | `TenHang`, `SoLuong`, `DonGia`, `ThanhTienDong` | Bảng các gói đã mua |
 | 3. Đăng ký tạo ra | `MaDK`, `TenGoi`, `NgayBatDau`, `NgayHetHan`, `SoBuoiTong` | Gói có hiệu lực từ ngày nào; vé Spa không có dòng |
 
 Hạng hội viên **không đổi ngay** sau thanh toán; job 00:00 xét hạng. Màn hình không nên hiện "đã lên hạng".
+
+Hóa đơn gần đây của hội viên (SCRUM-90): `EXEC dbo.sp_HoaDonCuaHoiVien @MaHV, @MaCN, @SoDong` trả `MaHD`, `NgayLapVN`, `MaCN`, `TenCN`, `KenhBan`, `PhuongThucTT`, `TongTien`, `GiamGia`, `ThanhTien`, `MaDoi`, `TenVoucher`, `SoDangKy`, mới nhất trước. Lễ tân truyền chi nhánh trong phiên; `@MaCN = NULL` lấy mọi chi nhánh. `@SoDong` 1–50 (lỗi 59411).
 
 ## 6. Lỗi
 

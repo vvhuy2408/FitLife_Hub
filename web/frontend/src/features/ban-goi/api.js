@@ -64,6 +64,12 @@ export async function lapHoaDon(payload, goiTheoMa = {}) {
   return huyRequest('/ban-goi/hoa-don', { method: 'POST', body: payload })
 }
 
+/** sp_HoaDonCuaHoiVien — hóa đơn gần đây của hội viên tại chi nhánh lễ tân (SCRUM-90) */
+export async function hoaDonCuaHoiVien(maHV, options) {
+  if (USE_MOCK) { await delay(); return { success: true, data: [] } }
+  return huyRequest(`/ban-goi/hoi-vien/${maHV}/hoa-don`, options)
+}
+
 /** sp_XemHoaDon — xem lại hóa đơn thuộc chi nhánh của lễ tân */
 export async function xemHoaDon(maHD, options) {
   if (USE_MOCK) { await delay(); return { success: true, data: null } }

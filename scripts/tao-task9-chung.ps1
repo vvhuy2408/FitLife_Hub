@@ -14,7 +14,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-$PhienBan = 'task9-chung-v1'
+# v2 (27/11/2026): tên sản phẩm, vé Spa, ưu đãi của bộ sinh Quyên như dữ liệu thật (task9-quyen-v3).
+$PhienBan = 'task9-chung-v2'
 if (-not $TenCsdl) { $TenCsdl = 'FitLife_Task9_Chung_' + $QuyMo + '_' + [guid]::NewGuid().ToString('N').Substring(0, 12) }
 if ($TenCsdl -notmatch '^[A-Za-z][A-Za-z0-9_]{0,127}$' -or $TenCsdl -in @('master','model','msdb','tempdb')) { throw 'Tên CSDL không hợp lệ.' }
 if (-not $OutputDirectory) { $OutputDirectory = Join-Path $repo ('data-gen/output/task9-chung/' + $TenCsdl) }

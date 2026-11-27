@@ -131,8 +131,9 @@ export function BanLeVaTonKhoTab({ tonKho, setTonKho }) {
 }
 
 /** CN17 — Nhập kho và điều chỉnh tồn kho */
-export function NhapDieuChinhKhoTab({ tonKho, setTonKho }) {
+export function NhapDieuChinhKhoTab() {
   const { addToast, currentAccount } = useApp()
+  const [tonKho, setTonKho] = useState(MOCK_SAN_PHAM_TON_KHO)
   const [loaiPhieu, setLoaiPhieu] = useState('NhapKho')
   const [lyDo, setLyDo] = useState('')
   const [dongPhieu, setDongPhieu] = useState([{ MaSP: tonKho[0]?.MaSP || 101, SoLuong: 10 }])
@@ -179,6 +180,7 @@ export function NhapDieuChinhKhoTab({ tonKho, setTonKho }) {
         <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
           <ClipboardPlus className="w-4 h-4 text-accent" /> CN17: Lập phiếu nhập kho / điều chỉnh tồn kho
         </h3>
+        <p className="text-xs text-amber-700">Dữ liệu mẫu. Phiếu chỉ được lưu trong phiên mở màn hình này.</p>
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="label">Loại phiếu</label>

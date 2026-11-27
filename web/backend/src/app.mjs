@@ -4,10 +4,14 @@ import { createDemoAuthentication } from './middleware/auth.mjs';
 import { createCheckInRouter } from './modules/check-in/router.mjs';
 import { createMemberRouter } from './modules/hoi-vien/router.mjs';
 import { createBanGoiRouter } from './modules/ban-goi/router.mjs';
+import { createBanLeRouter } from './modules/ban-le/router.mjs';
 import { createBaoCaoRouter } from './modules/bao-cao/router.mjs';
 import { errorHandler } from './utils/api-errors.mjs';
 
-export function createApp({ repository, ptRepository = repository, checkInRepository, memberRepository, banGoiRepository, baoCaoRepository, sessionRepository, identities, authenticate }) {
+export function createApp({
+  repository, ptRepository = repository, checkInRepository, memberRepository,
+  banGoiRepository, banLeRepository, baoCaoRepository, sessionRepository, identities, authenticate,
+}) {
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
@@ -26,6 +30,9 @@ export function createApp({ repository, ptRepository = repository, checkInReposi
   // Bán gói (Quyên) đặt trước router chung /api của Huy.
   if (banGoiRepository) app.use('/api/ban-goi',
     createBanGoiRouter({ repository: banGoiRepository, sessionRepository, authenticate: authentication }));
+  // Bán lẻ sản phẩm CN11 (Quyên), cũng đặt trước router chung /api.
+  if (banLeRepository) app.use('/api/ban-le',
+    createBanLeRouter({ repository: banLeRepository, sessionRepository, authenticate: authentication }));
   if (memberRepository) app.use('/api',
     createMemberRouter({ repository: memberRepository, sessionRepository, authenticate: authentication }));
   if (baoCaoRepository) {

@@ -117,7 +117,7 @@ EXEC dbo.sp_XetHangLoyalty;
 | `flh_nv_ban_hang` | `sp_TraCuuTonKho`, `sp_LapHoaDonBanLe`, `sp_LapPhieuKho`, `sp_VoucherDungDuocHoiVien`, `sp_XemHoaDon` |
 | `flh_quan_ly`, `flh_giam_doc` | `sp_BaoCaoTonKho`, `sp_XemHoaDon` |
 | `flh_hoi_vien` | `sp_DanhSachGoiBan`, `sp_DangKyGiaHanCuaToi`, `sp_VoucherCuaToi`, `sp_GiaHanGoiOnline`, `sp_TraCuuLoyaltyCuaToi`, `sp_DanhSachUuDaiDoiDuoc`, `sp_DoiDiemLayVoucher`, `sp_XemHoaDon` |
-| `flh_api` | 13 thủ tục nghiệp vụ `dbo` (không có thủ tục nội bộ và `sp_XetHangLoyalty`) |
+| `flh_api` | 14 thủ tục nghiệp vụ `dbo` (không có thủ tục nội bộ và `sp_XetHangLoyalty`); `sp_HoaDonCuaHoiVien` thêm ngày 26/11/2026 (SCRUM-90) |
 
 - Thủ tục bọc `hd_api` lấy `MaHV`, `MaNV`, `MaCN` từ database user đang gọi qua bảng `DANH_TINH_SQL`. Lễ tân không chọn được chi nhánh hay người lập; hội viên chỉ thao tác trên tài khoản của mình.
 - `hd_api.sp_XemHoaDon`: hội viên xem hóa đơn của mình; lễ tân, NV bán hàng, quản lý xem hóa đơn chi nhánh đang công tác; giám đốc xem tất cả.

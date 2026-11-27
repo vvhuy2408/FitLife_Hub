@@ -16,6 +16,7 @@ before(async () => {
 after(async () => { await vite.close(); globalThis.fetch = previousFetch; globalThis.document = previousDocument; });
 const text = node => typeof node === 'string' ? node : node?.children?.map(text).join('') || '';
 const button = (root, label) => root.findAllByType('button').find(n => text(n).includes(label));
+const scanButton = root => root.findByProps({ 'aria-label': 'Quét mã QR' });
 async function mount(Page) {
   let context, tree;
   function Probe() { context = useApp(); return null; }
@@ -42,10 +43,10 @@ test('Check-in page uses real gates, blocks duplicate clicks, recovers from lost
     assert.ok(text(tree.toJSON()).includes('Cổng thật'));
     const input = tree.root.findByProps({ placeholder: 'T5-HUY-TRON_HET_HAN' });
     await act(async () => input.props.onChange({ target: { value: 'QR' } }));
-    await act(async () => { input.props.onKeyDown({ key: 'Enter' }); button(tree.root, 'Quét')?.props.onClick(); });
+    await act(async () => { input.props.onKeyDown({ key: 'Enter' }); scanButton(tree.root).props.onClick(); });
     assert.equal(posts, 1);
     await act(async () => rejectWrite(new TypeError('network failed')));
-    assert.equal(button(tree.root, 'Quét').props.disabled, false);
+    assert.equal(scanButton(tree.root).props.disabled, false);
     assert.ok(app.context.toasts.some(t => t.message.includes('Chưa nhận được kết quả')));
     await act(async () => app.context.setCurrentAccount({ id: 'other', role: 'HoiVien', MaHV: 2 }));
     assert.ok(!JSON.stringify(tree.toJSON()).includes('private-log'));
@@ -110,7 +111,7 @@ for (const trigger of ['initial', 'manual-reload']) test(`Successful scan surviv
     if (trigger === 'manual-reload') await act(async () => button(tree.root,'Tải lại nhật ký').props.onClick());
     assert.ok(resolveOldLog, 'Old GET is still pending before scan');
     await act(async () => tree.root.findByProps({placeholder:'T5-HUY-TRON_HET_HAN'}).props.onChange({target:{value:'QR'}}));
-    await act(async () => button(tree.root,'Quét').props.onClick());
+    await act(async () => scanButton(tree.root).props.onClick());
     assert.ok(rows().some(row => row.includes('SCAN-123')));
     await act(async () => resolveOldLog(Response.json({data:[]})));
     assert.ok(rows().some(row => row.includes('SCAN-123')), 'Late GET must not overwrite successful scan');
@@ -134,7 +135,7 @@ test('Denied scan shows the package message and does not append a log row', asyn
   try {
     await connect(tree,'staff-token');
     await act(async()=>tree.root.findByProps({placeholder:'T5-HUY-TRON_HET_HAN'}).props.onChange({target:{value:'EXPIRED'}}));
-    await act(async()=>button(tree.root,'Quét').props.onClick());
+    await act(async()=>scanButton(tree.root).props.onClick());
     assert.ok(text(tree.toJSON()).includes('TỪ CHỐI VÀO CỔNG'));
     assert.ok(text(tree.toJSON()).includes('Hội viên chưa có gói đủ điều kiện'));
     assert.equal(tree.root.findByType('tbody').findAllByType('tr').length,0);

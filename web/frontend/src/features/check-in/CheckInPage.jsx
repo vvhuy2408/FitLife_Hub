@@ -136,7 +136,8 @@ export default function CheckInPage() {
               value={maQR} onChange={e => setMaQR(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleCheckIn()}
             />
-            <button className="btn-primary px-5 flex items-center gap-2" onClick={() => handleCheckIn()} disabled={loading || !canOperate || !maThietBi}>
+            <button className="btn-primary px-5 flex items-center gap-2" aria-label="Quét mã QR"
+              onClick={() => handleCheckIn()} disabled={loading || !canOperate || !maThietBi}>
               <QrCode className="w-4 h-4" />
               {loading ? '...' : 'Quét'}
             </button>

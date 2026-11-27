@@ -1,8 +1,10 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useApp, getAllowedPages } from '../context/AppContext'
 import Sidebar from './Sidebar'
 import Header from './Header'
 import BanGoiPage from '../features/ban-goi/BanGoiPage'
+import BanLePage from '../features/ban-le/BanLePage'
+import { NhapDieuChinhKhoTab } from '../features/ban-goi/RetailInventoryTabs'
 import CheckInPage from '../features/check-in/CheckInPage'
 import HoiVienPage from '../features/hoi-vien/HoiVienPage'
 import PtPage from '../features/pt/PtPage'
@@ -10,6 +12,8 @@ import BaoCaoPage from '../features/bao-cao/BaoCaoPage'
 
 const PAGE_COMPONENTS = {
   'ban-goi':  BanGoiPage,
+  'ban-le':   BanLePage,
+  'phieu-kho': NhapDieuChinhKhoTab,
   'check-in': CheckInPage,
   'hoi-vien': HoiVienPage,
   'pt':       PtPage,
