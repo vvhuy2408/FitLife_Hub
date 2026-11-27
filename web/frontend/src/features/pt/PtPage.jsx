@@ -16,7 +16,7 @@ const TRANG_THAI_COLOR = {
 }
 
 export default function PtPage() {
-  const { addToast, setApiLatency, currentAccount } = useApp()
+  const { addToast, setApiLatency, currentAccount, commonAuth } = useApp()
   const maHLV = currentAccount.MaHLV || 77704
   const [session, setSession] = useState(null)
   const [error, setError] = useState('')
@@ -142,14 +142,14 @@ export default function PtPage() {
     <section data-testid="pt-workspace" className="bg-white p-4 rounded-xl">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <h2 className="font-bold text-slate-800">Lịch dạy và InBody · PT #{session?.maHLV || (USE_MOCK ? maHLV : '—')}</h2>
-        <div className="flex gap-1 bg-slate-100 p-1 rounded-xl">
+        {!commonAuth && <div className="flex gap-1 bg-slate-100 p-1 rounded-xl">
           {PT_SUB_TABS.map((t, i) => (
             <button key={i} onClick={() => setSubTab(i)}
               className={`tab-btn text-xs py-1.5 px-3 ${subTab === i ? 'active shadow-sm' : ''}`}>
               {t}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
       {subTab === 1 && <PtHieuSuatHoaHongTab maHLV={session?.maHLV || maHLV} />}
       {subTab === 2 && <PtHocVienPhuTrachTab />}

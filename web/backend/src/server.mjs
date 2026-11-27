@@ -9,14 +9,30 @@ import { createBanGoiRepository } from './modules/ban-goi/repository.mjs';
 import { createBanLeRepository } from './modules/ban-le/repository.mjs';
 import { createBaoCaoRepository } from './modules/bao-cao/repository.mjs';
 import { createSessionRepository } from './db/session-repository.mjs';
+import { readAccounts, replacePassword } from './modules/auth/accounts.mjs';
+
+async function readOptional(read, explicitPath, defaultPath) {
+  try { return await read(resolve(explicitPath || defaultPath)); }
+  catch (error) { if (explicitPath || error.code !== 'ENOENT') throw error; }
+}
 
 let pool;
 try {
-  const identities = await readIdentities(resolve(process.env.DEMO_IDENTITIES_FILE || process.env.PT_DEMO_IDENTITIES_FILE || process.env.HUY_IDENTITIES_FILE || '.local/identities.json'));
+  const identities = await readOptional(readIdentities,
+    process.env.DEMO_IDENTITIES_FILE || process.env.PT_DEMO_IDENTITIES_FILE || process.env.HUY_IDENTITIES_FILE,
+    '.local/identities.json');
+  const accounts = await readOptional(readAccounts, process.env.AUTH_ACCOUNTS_FILE, '.local/accounts.json');
+  const accountsFile = resolve(process.env.AUTH_ACCOUNTS_FILE || '.local/accounts.json');
+  if (!identities && !accounts) throw new Error('Cần tài khoản đăng nhập hoặc danh tính token demo.');
   const connection = await connectDatabase();
   pool = connection.pool;
   const app = createApp({
     identities,
+    browserAuth: accounts && { accounts, origin: process.env.AUTH_ORIGIN,
+      ttlMinutes: Number(process.env.AUTH_SESSION_MINUTES ?? 120), secure: process.env.AUTH_SECURE_COOKIE === 'true',
+      demoMail: process.env.AUTH_DEMO_MAIL === 'true',
+      persistPassword: (previous, updated) => replacePassword(accountsFile, previous, updated),
+    },
     ptRepository: createSqlPtRepository(pool, connection.sql),
     checkInRepository: createCheckInRepository(pool, connection.sql),
     memberRepository: createMemberRepository(pool, connection.sql),
@@ -46,6 +62,6 @@ try {
   process.once('SIGTERM', stop);
 } catch {
   await pool?.close();
-  process.stderr.write('Chưa khởi động được backend. Kiểm tra .env, driver, quyền SQL và file danh tính demo theo README.\n');
+  process.stderr.write('Chưa khởi động được backend. Kiểm tra .env, driver, quyền SQL và cấu hình đăng nhập hoặc token demo theo README.\n');
   process.exitCode = 1;
 }

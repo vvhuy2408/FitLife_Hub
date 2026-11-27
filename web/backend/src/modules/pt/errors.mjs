@@ -1,3 +1,5 @@
+import { ApiError as SharedApiError } from '../../utils/api-errors.mjs';
+
 // Chỉ công bố các lỗi nghiệp vụ đã biết; không trả câu SQL/kết nối ra trình duyệt.
 export class ApiError extends Error {
   constructor(status, code, message) {
@@ -67,7 +69,7 @@ const businessErrors = {
 };
 
 export function toApiError(error) {
-  if (error instanceof ApiError) return error;
+  if (error instanceof ApiError || error instanceof SharedApiError) return error;
   const number = Number(error?.number ?? error?.originalError?.info?.number);
   const known = businessErrors[number];
   if (known) return new ApiError(known[0], number, known[1]);

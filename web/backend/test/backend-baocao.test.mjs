@@ -3,6 +3,7 @@ import { after, before, beforeEach, test } from 'node:test';
 import { randomBytes } from 'node:crypto';
 import { createApp } from '../src/app.mjs';
 import { hashToken } from '../src/middleware/auth.mjs';
+import { createBaoCaoRepository } from '../src/modules/bao-cao/repository.mjs';
 
 let server, baseUrl;
 let calls = [], sqlFailure = null;
@@ -136,6 +137,22 @@ test('2. KB8: GET /12-chi-nhanh-6-thang trả đúng tổng quan và 12 chi nhá
   assert.equal(res.body.success, true);
   assert.equal(res.body.tongQuan.DoanhThuToanChuoi, 500000000);
   assert.equal(calls[0].method, 'get12ChiNhanh6Thang');
+});
+
+test('KB8: repository đọc bảng chi nhánh và xếp hạng gói theo thứ tự SQL trả về', async () => {
+  const chiNhanh = [{ MaCN: 1, SoHoaDon: 2, TongDoanhThu: 180000 }, { MaCN: 2, SoHoaDon: 1, TongDoanhThu: 20000 }];
+  const topGoi = [{ MaGoi: 1, TongSoLuongBan: 3 }];
+  const request = {
+    input() { return this; },
+    async execute(procedure) {
+      assert.equal(procedure, 'dbo.sp_BaoCaoDoanhThu12ChiNhanh6Thang');
+      return { recordsets: [chiNhanh, topGoi] };
+    },
+  };
+  const repository = createBaoCaoRepository({ request: () => request }, { Date: Symbol('Date') });
+  assert.deepEqual(await repository.get12ChiNhanh6Thang({ NgayChot: '2026-11-27' }), {
+    tongQuan: { DoanhThuToanChuoi: 200000, TongHoaDonToanChuoi: 3 }, chiNhanh, topGoi,
+  });
 });
 
 test('3. KB4: GET /hoa-hong-thang trả danh sách tổng hợp HLV', async () => {

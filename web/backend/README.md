@@ -2,11 +2,13 @@
 
 Web dùng hai thư mục `web/frontend/` và `web/backend/`. Server Node.js chung phục vụ các API PT/InBody, check-in, hội viên, bán gói, bán lẻ, báo cáo và nhân sự dưới tiền tố `/api`.
 
+Xem [hướng dẫn đăng nhập chung](docs/dang-nhap-demo.md) để chạy demo qua cookie, cấp tài khoản từ seed và xem phạm vi kiểm thử. Các hướng dẫn dán token bên dưới dành cho chế độ tương thích `VITE_AUTH_MODE=token`.
+
 ## Cấu trúc và phần phụ trách
 
 - `src/app.mjs`, `src/server.mjs`: ghép router và khởi động server chung.
 - `src/db/database.mjs`: kết nối SQL Server và pool dùng chung.
-- `src/middleware/auth.mjs`: xác thực token demo chung. Hồ sơ và công tác hiện tại được đối chiếu qua `src/db/session-repository.mjs`.
+- `src/modules/auth/`, `src/middleware/auth.mjs`: xác thực phiên trình duyệt và token Bearer. Hồ sơ và công tác hiện tại được đối chiếu qua `src/db/session-repository.mjs`.
 - `src/scripts/create-demo-account.mjs`: tạo danh tính thử local.
 - `src/modules/pt/`: đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody của Vỹ; có script quyền dịch vụ.
 - `src/modules/check-in/`, `src/modules/hoi-vien/`: check-in, gói đang sở hữu, lịch sử và đánh giá của Huy; xem [hợp đồng và ca thử Huy](docs/huy.md).
@@ -21,7 +23,7 @@ Nguồn nghiệp vụ: [báo cáo đang làm](../../docs/bao-cao/Bao_Cao_Templat
 
 Tạo token từ thư mục backend bằng `npm run account -- GiamDoc <MaNV>` hoặc `npm run account -- QuanLy <MaNV> <MaCN>` với mã đang công tác trong CSDL. Khởi động lại backend sau khi tạo token, chọn Báo Cáo & Phân Tích từ vai trò demo tương ứng rồi kết nối bằng token.
 
-`/api/bao-cao` và các đường dẫn nhân sự cũ yêu cầu token và đối chiếu công tác hiện tại. Quản lý chi nhánh xem và thao tác trong chi nhánh mình phụ trách. Giám đốc có thêm quyền so sánh toàn chuỗi, duyệt điều chuyển, duyệt chính sách hoa hồng và chạy thủ công job tổng hợp toàn chuỗi. Chạy `npm run test:my` trong từng thư mục frontend và backend để kiểm tra luồng kết nối và quyền API với dữ liệu giả.
+`/api/bao-cao` và các đường dẫn nhân sự cũ xác thực qua phiên hoặc token và đối chiếu công tác hiện tại. Quản lý chi nhánh xem và thao tác trong chi nhánh mình phụ trách. Giám đốc có thêm quyền so sánh toàn chuỗi, duyệt điều chuyển, duyệt chính sách hoa hồng và chạy thủ công job tổng hợp toàn chuỗi. Chạy `npm run test:my` trong từng thư mục frontend và backend để kiểm tra luồng kết nối và quyền API với dữ liệu giả.
 
 ## Luồng để Mỹ nối giao diện
 

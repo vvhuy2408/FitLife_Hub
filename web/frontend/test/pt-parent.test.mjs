@@ -5,7 +5,9 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
 
 test('Trang Hội viên giữ tab PT thật độc lập với phiên Huy và tài khoản demo của khung', async () => {
-  const prior = { fetch:globalThis.fetch, document:globalThis.document, storage:globalThis.sessionStorage, env:process.env.VITE_PT_USE_MOCK };
+  const prior = { fetch:globalThis.fetch, document:globalThis.document, storage:globalThis.sessionStorage,
+    env:process.env.VITE_PT_USE_MOCK, authMode:process.env.VITE_AUTH_MODE };
+  process.env.VITE_AUTH_MODE='token';
   process.env.VITE_PT_USE_MOCK='false';
   globalThis.document={body:{style:{}}};
   globalThis.sessionStorage={getItem:key=>key==='fitlife.pt.token'?'pt-member-token':null};
@@ -33,5 +35,6 @@ test('Trang Hội viên giữ tab PT thật độc lập với phiên Huy và t�
     await vite.close();
     globalThis.fetch=prior.fetch;globalThis.document=prior.document;globalThis.sessionStorage=prior.storage;
     if(prior.env===undefined) delete process.env.VITE_PT_USE_MOCK;else process.env.VITE_PT_USE_MOCK=prior.env;
+    if(prior.authMode===undefined) delete process.env.VITE_AUTH_MODE;else process.env.VITE_AUTH_MODE=prior.authMode;
   }
 });

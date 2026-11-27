@@ -37,7 +37,7 @@ const NHAN_HOP_DONG = {
 }
 
 export default function HoiVienPage() {
-  const { addToast, setApiLatency, currentAccount } = useApp()
+  const { addToast, setApiLatency, currentAccount, commonAuth } = useApp()
   const session = useHuySession()
   const canRead = USE_MOCK || (session?.account.id === currentAccount.id && currentAccount.role === 'HoiVien')
   const maHV = canRead ? currentAccount.MaHV : null
@@ -151,7 +151,7 @@ export default function HoiVienPage() {
       {/* Tabs */}
       <div className="card overflow-hidden">
         <div className="flex gap-1 p-2 border-b border-slate-100">
-          {TABS.map((t, i) => (
+          {TABS.slice(0, commonAuth ? 3 : TABS.length).map((t, i) => (
             <button key={i} onClick={() => setActiveTab(i)}
               className={`tab-btn flex-1 ${activeTab === i ? 'active' : ''}`}>{t}</button>
           ))}

@@ -32,10 +32,14 @@ export function createBaoCaoRepository(pool, sql) {
         .input('NgayChot', sql.Date, NgayChot ? new Date(NgayChot) : null);
 
       const res = await req.execute('dbo.sp_BaoCaoDoanhThu12ChiNhanh6Thang');
+      const [chiNhanh = [], topGoi = []] = res.recordsets;
       return {
-        tongQuan: (res.recordsets[0] || [])[0] || null,
-        chiNhanh: res.recordsets[1] || [],
-        topGoi: res.recordsets[2] || [],
+        tongQuan: chiNhanh.length ? {
+          DoanhThuToanChuoi: chiNhanh.reduce((total, row) => total + Number(row.TongDoanhThu), 0),
+          TongHoaDonToanChuoi: chiNhanh.reduce((total, row) => total + Number(row.SoHoaDon), 0),
+        } : null,
+        chiNhanh,
+        topGoi,
       };
     },
 

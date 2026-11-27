@@ -5,7 +5,9 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
 let vite, CheckInPage, HoiVienPage, AppProvider, useApp, disconnectHuy;
 const previousFetch = globalThis.fetch, previousDocument = globalThis.document;
+const previousAuthMode = process.env.VITE_AUTH_MODE;
 before(async () => {
+  process.env.VITE_AUTH_MODE = 'token';
   globalThis.document = { body: { style: {} } };
   vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
   ({ default: CheckInPage } = await vite.ssrLoadModule('/src/features/check-in/CheckInPage.jsx'));
@@ -13,7 +15,11 @@ before(async () => {
   ({ AppProvider, useApp } = await vite.ssrLoadModule('/src/context/AppContext.jsx'));
   ({ disconnectHuy } = await vite.ssrLoadModule('/src/features/huy-session.js'));
 });
-after(async () => { await vite.close(); globalThis.fetch = previousFetch; globalThis.document = previousDocument; });
+after(async () => {
+  await vite.close(); globalThis.fetch = previousFetch; globalThis.document = previousDocument;
+  if (previousAuthMode === undefined) delete process.env.VITE_AUTH_MODE;
+  else process.env.VITE_AUTH_MODE = previousAuthMode;
+});
 const text = node => typeof node === 'string' ? node : node?.children?.map(text).join('') || '';
 const button = (root, label) => root.findAllByType('button').find(n => text(n).includes(label));
 const scanButton = root => root.findByProps({ 'aria-label': 'Quét mã QR' });

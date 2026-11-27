@@ -148,6 +148,7 @@ try {
   ];
   api = createServer(createApp({ repository: createSqlPtRepository(pool, sql), identities }));
   await new Promise((accept, reject) => { api.once('error', reject); api.listen(0, '127.0.0.1', accept); });
+  process.env.VITE_AUTH_MODE = 'token';
   process.env.VITE_PT_USE_MOCK = 'false';
   // Tailwind/PostCSS dùng cwd để tìm cấu hình; các đường dẫn dữ liệu đều tuyệt đối.
   process.chdir(frontendRoot);

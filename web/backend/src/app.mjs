@@ -6,11 +6,12 @@ import { createMemberRouter } from './modules/hoi-vien/router.mjs';
 import { createBanGoiRouter } from './modules/ban-goi/router.mjs';
 import { createBanLeRouter } from './modules/ban-le/router.mjs';
 import { createBaoCaoRouter } from './modules/bao-cao/router.mjs';
-import { errorHandler } from './utils/api-errors.mjs';
+import { ApiError, errorHandler } from './utils/api-errors.mjs';
+import { createBrowserSession } from './modules/auth/browser-session.mjs';
 
 export function createApp({
   repository, ptRepository = repository, checkInRepository, memberRepository,
-  banGoiRepository, banLeRepository, baoCaoRepository, sessionRepository, identities, authenticate,
+  banGoiRepository, banLeRepository, baoCaoRepository, sessionRepository, identities, authenticate, browserAuth,
 }) {
   const app = express();
   app.disable('x-powered-by');
@@ -19,7 +20,14 @@ export function createApp({
     res.set('Cache-Control', 'no-store');
     next();
   });
-  const authentication = authenticate ?? createDemoAuthentication(identities);
+  const legacyAuthentication = authenticate ?? (identities && createDemoAuthentication(identities));
+  const browserSession = browserAuth && createBrowserSession({ ...browserAuth, repository: sessionRepository });
+  if (browserSession) app.use('/api/auth', browserSession.router);
+  const authentication = (req, res, next) => {
+    if (browserSession && req.get('Authorization') === undefined) return browserSession.authenticate(req, res, next);
+    if (legacyAuthentication) return legacyAuthentication(req, res, next);
+    throw new ApiError(401, 'UNAUTHENTICATED', 'Vui lòng xác thực trước khi thao tác.');
+  };
   // repository là tên cũ của PT, giữ tương thích runner/kiểm thử Vỹ đã bàn giao.
   if (ptRepository) {
     app.use('/api/pt', express.json({ limit: '16kb', strict: true }));

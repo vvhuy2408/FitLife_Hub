@@ -27,7 +27,7 @@ const TEST_QR = [
 ]
 
 export default function CheckInPage() {
-  const { addToast, setApiLatency, currentAccount } = useApp()
+  const { addToast, setApiLatency, currentAccount, commonAuth } = useApp()
   const session = useHuySession()
   const connected = USE_MOCK || session?.account.id === currentAccount.id
   const canOperate = connected && (USE_MOCK || ['LeTan', 'QuanLy', 'ThietBi'].includes(currentAccount.role))
@@ -89,14 +89,14 @@ export default function CheckInPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
+      {!commonAuth && <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
         {CHECKIN_SUB_TABS.map((t, i) => (
           <button key={i} onClick={() => setSubTab(i)}
             className={`tab-btn flex-1 text-xs py-2 px-3 ${subTab === i ? 'active shadow-sm' : ''}`}>
             {t}
           </button>
         ))}
-      </div>
+      </div>}
 
       {subTab === 1 && <DangKyHoiVienTab />}
       {subTab === 2 && <TraCuuNhanhGoiTab />}

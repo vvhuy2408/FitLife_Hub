@@ -16,6 +16,7 @@ try {
   await writeFile(resolve(local,'web-test-token.txt'),fixture.token+'\n',{mode:0o600});
   process.chdir(fileURLToPath(new URL('../../../frontend/',import.meta.url)));
   process.env.API_PROXY_TARGET=fixture.baseUrl;
+  process.env.VITE_AUTH_MODE='token';
   vite=await createServer({server:{host:'127.0.0.1',port:5176,strictPort:true,hmr:false}});await vite.listen();
   process.chdir(cwd);
   await writeFile(resolve(local,'web-test-run.json'),JSON.stringify({url:'http://127.0.0.1:5176',database:fixture.database,tokenFile:resolve(local,'web-test-token.txt')},null,2));

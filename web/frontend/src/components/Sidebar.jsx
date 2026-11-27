@@ -1,9 +1,9 @@
 import React from 'react'
 import {
   ShoppingCart, ShoppingBag, ClipboardPlus, QrCode, Users, Dumbbell,
-  BarChart3, ChevronRight
+  BarChart3, ChevronRight, KeyRound
 } from 'lucide-react'
-import { useApp, getAllowedPages } from '../context/AppContext'
+import { useApp } from '../context/AppContext'
 
 const NAV_ITEMS = [
   {
@@ -48,11 +48,15 @@ const NAV_ITEMS = [
     icon: BarChart3,
     desc: 'Mỹ',
   },
+  {
+    id: 'tai-khoan-nhan-vien',
+    label: 'Tài khoản nhân viên',
+    icon: KeyRound,
+  },
 ]
 
 export default function Sidebar() {
-  const { activePage, setActivePage, currentAccount } = useApp()
-  const allowedPages = getAllowedPages(currentAccount.role)
+  const { activePage, setActivePage, currentAccount, allowedPages } = useApp()
   const visibleItems = NAV_ITEMS.filter(item => allowedPages.includes(item.id))
 
   return (
@@ -90,9 +94,9 @@ export default function Sidebar() {
               <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : ''}`} />
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-medium truncate">{item.label}</div>
-                <div className={`text-xs truncate ${isActive ? 'text-emerald-100' : 'text-slate-500'}`}>
+                {item.desc && <div className={`text-xs truncate ${isActive ? 'text-emerald-100' : 'text-slate-500'}`}>
                   {item.desc}
-                </div>
+                </div>}
               </div>
               {isActive && <ChevronRight className="w-4 h-4 shrink-0" />}
             </button>

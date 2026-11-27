@@ -7,7 +7,7 @@ export function createHuyClient({ baseUrl = '/api', getToken = () => '', fetchIm
     const timer = setTimeout(abort, timeoutMs);
     try {
       const response = await fetchImpl(baseUrl.replace(/\/$/, '') + path, {
-        method, signal: controller.signal,
+        method, signal: controller.signal, credentials: 'same-origin',
         headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
       });

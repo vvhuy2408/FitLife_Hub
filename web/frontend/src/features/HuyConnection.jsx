@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { connectHuy, disconnectHuy, useHuySession, USE_HUY_MOCK } from './huy-session'
 export default function HuyConnection({ sessionPath = '/huy/session', useMock = USE_HUY_MOCK }) {
-  const { currentAccount, setCurrentAccount, addToast } = useApp()
+  const { currentAccount, setCurrentAccount, addToast, commonAuth } = useApp()
   const session = useHuySession()
   const [token, setToken] = useState('')
   const [loading, setLoading] = useState(false)
@@ -13,6 +13,7 @@ export default function HuyConnection({ sessionPath = '/huy/session', useMock = 
     catch (e) { addToast({ type: 'error', message: e.message, code: e.code }) }
     finally { setLoading(false) }
   }
+  if (commonAuth) return null
   if (useMock) return <div className="card p-3 text-sm text-amber-700">Đang xem dữ liệu minh họa.</div>
   return <div className="card p-4">
     {connected ? <div className="flex items-center justify-between gap-3 text-sm">

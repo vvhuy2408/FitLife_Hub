@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from 'react'
+import { useHuySession } from '../features/huy-session'
 
 // Demo accounts từ seed chung FitLife_Task5_Chung
 export const DEMO_ACCOUNTS = [
@@ -68,6 +69,7 @@ export const ACTIVE_PAGE_LABELS = {
   'hoi-vien': 'Hồ Sơ & Dịch Vụ Hội Viên (KB2 & KB7)',
   'pt': 'Lịch Dạy & Chỉ Số PT (KB6)',
   'bao-cao': 'Báo Cáo & Phân Tích (KB4, KB5, KB8)',
+  'tai-khoan-nhan-vien': 'Tài khoản nhân viên',
 }
 
 // Danh sách tab được phép hiển thị theo từng role trong CSDL
@@ -80,15 +82,28 @@ export const ROLE_ALLOWED_PAGES = {
   GiamDoc: ['bao-cao'],
 }
 
-export function getAllowedPages(role) {
-  return ROLE_ALLOWED_PAGES[role] || []
+const AUTHENTICATED_PAGES = {
+  HoiVien: ['hoi-vien'],
+  PT: ['pt'],
+  LeTan: ['ban-goi', 'check-in'],
+  QuanLy: ['bao-cao', 'check-in'],
+  NhanVienBanHang: ['ban-le'],
+  GiamDoc: ['bao-cao', 'tai-khoan-nhan-vien'],
+}
+
+export function getAllowedPages(role, commonAuth = false) {
+  return (commonAuth ? AUTHENTICATED_PAGES : ROLE_ALLOWED_PAGES)[role] || []
 }
 
 const AppContext = createContext(null)
 
-export function AppProvider({ children }) {
-  const [currentAccount, setCurrentAccountState] = useState(DEMO_ACCOUNTS[0])
-  const [activePage, setActivePage] = useState(() => getAllowedPages(DEMO_ACCOUNTS[0].role)[0] || 'check-in')
+export function AppProvider({ children, commonAuth = false }) {
+  const [demoAccount, setCurrentAccountState] = useState(DEMO_ACCOUNTS[0])
+  const session = useHuySession()
+  const currentAccount = commonAuth ? session?.account : demoAccount
+  const allowedPages = getAllowedPages(currentAccount?.role, commonAuth)
+  const [selectedPage, setActivePage] = useState()
+  const activePage = allowedPages.includes(selectedPage) ? selectedPage : allowedPages[0]
   const [toasts, setToasts] = useState([])
   const [apiLatency, setApiLatency] = useState(18)
 
@@ -111,6 +126,8 @@ export function AppProvider({ children }) {
   return (
     <AppContext.Provider value={{
       currentAccount,
+      commonAuth,
+      allowedPages,
       setCurrentAccount,
       activePage,
       setActivePage,
