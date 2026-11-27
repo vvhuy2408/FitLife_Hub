@@ -10,9 +10,12 @@ import {
 import { useApp } from '../../context/AppContext'
 import StatCard from '../../components/StatCard'
 import Modal from '../../components/Modal'
+import HuyConnection from '../HuyConnection'
+import { useHuySession } from '../huy-session'
 import {
+  USE_MOCK,
   baoCaoLapDayDoanhThu, baoCao12ChiNhanh6Thang,
-  dieuChuyenNhanSu, baoCaoHoaHongThang, getDanhSachNhanSu,
+  dieuChuyenNhanSu, baoCaoHoaHongThang,
   thongKeBanChayCN14, thongKePhanBoHangCN16,
   danhSachNhanSuVaLichSuCN18, danhSachThietBiVaBaoTriCN19,
   capNhatTrangThaiThietBi, traCuuChinhSachHoaHong,
@@ -52,9 +55,22 @@ const CONG_SUAT_COLOR = {
 const PIE_COLORS = ['#94A3B8', '#F59E0B', '#3B82F6', '#8B5CF6', '#10B981']
 
 export default function BaoCaoPage() {
+  const { currentAccount } = useApp()
+  const session = useHuySession()
+  const connected = session?.account.id === currentAccount.id &&
+    ['GiamDoc', 'QuanLy'].includes(session.account.role)
+  return (
+    <div className="flex flex-col gap-4">
+      <HuyConnection sessionPath="/bao-cao/session" useMock={USE_MOCK} />
+      {(USE_MOCK || connected) && <BaoCaoContent key={session?.generation ?? currentAccount.id} />}
+    </div>
+  )
+}
+
+function BaoCaoContent() {
   const { addToast, setApiLatency, currentAccount } = useApp()
   const isQuanLy = currentAccount?.role === 'QuanLy'
-  const isGiamDoc = currentAccount?.role === 'GiamDoc' || !isQuanLy
+  const isGiamDoc = currentAccount?.role === 'GiamDoc'
 
   const [subTab, setSubTab] = useState(0)
 
@@ -73,7 +89,6 @@ export default function BaoCaoPage() {
   const [kb8Loading, setKb8Loading] = useState(false)
 
   // KB4
-  const [dsDCNhanSu, setDsDCNhanSu] = useState([])
   const [dcForm, setDcForm] = useState({ MaNV: '', MaCN_Moi: '', NgayBatDau_Moi: '' })
   const [dcResult, setDcResult] = useState(null)
   const [dcLoading, setDcLoading] = useState(false)
@@ -135,10 +150,6 @@ export default function BaoCaoPage() {
   const [jobDate, setJobDate] = useState({ TuNgay: '2026-10-14', DenNgay: '2026-10-14' })
   const [jobResult, setJobResult] = useState(null)
   const [jobLoading, setJobLoading] = useState(false)
-
-  useEffect(() => {
-    getDanhSachNhanSu().then(r => setDsDCNhanSu(r.data || []))
-  }, [])
 
   // Tự động điều hướng & khóa đúng chi nhánh khi đổi sang role Quản lý chi nhánh
   useEffect(() => {
@@ -222,7 +233,6 @@ export default function BaoCaoPage() {
     const t0 = Date.now()
     const r = await thongKeBanChayCN14({
       ...cn14Filter,
-      MaNV: currentAccount?.MaNV,
       MaCN: isQuanLy ? currentAccount.MaCN : cn14Filter.MaCN,
     })
     setApiLatency(Date.now() - t0)
@@ -236,7 +246,6 @@ export default function BaoCaoPage() {
     const t0 = Date.now()
     const r = await thongKePhanBoHangCN16({
       ...cn16Filter,
-      MaNV: currentAccount?.MaNV,
       MaCN: isQuanLy ? currentAccount.MaCN : cn16Filter.MaCN,
     })
     setApiLatency(Date.now() - t0)
@@ -250,7 +259,6 @@ export default function BaoCaoPage() {
     const t0 = Date.now()
     const r = await danhSachNhanSuVaLichSuCN18({
       ...cn18Filter,
-      MaNV: currentAccount?.MaNV,
       MaCN: isQuanLy ? currentAccount.MaCN : cn18Filter.MaCN,
     })
     setApiLatency(Date.now() - t0)
@@ -264,7 +272,6 @@ export default function BaoCaoPage() {
     const t0 = Date.now()
     const r = await danhSachThietBiVaBaoTriCN19({
       ...cn19Filter,
-      MaNV: currentAccount?.MaNV,
       MaCN: isQuanLy ? currentAccount.MaCN : cn19Filter.MaCN,
     })
     setApiLatency(Date.now() - t0)
@@ -276,7 +283,6 @@ export default function BaoCaoPage() {
   async function handleCapNhatThietBi() {
     if (!selThietBi) return
     const r = await capNhatTrangThaiThietBi({
-      MaNV: currentAccount.MaNV,
       MaThietBi: selThietBi.MaThietBi,
       TrangThaiMoi: tbForm.TrangThaiMoi,
       NgayBaoTriGanNhat: tbForm.NgayBaoTriGanNhat || null,
@@ -296,7 +302,6 @@ export default function BaoCaoPage() {
     const t0 = Date.now()
     const r = await traCuuChinhSachHoaHong({
       ...csFilter,
-      MaNV: currentAccount?.MaNV,
       MaCN: isQuanLy ? currentAccount.MaCN : csFilter.MaCN,
     })
     setApiLatency(Date.now() - t0)
@@ -307,7 +312,6 @@ export default function BaoCaoPage() {
 
   async function handleLapChinhSach() {
     const r = await lapChinhSachHoaHong({
-      MaNV: currentAccount.MaNV,
       MaCN: csForm.MaCN ? parseInt(csForm.MaCN) : null,
       LoaiGoi: csForm.LoaiGoi,
       DonGia: csForm.DonGia ? parseFloat(csForm.DonGia) : null,
@@ -326,7 +330,6 @@ export default function BaoCaoPage() {
 
   async function handleDuyetChinhSach(MaChinhSach, HanhDong) {
     const r = await pheDuyetChinhSachHoaHong({
-      MaNV_Duyet: currentAccount.MaNV,
       MaChinhSach,
       HanhDong
     })
@@ -356,7 +359,7 @@ export default function BaoCaoPage() {
     <div className="flex flex-col gap-4">
       {/* Sub-tabs */}
       <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
-        {SUB_TABS.map((t, i) => (
+        {SUB_TABS.map((t, i) => (isGiamDoc || (i !== 1 && i !== 8)) && (
           <button key={i} onClick={() => setSubTab(i)}
             className={`tab-btn flex-1 text-xs py-2 px-3 rounded-lg font-medium transition-all ${subTab === i ? 'active shadow-sm' : ''}`}>
             {t}
@@ -455,7 +458,7 @@ export default function BaoCaoPage() {
       {/* ══ KB4: Điều chuyển & Hoa hồng ══ */}
       {subTab === 2 && (
         <div className="flex flex-col gap-4">
-          <div className="card p-4">
+          {isGiamDoc && <div className="card p-4">
             <h3 className="font-semibold text-slate-800 mb-3">Điều chuyển nhân sự / PT</h3>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
               <div>
@@ -485,7 +488,7 @@ export default function BaoCaoPage() {
                 <strong>Thành công:</strong> {dcResult.ThongBao} (Từ {dcResult.TenCN_Cu} sang {dcResult.TenCN_Moi})
               </div>
             )}
-          </div>
+          </div>}
           <div className="card p-4">
             <div className="flex gap-3 items-end mb-3">
               <div>

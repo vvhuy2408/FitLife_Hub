@@ -36,25 +36,12 @@ export function createApp({
   if (memberRepository) app.use('/api',
     createMemberRouter({ repository: memberRepository, sessionRepository, authenticate: authentication }));
   if (baoCaoRepository) {
-    app.use('/api/bao-cao', express.json({ limit: '32kb', strict: true }));
-    app.use('/api/bao-cao', createBaoCaoRouter({ repository: baoCaoRepository, authenticate: authentication }));
-    // Hỗ trợ tương thích ngược endpoint /api/nhan-su
-    app.use('/api/nhan-su', express.json({ limit: '32kb', strict: true }));
-    app.post('/api/nhan-su/dieu-chuyen', async (req, res, next) => {
-      try {
-        const data = await baoCaoRepository.dieuChuyenNhanSu(req.body);
-        res.json({ success: true, data });
-      } catch (err) { next(err); }
-    });
-    app.get('/api/nhan-su', async (req, res, next) => {
-      try {
-        const data = await baoCaoRepository.getNhanSuVaLichSuCN18({
-          MaNV: req.query.MaNV ? parseInt(req.query.MaNV) : 1,
-          MaCN: req.query.MaCN ? parseInt(req.query.MaCN) : null,
-          CheDoXem: 'HienTai'
-        });
-        res.json({ success: true, data: data.nhanSuHienTai });
-      } catch (err) { next(err); }
+    const reports = createBaoCaoRouter({ repository: baoCaoRepository, sessionRepository, authenticate: authentication });
+    app.use('/api/bao-cao', reports);
+    // Các đường dẫn nhân sự cũ dùng chung quyền và xử lý với router báo cáo.
+    app.use('/api', (req, res, next) => {
+      if (/^\/nhan-su(?:\/dieu-chuyen)?\/?$/i.test(req.path)) return reports(req, res, next);
+      next();
     });
   }
   app.use((req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Không có chức năng này.' } }));

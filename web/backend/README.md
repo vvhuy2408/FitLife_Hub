@@ -1,21 +1,27 @@
 # Backend chung FitLife Hub
 
-Web chỉ dùng hai thư mục `web/frontend/` và `web/backend/`. Theo yêu cầu của Vỹ ngày 23/11/2026, API PT/InBody đã chuyển vào backend chung. Một server Node.js cổng 3000 phục vụ tiền tố `/api`; phần Vỹ hiện cung cấp `/api/pt`. Phần Huy đã ghép check-in, lịch sử và đánh giá hội viên; module bán gói/báo cáo vẫn giữ chỗ cho Quyên/Mỹ.
+Web dùng hai thư mục `web/frontend/` và `web/backend/`. Server Node.js chung phục vụ các API PT/InBody, check-in, hội viên, bán gói, bán lẻ, báo cáo và nhân sự dưới tiền tố `/api`.
 
 ## Cấu trúc và phần phụ trách
 
 - `src/app.mjs`, `src/server.mjs`: ghép router và khởi động server chung.
 - `src/db/database.mjs`: kết nối SQL Server và pool dùng chung.
-- `src/middleware/auth.mjs`: xác thực token demo chung cho HoiVien, PT, LeTan, QuanLy và ThietBi; có thể thay bằng đăng nhập chung. Hồ sơ/công tác và phạm vi Huy kiểm tra qua `src/db/session-repository.mjs`.
+- `src/middleware/auth.mjs`: xác thực token demo chung. Hồ sơ và công tác hiện tại được đối chiếu qua `src/db/session-repository.mjs`.
 - `src/scripts/create-demo-account.mjs`: tạo danh tính thử local.
 - `src/modules/pt/`: đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody của Vỹ; có script quyền dịch vụ.
 - `src/modules/check-in/`, `src/modules/hoi-vien/`: check-in, gói đang sở hữu, lịch sử và đánh giá của Huy; xem [hợp đồng và ca thử Huy](docs/huy.md).
 - `src/modules/ban-goi/`: bán gói tại quầy và gia hạn Online của Quyên (`/api/ban-goi`); xem [hướng dẫn Quyên](docs/quyen.md).
-- `src/modules/bao-cao/`: vị trí phần Mỹ, chưa ghép.
+- `src/modules/bao-cao/`: báo cáo và nhân sự của Mỹ. Xem phần quyền báo cáo bên dưới.
 - `src/config/`, `src/utils/`: vị trí cấu hình và tiện ích dùng chung khi cần.
 - `test/`: bộ kiểm thử API, HTTP/SQL và UI; không chứa token hoặc cấu hình thật.
 
 Nguồn nghiệp vụ: [báo cáo đang làm](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md), [đặc tả](../../docs/dac-ta/Dac_Ta_Nghiep_Vu_FitLife_Hub.md) và [SQL Task 6/7 PT](../../sql/04-procedure-function/huong-dan-task7-pt.md). Vỹ bàn giao đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody. API lịch sử/đánh giá thuộc Huy; Mỹ làm giao diện và ghép web chung.
+
+## Quyền báo cáo và nhân sự
+
+Tạo token từ thư mục backend bằng `npm run account -- GiamDoc <MaNV>` hoặc `npm run account -- QuanLy <MaNV> <MaCN>` với mã đang công tác trong CSDL. Khởi động lại backend sau khi tạo token, chọn Báo Cáo & Phân Tích từ vai trò demo tương ứng rồi kết nối bằng token.
+
+`/api/bao-cao` và các đường dẫn nhân sự cũ yêu cầu token và đối chiếu công tác hiện tại. Quản lý chi nhánh xem và thao tác trong chi nhánh mình phụ trách. Giám đốc có thêm quyền so sánh toàn chuỗi, duyệt điều chuyển, duyệt chính sách hoa hồng và chạy thủ công job tổng hợp toàn chuỗi. Chạy `npm run test:my` trong từng thư mục frontend và backend để kiểm tra luồng kết nối và quyền API với dữ liệu giả.
 
 ## Luồng để Mỹ nối giao diện
 

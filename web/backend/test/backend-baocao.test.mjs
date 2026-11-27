@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
-import express from 'express';
-import { createBaoCaoRouter } from '../src/modules/bao-cao/router.mjs';
+import { randomBytes } from 'node:crypto';
+import { createApp } from '../src/app.mjs';
+import { hashToken } from '../src/middleware/auth.mjs';
 
 let server, baseUrl;
 let calls = [], sqlFailure = null;
+const tokens = Object.fromEntries(['gd', 'ql', 'banHang', 'hetCongTac'].map(actor => [actor, randomBytes(32).toString('base64url')]));
 
 const fakeRepo = {
   getLapDayVaDoanhThu: async (args) => {
@@ -80,21 +82,21 @@ const fakeRepo = {
 };
 
 before(async () => {
-  const app = express();
-  app.use(express.json({ limit: '32kb' }));
-  app.use('/api/bao-cao', createBaoCaoRouter({
-    repository: fakeRepo,
-    authenticate(req, _res, next) {
-      if (req.headers.authorization === 'Bearer gd') req.principal = { role: 'GiamDoc', maNV: 1 };
-      if (req.headers.authorization === 'Bearer ql') req.principal = { role: 'QuanLy', maNV: 5, maCN: 2 };
-      next();
-    }
-  }));
+  const app = createApp({
+    baoCaoRepository: fakeRepo,
+    identities: [
+      { tokenHash: hashToken(tokens.gd), role: 'GiamDoc', maNV: 1 },
+      { tokenHash: hashToken(tokens.ql), role: 'QuanLy', maNV: 5, maCN: 2 },
+      { tokenHash: hashToken(tokens.banHang), role: 'NhanVienBanHang', maNV: 9, maCN: 2 },
+      { tokenHash: hashToken(tokens.hetCongTac), role: 'QuanLy', maNV: 15, maCN: 2 },
+    ],
+    sessionRepository: { getSession: async p => p.maNV === 15 ? null : { role: p.role, MaNV: p.maNV, MaCN: p.maCN ?? 1 } },
+  });
 
   server = await new Promise((resolve) => {
     const listener = app.listen(0, '127.0.0.1', () => resolve(listener));
   });
-  baseUrl = `http://127.0.0.1:${server.address().port}/api/bao-cao`;
+  baseUrl = `http://127.0.0.1:${server.address().port}/api`;
 });
 
 after(async () => {
@@ -107,11 +109,11 @@ beforeEach(() => {
   sqlFailure = null;
 });
 
-async function api(path, { actor = 'gd', method = 'GET', body } = {}) {
-  const response = await fetch(`${baseUrl}${path}`, {
+async function api(path, { actor = 'gd', method = 'GET', body, legacy = false } = {}) {
+  const response = await fetch(`${baseUrl}${legacy ? '' : '/bao-cao'}${path}`, {
     method,
     headers: {
-      ...(actor ? { authorization: `Bearer ${actor}` } : {}),
+      ...(actor ? { authorization: `Bearer ${tokens[actor] || 'wrong-token'}` } : {}),
       ...(body !== undefined ? { 'content-type': 'application/json' } : {})
     },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {})
@@ -150,6 +152,46 @@ test('4. KB4: POST /nhan-su/dieu-chuyen chuyển chi nhánh thành công', async
   assert.equal(res.status, 200);
   assert.equal(res.body.success, true);
   assert.equal(res.body.data.TenCN_Moi, 'CN2');
+});
+
+test('KB8 từ chối thiếu token, token sai, vai trò bán hàng và quản lý chi nhánh', async () => {
+  for (const [actor, status] of [[null, 401], ['invalid', 401], ['banHang', 403], ['ql', 403]]) {
+    assert.equal((await api('/12-chi-nhanh-6-thang', { actor })).status, status);
+  }
+  assert.deepEqual(calls, []);
+});
+
+test('Báo cáo dùng mã nhân sự và chi nhánh của phiên quản lý đã xác thực', async () => {
+  assert.equal((await api('/lap-day-doanh-thu?MaCN=1', { actor: 'ql' })).status, 403);
+  assert.equal((await api('/hoa-hong-thang?MaCN=1', { actor: 'ql' })).status, 403);
+  assert.equal((await api('/ban-chay', { actor: 'hetCongTac' })).status, 403);
+  assert.deepEqual(calls, []);
+  const session = await api('/session', { actor: 'ql' });
+  assert.deepEqual(session.body.data, { role: 'QuanLy', MaNV: 5, MaCN: 2 });
+  assert.equal((await api('/ban-chay?MaNV=1', { actor: 'ql' })).status, 200);
+  assert.equal(calls[0].args.MaNV, 5);
+  assert.equal(calls[0].args.MaCN, 2);
+});
+
+test('Đường dẫn cũ và mới đều kiểm tra quyền điều chuyển và lấy người duyệt từ token', async () => {
+  const body = { MaNV: 10, MaCN_Moi: 3, NgayBatDau_Moi: '2026-11-01', MaNV_Duyet: 999 };
+  for (const legacy of [false, true]) {
+    assert.equal((await api('/nhan-su', { actor: null, legacy })).status, 401);
+    assert.equal((await api('/nhan-su?MaCN=3', { actor: 'ql', legacy })).status, 403);
+    for (const [actor, status] of [[null, 401], ['banHang', 403], ['ql', 403]]) {
+      assert.equal((await api('/nhan-su/dieu-chuyen', { method: 'POST', body, legacy, actor })).status, status);
+    }
+    assert.equal((await api('/nhan-su/dieu-chuyen', { method: 'POST', body, legacy })).status, 200);
+    assert.deepEqual(calls.at(-1).args, { ...body, MaNV_Duyet: 1 });
+  }
+  assert.equal(calls.length, 2);
+});
+
+test('Quản lý chi nhánh không thể duyệt chính sách hoặc chạy job toàn chuỗi', async () => {
+  for (const path of ['/chinh-sach-hoa-hong/duyet', '/tong-hop-kb5']) {
+    assert.equal((await api(path, { method: 'POST', body: {}, actor: 'ql' })).status, 403);
+  }
+  assert.deepEqual(calls, []);
 });
 
 test('5. CN14: GET /ban-chay xếp hạng top gói và sản phẩm', async () => {

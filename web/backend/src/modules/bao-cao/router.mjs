@@ -1,28 +1,49 @@
-import { Router } from 'express';
+import { Router, json } from 'express';
+import { ApiError } from '../../utils/api-errors.mjs';
+import { id } from '../../utils/huy-validation.mjs';
 
-export function createBaoCaoRouter({ repository, authenticate }) {
-  const router = Router();
-
-  if (typeof authenticate === 'function') {
-    router.use((req, res, next) => {
-      if (req.get('Authorization')) {
-        return authenticate(req, res, next);
-      }
-      next();
-    });
+function requireDirector(req, _res, next) {
+  if (req.principal.role !== 'GiamDoc') {
+    throw new ApiError(403, 'FORBIDDEN', 'Chỉ giám đốc được thực hiện thao tác toàn chuỗi.');
   }
+  next();
+}
 
-  const getMaNV = (req) => {
-    // Ưu tiên từ token danh tính đã xác thực (principal), fallback qua query/body nếu demo
-    return req.principal?.maNV || (req.query?.MaNV ? parseInt(req.query.MaNV) : (req.body?.MaNV ? parseInt(req.body.MaNV) : 1));
-  };
+function reportBranch(req, requested, defaultBranch = null) {
+  const branch = requested == null || requested === '' ? null : id(requested, true);
+  if (req.principal.role === 'GiamDoc') return branch ?? defaultBranch;
+  if (branch !== null && branch !== req.principal.maCN) {
+    throw new ApiError(403, 'FORBIDDEN', 'Quản lý chỉ được xem và thao tác trong chi nhánh của mình.');
+  }
+  return req.principal.maCN;
+}
+
+export function createBaoCaoRouter({ repository, sessionRepository, authenticate }) {
+  if (!repository || !sessionRepository?.getSession || typeof authenticate !== 'function') {
+    throw new TypeError('Cần repository báo cáo, session repository và authenticate.');
+  }
+  const router = Router();
+  router.use(authenticate, async (req, _res, next) => {
+    const principal = req.principal;
+    if (!principal) throw new ApiError(401, 'UNAUTHENTICATED', 'Vui lòng xác thực trước khi xem báo cáo.');
+    if (!['GiamDoc', 'QuanLy'].includes(principal.role)) {
+      throw new ApiError(403, 'FORBIDDEN', 'Chỉ giám đốc hoặc quản lý chi nhánh được xem báo cáo.');
+    }
+    req.reportSession = await sessionRepository.getSession(principal);
+    if (!req.reportSession) {
+      throw new ApiError(403, 'INVALID_IDENTITY', 'Tài khoản hoặc công tác hiện tại không còn phù hợp.');
+    }
+    next();
+  });
+  router.use(json({ limit: '32kb', strict: true }));
+  router.get('/session', (req, res) => res.json({ data: req.reportSession }));
 
   // 1. KB5: Báo cáo lấp đầy và doanh thu chi nhánh
   router.get('/lap-day-doanh-thu', async (req, res, next) => {
     try {
       const { MaCN, TuNgay, DenNgay, LoaiKy, MocThoiGian } = req.query;
       const data = await repository.getLapDayVaDoanhThu({
-        MaCN: MaCN ? parseInt(MaCN) : (req.principal?.maCN || 1),
+        MaCN: reportBranch(req, MaCN, 1),
         TuNgay: TuNgay || '2026-10-01',
         DenNgay: DenNgay || '2026-10-31',
         LoaiKy: LoaiKy || 'NGAY',
@@ -35,7 +56,7 @@ export function createBaoCaoRouter({ repository, authenticate }) {
   });
 
   // 2. KB8: Báo cáo so sánh 12 chi nhánh và gói bán chạy 6 tháng
-  router.get('/12-chi-nhanh-6-thang', async (req, res, next) => {
+  router.get('/12-chi-nhanh-6-thang', requireDirector, async (req, res, next) => {
     try {
       const { NgayChot } = req.query;
       const data = await repository.get12ChiNhanh6Thang({ NgayChot });
@@ -52,7 +73,7 @@ export function createBaoCaoRouter({ repository, authenticate }) {
       const data = await repository.getHoaHongThang({
         Thang: parseInt(Thang || 10),
         Nam: parseInt(Nam || 2026),
-        MaCN: MaCN ? parseInt(MaCN) : null,
+        MaCN: reportBranch(req, MaCN),
         MaHLV: MaHLV ? parseInt(MaHLV) : null
       });
       res.json({ success: true, ...data });
@@ -62,14 +83,14 @@ export function createBaoCaoRouter({ repository, authenticate }) {
   });
 
   // 4. KB4: Điều chuyển nhân sự
-  router.post('/nhan-su/dieu-chuyen', async (req, res, next) => {
+  router.post('/nhan-su/dieu-chuyen', requireDirector, async (req, res, next) => {
     try {
-      const { MaNV, MaCN_Moi, NgayBatDau_Moi, MaNV_Duyet } = req.body;
+      const { MaNV, MaCN_Moi, NgayBatDau_Moi } = req.body;
       const data = await repository.dieuChuyenNhanSu({
         MaNV: parseInt(MaNV),
         MaCN_Moi: parseInt(MaCN_Moi),
         NgayBatDau_Moi,
-        MaNV_Duyet: parseInt(MaNV_Duyet || getMaNV(req))
+        MaNV_Duyet: req.principal.maNV
       });
       res.json({ success: true, data });
     } catch (err) {
@@ -82,8 +103,8 @@ export function createBaoCaoRouter({ repository, authenticate }) {
     try {
       const { MaCN, TuNgay, DenNgay, TopGoi, TopSanPham } = req.query;
       const data = await repository.getBanChayCN14({
-        MaNV: getMaNV(req),
-        MaCN: MaCN ? parseInt(MaCN) : null,
+        MaNV: req.principal.maNV,
+        MaCN: reportBranch(req, MaCN),
         TuNgay: TuNgay || '2026-10-01',
         DenNgay: DenNgay || '2026-10-31',
         TopGoi: TopGoi ? parseInt(TopGoi) : 5,
@@ -100,8 +121,8 @@ export function createBaoCaoRouter({ repository, authenticate }) {
     try {
       const { MaCN } = req.query;
       const data = await repository.getPhanBoHangCN16({
-        MaNV: getMaNV(req),
-        MaCN: MaCN ? parseInt(MaCN) : null
+        MaNV: req.principal.maNV,
+        MaCN: reportBranch(req, MaCN)
       });
       res.json({ success: true, ...data });
     } catch (err) {
@@ -114,12 +135,25 @@ export function createBaoCaoRouter({ repository, authenticate }) {
     try {
       const { MaCN, MaNV_CanXem, CheDoXem } = req.query;
       const data = await repository.getNhanSuVaLichSuCN18({
-        MaNV: getMaNV(req),
-        MaCN: MaCN ? parseInt(MaCN) : null,
+        MaNV: req.principal.maNV,
+        MaCN: reportBranch(req, MaCN),
         MaNV_CanXem: MaNV_CanXem ? parseInt(MaNV_CanXem) : null,
         CheDoXem: CheDoXem || 'TatCa'
       });
       res.json({ success: true, ...data });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  router.get('/nhan-su', async (req, res, next) => {
+    try {
+      const data = await repository.getNhanSuVaLichSuCN18({
+        MaNV: req.principal.maNV,
+        MaCN: reportBranch(req, req.query.MaCN),
+        CheDoXem: 'HienTai'
+      });
+      res.json({ success: true, data: data.nhanSuHienTai });
     } catch (err) {
       next(err);
     }
@@ -130,8 +164,8 @@ export function createBaoCaoRouter({ repository, authenticate }) {
     try {
       const { MaCN, Loai, TrangThai } = req.query;
       const data = await repository.getThietBiVaBaoTriCN19({
-        MaNV: getMaNV(req),
-        MaCN: MaCN ? parseInt(MaCN) : null,
+        MaNV: req.principal.maNV,
+        MaCN: reportBranch(req, MaCN),
         Loai, TrangThai
       });
       res.json({ success: true, ...data });
@@ -145,7 +179,7 @@ export function createBaoCaoRouter({ repository, authenticate }) {
     try {
       const { MaThietBi, TrangThaiMoi, NgayBaoTriGanNhat, HanBaoTriTiepTheo } = req.body;
       const data = await repository.capNhatTrangThaiThietBi({
-        MaNV: getMaNV(req),
+        MaNV: req.principal.maNV,
         MaThietBi: parseInt(MaThietBi),
         TrangThaiMoi,
         NgayBaoTriGanNhat,
@@ -162,8 +196,8 @@ export function createBaoCaoRouter({ repository, authenticate }) {
     try {
       const { MaCN, LoaiGoi, NgayKhaoSat, TrangThai } = req.query;
       const data = await repository.getChinhSachHoaHong({
-        MaNV: getMaNV(req),
-        MaCN: MaCN ? parseInt(MaCN) : null,
+        MaNV: req.principal.maNV,
+        MaCN: reportBranch(req, MaCN),
         LoaiGoi, NgayKhaoSat, TrangThai
       });
       res.json({ success: true, data });
@@ -177,8 +211,8 @@ export function createBaoCaoRouter({ repository, authenticate }) {
     try {
       const { MaCN, LoaiGoi, DonGia, TyLeHoaHong, NgayHieuLuc, NgayHetHieuLuc, BanHanhNgay } = req.body;
       const data = await repository.lapChinhSachHoaHong({
-        MaNV: getMaNV(req),
-        MaCN: MaCN ? parseInt(MaCN) : null,
+        MaNV: req.principal.maNV,
+        MaCN: reportBranch(req, MaCN),
         LoaiGoi, DonGia, TyLeHoaHong, NgayHieuLuc, NgayHetHieuLuc, BanHanhNgay
       });
       res.json({ success: true, data });
@@ -188,11 +222,11 @@ export function createBaoCaoRouter({ repository, authenticate }) {
   });
 
   // 12. Quản lý chính sách hoa hồng: Phê duyệt / Điều chỉnh
-  router.post('/chinh-sach-hoa-hong/duyet', async (req, res, next) => {
+  router.post('/chinh-sach-hoa-hong/duyet', requireDirector, async (req, res, next) => {
     try {
       const { MaChinhSach, HanhDong } = req.body;
       const data = await repository.pheDuyetChinhSachHoaHong({
-        MaNV_Duyet: getMaNV(req),
+        MaNV_Duyet: req.principal.maNV,
         MaChinhSach: parseInt(MaChinhSach),
         HanhDong
       });
@@ -203,7 +237,7 @@ export function createBaoCaoRouter({ repository, authenticate }) {
   });
 
   // 13. Job 01:00: Kích hoạt làm mới bảng tổng hợp KB5
-  router.post('/tong-hop-kb5', async (req, res, next) => {
+  router.post('/tong-hop-kb5', requireDirector, async (req, res, next) => {
     try {
       const { TuNgay, DenNgay } = req.body;
       const data = await repository.chayJobTongHopKB5({ TuNgay, DenNgay });
@@ -214,12 +248,12 @@ export function createBaoCaoRouter({ repository, authenticate }) {
   });
 
   // Bộ xử lý lỗi nghiệp vụ SQL bảo toàn mã lỗi và thông báo thân thiện
-  router.use((err, _req, res, _next) => {
+  router.use((err, _req, res, next) => {
     const number = err.number ?? err.originalError?.info?.number;
-    const code = String(number || err.code || 'ERROR');
+    if (res.headersSent || !(number >= 50000 && number < 60000)) return next(err);
+    const code = String(number);
     const message = err.message || 'Không xử lý được yêu cầu.';
-    const status = (number && number >= 50000 && number < 60000) ? 400 : (err.status || 500);
-    res.status(status).json({
+    res.status(400).json({
       success: false,
       code,
       message,
