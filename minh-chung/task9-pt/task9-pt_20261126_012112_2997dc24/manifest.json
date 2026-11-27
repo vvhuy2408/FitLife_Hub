@@ -1,0 +1,897 @@
+{
+    "PhienBan":  "task9-pt-measure-v1",
+    "CheDo":  "Do",
+    "BatDauUTC":  "2026-11-25T18:21:12.4295753Z",
+    "NgayVN":  "2026-11-26",
+    "TrangThai":  "Dat",
+    "DaThuSoDoChinhThuc":  true,
+    "MaPhepDo":  "task9-pt_20261126_012112_2997dc24",
+    "CSDL":  "FitLife_Task9_PT_Test_1a99acaa402f445e8c40b6cdf36e0d55",
+    "ServerInstance":  ".\\MSSQL2022",
+    "DuLieu":  {
+                   "PhienBan":  "task9-pt-v1",
+                   "ThamSo":  {
+                                  "TuNgay":  "2025-11-23",
+                                  "DenNgay":  "2026-11-22",
+                                  "NgayChot":  "2026-11-23",
+                                  "SoHoiVien":  4320,
+                                  "SoBuoiMoiNgay":  1540,
+                                  "SoLichHuyMoiNgay":  150,
+                                  "SoLichCho":  384
+                              },
+                   "ManifestSHA256":  "6D8B689C3300C1774D373FFB56D6E147378A512424402295127C25DF3CCBAE91",
+                   "AnhXaSHA256":  "C5AAB52350DF079F66FCE8FB4AA584140920C859553D894DB7229CB18170C25B"
+               },
+    "NguonNoiDungLF":  {
+                           "scripts/do-task9-pt.ps1":  "A94C0D9771A966D874C9ECCD7B481E42FCEDCBD838963A6F47E0E9359D1CE8D5",
+                           "scripts/task9-pt-thu-thap.ps1":  "87056473158E49BF9022AEFFB6F1259D312426CA6AF8E2DE2D03AF2E030F4779",
+                           "scripts/task9-pt-dong-thoi.ps1":  "17657EC325FE0682C466E8614FD3CC75C0CC08E805A8CB808E749B0DE7E8B797",
+                           "sql/02-index/task7-pt-ab.sql":  "93875D8BB07FFE1B15F60A2F6F8DCA2EA5CCC81D6BA381B3294CE7B1B0380280",
+                           "sql/01-schema/Final.sql":  "8F6670E22015875CF1C86E2D6FE23BBFA50E2225836DABB9EB5955EEBCB6DD12",
+                           "sql/04-procedure-function/sp-dat-lich-hen-pt.sql":  "32F615CAC78A0BD394AAF0935B8D4E8B1DA5911B7C916CA5CFDA5A75FE8532CB",
+                           "sql/04-procedure-function/task7-truy-van-pt.sql":  "67F220AF2DF45F60AEDD34689F63F0DF278B07C20EB9FB891E450E5B5E53813D",
+                           "sql/05-trigger/task7-bao-ve-pt.sql":  "2E63D099B12CDAE235D631393FE687C5D23E503BC4D0CE03FBE64AC832AE6755"
+                       },
+    "MoiTruong":  [
+                      {
+                          "Version":  "16.0.1220.3",
+                          "Edition":  "Express Edition (64-bit)",
+                          "compatibility_level":  160,
+                          "NgonNgu":  "us_english"
+                      }
+                  ],
+    "May":  [
+                {
+                    "cpu_count":  8,
+                    "hyperthread_ratio":  16,
+                    "physical_memory_kb":  16395208,
+                    "committed_kb":  396544,
+                    "scheduler_count":  8
+                }
+            ],
+    "SoDong":  [
+                   {
+                       "TenBang":  "LICH_HEN_PT",
+                       "SoDong":  617234
+                   },
+                   {
+                       "TenBang":  "CHI_TIET_BUOI_TAP",
+                       "SoDong":  562100
+                   },
+                   {
+                       "TenBang":  "CHI_SO_THE_HINH",
+                       "SoDong":  226180
+                   }
+               ],
+    "ThamSo":  {
+                   "KB2":  {
+                               "MaHLV":  1,
+                               "MaDK":  11,
+                               "NgayTap":  "\/Date(1795798800000)\/",
+                               "MaCa":  5,
+                               "MaHV":  1,
+                               "MaCN":  1
+                           },
+                   "TranhCa":  [
+                                   {
+                                       "MaHLV":  1,
+                                       "MaDK":  11,
+                                       "NgayTap":  "\/Date(1795798800000)\/",
+                                       "MaCa":  5,
+                                       "MaHV":  1,
+                                       "MaCN":  1
+                                   },
+                                   {
+                                       "MaHLV":  1,
+                                       "MaDK":  22,
+                                       "NgayTap":  "\/Date(1795798800000)\/",
+                                       "MaCa":  5,
+                                       "MaHV":  2,
+                                       "MaCN":  1
+                                   }
+                               ],
+                   "TranhBuoiCuoi":  [
+                                         {
+                                             "MaHLV":  1,
+                                             "MaDK":  11,
+                                             "NgayTap":  "\/Date(1795798800000)\/",
+                                             "MaCa":  5,
+                                             "MaHV":  1,
+                                             "MaCN":  1
+                                         },
+                                         {
+                                             "MaHLV":  1,
+                                             "MaDK":  11,
+                                             "NgayTap":  "\/Date(1795798800000)\/",
+                                             "MaCa":  6,
+                                             "MaHV":  1,
+                                             "MaCN":  1
+                                         }
+                                     ],
+                   "KB6":  {
+                               "MaHLV":  1,
+                               "NgayTap":  "\/Date(1767459600000)\/"
+                           }
+               },
+    "IndexBanDau":  [
+                        {
+                            "name":  "PK_LICH_HEN_PT",
+                            "type_desc":  "CLUSTERED",
+                            "is_unique":  true,
+                            "is_disabled":  false,
+                            "has_filter":  false,
+                            "filter_definition":  null,
+                            "Cot":  "MaLichHen",
+                            "key_ordinal":  1,
+                            "is_included_column":  false,
+                            "is_descending_key":  false
+                        },
+                        {
+                            "name":  "UQ_LICH_HEN_PT_HLV_NgayTap_MaCa",
+                            "type_desc":  "NONCLUSTERED",
+                            "is_unique":  true,
+                            "is_disabled":  false,
+                            "has_filter":  true,
+                            "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                            "Cot":  "MaHLV",
+                            "key_ordinal":  1,
+                            "is_included_column":  false,
+                            "is_descending_key":  false
+                        },
+                        {
+                            "name":  "UQ_LICH_HEN_PT_HLV_NgayTap_MaCa",
+                            "type_desc":  "NONCLUSTERED",
+                            "is_unique":  true,
+                            "is_disabled":  false,
+                            "has_filter":  true,
+                            "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                            "Cot":  "NgayTap",
+                            "key_ordinal":  2,
+                            "is_included_column":  false,
+                            "is_descending_key":  false
+                        },
+                        {
+                            "name":  "UQ_LICH_HEN_PT_HLV_NgayTap_MaCa",
+                            "type_desc":  "NONCLUSTERED",
+                            "is_unique":  true,
+                            "is_disabled":  false,
+                            "has_filter":  true,
+                            "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                            "Cot":  "MaCa",
+                            "key_ordinal":  3,
+                            "is_included_column":  false,
+                            "is_descending_key":  false
+                        },
+                        {
+                            "name":  "UQ_LICH_HEN_PT_HV_NgayTap_MaCa",
+                            "type_desc":  "NONCLUSTERED",
+                            "is_unique":  true,
+                            "is_disabled":  false,
+                            "has_filter":  true,
+                            "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                            "Cot":  "MaHV",
+                            "key_ordinal":  1,
+                            "is_included_column":  false,
+                            "is_descending_key":  false
+                        },
+                        {
+                            "name":  "UQ_LICH_HEN_PT_HV_NgayTap_MaCa",
+                            "type_desc":  "NONCLUSTERED",
+                            "is_unique":  true,
+                            "is_disabled":  false,
+                            "has_filter":  true,
+                            "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                            "Cot":  "NgayTap",
+                            "key_ordinal":  2,
+                            "is_included_column":  false,
+                            "is_descending_key":  false
+                        },
+                        {
+                            "name":  "UQ_LICH_HEN_PT_HV_NgayTap_MaCa",
+                            "type_desc":  "NONCLUSTERED",
+                            "is_unique":  true,
+                            "is_disabled":  false,
+                            "has_filter":  true,
+                            "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                            "Cot":  "MaCa",
+                            "key_ordinal":  3,
+                            "is_included_column":  false,
+                            "is_descending_key":  false
+                        }
+                    ],
+    "ABDaDoiSoat":  true,
+    "DoiSoat":  {
+                    "A":  {
+                              "KB2":  "[{\"MaHV\":1,\"MaDK\":11,\"MaHLV\":1,\"MaCN\":1,\"NgayTap\":\"2026-11-28T00:00:00.0000000\",\"MaCa\":5,\"TrangThai\":\"DaDat\",\"ThoiDiemHuy\":null,\"SoBuoiConLai\":1,\"SoDaDat\":1}]",
+                              "KB6":  "[[{\"MaLichHen\":64705,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":4225,\"HoTenHoiVien\":\"Fixture Task9 HV 4225\",\"MaDK\":46466,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":12,\"TenCa\":\"Fixture Task9 ca 12\",\"GioBatDau\":{\"Ticks\":468000000000,\"Days\":0,\"Hours\":13,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.54166666666666663,\"TotalHours\":13,\"TotalMilliseconds\":46800000,\"TotalMinutes\":780,\"TotalSeconds\":46800},\"GioKetThuc\":{\"Ticks\":504000000000,\"Days\":0,\"Hours\":14,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.58333333333333326,\"TotalHours\":14,\"TotalMilliseconds\":50400000,\"TotalMinutes\":840,\"TotalSeconds\":50400},\"TrangThai\":\"HoanThanh\",\"SoBuoiConLai\":0,\"MaBuoiTap\":64705,\"NoiDungTap\":\"Buổi PT tổng hợp Task 9\",\"GhiChuTienDo\":\"Dữ liệu sinh để chuẩn bị KB2/KB6\"},{\"MaLichHen\":568425,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":4225,\"HoTenHoiVien\":\"Fixture Task9 HV 4225\",\"MaDK\":46466,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":12,\"TenCa\":\"Fixture Task9 ca 12\",\"GioBatDau\":{\"Ticks\":468000000000,\"Days\":0,\"Hours\":13,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.54166666666666663,\"TotalHours\":13,\"TotalMilliseconds\":46800000,\"TotalMinutes\":780,\"TotalSeconds\":46800},\"GioKetThuc\":{\"Ticks\":504000000000,\"Days\":0,\"Hours\":14,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.58333333333333326,\"TotalHours\":14,\"TotalMilliseconds\":50400000,\"TotalMinutes\":840,\"TotalSeconds\":50400},\"TrangThai\":\"DaHuy\",\"SoBuoiConLai\":0,\"MaBuoiTap\":null,\"NoiDungTap\":null,\"GhiChuTienDo\":null},{\"MaLichHen\":64801,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":1,\"HoTenHoiVien\":\"Fixture Task9 HV 1\",\"MaDK\":2,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":1,\"TenCa\":\"Fixture Task9 ca 1\",\"GioBatDau\":{\"Ticks\":612000000000,\"Days\":0,\"Hours\":17,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.70833333333333326,\"TotalHours\":17,\"TotalMilliseconds\":61200000,\"TotalMinutes\":1020,\"TotalSeconds\":61200},\"GioKetThuc\":{\"Ticks\":648000000000,\"Days\":0,\"Hours\":18,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.75,\"TotalHours\":18,\"TotalMilliseconds\":64800000,\"TotalMinutes\":1080,\"TotalSeconds\":64800},\"TrangThai\":\"HoanThanh\",\"SoBuoiConLai\":0,\"MaBuoiTap\":64801,\"NoiDungTap\":\"Buổi PT tổng hợp Task 9\",\"GhiChuTienDo\":\"Dữ liệu sinh để chuẩn bị KB2/KB6\"},{\"MaLichHen\":568521,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":1,\"HoTenHoiVien\":\"Fixture Task9 HV 1\",\"MaDK\":2,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":1,\"TenCa\":\"Fixture Task9 ca 1\",\"GioBatDau\":{\"Ticks\":612000000000,\"Days\":0,\"Hours\":17,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.70833333333333326,\"TotalHours\":17,\"TotalMilliseconds\":61200000,\"TotalMinutes\":1020,\"TotalSeconds\":61200},\"GioKetThuc\":{\"Ticks\":648000000000,\"Days\":0,\"Hours\":18,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.75,\"TotalHours\":18,\"TotalMilliseconds\":64800000,\"TotalMinutes\":1080,\"TotalSeconds\":64800},\"TrangThai\":\"DaHuy\",\"SoBuoiConLai\":0,\"MaBuoiTap\":null,\"NoiDungTap\":null,\"GhiChuTienDo\":null},{\"MaLichHen\":65185,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":385,\"HoTenHoiVien\":\"Fixture Task9 HV 385\",\"MaDK\":4226,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":2,\"TenCa\":\"Fixture Task9 ca 2\",\"GioBatDau\":{\"Ticks\":648000000000,\"Days\":0,\"Hours\":18,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.75,\"TotalHours\":18,\"TotalMilliseconds\":64800000,\"TotalMinutes\":1080,\"TotalSeconds\":64800},\"GioKetThuc\":{\"Ticks\":684000000000,\"Days\":0,\"Hours\":19,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.79166666666666663,\"TotalHours\":19,\"TotalMilliseconds\":68400000,\"TotalMinutes\":1140,\"TotalSeconds\":68400},\"TrangThai\":\"HoanThanh\",\"SoBuoiConLai\":0,\"MaBuoiTap\":65185,\"NoiDungTap\":\"Buổi PT tổng hợp Task 9\",\"GhiChuTienDo\":\"Dữ liệu sinh để chuẩn bị KB2/KB6\"},{\"MaLichHen\":65569,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":769,\"HoTenHoiVien\":\"Fixture Task9 HV 769\",\"MaDK\":8450,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":3,\"TenCa\":\"Fixture Task9 ca 3\",\"GioBatDau\":{\"Ticks\":684000000000,\"Days\":0,\"Hours\":19,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.79166666666666663,\"TotalHours\":19,\"TotalMilliseconds\":68400000,\"TotalMinutes\":1140,\"TotalSeconds\":68400},\"GioKetThuc\":{\"Ticks\":720000000000,\"Days\":0,\"Hours\":20,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.83333333333333326,\"TotalHours\":20,\"TotalMilliseconds\":72000000,\"TotalMinutes\":1200,\"TotalSeconds\":72000},\"TrangThai\":\"HoanThanh\",\"SoBuoiConLai\":0,\"MaBuoiTap\":65569,\"NoiDungTap\":\"Buổi PT tổng hợp Task 9\",\"GhiChuTienDo\":\"Dữ liệu sinh để chuẩn bị KB2/KB6\"},{\"MaLichHen\":65953,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":1153,\"HoTenHoiVien\":\"Fixture Task9 HV 1153\",\"MaDK\":12674,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":4,\"TenCa\":\"Fixture Task9 ca 4\",\"GioBatDau\":{\"Ticks\":720000000000,\"Days\":0,\"Hours\":20,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.83333333333333326,\"TotalHours\":20,\"TotalMilliseconds\":72000000,\"TotalMinutes\":1200,\"TotalSeconds\":72000},\"GioKetThuc\":{\"Ticks\":756000000000,\"Days\":0,\"Hours\":21,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.875,\"TotalHours\":21,\"TotalMilliseconds\":75600000,\"TotalMinutes\":1260,\"TotalSeconds\":75600},\"TrangThai\":\"HoanThanh\",\"SoBuoiConLai\":0,\"MaBuoiTap\":65953,\"NoiDungTap\":\"Buổi PT tổng hợp Task 9\",\"GhiChuTienDo\":\"Dữ liệu sinh để chuẩn bị KB2/KB6\"}]]"
+                          },
+                    "B":  {
+                              "KB2":  "[{\"MaHV\":1,\"MaDK\":11,\"MaHLV\":1,\"MaCN\":1,\"NgayTap\":\"2026-11-28T00:00:00.0000000\",\"MaCa\":5,\"TrangThai\":\"DaDat\",\"ThoiDiemHuy\":null,\"SoBuoiConLai\":1,\"SoDaDat\":1}]",
+                              "KB6":  "[[{\"MaLichHen\":64705,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":4225,\"HoTenHoiVien\":\"Fixture Task9 HV 4225\",\"MaDK\":46466,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":12,\"TenCa\":\"Fixture Task9 ca 12\",\"GioBatDau\":{\"Ticks\":468000000000,\"Days\":0,\"Hours\":13,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.54166666666666663,\"TotalHours\":13,\"TotalMilliseconds\":46800000,\"TotalMinutes\":780,\"TotalSeconds\":46800},\"GioKetThuc\":{\"Ticks\":504000000000,\"Days\":0,\"Hours\":14,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.58333333333333326,\"TotalHours\":14,\"TotalMilliseconds\":50400000,\"TotalMinutes\":840,\"TotalSeconds\":50400},\"TrangThai\":\"HoanThanh\",\"SoBuoiConLai\":0,\"MaBuoiTap\":64705,\"NoiDungTap\":\"Buổi PT tổng hợp Task 9\",\"GhiChuTienDo\":\"Dữ liệu sinh để chuẩn bị KB2/KB6\"},{\"MaLichHen\":568425,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":4225,\"HoTenHoiVien\":\"Fixture Task9 HV 4225\",\"MaDK\":46466,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":12,\"TenCa\":\"Fixture Task9 ca 12\",\"GioBatDau\":{\"Ticks\":468000000000,\"Days\":0,\"Hours\":13,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.54166666666666663,\"TotalHours\":13,\"TotalMilliseconds\":46800000,\"TotalMinutes\":780,\"TotalSeconds\":46800},\"GioKetThuc\":{\"Ticks\":504000000000,\"Days\":0,\"Hours\":14,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.58333333333333326,\"TotalHours\":14,\"TotalMilliseconds\":50400000,\"TotalMinutes\":840,\"TotalSeconds\":50400},\"TrangThai\":\"DaHuy\",\"SoBuoiConLai\":0,\"MaBuoiTap\":null,\"NoiDungTap\":null,\"GhiChuTienDo\":null},{\"MaLichHen\":64801,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":1,\"HoTenHoiVien\":\"Fixture Task9 HV 1\",\"MaDK\":2,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":1,\"TenCa\":\"Fixture Task9 ca 1\",\"GioBatDau\":{\"Ticks\":612000000000,\"Days\":0,\"Hours\":17,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.70833333333333326,\"TotalHours\":17,\"TotalMilliseconds\":61200000,\"TotalMinutes\":1020,\"TotalSeconds\":61200},\"GioKetThuc\":{\"Ticks\":648000000000,\"Days\":0,\"Hours\":18,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.75,\"TotalHours\":18,\"TotalMilliseconds\":64800000,\"TotalMinutes\":1080,\"TotalSeconds\":64800},\"TrangThai\":\"HoanThanh\",\"SoBuoiConLai\":0,\"MaBuoiTap\":64801,\"NoiDungTap\":\"Buổi PT tổng hợp Task 9\",\"GhiChuTienDo\":\"Dữ liệu sinh để chuẩn bị KB2/KB6\"},{\"MaLichHen\":568521,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":1,\"HoTenHoiVien\":\"Fixture Task9 HV 1\",\"MaDK\":2,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":1,\"TenCa\":\"Fixture Task9 ca 1\",\"GioBatDau\":{\"Ticks\":612000000000,\"Days\":0,\"Hours\":17,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.70833333333333326,\"TotalHours\":17,\"TotalMilliseconds\":61200000,\"TotalMinutes\":1020,\"TotalSeconds\":61200},\"GioKetThuc\":{\"Ticks\":648000000000,\"Days\":0,\"Hours\":18,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.75,\"TotalHours\":18,\"TotalMilliseconds\":64800000,\"TotalMinutes\":1080,\"TotalSeconds\":64800},\"TrangThai\":\"DaHuy\",\"SoBuoiConLai\":0,\"MaBuoiTap\":null,\"NoiDungTap\":null,\"GhiChuTienDo\":null},{\"MaLichHen\":65185,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":385,\"HoTenHoiVien\":\"Fixture Task9 HV 385\",\"MaDK\":4226,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":2,\"TenCa\":\"Fixture Task9 ca 2\",\"GioBatDau\":{\"Ticks\":648000000000,\"Days\":0,\"Hours\":18,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.75,\"TotalHours\":18,\"TotalMilliseconds\":64800000,\"TotalMinutes\":1080,\"TotalSeconds\":64800},\"GioKetThuc\":{\"Ticks\":684000000000,\"Days\":0,\"Hours\":19,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.79166666666666663,\"TotalHours\":19,\"TotalMilliseconds\":68400000,\"TotalMinutes\":1140,\"TotalSeconds\":68400},\"TrangThai\":\"HoanThanh\",\"SoBuoiConLai\":0,\"MaBuoiTap\":65185,\"NoiDungTap\":\"Buổi PT tổng hợp Task 9\",\"GhiChuTienDo\":\"Dữ liệu sinh để chuẩn bị KB2/KB6\"},{\"MaLichHen\":65569,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":769,\"HoTenHoiVien\":\"Fixture Task9 HV 769\",\"MaDK\":8450,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":3,\"TenCa\":\"Fixture Task9 ca 3\",\"GioBatDau\":{\"Ticks\":684000000000,\"Days\":0,\"Hours\":19,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.79166666666666663,\"TotalHours\":19,\"TotalMilliseconds\":68400000,\"TotalMinutes\":1140,\"TotalSeconds\":68400},\"GioKetThuc\":{\"Ticks\":720000000000,\"Days\":0,\"Hours\":20,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.83333333333333326,\"TotalHours\":20,\"TotalMilliseconds\":72000000,\"TotalMinutes\":1200,\"TotalSeconds\":72000},\"TrangThai\":\"HoanThanh\",\"SoBuoiConLai\":0,\"MaBuoiTap\":65569,\"NoiDungTap\":\"Buổi PT tổng hợp Task 9\",\"GhiChuTienDo\":\"Dữ liệu sinh để chuẩn bị KB2/KB6\"},{\"MaLichHen\":65953,\"MaHLV\":1,\"HoTenHLV\":\"Fixture Task9 PT 1\",\"MaHV\":1153,\"HoTenHoiVien\":\"Fixture Task9 HV 1153\",\"MaDK\":12674,\"MaCN\":1,\"NgayTap\":\"2026-01-04T00:00:00.0000000\",\"MaCa\":4,\"TenCa\":\"Fixture Task9 ca 4\",\"GioBatDau\":{\"Ticks\":720000000000,\"Days\":0,\"Hours\":20,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.83333333333333326,\"TotalHours\":20,\"TotalMilliseconds\":72000000,\"TotalMinutes\":1200,\"TotalSeconds\":72000},\"GioKetThuc\":{\"Ticks\":756000000000,\"Days\":0,\"Hours\":21,\"Milliseconds\":0,\"Minutes\":0,\"Seconds\":0,\"TotalDays\":0.875,\"TotalHours\":21,\"TotalMilliseconds\":75600000,\"TotalMinutes\":1260,\"TotalSeconds\":75600},\"TrangThai\":\"HoanThanh\",\"SoBuoiConLai\":0,\"MaBuoiTap\":65953,\"NoiDungTap\":\"Buổi PT tổng hợp Task 9\",\"GhiChuTienDo\":\"Dữ liệu sinh để chuẩn bị KB2/KB6\"}]]"
+                          }
+                },
+    "IndexAB":  {
+                    "A":  [
+                              {
+                                  "name":  "PK_LICH_HEN_PT",
+                                  "type_desc":  "CLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  false,
+                                  "filter_definition":  null,
+                                  "Cot":  "MaLichHen",
+                                  "key_ordinal":  1,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HLV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "MaHLV",
+                                  "key_ordinal":  1,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HLV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "NgayTap",
+                                  "key_ordinal":  2,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HLV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "MaCa",
+                                  "key_ordinal":  3,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "MaHV",
+                                  "key_ordinal":  1,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "NgayTap",
+                                  "key_ordinal":  2,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "MaCa",
+                                  "key_ordinal":  3,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              }
+                          ],
+                    "B":  [
+                              {
+                                  "name":  "IX_TASK7_PT_DaDat_MaDK",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  false,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]=N\u0027DaDat\u0027)",
+                                  "Cot":  "MaDK",
+                                  "key_ordinal":  1,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "IX_TASK7_PT_HLV_NgayTap",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  false,
+                                  "is_disabled":  false,
+                                  "has_filter":  false,
+                                  "filter_definition":  null,
+                                  "Cot":  "MaCN",
+                                  "key_ordinal":  0,
+                                  "is_included_column":  true,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "IX_TASK7_PT_HLV_NgayTap",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  false,
+                                  "is_disabled":  false,
+                                  "has_filter":  false,
+                                  "filter_definition":  null,
+                                  "Cot":  "MaDK",
+                                  "key_ordinal":  0,
+                                  "is_included_column":  true,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "IX_TASK7_PT_HLV_NgayTap",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  false,
+                                  "is_disabled":  false,
+                                  "has_filter":  false,
+                                  "filter_definition":  null,
+                                  "Cot":  "MaHV",
+                                  "key_ordinal":  0,
+                                  "is_included_column":  true,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "IX_TASK7_PT_HLV_NgayTap",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  false,
+                                  "is_disabled":  false,
+                                  "has_filter":  false,
+                                  "filter_definition":  null,
+                                  "Cot":  "TrangThai",
+                                  "key_ordinal":  0,
+                                  "is_included_column":  true,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "IX_TASK7_PT_HLV_NgayTap",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  false,
+                                  "is_disabled":  false,
+                                  "has_filter":  false,
+                                  "filter_definition":  null,
+                                  "Cot":  "MaHLV",
+                                  "key_ordinal":  1,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "IX_TASK7_PT_HLV_NgayTap",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  false,
+                                  "is_disabled":  false,
+                                  "has_filter":  false,
+                                  "filter_definition":  null,
+                                  "Cot":  "NgayTap",
+                                  "key_ordinal":  2,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "IX_TASK7_PT_HLV_NgayTap",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  false,
+                                  "is_disabled":  false,
+                                  "has_filter":  false,
+                                  "filter_definition":  null,
+                                  "Cot":  "MaCa",
+                                  "key_ordinal":  3,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "IX_TASK7_PT_HLV_NgayTap",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  false,
+                                  "is_disabled":  false,
+                                  "has_filter":  false,
+                                  "filter_definition":  null,
+                                  "Cot":  "MaLichHen",
+                                  "key_ordinal":  4,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "PK_LICH_HEN_PT",
+                                  "type_desc":  "CLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  false,
+                                  "filter_definition":  null,
+                                  "Cot":  "MaLichHen",
+                                  "key_ordinal":  1,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HLV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "MaHLV",
+                                  "key_ordinal":  1,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HLV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "NgayTap",
+                                  "key_ordinal":  2,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HLV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "MaCa",
+                                  "key_ordinal":  3,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "MaHV",
+                                  "key_ordinal":  1,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "NgayTap",
+                                  "key_ordinal":  2,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              },
+                              {
+                                  "name":  "UQ_LICH_HEN_PT_HV_NgayTap_MaCa",
+                                  "type_desc":  "NONCLUSTERED",
+                                  "is_unique":  true,
+                                  "is_disabled":  false,
+                                  "has_filter":  true,
+                                  "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)",
+                                  "Cot":  "MaCa",
+                                  "key_ordinal":  3,
+                                  "is_included_column":  false,
+                                  "is_descending_key":  false
+                              }
+                          ]
+                },
+    "SoDo":  [
+                 {
+                     "KB":  "KB2",
+                     "Ban":  "A",
+                     "Luot":  1,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  4988,
+                                     "CPU_us":  64272,
+                                     "Elapsed_us":  91393,
+                                     "CPU_ms":  64.272,
+                                     "Elapsed_ms":  91.393,
+                                     "ClientElapsed_ms":  92.8319,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x0500090061562F38E0828FAC5802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:20.5170000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB2",
+                     "Ban":  "A",
+                     "Luot":  2,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  4988,
+                                     "CPU_us":  64646,
+                                     "Elapsed_us":  65432,
+                                     "CPU_ms":  64.646,
+                                     "Elapsed_ms":  65.432,
+                                     "ClientElapsed_ms":  73.4631,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x0500090061562F38E0828FAC5802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:20.5170000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB2",
+                     "Ban":  "A",
+                     "Luot":  3,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  4988,
+                                     "CPU_us":  82110,
+                                     "Elapsed_us":  84608,
+                                     "CPU_ms":  82.11,
+                                     "Elapsed_ms":  84.608,
+                                     "ClientElapsed_ms":  87.3338,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x0500090061562F38E0828FAC5802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:20.5170000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB2",
+                     "Ban":  "A",
+                     "Luot":  4,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  4988,
+                                     "CPU_us":  74347,
+                                     "Elapsed_us":  77676,
+                                     "CPU_ms":  74.347,
+                                     "Elapsed_ms":  77.676,
+                                     "ClientElapsed_ms":  78.6843,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x0500090061562F38E0828FAC5802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:20.5170000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB2",
+                     "Ban":  "A",
+                     "Luot":  5,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  4988,
+                                     "CPU_us":  50954,
+                                     "Elapsed_us":  52182,
+                                     "CPU_ms":  50.954,
+                                     "Elapsed_ms":  52.182,
+                                     "ClientElapsed_ms":  53.948,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x0500090061562F38E0828FAC5802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:20.5170000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB6",
+                     "Ban":  "A",
+                     "Luot":  1,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  5082,
+                                     "CPU_us":  53595,
+                                     "Elapsed_us":  53603,
+                                     "CPU_ms":  53.595,
+                                     "Elapsed_ms":  53.603,
+                                     "ClientElapsed_ms":  55.4744,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:26.7300000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB6",
+                     "Ban":  "A",
+                     "Luot":  2,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  5082,
+                                     "CPU_us":  25661,
+                                     "Elapsed_us":  25662,
+                                     "CPU_ms":  25.661,
+                                     "Elapsed_ms":  25.662,
+                                     "ClientElapsed_ms":  26.6164,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:26.7300000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB6",
+                     "Ban":  "A",
+                     "Luot":  3,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  5082,
+                                     "CPU_us":  27275,
+                                     "Elapsed_us":  27276,
+                                     "CPU_ms":  27.275,
+                                     "Elapsed_ms":  27.276,
+                                     "ClientElapsed_ms":  28.0765,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:26.7300000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB6",
+                     "Ban":  "A",
+                     "Luot":  4,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  5077,
+                                     "CPU_us":  26315,
+                                     "Elapsed_us":  26316,
+                                     "CPU_ms":  26.315,
+                                     "Elapsed_ms":  26.316,
+                                     "ClientElapsed_ms":  28.2813,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:26.7300000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB6",
+                     "Ban":  "A",
+                     "Luot":  5,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  5072,
+                                     "CPU_us":  81457,
+                                     "Elapsed_us":  81461,
+                                     "CPU_ms":  81.457,
+                                     "Elapsed_ms":  81.461,
+                                     "ClientElapsed_ms":  85.1906,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:26.7300000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB2",
+                     "Ban":  "B",
+                     "Luot":  1,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  54,
+                                     "CPU_us":  4422,
+                                     "Elapsed_us":  7548,
+                                     "CPU_ms":  4.422,
+                                     "Elapsed_ms":  7.548,
+                                     "ClientElapsed_ms":  11.962,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x0500090061562F38E0828FAC5802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:20.5170000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB2",
+                     "Ban":  "B",
+                     "Luot":  2,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  54,
+                                     "CPU_us":  3293,
+                                     "Elapsed_us":  3909,
+                                     "CPU_ms":  3.293,
+                                     "Elapsed_ms":  3.909,
+                                     "ClientElapsed_ms":  5.6552,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x0500090061562F38E0828FAC5802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:20.5170000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB2",
+                     "Ban":  "B",
+                     "Luot":  3,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  54,
+                                     "CPU_us":  2905,
+                                     "Elapsed_us":  7890,
+                                     "CPU_ms":  2.905,
+                                     "Elapsed_ms":  7.89,
+                                     "ClientElapsed_ms":  9.4594,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x0500090061562F38E0828FAC5802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:20.5170000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB2",
+                     "Ban":  "B",
+                     "Luot":  4,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  54,
+                                     "CPU_us":  3039,
+                                     "Elapsed_us":  6804,
+                                     "CPU_ms":  3.039,
+                                     "Elapsed_ms":  6.804,
+                                     "ClientElapsed_ms":  8.9662,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x0500090061562F38E0828FAC5802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:20.5170000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB2",
+                     "Ban":  "B",
+                     "Luot":  5,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  54,
+                                     "CPU_us":  3164,
+                                     "Elapsed_us":  4702,
+                                     "CPU_ms":  3.164,
+                                     "Elapsed_ms":  4.702,
+                                     "ClientElapsed_ms":  6.5681,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x0500090061562F38E0828FAC5802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:20.5170000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB6",
+                     "Ban":  "B",
+                     "Luot":  1,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  85,
+                                     "CPU_us":  954,
+                                     "Elapsed_us":  955,
+                                     "CPU_ms":  0.954,
+                                     "Elapsed_ms":  0.955,
+                                     "ClientElapsed_ms":  4.5392,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:26.7300000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB6",
+                     "Ban":  "B",
+                     "Luot":  2,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  85,
+                                     "CPU_us":  1245,
+                                     "Elapsed_us":  1246,
+                                     "CPU_ms":  1.245,
+                                     "Elapsed_ms":  1.246,
+                                     "ClientElapsed_ms":  4.4027,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:26.7300000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB6",
+                     "Ban":  "B",
+                     "Luot":  3,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  85,
+                                     "CPU_us":  921,
+                                     "Elapsed_us":  922,
+                                     "CPU_ms":  0.921,
+                                     "Elapsed_ms":  0.922,
+                                     "ClientElapsed_ms":  4.4387,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:26.7300000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB6",
+                     "Ban":  "B",
+                     "Luot":  4,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  85,
+                                     "CPU_us":  955,
+                                     "Elapsed_us":  956,
+                                     "CPU_ms":  0.955,
+                                     "Elapsed_ms":  0.956,
+                                     "ClientElapsed_ms":  4.3718,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:26.7300000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 },
+                 {
+                     "KB":  "KB6",
+                     "Ban":  "B",
+                     "Luot":  5,
+                     "Metrics":  {
+                                     "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                                     "LogicalReads":  85,
+                                     "CPU_us":  931,
+                                     "Elapsed_us":  932,
+                                     "CPU_ms":  0.931,
+                                     "Elapsed_ms":  0.932,
+                                     "ClientElapsed_ms":  2.1199,
+                                     "ExecutionCountDelta":  1,
+                                     "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                                     "CachedTime":  "2026-11-26T01:21:26.7300000"
+                                 },
+                     "DaKhoiPhuc":  true
+                 }
+             ],
+    "TrungVi":  [
+                    {
+                        "KB":  "KB2",
+                        "Ban":  "A",
+                        "SoLuot":  5,
+                        "LogicalReads":  4988,
+                        "CPU_ms":  64.646,
+                        "Elapsed_ms":  77.676,
+                        "ClientElapsed_ms":  78.6843
+                    },
+                    {
+                        "KB":  "KB2",
+                        "Ban":  "B",
+                        "SoLuot":  5,
+                        "LogicalReads":  54,
+                        "CPU_ms":  3.164,
+                        "Elapsed_ms":  6.804,
+                        "ClientElapsed_ms":  8.9662
+                    },
+                    {
+                        "KB":  "KB6",
+                        "Ban":  "A",
+                        "SoLuot":  5,
+                        "LogicalReads":  5082,
+                        "CPU_ms":  27.275,
+                        "Elapsed_ms":  27.276,
+                        "ClientElapsed_ms":  28.2813
+                    },
+                    {
+                        "KB":  "KB6",
+                        "Ban":  "B",
+                        "SoLuot":  5,
+                        "LogicalReads":  85,
+                        "CPU_ms":  0.954,
+                        "Elapsed_ms":  0.955,
+                        "ClientElapsed_ms":  4.4027
+                    }
+                ],
+    "IndexDaKhoiPhuc":  true,
+    "KetThucUTC":  "2026-11-25T18:21:53.2756074Z"
+}

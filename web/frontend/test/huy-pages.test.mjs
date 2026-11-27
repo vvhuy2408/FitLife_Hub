@@ -56,7 +56,11 @@ test('Member page runs independently of PT backend, maps InBody, saves rating, r
   globalThis.fetch = async (url, options) => {
     const path = new URL(url, 'http://local').pathname;
     if (path === '/api/huy/session') return Response.json({ data: { role: 'HoiVien', MaHV: 1, MaCN: 1, HoTen: 'Member A', TenCN: 'CN A' } });
-    if (path.endsWith('/dang-ky')) return Response.json({ data: [{ MaDK: 1, TenGoi: 'Gói riêng A', LoaiGoi: 'TronGoi', TrangThai: 'DangHoatDong' }] });
+    if (path.endsWith('/dang-ky')) return Response.json({ data: [
+      { MaDK: 1, TenGoi: 'Gói riêng A', LoaiGoi: 'TronGoi', TrangThai: 'DangHoatDong', TinhTrangSuDung: 'HetHan' },
+      { MaDK: 2, TenGoi: 'Gói PT đã giữ chỗ', LoaiGoi: 'GoiPT', TrangThai: 'DangHoatDong', TinhTrangSuDung: 'ConHieuLuc',
+        SoBuoiConLai: 1, SoBuoiDaDat: 1, SoBuoiKhaDung: 0 },
+    ] });
     if (path.endsWith('/check-in')) return Response.json({ data: [] });
     if (path.endsWith('/buoi-tap')) return Response.json({ data: [{ MaBuoiTap: 7, NoiDungTap: 'Session A', DaDanhGia: rated, SoSao: rated ? 5 : null }] });
     if (path.endsWith('/inbody')) return Response.json({ data: [{ MaInBody: 4, TyLeMo_PBF: 19.35, KhoiLuongCo_SMM: 31.25, BMI: 23.5 }] });
@@ -69,7 +73,11 @@ test('Member page runs independently of PT backend, maps InBody, saves rating, r
     await act(async () => app.context.setCurrentAccount({ id: 'demo-member', role: 'HoiVien', MaHV: 6 }));
     assert.ok(text(tree.toJSON()).includes('Gói PT 10 Buổi'));
     await connect(tree, 'member-token');
-    assert.ok(text(tree.toJSON()).includes('Gói riêng A'));
+    const badges = tree.root.findAll(node => node.type === 'span' && node.props.className?.startsWith('badge text-xs'));
+    assert.ok(badges.some(node => text(node) === 'Hết hạn' && !node.props.className.includes('emerald')));
+    assert.ok(badges.some(node => text(node) === 'Còn hiệu lực' && node.props.className.includes('emerald')));
+    assert.ok(text(tree.toJSON()).includes('Trạng thái hợp đồng: Đang hoạt động'));
+    assert.ok(text(tree.toJSON()).includes('Không còn buổi để đặt'));
     await act(async () => button(tree.root, 'Buổi tập, Đánh giá').props.onClick());
     assert.ok(text(tree.toJSON()).includes('19.35%'));
     await act(async () => button(tree.root, 'Gửi đánh giá').props.onClick());

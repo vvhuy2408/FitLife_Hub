@@ -1,0 +1,182 @@
+[
+    {
+        "KB":  "KB6",
+        "Ban":  "A",
+        "Luot":  1,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  5082,
+                        "CPU_us":  53595,
+                        "Elapsed_us":  53603,
+                        "CPU_ms":  53.595,
+                        "Elapsed_ms":  53.603,
+                        "ClientElapsed_ms":  55.4744,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-26T01:21:26.7300000"
+                    },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB6",
+        "Ban":  "A",
+        "Luot":  2,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  5082,
+                        "CPU_us":  25661,
+                        "Elapsed_us":  25662,
+                        "CPU_ms":  25.661,
+                        "Elapsed_ms":  25.662,
+                        "ClientElapsed_ms":  26.6164,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-26T01:21:26.7300000"
+                    },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB6",
+        "Ban":  "A",
+        "Luot":  3,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  5082,
+                        "CPU_us":  27275,
+                        "Elapsed_us":  27276,
+                        "CPU_ms":  27.275,
+                        "Elapsed_ms":  27.276,
+                        "ClientElapsed_ms":  28.0765,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-26T01:21:26.7300000"
+                    },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB6",
+        "Ban":  "A",
+        "Luot":  4,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  5077,
+                        "CPU_us":  26315,
+                        "Elapsed_us":  26316,
+                        "CPU_ms":  26.315,
+                        "Elapsed_ms":  26.316,
+                        "ClientElapsed_ms":  28.2813,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-26T01:21:26.7300000"
+                    },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB6",
+        "Ban":  "A",
+        "Luot":  5,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  5072,
+                        "CPU_us":  81457,
+                        "Elapsed_us":  81461,
+                        "CPU_ms":  81.457,
+                        "Elapsed_ms":  81.461,
+                        "ClientElapsed_ms":  85.1906,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-26T01:21:26.7300000"
+                    },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB6",
+        "Ban":  "B",
+        "Luot":  1,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  85,
+                        "CPU_us":  954,
+                        "Elapsed_us":  955,
+                        "CPU_ms":  0.954,
+                        "Elapsed_ms":  0.955,
+                        "ClientElapsed_ms":  4.5392,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-26T01:21:26.7300000"
+                    },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB6",
+        "Ban":  "B",
+        "Luot":  2,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  85,
+                        "CPU_us":  1245,
+                        "Elapsed_us":  1246,
+                        "CPU_ms":  1.245,
+                        "Elapsed_ms":  1.246,
+                        "ClientElapsed_ms":  4.4027,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-26T01:21:26.7300000"
+                    },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB6",
+        "Ban":  "B",
+        "Luot":  3,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  85,
+                        "CPU_us":  921,
+                        "Elapsed_us":  922,
+                        "CPU_ms":  0.921,
+                        "Elapsed_ms":  0.922,
+                        "ClientElapsed_ms":  4.4387,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-26T01:21:26.7300000"
+                    },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB6",
+        "Ban":  "B",
+        "Luot":  4,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  85,
+                        "CPU_us":  955,
+                        "Elapsed_us":  956,
+                        "CPU_ms":  0.955,
+                        "Elapsed_ms":  0.956,
+                        "ClientElapsed_ms":  4.3718,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-26T01:21:26.7300000"
+                    },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB6",
+        "Ban":  "B",
+        "Luot":  5,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  85,
+                        "CPU_us":  931,
+                        "Elapsed_us":  932,
+                        "CPU_ms":  0.931,
+                        "Elapsed_ms":  0.932,
+                        "ClientElapsed_ms":  2.1199,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x05000900B72FE83DD0E842D65802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-26T01:21:26.7300000"
+                    },
+        "DaKhoiPhuc":  true
+    }
+]
