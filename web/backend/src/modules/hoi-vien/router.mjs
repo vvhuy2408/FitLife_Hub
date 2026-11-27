@@ -2,15 +2,17 @@ import { Router, json } from 'express';
 import { ApiError, errorHandler } from '../../utils/api-errors.mjs';
 import { fields, id, dateRange } from '../../utils/huy-validation.mjs';
 import { requireHuySession } from '../../middleware/huy-session.mjs';
+import { mountRegistrationRoutes } from './registration.mjs';
 
 export function createMemberRouter({ repository, sessionRepository, authenticate }) {
   if (!repository || typeof authenticate !== 'function') throw new TypeError('Cần repository và authenticate.');
   const router = Router();
   // Chỉ nhận route của Huy; các module còn lại đi tiếp tới router của chủ sở hữu.
-  const owns = /^\/(?:huy\/session|hoi-vien\/[^/]+\/(?:dang-ky|check-in|buoi-tap|inbody)|buoi-tap\/[^/]+\/danh-gia)\/?$/;
+  const owns = /^\/(?:huy\/session|hoi-vien(?:\/[^/]+\/(?:dang-ky|check-in|buoi-tap|inbody|the))?|buoi-tap\/[^/]+\/danh-gia)\/?$/;
   router.use((req, _res, next) => next(owns.test(req.path) ? undefined : 'router'));
   router.use(json({ limit: '8kb', strict: true }));
   router.use(authenticate, requireHuySession(sessionRepository));
+  mountRegistrationRoutes(router, repository);
   const member = req => {
     if (req.principal.role !== 'HoiVien') throw new ApiError(403, 'FORBIDDEN', 'Lịch sử và đánh giá chỉ dành cho hội viên đang đăng nhập.');
     if (req.params.maHV !== undefined && id(req.params.maHV, true) !== req.principal.maHV)

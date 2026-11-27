@@ -1,5 +1,31 @@
 # Task 8 — Huy: API check-in, lịch sử và đánh giá hội viên
 
+## CN01 — Đăng ký hội viên và quản lý thẻ (27/11/2026)
+
+- Lễ tân vào **Kiểm Soát Cổng → Đăng ký HV & Thẻ QR (CN01)**. Tab hiện trong chế độ đăng nhập chung và chế độ token. Giao diện dùng lại `card`, `input-field`, `btn-primary`, màu và bố cục hiện có.
+- Tạo hồ sơ trước; SQL tạo cùng tài khoản Loyalty Silver 0 điểm trong một transaction. Chưa tạo thẻ ở bước này. Sau đó sang màn bán gói, tìm theo SĐT và thanh toán; quay lại CN01, tìm hồ sơ rồi cấp thẻ. Thẻ hiển thị ảnh QR tạo tại máy, cùng mã để nhập vào màn check-in; chưa có QR động hoặc camera quét thật.
+- Tra cứu chính xác bằng một mã hội viên/SĐT/CCCD để quản lý thẻ. Khóa/mở thẻ theo mã thẻ thuộc đúng hội viên. Cấp lại: khóa thẻ đang hoạt động, rồi cấp thẻ mới; giữ lịch sử và thẻ cũ. SQL vẫn kiểm tra tối đa một thẻ hoạt động.
+- Mã nhân viên/chi nhánh tạo hồ sơ lấy từ phiên đã xác thực, không nhận từ form. Chỉ lễ tân sử dụng API CN01; hội viên và quản lý bị từ chối. SQL kiểm tra tuổi đủ 16, định danh duy nhất và đăng ký gói đã thanh toán trước cấp/mở thẻ.
+- Khi mất phản hồi ghi, giao diện chặn gửi lại và yêu cầu tra cứu hồ sơ/tải lại thẻ. Không tự retry. Đây là đăng ký hồ sơ nghiệp vụ, chưa tự cấp tài khoản đăng nhập cho hội viên mới.
+
+API mới dùng backend chung:
+
+| Method và đường dẫn | Nội dung |
+| --- | --- |
+| `POST /api/hoi-vien` | Body `{HoTen,SDT,CCCD,NgaySinh,GioiTinh,Email?}`; trả `{data:{MaHV}}` |
+| `GET /api/hoi-vien?maHV=...` | Hoặc duy nhất `SDT=...`/`CCCD=...`; trả hồ sơ, Loyalty, `DaMuaGoi`, danh sách `The` |
+| `POST /api/hoi-vien/:maHV/the` | `{thaoTac:'CAP'}` hoặc `{thaoTac:'KHOA'|'MO_KHOA',maThe}` |
+
+CSDL đang dùng cần cài `sql/04-procedure-function/task7-hoi-vien-the.sql` sau schema/danh mục có sẵn. Nếu đã cài Task 7 của Huy thì không cần tạo lại chức năng SQL. Với login dịch vụ dùng role `fitlife_huy_api`, DBA chạy thêm `src/modules/hoi-vien/quyen-service-cn01.sql` sau `quyen-service-huy.sql`. Script này chỉ cấp SELECT/EXECUTE cần thiết, không cấp ghi trực tiếp vào bảng. Không chạy `Final.sql` vào CSDL đang sử dụng. `demo:setup:huy` đã bổ sung SP CN01 và hạng Silver cho CSDL demo mới; không ghi đè `.env` hiện có.
+
+Kiểm thử từ `web/backend`: `npm run test:cn01`, `npm run test:sql:cn01`, `npm run test:browser:cn01`. Hai lệnh sau dựng/xóa CSDL GUID riêng bằng Windows Authentication, mặc định `localhost`; không dùng `.env` của CSDL nhóm. Browser runner dùng Edge headless, cổng 5189 và dependency của frontend, lưu ảnh/JSON tại `.local/cn01/`. Thanh toán trong browser runner gọi API thật; không gọi đây là kiểm thử giao diện bán gói. Frontend: `npm run test:huy` và `npm run build`.
+
+Lượt kiểm ngày 27/11/2026: backend chung 90/90, React Huy/PT/CN01 10/10, HTTP/SQL CN01 7 nhóm (Node đếm 8/8), Edge headless 1/1, build đạt và `git diff --check` đạt. Đã chạy thêm browser runner trên một CSDL GUID mới nạp bằng `scripts/nap-task5-chung.ps1` của nhóm: đăng nhập lễ tân 49, tạo hồ sơ, thanh toán qua API, cấp/khóa/mở/cấp lại và check-in đều đạt. Đây là bộ seed chung trong CSDL thử riêng, không phải sửa CSDL nhóm đang dùng hoặc nghiệm thu toàn web.
+
+Để lặp lại với seed chung, tại `web/backend` trong PowerShell đặt `$env:CN01_SHARED_SEED='true'`, chạy `npm run test:browser:cn01`, rồi `Remove-Item Env:CN01_SHARED_SEED`. Ảnh/JSON của chế độ này nằm tại `.local/cn01-shared-seed/`; mặc định vẫn dùng fixture nhỏ. Runner seed chung cần PowerShell và Windows Authentication.
+
+SQL thực tế là Server 2025 `17.0.1155.3`, compatibility 160; chưa kiểm SQL Server 2022 hoặc HTTP với login dịch vụ ít quyền thật. Role dịch vụ mới kiểm tra quyền bằng user `WITHOUT LOGIN`. CSDL thử được xóa sau chạy. Build còn cảnh báo bundle lớn có sẵn.
+
 Phần Huy theo [Task mức vật lí, mục Task 8](https://docs.google.com/document/d/1h3XpW390-X94S38uXVKm8uXky6ogvPOZkra0vC9Hn1M/edit): viết API Node.js, nối màn check-in và lịch sử/đánh giá vào frontend chung của Mỹ. Dùng lại `sp_KiemTraCheckIn`, các truy vấn KB7 của Huy và `sp_GuiDanhGiaPT` của Vỹ. Không đổi SQL nghiệp vụ PT, màn bán gói hoặc báo cáo của thành viên khác; phần khung backend/xác thực được ghép chung và có kiểm thử hồi quy PT.
 
 ## Chạy bản demo riêng đã chuẩn bị
