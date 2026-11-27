@@ -9,9 +9,10 @@ export function validateIdentities(identities) {
   }
   const hashes = new Set();
   return identities.map(identity => {
-    const idField = { HoiVien: 'maHV', PT: 'maHLV', LeTan: 'maNV', QuanLy: 'maNV', ThietBi: 'maThietBi' }[identity.role];
+    const idField = { HoiVien: 'maHV', PT: 'maHLV', LeTan: 'maNV', QuanLy: 'maNV', NhanVienBanHang: 'maNV', ThietBi: 'maThietBi' }[identity.role];
     const id = idField && identity[idField];
-    const branchScoped = ['LeTan', 'QuanLy'].includes(identity.role);
+    // NhanVienBanHang: thêm cho màn bán lẻ CN11 (Quyên, 27/11/2026).
+    const branchScoped = ['LeTan', 'QuanLy', 'NhanVienBanHang'].includes(identity.role);
     if (!idField || !Number.isInteger(id) || id <= 0 || id > 2147483647 ||
         (branchScoped && (!Number.isInteger(identity.maCN) || identity.maCN <= 0 || identity.maCN > 2147483647)) ||
         !/^[a-f0-9]{64}$/i.test(identity.tokenHash) || hashes.has(identity.tokenHash.toLowerCase())) {

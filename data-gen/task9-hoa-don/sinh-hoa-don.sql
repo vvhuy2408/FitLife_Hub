@@ -1,5 +1,6 @@
 -- Task 9 / Quyên. Sinh hóa đơn, chi tiết, voucher, Loyalty, chi tiêu tháng và kho cho bộ dữ liệu lớn.
--- Phiên bản: task9-quyen-v2 (v2: băm/thứ tự theo khóa cố định, không theo IDENTITY). Chạy SAU bước 1 của Huy (task9-hoi-vien-goi.sql) và TRƯỚC bước 2 (task9-dang-ky-the.sql).
+-- Phiên bản: task9-quyen-v3 (v3: tên sản phẩm, vé Spa, ưu đãi như dữ liệu thật, bỏ tiền tố T9-QUYEN; lấy mã qua OUTPUT thay cho tìm theo tên.
+--   v2: băm/thứ tự theo khóa cố định, không theo IDENTITY). Chạy SAU bước 1 của Huy (task9-hoi-vien-goi.sql) và TRƯỚC bước 2 (task9-dang-ky-the.sql).
 -- Nếu chưa có schema task9_huy: chỉ sinh bán lẻ/vé Spa cho hội viên đã có, không lập hóa đơn gói.
 --
 -- Quy ước thời gian: ngày nghiệp vụ theo giờ Việt Nam (UTC+7); DATETIME2 lưu UTC.
@@ -54,7 +55,7 @@ SELECT CONVERT(BIGINT, CONVERT(BINARY(4), HASHBYTES(''SHA2_256'',
         PhienBan VARCHAR(30) NOT NULL, Seed INT NOT NULL, TuNgay DATE NOT NULL, DenNgay DATE NOT NULL,
         BanLeMoiNgay INT NOT NULL, SpaMoiNgay INT NOT NULL, TyLeVangLai INT NOT NULL, BuocDiemDoi INT NOT NULL,
         BatDauUTC DATETIME2(0) NOT NULL);
-    INSERT task9_quyen.CauHinh VALUES ('task9-quyen-v2', @Seed, @TuNgay, @DenNgay, @BanLeMoiNgay,
+    INSERT task9_quyen.CauHinh VALUES ('task9-quyen-v3', @Seed, @TuNgay, @DenNgay, @BanLeMoiNgay,
         @SpaMoiNgay, @TyLeVangLai, @BuocDiemDoi, SYSUTCDATETIME());
 
     CREATE TABLE task9_quyen.So (N INT NOT NULL PRIMARY KEY);
@@ -93,42 +94,47 @@ BEGIN TRY
        OR NOT EXISTS (SELECT 1 FROM dbo.HANG_HOI_VIEN WHERE TenHang = N'Silver' AND ChiTieuTu = 0)
         THROW 59710, N'HANG_HOI_VIEN phải có Silver (từ 0), Gold, Platinum.', 1;
 
-    -- Danh mục và sản phẩm dùng chung chuỗi (tiền tố T9-QUYEN để nhận diện dữ liệu sinh).
+    -- Danh mục và sản phẩm dùng chung chuỗi. Tên như dữ liệu thật; mã lấy qua OUTPUT nên không cần tiền tố nhận diện.
     CREATE TABLE task9_quyen.SanPham (STT INT NOT NULL PRIMARY KEY, MaSP INT NULL, TenSP NVARCHAR(150) NOT NULL,
         TenDM NVARCHAR(100) NOT NULL, GiaBan DECIMAL(18,0) NOT NULL, TrongSo INT NOT NULL);
     INSERT task9_quyen.SanPham (STT, TenSP, TenDM, GiaBan, TrongSo) VALUES
-        ( 1, N'T9-QUYEN Nước suối 500ml',          N'Đồ uống',             10000, 5),
-        ( 2, N'T9-QUYEN Nước điện giải 600ml',     N'Đồ uống',             25000, 3),
-        ( 3, N'T9-QUYEN Trà xanh không độ 455ml',  N'Đồ uống',             15000, 4),
-        ( 4, N'T9-QUYEN Cà phê đen đá',            N'Đồ uống',             25000, 3),
-        ( 5, N'T9-QUYEN Sinh tố chuối bơ',         N'Đồ uống',             45000, 2),
-        ( 6, N'T9-QUYEN Nước ép cam',              N'Đồ uống',             40000, 2),
-        ( 7, N'T9-QUYEN Sữa đạm 350ml',            N'Đồ uống',             55000, 2),
-        ( 8, N'T9-QUYEN Thanh năng lượng',         N'Thực phẩm bổ sung',   35000, 3),
-        ( 9, N'T9-QUYEN Protein bar',              N'Thực phẩm bổ sung',   50000, 3),
-        (10, N'T9-QUYEN Whey gói đơn 35g',         N'Thực phẩm bổ sung',   45000, 2),
-        (11, N'T9-QUYEN BCAA 400g',                N'Thực phẩm bổ sung',  650000, 1),
-        (12, N'T9-QUYEN Creatine 300g',            N'Thực phẩm bổ sung',  550000, 1),
-        (13, N'T9-QUYEN Whey Protein 1kg',         N'Thực phẩm bổ sung',  950000, 1),
-        (14, N'T9-QUYEN Khăn tập thể thao',        N'Phụ kiện tập luyện',  50000, 2),
-        (15, N'T9-QUYEN Bình nước 750ml',          N'Phụ kiện tập luyện', 150000, 2),
-        (16, N'T9-QUYEN Găng tay tập',             N'Phụ kiện tập luyện', 180000, 1),
-        (17, N'T9-QUYEN Dây kháng lực',            N'Phụ kiện tập luyện', 220000, 1),
-        (18, N'T9-QUYEN Thảm yoga 6mm',            N'Phụ kiện tập luyện', 450000, 1),
-        (19, N'T9-QUYEN Bóng tập yoga 65cm',       N'Phụ kiện tập luyện', 350000, 1),
-        (20, N'T9-QUYEN Đai lưng tập tạ',          N'Phụ kiện tập luyện', 390000, 1);
+        ( 1, N'Nước suối 500ml',          N'Đồ uống',             10000, 5),
+        ( 2, N'Nước điện giải 600ml',     N'Đồ uống',             25000, 3),
+        ( 3, N'Trà xanh không độ 455ml',  N'Đồ uống',             15000, 4),
+        ( 4, N'Cà phê đen đá',            N'Đồ uống',             25000, 3),
+        ( 5, N'Sinh tố chuối bơ',         N'Đồ uống',             45000, 2),
+        ( 6, N'Nước ép cam',              N'Đồ uống',             40000, 2),
+        ( 7, N'Sữa đạm 350ml',            N'Đồ uống',             55000, 2),
+        ( 8, N'Thanh năng lượng',         N'Thực phẩm bổ sung',   35000, 3),
+        ( 9, N'Protein bar',              N'Thực phẩm bổ sung',   50000, 3),
+        (10, N'Whey gói đơn 35g',         N'Thực phẩm bổ sung',   45000, 2),
+        (11, N'BCAA 400g',                N'Thực phẩm bổ sung',  650000, 1),
+        (12, N'Creatine 300g',            N'Thực phẩm bổ sung',  550000, 1),
+        (13, N'Whey Protein 1kg',         N'Thực phẩm bổ sung',  950000, 1),
+        (14, N'Khăn tập thể thao',        N'Phụ kiện tập luyện',  50000, 2),
+        (15, N'Bình nước 750ml',          N'Phụ kiện tập luyện', 150000, 2),
+        (16, N'Găng tay tập',             N'Phụ kiện tập luyện', 180000, 1),
+        (17, N'Dây kháng lực',            N'Phụ kiện tập luyện', 220000, 1),
+        (18, N'Thảm yoga 6mm',            N'Phụ kiện tập luyện', 450000, 1),
+        (19, N'Bóng tập yoga 65cm',       N'Phụ kiện tập luyện', 350000, 1),
+        (20, N'Đai lưng tập tạ',          N'Phụ kiện tập luyện', 390000, 1);
 
     INSERT dbo.DANH_MUC_SP (TenDM)
     SELECT DISTINCT s.TenDM FROM task9_quyen.SanPham s
     WHERE NOT EXISTS (SELECT 1 FROM dbo.DANH_MUC_SP d WHERE d.TenDM = s.TenDM);
 
+    -- Lấy MaSP qua OUTPUT: chỉ ghép với dòng vừa thêm, không nhầm sản phẩm trùng tên có sẵn trong CSDL.
+    DECLARE @SPMoi TABLE (MaSP INT NOT NULL, TenSP NVARCHAR(150) NOT NULL);
     INSERT dbo.SAN_PHAM (TenSP, MaDM, GiaBan)
+    OUTPUT inserted.MaSP, inserted.TenSP INTO @SPMoi
     SELECT s.TenSP, d.MaDM, s.GiaBan
     FROM task9_quyen.SanPham s
     CROSS APPLY (SELECT MIN(MaDM) AS MaDM FROM dbo.DANH_MUC_SP x WHERE x.TenDM = s.TenDM) d
     ORDER BY s.STT;
 
-    UPDATE s SET MaSP = p.MaSP FROM task9_quyen.SanPham s JOIN dbo.SAN_PHAM p ON p.TenSP = s.TenSP;
+    UPDATE s SET MaSP = p.MaSP FROM task9_quyen.SanPham s JOIN @SPMoi p ON p.TenSP = s.TenSP;
+    IF EXISTS (SELECT 1 FROM task9_quyen.SanPham WHERE MaSP IS NULL)
+        THROW 59705, N'Không ghép được mã cho sản phẩm vừa thêm.', 1;
 
     -- Ô chọn sản phẩm có trọng số: sản phẩm rẻ được chọn nhiều hơn.
     CREATE TABLE task9_quyen.OSanPham (O INT NOT NULL PRIMARY KEY, STTSP INT NOT NULL);
@@ -137,21 +143,25 @@ BEGIN TRY
     FROM task9_quyen.SanPham s JOIN task9_quyen.So n ON n.N <= s.TrongSo;
 
     -- Vé Spa lẻ của bộ sinh.
-    INSERT dbo.GOI_DICH_VU (TenGoi, LoaiGoi, ThoiHanThang, SoBuoiPT, GiaTien)
-    VALUES (N'T9-QUYEN Vé Spa lẻ 1 lượt', N'VeSpaLe', NULL, NULL, 399000);
     CREATE TABLE task9_quyen.Goi (VaiTro VARCHAR(10) NOT NULL PRIMARY KEY, MaGoi INT NOT NULL, GiaTien DECIMAL(18,0) NOT NULL);
-    INSERT task9_quyen.Goi SELECT 'SPA', MaGoi, GiaTien FROM dbo.GOI_DICH_VU WHERE TenGoi = N'T9-QUYEN Vé Spa lẻ 1 lượt';
+    INSERT dbo.GOI_DICH_VU (TenGoi, LoaiGoi, ThoiHanThang, SoBuoiPT, GiaTien)
+    OUTPUT 'SPA', inserted.MaGoi, inserted.GiaTien INTO task9_quyen.Goi (VaiTro, MaGoi, GiaTien)
+    VALUES (N'Vé Spa lẻ 1 lượt', N'VeSpaLe', NULL, NULL, 399000);
 
     -- Ưu đãi đổi điểm.
-    INSERT dbo.UU_DAI_VOUCHER (TenUuDai, DiemCanDoi, GiaTriGiam, SoNgayHieuLuc, TrangThai) VALUES
-        (N'T9-QUYEN Giảm 50.000đ',  200,  50000, 30, N'KhaDung'),
-        (N'T9-QUYEN Giảm 100.000đ', 400, 100000, 30, N'KhaDung'),
-        (N'T9-QUYEN Giảm 300.000đ', 1000, 300000, 30, N'KhaDung');
+    -- Lấy MaUuDai qua OUTPUT: chỉ dùng 3 ưu đãi vừa thêm, không lẫn ưu đãi có sẵn.
+    DECLARE @UuDaiMoi TABLE (MaUuDai INT NOT NULL, DiemCanDoi INT NOT NULL, GiaTriGiam DECIMAL(18,0) NOT NULL, SoNgay INT NOT NULL);
+    INSERT dbo.UU_DAI_VOUCHER (TenUuDai, DiemCanDoi, GiaTriGiam, SoNgayHieuLuc, TrangThai)
+    OUTPUT inserted.MaUuDai, inserted.DiemCanDoi, inserted.GiaTriGiam, inserted.SoNgayHieuLuc INTO @UuDaiMoi
+    VALUES
+        (N'Giảm 50.000đ',  200,  50000, 30, N'KhaDung'),
+        (N'Giảm 100.000đ', 400, 100000, 30, N'KhaDung'),
+        (N'Giảm 300.000đ', 1000, 300000, 30, N'KhaDung');
     CREATE TABLE task9_quyen.UuDai (STT INT NOT NULL PRIMARY KEY, MaUuDai INT NOT NULL, DiemCanDoi INT NOT NULL,
         GiaTriGiam DECIMAL(18,0) NOT NULL, SoNgay INT NOT NULL);
     INSERT task9_quyen.UuDai
-    SELECT ROW_NUMBER() OVER (ORDER BY DiemCanDoi) - 1, MaUuDai, DiemCanDoi, GiaTriGiam, SoNgayHieuLuc
-    FROM dbo.UU_DAI_VOUCHER WHERE TenUuDai LIKE N'T9-QUYEN%';
+    SELECT ROW_NUMBER() OVER (ORDER BY DiemCanDoi) - 1, MaUuDai, DiemCanDoi, GiaTriGiam, SoNgay
+    FROM @UuDaiMoi;
 
     -- Mỗi hội viên có đúng một tài khoản Loyalty, bắt đầu Silver/0 điểm (BR-LOY01).
     DECLARE @Silver INT = (SELECT MaHang FROM dbo.HANG_HOI_VIEN WHERE TenHang = N'Silver');
@@ -644,20 +654,20 @@ CREATE TABLE #DongPhieu (Khoa VARCHAR(40) NOT NULL, MaSP INT NOT NULL, SoLuong I
 
 INSERT #Phieu (Khoa, MaCN, Loai, NgayLap, LyDo)
 SELECT CONCAT('D|', c.MaCN), c.MaCN, N'Nhap',
-       DATEADD(MINUTE, 330 - 420, CONVERT(DATETIME2(0), DATEADD(DAY, -1, @TuNgay))), N'T9-QUYEN tồn đầu kỳ'
+       DATEADD(MINUTE, 330 - 420, CONVERT(DATETIME2(0), DATEADD(DAY, -1, @TuNgay))), N'Tồn đầu kỳ'
 FROM task9_quyen.ChiNhanh c;
 INSERT #DongPhieu SELECT CONCAT('D|', c.MaCN), s.MaSP, 50 FROM task9_quyen.ChiNhanh c CROSS JOIN task9_quyen.SanPham s;
 
 INSERT #Phieu (Khoa, MaCN, Loai, NgayLap, LyDo)
 SELECT DISTINCT CONCAT('N|', MaCN, '|', CONVERT(CHAR(8), NgayVN, 112)), MaCN, N'Nhap',
-       DATEADD(MINUTE, 330 - 420, CONVERT(DATETIME2(0), NgayVN)), N'T9-QUYEN nhập hàng theo ngày'
+       DATEADD(MINUTE, 330 - 420, CONVERT(DATETIME2(0), NgayVN)), N'Nhập hàng theo ngày'
 FROM #Ban;
 INSERT #DongPhieu SELECT CONCAT('N|', MaCN, '|', CONVERT(CHAR(8), NgayVN, 112)), MaSP, SL FROM #Ban;
 
 INSERT #Phieu (Khoa, MaCN, Loai, NgayLap, LyDo)
 SELECT CONCAT('C|', c.MaCN, '|', n.N), c.MaCN, N'DieuChinh',
        DATEADD(MINUTE, 1350 - 420, CONVERT(DATETIME2(0), DATEADD(DAY, n.N * 7 - 1, @TuNgay))),
-       N'T9-QUYEN kiểm kê lệch/hàng hỏng'
+       N'Kiểm kê lệch/hàng hỏng'
 FROM task9_quyen.ChiNhanh c JOIN task9_quyen.So n ON DATEADD(DAY, n.N * 7 - 1, @TuNgay) < @DenNgay;
 INSERT #DongPhieu
 SELECT CONCAT('C|', c.MaCN, '|', n.N), s.MaSP, -1

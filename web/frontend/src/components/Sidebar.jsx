@@ -1,6 +1,6 @@
 import React from 'react'
 import {
-  ShoppingCart, QrCode, Users, Dumbbell,
+  ShoppingCart, ShoppingBag, QrCode, Users, Dumbbell,
   BarChart3, ChevronRight
 } from 'lucide-react'
 import { useApp } from '../context/AppContext'
@@ -25,6 +25,13 @@ const NAV_ITEMS = [
     label: 'Bán Gói Dịch Vụ (KB3)',
     icon: ShoppingCart,
     roles: ['LeTan', 'QuanLy', 'GiamDoc'],
+    desc: 'Quyên',
+  },
+  {
+    id: 'ban-le',
+    label: 'Bán Lẻ Sản Phẩm (CN11)',
+    icon: ShoppingBag,
+    roles: ['NhanVienBanHang'],
     desc: 'Quyên',
   },
   {

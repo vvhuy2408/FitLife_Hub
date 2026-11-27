@@ -65,7 +65,7 @@ export async function createQuyenWebFixture() {
     for (const name of SQL_FILES) await batches(await source('../../../../sql/' + name));
     await batches(await source('./fixture.sql'));
     for (const path of ['./web-fixture.mjs', './web-sql.test.mjs', '../../src/modules/ban-goi/router.mjs', '../../src/modules/ban-goi/repository.mjs',
-      '../../src/modules/ban-goi/errors.mjs', '../../../frontend/src/features/ban-goi/BanGoiPage.jsx', '../../../frontend/src/features/ban-goi/api.js']) await source(path);
+      '../../src/modules/ban-goi/errors.mjs', '../../../frontend/src/features/ban-goi/BanGoiPage.jsx', '../../../frontend/src/features/ban-goi/api.js', '../../../frontend/src/features/thanh-toan/XacNhanThanhToan.jsx']) await source(path);
 
     const tokens = { leTanCN1: randomBytes(32).toString('base64url'), leTanCN2: randomBytes(32).toString('base64url') };
     const app = createApp({

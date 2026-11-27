@@ -193,6 +193,47 @@ END;
 GO
 
 -- ============================================================
+-- 7. Chặn mua mới Trọn gói khi hội viên còn Trọn gói hiệu lực
+-- ============================================================
+-- sp_TaoDangKyGoi (Huy) cho Trọn gói mua mới bắt đầu ngay hôm nay, kể cả khi hội viên
+-- còn gói, nên hai gói chồng thời gian. API bán gói tại quầy gọi thủ tục này trước
+-- sp_LapHoaDonGoi khi mua mới; muốn kéo dài thời hạn thì dùng Gia hạn (nối tiếp ngày hết hạn).
+-- Một hóa đơn mua mới chỉ gồm tối đa một Trọn gói, số lượng một. Chỉ đọc. Mã lỗi 59412–59413.
+CREATE OR ALTER PROCEDURE dbo.sp_KiemTraMuaMoiTronGoi
+    @MaHV        INT,
+    @DanhSachGoi dbo.DS_GOI_BAN READONLY,
+    @ThoiDiemUTC DATETIME2(0) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @ThoiDiemUTC IS NULL SET @ThoiDiemUTC = SYSUTCDATETIME();
+    DECLARE @NgayVN DATE = CONVERT(DATE, DATEADD(HOUR, 7, @ThoiDiemUTC));
+
+    DECLARE @SoTronGoi INT = (
+        SELECT ISNULL(SUM(d.SoLuong), 0)
+        FROM @DanhSachGoi d
+        JOIN dbo.GOI_DICH_VU g ON g.MaGoi = d.MaGoi
+        WHERE g.LoaiGoi = N'TronGoi');
+    IF @SoTronGoi = 0 RETURN;
+    IF @SoTronGoi > 1
+        THROW 59413, N'Mỗi hóa đơn mua mới chỉ gồm một Trọn gói, số lượng một.', 1;
+
+    DECLARE @HanDen DATE = (
+        SELECT MAX(dk.NgayHetHan)
+        FROM dbo.DANG_KY_GOI dk
+        JOIN dbo.GOI_DICH_VU g ON g.MaGoi = dk.MaGoi
+        WHERE dk.MaHV = @MaHV AND g.LoaiGoi = N'TronGoi'
+          AND dk.TrangThai = N'DangHoatDong' AND dk.NgayHetHan >= @NgayVN);
+    IF @HanDen IS NOT NULL
+    BEGIN
+        DECLARE @Loi NVARCHAR(200) = CONCAT(N'Hội viên còn Trọn gói đến ', CONVERT(CHAR(10), @HanDen, 103),
+            N'. Chọn Gia hạn để gói mới nối tiếp sau ngày hết hạn.');
+        THROW 59412, @Loi, 1;
+    END;
+END;
+GO
+
+-- ============================================================
 -- Gọi thử trên FitLife_Task5_Chung (bỏ chú thích để chạy)
 -- ============================================================
 -- EXEC dbo.sp_TimHoiVienBanGoi @TuKhoa = N'0919300001';
@@ -201,3 +242,4 @@ GO
 -- EXEC dbo.sp_DangKyCoTheGiaHan @MaHV = 8;
 -- EXEC dbo.sp_XemHoaDon @MaHD = 1;
 -- EXEC dbo.sp_HoaDonCuaHoiVien @MaHV = 8, @MaCN = 1, @SoDong = 10;
+-- DECLARE @G dbo.DS_GOI_BAN; INSERT @G VALUES (1, 1); EXEC dbo.sp_KiemTraMuaMoiTronGoi @MaHV = 8, @DanhSachGoi = @G;

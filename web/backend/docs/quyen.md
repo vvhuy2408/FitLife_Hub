@@ -188,6 +188,47 @@ GROUP BY MaDoi HAVING COUNT(*) > 1;                                    -- phải
 9. Hóa đơn gần đây: lễ tân CN1 thấy đủ, mới nhất trước, có tên voucher; lễ tân CN2 thấy rỗng và mở hóa đơn CN1 bị 404.
 10. Màn React mở hóa đơn từ bảng *Hóa đơn gần đây*.
 
+## Bán lẻ sản phẩm CN11 trên web (27/11/2026)
+
+Màn **Bán Lẻ Sản Phẩm (CN11)** cho nhân viên bán hàng, dựng theo mockup `ban-le-san-pham-cn11-mockup.pdf`. Ngoài phân công Task 8; cần Mỹ đồng ý giữ trong bản demo cuối và Huy xem phần sửa đăng nhập demo.
+
+| Phần | Nội dung |
+| --- | --- |
+| Đăng nhập demo | Thêm vai trò `NhanVienBanHang` (cần `maNV`, `maCN`) vào `auth.mjs`, `create-demo-account.mjs`, `huy-session.mjs`. Phiên kiểm tra `CHUC_VU.TenCV = 'NhanVienBanHang'` và đang công tác tại chi nhánh như các vai trò khác |
+| API `/api/ban-le` | `GET /san-pham?tuKhoa=&maDM=` → `sp_TraCuuTonKho`; `GET /hoi-vien?tuKhoa=`, `GET /hoi-vien/:maHV/voucher`; `POST /hoa-don` → `sp_LapHoaDonBanLe` (TVP `dbo.DS_SAN_PHAM_BAN`) rồi `sp_XemHoaDon`; `GET /hoa-don/:maHD` (chỉ chi nhánh của nhân viên). Chỉ vai trò `NhanVienBanHang`; `MaNV`/`MaCN` lấy từ token |
+| Màn hình | Lưới sản phẩm có tồn (Còn / Sắp hết ≤ 5 / Hết hàng), lọc danh mục, tìm không dấu; giỏ hàng có cảnh báo vượt tồn; khách vãng lai hoặc hội viên; voucher chỉ cho hội viên; thẻ hóa đơn và tồn trước/sau đọc lại từ SQL |
+| Lỗi | `59107` thiếu tồn: giữ chi tiết từ SQL, màn đổi `MaSP` sang tên và giữ giỏ hàng. `59602`/`59003`/`59004` sai chức vụ hoặc chi nhánh → 403. Voucher dùng chung mã 590xx với bán gói |
+| Body `POST /hoa-don` | `{ "maHV": 8 \| null, "phuongThucTT": "TienMat", "danhSachSP": [{ "maSP": 5, "soLuong": 2 }], "maDoi": 6 \| null }`; mỗi `maSP` một dòng, số lượng 1–1000; khách vãng lai gửi `maDoi` bị 400 |
+
+Bước xác nhận thu tiền (27/11/2026, dùng chung cho bán gói và bán lẻ, `src/features/thanh-toan/XacNhanThanhToan.jsx`): bấm *Thanh toán* chỉ mở cửa sổ xác nhận; tiền mặt phải nhập tiền khách đưa đủ (hiện tiền thối), thẻ phải tick "Máy POS đã báo giao dịch thành công", VNPay hiện QR minh họa và phải tick đã nhận thông báo. Chỉ khi bấm *Xác nhận đã thu tiền* web mới gọi API. Khớp mô hình CSDL hiện có (hóa đơn chỉ ghi khi thanh toán thành công), không đổi schema hay dữ liệu; tiền khách đưa và xác nhận POS/VNPay chỉ hiển thị, không lưu.
+
+Giao diện theo hướng quầy bán thật (27/11/2026): không hiện mã kỹ thuật (MaSP, MaHV, MaNV, MaDoi) và không ghi chú kỹ thuật; lọc sản phẩm theo từng chữ (không dấu); nút **+** khóa khi số lượng trong giỏ bằng tồn của chi nhánh (vẫn giữ lỗi 59107 cho trường hợp quầy khác vừa bán trước).
+
+Cài đặt: `cai-task8-quyen.ps1` đã thêm `sp-thanh-toan-ban-le-hoa-don.sql`. Tạo token nhân viên bán hàng rồi khởi động lại server:
+
+```sql
+-- Tìm nhân viên bán hàng đang công tác (seed nhỏ hoặc bộ lớn; bộ lớn CN1 là MaNV 423)
+SELECT ns.MaNV, ns.HoTen, dc.MaCN
+FROM dbo.NHAN_SU ns
+JOIN dbo.CHUC_VU cv ON cv.MaChucVu = ns.MaChucVu AND cv.TenCV = N'NhanVienBanHang'
+JOIN dbo.LICH_SU_DIEU_CHUYEN dc ON dc.MaNV = ns.MaNV AND dc.NgayKetThuc IS NULL;
+```
+
+```powershell
+npm run account -- NhanVienBanHang <MaNV> <MaCN>
+```
+
+Kiểm thử: backend `test/quyen/ban-le.test.mjs` 8 ca, frontend `test/ban-le-page.test.mjs` 3 ca (repository/fetch giả), đạt ngày 27/11/2026. **Chưa chạy trên SQL Server thật.**
+
+## Chặn mua mới Trọn gói khi còn hạn (27/11/2026)
+
+`sp_TaoDangKyGoi` cho Trọn gói mua mới bắt đầu ngay hôm nay, nên hội viên còn gói vẫn mua thêm được một gói chồng thời gian. Phần Quyên chặn ở hai lớp, không sửa thủ tục của Huy:
+
+- Màn bán gói: tab **Mua mới** khóa thẻ Trọn gói khi hội viên còn Trọn gói hiệu lực và nhắc chuyển sang **Gia hạn**; mỗi đơn mua mới tối đa một Trọn gói, số lượng 1.
+- API: trước `sp_LapHoaDonGoi`, repository gọi `dbo.sp_KiemTraMuaMoiTronGoi` (`task7-tra-cuu-ban-goi.sql`, quyền `flh_api` trong `task7-quyen-hoa-don.sql`). Lỗi `59412` (409, câu báo có ngày hết hạn) và `59413` (400, quá một Trọn gói).
+
+Kiểm tra là bước đọc riêng trước giao dịch lập hóa đơn, nên hai quầy cùng bán cho một hội viên trong cùng tích tắc vẫn có thể lọt; muốn chặn tuyệt đối cần đưa điều kiện vào `sp_TaoDangKyGoi` (thủ tục của Huy).
+
 ## Giới hạn
 
 - Màn web hiện chỉ cho lễ tân. API đã hỗ trợ hội viên tự gia hạn Online nhưng menu hội viên chưa có màn này (làm tiếp ở CN02, 23–26/11).

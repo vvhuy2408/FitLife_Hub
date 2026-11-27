@@ -410,6 +410,8 @@ GRANT EXECUTE ON OBJECT::dbo.sp_DoiDiemLayVoucher     TO flh_api;
 -- Task 8 (SCRUM-90): danh sách hóa đơn của hội viên cho màn lễ tân; cài sau task7-tra-cuu-ban-goi.sql.
 IF OBJECT_ID(N'dbo.sp_HoaDonCuaHoiVien', N'P') IS NOT NULL
     GRANT EXECUTE ON OBJECT::dbo.sp_HoaDonCuaHoiVien TO flh_api;
+IF OBJECT_ID(N'dbo.sp_KiemTraMuaMoiTronGoi', N'P') IS NOT NULL
+    GRANT EXECUTE ON OBJECT::dbo.sp_KiemTraMuaMoiTronGoi TO flh_api;
 
 -- Chặn đọc/ghi bảng trực tiếp cho mọi role (DENY thắng GRANT nếu ai đó lỡ cấp sau).
 -- Không DENY EXECUTE trên schema dbo vì sẽ chặn luôn quyền dùng các kiểu bảng ở trên.

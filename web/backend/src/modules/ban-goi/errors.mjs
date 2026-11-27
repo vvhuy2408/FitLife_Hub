@@ -41,6 +41,9 @@ const businessErrors = {
   59401: [400, 'Nhập ít nhất 2 ký tự để tìm hội viên.'],
   59402: [404, 'Hóa đơn không tồn tại.'],
   59411: [400, 'Số hóa đơn cần xem phải từ 1 đến 50.'],
+  // 59412: lời nhắn SQL có ngày hết hạn Trọn gói hiện tại nên giữ nguyên câu của SQL.
+  59412: [409, null],
+  59413: [400, 'Mỗi hóa đơn mua mới chỉ gồm một Trọn gói, số lượng 1.'],
   // Hai yêu cầu dùng cùng voucher cùng lúc: unique index UQ_HOA_DON_MaDoi chặn yêu cầu sau.
   2601: [409, 'Voucher vừa được dùng cho hóa đơn khác. Hãy tải lại danh sách voucher.'],
   2627: [409, 'Dữ liệu vừa được ghi bởi yêu cầu khác. Hãy tải lại rồi thử lại.'],
@@ -54,5 +57,7 @@ export function toBanGoiError(error) {
   if (error instanceof ApiError) return error;
   const number = sqlErrorNumber(error);
   const known = businessErrors[number];
-  return known ? new ApiError(known[0], number, known[1]) : error;
+  if (!known) return error;
+  const message = known[1] ?? (error?.originalError?.info?.message || error?.message);
+  return new ApiError(known[0], number, message);
 }

@@ -193,3 +193,15 @@ test('Route bán gói không chặn router hội viên của Huy', async () => {
   const r = await fetch(base.replace('/ban-goi', '') + '/khong-co', { headers: { Authorization: `Bearer ${tokens.letan}` } });
   assert.equal(r.status, 404);
 });
+
+test('Mua mới Trọn gói khi còn gói hiệu lực: 409 giữ câu báo có ngày hết hạn của SQL; hai Trọn gói một hóa đơn: 400', async () => {
+  failure = Object.assign(new Error('Hội viên còn Trọn gói đến 29/11/2027. Chọn Gia hạn để gói mới nối tiếp sau ngày hết hạn.'), { number: 59412 });
+  const r = await api('/hoa-don', { method: 'POST', body: banGoi });
+  assert.equal(r.status, 409);
+  assert.equal(r.body.error.code, '59412');
+  assert.match(r.body.error.message, /29\/11\/2027/);
+  failure = sqlError(59413);
+  const r2 = await api('/hoa-don', { method: 'POST', body: banGoi });
+  assert.equal(r2.status, 400);
+  assert.ok(!r2.body.error.message.includes('raw SQL'));
+});

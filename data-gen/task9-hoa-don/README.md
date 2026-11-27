@@ -11,7 +11,7 @@ Phạm vi theo Jira SCRUM-78 và phân công Task 9: sinh hóa đơn, chi tiết
 | [doi-soat.sql](doi-soat.sql) | 32 tiêu chí chỉ đọc (`SoLoi = 0` là đạt) và bảng phân bố |
 | [lam-anh-xa-pt.sql](lam-anh-xa-pt.sql) | Tạo `CA_DAY` và CSV ánh xạ để gọi bộ sinh PT của Vỹ ở chế độ `Ghep` |
 
-Phiên bản: bộ chung `task9-chung-v1`, bộ sinh Quyên `task9-quyen-v2`. Mốc chốt dữ liệu `T = 01/11/2026 00:00` giờ Việt Nam, trùng mốc check-in của Huy.
+Phiên bản: bộ chung `task9-chung-v2`, bộ sinh Quyên `task9-quyen-v3`. Từ v3 (27/11/2026), tên sản phẩm, vé Spa và ưu đãi viết như dữ liệu thật (không còn tiền tố `T9-QUYEN`); mã sản phẩm, gói, ưu đãi lấy qua `OUTPUT` nên không phụ thuộc tên. Các CSDL dựng trước ngày này là v1, cần dựng lại. Mốc chốt dữ liệu `T = 01/11/2026 00:00` giờ Việt Nam, trùng mốc check-in của Huy.
 
 ## 2. Cách chạy
 

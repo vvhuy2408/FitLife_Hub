@@ -23,6 +23,7 @@ $files = @(
     'sql/04-procedure-function/sp-kiem-tra-check-in-hoi-vien.sql',
     'sql/04-procedure-function/sp-thanh-toan-chung-hoa-don.sql',
     'sql/04-procedure-function/sp-thanh-toan-goi-hoa-don.sql',
+    'sql/04-procedure-function/sp-thanh-toan-ban-le-hoa-don.sql',
     'sql/04-procedure-function/task7-tra-cuu-ban-goi.sql',
     'sql/04-procedure-function/task7-kho-loyalty.sql'
 )

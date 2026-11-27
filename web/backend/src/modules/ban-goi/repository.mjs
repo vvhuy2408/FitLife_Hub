@@ -37,6 +37,9 @@ export function createBanGoiRepository(pool, sql) {
       goi.columns.add('MaGoi', sql.Int, { nullable: false });
       goi.columns.add('SoLuong', sql.Int, { nullable: false });
       for (const dong of input.danhSachGoi) goi.rows.add(dong.maGoi, dong.soLuong);
+      // Mua mới tại quầy: chặn Trọn gói thứ hai chồng thời gian (59412/59413) trước khi lập hóa đơn.
+      if (input.kenhBan === 'TaiQuay' && input.maDKGiaHan == null)
+        await request().input('MaHV', sql.Int, input.maHV).input('DanhSachGoi', goi).execute('dbo.sp_KiemTraMuaMoiTronGoi');
       const result = await request()
         .input('MaHV', sql.Int, input.maHV)
         .input('KenhBan', sql.NVarChar(20), input.kenhBan)

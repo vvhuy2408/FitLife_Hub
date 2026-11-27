@@ -17,6 +17,15 @@ before(async () => {
 after(async () => { await vite.close(); globalThis.fetch = previousFetch; globalThis.document = previousDocument; });
 const text = node => typeof node === 'string' ? node : node?.children?.map(text).join('') || '';
 const button = (root, label) => root.findAllByType('button').find(n => text(n).includes(label));
+// Bấm Thanh toán rồi xác nhận thu tiền trong cửa sổ XacNhanThanhToan (tiền mặt: chọn "Đúng số tiền"; thẻ/VNPay: tick xác nhận).
+async function thanhToan(tree) {
+  await act(async () => { await button(tree.root, 'Thanh toán').props.onClick(); });
+  const dung = button(tree.root, 'Đúng số tiền');
+  if (dung) await act(async () => dung.props.onClick());
+  const cb = tree.root.findAll(n => n.type === 'input' && n.props.type === 'checkbox');
+  if (cb.length) await act(async () => cb[0].props.onChange({ target: { checked: true } }));
+  await act(async () => { await button(tree.root, 'Xác nhận đã thu tiền').props.onClick(); });
+}
 async function mount() {
   let context, tree;
   function Probe() { context = useApp(); return null; }
@@ -57,23 +66,24 @@ test('Lễ tân bán gói PT: gửi đúng payload, không gửi chi nhánh/ngư
   try {
     await connect(tree, 'l'.repeat(40));
     assert.ok(text(tree.toJSON()).includes('PT 12 buổi'));
-    assert.ok(text(tree.toJSON()).includes('MaNV 49'));
-    const search = tree.root.findByProps({ placeholder: 'Nhập SĐT, CCCD hoặc họ tên hội viên...' });
+    assert.ok(text(tree.toJSON()).includes('Lễ tân: Lễ tân A'));
+    const search = tree.root.findByProps({ placeholder: 'Số điện thoại, CCCD hoặc họ tên' });
     await act(async () => search.props.onChange({ target: { value: '0919300001' } }));
     await act(async () => { await button(tree.root, 'Tìm').props.onClick(); });
     assert.ok(text(tree.toJSON()).includes('HV A'));
     const card = tree.root.findAll(n => n.type === 'div' && typeof n.props.onClick === 'function' && text(n).includes('PT 12 buổi'))[0];
     await act(async () => card.props.onClick());
     await act(async () => tree.root.findByType('select').props.onChange({ target: { value: '3' } }));
-    await act(async () => { await button(tree.root, 'Thanh toán').props.onClick(); });
+    await thanhToan(tree);
     assert.deepEqual(posts[0], { maHV: 8, phuongThucTT: 'TienMat', danhSachGoi: [{ maGoi: 4, soLuong: 1 }], maDoi: 3, maDKGiaHan: null });
     assert.ok(app.context.toasts.some(t => t.code === '59016'));
     assert.equal(voucherLoads, 2, 'lỗi voucher phải tải lại danh sách voucher');
     assert.equal(tree.root.findByType('select').props.value, '', 'lỗi voucher phải bỏ chọn voucher');
-    await act(async () => { await button(tree.root, 'Thanh toán').props.onClick(); });
+    await thanhToan(tree);
     assert.equal(posts[1].maDoi, null);
     const json = text(tree.toJSON());
-    assert.ok(json.includes('Hóa đơn #900') && json.includes('MaDK 501'));
+    assert.ok(json.includes('Hóa đơn #900') && json.includes('Gói đã kích hoạt') && json.includes('PT 12 buổi: 26/11/2026 · 12 buổi'));
+    assert.ok(!/MaDK|MaHV|MaNV|MaGoi|MaDoi/.test(json), 'không hiện mã kỹ thuật');
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });
 
@@ -98,7 +108,7 @@ test('Gia hạn và vé Spa chỉ cho chọn một gói; tài khoản không ph�
   try {
     await connect(app.tree, 'q'.repeat(40));
     const json = text(app.tree.toJSON());
-    assert.ok(json.includes('chỉ dành cho lễ tân'));
+    assert.ok(json.includes('dành cho lễ tân'));
     assert.ok(!json.includes('Thanh toán'));
   } finally { await act(async () => app.tree.unmount()); disconnectHuy(); }
 });
@@ -127,23 +137,26 @@ test('Gia hạn gộp chuỗi Trọn gói còn hiệu lực, hiện ngày cuối
   const { tree } = await mount();
   try {
     await connect(tree, 'l'.repeat(40));
-    await act(async () => tree.root.findByProps({ placeholder: 'Nhập SĐT, CCCD hoặc họ tên hội viên...' }).props.onChange({ target: { value: '0919' } }));
+    await act(async () => tree.root.findByProps({ placeholder: 'Số điện thoại, CCCD hoặc họ tên' }).props.onChange({ target: { value: '0919' } }));
     await act(async () => { await button(tree.root, 'Tìm').props.onClick(); });
-    // Mua mới Trọn gói khi còn gói hiệu lực: cảnh báo dùng Gia hạn (bản gốc sp_TaoDangKyGoi không nối tiếp mua mới).
+    // Mua mới Trọn gói khi còn gói hiệu lực: thẻ gói bị khóa, bấm không thêm vào đơn, nút Thanh toán vẫn khóa.
     const tronCard = () => tree.root.findAll(n => n.type === 'div' && typeof n.props.onClick === 'function' && text(n).includes('Trọn gói 1 tháng'))[0];
+    assert.equal(tronCard().props['aria-disabled'], true);
     await act(async () => tronCard().props.onClick());
-    assert.ok(text(tree.toJSON()).includes('Hội viên còn Trọn gói đến 2027-05-27') && text(tree.toJSON()).includes('hãy dùng tab Gia hạn'));
-    assert.ok(!text(tree.toJSON()).includes('dự kiến bắt đầu'));
+    assert.ok(!text(tree.toJSON()).includes('Trọn gói 1 tháng × 1'), 'Trọn gói không được thêm vào đơn');
+    assert.equal(button(tree.root, 'Thanh toán').props.disabled, true);
+    assert.equal(posts.length, 0);
     await act(async () => button(tree.root, 'Gia hạn').props.onClick());
     const radios = tree.root.findAll(n => n.type === 'input' && n.props.type === 'radio');
     assert.equal(radios.length, 3, 'chuỗi 12→17 gộp một dòng; ẩn Trọn gói 1 và PT 31 đã có gói thay; PT 30, PT 32 (chi nhánh khác) riêng');
     const json = text(tree.toJSON());
-    assert.ok(json.includes('Từ 2027-02-27 (chưa bắt đầu)') && json.includes('Hết hạn 2027-05-27') && json.includes('MaDK: 17'));
-    assert.ok(!json.includes('2026-10-15') && json.includes('Còn 5/12 buổi') && json.includes('MaDK: 32') && !json.includes('MaDK: 31'));
+    assert.ok(json.includes('Còn hạn đến 27/05/2027') && !json.includes('chưa bắt đầu') && !json.includes('MaDK'));
+    assert.ok(!json.includes('15/10/2026') && json.includes('Còn 5/12 buổi'));
+    assert.deepEqual(radios.map(r => r.props.value), [12, 30, 32], 'gửi MaDK đã bắt đầu của chuỗi Trọn gói; PT 31 ẩn, PT 32 khác chi nhánh giữ');
     await act(async () => radios[0].props.onChange());
     await act(async () => tronCard().props.onClick());
-    assert.ok(text(tree.toJSON()).includes('dự kiến bắt đầu từ 2027-05-28'));
-    await act(async () => { await button(tree.root, 'Thanh toán').props.onClick(); });
+    assert.ok(text(tree.toJSON()).includes('Gói mới bắt đầu từ 28/05/2027'));
+    await thanhToan(tree);
     assert.equal(posts[0].maDKGiaHan, 12, 'hiện MaDK 17 nhưng gửi MaDK đã bắt đầu; SQL tự nối tiếp');
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });
@@ -177,28 +190,28 @@ test('SCRUM-90: voucher lớn hơn tiền hàng được cảnh báo, hóa đơn
   const app = await mount(), { tree } = app;
   try {
     await connect(tree, 'l'.repeat(40));
-    await act(async () => tree.root.findByProps({ placeholder: 'Nhập SĐT, CCCD hoặc họ tên hội viên...' }).props.onChange({ target: { value: '0919300001' } }));
+    await act(async () => tree.root.findByProps({ placeholder: 'Số điện thoại, CCCD hoặc họ tên' }).props.onChange({ target: { value: '0919300001' } }));
     await act(async () => { await button(tree.root, 'Tìm').props.onClick(); });
     let json = text(tree.toJSON());
-    assert.ok(json.includes('(1 dùng được)') && json.includes('Hóa đơn gần đây tại chi nhánh') && json.includes('#880'));
+    assert.ok(json.includes('Giảm 2 triệu · HSD 31/12/2026') && json.includes('Hóa đơn gần đây') && json.includes('#880'));
     await act(async () => button(tree.root, 'Vé Spa lẻ').props.onClick());
     const spa = tree.root.findAll(n => n.type === 'div' && typeof n.props.onClick === 'function' && text(n).includes('Vé Spa'))[0];
     await act(async () => spa.props.onClick());
     await act(async () => tree.root.findByType('select').props.onChange({ target: { value: '9' } }));
     json = text(tree.toJSON());
-    assert.ok(json.includes('lớn hơn tiền hàng') && json.includes('chỉ giảm ' + vnd(150000)), 'cảnh báo voucher lớn hơn tiền hàng');
-    assert.ok(json.includes('Khách phải trả (tạm tính)' + vnd(0)), 'tạm tính 0đ, không âm');
-    await act(async () => { await button(tree.root, 'Thanh toán').props.onClick(); });
+    assert.ok(json.includes('lớn hơn đơn hàng') && json.includes('chỉ giảm ' + vnd(150000)), 'cảnh báo voucher lớn hơn tiền hàng');
+    assert.ok(json.includes('Khách phải trả' + vnd(0)), 'tạm tính 0đ, không âm');
+    await thanhToan(tree);
     assert.deepEqual(posts[0], { maHV: 8, phuongThucTT: 'TienMat', danhSachGoi: [{ maGoi: 7, soLuong: 1 }], maDoi: 9, maDKGiaHan: null });
     json = text(tree.toJSON());
-    assert.ok(json.includes('Hóa đơn #901') && json.includes('Voucher: Giảm 2 triệu · MaDoi 9') && json.includes('(chỉ giảm bằng tiền hàng)'));
-    assert.ok(json.includes('(0 dùng được)') && json.includes('chưa có voucher còn hạn'), 'voucher đã dùng biến khỏi danh sách');
+    assert.ok(json.includes('Hóa đơn #901') && json.includes('Giảm giá (Giảm 2 triệu)'));
+    assert.ok(json.includes('Hội viên chưa có voucher'), 'voucher đã dùng biến khỏi danh sách');
     assert.equal(listLoads, 2, 'thanh toán xong tải lại hóa đơn gần đây');
     assert.ok(json.includes('#901'));
     const mo880 = tree.root.findAll(n => n.type === 'tr' && text(n).includes('#880'))[0].findByType('button');
     await act(async () => { await mo880.props.onClick(); });
     json = text(tree.toJSON());
-    assert.ok(json.includes('Hóa đơn #880') && json.includes('MaDK 70') && !json.includes('Hóa đơn #901'));
+    assert.ok(json.includes('Hóa đơn #880') && json.includes('Trọn gói 1 tháng: 20/11/2026') && !json.includes('Hóa đơn #901'));
     assert.ok(!app.context.toasts.some(t => t.type === 'error'), 'không có lỗi ngoài dự kiến');
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });
@@ -221,7 +234,7 @@ test('SCRUM-90: đổi hội viên nhanh không lấy voucher của hội viên 
   const app = await mount(), { tree } = app;
   try {
     await connect(tree, 'l'.repeat(40));
-    await act(async () => tree.root.findByProps({ placeholder: 'Nhập SĐT, CCCD hoặc họ tên hội viên...' }).props.onChange({ target: { value: 'HV' } }));
+    await act(async () => tree.root.findByProps({ placeholder: 'Số điện thoại, CCCD hoặc họ tên' }).props.onChange({ target: { value: 'HV' } }));
     await act(async () => { await button(tree.root, 'Tìm').props.onClick(); });
     const pick = name => tree.root.findAllByType('button').find(n => text(n).startsWith(name));
     let pendingA;

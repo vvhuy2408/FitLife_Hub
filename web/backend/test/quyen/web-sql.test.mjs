@@ -34,6 +34,13 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
   const button = label => tree.root.findAllByType('button').find(n => text(n).includes(label));
   const card = label => tree.root.findAll(n => n.type === 'div' && typeof n.props.onClick === 'function' && text(n).includes(label))[0];
   const optionValues = () => tree.root.findAllByType('option').map(o => o.props.value).filter(Boolean).map(Number).sort((a, b) => a - b);
+  // Bấm Thanh toán rồi xác nhận đã thu tiền mặt (chọn "Đúng số tiền") trong cửa sổ XacNhanThanhToan.
+  const thanhToan = async () => {
+    await act(async () => { await button('Thanh toán').props.onClick(); });
+    const dung = button('Đúng số tiền');
+    if (dung) await act(async () => dung.props.onClick());
+    await act(async () => { await button('Xác nhận đã thu tiền').props.onClick(); });
+  };
   try {
     // 0. Dữ liệu đầu đúng như fixture: 6 lượt đổi, điểm A = 1.200 − 5×100, B = 1.200 − 100.
     const vouchers = num(await fixture.query(`SELECT dv.MaDoi, tk.MaHV, dv.GiaTriGiam,
@@ -61,18 +68,18 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
     await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, null, React.createElement(Probe), React.createElement(Page))); });
     await act(async () => tree.root.findByProps({ id: 'huy-token' }).props.onChange({ target: { value: fixture.tokens.leTanCN1 } }));
     await act(async () => { await tree.root.findAllByType('form')[0].props.onSubmit({ preventDefault() {} }); });
-    await waitFor(() => screen().includes('Trọn gói thử 1 tháng') && screen().includes('MaNV 1'), 'kết nối lễ tân và tải danh mục gói');
-    await act(async () => tree.root.findByProps({ placeholder: 'Nhập SĐT, CCCD hoặc họ tên hội viên...' }).props.onChange({ target: { value: '0919800001' } }));
+    await waitFor(() => screen().includes('Trọn gói thử 1 tháng') && screen().includes('Lễ tân: Lễ tân CN1'), 'kết nối lễ tân và tải danh mục gói');
+    await act(async () => tree.root.findByProps({ placeholder: 'Số điện thoại, CCCD hoặc họ tên' }).props.onChange({ target: { value: '0919800001' } }));
     await act(async () => { await button('Tìm').props.onClick(); });
-    await waitFor(() => screen().includes('(4 dùng được)') && screen().includes('Hóa đơn gần đây tại chi nhánh'), 'tải voucher và hóa đơn của A');
+    await waitFor(() => optionValues().length === 4 && screen().includes('Hóa đơn gần đây'), 'tải voucher và hóa đơn của A');
     assert.deepEqual(optionValues(), [1, 2, 5, 6]);
 
     // 1. Voucher hợp lệ: Trọn gói 500.000đ − 100.000đ.
     let before = await snap();
     await act(async () => card('Trọn gói thử 1 tháng').props.onClick());
     await act(async () => tree.root.findByType('select').props.onChange({ target: { value: String(DOI.hopLe) } }));
-    assert.ok(screen().includes('Khách phải trả (tạm tính)' + vnd(400000)));
-    await act(async () => { await button('Thanh toán').props.onClick(); });
+    assert.ok(screen().includes('Khách phải trả' + vnd(400000)));
+    await thanhToan();
     await waitFor(() => screen().includes('Hóa đơn #'), 'thẻ hóa đơn sau thanh toán');
     let after = await snap();
     const hd1 = after.hoaDon.at(-1);
@@ -82,8 +89,8 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
     assert.equal(after.dangKy, before.dangKy + 1, 'một đăng ký Trọn gói');
     assert.equal(after.diem[0].DiemHienTai, before.diem[0].DiemHienTai + 400, 'điểm tính trên tiền sau giảm');
     assert.equal(after.lichSuDiem, before.lichSuDiem + 1);
-    await waitFor(() => screen().includes('(3 dùng được)') && screen().includes('#' + hd1.MaHD), 'tải lại voucher và hóa đơn gần đây');
-    assert.ok(screen().includes(`Hóa đơn #${hd1.MaHD}`) && screen().includes(`Voucher: T8 giảm 100.000đ · MaDoi ${DOI.hopLe}`));
+    await waitFor(() => optionValues().length === 3 && screen().includes('#' + hd1.MaHD), 'tải lại voucher và hóa đơn gần đây');
+    assert.ok(screen().includes(`Hóa đơn #${hd1.MaHD}`) && screen().includes('Giảm giá (T8 giảm 100.000đ)'));
     assert.deepEqual(optionValues(), [2, 5, 6], 'voucher vừa dùng biến khỏi danh sách');
     record('1. Voucher hợp lệ qua màn React: giảm 100.000đ, ghi MaDoi, cộng 400 điểm', before, after, { maHD: hd1.MaHD, screen: screen() });
 
@@ -94,7 +101,7 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
     const quayKhac = await fixture.api('/hoa-don', { method: 'POST', body: veSpa(DOI.manHinhCu) });
     assert.equal(quayKhac.status, 201);
     before = await snap();
-    await act(async () => { await button('Thanh toán').props.onClick(); });
+    await thanhToan();
     await waitFor(() => context.toasts.some(t => t.code === '59016'), 'thông báo 59016 trên màn');
     after = await snap();
     assert.deepEqual(after, before, 'bị từ chối thì không thêm hóa đơn, điểm, chi tiêu');
@@ -166,8 +173,8 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
     await waitFor(() => screen().includes('#' + d6.MaHD), 'danh sách gần đây có hóa đơn ca 6');
     const row = tree.root.findAll(n => n.type === 'tr' && text(n).includes('#' + d6.MaHD))[0];
     await act(async () => { await row.findByType('button').props.onClick(); });
-    await waitFor(() => screen().includes(`Hóa đơn #${d6.MaHD}`) && screen().includes('(chỉ giảm bằng tiền hàng)'), 'mở hóa đơn ca 6');
-    record('9. Màn React mở hóa đơn từ danh sách gần đây, hiện voucher và ghi chú giảm bằng tiền hàng', null, null, { screen: screen() });
+    await waitFor(() => screen().includes(`Hóa đơn #${d6.MaHD}`) && screen().includes('Giảm giá (T8 giảm 2.000.000đ)'), 'mở hóa đơn ca 6');
+    record('9. Màn React mở hóa đơn từ danh sách gần đây, hiện voucher đã dùng', null, null, { screen: screen() });
     assert.ok(!context.toasts.some(t => t.type === 'error' && t.code !== '59016'), 'không có lỗi ngoài dự kiến trên màn');
     console.log(`PASS ${evidence.cases.length} ca voucher/hóa đơn React/HTTP/SQL; SQL ${fixture.metadata.version}; evidence ket-qua-web-sql.json`);
   } finally {
