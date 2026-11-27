@@ -33,8 +33,8 @@ const SUB_TABS = [
 
 function formatVND(n) {
   if (!n) return '0 đ'
-  if (n >= 1e9) return (n/1e9).toFixed(1) + ' tỷ'
-  if (n >= 1e6) return (n/1e6).toFixed(0) + ' triệu đ'
+  if (n >= 1e9) return (n / 1e9).toFixed(1) + ' tỷ'
+  if (n >= 1e6) return (n / 1e6).toFixed(0) + ' triệu đ'
   return new Intl.NumberFormat('vi-VN').format(n) + ' đ'
 }
 
@@ -136,6 +136,31 @@ export default function BaoCaoPage() {
     getDanhSachNhanSu().then(r => setDsDCNhanSu(r.data || []))
   }, [])
 
+  // Tự động điều hướng & khóa đúng chi nhánh khi đổi sang role Quản lý chi nhánh
+  useEffect(() => {
+    if (isQuanLy && currentAccount?.MaCN) {
+      const branchId = currentAccount.MaCN
+      setKb5Filter(f => ({ ...f, MaCN: branchId }))
+      setHhFilter(f => ({ ...f, MaCN: branchId }))
+      setCn14Filter(f => ({ ...f, MaCN: branchId }))
+      setCn16Filter(f => ({ ...f, MaCN: branchId }))
+      setCn18Filter(f => ({ ...f, MaCN: branchId }))
+      setCn19Filter(f => ({ ...f, MaCN: branchId }))
+      setCsFilter(f => ({ ...f, MaCN: branchId }))
+      setCsForm(f => ({ ...f, MaCN: branchId, BanHanhNgay: false }))
+      // Xóa kết quả cũ để tránh hiển thị nhầm dữ liệu chi nhánh khác / toàn chuỗi
+      setKb5Data(null)
+      setHhData(null)
+      setCn14Data(null)
+      setCn16Data(null)
+      setCn18Data(null)
+      setCn19Data(null)
+      setCsData([])
+      // Nếu đang đứng ở tab So sánh 12 Chi nhánh (toàn chuỗi), chuyển về tab báo cáo chi nhánh
+      setSubTab(prev => (prev === 1 ? 0 : prev))
+    }
+  }, [isQuanLy, currentAccount?.MaCN])
+
   async function loadKB5() {
     setKb5Loading(true)
     const t0 = Date.now()
@@ -191,7 +216,11 @@ export default function BaoCaoPage() {
   async function loadCN14() {
     setCn14Loading(true)
     const t0 = Date.now()
-    const r = await thongKeBanChayCN14(cn14Filter)
+    const r = await thongKeBanChayCN14({
+      ...cn14Filter,
+      MaNV: currentAccount?.MaNV,
+      MaCN: isQuanLy ? currentAccount.MaCN : cn14Filter.MaCN,
+    })
     setApiLatency(Date.now() - t0)
     setCn14Loading(false)
     if (r.success) setCn14Data(r)
@@ -201,7 +230,11 @@ export default function BaoCaoPage() {
   async function loadCN16() {
     setCn16Loading(true)
     const t0 = Date.now()
-    const r = await thongKePhanBoHangCN16(cn16Filter)
+    const r = await thongKePhanBoHangCN16({
+      ...cn16Filter,
+      MaNV: currentAccount?.MaNV,
+      MaCN: isQuanLy ? currentAccount.MaCN : cn16Filter.MaCN,
+    })
     setApiLatency(Date.now() - t0)
     setCn16Loading(false)
     if (r.success) setCn16Data(r)
@@ -211,7 +244,11 @@ export default function BaoCaoPage() {
   async function loadCN18() {
     setCn18Loading(true)
     const t0 = Date.now()
-    const r = await danhSachNhanSuVaLichSuCN18(cn18Filter)
+    const r = await danhSachNhanSuVaLichSuCN18({
+      ...cn18Filter,
+      MaNV: currentAccount?.MaNV,
+      MaCN: isQuanLy ? currentAccount.MaCN : cn18Filter.MaCN,
+    })
     setApiLatency(Date.now() - t0)
     setCn18Loading(false)
     if (r.success) setCn18Data(r)
@@ -221,7 +258,11 @@ export default function BaoCaoPage() {
   async function loadCN19() {
     setCn19Loading(true)
     const t0 = Date.now()
-    const r = await danhSachThietBiVaBaoTriCN19(cn19Filter)
+    const r = await danhSachThietBiVaBaoTriCN19({
+      ...cn19Filter,
+      MaNV: currentAccount?.MaNV,
+      MaCN: isQuanLy ? currentAccount.MaCN : cn19Filter.MaCN,
+    })
     setApiLatency(Date.now() - t0)
     setCn19Loading(false)
     if (r.success) setCn19Data(r)
@@ -249,7 +290,11 @@ export default function BaoCaoPage() {
   async function loadChinhSachHoaHong() {
     setCsLoading(true)
     const t0 = Date.now()
-    const r = await traCuuChinhSachHoaHong(csFilter)
+    const r = await traCuuChinhSachHoaHong({
+      ...csFilter,
+      MaNV: currentAccount?.MaNV,
+      MaCN: isQuanLy ? currentAccount.MaCN : csFilter.MaCN,
+    })
     setApiLatency(Date.now() - t0)
     setCsLoading(false)
     if (r.success) setCsData(r.data || [])
@@ -309,7 +354,7 @@ export default function BaoCaoPage() {
       <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
         {SUB_TABS.map((t, i) => (
           <button key={i} onClick={() => setSubTab(i)}
-            className={`tab-btn flex-1 text-xs py-2 px-3 rounded-lg font-medium transition-all ${subTab === i ? 'bg-primary text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}`}>
+            className={`tab-btn flex-1 text-xs py-2 px-3 rounded-lg font-medium transition-all ${subTab === i ? 'active shadow-sm' : ''}`}>
             {t}
           </button>
         ))}
@@ -325,7 +370,7 @@ export default function BaoCaoPage() {
                 <select className="input-field w-44" value={kb5Filter.MaCN} disabled={isQuanLy}
                   onChange={e => setKb5Filter(f => ({ ...f, MaCN: parseInt(e.target.value) }))}>
                   {Array.from({ length: 12 }, (_, i) => (
-                    <option key={i+1} value={i+1}>Chi nhánh {i+1}</option>
+                    <option key={i + 1} value={i + 1}>Chi nhánh {i + 1}</option>
                   ))}
                 </select>
               </div>
@@ -419,7 +464,7 @@ export default function BaoCaoPage() {
                 <select className="input-field w-full" value={dcForm.MaCN_Moi}
                   onChange={e => setDcForm(f => ({ ...f, MaCN_Moi: e.target.value }))}>
                   <option value="">Chọn CN...</option>
-                  {Array.from({ length: 12 }, (_, i) => <option key={i+1} value={i+1}>Chi nhánh {i+1}</option>)}
+                  {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>Chi nhánh {i + 1}</option>)}
                 </select>
               </div>
               <div>
@@ -486,7 +531,7 @@ export default function BaoCaoPage() {
                 <select className="input-field w-40" value={cn14Filter.MaCN} disabled={isQuanLy}
                   onChange={e => setCn14Filter(f => ({ ...f, MaCN: e.target.value }))}>
                   {isGiamDoc && <option value="">Toàn hệ thống</option>}
-                  {Array.from({ length: 12 }, (_, i) => <option key={i+1} value={i+1}>Chi nhánh {i+1}</option>)}
+                  {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>Chi nhánh {i + 1}</option>)}
                 </select>
               </div>
               <div>
@@ -565,7 +610,7 @@ export default function BaoCaoPage() {
                 <select className="input-field w-44" value={cn16Filter.MaCN} disabled={isQuanLy}
                   onChange={e => setCn16Filter(f => ({ ...f, MaCN: e.target.value }))}>
                   {isGiamDoc && <option value="">Toàn hệ thống (12 chi nhánh)</option>}
-                  {Array.from({ length: 12 }, (_, i) => <option key={i+1} value={i+1}>Chi nhánh {i+1}</option>)}
+                  {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>Chi nhánh {i + 1}</option>)}
                 </select>
               </div>
               <button className="btn-primary px-6" onClick={loadCN16} disabled={cn16Loading}>
@@ -633,7 +678,7 @@ export default function BaoCaoPage() {
                 <select className="input-field w-44" value={cn18Filter.MaCN} disabled={isQuanLy}
                   onChange={e => setCn18Filter(f => ({ ...f, MaCN: e.target.value ? parseInt(e.target.value) : '' }))}>
                   {isGiamDoc && <option value="">Toàn chuỗi</option>}
-                  {Array.from({ length: 12 }, (_, i) => <option key={i+1} value={i+1}>Chi nhánh {i+1}</option>)}
+                  {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>Chi nhánh {i + 1}</option>)}
                 </select>
               </div>
               <div>
@@ -716,7 +761,7 @@ export default function BaoCaoPage() {
                 <select className="input-field w-44" value={cn19Filter.MaCN} disabled={isQuanLy}
                   onChange={e => setCn19Filter(f => ({ ...f, MaCN: e.target.value ? parseInt(e.target.value) : '' }))}>
                   {isGiamDoc && <option value="">Toàn chuỗi</option>}
-                  {Array.from({ length: 12 }, (_, i) => <option key={i+1} value={i+1}>Chi nhánh {i+1}</option>)}
+                  {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>Chi nhánh {i + 1}</option>)}
                 </select>
               </div>
               <div>
@@ -814,7 +859,7 @@ export default function BaoCaoPage() {
                   <select className="input-field w-full" value={csForm.MaCN} disabled={isQuanLy}
                     onChange={e => setCsForm(f => ({ ...f, MaCN: e.target.value }))}>
                     {isGiamDoc && <option value="">Toàn chuỗi (12 CN)</option>}
-                    {Array.from({ length: 12 }, (_, i) => <option key={i+1} value={i+1}>Chi nhánh {i+1}</option>)}
+                    {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>Chi nhánh {i + 1}</option>)}
                   </select>
                 </div>
                 <div>

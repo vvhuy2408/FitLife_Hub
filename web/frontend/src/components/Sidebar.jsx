@@ -3,48 +3,45 @@ import {
   ShoppingCart, QrCode, Users, Dumbbell,
   BarChart3, ChevronRight
 } from 'lucide-react'
-import { useApp } from '../context/AppContext'
+import { useApp, getAllowedPages } from '../context/AppContext'
 
 const NAV_ITEMS = [
   {
     id: 'check-in',
     label: 'Kiểm Soát Cổng (KB1)',
     icon: QrCode,
-    roles: ['LeTan', 'QuanLy', 'GiamDoc'],
     desc: 'Huy',
   },
   {
     id: 'hoi-vien',
     label: 'Hội Viên (KB2 & KB7)',
     icon: Users,
-    roles: ['HoiVien', 'LeTan', 'QuanLy', 'GiamDoc'],
     desc: 'Huy & Vỹ',
   },
   {
     id: 'ban-goi',
     label: 'Bán Gói Dịch Vụ (KB3)',
     icon: ShoppingCart,
-    roles: ['LeTan', 'QuanLy', 'GiamDoc'],
     desc: 'Quyên',
   },
   {
     id: 'pt',
     label: 'Lịch Dạy PT (KB6)',
     icon: Dumbbell,
-    roles: ['PT', 'QuanLy', 'GiamDoc'],
     desc: 'Vỹ',
   },
   {
     id: 'bao-cao',
     label: 'Báo Cáo & Phân Tích (KB4,5,8)',
     icon: BarChart3,
-    roles: ['QuanLy', 'GiamDoc'],
     desc: 'Mỹ',
   },
 ]
 
 export default function Sidebar() {
   const { activePage, setActivePage, currentAccount } = useApp()
+  const allowedPages = getAllowedPages(currentAccount.role)
+  const visibleItems = NAV_ITEMS.filter(item => allowedPages.includes(item.id))
 
   return (
     <aside className="w-64 bg-sidebar flex flex-col shrink-0 overflow-hidden">
@@ -64,10 +61,9 @@ export default function Sidebar() {
         <div className="text-slate-500 text-xs font-semibold uppercase tracking-widest px-2 mb-2">
           Chức năng
         </div>
-        {NAV_ITEMS.map(item => {
+        {visibleItems.map(item => {
           const Icon = item.icon
           const isActive = activePage === item.id
-          const isAllowed = item.roles.includes(currentAccount.role)
 
           return (
             <button
@@ -76,16 +72,14 @@ export default function Sidebar() {
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg mb-1 text-left transition-all group
                 ${isActive
                   ? 'bg-accent text-white'
-                  : isAllowed
-                    ? 'text-slate-300 hover:bg-white/10 hover:text-white'
-                    : 'text-slate-600 hover:bg-white/5 hover:text-slate-400'
+                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
             >
               <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : ''}`} />
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-medium truncate">{item.label}</div>
                 <div className={`text-xs truncate ${isActive ? 'text-emerald-100' : 'text-slate-500'}`}>
-                  {item.desc} {!isAllowed && '(demo)'}
+                  {item.desc}
                 </div>
               </div>
               {isActive && <ChevronRight className="w-4 h-4 shrink-0" />}

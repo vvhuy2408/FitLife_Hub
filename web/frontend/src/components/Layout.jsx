@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useApp, DEMO_ACCOUNTS, ACTIVE_PAGE_LABELS } from '../context/AppContext'
+import { useApp, getAllowedPages } from '../context/AppContext'
 import Sidebar from './Sidebar'
 import Header from './Header'
 import BanGoiPage from '../features/ban-goi/BanGoiPage'
@@ -17,8 +17,10 @@ const PAGE_COMPONENTS = {
 }
 
 export default function Layout() {
-  const { activePage } = useApp()
-  const PageComponent = PAGE_COMPONENTS[activePage] || BanGoiPage
+  const { activePage, currentAccount } = useApp()
+  const allowedPages = getAllowedPages(currentAccount.role)
+  const resolvedPage = allowedPages.includes(activePage) ? activePage : (allowedPages[0] || 'hoi-vien')
+  const PageComponent = PAGE_COMPONENTS[resolvedPage] || HoiVienPage
 
   return (
     <div className="flex h-screen overflow-hidden bg-bg-main">

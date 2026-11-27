@@ -14,7 +14,7 @@ export function createBaoCaoRouter({ repository, authenticate }) {
 
   const getMaNV = (req) => {
     // Ưu tiên từ token danh tính đã xác thực (principal), fallback qua query/body nếu demo
-    return req.principal?.maNV || (req.query.MaNV ? parseInt(req.query.MaNV) : (req.body.MaNV ? parseInt(req.body.MaNV) : 1));
+    return req.principal?.maNV || (req.query?.MaNV ? parseInt(req.query.MaNV) : (req.body?.MaNV ? parseInt(req.body.MaNV) : 1));
   };
 
   // 1. KB5: Báo cáo lấp đầy và doanh thu chi nhánh
