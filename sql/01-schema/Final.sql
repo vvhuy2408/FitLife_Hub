@@ -1,6 +1,9 @@
 use master 
 go
 
+if DB_ID('FitLifeHubDB') is not null
+    drop database FitLifeHubDB;
+
 CREATE DATABASE FitLifeHubDB
 GO
 

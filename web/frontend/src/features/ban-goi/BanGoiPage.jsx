@@ -2,6 +2,14 @@ import React, { useState, useEffect } from 'react'
 import { Search, ShoppingCart, Tag, CreditCard, CheckCircle, User, ChevronDown } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { timHoiVien, danhSachGoiBan, voucherDungDuoc, lapHoaDon, danhSachGiaHan } from './api'
+import { MOCK_SAN_PHAM_TON_KHO } from '../../mock'
+import { BanLeVaTonKhoTab, NhapDieuChinhKhoTab } from './RetailInventoryTabs'
+
+const BAN_GOI_SUB_TABS = [
+  'Bán gói & Vé Spa (KB3, CN02, CN03)',
+  'Bán lẻ & Tồn kho (CN11)',
+  'Nhập & Điều chỉnh kho (CN17)',
+]
 
 const LOAI_GOI_FILTER = ['Tất cả', 'TronGoi', 'PT', 'Spa', 'VeSpaLe']
 const LOAI_GOI_LABEL = { TronGoi: 'Trọn Gói', PT: 'PT', Spa: 'Spa', VeSpaLe: 'Vé Spa Lẻ' }
@@ -35,6 +43,8 @@ export default function BanGoiPage() {
 
   const [hoaDon, setHoaDon] = useState(null)
   const [paying, setPaying] = useState(false)
+  const [mainTab, setMainTab] = useState(0)
+  const [tonKho, setTonKho] = useState(MOCK_SAN_PHAM_TON_KHO)
 
   // Load danh sách gói
   useEffect(() => {
@@ -119,7 +129,21 @@ export default function BanGoiPage() {
   })
 
   return (
-    <div className="flex gap-6 h-full">
+    <div className="flex flex-col gap-4 h-full">
+      <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200 shrink-0">
+        {BAN_GOI_SUB_TABS.map((t, i) => (
+          <button key={i} onClick={() => setMainTab(i)}
+            className={`tab-btn flex-1 text-xs py-2 px-3 ${mainTab === i ? 'active shadow-sm' : ''}`}>
+            {t}
+          </button>
+        ))}
+      </div>
+
+      {mainTab === 1 && <BanLeVaTonKhoTab tonKho={tonKho} setTonKho={setTonKho} />}
+      {mainTab === 2 && <NhapDieuChinhKhoTab tonKho={tonKho} setTonKho={setTonKho} />}
+
+      {mainTab === 0 && (
+        <div className="flex gap-6 flex-1 min-h-0">
       {/* ── Cột trái ── */}
       <div className="flex-[65] flex flex-col gap-4 min-w-0 overflow-y-auto">
 
@@ -380,6 +404,8 @@ export default function BanGoiPage() {
           </div>
         )}
       </div>
+        </div>
+      )}
     </div>
   )
 }

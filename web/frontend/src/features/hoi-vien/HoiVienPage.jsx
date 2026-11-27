@@ -12,9 +12,16 @@ import { USE_MOCK as USE_PT_MOCK } from './api-pt'
 import { MOCK_DANG_KY } from '../../mock'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
+import { DatLichSpaTab, LoyaltyVaDoiVoucherTab } from './SpaLoyaltyTabs'
 
 const vnDay = value => new Date(value + 7 * 3600000).toISOString().slice(0, 10)
-const TABS = ['Đặt & Hủy lịch PT', 'Lịch sử Check-in', 'Buổi tập, Đánh giá & InBody']
+const TABS = [
+  'Đặt & Hủy lịch PT',
+  'Lịch sử Check-in',
+  'Buổi tập, Đánh giá & InBody',
+  'Đặt & Hủy lịch Spa (CN06)',
+  'Loyalty & Đổi Voucher (CN12, CN13)',
+]
 const EMPTY_PT_PACKAGES = []
 
 export default function HoiVienPage() {
@@ -228,6 +235,12 @@ export default function HoiVienPage() {
               </div>
             </div>
           )}
+
+          {/* Tab 4: Đặt & Hủy lịch Spa (CN06) */}
+          {activeTab === 3 && <DatLichSpaTab />}
+
+          {/* Tab 5: Loyalty & Đổi Voucher (CN12, CN13) */}
+          {activeTab === 4 && <LoyaltyVaDoiVoucherTab />}
         </div>
       </div>
 

@@ -18,6 +18,8 @@ import {
   capNhatTrangThaiThietBi, traCuuChinhSachHoaHong,
   lapChinhSachHoaHong, pheDuyetChinhSachHoaHong, chayJobTongHopKB5
 } from './api'
+import { QuanLyHieuSuatHlvTab } from '../pt/PtExtensionTabs'
+import { BaoCaoTonKhoTab } from '../ban-goi/RetailInventoryTabs'
 
 const SUB_TABS = [
   'Lấp đầy & Doanh thu (KB5)',
@@ -28,7 +30,9 @@ const SUB_TABS = [
   'Nhân sự & Lịch sử (CN18)',
   'Thiết bị & Bảo trì (CN19)',
   'Chính sách Hoa hồng',
-  'Job 01:00 & Đối soát'
+  'Job 01:00 & Đối soát',
+  'Hiệu suất HLV (CN08)',
+  'Tồn kho CN (CN15)',
 ]
 
 function formatVND(n) {
@@ -989,6 +993,12 @@ export default function BaoCaoPage() {
           </div>
         </div>
       )}
+
+      {/* ══ CN08: Hiệu suất làm việc của HLV ══ */}
+      {subTab === 9 && <QuanLyHieuSuatHlvTab />}
+
+      {/* ══ CN15: Báo cáo tồn kho chi nhánh ══ */}
+      {subTab === 10 && <BaoCaoTonKhoTab />}
 
       {/* Modal Cập nhật Thiết bị (CN19) */}
       <Modal open={tbModal} onClose={() => setTbModal(false)} title="Cập nhật Tình trạng Thiết bị (CN19)">

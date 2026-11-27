@@ -177,3 +177,84 @@ export const MOCK_CHINH_SACH_HOA_HONG = [
   { MaChinhSach: 2, MaChiNhanh: 2, TenChiNhanh: 'FitLife Quận 7', LoaiGoi: 'GoiPT', DonGiaHoaHong: null, TyLeHoaHongPhanTram: 10.0, NgayHieuLuc: '2026-01-01', NgayHetHieuLuc: null, TrangThai: 'HieuLuc', HoTenNguoiDuyet: 'Ban Giám đốc', TinhTrangHieuLucKhaoSat: 'Đang có hiệu lực áp dụng', HinhThucHoaHong: 'Theo tỷ lệ gói (10%)' },
   { MaChinhSach: 15, MaChiNhanh: 1, TenChiNhanh: 'FitLife Quận 1', LoaiGoi: 'GoiPT_VIP', DonGiaHoaHong: 200000, TyLeHoaHongPhanTram: null, NgayHieuLuc: '2026-12-01', NgayHetHieuLuc: '2027-06-30', TrangThai: 'ChoDuyet', HoTenNguoiDuyet: null, TinhTrangHieuLucKhaoSat: 'Đang chờ Giám đốc duyệt', HinhThucHoaHong: 'Đơn giá cố định' },
 ];
+
+// ---- Mock bổ sung cho các CN mở rộng (CN01, CN04-CN13, CN15, CN17) ----
+export const MOCK_HV_DANH_SACH = [
+  { MaHV: 6, HoTen: 'Trần Minh Hùng', SDT: '0901234567', CCCD: '001234567890', MaCN: 1, TenCN: 'FitLife Quận 1', Hang: 'Gold', Diem: 1240, MaThe: 'THE-0006', MaQR: 'T5-HUY-TRON_HOP_LE', TrangThaiThe: 'DangHoatDong' },
+  { MaHV: 3, HoTen: 'Lê Thị Bảo', SDT: '0902345678', CCCD: '001234567891', MaCN: 1, TenCN: 'FitLife Quận 1', Hang: 'Silver', Diem: 320, MaThe: 'THE-0003', MaQR: 'T5-HUY-TRON_HET_HAN', TrangThaiThe: 'DangHoatDong' },
+  { MaHV: 5, HoTen: 'Nguyễn Văn Dũng', SDT: '0903456789', CCCD: '001234567892', MaCN: 2, TenCN: 'FitLife Quận 7', Hang: 'Platinum', Diem: 4580, MaThe: 'THE-0005', MaQR: 'T5-HUY-THE_KHOA', TrangThaiThe: 'BiKhoa' },
+];
+
+export const MOCK_HV_SAP_HET_HAN = [
+  { MaHV: 12, HoTen: 'Phạm Hoàng Nam', SDT: '0908111222', TenGoi: 'Trọn Gói 3 Tháng', LoaiGoi: 'TronGoi', NgayHetHan: '2026-11-30', SoBuoiPTConLai: null, LyDo: 'Sắp hết hạn trong 3 ngày' },
+  { MaHV: 18, HoTen: 'Đỗ Thu Thảo', SDT: '0908333444', TenGoi: 'Gói PT 10 Buổi', LoaiGoi: 'PT', NgayHetHan: '2027-01-15', SoBuoiPTConLai: 2, LyDo: 'Còn <= 3 buổi PT (2 buổi)' },
+];
+
+export const MOCK_HV_VANG_MAT = [
+  { MaHV: 21, HoTen: 'Nguyễn Gia Bảo', SDT: '0912555666', TenGoi: 'Trọn Gói 6 Tháng', CheckInGanNhat: '2026-10-15', SoNgayVang: 43 },
+  { MaHV: 27, HoTen: 'Lý Minh Khôi', SDT: '0912777888', TenGoi: 'Trọn Gói 12 Tháng', CheckInGanNhat: null, SoNgayVang: 35 },
+];
+
+export const MOCK_SPA_KTV = [
+  { MaKTV: 801, HoTen: 'Trần Ngọc Mai', MaCN: 1, TenCN: 'FitLife Quận 1', ChuyenMon: 'Massage đá nóng & Phục hồi cơ' },
+  { MaKTV: 802, HoTen: 'Lê Hồng Nhung', MaCN: 1, TenCN: 'FitLife Quận 1', ChuyenMon: 'Sauna & Chăm sóc da chuyên sâu' },
+];
+
+export const MOCK_SPA_HOA_DON_CHO = [
+  { MaHD: 9012, NgayLap: '2026-11-26', TenDichVu: 'Vé Spa Lẻ (60 phút)', ThanhTien: 150000, TrangThaiSuDung: 'ChuaDatLich' },
+  { MaHD: 9015, NgayLap: '2026-11-27', TenDichVu: 'Vé Spa Lẻ (60 phút)', ThanhTien: 150000, TrangThaiSuDung: 'ChuaDatLich' },
+];
+
+export const MOCK_SPA_LICH_HEN = [
+  { MaLichSpa: 301, MaHD: 9001, MaKTV: 801, TenKTV: 'Trần Ngọc Mai', TenCN: 'FitLife Quận 1', NgayHen: '2026-11-29', TenCa: 'Buổi chiều (14:00 - 15:00)', TrangThai: 'DaDat' },
+  { MaLichSpa: 289, MaHD: 8970, MaKTV: 802, TenKTV: 'Lê Hồng Nhung', TenCN: 'FitLife Quận 1', NgayHen: '2026-11-18', TenCa: 'Buổi sáng (09:00 - 10:00)', TrangThai: 'DaHoanThanh' },
+];
+
+export const MOCK_PT_HIEU_SUAT = [
+  { MaHLV: 77704, HoTen: 'Võ Văn Thắng', MaCN: 1, TenCN: 'FitLife Quận 1', SoBuoiHoanThanh: 42, DiemDanhGiaTB: 4.9, SoLuotDanhGia: 35, HoaHongTamTinh: 4200000 },
+  { MaHLV: 77705, HoTen: 'Lê Minh Trí', MaCN: 1, TenCN: 'FitLife Quận 1', SoBuoiHoanThanh: 36, DiemDanhGiaTB: 4.7, SoLuotDanhGia: 28, HoaHongTamTinh: 3600000 },
+  { MaHLV: 77706, HoTen: 'Nguyễn Quốc Anh', MaCN: 2, TenCN: 'FitLife Quận 7', SoBuoiHoanThanh: 51, DiemDanhGiaTB: 4.8, SoLuotDanhGia: 44, HoaHongTamTinh: 5100000 },
+];
+
+export const MOCK_PT_HOC_VIEN = [
+  { MaHV: 6, HoTen: 'Trần Minh Hùng', SDT: '0901234567', TenGoi: 'Gói PT 10 Buổi', SoBuoiTong: 10, SoBuoiConLai: 7, NgayHetHan: '2027-01-01', BuoiGanNhat: '2026-11-15' },
+  { MaHV: 18, HoTen: 'Đỗ Thu Thảo', SDT: '0908333444', TenGoi: 'Gói PT 20 Buổi', SoBuoiTong: 20, SoBuoiConLai: 14, NgayHetHan: '2027-03-20', BuoiGanNhat: '2026-11-24' },
+];
+
+export const MOCK_SAN_PHAM_TON_KHO = [
+  { MaSP: 101, TenSP: 'Whey Protein Isolate 2kg', MaDM: 1, TenDanhMuc: 'Thực phẩm bổ sung', DonVi: 'Hộp', GiaBan: 1450000, MaCN: 1, SoLuongTon: 18, MucCanhBao: 5 },
+  { MaSP: 102, TenSP: 'BCAA Phục Hồi 300g', MaDM: 1, TenDanhMuc: 'Thực phẩm bổ sung', DonVi: 'Hũ', GiaBan: 650000, MaCN: 1, SoLuongTon: 4, MucCanhBao: 5 },
+  { MaSP: 103, TenSP: 'Nước khoáng điện giải 500ml', MaDM: 1, TenDanhMuc: 'Thực phẩm bổ sung', DonVi: 'Chai', GiaBan: 25000, MaCN: 1, SoLuongTon: 120, MucCanhBao: 24 },
+  { MaSP: 104, TenSP: 'Thanh năng lượng Protein Bar', MaDM: 1, TenDanhMuc: 'Thực phẩm bổ sung', DonVi: 'Thanh', GiaBan: 45000, MaCN: 1, SoLuongTon: 42, MucCanhBao: 15 },
+  { MaSP: 105, TenSP: 'Bình lắc giữ nhiệt FitLife 700ml', MaDM: 2, TenDanhMuc: 'Phụ kiện tập luyện', DonVi: 'Cái', GiaBan: 180000, MaCN: 1, SoLuongTon: 25, MucCanhBao: 8 },
+  { MaSP: 106, TenSP: 'Thảm Yoga TPE chống trượt', MaDM: 2, TenDanhMuc: 'Phụ kiện tập luyện', DonVi: 'Tấm', GiaBan: 420000, MaCN: 1, SoLuongTon: 3, MucCanhBao: 5 },
+];
+
+export const MOCK_PHIEU_KHO = [
+  { MaPhieu: 501, LoaiPhieu: 'NhapKho', MaCN: 1, NgayLap: '2026-11-25 09:15', NguoiLap: 'Nguyễn Thị Lan', LyDo: 'Nhập hàng định kỳ tuần 4', SoDong: 3 },
+  { MaPhieu: 502, LoaiPhieu: 'DieuChinh', MaCN: 1, NgayLap: '2026-11-26 17:40', NguoiLap: 'Nguyễn Thị Lan', LyDo: 'Kiểm kê cuối ngày: hư vỏ 1 hộp BCAA', SoDong: 1 },
+];
+
+export const MOCK_LOYALTY_DETAIL = {
+  taiKhoan: {
+    MaHV: 6, HangHienTai: 'Gold', DiemHienTai: 1240, TongChiTieu12Thang: 14500000,
+    HangKeTiep: 'Platinum', NguongLenHang: 20000000, ConThieuLenHang: 5500000, HeSoTichDiem: 1.5,
+  },
+  lichSuTichDiem: [
+    { MaLSTichDiem: 1, NgayPhatSinh: '2026-11-14', LoaiBienDong: 'TichDiem', SoDiemBienDong: 180, MoTa: 'Thanh toán HĐ #8812 (Trọn Gói 3 Tháng)' },
+    { MaLSTichDiem: 2, NgayPhatSinh: '2026-10-20', LoaiBienDong: 'DoiVoucher', SoDiemBienDong: -500, MoTa: 'Đổi Voucher Giảm 10% tháng sinh nhật' },
+    { MaLSTichDiem: 3, NgayPhatSinh: '2026-10-01', LoaiBienDong: 'TichDiem', SoDiemBienDong: 375, MoTa: 'Thanh toán HĐ #8420 (Gói PT 10 Buổi)' },
+  ],
+  lichSuChiTieu: [
+    { MaHD: 8812, NgayLap: '2026-11-14', KenhBan: 'TaiQuay', LoaiHD: 'BanGoi', ThanhTien: 1200000, TrangThai: 'DaThanhToan' },
+    { MaHD: 8420, NgayLap: '2026-10-01', KenhBan: 'TaiQuay', LoaiHD: 'BanGoi', ThanhTien: 2500000, TrangThai: 'DaThanhToan' },
+  ],
+  lichSuHang: [
+    { NgayThayDoi: '2026-07-01', HangCu: 'Silver', HangMoi: 'Gold', LyDo: 'Đạt ngưỡng chi tiêu 5.000.000đ / 12 tháng' },
+  ],
+  uuDaiDoiDiem: [
+    { MaUuDai: 1, TenUuDai: 'Voucher giảm 100.000đ hóa đơn gói/bán lẻ', DiemCanDoi: 400, GiaTriGiam: 100000, HanDungNgay: 30 },
+    { MaUuDai: 2, TenUuDai: 'Voucher giảm 250.000đ gia hạn gói PT', DiemCanDoi: 900, GiaTriGiam: 250000, HanDungNgay: 60 },
+    { MaUuDai: 3, TenUuDai: 'Vé trải nghiệm Spa cao cấp miễn phí', DiemCanDoi: 1500, GiaTriGiam: 300000, HanDungNgay: 45 },
+  ],
+};

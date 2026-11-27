@@ -2,6 +2,13 @@ import React, { useState, useEffect } from 'react'
 import { Calendar, CheckCircle, Activity, Dumbbell, Plus, Edit } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { USE_MOCK, getPtSession, getLichDayPT, hoanThanhBuoiTap, getInBodyBuoiTap, themInBody, capNhatInBody } from './api'
+import { PtHieuSuatHoaHongTab, PtHocVienPhuTrachTab } from './PtExtensionTabs'
+
+const PT_SUB_TABS = [
+  'Lịch dạy & InBody (KB6)',
+  'Hiệu suất & Hoa hồng tạm tính (CN09)',
+  'Học viên phụ trách (CN10)',
+]
 
 const TRANG_THAI_COLOR = {
   DaDat: 'bg-blue-100 text-blue-700',
@@ -28,6 +35,7 @@ export default function PtPage() {
   const [inBodyForm, setInBodyForm] = useState({ ngayDo: '', chieuCao: '', canNang: '', tyLeMoPBF: '', khoiLuongCoSMM: '', ghiChu: '' })
   const [editingInBody, setEditingInBody] = useState(null)
   const [inBodyLoading, setInBodyLoading] = useState(false)
+  const [subTab, setSubTab] = useState(0)
 
   useEffect(() => {
     let active = true
@@ -132,7 +140,21 @@ export default function PtPage() {
 
   return (
     <section data-testid="pt-workspace" className="bg-white p-4 rounded-xl">
-      <h2 className="font-bold text-slate-800 mb-2">Lịch dạy và InBody · PT #{session?.maHLV || (USE_MOCK ? maHLV : '—')}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <h2 className="font-bold text-slate-800">Lịch dạy và InBody · PT #{session?.maHLV || (USE_MOCK ? maHLV : '—')}</h2>
+        <div className="flex gap-1 bg-slate-100 p-1 rounded-xl">
+          {PT_SUB_TABS.map((t, i) => (
+            <button key={i} onClick={() => setSubTab(i)}
+              className={`tab-btn text-xs py-1.5 px-3 ${subTab === i ? 'active shadow-sm' : ''}`}>
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+      {subTab === 1 && <PtHieuSuatHoaHongTab maHLV={session?.maHLV || maHLV} />}
+      {subTab === 2 && <PtHocVienPhuTrachTab />}
+      {subTab === 0 && (
+        <>
       {error && <p role="alert" className="text-red-700 text-sm mb-3">{error}</p>}
       <div className="flex gap-6 h-full">
       {/* ── Cột trái ── */}
@@ -296,6 +318,8 @@ export default function PtPage() {
         </div>
       </div>
       </div>
+        </>
+      )}
     </section>
   )
 }

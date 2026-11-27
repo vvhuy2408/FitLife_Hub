@@ -1,3 +1,6 @@
+USE FitLifeHubDB;
+GO
+
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 SET ANSI_NULLS ON;
@@ -10,7 +13,7 @@ PRINT N'========================================================================
 GO
 
 -- 0. XÁC ĐỊNH CẤU HÌNH QUY MÔ DỮ LIỆU
-DECLARE @CheDo NVARCHAR(20) = N'ThuNho'; -- Mặc định: 'ThuNho' hoặc 'BoLon'
+DECLARE @CheDo NVARCHAR(20) = N'BoLon'; -- Mặc định: 'ThuNho' hoặc 'BoLon'
 IF OBJECT_ID('tempdb..#Task9ChiNhanhConfig') IS NOT NULL
 BEGIN
     SELECT TOP 1 @CheDo = CheDo FROM #Task9ChiNhanhConfig;
@@ -47,6 +50,7 @@ BEGIN TRY
     -- BƯỚC 2: NẠP MẠNG LƯỚI 12 CHI NHÁNH CHUẨN HÓA (CHI_NHANH)
     PRINT N'--> 2. Nạp mạng lưới 12 chi nhánh chuẩn hóa (CHI_NHANH)...';
 
+    DROP TABLE IF EXISTS #DanhSachChiNhanh;
     CREATE TABLE #DanhSachChiNhanh (
         MaCN INT, TenCN NVARCHAR(100), DiaChi NVARCHAR(255), Sdt VARCHAR(15),
         GioMoCua TIME(0), GioDongCua TIME(0), SucChua INT, TrangThai NVARCHAR(20)
@@ -76,6 +80,7 @@ BEGIN TRY
         WHERE NOT EXISTS (SELECT 1 FROM dbo.CHI_NHANH cn WHERE cn.MaCN = s.MaCN);
         SET IDENTITY_INSERT dbo.CHI_NHANH OFF;
     END;
+    DROP TABLE IF EXISTS #DanhSachChiNhanh;
 
     -- BƯỚC 3: NẠP TIỆN ÍCH DỊCH VỤ TẠI CHI NHÁNH (DICH_VU_CHI_NHANH)
     PRINT N'--> 3. Nạp tiện ích dịch vụ tại chi nhánh (DICH_VU_CHI_NHANH)...';
