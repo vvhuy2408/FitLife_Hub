@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { connectHuy, disconnectHuy, useHuySession, USE_HUY_MOCK } from './huy-session'
-export default function HuyConnection() {
+export default function HuyConnection({ sessionPath = '/huy/session', useMock = USE_HUY_MOCK }) {
   const { currentAccount, setCurrentAccount, addToast } = useApp()
   const session = useHuySession()
   const [token, setToken] = useState('')
@@ -9,11 +9,11 @@ export default function HuyConnection() {
   const connected = session?.account.id === currentAccount.id
   async function connect(event) {
     event.preventDefault(); setLoading(true)
-    try { const account = await connectHuy(token.trim()); setCurrentAccount(account); setToken('') }
+    try { const account = await connectHuy(token.trim(), sessionPath); setCurrentAccount(account); setToken('') }
     catch (e) { addToast({ type: 'error', message: e.message, code: e.code }) }
     finally { setLoading(false) }
   }
-  if (USE_HUY_MOCK) return <div className="card p-3 text-sm text-amber-700">Đang xem dữ liệu minh họa.</div>
+  if (useMock) return <div className="card p-3 text-sm text-amber-700">Đang xem dữ liệu minh họa.</div>
   return <div className="card p-4">
     {connected ? <div className="flex items-center justify-between gap-3 text-sm">
       <span>Đã kết nối: <strong>{session.account.name}</strong> · {session.account.label} · {session.account.TenCN}</span>

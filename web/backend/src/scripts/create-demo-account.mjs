@@ -8,9 +8,9 @@ const [role, rawId, rawBranch] = process.argv.slice(2);
 const id = Number(rawId);
 const branchScoped = ['LeTan', 'QuanLy', 'NhanVienBanHang'].includes(role);
 const maCN = Number(rawBranch);
-if (!['HoiVien', 'PT', 'LeTan', 'QuanLy', 'NhanVienBanHang', 'ThietBi'].includes(role) || !Number.isInteger(id) || id <= 0 || id > 2147483647 ||
+if (!['HoiVien', 'PT', 'LeTan', 'QuanLy', 'NhanVienBanHang', 'GiamDoc', 'ThietBi'].includes(role) || !Number.isInteger(id) || id <= 0 || id > 2147483647 ||
     (branchScoped && (!Number.isInteger(maCN) || maCN <= 0 || maCN > 2147483647))) {
-  process.stderr.write('Dùng: npm run account -- HoiVien <MaHV> | PT <MaHLV> | LeTan <MaNV> <MaCN> | QuanLy <MaNV> <MaCN> | NhanVienBanHang <MaNV> <MaCN> | ThietBi <MaThietBi>\n');
+  process.stderr.write('Dùng: npm run account -- HoiVien <MaHV> | PT <MaHLV> | LeTan <MaNV> <MaCN> | QuanLy <MaNV> <MaCN> | NhanVienBanHang <MaNV> <MaCN> | GiamDoc <MaNV> | ThietBi <MaThietBi>\n');
   process.exitCode = 1;
 } else {
   const file = resolve('.local/identities.json');
@@ -18,7 +18,7 @@ if (!['HoiVien', 'PT', 'LeTan', 'QuanLy', 'NhanVienBanHang', 'ThietBi'].includes
   try { identities = JSON.parse(await readFile(file, 'utf8')); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   const token = randomBytes(32).toString('base64url');
-  const idField = { HoiVien: 'maHV', PT: 'maHLV', LeTan: 'maNV', QuanLy: 'maNV', NhanVienBanHang: 'maNV', ThietBi: 'maThietBi' }[role];
+  const idField = { HoiVien: 'maHV', PT: 'maHLV', LeTan: 'maNV', QuanLy: 'maNV', NhanVienBanHang: 'maNV', GiamDoc: 'maNV', ThietBi: 'maThietBi' }[role];
   const identity = { role, [idField]: id, tokenHash: hashToken(token), ...(branchScoped ? { maCN } : {}) };
   const checked = validateIdentities([...identities, identity]);
   const tokenFile = resolve(`.local/token-${role}-${id}-${randomBytes(4).toString('hex')}.txt`);

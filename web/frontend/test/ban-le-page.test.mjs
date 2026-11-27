@@ -6,13 +6,13 @@ import { test, before, after } from 'node:test';
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
-let vite, BanLePage, AppProvider, useApp, disconnectHuy;
+let vite, BanLePage, AppProvider, useApp, getAllowedPages, disconnectHuy;
 const previousFetch = globalThis.fetch, previousDocument = globalThis.document;
 before(async () => {
   globalThis.document = { body: { style: {} } };
   vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
   ({ default: BanLePage } = await vite.ssrLoadModule('/src/features/ban-le/BanLePage.jsx'));
-  ({ AppProvider, useApp } = await vite.ssrLoadModule('/src/context/AppContext.jsx'));
+  ({ AppProvider, useApp, getAllowedPages } = await vite.ssrLoadModule('/src/context/AppContext.jsx'));
   ({ disconnectHuy } = await vite.ssrLoadModule('/src/features/huy-session.js'));
 });
 after(async () => { await vite.close(); globalThis.fetch = previousFetch; globalThis.document = previousDocument; });
@@ -47,6 +47,12 @@ const SP = (ton = {}) => [
   { MaSP: 11, TenSP: 'Nước điện giải', MaDM: 2, TenDM: 'Đồ uống', GiaBan: 25000, SoLuongTon: ton[11] ?? 180 },
 ];
 const HV = { MaHV: 8, HoTen: 'Nguyễn Thu An', SDT: '0919300001', ChiNhanhDangKy: 'CN 1', TenHang: 'Silver', DiemHienTai: 1898 };
+
+test('Danh sách màn hình cho phép nhân viên bán hàng mở CN11 và CN17 riêng', () => {
+  assert.deepEqual(getAllowedPages('NhanVienBanHang'), ['ban-le', 'phieu-kho']);
+  assert.ok(getAllowedPages('GiamDoc').includes('bao-cao'));
+  assert.ok(!getAllowedPages('LeTan').includes('ban-le'));
+});
 
 test('Hội viên + voucher: gửi đúng payload, không hiện mã kỹ thuật, hóa đơn và tồn tải lại', async () => {
   disconnectHuy(); const posts = []; let spLoads = 0;

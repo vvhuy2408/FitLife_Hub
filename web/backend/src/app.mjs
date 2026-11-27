@@ -5,9 +5,13 @@ import { createCheckInRouter } from './modules/check-in/router.mjs';
 import { createMemberRouter } from './modules/hoi-vien/router.mjs';
 import { createBanGoiRouter } from './modules/ban-goi/router.mjs';
 import { createBanLeRouter } from './modules/ban-le/router.mjs';
+import { createBaoCaoRouter } from './modules/bao-cao/router.mjs';
 import { errorHandler } from './utils/api-errors.mjs';
 
-export function createApp({ repository, ptRepository = repository, checkInRepository, memberRepository, banGoiRepository, banLeRepository, sessionRepository, identities, authenticate }) {
+export function createApp({
+  repository, ptRepository = repository, checkInRepository, memberRepository,
+  banGoiRepository, banLeRepository, baoCaoRepository, sessionRepository, identities, authenticate,
+}) {
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
@@ -31,6 +35,15 @@ export function createApp({ repository, ptRepository = repository, checkInReposi
     createBanLeRouter({ repository: banLeRepository, sessionRepository, authenticate: authentication }));
   if (memberRepository) app.use('/api',
     createMemberRouter({ repository: memberRepository, sessionRepository, authenticate: authentication }));
+  if (baoCaoRepository) {
+    const reports = createBaoCaoRouter({ repository: baoCaoRepository, sessionRepository, authenticate: authentication });
+    app.use('/api/bao-cao', reports);
+    // Các đường dẫn nhân sự cũ dùng chung quyền và xử lý với router báo cáo.
+    app.use('/api', (req, res, next) => {
+      if (/^\/nhan-su(?:\/dieu-chuyen)?\/?$/i.test(req.path)) return reports(req, res, next);
+      next();
+    });
+  }
   app.use((req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Không có chức năng này.' } }));
   app.use(errorHandler);
   return app;

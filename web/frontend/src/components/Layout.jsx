@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
-import { useApp, DEMO_ACCOUNTS, ACTIVE_PAGE_LABELS } from '../context/AppContext'
+import React from 'react'
+import { useApp, getAllowedPages } from '../context/AppContext'
 import Sidebar from './Sidebar'
 import Header from './Header'
 import BanGoiPage from '../features/ban-goi/BanGoiPage'
 import BanLePage from '../features/ban-le/BanLePage'
+import { NhapDieuChinhKhoTab } from '../features/ban-goi/RetailInventoryTabs'
 import CheckInPage from '../features/check-in/CheckInPage'
 import HoiVienPage from '../features/hoi-vien/HoiVienPage'
 import PtPage from '../features/pt/PtPage'
@@ -12,6 +13,7 @@ import BaoCaoPage from '../features/bao-cao/BaoCaoPage'
 const PAGE_COMPONENTS = {
   'ban-goi':  BanGoiPage,
   'ban-le':   BanLePage,
+  'phieu-kho': NhapDieuChinhKhoTab,
   'check-in': CheckInPage,
   'hoi-vien': HoiVienPage,
   'pt':       PtPage,
@@ -19,8 +21,10 @@ const PAGE_COMPONENTS = {
 }
 
 export default function Layout() {
-  const { activePage } = useApp()
-  const PageComponent = PAGE_COMPONENTS[activePage] || BanGoiPage
+  const { activePage, currentAccount } = useApp()
+  const allowedPages = getAllowedPages(currentAccount.role)
+  const resolvedPage = allowedPages.includes(activePage) ? activePage : (allowedPages[0] || 'hoi-vien')
+  const PageComponent = PAGE_COMPONENTS[resolvedPage] || HoiVienPage
 
   return (
     <div className="flex h-screen overflow-hidden bg-bg-main">

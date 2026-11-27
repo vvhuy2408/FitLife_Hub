@@ -9,7 +9,7 @@ export function validateIdentities(identities) {
   }
   const hashes = new Set();
   return identities.map(identity => {
-    const idField = { HoiVien: 'maHV', PT: 'maHLV', LeTan: 'maNV', QuanLy: 'maNV', NhanVienBanHang: 'maNV', ThietBi: 'maThietBi' }[identity.role];
+    const idField = { HoiVien: 'maHV', PT: 'maHLV', LeTan: 'maNV', QuanLy: 'maNV', NhanVienBanHang: 'maNV', GiamDoc: 'maNV', ThietBi: 'maThietBi' }[identity.role];
     const id = idField && identity[idField];
     // NhanVienBanHang: thêm cho màn bán lẻ CN11 (Quyên, 27/11/2026).
     const branchScoped = ['LeTan', 'QuanLy', 'NhanVienBanHang'].includes(identity.role);

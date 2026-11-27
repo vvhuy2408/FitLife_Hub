@@ -11,13 +11,13 @@ export function createSessionRepository(pool, sql) {
         SELECT t.MaThietBi,t.TenThietBi AS HoTen,t.MaCN,cn.TenCN FROM dbo.THIET_BI t
         JOIN dbo.CHI_NHANH cn ON cn.MaCN=t.MaCN
         WHERE t.MaThietBi=@Gate AND t.Loai=N'ThietBiCong';`);
-      else result = await request().input('MaNV', sql.Int, p.maNV).input('MaCN', sql.Int, p.maCN).input('Role', sql.NVarChar(50), p.role).query(`
+      else result = await request().input('MaNV', sql.Int, p.maNV).input('MaCN', sql.Int, p.maCN ?? null).input('Role', sql.NVarChar(50), p.role).query(`
         SELECT ns.MaNV,ns.HoTen,ns.MaCN_HienTai AS MaCN,cn.TenCN FROM dbo.NHAN_SU ns
         JOIN dbo.CHUC_VU cv ON cv.MaChucVu=ns.MaChucVu
         JOIN dbo.CHI_NHANH cn ON cn.MaCN=ns.MaCN_HienTai
-        WHERE ns.MaNV=@MaNV AND ns.MaCN_HienTai=@MaCN AND cv.TenCV=@Role
+        WHERE ns.MaNV=@MaNV AND cv.TenCV=@Role AND (@Role=N'GiamDoc' OR ns.MaCN_HienTai=@MaCN)
           AND ns.NgayVaoLam<=CONVERT(DATE,DATEADD(HOUR,7,SYSUTCDATETIME()))
-          AND EXISTS(SELECT 1 FROM dbo.LICH_SU_DIEU_CHUYEN dc WHERE dc.MaNV=ns.MaNV AND dc.MaCN=@MaCN
+          AND EXISTS(SELECT 1 FROM dbo.LICH_SU_DIEU_CHUYEN dc WHERE dc.MaNV=ns.MaNV AND dc.MaCN=ns.MaCN_HienTai
             AND dc.NgayBatDau<=CONVERT(DATE,DATEADD(HOUR,7,SYSUTCDATETIME()))
             AND (dc.NgayKetThuc IS NULL OR dc.NgayKetThuc>=CONVERT(DATE,DATEADD(HOUR,7,SYSUTCDATETIME()))));`);
       const info = rows(result)[0];

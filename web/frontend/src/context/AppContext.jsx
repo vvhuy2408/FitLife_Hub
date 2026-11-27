@@ -63,19 +63,40 @@ export const DEMO_ACCOUNTS = [
 export const ACTIVE_PAGE_LABELS = {
   'ban-goi': 'Bán Gói Dịch Vụ (KB3)',
   'ban-le': 'Bán Lẻ Sản Phẩm (CN11)',
+  'phieu-kho': 'Nhập và Điều Chỉnh Kho (CN17)',
   'check-in': 'Kiểm Soát Cổng Check-in (KB1)',
   'hoi-vien': 'Hồ Sơ & Dịch Vụ Hội Viên (KB2 & KB7)',
   'pt': 'Lịch Dạy & Chỉ Số PT (KB6)',
   'bao-cao': 'Báo Cáo & Phân Tích (KB4, KB5, KB8)',
 }
 
+// Danh sách tab được phép hiển thị theo từng role trong CSDL
+export const ROLE_ALLOWED_PAGES = {
+  HoiVien: ['hoi-vien'],
+  PT: ['hoi-vien', 'pt'],
+  LeTan: ['check-in', 'hoi-vien', 'ban-goi'],
+  QuanLy: ['check-in', 'hoi-vien', 'ban-goi', 'bao-cao'],
+  NhanVienBanHang: ['ban-le', 'phieu-kho'],
+  GiamDoc: ['bao-cao'],
+}
+
+export function getAllowedPages(role) {
+  return ROLE_ALLOWED_PAGES[role] || []
+}
+
 const AppContext = createContext(null)
 
 export function AppProvider({ children }) {
-  const [currentAccount, setCurrentAccount] = useState(DEMO_ACCOUNTS[0])
-  const [activePage, setActivePage] = useState('ban-goi')
+  const [currentAccount, setCurrentAccountState] = useState(DEMO_ACCOUNTS[0])
+  const [activePage, setActivePage] = useState(() => getAllowedPages(DEMO_ACCOUNTS[0].role)[0] || 'check-in')
   const [toasts, setToasts] = useState([])
   const [apiLatency, setApiLatency] = useState(18)
+
+  function setCurrentAccount(nextAccount) {
+    setCurrentAccountState(nextAccount)
+    const allowed = getAllowedPages(nextAccount?.role)
+    setActivePage(prev => (allowed.includes(prev) ? prev : (allowed[0] || 'hoi-vien')))
+  }
 
   function addToast(toast) {
     const id = Date.now()

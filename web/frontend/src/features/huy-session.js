@@ -10,8 +10,8 @@ export function useHuySession() {
   return useSyncExternalStore(fn => { listeners.add(fn); return () => listeners.delete(fn) }, () => session)
 }
 export function disconnectHuy() { publish(null) }
-export async function connectHuy(token) {
-  const result = await huyRequest('/huy/session', { token })
+export async function connectHuy(token, sessionPath = '/huy/session') {
+  const result = await huyRequest(sessionPath, { token })
   const data = result.data
   const account = { ...data, id: `huy-api-${data.role}-${data.MaHV || data.MaNV || data.MaThietBi}`,
     name: data.HoTen, label: data.role === 'HoiVien' ? 'Hội viên' : data.role === 'ThietBi' ? 'Cổng kiểm soát' : data.role }

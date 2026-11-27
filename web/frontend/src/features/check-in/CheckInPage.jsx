@@ -4,6 +4,14 @@ import { useApp } from '../../context/AppContext'
 import { checkIn, getCheckInLog, getThietBi, USE_MOCK } from './api'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
+import { DangKyHoiVienTab, TraCuuNhanhGoiTab, CheckInKhungGioVaCanhBaoTab } from './QuayExtensionTabs'
+
+const CHECKIN_SUB_TABS = [
+  'Quét QR vào cổng (KB1)',
+  'Đăng ký HV & Thẻ QR (CN01)',
+  'Tra cứu nhanh gói (CN07)',
+  'DS Check-in & Cảnh báo (CN04, CN05)',
+]
 
 const MA_KET_QUA_MSG = {
   DAU_VAO_KHONG_HOP_LE: 'Thiếu hoặc sai dữ liệu quét.',
@@ -39,6 +47,7 @@ export default function CheckInPage() {
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [logs, setLogs] = useState([])
+  const [subTab, setSubTab] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -80,6 +89,21 @@ export default function CheckInPage() {
 
   return (
     <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
+        {CHECKIN_SUB_TABS.map((t, i) => (
+          <button key={i} onClick={() => setSubTab(i)}
+            className={`tab-btn flex-1 text-xs py-2 px-3 ${subTab === i ? 'active shadow-sm' : ''}`}>
+            {t}
+          </button>
+        ))}
+      </div>
+
+      {subTab === 1 && <DangKyHoiVienTab />}
+      {subTab === 2 && <TraCuuNhanhGoiTab />}
+      {subTab === 3 && <CheckInKhungGioVaCanhBaoTab />}
+
+      {subTab === 0 && (
+        <>
       <HuyConnection />
       {!canOperate && <p className="text-sm text-slate-500">Kết nối bằng tài khoản lễ tân, quản lý chi nhánh hoặc cổng để thực hiện check-in.</p>}
       <div className="flex gap-6">
@@ -112,7 +136,8 @@ export default function CheckInPage() {
               value={maQR} onChange={e => setMaQR(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleCheckIn()}
             />
-            <button className="btn-primary px-5 flex items-center gap-2" onClick={() => handleCheckIn()} disabled={loading || !canOperate || !maThietBi}>
+            <button className="btn-primary px-5 flex items-center gap-2" aria-label="Quét mã QR"
+              onClick={() => handleCheckIn()} disabled={loading || !canOperate || !maThietBi}>
               <QrCode className="w-4 h-4" />
               {loading ? '...' : 'Quét'}
             </button>
@@ -211,6 +236,8 @@ export default function CheckInPage() {
         </div>
       </div>
       </div>
+        </>
+      )}
     </div>
   )
 }
