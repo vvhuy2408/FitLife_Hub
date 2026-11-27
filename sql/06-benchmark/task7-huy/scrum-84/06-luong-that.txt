@@ -1,0 +1,20 @@
+Warning: Null value is eliminated by an aggregate or other SET operation.
+DuocVao|MaKetQua|MaCheckIn|MaHV|MaCN|MaThietBi|GioVaoUTC
+-------|--------|---------|----|----|---------|---------
+1|OK|9|17|2|11|2026-11-27 15:26:19
+CaThu|MaHV|MaHD|MaDK|MaCheckIn|MaCong
+-----|----|----|----|---------|------
+BUY-CHECKIN|17|53|10|9|11
+DuocVao|MaKetQua|MaCheckIn|MaHV|MaCN|MaThietBi|GioVaoUTC
+-------|--------|---------|----|----|---------|---------
+0|GOI_KHONG_DU_DIEU_KIEN|NULL|NULL|NULL|NULL|NULL
+DuocVao|MaKetQua|MaCheckIn|MaHV|MaCN|MaThietBi|GioVaoUTC
+-------|--------|---------|----|----|---------|---------
+1|OK|10|6|2|11|2026-11-27 15:26:19
+CaThu|MaHV|MaDKCu|MaHD|MaDK|MaCheckIn|MaCong
+-----|----|------|----|----|---------|------
+RENEW-CHECKIN|6|1|54|11|10|11
+CaThu|MaHV|MaHD|LichLan1|LichDatLai|MaKTV|NgayHen|SoLichDaHuy
+-----|----|----|--------|----------|-----|-------|-----------
+SPA-BOOK-CANCEL-REUSE|15|55|1|2|38|2026-11-29|2
+DBCC execution completed. If DBCC printed error messages, contact your system administrator.
