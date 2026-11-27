@@ -8,6 +8,7 @@ const ROLE_COLORS = {
   PT:       'bg-orange-100 text-orange-700',
   QuanLy:   'bg-teal-100 text-teal-700',
   GiamDoc:  'bg-rose-100 text-rose-700',
+  NhanVienBanHang: 'bg-amber-100 text-amber-800',
 }
 
 export default function Header() {

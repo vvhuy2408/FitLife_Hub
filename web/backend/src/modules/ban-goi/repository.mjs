@@ -1,5 +1,6 @@
 // Repository bán gói (Quyên). Chỉ gọi thủ tục SQL có sẵn; API không tự INSERT/UPDATE bảng.
 // Thủ tục: task7-tra-cuu-ban-goi.sql và sp-thanh-toan-goi-hoa-don.sql (sql/04-procedure-function).
+// sp_XemHoaDon trả thêm TenVoucher, GiaTriVoucher khi hóa đơn dùng voucher (SCRUM-90).
 const dateOnly = new Set(['NgayBatDau', 'NgayHetHan', 'HanSuDung']);
 const vnDateTime = new Set(['NgayLapVN', 'NgayDoiVN']);
 
@@ -36,6 +37,9 @@ export function createBanGoiRepository(pool, sql) {
       goi.columns.add('MaGoi', sql.Int, { nullable: false });
       goi.columns.add('SoLuong', sql.Int, { nullable: false });
       for (const dong of input.danhSachGoi) goi.rows.add(dong.maGoi, dong.soLuong);
+      // Mua mới tại quầy: chặn Trọn gói thứ hai chồng thời gian (59412/59413) trước khi lập hóa đơn.
+      if (input.kenhBan === 'TaiQuay' && input.maDKGiaHan == null)
+        await request().input('MaHV', sql.Int, input.maHV).input('DanhSachGoi', goi).execute('dbo.sp_KiemTraMuaMoiTronGoi');
       const result = await request()
         .input('MaHV', sql.Int, input.maHV)
         .input('KenhBan', sql.NVarChar(20), input.kenhBan)
@@ -50,6 +54,14 @@ export function createBanGoiRepository(pool, sql) {
         .execute('dbo.sp_LapHoaDonGoi');
       if (!Number.isInteger(result.output.MaHD)) throw new Error('sp_LapHoaDonGoi không trả MaHD.');
       return { MaHD: result.output.MaHD, SoDangKyTao: result.output.SoDangKyTao };
+    },
+    // Hóa đơn gần đây của hội viên (SCRUM-90). maCN null: mọi chi nhánh.
+    async hoaDonCuaHoiVien(maHV, maCN, soDong) {
+      return table(await request()
+        .input('MaHV', sql.Int, maHV)
+        .input('MaCN', sql.Int, maCN ?? null)
+        .input('SoDong', sql.Int, soDong)
+        .execute('dbo.sp_HoaDonCuaHoiVien'));
     },
     // sp_XemHoaDon trả 3 bảng: đầu hóa đơn, dòng hóa đơn, đăng ký tạo ra.
     async xemHoaDon(maHD) {

@@ -27,6 +27,7 @@ Thành công `{ "data": ... }`; lỗi `{ "error": { "code", "message" } }`. Tên
 | `GET /api/ban-goi/hoi-vien/:maHV/gia-han` | Lễ tân; hội viên chỉ mã của mình | `sp_DangKyCoTheGiaHan` |
 | `POST /api/ban-goi/hoa-don` | Lễ tân, hội viên | `sp_LapHoaDonGoi` rồi `sp_XemHoaDon`; trả 201 |
 | `GET /api/ban-goi/hoa-don/:maHD` | Lễ tân (chi nhánh mình), hội viên (hóa đơn của mình) | `sp_XemHoaDon` |
+| `GET /api/ban-goi/hoi-vien/:maHV/hoa-don?soDong=` | Lễ tân (chi nhánh mình); hội viên chỉ mã của mình | `sp_HoaDonCuaHoiVien`; `soDong` 1–50, mặc định 10 (SCRUM-90) |
 
 Body lập hóa đơn của lễ tân:
 
@@ -98,6 +99,135 @@ Trên `FitLife_Task5_Chung`, lễ tân MaNV 49 (chi nhánh 1), hội viên MaHV 
 | Tạo đăng ký | MaDK 12, 26/11/2026 → 26/02/2027 |
 | Check-in cổng 1 | MaCheckIn 9, MaHV 6, được vào (QR này trước đó bị từ chối vì gói hết hạn) |
 | Gia hạn qua tab *Gia hạn* | Đăng ký mới nối tiếp sau ngày hết hạn xa nhất (MaDK 18: 28/05 → 28/08/2027) |
+
+## SCRUM-90 — Voucher và hóa đơn trên màn lễ tân (26/11/2026)
+
+### Đã nối
+
+| Phần | Nội dung |
+| --- | --- |
+| Ô voucher | Hiện số voucher dùng được. Khi voucher lớn hơn tiền hàng, form cảnh báo: chỉ giảm bằng tổng tiền, phần dư không hoàn và voucher tính là đã dùng (đúng `sp_KiemTraVoucherHoaDon`). Lỗi 59012–59016/2601 thì bỏ chọn và tải lại danh sách. Đổi hội viên nhanh không còn lấy voucher trả về muộn của hội viên trước (trước đây có thể áp nhầm và bị 59013). |
+| Thẻ hóa đơn | Hiện tên voucher, `MaDoi`, giá trị voucher và ghi chú "chỉ giảm bằng tiền hàng" khi `GiamGia` nhỏ hơn giá trị voucher. |
+| Hóa đơn gần đây | Bảng hóa đơn của hội viên đang chọn tại chi nhánh lễ tân, mới nhất trước, có cột voucher, nút *Mở* và *Tải lại*. Khi thanh toán mất phản hồi, màn tự tải lại bảng này để lễ tân kiểm tra trước khi thanh toán lần hai. |
+| SQL | `task7-tra-cuu-ban-goi.sql`: `sp_XemHoaDon` trả thêm `TenVoucher`, `GiaTriVoucher`; thủ tục đọc mới `sp_HoaDonCuaHoiVien` (lỗi 59411, vì 59403–59406 đã dùng ở `task7-quyen-hoi-vien.sql`). `task7-quyen-hoa-don.sql` cấp EXECUTE thủ tục mới cho `flh_api`. |
+| Cài đặt và seed | `scripts/cai-task8-quyen.ps1` cài 7 file SQL theo thứ tự rồi chạy `scripts/task8-quyen-voucher-demo.sql`. |
+
+### Cấu hình SQL và seed cho bản demo chung (bàn giao Mỹ)
+
+Voucher trong seed Task 5 đổi tháng 10, hạn 30 ngày, nên đều đã hết hạn (của HV_A hết ngày 19/11/2026, của HV_C hết ngày 24/11/2026). Không chạy bước 2 thì màn lễ tân không có voucher để áp.
+
+```powershell
+# Từ gốc repo. 1. Dựng CSDL chung (Final.sql + seed Task 5)
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/nap-task5-chung.ps1 -ServerInstance .\MSSQL2022
+# 2. Cài SQL màn lễ tân/check-in và đổi voucher demo cho HV_A, HV_B (cần sqlcmd; chạy lại được)
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/cai-task8-quyen.ps1 -ServerInstance .\MSSQL2022
+```
+
+Thứ tự trong `cai-task8-quyen.ps1`: `sp-tao-dang-ky-goi-hoi-vien.sql` → `trg-giu-quyen-loi-goi-hoi-vien.sql` → `sp-kiem-tra-check-in-hoi-vien.sql` → `sp-thanh-toan-chung-hoa-don.sql` → `sp-thanh-toan-goi-hoa-don.sql` → `task7-tra-cuu-ban-goi.sql` → `task7-kho-loyalty.sql` → `task8-quyen-voucher-demo.sql`. Mỗi file chạy bằng `sqlcmd -E -C -I -f 65001 -b` (`-I` bắt buộc, thiếu sẽ lỗi 1934 khi ghi `HOA_DON`).
+
+`task8-quyen-voucher-demo.sql` đổi voucher bằng `sp_DoiDiemLayVoucher` thật (trừ 1 điểm/lượt, ghi `TruDiem`). Hai ưu đãi demo chuyển `NgungApDung` sau khi đổi để hội viên không tự đổi thêm. Kết quả in `MaDoi` từng voucher:
+
+| Hội viên | Voucher | Dùng cho ca |
+| --- | --- | --- |
+| HV_A `0919300001` | T8 demo giảm 100.000đ | Voucher hợp lệ |
+| HV_A `0919300001` | T8 demo giảm 2.000.000đ | Voucher lớn hơn tiền hàng |
+| HV_B `0919300002` | T8 demo giảm 100.000đ | Sai chủ (chỉ thử qua API, vì màn chỉ liệt kê voucher của hội viên đang chọn) |
+
+Dùng hết voucher thì chạy lại `cai-task8-quyen.ps1` (hoặc riêng file seed) để đổi lượt mới.
+
+`web/backend/.env` cho bản demo:
+
+```ini
+MSSQL_DRIVER=msnodesqlv8
+MSSQL_SERVER=.\MSSQL2022
+MSSQL_DATABASE=FitLife_Task5_Chung
+MSSQL_TRUSTED_CONNECTION=true
+MSSQL_ODBC_DRIVER=ODBC Driver 17 for SQL Server
+MSSQL_ENCRYPT=true
+MSSQL_TRUST_SERVER_CERTIFICATE=true
+DEMO_IDENTITIES_FILE=.local/identities.json
+PORT=3000
+```
+
+Token lễ tân chi nhánh 1: `npm run account -- LeTan 49 1`, rồi `npm run server`; frontend `npm run dev -- --host 127.0.0.1`, vào **Bán gói**, dán token.
+
+### Ca demo trên màn lễ tân
+
+| Ca | Thao tác | Kết quả cần thấy |
+| --- | --- | --- |
+| Voucher hợp lệ | Tìm `0919300001` → *Mua mới* → `T5-HUY PT 12 buổi` → chọn *T8 demo giảm 100.000đ* → *Thanh toán* | Tạm tính 900.000đ; thẻ hóa đơn có dòng voucher; voucher biến khỏi danh sách; hóa đơn mới đứng đầu *Hóa đơn gần đây* |
+| Voucher lớn hơn tiền hàng | Cùng hội viên, chọn gói PT và *T8 demo giảm 2.000.000đ* | Form cảnh báo trước khi trả; hóa đơn giảm 1.000.000đ, thành tiền 0đ, +0 điểm, ghi chú "chỉ giảm bằng tiền hàng" |
+| Bị từ chối: voucher vừa bị quầy khác dùng | Mở hai tab cùng token, cùng hội viên, cùng chọn một voucher; thanh toán tab 1 rồi tab 2 | Tab 2 báo 59016, bỏ chọn voucher, tải lại danh sách; SQL chỉ có một hóa đơn mang `MaDoi` đó |
+| Bị từ chối: sai chủ, hết hạn | Gửi API `POST /api/ban-goi/hoa-don` với `MaDoi` của HV_B, hoặc voucher Task 5 đã hết hạn | 409 `59013` / `59015`, không thêm hóa đơn |
+
+Đối soát sau mỗi ca (thay `@MaHD`):
+
+```sql
+SELECT MaHD, TongTien, GiamGia, ThanhTien, MaDoi FROM dbo.HOA_DON WHERE MaHD = @MaHD;
+SELECT * FROM dbo.LICH_SU_TICH_DIEM WHERE MaHD = @MaHD;               -- 1 dòng CongDiem, kể cả 0 điểm
+SELECT MaDoi, COUNT(*) FROM dbo.HOA_DON WHERE MaDoi IS NOT NULL
+GROUP BY MaDoi HAVING COUNT(*) > 1;                                    -- phải rỗng
+```
+
+### Kiểm thử SCRUM-90
+
+| Bộ | Lệnh | Trạng thái |
+| --- | --- | --- |
+| API, repository giả | `npm run test:quyen` (backend) | 15/15 đạt ngày 26/11/2026, gồm route hóa đơn gần đây và 8 mã lỗi voucher |
+| Màn hình, fetch giả | `npm run test:quyen` (frontend) | 6/6 đạt: voucher lớn hơn tiền hàng, thẻ hóa đơn có voucher, mở hóa đơn từ danh sách, đổi hội viên nhanh |
+| React → HTTP → SQL thật | `npm run test:web:quyen` (backend) | 10/10 ca đạt ngày 26/11/2026 trên máy Quyên, SQL Server 17.0.1000.7; CSDL GUID đã xóa sau chạy; minh chứng `test/quyen/ket-qua-web-sql.json` |
+
+`test:web:quyen` dựng CSDL `FitLife_Task8_Quyen_Web_<GUID>` từ Final.sql, cài thủ tục thật, nạp [fixture](../test/quyen/fixture.sql) (điểm và voucher tạo bằng thủ tục nghiệp vụ), chạy 10 ca rồi xóa CSDL. Đọc `MSSQL_SERVER`/`MSSQL_DRIVER` từ `.env`. Kết quả ghi vào `test/quyen/ket-qua-web-sql.json`.
+
+1. Dữ liệu đầu: API chỉ trả 4 voucher dùng được của A (ẩn voucher hết hạn và của B).
+2. Màn React: Trọn gói 500.000đ − voucher 100.000đ → hóa đơn 400.000đ, `MaDoi` ghi đúng, +1 đăng ký, +400 điểm, voucher biến khỏi danh sách.
+3. Màn React giữ voucher vừa bị quầy khác dùng → 59016, dữ liệu giữ nguyên, bỏ chọn và tải lại.
+4. Sai chủ → 409 59013. 5. Hết hạn → 409 59015. 6. Dùng lại voucher của ca 2 → 409 59016. Cả ba: dữ liệu trước/sau giống hệt.
+7. Voucher 2.000.000đ cho vé Spa 150.000đ → giảm 150.000đ, thành tiền 0, 0 điểm, một dòng `CongDiem` 0 điểm.
+8. Hai yêu cầu đồng thời cùng voucher → một 201, một 409 (59016 hoặc 2601), đúng một hóa đơn, điểm cộng một lần.
+9. Hóa đơn gần đây: lễ tân CN1 thấy đủ, mới nhất trước, có tên voucher; lễ tân CN2 thấy rỗng và mở hóa đơn CN1 bị 404.
+10. Màn React mở hóa đơn từ bảng *Hóa đơn gần đây*.
+
+## Bán lẻ sản phẩm CN11 trên web (27/11/2026)
+
+Màn **Bán Lẻ Sản Phẩm (CN11)** cho nhân viên bán hàng, dựng theo mockup `ban-le-san-pham-cn11-mockup.pdf`. Ngoài phân công Task 8; cần Mỹ đồng ý giữ trong bản demo cuối và Huy xem phần sửa đăng nhập demo.
+
+| Phần | Nội dung |
+| --- | --- |
+| Đăng nhập demo | Thêm vai trò `NhanVienBanHang` (cần `maNV`, `maCN`) vào `auth.mjs`, `create-demo-account.mjs`, `huy-session.mjs`. Phiên kiểm tra `CHUC_VU.TenCV = 'NhanVienBanHang'` và đang công tác tại chi nhánh như các vai trò khác |
+| API `/api/ban-le` | `GET /san-pham?tuKhoa=&maDM=` → `sp_TraCuuTonKho`; `GET /hoi-vien?tuKhoa=`, `GET /hoi-vien/:maHV/voucher`; `POST /hoa-don` → `sp_LapHoaDonBanLe` (TVP `dbo.DS_SAN_PHAM_BAN`) rồi `sp_XemHoaDon`; `GET /hoa-don/:maHD` (chỉ chi nhánh của nhân viên). Chỉ vai trò `NhanVienBanHang`; `MaNV`/`MaCN` lấy từ token |
+| Màn hình | Lưới sản phẩm có tồn (Còn / Sắp hết ≤ 5 / Hết hàng), lọc danh mục, tìm không dấu; giỏ hàng có cảnh báo vượt tồn; khách vãng lai hoặc hội viên; voucher chỉ cho hội viên; thẻ hóa đơn và tồn trước/sau đọc lại từ SQL |
+| Lỗi | `59107` thiếu tồn: giữ chi tiết từ SQL, màn đổi `MaSP` sang tên và giữ giỏ hàng. `59602`/`59003`/`59004` sai chức vụ hoặc chi nhánh → 403. Voucher dùng chung mã 590xx với bán gói |
+| Body `POST /hoa-don` | `{ "maHV": 8 \| null, "phuongThucTT": "TienMat", "danhSachSP": [{ "maSP": 5, "soLuong": 2 }], "maDoi": 6 \| null }`; mỗi `maSP` một dòng, số lượng 1–1000; khách vãng lai gửi `maDoi` bị 400 |
+
+Bước xác nhận thu tiền (27/11/2026, dùng chung cho bán gói và bán lẻ, `src/features/thanh-toan/XacNhanThanhToan.jsx`): bấm *Thanh toán* chỉ mở cửa sổ xác nhận; tiền mặt phải nhập tiền khách đưa đủ (hiện tiền thối), thẻ phải tick "Máy POS đã báo giao dịch thành công", VNPay hiện QR minh họa và phải tick đã nhận thông báo. Chỉ khi bấm *Xác nhận đã thu tiền* web mới gọi API. Khớp mô hình CSDL hiện có (hóa đơn chỉ ghi khi thanh toán thành công), không đổi schema hay dữ liệu; tiền khách đưa và xác nhận POS/VNPay chỉ hiển thị, không lưu.
+
+Giao diện theo hướng quầy bán thật (27/11/2026): không hiện mã kỹ thuật (MaSP, MaHV, MaNV, MaDoi) và không ghi chú kỹ thuật; lọc sản phẩm theo từng chữ (không dấu); nút **+** khóa khi số lượng trong giỏ bằng tồn của chi nhánh (vẫn giữ lỗi 59107 cho trường hợp quầy khác vừa bán trước).
+
+Cài đặt: `cai-task8-quyen.ps1` đã thêm `sp-thanh-toan-ban-le-hoa-don.sql`. Tạo token nhân viên bán hàng rồi khởi động lại server:
+
+```sql
+-- Tìm nhân viên bán hàng đang công tác (seed nhỏ hoặc bộ lớn; bộ lớn CN1 là MaNV 423)
+SELECT ns.MaNV, ns.HoTen, dc.MaCN
+FROM dbo.NHAN_SU ns
+JOIN dbo.CHUC_VU cv ON cv.MaChucVu = ns.MaChucVu AND cv.TenCV = N'NhanVienBanHang'
+JOIN dbo.LICH_SU_DIEU_CHUYEN dc ON dc.MaNV = ns.MaNV AND dc.NgayKetThuc IS NULL;
+```
+
+```powershell
+npm run account -- NhanVienBanHang <MaNV> <MaCN>
+```
+
+Kiểm thử: backend `test/quyen/ban-le.test.mjs` 8 ca, frontend `test/ban-le-page.test.mjs` 3 ca (repository/fetch giả), đạt ngày 27/11/2026. **Chưa chạy trên SQL Server thật.**
+
+## Chặn mua mới Trọn gói khi còn hạn (27/11/2026)
+
+`sp_TaoDangKyGoi` cho Trọn gói mua mới bắt đầu ngay hôm nay, nên hội viên còn gói vẫn mua thêm được một gói chồng thời gian. Phần Quyên chặn ở hai lớp, không sửa thủ tục của Huy:
+
+- Màn bán gói: tab **Mua mới** khóa thẻ Trọn gói khi hội viên còn Trọn gói hiệu lực và nhắc chuyển sang **Gia hạn**; mỗi đơn mua mới tối đa một Trọn gói, số lượng 1.
+- API: trước `sp_LapHoaDonGoi`, repository gọi `dbo.sp_KiemTraMuaMoiTronGoi` (`task7-tra-cuu-ban-goi.sql`, quyền `flh_api` trong `task7-quyen-hoa-don.sql`). Lỗi `59412` (409, câu báo có ngày hết hạn) và `59413` (400, quá một Trọn gói).
+
+Kiểm tra là bước đọc riêng trước giao dịch lập hóa đơn, nên hai quầy cùng bán cho một hội viên trong cùng tích tắc vẫn có thể lọt; muốn chặn tuyệt đối cần đưa điều kiện vào `sp_TaoDangKyGoi` (thủ tục của Huy).
 
 ## Giới hạn
 
