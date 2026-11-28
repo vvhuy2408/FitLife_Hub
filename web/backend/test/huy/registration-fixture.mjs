@@ -14,9 +14,10 @@ import { hashToken } from '../../src/middleware/auth.mjs';
 import { hashPassword } from '../../src/modules/auth/accounts.mjs';
 import { prepareSpaFixture } from './spa-fixture-data.mjs';
 import { createSqlPtRepository } from '../../src/modules/pt/repository.mjs';
+import { prepareRenewalFixture } from './renewal-fixture-data.mjs';
 
 // Chỉ tạo/xóa CSDL GUID riêng, không đọc .env hay sửa CSDL đang dùng.
-export async function registrationFixture({ origin, sharedSeed = false, withSpa = false } = {}) {
+export async function registrationFixture({ origin, sharedSeed = false, withSpa = false, withRenewal = false } = {}) {
   const database = 'FitLife_CN01_Test_' + randomUUID().replaceAll('-', '');
   const env = { ...process.env, MSSQL_DRIVER: process.env.MSSQL_DRIVER || 'msnodesqlv8',
     MSSQL_SERVER: process.env.MSSQL_SERVER || 'localhost', MSSQL_TRUSTED_CONNECTION: process.env.MSSQL_TRUSTED_CONNECTION || 'true',
@@ -65,16 +66,18 @@ export async function registrationFixture({ origin, sharedSeed = false, withSpa 
     await batches(await file('../../src/modules/hoi-vien/quyen-service-huy.sql'));
     await batches(await file('../../src/modules/hoi-vien/quyen-service-cn01.sql'));
     const spaData = withSpa ? await prepareSpaFixture({ ...connection, file, batches, staffId }) : null;
+    const renewalData = withRenewal ? await prepareRenewalFixture({ ...connection, staffId }) : null;
+    const memberId = renewalData?.MaHV ?? spaData?.MaHV ?? 1, otherId = renewalData?.OtherHV ?? spaData?.OtherHV ?? 2;
     const tokens = { staff: randomBytes(32).toString('base64url'), member: randomBytes(32).toString('base64url'), other: randomBytes(32).toString('base64url') };
-    const credentials = { username: 'cn01-staff', password: randomBytes(18).toString('base64url'), memberUsername: 'cn06-member', memberPassword: randomBytes(18).toString('base64url') };
+    const credentials = { username: 'cn01-staff', password: randomBytes(18).toString('base64url'), memberUsername: withRenewal ? 'cn03-member' : 'cn06-member', memberPassword: randomBytes(18).toString('base64url') };
     const app = createApp({
       identities: [{ role: 'LeTan', maNV: staffId, maCN: 1, tokenHash: hashToken(tokens.staff) },
-        { role: 'HoiVien', maHV: spaData?.MaHV ?? 1, tokenHash: hashToken(tokens.member) },
-        { role: 'HoiVien', maHV: spaData?.OtherHV ?? 2, tokenHash: hashToken(tokens.other) }],
+        { role: 'HoiVien', maHV: memberId, tokenHash: hashToken(tokens.member) },
+        { role: 'HoiVien', maHV: otherId, tokenHash: hashToken(tokens.other) }],
       ...(origin ? { browserAuth: { origin, accounts: [
         { username: credentials.username, kind: 'NhanSu', id: staffId, passwordHash: await hashPassword(credentials.password) },
-        ...(withSpa ? [{ username: credentials.memberUsername, kind: 'HoiVien', id: spaData.MaHV, passwordHash: await hashPassword(credentials.memberPassword) }] : [])] } } : {}),
-      ...(withSpa ? { ptRepository: createSqlPtRepository(connection.pool, connection.sql) } : {}),
+        ...(withSpa || withRenewal ? [{ username: credentials.memberUsername, kind: 'HoiVien', id: memberId, passwordHash: await hashPassword(credentials.memberPassword) }] : [])] } } : {}),
+      ...(withSpa || withRenewal ? { ptRepository: createSqlPtRepository(connection.pool, connection.sql) } : {}),
       memberRepository: createMemberRepository(connection.pool, connection.sql),
       checkInRepository: createCheckInRepository(connection.pool, connection.sql),
       banGoiRepository: createBanGoiRepository(connection.pool, connection.sql),
@@ -88,6 +91,6 @@ export async function registrationFixture({ origin, sharedSeed = false, withSpa 
       return { status: response.status, ...(await response.json()) };
     };
     const version = (await query("SELECT CONVERT(VARCHAR(128),SERVERPROPERTY('ProductVersion')) AS Version,compatibility_level AS Compatibility FROM sys.databases WHERE name=DB_NAME();"))[0];
-    return { database, baseUrl, credentials, api, query, close, ...connection, version, sharedSeed, gateId, packageId, spaData };
+    return { database, baseUrl, credentials, api, query, close, ...connection, version, sharedSeed, gateId, packageId, spaData, renewalData };
   } catch (error) { await close(); throw error; }
 }

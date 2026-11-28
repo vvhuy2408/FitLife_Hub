@@ -14,6 +14,7 @@ import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
 import { LoyaltyVaDoiVoucherTab } from './SpaLoyaltyTabs'
 import DatLichSpaTab from './DatLichSpaTab'
+import GiaHanGoiTab from './GiaHanGoiTab'
 
 const vnDay = value => new Date(value + 7 * 3600000).toISOString().slice(0, 10)
 const TABS = [
@@ -21,6 +22,7 @@ const TABS = [
   'Lịch sử Check-in',
   'Buổi tập, Đánh giá & InBody',
   'Đặt & Hủy lịch Spa (CN06)',
+  'Gia hạn gói (CN03)',
   'Loyalty & Đổi Voucher (CN12, CN13)',
 ]
 const EMPTY_PT_PACKAGES = []
@@ -152,7 +154,7 @@ export default function HoiVienPage() {
       {/* Tabs */}
       <div className="card overflow-hidden">
         <div className="flex gap-1 p-2 border-b border-slate-100">
-          {TABS.slice(0, commonAuth ? 4 : TABS.length).map((t, i) => (
+          {TABS.slice(0, commonAuth ? 5 : TABS.length).map((t, i) => (
             <button key={i} onClick={() => setActiveTab(i)}
               className={`tab-btn flex-1 ${activeTab === i ? 'active' : ''}`}>{t}</button>
           ))}
@@ -256,8 +258,11 @@ export default function HoiVienPage() {
           {/* Tab 4: Đặt & Hủy lịch Spa (CN06) */}
           {activeTab === 3 && <DatLichSpaTab />}
 
-          {/* Tab 5: Loyalty & Đổi Voucher (CN12, CN13) */}
-          {activeTab === 4 && <LoyaltyVaDoiVoucherTab />}
+          {/* Giữ CN03 mount khi đổi tab để không mất trạng thái giao dịch đang xử lý. */}
+          <div hidden={activeTab !== 4}><GiaHanGoiTab onRenewed={() => setReload(n => n + 1)} /></div>
+
+          {/* Tab 6: Loyalty & Đổi Voucher (CN12, CN13) */}
+          {activeTab === 5 && <LoyaltyVaDoiVoucherTab />}
         </div>
       </div>
 

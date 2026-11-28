@@ -29,7 +29,9 @@
     "test:browser:cn07": "node --test test/huy/lookup-browser.test.mjs",
     "test:cn06": "node --test test/huy/spa.test.mjs",
     "test:sql:cn06": "node --test test/huy/spa-sql.test.mjs",
-    "test:browser:cn06": "node --test test/huy/spa-browser.test.mjs"
+    "test:browser:cn06": "node --test test/huy/spa-browser.test.mjs",
+    "test:sql:cn03": "node --test test/huy/renewal-sql.test.mjs",
+    "test:browser:cn03": "node --test test/huy/renewal-browser.test.mjs"
   },
   "dependencies": {
     "express": "^5.1.0",

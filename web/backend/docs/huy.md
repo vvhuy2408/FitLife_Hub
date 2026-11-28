@@ -1,5 +1,30 @@
 # Task 8 — Huy: API check-in, lịch sử và đánh giá hội viên
 
+## CN03 — Hội viên gia hạn gói trực tuyến (28/11/2026)
+
+- Đăng nhập tài khoản **hội viên → Gia hạn gói (CN03)**. Chọn đăng ký đã bắt đầu, chưa hủy; chọn một gói Trọn gói/PT cùng loại, voucher đã đổi (nếu có), VNPay hoặc Thẻ. Không gia hạn vé Spa, không thu tiền mặt online. Giữ kiểu card/form/nút và màu hiện có.
+- **Thanh toán mô phỏng**, chưa tích hợp ngân hàng/VNPay thật. Giao diện và hộp xác nhận ghi rõ không chuyển tiền thật. Xác nhận tạo hóa đơn, đăng ký và Loyalty trong CSDL demo bằng transaction hiện có của Quyên/Huy; không có gateway callback hay chứng cứ thu tiền thật.
+- Dùng lại các API `/api/ban-goi`: danh mục gói; `hoi-vien/:maHV/gia-han`, `voucher`, `hoa-don?soDong=50`; POST `hoa-don`; GET `hoa-don/:maHD`. Không thêm backend riêng hoặc sửa SQL nghiệp vụ. Body ghi chỉ có `phuongThucTT`, `maDKGiaHan`, `danhSachGoi: [{maGoi,soLuong:1}]` và `maDoi` tùy chọn. Danh tính, chi nhánh, giá và ngày hiệu lực do server xác định.
+- Cần thẻ đang hoạt động. Trọn gói còn hạn nối sau cả chuỗi đã mua; gói hết hạn bắt đầu ngày thanh toán VN. PT tạo đăng ký riêng, giữ chi nhánh PT cũ và số buổi cũ. Kết quả hiển thị mã hóa đơn, tiền/điểm thực tế, mã/ngày/số buổi đăng ký mới; tải lại các thẻ gói ở đầu trang.
+- Không tự retry POST. Nếu đã nhận MaHD nhưng chưa đọc được chi tiết, chỉ **Đọc lại hóa đơn**. Khi mất phản hồi/500/kết quả không hợp lệ, chặn ghi tiếp, giữ cờ đối chiếu theo hội viên trong bộ nhớ và `sessionStorage` (nếu trình duyệt cho phép), kể cả đổi tab hoặc tải lại trang. Tải lại hóa đơn, mở hóa đơn online phù hợp rồi xác nhận **Đã đối chiếu, kết thúc lượt này**. Không thấy hoặc chưa chắc đúng giao dịch thì liên hệ lễ tân. Đây là phục hồi thủ công cho demo; API hiện chưa có idempotency key để bảo đảm chống trùng trên mọi thiết bị/phiên.
+- API danh sách chỉ trả tối đa 50 hóa đơn gần nhất. Không thấy giao dịch trong danh sách không chứng minh giao dịch chưa ghi. Phản hồi cũ khi đổi phiên không được hiển thị cho hội viên mới.
+
+Chuẩn bị trên CSDL demo: schema `Final.sql`; theo thứ tự `sql/04-procedure-function/sp-tao-dang-ky-goi-hoi-vien.sql`, `sp-thanh-toan-chung-hoa-don.sql`, `sp-thanh-toan-goi-hoa-don.sql`, `task7-tra-cuu-ban-goi.sql`. Cần danh mục gói, hồ sơ/Loyalty, đăng ký cũ và thẻ hoạt động. `demo:setup:huy` đã có các SP này. Nếu dùng SQL login dịch vụ ít quyền, cần quyền của phân hệ bán gói trong `task7-quyen-hoa-don.sql` (role `flh_api`, cùng các phụ thuộc nêu trong file), ngoài quyền Huy/auth hiện có; không cấp ghi trực tiếp bảng.
+
+Lặp lại kiểm thử từ thư mục tương ứng:
+
+```powershell
+# web/frontend
+npm run test:huy
+npm run build
+# web/backend — SQL Server local; mỗi runner chỉ tạo/xóa CSDL GUID riêng
+npm test
+npm run test:sql:cn03
+npm run test:browser:cn03
+```
+
+Kết quả 28/11/2026: backend 102/102; React Huy/PT/CN01/CN07/CN06/CN03 29/29 (CN03 8 ca); HTTP/SQL CN03 8/8 (7 nhóm); Edge headless + seed Task 5 chung 1/1; build đạt, còn cảnh báo bundle >500 kB. SQL thực tế 2025 `17.0.1155.3`, compatibility 160; chưa native SQL Server 2022 hoặc HTTP bằng login SQL dịch vụ ít quyền thật. Browser thêm hai hồ sơ riêng vào bản seed trong CSDL GUID, mua gói/cấp thẻ qua API thật rồi thao tác UI gia hạn Trọn gói/PT, chủ động làm mất phản hồi sau commit, tải lại trang và đối chiếu hóa đơn mà không gửi lại POST. Ảnh/JSON nằm trong `web/backend/.local/cn03-shared-seed/` (không commit). Không sửa CSDL nhóm hay `.env` đang dùng.
+
 ## CN06 — Hội viên đặt, đổi và hủy lịch Spa (28/11/2026)
 
 - Trên nhánh `feat/huy-phan-he-web`, hội viên vào **Hội Viên → Đặt & Hủy lịch Spa (CN06)**. Tab dùng dữ liệu thật, giữ kiểu form/nút/card của web. Lễ tân bán vé bằng màn bán gói hiện có; CN06 chỉ dành cho hội viên xử lý lịch của chính mình.
