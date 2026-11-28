@@ -4,7 +4,7 @@ import { useApp } from '../../context/AppContext'
 import { checkIn, getCheckInLog, getThietBi, USE_MOCK } from './api'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
-import { CheckInKhungGioVaCanhBaoTab } from './QuayExtensionTabs'
+import CheckInReportsTab from './CheckInReportsTab'
 import TraCuuNhanhGoiTab from '../hoi-vien/TraCuuNhanhGoiTab'
 import DangKyHoiVienTab from '../hoi-vien/DangKyHoiVienTab'
 
@@ -50,6 +50,8 @@ export default function CheckInPage() {
   const [loading, setLoading] = useState(false)
   const [logs, setLogs] = useState([])
   const [subTab, setSubTab] = useState(0)
+  const tabIndices = !commonAuth ? [0, 1, 2, 3] : currentAccount.role === 'QuanLy' ? [0, 3] : [0, 1, 2]
+  useEffect(() => { setSubTab(0) }, [currentAccount.id])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -91,18 +93,18 @@ export default function CheckInPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      {(!commonAuth || currentAccount.role === 'LeTan') && <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
-        {CHECKIN_SUB_TABS.slice(0, commonAuth ? 3 : CHECKIN_SUB_TABS.length).map((t, i) => (
+      {(!commonAuth || ['LeTan', 'QuanLy'].includes(currentAccount.role)) && <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
+        {tabIndices.map(i => (
           <button key={i} onClick={() => setSubTab(i)}
             className={`tab-btn flex-1 text-xs py-2 px-3 ${subTab === i ? 'active shadow-sm' : ''}`}>
-            {t}
+            {CHECKIN_SUB_TABS[i]}
           </button>
         ))}
       </div>}
 
       {subTab === 1 && <DangKyHoiVienTab />}
       {subTab === 2 && <TraCuuNhanhGoiTab />}
-      {subTab === 3 && <CheckInKhungGioVaCanhBaoTab />}
+      {subTab === 3 && <CheckInReportsTab />}
 
       {subTab === 0 && (
         <>

@@ -8,12 +8,12 @@
   },
   "scripts": {
     "server": "node --env-file-if-exists=.env src/server.mjs",
-    "test": "node --test test/backend-pt.test.mjs test/auth.test.mjs test/browser-session.test.mjs test/huy/backend.test.mjs test/huy/frontend-client.test.mjs test/huy/registration.test.mjs test/quyen/ban-goi.test.mjs test/quyen/ban-le.test.mjs test/backend-baocao.test.mjs test/huy/lookup.test.mjs test/huy/spa.test.mjs",
+    "test": "node --test test/backend-pt.test.mjs test/auth.test.mjs test/browser-session.test.mjs test/huy/backend.test.mjs test/huy/frontend-client.test.mjs test/huy/registration.test.mjs test/quyen/ban-goi.test.mjs test/quyen/ban-le.test.mjs test/backend-baocao.test.mjs test/huy/lookup.test.mjs test/huy/spa.test.mjs test/huy/reports.test.mjs",
     "test:sql": "node --test test/sql-integration.test.mjs",
     "account": "node src/scripts/create-demo-account.mjs",
     "login-account": "node --env-file-if-exists=.env src/scripts/create-login-account.mjs",
     "start": "node --env-file-if-exists=.env src/server.mjs",
-    "test:huy": "node --test test/huy/backend.test.mjs test/huy/frontend-client.test.mjs test/huy/registration.test.mjs test/huy/lookup.test.mjs test/huy/spa.test.mjs",
+    "test:huy": "node --test test/huy/backend.test.mjs test/huy/frontend-client.test.mjs test/huy/registration.test.mjs test/huy/lookup.test.mjs test/huy/spa.test.mjs test/huy/reports.test.mjs",
     "test:cn01": "node --test test/huy/registration.test.mjs",
     "test:sql:cn01": "node --test test/huy/registration-sql.test.mjs",
     "test:browser:cn01": "node --test test/huy/registration-browser.test.mjs",
@@ -31,7 +31,9 @@
     "test:sql:cn06": "node --test test/huy/spa-sql.test.mjs",
     "test:browser:cn06": "node --test test/huy/spa-browser.test.mjs",
     "test:sql:cn03": "node --test test/huy/renewal-sql.test.mjs",
-    "test:browser:cn03": "node --test test/huy/renewal-browser.test.mjs"
+    "test:browser:cn03": "node --test test/huy/renewal-browser.test.mjs",
+    "test:sql:cn04-cn05": "node --test test/huy/reports-sql.test.mjs",
+    "test:browser:cn04-cn05": "node --test test/huy/reports-browser.test.mjs"
   },
   "dependencies": {
     "express": "^5.1.0",
