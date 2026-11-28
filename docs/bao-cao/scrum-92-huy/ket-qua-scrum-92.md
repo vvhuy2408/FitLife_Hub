@@ -1,6 +1,6 @@
 # SCRUM-92 · Kiểm thử và chốt demo local
 
-Phần Huy đạt **7/7 ca** qua Edge, API thật và CSDL thử riêng. Kết quả sẵn sàng để Vỹ review.
+Lượt ngày 27/11 đạt **7/7 ca** qua Edge, API thật và CSDL thử riêng trên SQL Server 2025. [Kết quả mới ngày 28/11 trên SQL Server 2022, sau sửa nhãn giờ và bổ sung ca từ chối](2026-11-28/ket-qua.md).
 
 ## Môi trường
 

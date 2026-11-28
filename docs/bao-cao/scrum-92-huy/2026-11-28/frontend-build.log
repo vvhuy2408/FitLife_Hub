@@ -1,0 +1,18 @@
+
+> fitlife-hub-frontend@1.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 2280 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.77 kB │ gzip:   0.46 kB
+dist/assets/index-BBoi3T_e.css   28.19 kB │ gzip:   5.49 kB
+dist/assets/index-_o_kuyQU.js   751.17 kB │ gzip: 211.85 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.18s

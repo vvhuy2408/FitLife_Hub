@@ -1,0 +1,33 @@
+
+> fitlife-hub-frontend@1.0.0 test:huy
+> node --test --test-concurrency=1 test/huy-pages.test.mjs test/pt-parent.test.mjs test/registration-page.test.mjs test/lookup-page.test.mjs test/spa-page.test.mjs
+
+✔ Check-in page uses real gates, blocks duplicate clicks, recovers from lost response and clears old identity data (772.432ms)
+✔ Member page runs independently of PT backend, maps InBody, saves rating, reloads and hides another identity (37.7394ms)
+✔ Successful scan survives a stale initial log response; explicit reload still works (7.6602ms)
+✔ Successful scan survives a stale manual-reload log response; explicit reload still works (6.9952ms)
+✔ Denied scan shows the package message and does not append a log row (5.2421ms)
+✔ CN07 exact QR lookup shows matching locked card, real packages and remaining/reserved/available sessions (575.873ms)
+✔ CN07 name results remain preliminary until explicit selection; limit notice is shown (14.6694ms)
+✔ CN07 stale lookup cannot overwrite a newer search even when transport ignores abort (21.1767ms)
+✔ CN07 failed search hides old details and distinguishes network errors from empty results (3.9941ms)
+✔ CN07 clears details when session changes and refuses manager access (3.5203ms)
+✔ Trang Hội viên giữ tab PT thật độc lập với phiên Huy và tài khoản demo của khung (709.1594ms)
+✔ CN01 is reachable in common login; CN01 and CN07 tabs are exposed (767.1361ms)
+✔ CN01 blocks duplicate submissions, shows committed member, and disables issuing before purchase (8.6227ms)
+✔ CN01 lost write response requires lookup; changing account hides private results (5.585ms)
+✔ CN01 stale registration response cannot publish another account data (3.1856ms)
+✔ CN06 books once, reloads real appointment/ticket state, and valid cancellation releases ticket (601.0031ms)
+✔ CN06 lost write response blocks retry until manual reload reveals committed appointment (15.557ms)
+✔ CN06 lost response outside the history window reloads the attempted date without retrying the write (15.6503ms)
+✔ CN06 stale slot response cannot replace the slots for a new date (4.0333ms)
+✔ CN06 editing keeps ticket and sends PUT; stopping edit clears an unavailable ticket (9.7227ms)
+✔ CN06 session change during write hides old data and releases the busy state after old response (5.5588ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20277.71
