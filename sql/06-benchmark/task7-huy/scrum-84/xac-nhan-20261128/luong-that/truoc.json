@@ -1,0 +1,1125 @@
+{
+  "HOA_DON": [
+    {
+      "MaHD": 1,
+      "MaHV": 12,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 6000000,
+      "GiamGia": 0,
+      "ThanhTien": 6000000,
+      "NgayLap": "2025-12-10T10:00:00"
+    },
+    {
+      "MaHD": 2,
+      "MaHV": 14,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1000000,
+      "GiamGia": 0,
+      "ThanhTien": 1000000,
+      "NgayLap": "2026-02-14T03:00:00"
+    },
+    {
+      "MaHD": 3,
+      "MaHV": 11,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 1500000,
+      "GiamGia": 0,
+      "ThanhTien": 1500000,
+      "NgayLap": "2026-03-10T10:00:00"
+    },
+    {
+      "MaHD": 4,
+      "MaHV": 12,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1000000,
+      "GiamGia": 0,
+      "ThanhTien": 1000000,
+      "NgayLap": "2026-04-12T10:00:00"
+    },
+    {
+      "MaHD": 5,
+      "MaHV": 13,
+      "MaCN": 2,
+      "MaNV": 56,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1000000,
+      "GiamGia": 0,
+      "ThanhTien": 1000000,
+      "NgayLap": "2026-05-20T03:00:00"
+    },
+    {
+      "MaHD": 6,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-06-05T11:30:00"
+    },
+    {
+      "MaHD": 7,
+      "MaHV": 14,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 2000000,
+      "GiamGia": 0,
+      "ThanhTien": 2000000,
+      "NgayLap": "2026-06-14T03:00:00"
+    },
+    {
+      "MaHD": 8,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-06-15T11:30:00"
+    },
+    {
+      "MaHD": 9,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-06-25T11:30:00"
+    },
+    {
+      "MaHD": 10,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-07-05T11:30:00"
+    },
+    {
+      "MaHD": 11,
+      "MaHV": 11,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 2000000,
+      "GiamGia": 0,
+      "ThanhTien": 2000000,
+      "NgayLap": "2026-07-10T10:00:00"
+    },
+    {
+      "MaHD": 12,
+      "MaHV": 6,
+      "MaCN": 1,
+      "MaNV": 49,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1200000,
+      "GiamGia": 0,
+      "ThanhTien": 1200000,
+      "NgayLap": "2026-07-15T02:00:00"
+    },
+    {
+      "MaHD": 13,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-07-15T11:30:00"
+    },
+    {
+      "MaHD": 14,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-07-25T11:30:00"
+    },
+    {
+      "MaHD": 15,
+      "MaHV": 7,
+      "MaCN": 1,
+      "MaNV": 49,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1200000,
+      "GiamGia": 0,
+      "ThanhTien": 1200000,
+      "NgayLap": "2026-08-01T02:00:00"
+    },
+    {
+      "MaHD": 16,
+      "MaHV": 4,
+      "MaCN": 1,
+      "MaNV": 49,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1200000,
+      "GiamGia": 0,
+      "ThanhTien": 1200000,
+      "NgayLap": "2026-08-01T02:15:00"
+    },
+    {
+      "MaHD": 17,
+      "MaHV": 3,
+      "MaCN": 1,
+      "MaNV": 49,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1000000,
+      "GiamGia": 0,
+      "ThanhTien": 1000000,
+      "NgayLap": "2026-08-01T02:30:00"
+    },
+    {
+      "MaHD": 18,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-08-05T11:30:00"
+    },
+    {
+      "MaHD": 19,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-08-15T11:30:00"
+    },
+    {
+      "MaHD": 20,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-08-25T11:30:00"
+    },
+    {
+      "MaHD": 21,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-09-05T11:30:00"
+    },
+    {
+      "MaHD": 22,
+      "MaHV": 8,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 400000,
+      "GiamGia": 0,
+      "ThanhTien": 400000,
+      "NgayLap": "2026-09-15T03:00:00"
+    },
+    {
+      "MaHD": 23,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-09-15T11:30:00"
+    },
+    {
+      "MaHD": 24,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-09-25T11:30:00"
+    },
+    {
+      "MaHD": 25,
+      "MaHV": 1,
+      "MaCN": 1,
+      "MaNV": 49,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1000000,
+      "GiamGia": 0,
+      "ThanhTien": 1000000,
+      "NgayLap": "2026-10-01T02:00:00"
+    },
+    {
+      "MaHD": 26,
+      "MaHV": 2,
+      "MaCN": 1,
+      "MaNV": 49,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1000000,
+      "GiamGia": 0,
+      "ThanhTien": 1000000,
+      "NgayLap": "2026-10-01T02:15:00"
+    },
+    {
+      "MaHD": 27,
+      "MaHV": 10,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-10-01T11:00:00"
+    },
+    {
+      "MaHD": 28,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-10-05T11:30:00"
+    },
+    {
+      "MaHD": 29,
+      "MaHV": 8,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 250000,
+      "GiamGia": 50000,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-10-10T08:00:00"
+    },
+    {
+      "MaHD": 30,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-10-15T11:30:00"
+    },
+    {
+      "MaHD": 31,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-10-25T11:30:00"
+    },
+    {
+      "MaHD": 32,
+      "MaHV": 5,
+      "MaCN": 1,
+      "MaNV": 49,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1200000,
+      "GiamGia": 0,
+      "ThanhTien": 1200000,
+      "NgayLap": "2026-10-31T02:00:00"
+    },
+    {
+      "MaHD": 33,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-01T12:00:00"
+    },
+    {
+      "MaHD": 34,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-02T12:00:00"
+    },
+    {
+      "MaHD": 35,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-03T12:00:00"
+    },
+    {
+      "MaHD": 36,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-04T12:00:00"
+    },
+    {
+      "MaHD": 37,
+      "MaHV": null,
+      "MaCN": 2,
+      "MaNV": 56,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 30000,
+      "GiamGia": 0,
+      "ThanhTien": 30000,
+      "NgayLap": "2026-11-05T02:00:00"
+    },
+    {
+      "MaHD": 38,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-05T12:00:00"
+    },
+    {
+      "MaHD": 39,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-06T12:00:00"
+    },
+    {
+      "MaHD": 40,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-07T12:00:00"
+    },
+    {
+      "MaHD": 41,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-08T12:00:00"
+    },
+    {
+      "MaHD": 42,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-09T12:00:00"
+    },
+    {
+      "MaHD": 43,
+      "MaHV": 9,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-10T12:00:00"
+    },
+    {
+      "MaHD": 44,
+      "MaHV": null,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 50000,
+      "GiamGia": 0,
+      "ThanhTien": 50000,
+      "NgayLap": "2026-11-14T03:00:00"
+    },
+    {
+      "MaHD": 45,
+      "MaHV": 14,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "The",
+      "TongTien": 2000000,
+      "GiamGia": 0,
+      "ThanhTien": 2000000,
+      "NgayLap": "2026-11-30T12:00:00"
+    },
+    {
+      "MaHD": 46,
+      "MaHV": 11,
+      "MaCN": 1,
+      "MaNV": 55,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "VNPay",
+      "TongTien": 1700000,
+      "GiamGia": 0,
+      "ThanhTien": 1700000,
+      "NgayLap": "2026-11-30T13:00:00"
+    },
+    {
+      "MaHD": 47,
+      "MaHV": 15,
+      "MaCN": 2,
+      "MaNV": 50,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1200000,
+      "GiamGia": 0,
+      "ThanhTien": 1200000,
+      "NgayLap": "2026-11-28T10:15:52"
+    },
+    {
+      "MaHD": 48,
+      "MaHV": 16,
+      "MaCN": 3,
+      "MaNV": 51,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 1000000,
+      "GiamGia": 0,
+      "ThanhTien": 1000000,
+      "NgayLap": "2026-11-28T10:15:52"
+    },
+    {
+      "MaHD": 49,
+      "MaHV": 15,
+      "MaCN": 2,
+      "MaNV": 50,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-28T10:15:52"
+    },
+    {
+      "MaHD": 50,
+      "MaHV": 15,
+      "MaCN": 2,
+      "MaNV": 50,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-28T10:15:52"
+    },
+    {
+      "MaHD": 51,
+      "MaHV": 15,
+      "MaCN": 2,
+      "MaNV": 50,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-28T10:15:52"
+    },
+    {
+      "MaHD": 52,
+      "MaHV": 15,
+      "MaCN": 2,
+      "MaNV": 50,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-28T10:15:52"
+    },
+    {
+      "MaHD": 53,
+      "MaHV": 15,
+      "MaCN": 3,
+      "MaNV": 51,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-28T10:15:56"
+    },
+    {
+      "MaHD": 54,
+      "MaHV": 16,
+      "MaCN": 7,
+      "MaNV": 52,
+      "KenhBan": "TaiQuay",
+      "PhuongThucTT": "TienMat",
+      "TongTien": 200000,
+      "GiamGia": 0,
+      "ThanhTien": 200000,
+      "NgayLap": "2026-11-28T10:16:03"
+    }
+  ],
+  "DANG_KY_GOI": [
+    {
+      "MaDK": 1,
+      "MaHV": 6,
+      "MaGoi": 1,
+      "MaHD": 12,
+      "MaCN": null,
+      "NgayBatDau": "2026-07-15",
+      "NgayHetHan": "2026-10-15",
+      "SoBuoiTong": null,
+      "SoBuoiConLai": null,
+      "TrangThai": "HetHan"
+    },
+    {
+      "MaDK": 2,
+      "MaHV": 7,
+      "MaGoi": 1,
+      "MaHD": 15,
+      "MaCN": null,
+      "NgayBatDau": "2026-08-01",
+      "NgayHetHan": "2026-11-01",
+      "SoBuoiTong": null,
+      "SoBuoiConLai": null,
+      "TrangThai": "DangHoatDong"
+    },
+    {
+      "MaDK": 3,
+      "MaHV": 4,
+      "MaGoi": 1,
+      "MaHD": 16,
+      "MaCN": null,
+      "NgayBatDau": "2026-08-01",
+      "NgayHetHan": "2026-11-01",
+      "SoBuoiTong": null,
+      "SoBuoiConLai": null,
+      "TrangThai": "DangHoatDong"
+    },
+    {
+      "MaDK": 4,
+      "MaHV": 3,
+      "MaGoi": 2,
+      "MaHD": 17,
+      "MaCN": 1,
+      "NgayBatDau": "2026-08-01",
+      "NgayHetHan": null,
+      "SoBuoiTong": 12,
+      "SoBuoiConLai": 12,
+      "TrangThai": "DangHoatDong"
+    },
+    {
+      "MaDK": 5,
+      "MaHV": 1,
+      "MaGoi": 2,
+      "MaHD": 25,
+      "MaCN": 1,
+      "NgayBatDau": "2026-10-01",
+      "NgayHetHan": null,
+      "SoBuoiTong": 12,
+      "SoBuoiConLai": 12,
+      "TrangThai": "DangHoatDong"
+    },
+    {
+      "MaDK": 6,
+      "MaHV": 2,
+      "MaGoi": 2,
+      "MaHD": 26,
+      "MaCN": 1,
+      "NgayBatDau": "2026-10-01",
+      "NgayHetHan": null,
+      "SoBuoiTong": 12,
+      "SoBuoiConLai": 12,
+      "TrangThai": "DangHoatDong"
+    },
+    {
+      "MaDK": 7,
+      "MaHV": 5,
+      "MaGoi": 1,
+      "MaHD": 32,
+      "MaCN": null,
+      "NgayBatDau": "2026-11-02",
+      "NgayHetHan": "2027-02-02",
+      "SoBuoiTong": null,
+      "SoBuoiConLai": null,
+      "TrangThai": "DangHoatDong"
+    },
+    {
+      "MaDK": 8,
+      "MaHV": 15,
+      "MaGoi": 1,
+      "MaHD": 47,
+      "MaCN": null,
+      "NgayBatDau": "2026-11-28",
+      "NgayHetHan": "2027-02-28",
+      "SoBuoiTong": null,
+      "SoBuoiConLai": null,
+      "TrangThai": "DangHoatDong"
+    },
+    {
+      "MaDK": 9,
+      "MaHV": 16,
+      "MaGoi": 2,
+      "MaHD": 48,
+      "MaCN": 3,
+      "NgayBatDau": "2026-11-28",
+      "NgayHetHan": null,
+      "SoBuoiTong": 12,
+      "SoBuoiConLai": 12,
+      "TrangThai": "DangHoatDong"
+    }
+  ],
+  "LICH_SU_CHECKIN": [
+    {
+      "MaCheckIn": 1,
+      "MaHV": 1,
+      "MaCN": 1,
+      "MaThietBi": 1,
+      "GioVao": "2026-10-30T03:00:00"
+    },
+    {
+      "MaCheckIn": 2,
+      "MaHV": 7,
+      "MaCN": 1,
+      "MaThietBi": 1,
+      "GioVao": "2026-08-02T03:00:00"
+    },
+    {
+      "MaCheckIn": 3,
+      "MaHV": 7,
+      "MaCN": 2,
+      "MaThietBi": 11,
+      "GioVao": "2026-09-15T03:00:00"
+    },
+    {
+      "MaCheckIn": 4,
+      "MaHV": 7,
+      "MaCN": 1,
+      "MaThietBi": 1,
+      "GioVao": "2026-10-24T03:00:00"
+    },
+    {
+      "MaCheckIn": 5,
+      "MaHV": 7,
+      "MaCN": 2,
+      "MaThietBi": 11,
+      "GioVao": "2026-10-25T03:00:00"
+    },
+    {
+      "MaCheckIn": 6,
+      "MaHV": 7,
+      "MaCN": 1,
+      "MaThietBi": 1,
+      "GioVao": "2026-10-28T03:00:00"
+    },
+    {
+      "MaCheckIn": 7,
+      "MaHV": 7,
+      "MaCN": 2,
+      "MaThietBi": 11,
+      "GioVao": "2026-10-31T03:00:00"
+    },
+    {
+      "MaCheckIn": 8,
+      "MaHV": 7,
+      "MaCN": 1,
+      "MaThietBi": 1,
+      "GioVao": "2026-11-01T03:00:00"
+    }
+  ],
+  "LICH_HEN_SPA": [
+    {
+      "MaLichSpa": 1,
+      "MaHV": 16,
+      "MaHD": 54,
+      "MaKTV": 43,
+      "MaCN": 7,
+      "MaCa": 1,
+      "MaChuyenMon": 1,
+      "NgayHen": "2026-12-01",
+      "TrangThai": "DaDat"
+    }
+  ],
+  "LICH_SU_TICH_DIEM": [
+    {
+      "MaHD": null,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": null,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": null,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": null,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 1,
+      "SoDiem": 6000
+    },
+    {
+      "MaHD": 2,
+      "SoDiem": 1000
+    },
+    {
+      "MaHD": 3,
+      "SoDiem": 1500
+    },
+    {
+      "MaHD": 4,
+      "SoDiem": 1000
+    },
+    {
+      "MaHD": 5,
+      "SoDiem": 1000
+    },
+    {
+      "MaHD": 6,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 7,
+      "SoDiem": 2000
+    },
+    {
+      "MaHD": 8,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 9,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 10,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 11,
+      "SoDiem": 2000
+    },
+    {
+      "MaHD": 12,
+      "SoDiem": 1200
+    },
+    {
+      "MaHD": 13,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 14,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 15,
+      "SoDiem": 1200
+    },
+    {
+      "MaHD": 16,
+      "SoDiem": 1200
+    },
+    {
+      "MaHD": 17,
+      "SoDiem": 1000
+    },
+    {
+      "MaHD": 18,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 19,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 20,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 21,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 22,
+      "SoDiem": 400
+    },
+    {
+      "MaHD": 23,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 24,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 25,
+      "SoDiem": 1000
+    },
+    {
+      "MaHD": 26,
+      "SoDiem": 1000
+    },
+    {
+      "MaHD": 27,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 28,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 29,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 30,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 31,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 32,
+      "SoDiem": 1200
+    },
+    {
+      "MaHD": 33,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 34,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 35,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 36,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 38,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 39,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 40,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 41,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 42,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 43,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 45,
+      "SoDiem": 2000
+    },
+    {
+      "MaHD": 46,
+      "SoDiem": 1700
+    },
+    {
+      "MaHD": 47,
+      "SoDiem": 1200
+    },
+    {
+      "MaHD": 48,
+      "SoDiem": 1000
+    },
+    {
+      "MaHD": 49,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 50,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 51,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 52,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 53,
+      "SoDiem": 200
+    },
+    {
+      "MaHD": 54,
+      "SoDiem": 200
+    }
+  ],
+  "TAI_KHOAN_LOYALTY": [
+    {
+      "MaHV": 1,
+      "DiemHienTai": 1000
+    },
+    {
+      "MaHV": 2,
+      "DiemHienTai": 1000
+    },
+    {
+      "MaHV": 3,
+      "DiemHienTai": 1000
+    },
+    {
+      "MaHV": 4,
+      "DiemHienTai": 1200
+    },
+    {
+      "MaHV": 5,
+      "DiemHienTai": 1200
+    },
+    {
+      "MaHV": 6,
+      "DiemHienTai": 1200
+    },
+    {
+      "MaHV": 7,
+      "DiemHienTai": 1200
+    },
+    {
+      "MaHV": 8,
+      "DiemHienTai": 0
+    },
+    {
+      "MaHV": 9,
+      "DiemHienTai": 5000
+    },
+    {
+      "MaHV": 10,
+      "DiemHienTai": 0
+    },
+    {
+      "MaHV": 11,
+      "DiemHienTai": 5200
+    },
+    {
+      "MaHV": 12,
+      "DiemHienTai": 7000
+    },
+    {
+      "MaHV": 13,
+      "DiemHienTai": 1000
+    },
+    {
+      "MaHV": 14,
+      "DiemHienTai": 5000
+    },
+    {
+      "MaHV": 15,
+      "DiemHienTai": 2200
+    },
+    {
+      "MaHV": 16,
+      "DiemHienTai": 1200
+    }
+  ]
+}

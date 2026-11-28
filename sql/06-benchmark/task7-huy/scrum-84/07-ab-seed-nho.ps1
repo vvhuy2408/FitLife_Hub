@@ -1,13 +1,47 @@
+﻿#requires -Version 5.1
+[CmdletBinding()]
+param(
+    [string]$ServerInstance = 'localhost',
+    [Parameter(Mandatory)][string]$SeedDirectory,
+    [string]$Database,
+    [string]$SourceRoot,
+    [Parameter(Mandatory)][string]$OutputDirectory
+)
 $ErrorActionPreference='Stop'
-$root=$PSScriptRoot
-$src=Join-Path $root 'source-main'
-$run=Get-Content -Raw (Join-Path $root '03-kb1-kb7/tong-ket.json')|ConvertFrom-Json
-$ids=@(Get-Content -Raw (Join-Path $root '03-kb1-kb7/manifest.json')|ConvertFrom-Json)[0]
-if($run.Status -ne 'PASS' -or $run.Server -ne 'localhost' -or $run.Database -cne 'FitLife_Task7_Demo_6013a37c08d24e1dabbbc33230e5ebc4'){throw 'Sai CSDL riêng.'}
+if (!$SourceRoot) { $SourceRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../../..')).Path }
+$src=(Resolve-Path -LiteralPath $SourceRoot).Path
+$seedPath=(Resolve-Path -LiteralPath $SeedDirectory).Path
+$run=Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $seedPath 'tong-ket.json') | ConvertFrom-Json
+$manifestPath=Join-Path $seedPath 'manifest.json'
+$ids=@(Get-Content -Raw -Encoding UTF8 -LiteralPath $manifestPath | ConvertFrom-Json)[0]
+if (!$Database) { $Database=$run.Database }
+if ($run.Status -ne 'PASS' -or $run.Server -ne $ServerInstance -or $Database -cne $run.Database -or
+    $Database -cnotmatch '^FitLife_Task7_Demo_[0-9a-f]{32}$') {
+    throw 'Can manifest PASS cua CSDL demo GUID, dung server va ten CSDL.'
+}
+foreach ($key in @('HVA','HVB','HVTrong')) {
+    if ([int]$ids.$key -le 0) { throw "Thieu ma hoi vien $key trong manifest." }
+}
+$root=[IO.Path]::GetFullPath($OutputDirectory)
+if (Test-Path -LiteralPath $root) { throw 'OutputDirectory phai moi.' }
+$null=New-Item -ItemType Directory -Path $root
+$sourceFiles=@(
+ 'sql/06-benchmark/kb1-xac-thuc.sql','sql/06-benchmark/kb7-checkin.sql',
+ 'sql/06-benchmark/kb7-pt-danh-gia.sql','sql/06-benchmark/kb7-inbody.sql','sql/06-benchmark/kb7-goi.sql',
+ 'sql/02-index/task9-huy-kb1-ab.sql','sql/02-index/task9-huy-kb7-ab.sql'
+)
+$hashes=@(foreach($file in $sourceFiles) {
+    $path=Join-Path $src $file
+    if (!(Test-Path -LiteralPath $path)) { throw "Thieu nguon $file" }
+    [pscustomobject]@{Path=$file;SHA256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash}
+})
+$sourceCommit=(& git -C $src rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'SourceRoot can la Git checkout.' }
+Copy-Item -LiteralPath $manifestPath -Destination (Join-Path $root 'manifest.json')
 $from=([datetime]$run.From).ToString('yyyyMMdd')
 $until=([datetime]$run.Until).ToString('yyyyMMdd')
 $day=([datetime]$run.Until).AddDays(-1).ToString('yyyy-MM-dd')
-$conn=[Data.SqlClient.SqlConnection]::new("Server=localhost;Database=$($run.Database);Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Pooling=False")
+$conn=[Data.SqlClient.SqlConnection]::new("Server=$ServerInstance;Database=$Database;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Pooling=False")
 function Invoke-Query([string]$sql){
   $cmd=$conn.CreateCommand();$cmd.CommandText=$sql
   $adapter=[Data.SqlClient.SqlDataAdapter]::new($cmd)
@@ -49,6 +83,7 @@ $proof=[Collections.Generic.List[object]]::new()
 try {
  $conn.Open()
  $null=Invoke-Query 'SET ANSI_NULLS ON;SET QUOTED_IDENTIFIER ON;SET ARITHABORT ON;SET ANSI_WARNINGS ON;SET ANSI_PADDING ON;SET CONCAT_NULL_YIELDS_NULL ON;SET NUMERIC_ROUNDABORT OFF;'
+ $null=Invoke-Query "DECLARE @r INT; EXEC @r=sys.sp_getapplock @Resource=N'FitLife-Task7-Huy-AB',@LockMode='Exclusive',@LockOwner='Session',@LockTimeout=0; IF @r<0 THROW 52000,'Another AB runner owns this database.',1;"
  $before=Invoke-Query $state
  foreach($g in $groups){
    if($before.Name -contains $g.Name){throw 'Index thử tồn tại trước khi đo.'}
@@ -74,6 +109,10 @@ try {
    if((Json (Invoke-Query $state)) -cne (Json $before)){throw 'Chưa hoàn nguyên index.'}
  }
  if($proof.Count -ne 15){throw 'Không đủ 15 ca.'}
- @{Status='PASS';Database=$run.Database;Git='bf087a28d97ef3e5bab2b1eaf539b1b12b60645d';Passed=$proof.Count;IndexRestored=$true;Cases=$proof} |
+ @{Status='PASS';Database=$Database;Server=$ServerInstance;SourceCommit=$sourceCommit;SourceHashes=$hashes;
+   SeedSummarySha256=(Get-FileHash -LiteralPath (Join-Path $seedPath 'tong-ket.json')).Hash;
+   SeedManifestSha256=(Get-FileHash -LiteralPath $manifestPath).Hash;
+   Scope='KB1 AUTH read-only and four KB7 SELECTs; correctness only';RunnerSha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash;
+   Passed=$proof.Count;IndexRestored=$true;Cases=$proof} |
    ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $root '07-ab-seed-nho.json') -Encoding UTF8
 }finally{$conn.Dispose()}

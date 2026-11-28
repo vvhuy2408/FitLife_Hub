@@ -7,5 +7,6 @@
   "Scope": "SQL demo and member filters; API authentication and browser UI not tested",
   "TrainingDay": "2026-11-26",
   "From": "2026-11-26",
-  "Until": "2026-11-28"
+  "Until": "2026-11-28",
+  "Server": "localhost"
 }
