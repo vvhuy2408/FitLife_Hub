@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { ChevronDown, Database, User } from 'lucide-react'
 import { useApp, DEMO_ACCOUNTS, ACTIVE_PAGE_LABELS } from '../context/AppContext'
+import { logout } from '../features/huy-session'
 
 const ROLE_COLORS = {
   LeTan:    'bg-blue-100 text-blue-700',
@@ -8,9 +9,10 @@ const ROLE_COLORS = {
   PT:       'bg-orange-100 text-orange-700',
   QuanLy:   'bg-teal-100 text-teal-700',
   GiamDoc:  'bg-rose-100 text-rose-700',
+  NhanVienBanHang: 'bg-amber-100 text-amber-800',
 }
 
-export default function Header() {
+function DemoHeader() {
   const { activePage, currentAccount, setCurrentAccount, apiLatency } = useApp()
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
@@ -93,4 +95,39 @@ export default function Header() {
       </div>
     </header>
   )
+}
+
+function AccountHeader() {
+  const { activePage, currentAccount } = useApp()
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState('')
+
+  async function signOut() {
+    setPending(true)
+    setError('')
+    try { await logout() }
+    catch { setError('Chưa xác nhận được đăng xuất. Vui lòng thử lại.') }
+    finally { setPending(false) }
+  }
+
+  return (
+    <header className="bg-white border-b border-slate-200 px-6 py-3 flex flex-wrap items-center justify-between gap-4 shrink-0">
+      <div>
+        <h1 className="text-lg font-bold text-slate-800">{ACTIVE_PAGE_LABELS[activePage]}</h1>
+        <p className="text-xs text-slate-500">{currentAccount.TenCN}</p>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <span className={`badge ${ROLE_COLORS[currentAccount.role]}`}>{currentAccount.label}</span>
+        {error && <span role="alert" className="text-sm text-red-700">{error}</span>}
+        <button className="btn-secondary" onClick={signOut} disabled={pending}>
+          {pending ? 'Đang đăng xuất…' : 'Đăng xuất'}
+        </button>
+      </div>
+    </header>
+  )
+}
+
+export default function Header() {
+  const { commonAuth } = useApp()
+  return commonAuth ? <AccountHeader /> : <DemoHeader />
 }

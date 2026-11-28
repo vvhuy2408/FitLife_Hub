@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from 'react'
+import { useHuySession } from '../features/huy-session'
 
 // Demo accounts từ seed chung FitLife_Task5_Chung
 export const DEMO_ACCOUNTS = [
@@ -40,6 +41,16 @@ export const DEMO_ACCOUNTS = [
     TenCN: 'FitLife Quận 1',
   },
   {
+    // Bán lẻ CN11 (Quyên). Mã minh họa; MaNV thật lấy từ token đã kết nối.
+    id: 'nv-ban-hang',
+    label: 'NV bán hàng CN01',
+    name: 'Nhân viên bán hàng',
+    role: 'NhanVienBanHang',
+    MaNV: 423,
+    MaCN: 1,
+    TenCN: 'FitLife Quận 1',
+  },
+  {
     id: 'giam-doc',
     label: 'Giám đốc',
     name: 'Phạm Thị Giám',
@@ -52,19 +63,55 @@ export const DEMO_ACCOUNTS = [
 
 export const ACTIVE_PAGE_LABELS = {
   'ban-goi': 'Bán Gói Dịch Vụ (KB3)',
+  'ban-le': 'Bán Lẻ Sản Phẩm (CN11)',
+  'phieu-kho': 'Nhập và Điều Chỉnh Kho (CN17)',
   'check-in': 'Kiểm Soát Cổng Check-in (KB1)',
   'hoi-vien': 'Hồ Sơ & Dịch Vụ Hội Viên (KB2 & KB7)',
   'pt': 'Lịch Dạy & Chỉ Số PT (KB6)',
   'bao-cao': 'Báo Cáo & Phân Tích (KB4, KB5, KB8)',
+  'tai-khoan-nhan-vien': 'Tài khoản nhân viên',
+}
+
+// Danh sách tab được phép hiển thị theo từng role trong CSDL
+export const ROLE_ALLOWED_PAGES = {
+  HoiVien: ['hoi-vien'],
+  PT: ['hoi-vien', 'pt'],
+  LeTan: ['check-in', 'hoi-vien', 'ban-goi'],
+  QuanLy: ['check-in', 'hoi-vien', 'ban-goi', 'bao-cao'],
+  NhanVienBanHang: ['ban-le', 'phieu-kho'],
+  GiamDoc: ['bao-cao'],
+}
+
+const AUTHENTICATED_PAGES = {
+  HoiVien: ['hoi-vien'],
+  PT: ['pt'],
+  LeTan: ['ban-goi', 'check-in'],
+  QuanLy: ['bao-cao', 'check-in'],
+  NhanVienBanHang: ['ban-le'],
+  GiamDoc: ['bao-cao', 'tai-khoan-nhan-vien'],
+}
+
+export function getAllowedPages(role, commonAuth = false) {
+  return (commonAuth ? AUTHENTICATED_PAGES : ROLE_ALLOWED_PAGES)[role] || []
 }
 
 const AppContext = createContext(null)
 
-export function AppProvider({ children }) {
-  const [currentAccount, setCurrentAccount] = useState(DEMO_ACCOUNTS[0])
-  const [activePage, setActivePage] = useState('ban-goi')
+export function AppProvider({ children, commonAuth = false }) {
+  const [demoAccount, setCurrentAccountState] = useState(DEMO_ACCOUNTS[0])
+  const session = useHuySession()
+  const currentAccount = commonAuth ? session?.account : demoAccount
+  const allowedPages = getAllowedPages(currentAccount?.role, commonAuth)
+  const [selectedPage, setActivePage] = useState()
+  const activePage = allowedPages.includes(selectedPage) ? selectedPage : allowedPages[0]
   const [toasts, setToasts] = useState([])
   const [apiLatency, setApiLatency] = useState(18)
+
+  function setCurrentAccount(nextAccount) {
+    setCurrentAccountState(nextAccount)
+    const allowed = getAllowedPages(nextAccount?.role)
+    setActivePage(prev => (allowed.includes(prev) ? prev : (allowed[0] || 'hoi-vien')))
+  }
 
   function addToast(toast) {
     const id = Date.now()
@@ -79,6 +126,8 @@ export function AppProvider({ children }) {
   return (
     <AppContext.Provider value={{
       currentAccount,
+      commonAuth,
+      allowedPages,
       setCurrentAccount,
       activePage,
       setActivePage,

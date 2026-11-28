@@ -7,7 +7,7 @@ export function requireHuySession(repository) {
   return async (req, _res, next) => {
     const p = req.principal;
     if (!p) throw new ApiError(401, 'UNAUTHENTICATED', 'Cần xác thực trước khi sử dụng.');
-    if (!['HoiVien', 'LeTan', 'QuanLy', 'ThietBi'].includes(p.role)) throw new ApiError(403, 'FORBIDDEN', 'Vai trò hiện tại không dùng phân hệ này.');
+    if (!['HoiVien', 'LeTan', 'QuanLy', 'NhanVienBanHang', 'ThietBi'].includes(p.role)) throw new ApiError(403, 'FORBIDDEN', 'Vai trò hiện tại không dùng phân hệ này.');
     if (p.role === 'HoiVien') id(p.maHV);
     else if (p.role === 'ThietBi') id(p.maThietBi);
     else { id(p.maNV); id(p.maCN); }

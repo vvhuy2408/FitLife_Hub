@@ -85,6 +85,10 @@ GO
 -- ============================================================
 -- Cùng điều kiện cơ bản với sp_TaoDangKyGoi (lỗi 52609): đúng hội viên, Trọn gói hoặc PT,
 -- đã bắt đầu, chưa hủy. Gói mới phải cùng LoaiGoi với đăng ký chọn.
+-- Task 8 (26/11/2026): trả thêm Trọn gói đã mua trước nhưng chưa bắt đầu (ChuaBatDau = 1).
+-- Trọn gói mua sau luôn nối tiếp (sp_TaoDangKyGoi), nên NgayHetHan xa nhất là ngày cuối khách
+-- còn được tập; web hiện dòng đó. Không dùng dòng ChuaBatDau = 1 làm MaDKGiaHan vì
+-- sp_TaoDangKyGoi chỉ nhận đăng ký đã bắt đầu.
 CREATE OR ALTER PROCEDURE dbo.sp_DangKyCoTheGiaHan
     @MaHV        INT,
     @ThoiDiemUTC DATETIME2(0) = NULL
@@ -97,13 +101,15 @@ BEGIN
     SELECT dk.MaDK, g.TenGoi, g.LoaiGoi, dk.NgayBatDau, dk.NgayHetHan,
            dk.SoBuoiTong, dk.SoBuoiConLai, dk.MaCN AS MaCN_PT, dk.TrangThai,
            IIF(dk.TrangThai = N'DangHoatDong'
-               AND (dk.NgayHetHan >= @NgayVN OR dk.SoBuoiConLai > 0), 1, 0) AS ConHieuLuc
+               AND (dk.NgayHetHan >= @NgayVN OR dk.SoBuoiConLai > 0), 1, 0) AS ConHieuLuc,
+           IIF(dk.NgayBatDau > @NgayVN, 1, 0) AS ChuaBatDau
     FROM dbo.DANG_KY_GOI dk
     JOIN dbo.GOI_DICH_VU g ON g.MaGoi = dk.MaGoi
     WHERE dk.MaHV = @MaHV
       AND g.LoaiGoi IN (N'TronGoi', N'GoiPT')
       AND dk.TrangThai <> N'DaHuy'
-      AND dk.NgayBatDau <= @NgayVN
+      AND (dk.NgayBatDau <= @NgayVN
+           OR (g.LoaiGoi = N'TronGoi' AND dk.TrangThai = N'DangHoatDong'))
     ORDER BY ConHieuLuc DESC, dk.NgayBatDau DESC;
 END;
 GO
@@ -124,12 +130,16 @@ BEGIN
            h.MaHV, hv.HoTen AS HoiVien, h.MaCN, cn.TenCN,
            h.MaNV, ns.HoTen AS NguoiLap, h.KenhBan, h.PhuongThucTT,
            h.TongTien, h.GiamGia, h.ThanhTien, h.MaDoi,
+           -- Task 8 (SCRUM-90): giá trị đã chốt trên lượt đổi; GiamGia có thể nhỏ hơn khi voucher lớn hơn tiền hàng.
+           u.TenUuDai AS TenVoucher, dv.GiaTriGiam AS GiaTriVoucher,
            (SELECT SUM(SoDiem) FROM dbo.LICH_SU_TICH_DIEM l
             WHERE l.MaHD = h.MaHD AND l.LoaiBienDong = N'CongDiem') AS DiemCong
     FROM dbo.HOA_DON h
     JOIN dbo.CHI_NHANH cn ON cn.MaCN = h.MaCN
     LEFT JOIN dbo.HOI_VIEN hv ON hv.MaHV = h.MaHV
     LEFT JOIN dbo.NHAN_SU ns ON ns.MaNV = h.MaNV
+    LEFT JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi
+    LEFT JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = dv.MaUuDai
     WHERE h.MaHD = @MaHD;
 
     SELECT ct.MaCTHD, ct.MaGoi, ct.MaSP, COALESCE(g.TenGoi, sp.TenSP) AS TenHang,
@@ -150,6 +160,80 @@ END;
 GO
 
 -- ============================================================
+-- 6. Hóa đơn gần đây của một hội viên (Task 8, SCRUM-90)
+-- ============================================================
+-- Màn lễ tân xem lại hóa đơn của hội viên đang chọn: đối chiếu voucher đã dùng và tra lại
+-- trước khi thanh toán lần hai khi mất phản hồi. Chỉ đọc.
+-- @MaCN NULL: mọi chi nhánh (hội viên xem của mình). Lễ tân: API truyền chi nhánh trong phiên,
+-- cùng phạm vi với xem một hóa đơn.
+-- Mã lỗi 59411 (59403–59406 đã dùng ở task7-quyen-hoi-vien.sql).
+CREATE OR ALTER PROCEDURE dbo.sp_HoaDonCuaHoiVien
+    @MaHV   INT,
+    @MaCN   INT = NULL,
+    @SoDong INT = 10
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @SoDong IS NULL OR @SoDong < 1 OR @SoDong > 50
+        THROW 59411, N'Số hóa đơn cần xem phải từ 1 đến 50.', 1;
+
+    SELECT TOP (@SoDong)
+           h.MaHD, DATEADD(HOUR, 7, h.NgayLap) AS NgayLapVN, h.MaCN, cn.TenCN,
+           h.KenhBan, h.PhuongThucTT, h.TongTien, h.GiamGia, h.ThanhTien,
+           h.MaDoi, u.TenUuDai AS TenVoucher,
+           (SELECT COUNT(*) FROM dbo.DANG_KY_GOI dk WHERE dk.MaHD = h.MaHD) AS SoDangKy
+    FROM dbo.HOA_DON h
+    JOIN dbo.CHI_NHANH cn ON cn.MaCN = h.MaCN
+    LEFT JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi
+    LEFT JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = dv.MaUuDai
+    WHERE h.MaHV = @MaHV
+      AND (@MaCN IS NULL OR h.MaCN = @MaCN)
+    ORDER BY h.NgayLap DESC, h.MaHD DESC;
+END;
+GO
+
+-- ============================================================
+-- 7. Chặn mua mới Trọn gói khi hội viên còn Trọn gói hiệu lực
+-- ============================================================
+-- sp_TaoDangKyGoi (Huy) cho Trọn gói mua mới bắt đầu ngay hôm nay, kể cả khi hội viên
+-- còn gói, nên hai gói chồng thời gian. API bán gói tại quầy gọi thủ tục này trước
+-- sp_LapHoaDonGoi khi mua mới; muốn kéo dài thời hạn thì dùng Gia hạn (nối tiếp ngày hết hạn).
+-- Một hóa đơn mua mới chỉ gồm tối đa một Trọn gói, số lượng một. Chỉ đọc. Mã lỗi 59412–59413.
+CREATE OR ALTER PROCEDURE dbo.sp_KiemTraMuaMoiTronGoi
+    @MaHV        INT,
+    @DanhSachGoi dbo.DS_GOI_BAN READONLY,
+    @ThoiDiemUTC DATETIME2(0) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @ThoiDiemUTC IS NULL SET @ThoiDiemUTC = SYSUTCDATETIME();
+    DECLARE @NgayVN DATE = CONVERT(DATE, DATEADD(HOUR, 7, @ThoiDiemUTC));
+
+    DECLARE @SoTronGoi INT = (
+        SELECT ISNULL(SUM(d.SoLuong), 0)
+        FROM @DanhSachGoi d
+        JOIN dbo.GOI_DICH_VU g ON g.MaGoi = d.MaGoi
+        WHERE g.LoaiGoi = N'TronGoi');
+    IF @SoTronGoi = 0 RETURN;
+    IF @SoTronGoi > 1
+        THROW 59413, N'Mỗi hóa đơn mua mới chỉ gồm một Trọn gói, số lượng một.', 1;
+
+    DECLARE @HanDen DATE = (
+        SELECT MAX(dk.NgayHetHan)
+        FROM dbo.DANG_KY_GOI dk
+        JOIN dbo.GOI_DICH_VU g ON g.MaGoi = dk.MaGoi
+        WHERE dk.MaHV = @MaHV AND g.LoaiGoi = N'TronGoi'
+          AND dk.TrangThai = N'DangHoatDong' AND dk.NgayHetHan >= @NgayVN);
+    IF @HanDen IS NOT NULL
+    BEGIN
+        DECLARE @Loi NVARCHAR(200) = CONCAT(N'Hội viên còn Trọn gói đến ', CONVERT(CHAR(10), @HanDen, 103),
+            N'. Chọn Gia hạn để gói mới nối tiếp sau ngày hết hạn.');
+        THROW 59412, @Loi, 1;
+    END;
+END;
+GO
+
+-- ============================================================
 -- Gọi thử trên FitLife_Task5_Chung (bỏ chú thích để chạy)
 -- ============================================================
 -- EXEC dbo.sp_TimHoiVienBanGoi @TuKhoa = N'0919300001';
@@ -157,3 +241,5 @@ GO
 -- EXEC dbo.sp_VoucherDungDuoc @MaHV = 8;
 -- EXEC dbo.sp_DangKyCoTheGiaHan @MaHV = 8;
 -- EXEC dbo.sp_XemHoaDon @MaHD = 1;
+-- EXEC dbo.sp_HoaDonCuaHoiVien @MaHV = 8, @MaCN = 1, @SoDong = 10;
+-- DECLARE @G dbo.DS_GOI_BAN; INSERT @G VALUES (1, 1); EXEC dbo.sp_KiemTraMuaMoiTronGoi @MaHV = 8, @DanhSachGoi = @G;

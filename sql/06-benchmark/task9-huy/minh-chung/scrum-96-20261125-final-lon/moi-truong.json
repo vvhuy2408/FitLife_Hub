@@ -1,0 +1,40 @@
+﻿{
+    "Sql":  [
+                {
+                    "DatabaseName":  "FitLife_Task9_Huy_287fb887f95945cd84303a09f1a2f6c0",
+                    "Engine":  "Microsoft SQL Server 2025 (RTM-GDR) (KB5132748) - 17.0.1155.3 (X64) \n\tOct 21 2026 13:19:27 \n\tCopyright (C) 2025 Microsoft Corporation\n\tStandard Developer Edition (64-bit) on Windows 10 Pro 10.0 \u003cX64\u003e (Build 26200: ) (Hypervisor)\n",
+                    "Compatibility":  160,
+                    "AutoCreateStats":  true,
+                    "AutoUpdateStats":  true,
+                    "SessionOptions":  6008
+                }
+            ],
+    "Host":  [
+                 {
+                     "LogicalCpuCount":  16,
+                     "MemoryKB":  16473976
+                 }
+             ],
+    "RowCounts":  [
+                      {
+                          "TableName":  "LICH_SU_CHECKIN",
+                          "RowCountActual":  1656000
+                      },
+                      {
+                          "TableName":  "DANG_KY_GOI",
+                          "RowCountActual":  200000
+                      }
+                  ],
+    "Seed":  {
+                 "MaNVHoSo":  49,
+                 "SoHoiVien":  80000,
+                 "LuotMoiNgay":  18000,
+                 "DenNgay":  "\u002720261101\u0027",
+                 "TuNgay":  "\u002720260801\u0027",
+                 "SoDangKy":  200000,
+                 "SoHoatDong":  36000,
+                 "Seed":  20261105,
+                 "MaCNHoSo":  1,
+                 "CsdlThu":  "N\u0027FitLife_Task9_Huy_287fb887f95945cd84303a09f1a2f6c0\u0027"
+             }
+}

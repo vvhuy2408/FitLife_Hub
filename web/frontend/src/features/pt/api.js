@@ -2,7 +2,8 @@
 // FILE: src/features/pt/api.js
 // Phụ trách: Vỹ (KB6 — Lịch dạy, Hoàn thành buổi tập, InBody)
 // ================================================================
-export const USE_MOCK = import.meta.env.VITE_PT_USE_MOCK !== 'false'
+export { USE_PT_MOCK as USE_MOCK } from '../auth-mode'
+import { USE_PT_MOCK as USE_MOCK } from '../auth-mode'
 export const BASE_URL = '/api'
 
 import { MOCK_LICH_HEN_PT, MOCK_INBODY } from '../../mock'

@@ -6,17 +6,15 @@ Giao diện React + Vite + Tailwind CSS phục vụ demo UI cho đồ án **FitL
 
 ## Khởi chạy nhanh
 
+Khởi động backend và chuẩn bị tài khoản theo [hướng dẫn demo](../backend/docs/dang-nhap-demo.md), rồi từ gốc repo chạy:
+
 ```bash
 cd web/frontend
-npm install
-npm run dev
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 
-Mở trình duyệt tại `http://localhost:5173`.
-
-> **Phần Huy (check-in và lịch sử/đánh giá hội viên) mặc định dùng API thật.** Xem [cách chạy API, demo SQL riêng và token](../backend/docs/huy.md). Có thể đặt `VITE_HUY_USE_MOCK=true` để xem minh họa. Bán gói, đặt/hủy PT, lịch dạy PT và báo cáo vẫn có cấu hình mock riêng của người phụ trách.
-
-Riêng phần Vỹ đã có chế độ gọi API thật bằng `VITE_PT_USE_MOCK=false`; xem cách chạy bên dưới. Các màn của thành viên khác vẫn theo cấu hình riêng.
+Mở [FitLife Hub](http://127.0.0.1:5173). Mặc định giao diện dùng đăng nhập chung và dữ liệu API thật, gồm cả PT. Tải lại trang sẽ đọc phiên từ backend. Đặt `VITE_AUTH_MODE=token` nếu cần chạy giao diện cũ hoặc xem các tab minh họa.
 
 ---
 
@@ -33,18 +31,9 @@ Riêng phần Vỹ đã có chế độ gọi API thật bằng `VITE_PT_USE_MOC
 
 ---
 
-## Cách nối backend thực
+## Cấu hình token và dữ liệu minh họa
 
-Mở file `api.js` tương ứng của bạn, đổi:
-
-```js
-export const USE_MOCK = false          // ← tắt mock
-export const BASE_URL = '/api'         // ← URL backend Express
-```
-
-Các file đã có sẵn lời gọi `fetch` mẫu. Khi nối backend, từng thành viên cần đối chiếu endpoint, dữ liệu gửi/nhận và xác thực với API của mình; việc tách component chưa xác nhận tích hợp backend.
-
-Riêng Huy dùng biến Vite trong [.env.example](.env.example), ô kết nối token local và client dùng chung trong `src/features/huy-client.mjs`. Không cần sửa hằng `USE_MOCK` trong từng file Huy. Phần Huy chạy trên backend chung cổng 3000, dùng chung pool SQL và danh tính với PT. `npm run test:huy` kiểm tra tương tác React của hai màn Huy.
+Chế độ token dùng biến trong [.env.example](.env.example). Có thể đặt `VITE_HUY_USE_MOCK=true` để xem dữ liệu mẫu của Huy. Xem [cách chạy API và token của Huy](../backend/docs/huy.md). `npm run test:huy` kiểm tra tương tác React của check-in, lịch sử và phiên PT cũ.
 
 ### Chia phần trang Hội viên cho Huy và Vỹ
 
@@ -54,13 +43,14 @@ Riêng Huy dùng biến Vite trong [.env.example](.env.example), ô kết nối 
 - Tab PT được giữ mount và ẩn bằng `hidden` khi chọn tab khác để giữ ngày, gói, ca đang chọn và trạng thái lịch hẹn.
 - Phần Huy cấu hình bằng `VITE_HUY_*`; `api-pt.js` giữ cấu hình riêng của Vỹ. Khi Vỹ dùng mock, tab PT vẫn có gói minh họa mà không cần API Huy. Khi Vỹ tắt mock, tab PT tự lấy phiên và đăng ký từ API PT, không phụ thuộc trạng thái kết nối Huy. Tab PT thật vẫn mở được khi tài khoản demo của khung chưa có MaHV.
 
-### Chạy phần Vỹ với API PT thật
+### Kiểm thử PT với token Bearer
 
 Khởi động [backend chung](../backend/README.md) trên cổng 3000 và tạo token local cho hội viên/PT có thật trong CSDL đã cấu hình. Từ `web/frontend`, chạy PowerShell:
 
 ```powershell
+$env:VITE_AUTH_MODE = 'token'
 $env:VITE_PT_USE_MOCK = 'false'
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
 Vite chuyển toàn bộ `/api` sang backend chung `http://127.0.0.1:3000`; có thể đặt `API_PROXY_TARGET` nếu dùng cổng khác. Module PT dùng tiền tố `/api/pt` trên cùng server.

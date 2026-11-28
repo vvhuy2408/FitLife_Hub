@@ -1,5 +1,74 @@
 # Task 8 — Huy: API check-in, lịch sử và đánh giá hội viên
 
+## CN06 — Hội viên đặt, đổi và hủy lịch Spa (28/11/2026)
+
+- Trên nhánh `feat/huy-phan-he-web`, hội viên vào **Hội Viên → Đặt & Hủy lịch Spa (CN06)**. Tab dùng dữ liệu thật, giữ kiểu form/nút/card của web. Lễ tân bán vé bằng màn bán gói hiện có; CN06 chỉ dành cho hội viên xử lý lịch của chính mình.
+- Chọn vé đã thanh toán, dịch vụ massage, ngày và cặp ca/KTV còn trống. Chi nhánh lấy từ vé, không do client khai; mã hội viên lấy từ phiên. Ca chỉ gồm KTV đang làm việc, có chuyên môn, đúng một kỳ công tác tại chi nhánh vào ngày hẹn, trong giờ mở cửa, chưa có lịch chồng giờ. Danh sách ca là thông tin tại lúc đọc; SP vẫn kiểm tra lại dưới khóa khi ghi.
+- Đổi lịch giữ mã lịch, vé và chi nhánh, cho phép đổi ngày/ca/KTV/dịch vụ. Đổi hoặc hủy phải còn ít nhất 2 giờ trước ca cũ. Hủy hợp lệ chuyển `DaHuy`, giữ lịch sử và giải phóng vé/ca; vé của lịch đã hoàn thành không được dùng lại. Không có chức năng tự đánh dấu hoàn thành trong CN06.
+- Xem lịch theo khoảng ngày gồm cả hai ngày, tối đa 366 ngày; ngày/ca theo giờ Việt Nam. Nếu đặt/đổi sang ngày ngoài bộ lọc, giao diện chuyển bộ lọc sang ngày vừa lưu để xem được kết quả.
+- Chặn gửi trùng, không tự retry lệnh ghi. Khi mất phản hồi hoặc có xung đột vé/ca, chặn ghi tiếp và yêu cầu **Tải lại vé và lịch**. Nếu ngày vừa gửi nằm ngoài khoảng lịch đang xem, nút tải lại chuyển sang ngày đó để tìm được kết quả đã lưu; không gửi lại thao tác ghi. Đổi đầu vào/hội viên hủy request đọc cũ và ẩn dữ liệu của phiên trước. Lịch quá hạn hoặc đã hủy/hoàn thành không có nút đổi/hủy.
+
+API dùng backend chung, module `src/modules/spa` được mount qua router hội viên và cùng middleware xác thực:
+
+- `GET /api/spa/dich-vu`: danh mục Spa và ngày hiện tại theo SQL Server/giờ Việt Nam.
+- `GET /api/spa/ve`: chỉ vé Spa tại quầy của chính hội viên; kèm trạng thái chưa đặt/đang đặt/đã hoàn thành.
+- `GET /api/spa/lich?tuNgay=...&denNgay=...`: lịch riêng, tên dịch vụ/KTV/chi nhánh và cờ còn hạn đổi/hủy.
+- `GET /api/spa/ca-trong?maHD=...&maChuyenMon=...&ngayHen=...`: tra ca theo vé; thêm `maLichSpa` khi sửa đúng lịch đang giữ vé đó.
+- `POST /api/spa/lich`: `{maHD,maKTV,maChuyenMon,ngayHen,maCa}`. `PUT /api/spa/lich/:id` cùng body để đổi lịch. Cả hai dùng `dbo.sp_DatLichHenSpa` hiện có.
+- `POST /api/spa/lich/:id/huy` với body `{}` gọi `dbo.sp_HuyLichHenSpa`. API giữ mã lỗi `562xx`; tranh khóa/unique trả 409, lỗi mạng/SQL không giả thành một lịch bị từ chối theo nghiệp vụ.
+
+Để chạy trên CSDL nhóm/demo đang dùng: cần schema từ `Final.sql`, danh mục `data-gen/danh-muc-dich-vu-spa.sql`, mặt hàng `GOI_DICH_VU.LoaiGoi=VeSpaLe`, hồ sơ `KY_THUAT_VIEN`, phân công `KTV_CHUYEN_MON`, công tác và ca thực tế. Cài `sp-dat-lich-hen-spa.sql`, `sp-huy-lich-hen-spa.sql` và `sql/05-trigger/trg-giu-phan-cong-lich-spa.sql` nếu chưa cài. Với role dịch vụ `fitlife_huy_api`, DBA chạy thêm `src/modules/spa/quyen-service-spa.sql` sau `quyen-service-huy.sql`; chỉ cấp SELECT/EXECUTE, không cấp DML trực tiếp. Không chạy lại `Final.sql` trên CSDL đang dùng. `demo:setup:huy` được bổ sung SP/danh mục/trigger cho CSDL demo mới; không tự phân công KTV cho CSDL nhóm.
+
+Kiểm thử từ `web/backend`: `npm run test:cn06`, `npm run test:sql:cn06`, `npm run test:browser:cn06`. Browser runner dùng Edge headless, cổng 5191, bộ seed chung Task 5 trong CSDL GUID riêng; bổ sung hồ sơ, vé, KTV/chuyên môn fixture CN06 vì seed chung chưa đủ dữ liệu Spa. Mua vé trong fixture qua API bán gói thật, sau đó đặt/đổi/hủy/dùng lại vé qua UI và đối chiếu SQL. Ảnh/JSON tại `.local/cn06-shared-seed/`. Không sửa CSDL nhóm đang dùng; CSDL thử được xóa khi kết thúc.
+
+Lượt 28/11/2026: backend chung 102/102, React Huy/PT/CN01/CN07/CN06 20/20, HTTP/SQL CN06 9 nhóm (Node đếm 10/10), Edge + seed chung bổ sung Spa 1/1; hồi quy SQL CN01 8/8, CN07 6/6. Build đạt, còn cảnh báo bundle lớn. SQL thực tế 2025 `17.0.1155.3`, compatibility 160; chưa kiểm SQL Server 2022 hay HTTP bằng login dịch vụ ít quyền thật. Role Spa mới kiểm metadata bằng user `WITHOUT LOGIN`; chưa chạy lại lệnh setup demo mới trên máy, không dùng kết quả này thay nghiệm thu toàn hệ thống.
+
+Review trước merge ngày 28/11/2026 đã tái hiện và sửa lỗi tải lại sau mất phản hồi khi ngày hẹn ngoài bộ lọc. Kiểm thử sau sửa: backend 102/102, frontend 21/21 (có ca mới lọc lịch đúng theo ngày), SQL CN01 8/8, CN07 6/6, CN06 10/10, Edge với seed chung cho cả ba luồng đạt và build đạt. Môi trường SQL/giới hạn vẫn như trên; không sửa CSDL nhóm đang dùng.
+
+## CN07 — Lễ tân tra cứu hội viên, thẻ và gói (28/11/2026)
+
+- Nhánh web dùng chung cho phân hệ Huy là `feat/huy-phan-he-web`, đã đổi tên từ `feat/huy-cn01-web` và giữ commit CN01. Thư mục worktree trên máy vẫn là `FitLife_Hub-cn01`; không tạo thêm nhánh cho CN07.
+- Lễ tân vào **Kiểm Soát Cổng → Tra cứu nhanh gói (CN07)**. Chọn một loại thông tin: SĐT, CCCD, mã hội viên, mã thẻ, QR hoặc họ tên. Các định danh được đối chiếu chính xác; họ tên chỉ trả danh sách sơ bộ tối đa 50 kết quả, có che SĐT, rồi chọn hội viên bằng mã để xem chi tiết. Tên chứa `%`, `_`, `[]` được tìm theo ký tự thật, không biến thành wildcard.
+- Lễ tân được tra toàn chuỗi theo BR-MBR07. API chỉ nhận vai trò lễ tân đã xác thực; không nhận chi nhánh/người gọi từ form. Hội viên, quản lý và thiết bị không được dùng CN07. Màn hình chỉ đọc, không cấp/khóa thẻ, thanh toán hoặc ghi log check-in.
+- Chi tiết hiển thị đúng hồ sơ, tất cả thẻ và tất cả đăng ký của hội viên được chọn. Khi tìm bằng thẻ/QR, đánh dấu đúng thẻ đang tra cứu, kể cả thẻ cũ bị khóa trong khi đã có thẻ mới. Hiển thị riêng trạng thái hợp đồng và hiệu lực sử dụng; phân biệt gói chưa bắt đầu/hết hạn/hết buổi, PT còn/đã đặt/khả dụng và phạm vi Trọn gói toàn chuỗi/PT tại chi nhánh.
+- Khi tìm mới, đổi đầu vào, lỗi tải hoặc đổi tài khoản, chi tiết cũ được ẩn. Hủy request cũ và kiểm tra thứ tự phản hồi để dữ liệu trả chậm không ghi đè hội viên mới. Không tự tải toàn bộ danh sách hội viên lúc mở tab. Giữ màu, card, form, nút và bảng theo thiết kế web hiện có.
+
+API CN07 trên backend chung:
+
+- `GET /api/hoi-vien/tim-ten?hoTen=...`: 2–100 ký tự, trả `{data:{KetQua:[{MaHV,HoTen,SDTAn,TenCN}],ConKetQua}}`. Không tự trả chi tiết thẻ/gói khi chỉ có một người khớp tên.
+- `GET /api/hoi-vien/tra-cuu?maHV=...`: nhận đúng một trong `maHV`, `SDT`, `CCCD`, `maThe`, `MaQR`; trả `{data:{...hoSo,The,MaTheTraCuu,DangKy}}`. Không tìm thấy trả 404; dữ liệu sai/đa định danh trả 400; sai vai trò trả 403.
+- Truy vấn SELECT có tham số, dùng lại truy vấn hồ sơ/thẻ và `getRegistrations` của Huy cho hiệu lực/số buổi. CN07 không thay đổi schema, SQL nghiệp vụ hoặc cần thêm SP. CSDL có schema và login dịch vụ đã cấp quyền theo `quyen-service-huy.sql` + `quyen-service-cn01.sql` là đủ cho phần đọc này.
+
+Kiểm thử tại `web/backend`: `npm run test:cn07`, `npm run test:sql:cn07`, `npm run test:browser:cn07`. Browser runner dùng Edge headless, cổng 5190, nạp `nap-task5-chung.ps1` vào CSDL GUID riêng và thêm fixture CN07 trước thao tác UI; ảnh/JSON lưu tại `.local/cn07-shared-seed/`. Cần cài dependency cả frontend/backend, SQL local và Windows Authentication. Không dùng `.env` hay sửa CSDL nhóm đang sử dụng; CSDL GUID được xóa khi chạy xong.
+
+Lượt 28/11/2026: backend chung 96/96, React Huy/PT/CN01/CN07 15/15, HTTP/SQL CN07 5 nhóm (Node đếm 6/6), Edge + seed chung 1/1, build đạt. Đã kiểm hồi quy HTTP/SQL CN01 8/8. Các ca SQL kiểm cả hồ sơ ở chi nhánh khác, số buổi đã giữ chỗ, tìm tên trùng, QR/thẻ khóa, hiệu lực ngày và đối chiếu dữ liệu không thay đổi sau tra cứu. SQL thực tế 2025 `17.0.1155.3`, compatibility 160; chưa phải kết quả SQL Server 2022 hoặc HTTP bằng login dịch vụ ít quyền thật. Chưa đo hiệu năng CN07; build còn cảnh báo bundle lớn.
+
+## CN01 — Đăng ký hội viên và quản lý thẻ (27/11/2026)
+
+- Lễ tân vào **Kiểm Soát Cổng → Đăng ký HV & Thẻ QR (CN01)**. Tab hiện trong chế độ đăng nhập chung và chế độ token. Giao diện dùng lại `card`, `input-field`, `btn-primary`, màu và bố cục hiện có.
+- Tạo hồ sơ trước; SQL tạo cùng tài khoản Loyalty Silver 0 điểm trong một transaction. Chưa tạo thẻ ở bước này. Sau đó sang màn bán gói, tìm theo SĐT và thanh toán; quay lại CN01, tìm hồ sơ rồi cấp thẻ. Thẻ hiển thị ảnh QR tạo tại máy, cùng mã để nhập vào màn check-in; chưa có QR động hoặc camera quét thật.
+- Tra cứu chính xác bằng một mã hội viên/SĐT/CCCD để quản lý thẻ. Khóa/mở thẻ theo mã thẻ thuộc đúng hội viên. Cấp lại: khóa thẻ đang hoạt động, rồi cấp thẻ mới; giữ lịch sử và thẻ cũ. SQL vẫn kiểm tra tối đa một thẻ hoạt động.
+- Mã nhân viên/chi nhánh tạo hồ sơ lấy từ phiên đã xác thực, không nhận từ form. Chỉ lễ tân sử dụng API CN01; hội viên và quản lý bị từ chối. SQL kiểm tra tuổi đủ 16, định danh duy nhất và đăng ký gói đã thanh toán trước cấp/mở thẻ.
+- Khi mất phản hồi ghi, giao diện chặn gửi lại và yêu cầu tra cứu hồ sơ/tải lại thẻ. Không tự retry. Đây là đăng ký hồ sơ nghiệp vụ, chưa tự cấp tài khoản đăng nhập cho hội viên mới.
+
+API mới dùng backend chung:
+
+| Method và đường dẫn | Nội dung |
+| --- | --- |
+| `POST /api/hoi-vien` | Body `{HoTen,SDT,CCCD,NgaySinh,GioiTinh,Email?}`; trả `{data:{MaHV}}` |
+| `GET /api/hoi-vien?maHV=...` | Hoặc duy nhất `SDT=...`/`CCCD=...`; trả hồ sơ, Loyalty, `DaMuaGoi`, danh sách `The` |
+| `POST /api/hoi-vien/:maHV/the` | `{thaoTac:'CAP'}` hoặc `{thaoTac:'KHOA'|'MO_KHOA',maThe}` |
+
+CSDL đang dùng cần cài `sql/04-procedure-function/task7-hoi-vien-the.sql` sau schema/danh mục có sẵn. Nếu đã cài Task 7 của Huy thì không cần tạo lại chức năng SQL. Với login dịch vụ dùng role `fitlife_huy_api`, DBA chạy thêm `src/modules/hoi-vien/quyen-service-cn01.sql` sau `quyen-service-huy.sql`. Script này chỉ cấp SELECT/EXECUTE cần thiết, không cấp ghi trực tiếp vào bảng. Không chạy `Final.sql` vào CSDL đang sử dụng. `demo:setup:huy` đã bổ sung SP CN01 và hạng Silver cho CSDL demo mới; không ghi đè `.env` hiện có.
+
+Kiểm thử từ `web/backend`: `npm run test:cn01`, `npm run test:sql:cn01`, `npm run test:browser:cn01`. Hai lệnh sau dựng/xóa CSDL GUID riêng bằng Windows Authentication, mặc định `localhost`; không dùng `.env` của CSDL nhóm. Browser runner dùng Edge headless, cổng 5189 và dependency của frontend, lưu ảnh/JSON tại `.local/cn01/`. Thanh toán trong browser runner gọi API thật; không gọi đây là kiểm thử giao diện bán gói. Frontend: `npm run test:huy` và `npm run build`.
+
+Lượt kiểm ngày 27/11/2026: backend chung 90/90, React Huy/PT/CN01 10/10, HTTP/SQL CN01 7 nhóm (Node đếm 8/8), Edge headless 1/1, build đạt và `git diff --check` đạt. Đã chạy thêm browser runner trên một CSDL GUID mới nạp bằng `scripts/nap-task5-chung.ps1` của nhóm: đăng nhập lễ tân 49, tạo hồ sơ, thanh toán qua API, cấp/khóa/mở/cấp lại và check-in đều đạt. Đây là bộ seed chung trong CSDL thử riêng, không phải sửa CSDL nhóm đang dùng hoặc nghiệm thu toàn web.
+
+Để lặp lại với seed chung, tại `web/backend` trong PowerShell đặt `$env:CN01_SHARED_SEED='true'`, chạy `npm run test:browser:cn01`, rồi `Remove-Item Env:CN01_SHARED_SEED`. Ảnh/JSON của chế độ này nằm tại `.local/cn01-shared-seed/`; mặc định vẫn dùng fixture nhỏ. Runner seed chung cần PowerShell và Windows Authentication.
+
+SQL thực tế là Server 2025 `17.0.1155.3`, compatibility 160; chưa kiểm SQL Server 2022 hoặc HTTP với login dịch vụ ít quyền thật. Role dịch vụ mới kiểm tra quyền bằng user `WITHOUT LOGIN`. CSDL thử được xóa sau chạy. Build còn cảnh báo bundle lớn có sẵn.
+
 Phần Huy theo [Task mức vật lí, mục Task 8](https://docs.google.com/document/d/1h3XpW390-X94S38uXVKm8uXky6ogvPOZkra0vC9Hn1M/edit): viết API Node.js, nối màn check-in và lịch sử/đánh giá vào frontend chung của Mỹ. Dùng lại `sp_KiemTraCheckIn`, các truy vấn KB7 của Huy và `sp_GuiDanhGiaPT` của Vỹ. Không đổi SQL nghiệp vụ PT, màn bán gói hoặc báo cáo của thành viên khác; phần khung backend/xác thực được ghép chung và có kiểm thử hồi quy PT.
 
 ## Chạy bản demo riêng đã chuẩn bị

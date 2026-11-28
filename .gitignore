@@ -31,7 +31,7 @@ data-gen/output/
 
 # Bàn giao context riêng trên máy cá nhân
 /HANDOFF.md
-HANDOFF-4.md
+phan-he-4.md
 
 # Môi trường Python
 __pycache__/
@@ -42,13 +42,31 @@ venv/
 # Ảnh chụp màn hình tạm
 docs/bao-cao/images/tmp/
 
-phan-he-4.md
-
-# Frontend & Node.js (web/frontend/)
+# Web dependencies
 node_modules/
+**/node_modules/
+
+# Web build output (Vite)
 dist/
 dist-ssr/
+web/frontend/dist/
 *.local
+
+# Môi trường biến & bí mật (Environment variables & secrets)
+.env
+.env*.local
+*.env
+!*.env.example
+*.env.example
+web/backend/.env
+
+# Token demo & chứng thực cục bộ
+.local/
+web/backend/.local/
+web-test-token.txt
+ket-qua-web-sql.json
+
+# NPM & Package manager logs
 .vite/
 npm-debug.log*
 yarn-debug.log*

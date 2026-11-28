@@ -270,5 +270,3 @@ BEGIN
     END;
 END;
 GO
-END;
-GO

@@ -12,9 +12,17 @@ import { USE_MOCK as USE_PT_MOCK } from './api-pt'
 import { MOCK_DANG_KY } from '../../mock'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
+import { LoyaltyVaDoiVoucherTab } from './SpaLoyaltyTabs'
+import DatLichSpaTab from './DatLichSpaTab'
 
 const vnDay = value => new Date(value + 7 * 3600000).toISOString().slice(0, 10)
-const TABS = ['Đặt & Hủy lịch PT', 'Lịch sử Check-in', 'Buổi tập, Đánh giá & InBody']
+const TABS = [
+  'Đặt & Hủy lịch PT',
+  'Lịch sử Check-in',
+  'Buổi tập, Đánh giá & InBody',
+  'Đặt & Hủy lịch Spa (CN06)',
+  'Loyalty & Đổi Voucher (CN12, CN13)',
+]
 const EMPTY_PT_PACKAGES = []
 const NHAN_HIEU_LUC = {
   ConHieuLuc: 'Còn hiệu lực',
@@ -30,7 +38,7 @@ const NHAN_HOP_DONG = {
 }
 
 export default function HoiVienPage() {
-  const { addToast, setApiLatency, currentAccount } = useApp()
+  const { addToast, setApiLatency, currentAccount, commonAuth } = useApp()
   const session = useHuySession()
   const canRead = USE_MOCK || (session?.account.id === currentAccount.id && currentAccount.role === 'HoiVien')
   const maHV = canRead ? currentAccount.MaHV : null
@@ -144,7 +152,7 @@ export default function HoiVienPage() {
       {/* Tabs */}
       <div className="card overflow-hidden">
         <div className="flex gap-1 p-2 border-b border-slate-100">
-          {TABS.map((t, i) => (
+          {TABS.slice(0, commonAuth ? 4 : TABS.length).map((t, i) => (
             <button key={i} onClick={() => setActiveTab(i)}
               className={`tab-btn flex-1 ${activeTab === i ? 'active' : ''}`}>{t}</button>
           ))}
@@ -244,6 +252,12 @@ export default function HoiVienPage() {
               </div>
             </div>
           )}
+
+          {/* Tab 4: Đặt & Hủy lịch Spa (CN06) */}
+          {activeTab === 3 && <DatLichSpaTab />}
+
+          {/* Tab 5: Loyalty & Đổi Voucher (CN12, CN13) */}
+          {activeTab === 4 && <LoyaltyVaDoiVoucherTab />}
         </div>
       </div>
 

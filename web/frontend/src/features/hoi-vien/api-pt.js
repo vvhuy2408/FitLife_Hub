@@ -1,6 +1,6 @@
 // Vỹ phụ trách KB2 — Đặt/Hủy lịch PT trong trang Hội viên.
-// Mặc định giữ demo mock; đặt VITE_PT_USE_MOCK=false để gọi SQL qua API PT.
-export const USE_MOCK = import.meta.env.VITE_PT_USE_MOCK !== 'false'
+export { USE_PT_MOCK as USE_MOCK } from '../auth-mode'
+import { USE_PT_MOCK as USE_MOCK } from '../auth-mode'
 export const BASE_URL = '/api'
 
 import { MOCK_LICH_HEN_PT, MOCK_CA_TRONG, MOCK_DANG_KY } from '../../mock'
