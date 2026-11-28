@@ -1,94 +1,10 @@
 import React, { useState } from 'react'
-import { Search, Clock, AlertTriangle } from 'lucide-react'
+import { Clock, AlertTriangle } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import {
-  MOCK_HV_DANH_SACH, MOCK_DANG_KY, MOCK_CHECK_IN_LOG,
+  MOCK_CHECK_IN_LOG,
   MOCK_HV_SAP_HET_HAN, MOCK_HV_VANG_MAT
 } from '../../mock'
-
-/** CN07 — Lễ tân tra cứu nhanh tình trạng gói & thẻ tại quầy (Read-only) */
-export function TraCuuNhanhGoiTab() {
-  const [q, setQ] = useState('')
-  const [matches, setMatches] = useState(MOCK_HV_DANH_SACH)
-  const [selected, setSelected] = useState(MOCK_HV_DANH_SACH[0])
-
-  function handleSearch(e) {
-    e.preventDefault()
-    const kw = q.trim().toLowerCase()
-    const list = !kw ? MOCK_HV_DANH_SACH : MOCK_HV_DANH_SACH.filter(hv =>
-      hv.HoTen.toLowerCase().includes(kw) || hv.SDT.includes(kw) ||
-      hv.CCCD.includes(kw) || hv.MaQR.toLowerCase().includes(kw) || String(hv.MaHV) === kw
-    )
-    setMatches(list)
-    if (list.length === 1) setSelected(list[0])
-    else setSelected(null)
-  }
-
-  return (
-    <div className="space-y-4">
-      <form onSubmit={handleSearch} className="card p-4 flex flex-wrap gap-2 items-center">
-        <input className="input-field flex-1" placeholder="Nhập SĐT, CCCD, Mã QR, Mã HV hoặc Họ tên..."
-          value={q} onChange={e => setQ(e.target.value)} />
-        <button type="submit" className="btn-primary flex items-center gap-2">
-          <Search className="w-4 h-4" /> Tra cứu nhanh (CN07)
-        </button>
-      </form>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="card p-4 space-y-2">
-          <div className="text-xs font-bold uppercase text-slate-500">Danh sách khớp ({matches.length})</div>
-          {matches.map(hv => (
-            <button key={hv.MaHV} onClick={() => setSelected(hv)}
-              className={`w-full text-left p-3 rounded-lg border transition ${selected?.MaHV === hv.MaHV ? 'border-accent bg-accent-light' : 'border-slate-200 hover:bg-slate-50'}`}>
-              <div className="font-semibold text-sm text-slate-800">{hv.HoTen}</div>
-              <div className="text-xs text-slate-500">MaHV: {hv.MaHV} · SĐT: {hv.SDT.slice(0, 4)}***{hv.SDT.slice(-3)}</div>
-            </button>
-          ))}
-        </div>
-
-        <div className="lg:col-span-2 card p-5">
-          {!selected ? (
-            <p className="text-sm text-slate-400 text-center py-8">Chọn 1 hội viên bên trái để xem chi tiết thẻ và gói tập (BR-CN07-02).</p>
-          ) : (
-            <div className="space-y-4">
-              <div className="flex items-start justify-between border-b pb-3">
-                <div>
-                  <h4 className="font-bold text-slate-800 text-base">{selected.HoTen}</h4>
-                  <p className="text-xs text-slate-500">Cơ sở gốc: {selected.TenCN} · Hạng: {selected.Hang}</p>
-                </div>
-                <span className={`badge ${selected.TrangThaiThe === 'DangHoatDong' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
-                  Thẻ {selected.MaThe}: {selected.TrangThaiThe === 'DangHoatDong' ? 'Đang hoạt động' : 'Bị khóa'}
-                </span>
-              </div>
-              <div className="text-xs font-mono bg-slate-50 p-2 rounded border">Mã QR: {selected.MaQR}</div>
-              <div>
-                <div className="text-xs font-bold uppercase text-slate-500 mb-2">Gói dịch vụ đang đăng ký</div>
-                <table className="w-full text-sm">
-                  <thead><tr className="text-xs text-slate-500 border-b">
-                    <th className="text-left pb-2">Tên gói</th>
-                    <th className="text-left pb-2">Hiệu lực</th>
-                    <th className="text-right pb-2">Buổi PT còn</th>
-                    <th className="text-right pb-2">Trạng thái</th>
-                  </tr></thead>
-                  <tbody>
-                    {MOCK_DANG_KY.map(g => (
-                      <tr key={g.MaDK} className="border-b border-slate-50">
-                        <td className="py-2 font-medium">{g.TenGoi}</td>
-                        <td className="py-2 text-xs text-slate-500">{g.NgayBatDau} → {g.NgayHetHan}</td>
-                        <td className="py-2 text-right font-semibold">{g.SoBuoiConLai ?? '—'}</td>
-                        <td className="py-2 text-right"><span className="badge bg-emerald-100 text-emerald-700">{g.TrangThai}</span></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
 
 /** CN04 & CN05 — DS check-in theo khung giờ & HV sắp hết hạn / vắng mặt */
 export function CheckInKhungGioVaCanhBaoTab() {

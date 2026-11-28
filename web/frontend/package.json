@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:huy": "node --test --test-concurrency=1 test/huy-pages.test.mjs test/pt-parent.test.mjs test/registration-page.test.mjs",
+    "test:huy": "node --test --test-concurrency=1 test/huy-pages.test.mjs test/pt-parent.test.mjs test/registration-page.test.mjs test/lookup-page.test.mjs",
     "test:quyen": "node --test --test-concurrency=1 test/ban-goi-page.test.mjs test/ban-le-page.test.mjs",
     "test:my": "node --test test/bao-cao-page.test.mjs"
   },

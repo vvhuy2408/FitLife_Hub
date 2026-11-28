@@ -37,12 +37,13 @@ async function fill(tree) {
     await act(async () => tree.root.findByProps({ name }).props.onChange({ target: { name, value } }));
 }
 const submit = tree => tree.root.findByProps({ 'aria-label': 'Đăng ký hội viên' }).props.onSubmit({ preventDefault() {} });
-test('CN01 is reachable in common login; only CN01 and QR tabs are exposed', async () => {
+test('CN01 is reachable in common login; CN01 and CN07 tabs are exposed', async () => {
   mock(async url => Response.json({ data: [] }));
   const tree = await mount(CheckInPage);
   try {
     assert.ok(button(tree, 'Đăng ký HV & Thẻ QR (CN01)'));
-    assert.equal(button(tree, 'Tra cứu nhanh gói (CN07)'), undefined);
+    assert.ok(button(tree, 'Tra cứu nhanh gói (CN07)'));
+    assert.equal(button(tree, 'DS Check-in & Cảnh báo (CN04, CN05)'), undefined);
     await act(async () => button(tree, 'Đăng ký HV & Thẻ QR (CN01)').props.onClick());
     assert.ok(tree.root.findByProps({ 'aria-label': 'Đăng ký hội viên' }));
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }

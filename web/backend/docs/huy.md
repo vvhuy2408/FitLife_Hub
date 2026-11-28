@@ -1,5 +1,23 @@
 # Task 8 — Huy: API check-in, lịch sử và đánh giá hội viên
 
+## CN07 — Lễ tân tra cứu hội viên, thẻ và gói (28/11/2026)
+
+- Nhánh web dùng chung cho phân hệ Huy là `feat/huy-phan-he-web`, đã đổi tên từ `feat/huy-cn01-web` và giữ commit CN01. Thư mục worktree trên máy vẫn là `FitLife_Hub-cn01`; không tạo thêm nhánh cho CN07.
+- Lễ tân vào **Kiểm Soát Cổng → Tra cứu nhanh gói (CN07)**. Chọn một loại thông tin: SĐT, CCCD, mã hội viên, mã thẻ, QR hoặc họ tên. Các định danh được đối chiếu chính xác; họ tên chỉ trả danh sách sơ bộ tối đa 50 kết quả, có che SĐT, rồi chọn hội viên bằng mã để xem chi tiết. Tên chứa `%`, `_`, `[]` được tìm theo ký tự thật, không biến thành wildcard.
+- Lễ tân được tra toàn chuỗi theo BR-MBR07. API chỉ nhận vai trò lễ tân đã xác thực; không nhận chi nhánh/người gọi từ form. Hội viên, quản lý và thiết bị không được dùng CN07. Màn hình chỉ đọc, không cấp/khóa thẻ, thanh toán hoặc ghi log check-in.
+- Chi tiết hiển thị đúng hồ sơ, tất cả thẻ và tất cả đăng ký của hội viên được chọn. Khi tìm bằng thẻ/QR, đánh dấu đúng thẻ đang tra cứu, kể cả thẻ cũ bị khóa trong khi đã có thẻ mới. Hiển thị riêng trạng thái hợp đồng và hiệu lực sử dụng; phân biệt gói chưa bắt đầu/hết hạn/hết buổi, PT còn/đã đặt/khả dụng và phạm vi Trọn gói toàn chuỗi/PT tại chi nhánh.
+- Khi tìm mới, đổi đầu vào, lỗi tải hoặc đổi tài khoản, chi tiết cũ được ẩn. Hủy request cũ và kiểm tra thứ tự phản hồi để dữ liệu trả chậm không ghi đè hội viên mới. Không tự tải toàn bộ danh sách hội viên lúc mở tab. Giữ màu, card, form, nút và bảng theo thiết kế web hiện có.
+
+API CN07 trên backend chung:
+
+- `GET /api/hoi-vien/tim-ten?hoTen=...`: 2–100 ký tự, trả `{data:{KetQua:[{MaHV,HoTen,SDTAn,TenCN}],ConKetQua}}`. Không tự trả chi tiết thẻ/gói khi chỉ có một người khớp tên.
+- `GET /api/hoi-vien/tra-cuu?maHV=...`: nhận đúng một trong `maHV`, `SDT`, `CCCD`, `maThe`, `MaQR`; trả `{data:{...hoSo,The,MaTheTraCuu,DangKy}}`. Không tìm thấy trả 404; dữ liệu sai/đa định danh trả 400; sai vai trò trả 403.
+- Truy vấn SELECT có tham số, dùng lại truy vấn hồ sơ/thẻ và `getRegistrations` của Huy cho hiệu lực/số buổi. CN07 không thay đổi schema, SQL nghiệp vụ hoặc cần thêm SP. CSDL có schema và login dịch vụ đã cấp quyền theo `quyen-service-huy.sql` + `quyen-service-cn01.sql` là đủ cho phần đọc này.
+
+Kiểm thử tại `web/backend`: `npm run test:cn07`, `npm run test:sql:cn07`, `npm run test:browser:cn07`. Browser runner dùng Edge headless, cổng 5190, nạp `nap-task5-chung.ps1` vào CSDL GUID riêng và thêm fixture CN07 trước thao tác UI; ảnh/JSON lưu tại `.local/cn07-shared-seed/`. Cần cài dependency cả frontend/backend, SQL local và Windows Authentication. Không dùng `.env` hay sửa CSDL nhóm đang sử dụng; CSDL GUID được xóa khi chạy xong.
+
+Lượt 28/11/2026: backend chung 96/96, React Huy/PT/CN01/CN07 15/15, HTTP/SQL CN07 5 nhóm (Node đếm 6/6), Edge + seed chung 1/1, build đạt. Đã kiểm hồi quy HTTP/SQL CN01 8/8. Các ca SQL kiểm cả hồ sơ ở chi nhánh khác, số buổi đã giữ chỗ, tìm tên trùng, QR/thẻ khóa, hiệu lực ngày và đối chiếu dữ liệu không thay đổi sau tra cứu. SQL thực tế 2025 `17.0.1155.3`, compatibility 160; chưa phải kết quả SQL Server 2022 hoặc HTTP bằng login dịch vụ ít quyền thật. Chưa đo hiệu năng CN07; build còn cảnh báo bundle lớn.
+
 ## CN01 — Đăng ký hội viên và quản lý thẻ (27/11/2026)
 
 - Lễ tân vào **Kiểm Soát Cổng → Đăng ký HV & Thẻ QR (CN01)**. Tab hiện trong chế độ đăng nhập chung và chế độ token. Giao diện dùng lại `card`, `input-field`, `btn-primary`, màu và bố cục hiện có.
