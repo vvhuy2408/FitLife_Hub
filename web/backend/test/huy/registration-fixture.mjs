@@ -12,9 +12,11 @@ import { createSessionRepository } from '../../src/db/session-repository.mjs';
 import { createApp } from '../../src/app.mjs';
 import { hashToken } from '../../src/middleware/auth.mjs';
 import { hashPassword } from '../../src/modules/auth/accounts.mjs';
+import { prepareSpaFixture } from './spa-fixture-data.mjs';
+import { createSqlPtRepository } from '../../src/modules/pt/repository.mjs';
 
 // Chỉ tạo/xóa CSDL GUID riêng, không đọc .env hay sửa CSDL đang dùng.
-export async function registrationFixture({ origin, sharedSeed = false } = {}) {
+export async function registrationFixture({ origin, sharedSeed = false, withSpa = false } = {}) {
   const database = 'FitLife_CN01_Test_' + randomUUID().replaceAll('-', '');
   const env = { ...process.env, MSSQL_DRIVER: process.env.MSSQL_DRIVER || 'msnodesqlv8',
     MSSQL_SERVER: process.env.MSSQL_SERVER || 'localhost', MSSQL_TRUSTED_CONNECTION: process.env.MSSQL_TRUSTED_CONNECTION || 'true',
@@ -62,11 +64,17 @@ export async function registrationFixture({ origin, sharedSeed = false } = {}) {
     const packageId = (await query("SELECT TOP(1) MaGoi FROM dbo.GOI_DICH_VU WHERE LoaiGoi=N'TronGoi' AND GiaTien>0 ORDER BY MaGoi"))[0].MaGoi;
     await batches(await file('../../src/modules/hoi-vien/quyen-service-huy.sql'));
     await batches(await file('../../src/modules/hoi-vien/quyen-service-cn01.sql'));
-    const tokens = { staff: randomBytes(32).toString('base64url'), member: randomBytes(32).toString('base64url') };
-    const credentials = { username: 'cn01-staff', password: randomBytes(18).toString('base64url') };
+    const spaData = withSpa ? await prepareSpaFixture({ ...connection, file, batches, staffId }) : null;
+    const tokens = { staff: randomBytes(32).toString('base64url'), member: randomBytes(32).toString('base64url'), other: randomBytes(32).toString('base64url') };
+    const credentials = { username: 'cn01-staff', password: randomBytes(18).toString('base64url'), memberUsername: 'cn06-member', memberPassword: randomBytes(18).toString('base64url') };
     const app = createApp({
-      identities: [{ role: 'LeTan', maNV: staffId, maCN: 1, tokenHash: hashToken(tokens.staff) }, { role: 'HoiVien', maHV: 1, tokenHash: hashToken(tokens.member) }],
-      ...(origin ? { browserAuth: { origin, accounts: [{ username: credentials.username, kind: 'NhanSu', id: staffId, passwordHash: await hashPassword(credentials.password) }] } } : {}),
+      identities: [{ role: 'LeTan', maNV: staffId, maCN: 1, tokenHash: hashToken(tokens.staff) },
+        { role: 'HoiVien', maHV: spaData?.MaHV ?? 1, tokenHash: hashToken(tokens.member) },
+        { role: 'HoiVien', maHV: spaData?.OtherHV ?? 2, tokenHash: hashToken(tokens.other) }],
+      ...(origin ? { browserAuth: { origin, accounts: [
+        { username: credentials.username, kind: 'NhanSu', id: staffId, passwordHash: await hashPassword(credentials.password) },
+        ...(withSpa ? [{ username: credentials.memberUsername, kind: 'HoiVien', id: spaData.MaHV, passwordHash: await hashPassword(credentials.memberPassword) }] : [])] } } : {}),
+      ...(withSpa ? { ptRepository: createSqlPtRepository(connection.pool, connection.sql) } : {}),
       memberRepository: createMemberRepository(connection.pool, connection.sql),
       checkInRepository: createCheckInRepository(connection.pool, connection.sql),
       banGoiRepository: createBanGoiRepository(connection.pool, connection.sql),
@@ -80,6 +88,6 @@ export async function registrationFixture({ origin, sharedSeed = false } = {}) {
       return { status: response.status, ...(await response.json()) };
     };
     const version = (await query("SELECT CONVERT(VARCHAR(128),SERVERPROPERTY('ProductVersion')) AS Version,compatibility_level AS Compatibility FROM sys.databases WHERE name=DB_NAME();"))[0];
-    return { database, baseUrl, credentials, api, query, close, ...connection, version, sharedSeed, gateId, packageId };
+    return { database, baseUrl, credentials, api, query, close, ...connection, version, sharedSeed, gateId, packageId, spaData };
   } catch (error) { await close(); throw error; }
 }

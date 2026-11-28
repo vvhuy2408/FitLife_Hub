@@ -1,9 +1,11 @@
 import { rows, asDate } from '../../utils/sql-results.mjs';
+import { createSpaRepository } from '../spa/repository.mjs';
 export function createMemberRepository(pool, sql) {
   const request = () => pool.request();
   const history = (maHV, range) => request().input('MaHV', sql.Int, maHV)
     .input('TuNgay', sql.Date, asDate(range.tuNgay)).input('DenNgay', sql.Date, asDate(range.denNgay));
   const repository = {
+    spa: createSpaRepository(pool, sql),
     async registerMember(data) {
       const result = await request().input('HoTen', sql.NVarChar(100), data.HoTen)
         .input('SDT', sql.VarChar(15), data.SDT).input('CCCD', sql.VarChar(20), data.CCCD)
