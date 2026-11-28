@@ -23,7 +23,7 @@ after(async () => {
   disconnectHuy(); globalThis.fetch = oldFetch; await vite.close();
   if (oldMode === undefined) delete process.env.VITE_AUTH_MODE; else process.env.VITE_AUTH_MODE = oldMode;
 });
-function setup(write = async () => Response.json({ data: { MaLichSpa: 8 } }), readSlots) {
+function setup(write = async () => Response.json({ data: { MaLichSpa: 8 } }), readSlots, readAppointments) {
   const state = { tickets: [{ ...ticket }], appointments: [], writes: [] };
   globalThis.fetch = async (url, options) => {
     const path = new URL(url, 'http://local');
@@ -31,7 +31,7 @@ function setup(write = async () => Response.json({ data: { MaLichSpa: 8 } }), re
     if (options.method !== 'GET') { state.writes.push({ path: path.pathname, method: options.method, body: JSON.parse(options.body) }); return write(state, path, options); }
     if (path.pathname.endsWith('/dich-vu')) return Response.json({ data: { NgayVN: '2026-11-28', DichVu: [{ MaChuyenMon: 1, TenChuyenMon: 'Massage thật' }] } });
     if (path.pathname.endsWith('/ve')) return Response.json({ data: options.headers.Authorization.includes('other') ? [] : state.tickets });
-    if (path.pathname.endsWith('/lich')) return Response.json({ data: options.headers.Authorization.includes('other') ? [] : state.appointments });
+    if (path.pathname.endsWith('/lich')) return Response.json({ data: options.headers.Authorization.includes('other') ? [] : readAppointments ? readAppointments(state, path) : state.appointments });
     if (path.pathname.endsWith('/ca-trong')) return readSlots ? readSlots(path) : Response.json({ data: [slot] });
     throw new Error('Unexpected path: ' + path.pathname);
   };
@@ -72,6 +72,25 @@ test('CN06 lost write response blocks retry until manual reload reveals committe
     await act(async () => { await submit(tree); }); assert.equal(state.writes.length, 1);
     await act(async () => button(tree, 'Tải lại vé và lịch').props.onClick());
     assert.ok(text(tree.toJSON()).includes('Lịch #8')); assert.equal(state.writes.length, 1);
+  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+});
+test('CN06 lost response outside the history window reloads the attempted date without retrying the write', async () => {
+  const outside = new Date(Date.now() + 400 * 86400000 + 7 * 3600000).toISOString().slice(0, 10);
+  const state = setup(async s => {
+    s.appointments = [{ ...appointment, NgayHen: outside }];
+    s.tickets = [{ ...ticket, MaLichSpa: 8, TrangThaiSuDung: 'DaDat' }];
+    throw new TypeError('committed but response lost');
+  }, undefined, (s, url) => s.appointments.filter(a => a.NgayHen >= url.searchParams.get('tuNgay') && a.NgayHen <= url.searchParams.get('denNgay')));
+  const tree = await mount();
+  try {
+    await act(async () => tree.root.findByProps({ 'aria-label': 'Ngày hẹn Spa' }).props.onChange({ target: { value: outside } }));
+    await selectSlot(tree); await act(async () => { await submit(tree); });
+    assert.equal(button(tree, 'Đặt lịch Spa').props.disabled, true);
+    assert.equal(state.writes.length, 1);
+    await act(async () => button(tree, 'Tải lại vé và lịch').props.onClick());
+    assert.equal(tree.root.findByProps({ 'aria-label': 'Spa từ ngày' }).props.value, outside);
+    assert.ok(text(tree.toJSON()).includes('Lịch #8'));
+    assert.equal(state.writes.length, 1);
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });
 test('CN06 stale slot response cannot replace the slots for a new date', async () => {

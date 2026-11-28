@@ -14,6 +14,7 @@ export default function DatLichSpaTab() {
   const canRead = currentAccount.role === 'HoiVien' && session?.account.id === currentAccount.id
   const owner = `${currentAccount.id}-${session?.generation ?? 0}`
   const context = useRef(owner), reading = useRef(0), slotsVersion = useRef(0), writing = useRef(false)
+  const recoveryDate = useRef(null)
   context.current = owner
   const [range, setRange] = useState({ tuNgay: day(-30), denNgay: day(90) })
   const [draftRange, setDraftRange] = useState(range)
@@ -30,6 +31,7 @@ export default function DatLichSpaTab() {
 
   useEffect(() => {
     context.current = owner
+    recoveryDate.current = null
     setBusy(writing.current)
     setSnapshot(null); setEditing(null); setMaHD(''); setMaChuyenMon(''); setNgayHen(day(1)); setError(''); setNeedsReload(true)
     return () => { ++reading.current; ++slotsVersion.current; context.current = null }
@@ -69,6 +71,7 @@ export default function DatLichSpaTab() {
   async function mutate(action, message, focusDate) {
     if (!ready || writing.current) return
     writing.current = true; setBusy(true); setNeedsReload(true); setError('')
+    recoveryDate.current = focusDate || null
     ++reading.current; ++slotsVersion.current
     const activeOwner = owner
     try {
@@ -77,6 +80,7 @@ export default function DatLichSpaTab() {
       if (focusDate && (focusDate < range.tuNgay || focusDate > range.denNgay)) {
         const next = { tuNgay: focusDate, denNgay: focusDate }; setRange(next); setDraftRange(next)
       }
+      recoveryDate.current = null
       addToast({ type: 'success', message }); setEditing(null); setReload(n => n + 1)
     } catch (e) {
       if (context.current === activeOwner) setError(`${e.message} Hãy tải lại vé và lịch trước khi thao tác tiếp.`)
@@ -89,7 +93,15 @@ export default function DatLichSpaTab() {
     if (!ready) return
     setSelectedSlot(''); setEditing(appointment); setMaHD(String(appointment.MaHD)); setMaChuyenMon(String(appointment.MaChuyenMon)); setNgayHen(appointment.NgayHen)
   }
-  function refresh() { if (busy) return; setError(''); setEditing(null); setReload(n => n + 1) }
+  function refresh() {
+    if (busy) return
+    const attemptedDate = recoveryDate.current
+    if (needsReload && attemptedDate && (attemptedDate < range.tuNgay || attemptedDate > range.denNgay)) {
+      const next = { tuNgay: attemptedDate, denNgay: attemptedDate }; setRange(next); setDraftRange(next)
+    }
+    recoveryDate.current = null
+    setError(''); setEditing(null); setReload(n => n + 1)
+  }
 
   if (!canRead) return <p className="text-sm text-slate-500">Đăng nhập bằng tài khoản hội viên để xem và đặt lịch Spa của mình.</p>
   return <div className="space-y-4">
@@ -130,7 +142,7 @@ export default function DatLichSpaTab() {
       </form>
       <div className="space-y-3 min-w-0">
         <h4 className="font-bold text-sm text-slate-800 flex items-center gap-2"><Calendar className="w-4 h-4 text-accent" /> Lịch hẹn Spa của bạn</h4>
-        <form className="flex flex-wrap gap-2 items-end" aria-label="Lọc lịch Spa" onSubmit={e => { e.preventDefault(); if (busy) return; setEditing(null); setRange({ ...draftRange }) }}>
+        <form className="flex flex-wrap gap-2 items-end" aria-label="Lọc lịch Spa" onSubmit={e => { e.preventDefault(); if (busy) return; recoveryDate.current = null; setEditing(null); setRange({ ...draftRange }) }}>
           <label className="block flex-1 min-w-32"><span className="label">Từ ngày</span><input aria-label="Spa từ ngày" className="input-field" type="date" required disabled={busy} value={draftRange.tuNgay} onChange={e => setDraftRange(p => ({ ...p, tuNgay: e.target.value }))} /></label>
           <label className="block flex-1 min-w-32"><span className="label">Đến ngày</span><input aria-label="Spa đến ngày" className="input-field" type="date" required disabled={busy} value={draftRange.denNgay} onChange={e => setDraftRange(p => ({ ...p, denNgay: e.target.value }))} /></label>
           <button className="btn-secondary" disabled={busy || loading}>Xem lịch</button>

@@ -6,7 +6,7 @@
 - Chọn vé đã thanh toán, dịch vụ massage, ngày và cặp ca/KTV còn trống. Chi nhánh lấy từ vé, không do client khai; mã hội viên lấy từ phiên. Ca chỉ gồm KTV đang làm việc, có chuyên môn, đúng một kỳ công tác tại chi nhánh vào ngày hẹn, trong giờ mở cửa, chưa có lịch chồng giờ. Danh sách ca là thông tin tại lúc đọc; SP vẫn kiểm tra lại dưới khóa khi ghi.
 - Đổi lịch giữ mã lịch, vé và chi nhánh, cho phép đổi ngày/ca/KTV/dịch vụ. Đổi hoặc hủy phải còn ít nhất 2 giờ trước ca cũ. Hủy hợp lệ chuyển `DaHuy`, giữ lịch sử và giải phóng vé/ca; vé của lịch đã hoàn thành không được dùng lại. Không có chức năng tự đánh dấu hoàn thành trong CN06.
 - Xem lịch theo khoảng ngày gồm cả hai ngày, tối đa 366 ngày; ngày/ca theo giờ Việt Nam. Nếu đặt/đổi sang ngày ngoài bộ lọc, giao diện chuyển bộ lọc sang ngày vừa lưu để xem được kết quả.
-- Chặn gửi trùng, không tự retry lệnh ghi. Khi mất phản hồi hoặc có xung đột vé/ca, chặn ghi tiếp và yêu cầu **Tải lại vé và lịch**. Đổi đầu vào/hội viên hủy request đọc cũ và ẩn dữ liệu của phiên trước. Lịch quá hạn hoặc đã hủy/hoàn thành không có nút đổi/hủy.
+- Chặn gửi trùng, không tự retry lệnh ghi. Khi mất phản hồi hoặc có xung đột vé/ca, chặn ghi tiếp và yêu cầu **Tải lại vé và lịch**. Nếu ngày vừa gửi nằm ngoài khoảng lịch đang xem, nút tải lại chuyển sang ngày đó để tìm được kết quả đã lưu; không gửi lại thao tác ghi. Đổi đầu vào/hội viên hủy request đọc cũ và ẩn dữ liệu của phiên trước. Lịch quá hạn hoặc đã hủy/hoàn thành không có nút đổi/hủy.
 
 API dùng backend chung, module `src/modules/spa` được mount qua router hội viên và cùng middleware xác thực:
 
@@ -22,6 +22,8 @@ API dùng backend chung, module `src/modules/spa` được mount qua router hộ
 Kiểm thử từ `web/backend`: `npm run test:cn06`, `npm run test:sql:cn06`, `npm run test:browser:cn06`. Browser runner dùng Edge headless, cổng 5191, bộ seed chung Task 5 trong CSDL GUID riêng; bổ sung hồ sơ, vé, KTV/chuyên môn fixture CN06 vì seed chung chưa đủ dữ liệu Spa. Mua vé trong fixture qua API bán gói thật, sau đó đặt/đổi/hủy/dùng lại vé qua UI và đối chiếu SQL. Ảnh/JSON tại `.local/cn06-shared-seed/`. Không sửa CSDL nhóm đang dùng; CSDL thử được xóa khi kết thúc.
 
 Lượt 28/11/2026: backend chung 102/102, React Huy/PT/CN01/CN07/CN06 20/20, HTTP/SQL CN06 9 nhóm (Node đếm 10/10), Edge + seed chung bổ sung Spa 1/1; hồi quy SQL CN01 8/8, CN07 6/6. Build đạt, còn cảnh báo bundle lớn. SQL thực tế 2025 `17.0.1155.3`, compatibility 160; chưa kiểm SQL Server 2022 hay HTTP bằng login dịch vụ ít quyền thật. Role Spa mới kiểm metadata bằng user `WITHOUT LOGIN`; chưa chạy lại lệnh setup demo mới trên máy, không dùng kết quả này thay nghiệm thu toàn hệ thống.
+
+Review trước merge ngày 28/11/2026 đã tái hiện và sửa lỗi tải lại sau mất phản hồi khi ngày hẹn ngoài bộ lọc. Kiểm thử sau sửa: backend 102/102, frontend 21/21 (có ca mới lọc lịch đúng theo ngày), SQL CN01 8/8, CN07 6/6, CN06 10/10, Edge với seed chung cho cả ba luồng đạt và build đạt. Môi trường SQL/giới hạn vẫn như trên; không sửa CSDL nhóm đang dùng.
 
 ## CN07 — Lễ tân tra cứu hội viên, thẻ và gói (28/11/2026)
 
