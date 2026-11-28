@@ -1,125 +1,12 @@
 import React, { useState } from 'react'
-import { Sparkles, Award, Gift, Calendar, XCircle } from 'lucide-react'
+import { Award, Gift } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import {
-  MOCK_SPA_KTV, MOCK_SPA_HOA_DON_CHO, MOCK_SPA_LICH_HEN,
   MOCK_LOYALTY_DETAIL
 } from '../../mock'
 
-const CA_SPA = [
-  { MaCa: 1, TenCa: 'Buổi sáng (09:00 - 10:00)' },
-  { MaCa: 2, TenCa: 'Buổi trưa (11:00 - 12:00)' },
-  { MaCa: 3, TenCa: 'Buổi chiều (14:00 - 15:00)' },
-  { MaCa: 4, TenCa: 'Buổi tối (18:00 - 19:00)' },
-]
-
 function formatVND(n) {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(n || 0)
-}
-
-/** CN06 — Đặt và hủy lịch hẹn Spa theo vé Spa lẻ đã thanh toán */
-export function DatLichSpaTab() {
-  const { addToast } = useApp()
-  const [hoaDons, setHoaDons] = useState(MOCK_SPA_HOA_DON_CHO)
-  const [lichHens, setLichHens] = useState(MOCK_SPA_LICH_HEN)
-  const [maHD, setMaHD] = useState(MOCK_SPA_HOA_DON_CHO[0]?.MaHD || '')
-  const [ngayHen, setNgayHen] = useState('2026-11-30')
-  const [maCa, setMaCa] = useState(3)
-  const [maKTV, setMaKTV] = useState(MOCK_SPA_KTV[0].MaKTV)
-
-  function handleDatLich(e) {
-    e.preventDefault()
-    if (!maHD) {
-      addToast({ type: 'warning', message: 'Cần có hóa đơn vé Spa lẻ chưa sử dụng (BR-CN06-04).' })
-      return
-    }
-    const ktv = MOCK_SPA_KTV.find(k => k.MaKTV === Number(maKTV))
-    const ca = CA_SPA.find(c => c.MaCa === Number(maCa))
-    const trung = lichHens.some(l => l.TrangThai === 'DaDat' && l.MaKTV === Number(maKTV) && l.NgayHen === ngayHen && l.TenCa === ca.TenCa)
-    if (trung) {
-      addToast({ type: 'error', message: 'Kỹ thuật viên đã có lịch trong ca này (BR-CN06-02).' })
-      return
-    }
-    const newItem = {
-      MaLichSpa: Date.now(), MaHD: Number(maHD), MaKTV: ktv.MaKTV,
-      TenKTV: ktv.HoTen, TenCN: ktv.TenCN, NgayHen: ngayHen, TenCa: ca.TenCa, TrangThai: 'DaDat'
-    }
-    setLichHens(prev => [newItem, ...prev])
-    const remaining = hoaDons.filter(h => h.MaHD !== Number(maHD))
-    setHoaDons(remaining)
-    setMaHD(remaining[0]?.MaHD || '')
-    addToast({ type: 'success', message: `Đã đặt lịch Spa với ${ktv.HoTen} ngày ${ngayHen}.` })
-  }
-
-  function handleHuy(lich) {
-    setLichHens(prev => prev.map(l => l.MaLichSpa === lich.MaLichSpa ? { ...l, TrangThai: 'Huy' } : l))
-    setHoaDons(prev => [...prev, { MaHD: lich.MaHD, NgayLap: lich.NgayHen, TenDichVu: 'Vé Spa Lẻ (Đã hoàn lại)', ThanhTien: 150000, TrangThaiSuDung: 'ChuaDatLich' }])
-    addToast({ type: 'success', message: `Đã hủy lịch Spa #${lich.MaLichSpa} và giải phóng hóa đơn #${lich.MaHD}.` })
-  }
-
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <form onSubmit={handleDatLich} className="space-y-3 border border-slate-200 rounded-xl p-4">
-        <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-accent" /> CN06: Đặt lịch hẹn Spa (theo vé đã thanh toán)
-        </h3>
-        <div>
-          <label className="label">Hóa đơn vé Spa lẻ khả dụng</label>
-          <select className="input-field" value={maHD} onChange={e => setMaHD(e.target.value)}>
-            {hoaDons.length === 0 && <option value="">Không còn vé Spa lẻ chưa dùng</option>}
-            {hoaDons.map(h => (
-              <option key={h.MaHD} value={h.MaHD}>HĐ #{h.MaHD} · {h.TenDichVu} ({h.NgayLap})</option>
-            ))}
-          </select>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="label">Ngày hẹn</label>
-            <input type="date" className="input-field" value={ngayHen} onChange={e => setNgayHen(e.target.value)} />
-          </div>
-          <div>
-            <label className="label">Ca Spa (60 phút)</label>
-            <select className="input-field" value={maCa} onChange={e => setMaCa(e.target.value)}>
-              {CA_SPA.map(c => <option key={c.MaCa} value={c.MaCa}>{c.TenCa}</option>)}
-            </select>
-          </div>
-        </div>
-        <div>
-          <label className="label">Kỹ thuật viên Spa</label>
-          <select className="input-field" value={maKTV} onChange={e => setMaKTV(e.target.value)}>
-            {MOCK_SPA_KTV.map(k => (
-              <option key={k.MaKTV} value={k.MaKTV}>{k.HoTen} — {k.ChuyenMon}</option>
-            ))}
-          </select>
-        </div>
-        <button type="submit" className="btn-primary w-full" disabled={!maHD}>Đặt lịch Spa</button>
-      </form>
-
-      <div className="space-y-2">
-        <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-accent" /> Lịch hẹn Spa của bạn
-        </h3>
-        {lichHens.map(l => (
-          <div key={l.MaLichSpa} className="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-sm">
-            <div>
-              <div className="font-semibold text-slate-800">{l.NgayHen} · {l.TenCa}</div>
-              <div className="text-xs text-slate-500">KTV: {l.TenKTV} · HĐ #{l.MaHD}</div>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className={`badge ${l.TrangThai === 'DaDat' ? 'bg-blue-100 text-blue-700' : l.TrangThai === 'DaHoanThanh' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
-                {l.TrangThai}
-              </span>
-              {l.TrangThai === 'DaDat' && (
-                <button onClick={() => handleHuy(l)} className="text-xs text-red-600 hover:underline flex items-center gap-1">
-                  <XCircle className="w-3.5 h-3.5" /> Hủy
-                </button>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
 }
 
 /** CN12 & CN13 — Hội viên tra cứu Loyalty, hạng, chi tiêu & Đổi điểm lấy Voucher */

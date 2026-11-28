@@ -12,7 +12,8 @@ import { USE_MOCK as USE_PT_MOCK } from './api-pt'
 import { MOCK_DANG_KY } from '../../mock'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
-import { DatLichSpaTab, LoyaltyVaDoiVoucherTab } from './SpaLoyaltyTabs'
+import { LoyaltyVaDoiVoucherTab } from './SpaLoyaltyTabs'
+import DatLichSpaTab from './DatLichSpaTab'
 
 const vnDay = value => new Date(value + 7 * 3600000).toISOString().slice(0, 10)
 const TABS = [
@@ -151,7 +152,7 @@ export default function HoiVienPage() {
       {/* Tabs */}
       <div className="card overflow-hidden">
         <div className="flex gap-1 p-2 border-b border-slate-100">
-          {TABS.slice(0, commonAuth ? 3 : TABS.length).map((t, i) => (
+          {TABS.slice(0, commonAuth ? 4 : TABS.length).map((t, i) => (
             <button key={i} onClick={() => setActiveTab(i)}
               className={`tab-btn flex-1 ${activeTab === i ? 'active' : ''}`}>{t}</button>
           ))}

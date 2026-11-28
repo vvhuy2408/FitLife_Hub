@@ -4,7 +4,9 @@ import { useApp } from '../../context/AppContext'
 import { checkIn, getCheckInLog, getThietBi, USE_MOCK } from './api'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
-import { DangKyHoiVienTab, TraCuuNhanhGoiTab, CheckInKhungGioVaCanhBaoTab } from './QuayExtensionTabs'
+import { CheckInKhungGioVaCanhBaoTab } from './QuayExtensionTabs'
+import TraCuuNhanhGoiTab from '../hoi-vien/TraCuuNhanhGoiTab'
+import DangKyHoiVienTab from '../hoi-vien/DangKyHoiVienTab'
 
 const CHECKIN_SUB_TABS = [
   'Quét QR vào cổng (KB1)',
@@ -89,8 +91,8 @@ export default function CheckInPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      {!commonAuth && <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
-        {CHECKIN_SUB_TABS.map((t, i) => (
+      {(!commonAuth || currentAccount.role === 'LeTan') && <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
+        {CHECKIN_SUB_TABS.slice(0, commonAuth ? 3 : CHECKIN_SUB_TABS.length).map((t, i) => (
           <button key={i} onClick={() => setSubTab(i)}
             className={`tab-btn flex-1 text-xs py-2 px-3 ${subTab === i ? 'active shadow-sm' : ''}`}>
             {t}
