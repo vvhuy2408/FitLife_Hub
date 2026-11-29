@@ -1,15 +1,18 @@
-<#
+﻿<#
 Demo Task 7 Huy trên seed chung trong CSDL mới có tên GUID. Giữ CSDL và minh chứng.
 Đọc thủ tục Task 7 của Vỹ từ PtSourceRoot; không chép/merge mã vào nhánh Huy.
 Chạy bốn file kb7-*.sql thật với tham số ngày demo, không đổi mốc benchmark gốc.
 #>
 param(
     [string]$ServerInstance = 'localhost',
-    [string]$PtSourceRoot = (Join-Path $PSScriptRoot '../../FitLife_Hub-task7-tich-hop'),
+    [string]$SourceRoot,
+    [string]$PtSourceRoot,
     [string]$OutputDirectory
 )
 $ErrorActionPreference = 'Stop'
-$repo = Split-Path -Parent $PSScriptRoot
+if (!$SourceRoot) { $SourceRoot = Split-Path -Parent $PSScriptRoot }
+if (!$PtSourceRoot) { $PtSourceRoot = Join-Path $PSScriptRoot '../../FitLife_Hub-task7-tich-hop' }
+$repo = (Resolve-Path -LiteralPath $SourceRoot).Path
 $PtSourceRoot = (Resolve-Path -LiteralPath $PtSourceRoot).Path
 $name = 'FitLife_Task7_Demo_' + [guid]::NewGuid().ToString('N')
 if (!$OutputDirectory) {
@@ -142,10 +145,10 @@ try {
         'sql/06-benchmark/kb7-checkin.sql','sql/06-benchmark/kb7-pt-danh-gia.sql',
         'sql/06-benchmark/kb7-inbody.sql','sql/06-benchmark/kb7-goi.sql')
     $sources = @(foreach ($p in $localFiles) { Join-Path $repo $p }; foreach ($p in $ptFiles) { Join-Path $PtSourceRoot $p })
-    $sources | Get-FileHash -Algorithm SHA256 | Select-Object Path,Hash |
+    Get-FileHash -LiteralPath $sources -Algorithm SHA256 | Select-Object Path,Hash |
         ConvertTo-Json | Set-Content -LiteralPath (Join-Path $OutputDirectory 'nguon-sha256.json') -Encoding UTF8
     # Loader từ chối tên CSDL đã tồn tại; không tái dùng hoặc xóa CSDL bất kỳ.
-    & (Join-Path $PSScriptRoot 'nap-task5-chung.ps1') -ServerInstance $ServerInstance -TenCsdl $name -NgayTap $trainingDay
+    & (Join-Path $repo 'scripts/nap-task5-chung.ps1') -ServerInstance $ServerInstance -TenCsdl $name -NgayTap $trainingDay
     $db.ChangeDatabase($name)
     $compat = (Invoke-Data 'SELECT compatibility_level AS C FROM sys.databases WHERE name=DB_NAME();').Tables[0].Rows[0].C
     Check ($compat -eq 160) 'Shared seed loaded in a new database, compatibility 160'
@@ -154,7 +157,7 @@ try {
         $null = Run-File (Join-Path $repo $p)
     }
     foreach ($p in $ptFiles) { $null = Run-File (Join-Path $PtSourceRoot $p) }
-    $kb1 = Run-File (Join-Path $PSScriptRoot 'task7-kb1-seed-chung.sql')
+    $kb1 = Run-File (Join-Path $repo 'scripts/task7-kb1-seed-chung.sql')
     for ($i=0; $i -lt $kb1.Tables.Count; $i++) { Save-Table $kb1.Tables[$i] "kb1-$i" }
     Check ($kb1.Tables.Count -eq 5 -and !$kb1.Tables[0].Rows[0].DuocVao -and
         $kb1.Tables[0].Rows[0].MaKetQua -eq 'GOI_KHONG_DU_DIEU_KIEN' -and
@@ -166,7 +169,7 @@ try {
         $ptScan.MaCN -eq $ptProof.MaCN -and $ptScan.MaThietBi -eq $ptProof.MaThietBi -and
         $ptScan.GioVaoUTC -eq $ptProof.GioVaoUTC -and $ptProof.SoBuoiTruoc -eq $ptProof.SoBuoiSau -and
         $ptProof.LogSau -eq $ptProof.LogTruoc + 1) 'PT check-in returns OK, matches exactly one new log and preserves session balance'
-    $fixture = Run-File (Join-Path $PSScriptRoot 'task7-kb7-chuan-bi.sql')
+    $fixture = Run-File (Join-Path $repo 'scripts/task7-kb7-chuan-bi.sql')
     $manifestTable = $fixture.Tables[$fixture.Tables.Count-1]
     Save-Table $manifestTable 'manifest'
     $m = $manifestTable.Rows[0]
@@ -256,7 +259,10 @@ try {
     Check ((Snapshot -WithoutRating) -ceq $protected) 'Rating and subsequent views preserve sessions, balances, commission, measurements and check-in logs'
     Expect-RatingError $m.HVB $m.BuoiB 58206 'Duplicate rating rejected'
     Check ((Invoke-Data 'SELECT @@TRANCOUNT AS N;').Tables[0].Rows[0].N -eq 0) 'No open transaction after demo'
+    $sourceCommit = (& git -C $repo rev-parse HEAD).Trim()
+    if ($LASTEXITCODE -ne 0) { throw 'SourceRoot must be a Git checkout.' }
     [pscustomobject]@{ Database=$name; Server=$ServerInstance; Passed=$script:passed; Status='PASS';
+        SourceRoot=$repo; SourceCommit=$sourceCommit; RunnerSha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash;
         ProductVersion=$envTable.Rows[0].ProductVersion; Compatibility=$compat; PtSourceRoot=$PtSourceRoot;
         Scope='SQL demo and member filters; API authentication and browser UI not tested';
         TrainingDay=$from.ToString('yyyy-MM-dd'); From=$from.ToString('yyyy-MM-dd'); Until=$until.ToString('yyyy-MM-dd') } |

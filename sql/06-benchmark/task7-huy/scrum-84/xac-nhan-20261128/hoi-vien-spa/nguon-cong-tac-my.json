@@ -1,0 +1,5 @@
+{
+  "Commit": "7e84051e9671546f3b7994911f72c6a84f52ec0d",
+  "Change": "Strip USE only, install in isolated database",
+  "Source": "origin/main"
+}

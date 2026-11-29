@@ -1,0 +1,10 @@
+{
+  "MaLichSpa": 12,
+  "Status": "PASS",
+  "Scope": "Delete/shorten/move old work period refused; future transfer and retirement allowed",
+  "MaKTV": 37,
+  "MaKyCu": 40,
+  "AppointmentBefore": "[{\"MaLichSpa\":12,\"MaHV\":1,\"MaKTV\":37,\"MaCN\":1,\"MaCa\":1,\"MaHD\":62,\"NgayHen\":\"2026-11-27\",\"TrangThai\":\"DaHoanThanh\",\"MaChuyenMon\":1}]",
+  "AppointmentAfter": "[{\"MaLichSpa\":12,\"MaHV\":1,\"MaKTV\":37,\"MaCN\":1,\"MaCa\":1,\"MaHD\":62,\"NgayHen\":\"2026-11-27\",\"TrangThai\":\"DaHoanThanh\",\"MaChuyenMon\":1}]",
+  "NgayHen": "2026-11-27"
+}
