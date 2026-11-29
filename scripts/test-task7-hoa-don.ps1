@@ -167,7 +167,7 @@ SELECT @CNA AS CNA, @CNB AS CNB, @QL AS QL, @GD AS GD, @LT AS LT, @NVA AS NVA, @
 '@
 
 $raw = Get-Content -LiteralPath (Join-Path $repoRoot 'sql/01-schema/Final.sql') -Raw -Encoding UTF8
-$prefix = [regex]::new('(?is)\A\s*USE\s+master\s*;?\s*\r?\n\s*GO\s*\r?\n\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*\r?\n\s*GO\s*\r?\n\s*USE\s+FitLifeHubDB\s*;\s*\r?\n\s*GO\s*\r?\n')
+$prefix = [regex]::new('(?is)\A\s*USE\s+master\s*;?\s*\r?\n\s*GO\s*\r?\n(?:\s*IF\s+DB_ID\(''FitLifeHubDB''\)\s+IS\s+NOT\s+NULL\s+DROP\s+DATABASE\s+FitLifeHubDB\s*;)?\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*\r?\n\s*GO\s*\r?\n\s*USE\s+FitLifeHubDB\s*;\s*\r?\n\s*GO\s*\r?\n')
 if (-not $prefix.IsMatch($raw)) { throw 'Preamble Final.sql đã đổi; kiểm tra trước khi chạy.' }
 $ddl = $prefix.Replace($raw, '', 1)
 if ($ddl -match '(?i)\bUSE\s|\bCREATE\s+DATABASE\b') { throw 'DDL còn lệnh đổi/tạo CSDL; dừng.' }
