@@ -1,0 +1,39 @@
+﻿{
+    "Tables":  [
+                   [
+                       [
+                           {
+                               "name":  "IX_TASK7_PT_DaDat_MaDK",
+                               "is_unique":  false,
+                               "has_filter":  true,
+                               "filter_definition":  "([TrangThai]=N\u0027DaDat\u0027)"
+                           },
+                           {
+                               "name":  "IX_TASK7_PT_HLV_NgayTap",
+                               "is_unique":  false,
+                               "has_filter":  false,
+                               "filter_definition":  null
+                           },
+                           {
+                               "name":  "PK_LICH_HEN_PT",
+                               "is_unique":  true,
+                               "has_filter":  false,
+                               "filter_definition":  null
+                           },
+                           {
+                               "name":  "UQ_LICH_HEN_PT_HLV_NgayTap_MaCa",
+                               "is_unique":  true,
+                               "has_filter":  true,
+                               "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)"
+                           },
+                           {
+                               "name":  "UQ_LICH_HEN_PT_HV_NgayTap_MaCa",
+                               "is_unique":  true,
+                               "has_filter":  true,
+                               "filter_definition":  "([TrangThai]\u003c\u003eN\u0027DaHuy\u0027)"
+                           }
+                       ]
+                   ]
+               ],
+    "Sql":  "SELECT name,is_unique,has_filter,filter_definition FROM sys.indexes WHERE object_id=OBJECT_ID(\u0027dbo.LICH_HEN_PT\u0027) ORDER BY name;"
+}

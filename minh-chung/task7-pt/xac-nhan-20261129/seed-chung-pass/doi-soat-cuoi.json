@@ -1,0 +1,138 @@
+﻿{
+    "Tables":  [
+                   [
+                       [
+                           {
+                               "MaDK":  8,
+                               "MaHV":  1,
+                               "MaGoi":  2,
+                               "MaHD":  47,
+                               "MaCN":  1,
+                               "NgayDangKy":  "\/Date(1795942159000)\/",
+                               "NgayBatDau":  "\/Date(1795885200000)\/",
+                               "NgayHetHan":  null,
+                               "SoBuoiTong":  12,
+                               "SoBuoiConLai":  0,
+                               "TrangThai":  "HetHan"
+                           }
+                       ]
+                   ],
+                   [
+                       [
+                           {
+                               "MaLichHen":  2,
+                               "NgayTap":  "\/Date(1796144400000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "DaHuy",
+                               "MaBuoiTap":  null,
+                               "SoTienHoaHong":  null
+                           },
+                           {
+                               "MaLichHen":  3,
+                               "NgayTap":  "\/Date(1796144400000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  1,
+                               "SoTienHoaHong":  8333.00
+                           },
+                           {
+                               "MaLichHen":  7,
+                               "NgayTap":  "\/Date(1796403600000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "DaHuy",
+                               "MaBuoiTap":  null,
+                               "SoTienHoaHong":  null
+                           },
+                           {
+                               "MaLichHen":  8,
+                               "NgayTap":  "\/Date(1796749200000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  2,
+                               "SoTienHoaHong":  8334.00
+                           },
+                           {
+                               "MaLichHen":  9,
+                               "NgayTap":  "\/Date(1796835600000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  3,
+                               "SoTienHoaHong":  8333.00
+                           },
+                           {
+                               "MaLichHen":  10,
+                               "NgayTap":  "\/Date(1796922000000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  4,
+                               "SoTienHoaHong":  8333.00
+                           },
+                           {
+                               "MaLichHen":  11,
+                               "NgayTap":  "\/Date(1797008400000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  5,
+                               "SoTienHoaHong":  8334.00
+                           },
+                           {
+                               "MaLichHen":  12,
+                               "NgayTap":  "\/Date(1797094800000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  6,
+                               "SoTienHoaHong":  8333.00
+                           },
+                           {
+                               "MaLichHen":  13,
+                               "NgayTap":  "\/Date(1797181200000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  7,
+                               "SoTienHoaHong":  8333.00
+                           },
+                           {
+                               "MaLichHen":  14,
+                               "NgayTap":  "\/Date(1797267600000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  8,
+                               "SoTienHoaHong":  8334.00
+                           },
+                           {
+                               "MaLichHen":  15,
+                               "NgayTap":  "\/Date(1797354000000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  9,
+                               "SoTienHoaHong":  8333.00
+                           },
+                           {
+                               "MaLichHen":  16,
+                               "NgayTap":  "\/Date(1797440400000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  10,
+                               "SoTienHoaHong":  8333.00
+                           },
+                           {
+                               "MaLichHen":  17,
+                               "NgayTap":  "\/Date(1797526800000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  11,
+                               "SoTienHoaHong":  8334.00
+                           },
+                           {
+                               "MaLichHen":  18,
+                               "NgayTap":  "\/Date(1798045200000)\/",
+                               "MaCa":  1,
+                               "TrangThai":  "HoanThanh",
+                               "MaBuoiTap":  12,
+                               "SoTienHoaHong":  8333.00
+                           }
+                       ]
+                   ]
+               ],
+    "Sql":  "SELECT * FROM dbo.DANG_KY_GOI WHERE MaDK=8; SELECT l.MaLichHen,l.NgayTap,l.MaCa,l.TrangThai,b.MaBuoiTap,h.SoTienHoaHong FROM dbo.LICH_HEN_PT l LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen LEFT JOIN dbo.HOA_HONG_BUOI_TAP h ON h.MaBuoiTap=b.MaBuoiTap WHERE l.MaDK=8 ORDER BY l.NgayTap,l.MaLichHen;"
+}

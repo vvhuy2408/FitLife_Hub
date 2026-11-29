@@ -2093,6 +2093,21 @@ Từ điển dưới đây mô tả thiết kế mục tiêu sau quyết định
 | 5 | `HanHoanThanh`| `DATE` | NULL | | | Hạn hoàn thành mục tiêu |
 | 6 | `TrangThai` | `NVARCHAR(20)` | NOT NULL | | `DEFAULT N'DangThucHien'`, `CHECK (TrangThai IN (N'DangThucHien', N'DatDuoc', N'Huy'))` | Trạng thái: `DangThucHien`, `DatDuoc`, `Huy` |
 
+**Đối tượng SQL thực thi phần Vỹ (Task 07):** bộ cài [cai-task7-pt.sql](../../sql/04-procedure-function/cai-task7-pt.sql) dùng sau schema/seed, giữ nguyên tên bảng và các index nghiệp vụ. Đây là mã trong repo, khác với các ví dụ SQL minh họa trong báo cáo.
+
+| Nghiệp vụ | Điểm gọi và cách giữ dữ liệu đúng |
+| --- | --- |
+| KB2 đặt/hủy | `sp_DatLichHenPT`, `sp_HuyLichHenPT`: khóa đăng ký, kiểm số buổi khả dụng/ca/công tác; đặt/hủy không đổi `SoBuoiConLai`. Hai unique filtered index giữ duy nhất lịch chưa hủy của PT và hội viên trong cùng ngày/ca. |
+| KB6 hoàn thành | `sp_HoanThanhBuoiPT`: đúng PT và lịch `DaDat`; cùng transaction chuyển `HoanThanh`, tạo chi tiết, trừ một buổi và ghi hoa hồng. Gọi lại bị từ chối; lỗi ghi hoa hồng rollback cả giao dịch. Giá lấy từ chi tiết hóa đơn lúc bán trước voucher, làm tròn hoa hồng lũy kế theo RB-REL-14. |
+| InBody và đánh giá | `sp_LuuInBody` thêm/sửa đúng lần đo, tự tính BMI và không trừ thêm buổi; `sp_GuiDanhGiaPT` kiểm đúng hội viên/buổi hoàn thành, sao 1–5 và tối đa một đánh giá mỗi buổi. |
+| CN08/CN09/CN10 | `sp_XemHieuSuatPTChiNhanh`, `sp_XemHieuSuatCaNhanPT`, `sp_XemHocVienPT`: tách chỉ số tháng/KPI 90 ngày, chỉ tổng hợp hoa hồng đã ghi; giới hạn đúng PT/chi nhánh và đăng ký học viên còn hợp lệ. |
+| CN20 | `sp_LuuMucTieuTapLuyen`, `sp_XemMucTieuTapLuyen`: hội viên quản lý mục tiêu của mình, đối chiếu InBody gần nhất; không tự gán mục tiêu đạt chỉ từ cân nặng. |
+| Quyền SQL | Schema `pt_api` lấy danh tính từ SID đã ánh xạ; các role hội viên/PT/quản lý không được sửa bảng hoặc gọi SP lõi để giả danh. Lớp web dùng đăng nhập chung và tự xác thực danh tính; không dùng một SID dịch vụ làm danh tính của mọi người dùng. |
+
+[Hướng dẫn cài, tham số, BR/RB và kiểm thử](../../sql/04-procedure-function/huong-dan-task7-pt.md) giữ chi tiết từng nhóm ca. Bộ riêng ngày 24/11 đạt 74 kiểm tra Task 7 và 51 kiểm tra hồi quy Task 6 trên SQL Server 2022; các lượt kiểm seed chung và giao diện được ghi riêng theo ngày, không cộng các bộ ca giao nhau thành số lượng kiểm tra độc lập. Hai job 00:00/01:00 thuộc phần Quyên/Mỹ; kết quả phần PT không chứng minh toàn bộ 67 RB/90 BR của hệ thống đã được nhóm nghiệm thu.
+
+Ngày 29/11/2026 đã chạy lại trên engine SQL Server 2022 `16.0.1220.3`, compatibility 160: hồi quy riêng đạt [74/74 Task 7](../../minh-chung/task7-pt/xac-nhan-20261129/hoi-quy-task7.txt) và [51/51 Task 6](../../minh-chung/task7-pt/xac-nhan-20261129/hoi-quy-task6.txt). [Runner seed chung](../../scripts/test-task7-pt-seed-chung.ps1) nạp seed Task 5 vào CSDL GUID mới, dùng thanh toán thật để tạo đăng ký rồi gọi SP đặt/hủy/hoàn thành/InBody/đánh giá/lịch sử/hoa hồng và CN08/09/10/20. [Manifest](../../minh-chung/task7-pt/xac-nhan-20261129/seed-chung-pass/manifest.json) ghi 37 kiểm tra đạt, gồm kiểm tra dọn CSDL; hai ca tranh ca/tranh buổi cuối và ca hoàn thành đồng thời có chờ khóa quan sát qua DMV. Ca buổi cuối đi qua 11 lần hoàn thành thật trước khi tranh buổi thứ 12, không sửa bộ đếm để tạo kết quả. Sau đủ 12 buổi, đăng ký về 0/`HetHan` và hoa hồng cộng đúng 10% giá bán. Ngày tập tương lai là dữ liệu thử vì thiết kế hiện chưa quy định giờ sớm nhất được xác nhận hoàn thành; không coi ca này là kiểm chứng quy tắc đồng hồ chưa tồn tại.
+
 ---
 
 #### 4.1.3. Phân hệ 3: Hóa đơn, Bán lẻ, Kho & Loyalty
@@ -2385,6 +2400,8 @@ Các mục được nhóm theo vai trò nghiệp vụ; người thực hiện t�
 - **Cấu hình máy thử nghiệm:** [CPU, RAM, NVMe SSD]
 - **Công cụ đo lường:** `SET STATISTICS IO, TIME ON`, Graphical Execution Plan, Profiler.
 
+**Môi trường đã ghi nhận riêng cho KB2/KB6:** lượt xác nhận chốt ngày 29/11/2026 chạy trên SQL Server 2022 Express `16.0.1220.3`, compatibility 160; SQL Server thấy 8 CPU logic, RAM máy khoảng 15,64 GiB. Bộ PT giả lập riêng gồm 617.234 lịch, 562.100 buổi hoàn thành và 226.180 lần đo InBody. Đây không phải bộ dữ liệu ghép chung của Quyên. CPU, elapsed và logical reads toàn thủ tục được lấy bằng chênh bộ đếm `sys.dm_exec_procedure_stats` của đúng một lần thực thi; raw `STATISTICS IO/TIME` và Actual Plan được lưu để đối chiếu. Không ghi nhận sử dụng Profiler trong lượt này. [Manifest chốt: nguồn, máy, dữ liệu và kết quả](../../minh-chung/task9-pt/chot-20261129/task9-pt/task9-pt_20261129_232156_bd6b87ba/manifest.json); [lượt đầu 26/11](../../minh-chung/task9-pt/task9-pt_20261126_012112_2997dc24/manifest.json) được giữ riêng để truy vết.
+
 ---
 
 ### 5.1. Phân hệ Hội viên & Khách hàng
@@ -2429,13 +2446,72 @@ Các mục được nhóm theo vai trò nghiệp vụ; người thực hiện t�
 | Số ca PT mỗi chi nhánh mỗi ngày | $1.540 / 12\text{ chi nhánh}$ | **~128** ca/ngày |
 | Số lượt hủy lịch hẹn PT mỗi ngày | $1.540 \times 10\%$ | **~150** lượt/ngày |
 
-- **Câu truy vấn SQL ban đầu:**
+Các tần suất trên là giả định nghiệp vụ của toàn chuỗi, không phải thông lượng đo được hoặc số phiên đồng thời. Lượt thử đo một yêu cầu đặt hợp lệ từ đầu đến cuối `dbo.sp_DatLichHenPT`, gồm transaction và INSERT lịch; chưa gồm HTTP/xác thực web.
+
+- **Điểm gọi bản nền A, với tham số của lượt 29/11/2026:**
+
 ```sql
--- [Điền mã SQL]
+DECLARE @MaLichHen INT;
+EXEC dbo.sp_DatLichHenPT
+    @MaHV = 1, @MaDK = 11, @MaHLV = 1, @MaCN = 1,
+    @NgayTap = '20261201', @MaCa = 5,
+    @MaLichHen = @MaLichHen OUTPUT;
 ```
+
+Các mã thuộc CSDL GUID trong manifest, không áp dụng trực tiếp cho seed khác. Lượt chốt dùng ngày tập 01/12/2026; khi chạy lại, runner chọn ngày tương lai theo ngày chạy và giữ cùng tham số cho A/B. [Mã thủ tục](../../sql/04-procedure-function/sp-dat-lich-hen-pt.sql) và [runner thực nghiệm](../../scripts/do-task9-pt.ps1). Trước đo đã so định nghĩa hai SP, sáu trigger PT đang bật và các unique index với nguồn. Task 7 không thay thân SP/trigger/index so với lượt đầu; lượt chốt xác nhận thêm bộ đo lưu trạng thái giao dịch và chi phí index, không sinh lại dữ liệu lớn.
+
 ##### b) Phân tích Execution Plan & Xác định điểm nghẽn (Concurrency conflict)
+
+Thủ tục khóa dòng đăng ký bằng `UPDLOCK, HOLDLOCK`, sau đó đếm mọi lịch `DaDat` của đăng ký `MaDK` đang xét, không lọc theo ngày, để tính số buổi khả dụng. Ở bản A, statement 3/Node 1 quét clustered index `PK_LICH_HEN_PT`: đọc 617.234 dòng, trả 0 lịch giữ chỗ cho DK11, tốn 4.941 logical reads tại operator. Điểm nghẽn của mẫu này là quét lịch để đếm giữ chỗ, không phải bản thân phép kiểm tra trùng ca.
+
+![Trích Actual Plan KB2 trước và sau tối ưu](images/task9-vy/chot-20261129/kb2-ab-plan.svg)
+
+Hình được dựng từ bộ đếm XML của [plan03 A](../../minh-chung/task9-pt/chot-20261129/KB2/task9-pt_20261129_232156_bd6b87ba/A/actual-plan_plan03.sqlplan) và [plan03 B](../../minh-chung/task9-pt/chot-20261129/KB2/task9-pt_20261129_232156_bd6b87ba/B/actual-plan_plan03.sqlplan), không phải ảnh SSMS hoặc toàn bộ cây plan. B dùng Index Seek trên `IX_TASK7_PT_DaDat_MaDK`, trả 0 dòng và 2 logical reads tại operator; XML của operator B không ghi thuộc tính `ActualRowsRead`, nên không tự suy thêm số dòng đã đọc. Chỉ số operator không thay thế tổng toàn thủ tục trong bảng dưới.
+
 ##### c) Đề xuất giải pháp tối ưu (Filtered Unique Index, Transaction Isolation)
+
+Bản A giữ schema và các index đang có, chưa có hai index thử Task 7. B thêm gói `IX_TASK7_PT_DaDat_MaDK` và `IX_TASK7_PT_HLV_NgayTap`; phần phục vụ đếm giữ chỗ là:
+
+```sql
+CREATE NONCLUSTERED INDEX IX_TASK7_PT_DaDat_MaDK
+    ON dbo.LICH_HEN_PT (MaDK)
+    WHERE TrangThai = N'DaDat';
+```
+
+Lượt đo áp dụng/khôi phục bằng [script A/B có kiểm tra cấu trúc và dấu sở hữu](../../sql/02-index/task7-pt-ab.sql), không chỉ chạy đoạn DDL minh họa. Cả A/B giữ hai unique filtered index theo `(MaHLV, NgayTap, MaCa)` và `(MaHV, NgayTap, MaCa)`, bộ lọc `TrangThai <> N'DaHuy'`. Khóa đăng ký vẫn giữ trong đặt/hủy/hoàn thành để hai ca khác nhau không cùng dùng buổi khả dụng cuối. Không giảm điều kiện nghiệp vụ hoặc đổi isolation chỉ để lấy số nhanh hơn.
+
 ##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+Ngày 29/11 chạy một lượt làm nóng và năm lượt đo cho mỗi bản; thu Actual Plan ở lượt riêng. Trước khi đo đã đối soát đầu ra A/B; sau mỗi INSERT xóa đúng lịch vừa tạo và so lại lịch/bộ đếm. Thay index, chuẩn bị dữ liệu, chụp/reset và quan sát bộ đếm nằm ngoài thời gian gọi SP được đo.
+
+| Chỉ số toàn thủ tục | A | B | Mức giảm trong lượt này |
+| --- | ---: | ---: | ---: |
+| Logical reads, trung vị (trang 8 KB) | 4.988 | 54 | 98,92% |
+| CPU time, trung vị (ms) | 67,102 | 3,439 | 94,87% |
+| Elapsed time, trung vị (ms) | 70,621 | 6,855 | 90,29% |
+
+Nguồn: [năm lượt mỗi bản và chỉ số gốc KB2](../../minh-chung/task9-pt/chot-20261129/KB2/task9-pt_20261129_232156_bd6b87ba/so-do.json). Mỗi chỉ số lấy trung vị riêng; không gộp các dòng thời gian câu con. Raw Messages giữ cả thông tin LOB/compile, nhưng các phần này chưa được tổng hợp thành chỉ số trung vị riêng.
+
+Manifest lưu `DoiSoatTrangThai` cho từng mẫu; ví dụ A/run01 tạo `MaLichHen=617265`, được xóa đúng mã sau khi chụp trạng thái:
+
+| Thời điểm của DK11 | Buổi còn lại | Lịch `DaDat` giữ chỗ | Buổi khả dụng |
+| --- | ---: | ---: | ---: |
+| Trước đặt | 1 | 0 | 1 |
+| Sau giao dịch đặt thành công | 1 | 1 | 0 |
+| Sau khôi phục ngoài phần đo | 1 | 0 | 1 |
+
+Tổng lịch sau khôi phục vẫn 617.234; buổi/hoa hồng vẫn 562.100 và InBody 226.180. Cả 20 mẫu KB2/KB6 đều có trạng thái trước/reset khớp; KB6 chỉ đọc. Không reseed IDENTITY để che các khoảng trống do lượt thử.
+
+| Kiểm thử hai phiên, lưu ngoài phép đo tuần tự | Kết quả A và B | Đối soát sau thử |
+| --- | --- | --- |
+| Hai đăng ký tranh cùng PT/ngày/ca | A: một thành công/một `56011`; B: một thành công/một `56013` | Chỉ thêm một lịch, không trừ buổi |
+| Một đăng ký còn một buổi tranh hai ca khác nhau | Một thành công, một lỗi `56007` | Còn một buổi, một giữ chỗ, khả dụng bằng 0 |
+
+[JSON tranh ca](../../minh-chung/task9-pt/chot-20261129/KB2/task9-pt_20261129_232156_bd6b87ba/dong-thoi/TRANH_CA/A.json) và [JSON tranh buổi cuối](../../minh-chung/task9-pt/chot-20261129/KB2/task9-pt_20261129_232156_bd6b87ba/dong-thoi/TRANH_BUOI_CUOI/A.json) có bản B tương ứng trong cùng thư mục. Blocker kiểm thử giữ khóa đến khi quan sát hai phiên cùng chờ qua DMV, rồi mới giải phóng. Đây là thử tính đúng khi có tranh chấp có điều khiển, không dùng thời gian chờ đó để kết luận thông lượng hoặc độ trễ tự nhiên.
+
+**Quyết định thực nghiệm phần Vỹ: chọn gói B cho KB2/KB6 trong phạm vi đã đo.** B giảm đọc và thời gian của cả hai SP trong khi vẫn giữ kết quả, số buổi, unique index và tính đúng khi tranh chấp. Chi phí duy trì index trong INSERT đã nằm trong số đo KB2. Snapshot B ghi index lọc dùng 16 KiB và index lịch dạy dùng 33.344 KiB, tổng **33.360 KiB (khoảng 32,58 MiB)**; tổng dự trữ 33.488 KiB. Script áp dụng B mất **1.864,6148 ms** ở một lần chạy, gồm thực thi script/roundtrip/kiểm metadata; đây không phải thời gian build thuần hay trung vị. Việc áp dụng và chụp dung lượng đều nằm ngoài phần đo SP.
+
+Dữ liệu đã làm nóng, một bộ tham số và chỉ 384 lịch chờ trên tổng bộ lớn làm index lọc có lợi rõ. Chưa tách đóng góp từng index, đo tải lạnh, p95, nhiều người dùng tự nhiên hoặc nhiều mật độ giữ chỗ. Lượt 26/11 và 29/11 ở hai thời điểm khác nhau, nên chỉ so A/B trong cùng lượt, không gán chênh lệch CPU giữa ngày cho thay đổi nghiệp vụ. Số liệu kỹ thuật đã chốt ngày 29/11; việc review của Huy và áp dụng trên CSDL chung được giữ riêng. [Quy trình, plan và giới hạn đầy đủ](../../sql/06-benchmark/task9-pt/README.md).
 
 ---
 
@@ -2478,13 +2554,51 @@ Các mục được nhóm theo vai trò nghiệp vụ; người thực hiện t�
 | Số lượt xác nhận hoàn thành buổi tập | Bằng tổng số ca PT thành công | **~1.540** lượt/ngày |
 | Số lượt đo và nhập InBody mỗi ngày | $4.320\text{ HV} / 7\text{ ngày}$ | **~617** lượt/ngày |
 
-- **Câu truy vấn SQL ban đầu:**
+Đây là tần suất giả định toàn hệ thống. Phép đo lượt đầu chọn **xem lịch dạy**, chưa đo hoàn thành buổi hoặc ghi InBody. Đúng giao dịch hoàn thành/InBody được kiểm tra chức năng riêng, không dùng thời gian kiểm thử làm benchmark.
+
+- **Điểm gọi bản nền A của lượt 29/11/2026:**
+
 ```sql
--- [Điền mã SQL]
+EXEC dbo.sp_XemLichDayPT @MaHLV = 1, @NgayTap = '20260104';
 ```
+
+[Thủ tục thực tế](../../sql/04-procedure-function/task7-truy-van-pt.sql) lọc `LICH_HEN_PT` theo `MaHLV`, `NgayTap`, nối hội viên/nhân sự/ca/đăng ký và LEFT JOIN chi tiết buổi; sắp theo `CA_DAY.GioBatDau, MaLichHen`. Tham số thuộc bộ PT riêng và trả bảy lịch ở cả A/B.
+
 ##### b) Phân tích Execution Plan & Xác định điểm nghẽn
+
+Bản A, statement 2/Node 12 quét `PK_LICH_HEN_PT`: đọc 617.234 dòng để trả bảy lịch, 4.941 logical reads tại operator; còn quét bảng hội viên khi nối. Bản B seek `IX_TASK7_PT_HLV_NgayTap` ở Node 8: đọc/trả bảy dòng, ba logical reads tại operator và seek các hội viên liên quan.
+
+![Trích Actual Plan KB6 trước và sau tối ưu](images/task9-vy/chot-20261129/kb6-ab-plan.svg)
+
+Hình dựng từ XML [plan02 A](../../minh-chung/task9-pt/chot-20261129/KB6/task9-pt_20261129_232156_bd6b87ba/A/actual-plan_plan02.sqlplan) và [plan02 B](../../minh-chung/task9-pt/chot-20261129/KB6/task9-pt_20261129_232156_bd6b87ba/B/actual-plan_plan02.sqlplan), chỉ trích operator đọc lịch. Plan B vẫn có Sort theo giờ ca và lookup chi tiết buổi; không tuyên bố đã loại mọi thao tác phụ. A có cảnh báo cấp dư bộ nhớ: cấp 1.104 KB, dùng tối đa 24 KB; không thấy cảnh báo spill trong bộ plan đã lưu.
+
 ##### c) Đề xuất giải pháp tối ưu
+
+B dùng cùng gói hai index với KB2. Index phục vụ lịch dạy là:
+
+```sql
+CREATE NONCLUSTERED INDEX IX_TASK7_PT_HLV_NgayTap
+    ON dbo.LICH_HEN_PT (MaHLV, NgayTap, MaCa, MaLichHen)
+    INCLUDE (MaHV, MaDK, MaCN, TrangThai);
+```
+
+Hai cột đầu phù hợp điều kiện lọc PT/ngày; các cột kèm giảm truy cập bảng lịch để lấy thông tin nối. Thứ tự theo giờ bắt đầu ca thuộc bảng `CA_DAY`, nên không suy rằng index tự loại Sort. Dùng [script A/B](../../sql/02-index/task7-pt-ab.sql) để cài/khôi phục, giữ nguyên hai unique index và các ràng buộc. Lượt này đánh giá cả gói B, chưa tách đóng góp của từng index.
+
 ##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+Giữ cùng máy, dữ liệu và PT/ngày; một warmup, năm lượt đo mỗi bản, một lượt thu Actual Plan riêng. Đối soát toàn bộ bảy lịch A/B và trạng thái dữ liệu trước khi lấy số.
+
+| Chỉ số toàn thủ tục | A | B | Mức giảm trong lượt này |
+| --- | ---: | ---: | ---: |
+| Logical reads, trung vị (trang 8 KB) | 5.082 | 85 | 98,33% |
+| CPU time, trung vị (ms) | 78,575 | 1,058 | 98,65% |
+| Elapsed time, trung vị (ms) | 78,583 | 1,059 | 98,65% |
+
+Nguồn: [số đo gốc KB6](../../minh-chung/task9-pt/chot-20261129/KB6/task9-pt_20261129_232156_bd6b87ba/so-do.json), [manifest chung](../../minh-chung/task9-pt/chot-20261129/task9-pt/task9-pt_20261129_232156_bd6b87ba/manifest.json). Bộ KB2/KB6 có tổng 20 mẫu đo và 26 Actual Plan có bộ đếm thực thi; dữ liệu/index được khôi phục sau lượt chạy. CPU/elapsed gốc dùng microsecond rồi đổi ms; không suy độ chính xác microsecond từ cách lưu số.
+
+**Chốt gói B cho phép xem lịch trong KB6**, cùng quyết định và chi phí index nêu ở KB2. Mỗi bản vẫn trả đúng bảy lịch của PT1/ngày 04/01/2026; số buổi và lịch sau thao tác/reset giữ nguyên. Đây là chốt số liệu kỹ thuật phần Vỹ ngày 29/11, trước hạn 06/12 của Word; chưa thay xác nhận review của Huy.
+
+Chưa kiểm chứng nhiều ngày/PT, tải lạnh, p95, bộ dữ liệu chung hoặc chi phí cập nhật InBody/hoàn thành dưới tải. Các kết quả bộ chung chạy trên SQL Server 2025 được giữ riêng, không gắn số đo SQL Server 2022 này cho môi trường khác. Hai index chỉ được thêm trong CSDL PT thử khi đo và đã trở về trạng thái ban đầu; không tự áp dụng B vào CSDL chung. [Minh chứng và cách chạy lại](../../sql/06-benchmark/task9-pt/README.md).
 
 ---
 
@@ -2592,24 +2706,38 @@ Ghi hoa hồng thuộc giao dịch hoàn thành ở KB6; KB4 chỉ tổng hợp 
 ## 6. Thiết kế Website
 
 ### 6.1. Phân hệ Khách hàng / Hội viên (Portal / Mobile Web)
-- [Mô tả các màn hình chức năng dành cho Hội viên: Thẻ QR, Đặt lịch PT, Theo dõi InBody, Voucher...]
-- *(Chèn hình ảnh giao diện tại đây)*
+- [Bổ sung mô tả và ảnh các phần hội viên còn lại: Thẻ QR, lịch sử/InBody, Voucher...]
+
+**Phần Vỹ — đặt/hủy PT (KB2):** hội viên đăng nhập, chọn đăng ký PT của mình, ngày và ca trống; đặt thành công tải lại mã lịch/trạng thái từ API. Đặt/hủy giữ nguyên số buổi còn lại, thay đổi số lịch giữ chỗ; hủy hợp lệ giải phóng ca. API lấy mã hội viên từ phiên đã xác thực, từ chối dùng đăng ký/lịch của người khác và trả 409 khi ca đã có người đặt.
+
+![Hội viên đặt lịch PT bằng đăng nhập chung và seed Task 5](images/task8-vy/2026-11-29/xac-nhan-final/01-dat-lich-cookie.png)
+
+Ảnh ngày 29/11/2026 chụp sau truy vấn SQL đối soát, dùng React hiện tại → API chung → SQL Server 2022 trên CSDL GUID nạp seed chung. Các tài khoản thử chỉ tồn tại trong lượt chạy; không dùng token Bearer hoặc dữ liệu mock. [Truy vấn, kết quả, mốc chụp và hash ảnh](images/task8-vy/2026-11-29/xac-nhan-final/doi-soat-sql.json).
 
 ### 6.2. Phân hệ Nhân viên & Huấn luyện viên
-- [Mô tả các màn hình: Quét QR check-in của lễ tân, POS bán hàng, Portal HLV xem lịch & nhập InBody...]
-- *(Chèn hình ảnh giao diện tại đây)*
+- [Bổ sung mô tả và ảnh các màn lễ tân/check-in, POS bán hàng...]
+
+**Phần Vỹ — lịch dạy và InBody (KB6):** PT chỉ thấy lịch của mình. Chọn lịch `DaDat`, nhập nội dung/tiến độ và xác nhận hoàn thành; API tải lại trạng thái, mã buổi và số buổi sau transaction. PT có thể thêm hoặc sửa đúng mã InBody của buổi hoàn thành; BMI do SQL tính. PT khác, học viên không khớp và hoàn thành lặp đều bị từ chối, dữ liệu giữ nguyên.
+
+![PT sửa InBody sau hoàn thành, số buổi giữ nguyên và BMI được tính lại](images/task8-vy/2026-11-29/xac-nhan-final/05-sua-inbody-cookie.png)
+
+Lượt 29/11 dùng form đăng nhập/cookie thật, engine SQL Server 2022 Express `16.0.1220.3`, compatibility 160: 14 ca đạt, 31 truy vấn đối soát, năm ảnh. Hoàn thành làm số buổi 12→11, một chi tiết và một khoản hoa hồng 8.333đ theo giá bán trong hóa đơn 1.000.000đ/12 buổi, không lấy giá danh mục hiện tại; thêm/sửa InBody cho BMI 22,49→23,53 và không đổi số buổi/hoa hồng. Hai phiên cookie tranh cùng ca trả một 201/một 409. CSDL, API, Vite, Edge và cache của lượt thử đã dọn. [Minh chứng đầy đủ](images/task8-vy/2026-11-29/xac-nhan-final/doi-soat-sql.json), [xác nhận xóa CSDL](images/task8-vy/2026-11-29/xac-nhan-final/cleanup.json).
+
+Đây là kiểm thử phần Vỹ trong app chung, chưa phải nghiệm thu tất cả năm vai trò hoặc HTTP qua SQL service login ít quyền thật. Ngày tập 02/12 là dữ liệu thử cho lượt 29/11; SQL hiện chưa quy định giờ sớm nhất hoàn thành, nên không suy kết luận về điều kiện giờ từ ảnh này.
 
 ### 6.3. Phân hệ Quản lý & Ban Giám đốc (Admin Dashboard)
 - [Mô tả các màn hình: Dashboard occupancy trực tiếp, Biểu đồ doanh thu 12 CN, Quản lý nhân sự...]
 - *(Chèn hình ảnh giao diện tại đây)*
 
 ### 6.4. Kiến trúc hệ thống và Hướng dẫn triển khai
-- **Kiến trúc công nghệ sử dụng:** [Frontend, Backend API, Database SQL Server]
+- **Kiến trúc công nghệ sử dụng:** React 18/Vite 5 tại `web/frontend/`, Node.js/Express 5 tại `web/backend/`, SQL Server 2022. Các module dùng backend, pool SQL và xác thực chung; module PT ở `web/backend/src/modules/pt/`.
 - **Hướng dẫn cài đặt và chạy thử nghiệm:**
   1. [Bước 1: Chạy script tạo CSDL và nạp dữ liệu...]
   2. [Bước 2: Cấu hình connection string...]
   3. [Bước 3: Khởi động Backend API...]
   4. [Bước 4: Khởi động giao diện Website...]
+
+Phần PT có [hướng dẫn đăng nhập demo chung](../../web/backend/docs/dang-nhap-demo.md) và [runner tái lập có kiểm thử](../../scripts/test-task8-pt-seed-chung.ps1). Runner tự nạp seed Task 5 vào CSDL GUID mới, dùng tài khoản trong bộ nhớ, khởi động app/Vite trên cổng riêng và Edge ẩn, chạy luồng PT rồi dọn tài nguyên. Nó không sửa `.env`, không thay tài khoản local hoặc ghi vào CSDL demo đang có. Phụ thuộc: Node.js 22.12 trở lên, dependencies theo hai lockfile, ODBC Driver 17, Edge và quyền tạo/xóa CSDL thử. Khi chạy trong sandbox không chuyển tiếp được Windows Authentication (SSPI), cần chạy lệnh kiểm thử trong ngữ cảnh Windows được cấp quyền; không thay bằng dữ liệu giả hoặc ghi nhận ca đó đạt.
 
 ---
 
