@@ -2,11 +2,13 @@ import { Router } from 'express';
 import { ApiError, errorHandler } from '../../utils/api-errors.mjs';
 import { fields, id, qr } from '../../utils/huy-validation.mjs';
 import { requireHuySession } from '../../middleware/huy-session.mjs';
+import { mountCheckInReportRoutes } from './reports.mjs';
 
 export function createCheckInRouter({ repository, sessionRepository, authenticate }) {
   if (!repository || typeof authenticate !== 'function') throw new TypeError('Cần repository và authenticate.');
   const router = Router();
   router.use(authenticate, requireHuySession(sessionRepository));
+  mountCheckInReportRoutes(router, repository);
   const gate = async (req, gateId) => {
     if (!['LeTan', 'QuanLy', 'ThietBi'].includes(req.principal.role)) throw new ApiError(403, 'FORBIDDEN', 'Vai trò hiện tại không được vận hành cổng.');
     const gates = await repository.getGates(req.principal);

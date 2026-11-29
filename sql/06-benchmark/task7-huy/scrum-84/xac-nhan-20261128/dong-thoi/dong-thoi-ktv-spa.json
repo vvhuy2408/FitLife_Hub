@@ -1,0 +1,125 @@
+{
+  "SourceCommit": "7e84051e9671546f3b7994911f72c6a84f52ec0d",
+  "SourceHashes": [
+    {
+      "Path": "sql/05-trigger/trg-lich-su-dieu-chuyen-check-overlap.sql",
+      "SHA256": "36B71F21C13CB9E8E465928B8B90B62273F1D0171A3ACACF4605AE99C4F780D3"
+    },
+    {
+      "Path": "sql/04-procedure-function/sp-dieu-chuyen-nhan-su.sql",
+      "SHA256": "BEEADA46043F41CA1DA07C91C8E58E85AF1E0A58856D890B759592BB0660D11E"
+    },
+    {
+      "Path": "sql/04-procedure-function/sp-dat-lich-hen-spa.sql",
+      "SHA256": "419CE438607CD018AF494E8B153BFB6A76EE4F9DF8C3299928DF8C67CC2B5F7A"
+    }
+  ],
+  "Status": "PASS",
+  "Database": "FitLife_Ghep_Huy_1ef6176fdc1943b8a26aa9ef09accb73",
+  "Cases": [
+    {
+      "FinishedUTC": "2026-11-28T10:16:02.6528720Z",
+      "Appointments": null,
+      "ObservedBlocking": {
+        "session_id": 80,
+        "blocking_session_id": 76,
+        "wait_type": "LCK_M_U",
+        "wait_resource": "KEY: 40:72057594050314240 (51b0f67199c7)"
+      },
+      "Input": {
+        "Procedure": "dbo.sp_DieuChuyenNhanSu",
+        "HV": 15,
+        "Mode": "ORIGINAL",
+        "CN": 3,
+        "NewCN": 2,
+        "NV": 51,
+        "KTV": 39
+      },
+      "Before": {
+        "MaNV": 39,
+        "MaCN": 3,
+        "NgayBatDau": "2024-03-01T00:00:00",
+        "NgayKetThuc": null
+      },
+      "Status": "PASS",
+      "After": [
+        {
+          "MaNV": 39,
+          "MaCN": 3,
+          "NgayBatDau": "2024-03-01T00:00:00",
+          "NgayKetThuc": "2026-11-30T00:00:00"
+        },
+        {
+          "MaNV": 39,
+          "MaCN": 2,
+          "NgayBatDau": "2026-12-01T00:00:00",
+          "NgayKetThuc": null
+        }
+      ],
+      "BookingCode": 1205,
+      "InvalidAppointments": 0,
+      "TransferCode": 0,
+      "Mode": "ORIGINAL",
+      "StartedUTC": "2026-11-28T10:15:56.2075577Z",
+      "Ticket": 53,
+      "DayVN": "20261201",
+      "Sessions": [
+        76,
+        80
+      ]
+    },
+    {
+      "FinishedUTC": "2026-11-28T10:16:05.8509038Z",
+      "Appointments": {
+        "MaLichSpa": 1,
+        "MaHV": 16,
+        "MaHD": 54,
+        "MaKTV": 43,
+        "MaCN": 7,
+        "NgayHen": "2026-12-01T00:00:00",
+        "TrangThai": "DaDat"
+      },
+      "ObservedBlocking": {
+        "session_id": 80,
+        "blocking_session_id": 76,
+        "wait_type": "LCK_M_U",
+        "wait_resource": "KEY: 40:72057594050314240 (3882dd7b619d)"
+      },
+      "Input": {
+        "Procedure": "dbo.sp_DieuChuyenNhanSu_LockKtv_Test84",
+        "HV": 16,
+        "Mode": "FIXTURE_LOCK_KTV_FIRST",
+        "CN": 7,
+        "NewCN": 8,
+        "NV": 52,
+        "KTV": 43
+      },
+      "Before": {
+        "MaNV": 43,
+        "MaCN": 7,
+        "NgayBatDau": "2024-03-01T00:00:00",
+        "NgayKetThuc": null
+      },
+      "Status": "PASS",
+      "After": {
+        "MaNV": 43,
+        "MaCN": 7,
+        "NgayBatDau": "2024-03-01T00:00:00",
+        "NgayKetThuc": null
+      },
+      "BookingCode": 0,
+      "InvalidAppointments": 0,
+      "TransferCode": 56215,
+      "Mode": "FIXTURE_LOCK_KTV_FIRST",
+      "StartedUTC": "2026-11-28T10:16:02.7304585Z",
+      "Ticket": 54,
+      "DayVN": "20261201",
+      "Sessions": [
+        76,
+        80
+      ]
+    }
+  ],
+  "Scope": "Main booking cloned with only a post-KTV WAITFOR hook; original transfer vs test-only KTV-first transfer clone",
+  "Server": "localhost"
+}

@@ -1,7 +1,9 @@
 import { rows } from '../../utils/sql-results.mjs';
+import { createCheckInReportsRepository } from './reports-repository.mjs';
 export function createCheckInRepository(pool, sql) {
   const request = () => pool.request();
   return {
+    ...createCheckInReportsRepository(pool, sql),
     async getGates(p) {
       return rows(await request().input('MaCN', sql.Int, p.maCN ?? null).input('Gate', sql.Int, p.maThietBi ?? null).query(`
         SELECT MaThietBi,MaCN,TenThietBi,TrangThai FROM dbo.THIET_BI

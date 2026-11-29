@@ -1,0 +1,98 @@
+﻿[
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\scripts\\task7-kb1-seed-chung.sql",
+        "Hash":  "E00A8C6B99FB4D4FF32E00963417FB15B687E0EE8AA3C16FC66698EA2F623F74"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\scripts\\task7-kb7-chuan-bi.sql",
+        "Hash":  "02B72244B607EE47053C5046310FCB6291D4C9D3898F0744440F2E1FEA2D0201"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\scripts\\test-task7-demo.ps1",
+        "Hash":  "C085F61B0EA50DFEC22ACB052968521CD69DA0FA55ED067442E7FB2B75786199"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\scripts\\nap-task5-chung.ps1",
+        "Hash":  "0FB7776EB8D1767291C7298C8ED5CDA3D6E9C29986429BC3B2C046D60FD2E456"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\01-schema\\Final.sql",
+        "Hash":  "B7C7EF7769BDCBFCF3F8965B65F58B4048A107849263D12DFEED1B5111C6CE04"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\data-gen\\danh-muc-dich-vu-spa.sql",
+        "Hash":  "0CB8971ED0BE63BF16F0A60B449751E87ABF764722430C26F3EEBC1FF32C623B"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\data-gen\\data-chi-nhanh.sql",
+        "Hash":  "FB704C4D79B2D0947DC2DF5A42762699EE8320F3C96F0F2CC612EEE6FEA17CCE"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\data-gen\\task5-hoi-vien-goi.sql",
+        "Hash":  "A2495084DC01DA88F4F43451CE18CD18F4E0F96764CD5746517B15FF6DA203CD"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\data-gen\\task5-hoi-vien-kb3.sql",
+        "Hash":  "50B1F976288C56D5CCD6C017F350443C9BAC87C054338259643E5D6181BB3859"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\data-gen\\task5-hoa-don-kho-loyalty.sql",
+        "Hash":  "7F47A853ACC3272F40D6DFABDEB88469AA7116792544A80F9C605086BDFABCAB"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\data-gen\\task5-dang-ky-the-checkin.sql",
+        "Hash":  "3E4132564D7372F73F0A47E0A15EDB3F9BAE8F1CC43C3EC7107627C70459AD8A"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\data-gen\\task5-pt-danh-muc.sql",
+        "Hash":  "37E481D367D9F5DA1ABAB7C0F245EA949E8E0F79EAF03BC5084AD8D45132A1C3"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\data-gen\\task5-pt-lich.sql",
+        "Hash":  "72587CE745C3B346DD4D6577C6BF7ABE011946928209BCC17FF268987E752491"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\04-procedure-function\\sp-tao-dang-ky-goi-hoi-vien.sql",
+        "Hash":  "E90492F745BA808DDA923F0D85749BB7CD5BE49648BF7AD17020B185467D2BEE"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\04-procedure-function\\sp-kiem-tra-check-in-hoi-vien.sql",
+        "Hash":  "CE2EE9D0B26026BA2F97BA00B95AD1D18487C979E6A69DBE30A65EDA492FBD28"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\05-trigger\\trg-giu-quyen-loi-goi-hoi-vien.sql",
+        "Hash":  "0A0DC25103C25C5F5612F28E87BCC01DE4232911C6AC7958195CD56975E3B67E"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\06-benchmark\\kb7-checkin.sql",
+        "Hash":  "0EBBB55CECE1139BDEC446E65989C827451D62A1222592132704680611C014EF"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\06-benchmark\\kb7-pt-danh-gia.sql",
+        "Hash":  "5ECF73831E352736DE2DFA19ED0FB1EDD76E1BEE767F06A175052896198ADF21"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\06-benchmark\\kb7-inbody.sql",
+        "Hash":  "E42CF43EB6BD3DC0E44132E0832B8983A8588186B43C71C4F8A6AEF1DE595BB2"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\06-benchmark\\kb7-goi.sql",
+        "Hash":  "1C3659412B8CE4A63A3824ACA51BA5DF50C9887BAF1E27C9969D08173DB0206C"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\04-procedure-function\\sp-hoan-thanh-buoi-pt.sql",
+        "Hash":  "6C48A3842F7C0B1FDE408BE2A285CD3FEBC7B134A65817FD3938795FF9C07932"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\04-procedure-function\\sp-luu-inbody.sql",
+        "Hash":  "BCC061548D8976651A3817409E5C09971D3E4E3E73E67DF7E62306DCAC092A73"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\04-procedure-function\\sp-gui-danh-gia-pt.sql",
+        "Hash":  "1B8583F8D1D1889E8C7A1488A5F1B60302C25C4EC687FCFFDD18BC8E157B1BC1"
+    },
+    {
+        "Path":  "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\05-trigger\\task7-bao-ve-pt.sql",
+        "Hash":  "888278D7184735503AFA2D76BEA54E64C686E5D9864E1C258BB3F96599617AD9"
+    }
+]

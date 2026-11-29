@@ -1,0 +1,42 @@
+{
+  "Source": "data-gen/task7-hoi-vien-tich-hop.sql",
+  "Status": "PASS",
+  "Manifest": {
+    "LE_TAN": 50,
+    "VE_1": 49,
+    "GOI_TRON": 1,
+    "VE_2": 50,
+    "THE_A": 8,
+    "GOI_SPA": 3,
+    "HV_B": 16,
+    "CN": 2,
+    "GOI_PT": 2,
+    "KTV": 38,
+    "VE_4": 52,
+    "LE_TAN_KHAC": 51,
+    "DK_A": 8,
+    "HV_A": 15,
+    "DK_B": 9,
+    "THE_B": 9,
+    "CM": 1,
+    "CA": 1,
+    "CN_KHAC": 3,
+    "VE_3": 51
+  },
+  "Scope": "NEW integration clone, not shared team database",
+  "Inputs": {
+    "MaCN": 2,
+    "MaLeTan": 50,
+    "MaGoiSpa": 3,
+    "MaGoiTron": 1,
+    "MaCa": 1,
+    "MaKTV": 38,
+    "CsdlThu": "N'FitLife_Ghep_Huy_5f179d5beb41440caa3bb2de49914df4'",
+    "MaGoiPT": 2,
+    "MaCNKhac": 3,
+    "MaChuyenMon": 1,
+    "MaLeTanKhac": 51
+  },
+  "Readback": "[{\"HoSo\":16,\"HoaDon\":52,\"DangKy\":9,\"The\":9,\"Tien\":34880000}]",
+  "Database": "FitLife_Ghep_Huy_5f179d5beb41440caa3bb2de49914df4"
+}

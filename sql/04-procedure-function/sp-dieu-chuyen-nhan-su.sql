@@ -1,4 +1,4 @@
-USE FitLifeHubDB;
+﻿USE FitLifeHubDB;
 GO
 
 CREATE OR ALTER PROCEDURE dbo.sp_DieuChuyenNhanSu
@@ -21,6 +21,14 @@ BEGIN
     -- Sử dụng khóa UPDLOCK, HOLDLOCK để ngăn ngừa Lost Update và hiện tượng đọc bóng ma (Phantom Read).
     BEGIN TRY
         BEGIN TRANSACTION;
+
+        -- Đồng bộ thứ tự khóa với sp_DatLichHenSpa: KTV trước NHAN_SU/công tác.
+        -- Khóa giữ đến hết giao dịch, tránh vòng chờ công tác -> KTV -> công tác.
+        -- Nhân sự không phải KTV không có dòng cần khóa ở bảng này.
+        DECLARE @MaKTV_Khoa INT;
+        SELECT @MaKTV_Khoa = MaKTV
+        FROM dbo.KY_THUAT_VIEN WITH (UPDLOCK, HOLDLOCK)
+        WHERE MaKTV = @MaNV;
 
         -- 2.1. Kiểm tra nhân sự cần điều chuyển có tồn tại trong hệ thống hay không
         DECLARE @HoTenNV NVARCHAR(100);

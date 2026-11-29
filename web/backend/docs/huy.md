@@ -1,5 +1,57 @@
 # Task 8 — Huy: API check-in, lịch sử và đánh giá hội viên
 
+## CN04/CN05 — Check-in theo giờ và hội viên cần chăm sóc (28/11/2026)
+
+- Đăng nhập **quản lý chi nhánh → Kiểm Soát Cổng → DS Check-in & Cảnh báo (CN04, CN05)**. Chỉ quản lý đang công tác hợp lệ được đọc. Chi nhánh lấy từ phiên, không nhận mã chi nhánh/vai trò/nhân sự từ query. Lễ tân tiếp tục dùng CN01/CN07 và quét cổng; tab CN04/CN05 không hiện cho lễ tân trong chế độ đăng nhập chung.
+- CN04 chọn ngày Việt Nam và khung giờ nguyên `[từ,đến)`, mặc định 0–24. Gồm giờ đầu, không gồm giờ cuối; không chọn qua đêm. Có biểu đồ số lượt theo giờ, tổng lượt, số hội viên khác nhau trong cả khung giờ, tên/mã cổng và giờ vào VN. Giữ các lượt lặp của cùng hội viên. Đây là **lượt vào, không phải số khách đang có mặt** vì không có check-out.
+- CN05 lấy ngày hiện tại từ SQL Server theo UTC+7. Nhóm sắp hết: Trọn gói đang hiệu lực còn 0–7 ngày; PT đang hiệu lực còn 1–3 buổi (số buổi còn lại, không trừ giữ chỗ). Nhóm vắng lâu: đã từng đến và lần cuối từ 30 ngày trước; chưa từng đến thì đăng ký đang hiệu lực đã bắt đầu **trên 30 ngày**. Lần vào cuối xét toàn chuỗi. Không lấy gói chưa bắt đầu, hủy, hết hạn/hết buổi hoặc vé Spa.
+- Giữ quy ước SP Task 7 hiện tại: **Trọn gói theo chi nhánh hồ sơ; PT theo chi nhánh gói PT**. Một hội viên có thể xuất hiện ở cả hai cơ sở cho hai loại dịch vụ khác nhau. Huy hỏi đề xuất thực tế trong lúc triển khai; đề xuất là giữ trách nhiệm theo từng dịch vụ, đã ghi rõ trên UI. Quy ước này khác `BR-CN05-01` trong đặc tả cũ (mọi gói theo chi nhánh hồ sơ); chưa tự sửa đặc tả/báo cáo hoặc ghi là nhóm đã phê duyệt thay đổi nghiệp vụ.
+- CN05 hiển thị một dòng/đăng ký; thống kê riêng số đăng ký và số hội viên khác nhau ở từng nhóm, không cộng hai nhóm thành số hội viên duy nhất. CN04 và mỗi nhóm CN05 phân trang riêng 50 dòng; số tổng/biểu đồ tính trên toàn bộ kết quả. Phân trang thực hiện tại lớp API sau khi SP đọc kết quả, chưa phải tối ưu truy vấn phân trang SQL hoặc kết quả đo hiệu năng trên dữ liệu lớn.
+- Đọc CN04/CN05 độc lập; lỗi một phần không biến thành danh sách rỗng thành công hoặc che phần còn lại. Đổi bộ lọc/phiên hủy request cũ, bỏ phản hồi muộn và ẩn dữ liệu thuộc phạm vi cũ. Nút **Tải lại danh sách** tải lại cả hai phần. Các chức năng này chỉ đọc; không gửi tin nhắn hoặc sửa hồ sơ/gói.
+
+API trong backend chung, module `check-in`:
+
+- `GET /api/check-in/theo-gio?ngay=YYYY-MM-DD&tuGio=0&denGio=24&trang=1` gọi `dbo.sp_DanhSachCheckInTheoGio`, trả `DanhSach`, `TongHopGio`, `TongLuot`, `TongHoiVien`, `Trang`, `TongTrang` và các bộ lọc đã áp dụng.
+- `GET /api/check-in/can-cham-soc?trangSapHet=1&trangVang=1` dùng `dbo.sp_HoiVienCanChamSoc`, bổ sung tên gói/ngày bắt đầu/chi nhánh và số ngày vắng. Trả ngày SQL hiện tại cùng hai nhóm `SapHet`/`Vang`; mỗi nhóm có `DanhSach`, `TongHoiVien`, `TongDangKy`, `Trang`, `TongTrang`.
+
+Chuẩn bị CSDL demo đang dùng: cài `sql/04-procedure-function/task7-tra-cuu-hoi-vien.sql` sau schema `Final.sql`. Nếu dùng login dịch vụ ít quyền, cài `src/modules/hoi-vien/quyen-service-huy.sql` rồi `src/modules/check-in/quyen-service-reports.sql`, gán user dịch vụ vào `fitlife_huy_api` (quyền SELECT/EXECUTE cần thiết, không ghi trực tiếp bảng). Cần nhân sự `QuanLy` và công tác hiện tại đúng chi nhánh. Tạo tài khoản bằng `npm run login-account -- <ten-dang-nhap> NhanSu <MaNV>` theo [hướng dẫn đăng nhập chung](dang-nhap-demo.md); không tự tạo tài khoản/mật khẩu dùng chung trong Git. `demo:setup:huy` đã bổ sung cài SP đọc cho CSDL demo mới; chưa chạy lại setup này và chưa thêm quản lý vào seed nhỏ của setup. Runner tự kiểm thử bên dưới tự chuẩn bị quản lý trong CSDL GUID riêng.
+
+```powershell
+# web/backend
+npm test
+npm run test:sql:cn04-cn05
+npm run test:browser:cn04-cn05
+# web/frontend
+npm run test:huy
+npm run build
+```
+
+Kết quả 28/11/2026: backend 108/108, React Huy/PT 35/35 (CN04/CN05 6 ca), HTTP/SQL CN04/CN05 8/8 (7 nhóm), Edge + seed Task 5 chung 1/1. Hồi quy SQL CN01/CN07/CN06/CN03 32/32; build và diff check đạt, còn cảnh báo bundle >500 kB. Browser dùng bản seed trong CSDL GUID và thêm fixture quản lý/hội viên/gói/lượt vào, kiểm UI lọc `[17,20)`/`[20,24)`, biểu đồ, phân trang 50 dòng, tiêu chí CN05 và dữ liệu check-in không đổi. Ảnh/JSON: `web/backend/.local/cn04-cn05-shared-seed/` (ignored). SQL thực tế 2025 `17.0.1155.3`, compatibility 160; chưa native 2022, chưa HTTP bằng login SQL dịch vụ ít quyền thật, chưa benchmark. Quyền role kiểm metadata bằng user `WITHOUT LOGIN`. Không sửa CSDL nhóm hoặc `.env` của máy; không thay các SP nghiệp vụ hiện có, job/báo cáo chuỗi của Mỹ.
+
+## CN03 — Hội viên gia hạn gói trực tuyến (28/11/2026)
+
+- Đăng nhập tài khoản **hội viên → Gia hạn gói (CN03)**. Chọn đăng ký đã bắt đầu, chưa hủy; chọn một gói Trọn gói/PT cùng loại, voucher đã đổi (nếu có), VNPay hoặc Thẻ. Không gia hạn vé Spa, không thu tiền mặt online. Giữ kiểu card/form/nút và màu hiện có.
+- **Thanh toán mô phỏng**, chưa tích hợp ngân hàng/VNPay thật. Giao diện và hộp xác nhận ghi rõ không chuyển tiền thật. Xác nhận tạo hóa đơn, đăng ký và Loyalty trong CSDL demo bằng transaction hiện có của Quyên/Huy; không có gateway callback hay chứng cứ thu tiền thật.
+- Dùng lại các API `/api/ban-goi`: danh mục gói; `hoi-vien/:maHV/gia-han`, `voucher`, `hoa-don?soDong=50`; POST `hoa-don`; GET `hoa-don/:maHD`. Không thêm backend riêng hoặc sửa SQL nghiệp vụ. Body ghi chỉ có `phuongThucTT`, `maDKGiaHan`, `danhSachGoi: [{maGoi,soLuong:1}]` và `maDoi` tùy chọn. Danh tính, chi nhánh, giá và ngày hiệu lực do server xác định.
+- Cần thẻ đang hoạt động. Trọn gói còn hạn nối sau cả chuỗi đã mua; gói hết hạn bắt đầu ngày thanh toán VN. PT tạo đăng ký riêng, giữ chi nhánh PT cũ và số buổi cũ. Kết quả hiển thị mã hóa đơn, tiền/điểm thực tế, mã/ngày/số buổi đăng ký mới; tải lại các thẻ gói ở đầu trang.
+- Không tự retry POST. Nếu đã nhận MaHD nhưng chưa đọc được chi tiết, chỉ **Đọc lại hóa đơn**. Khi mất phản hồi/500/kết quả không hợp lệ, chặn ghi tiếp, giữ cờ đối chiếu theo hội viên trong bộ nhớ và `sessionStorage` (nếu trình duyệt cho phép), kể cả đổi tab hoặc tải lại trang. Tải lại hóa đơn, mở hóa đơn online phù hợp rồi xác nhận **Đã đối chiếu, kết thúc lượt này**. Không thấy hoặc chưa chắc đúng giao dịch thì liên hệ lễ tân. Đây là phục hồi thủ công cho demo; API hiện chưa có idempotency key để bảo đảm chống trùng trên mọi thiết bị/phiên.
+- API danh sách chỉ trả tối đa 50 hóa đơn gần nhất. Không thấy giao dịch trong danh sách không chứng minh giao dịch chưa ghi. Phản hồi cũ khi đổi phiên không được hiển thị cho hội viên mới.
+
+Chuẩn bị trên CSDL demo: schema `Final.sql`; theo thứ tự `sql/04-procedure-function/sp-tao-dang-ky-goi-hoi-vien.sql`, `sp-thanh-toan-chung-hoa-don.sql`, `sp-thanh-toan-goi-hoa-don.sql`, `task7-tra-cuu-ban-goi.sql`. Cần danh mục gói, hồ sơ/Loyalty, đăng ký cũ và thẻ hoạt động. `demo:setup:huy` đã có các SP này. Nếu dùng SQL login dịch vụ ít quyền, cần quyền của phân hệ bán gói trong `task7-quyen-hoa-don.sql` (role `flh_api`, cùng các phụ thuộc nêu trong file), ngoài quyền Huy/auth hiện có; không cấp ghi trực tiếp bảng.
+
+Lặp lại kiểm thử từ thư mục tương ứng:
+
+```powershell
+# web/frontend
+npm run test:huy
+npm run build
+# web/backend — SQL Server local; mỗi runner chỉ tạo/xóa CSDL GUID riêng
+npm test
+npm run test:sql:cn03
+npm run test:browser:cn03
+```
+
+Kết quả 28/11/2026: backend 102/102; React Huy/PT/CN01/CN07/CN06/CN03 29/29 (CN03 8 ca); HTTP/SQL CN03 8/8 (7 nhóm); Edge headless + seed Task 5 chung 1/1; build đạt, còn cảnh báo bundle >500 kB. SQL thực tế 2025 `17.0.1155.3`, compatibility 160; chưa native SQL Server 2022 hoặc HTTP bằng login SQL dịch vụ ít quyền thật. Browser thêm hai hồ sơ riêng vào bản seed trong CSDL GUID, mua gói/cấp thẻ qua API thật rồi thao tác UI gia hạn Trọn gói/PT, chủ động làm mất phản hồi sau commit, tải lại trang và đối chiếu hóa đơn mà không gửi lại POST. Ảnh/JSON nằm trong `web/backend/.local/cn03-shared-seed/` (không commit). Không sửa CSDL nhóm hay `.env` đang dùng.
 ## SCRUM-92 cập nhật ngày 28/11/2026
 
 Đã kiểm thử code 3fbb171 trên Edge, API chung và SQL Server 2022 Developer 16.0.1000.6, compatibility 160. Nhãn kết quả quét, nhật ký cổng và lịch sử hội viên hiển thị “Giờ vào (UTC+7)”.

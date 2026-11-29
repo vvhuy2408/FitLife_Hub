@@ -1,0 +1,18 @@
+{
+  "Change": "Strip USE only, install official candidate in isolated database",
+  "Commit": "7e84051e9671546f3b7994911f72c6a84f52ec0d",
+  "Sources": [
+    {
+      "SavedSHA256": "F645E4EFDBEDD19B2EB8B12DFD7E844D522F4E446D038987F0EDA47EB2774557",
+      "Source": "D:\\Huy\\hk7\\CSDLNC\\project\\_artifacts\\scrum84-main-20261128\\sql\\05-trigger\\trg-lich-su-dieu-chuyen-check-overlap.sql",
+      "Path": "sql/05-trigger/trg-lich-su-dieu-chuyen-check-overlap.sql",
+      "SHA256": "36B71F21C13CB9E8E465928B8B90B62273F1D0171A3ACACF4605AE99C4F780D3"
+    },
+    {
+      "SavedSHA256": "CDA4B62F3AB1A3C755B19D0FB77A39C0A5B43849529ABCFE9B4FFFF4B7315EBF",
+      "Source": "D:\\Huy\\hk7\\CSDLNC\\project\\FitLife_Hub-task7-huy\\sql\\04-procedure-function\\sp-dieu-chuyen-nhan-su.sql",
+      "Path": "sql/04-procedure-function/sp-dieu-chuyen-nhan-su.sql",
+      "SHA256": "26CA681D9D4525FD4ED4C4D6EEF8E64D645AC6561335B73C32C5D5C022135016"
+    }
+  ]
+}
