@@ -3,7 +3,7 @@
 Mô tả màn hình bán gói để dựng web demo. Mọi thao tác gọi thủ tục SQL có sẵn; web không tự INSERT/UPDATE bảng.
 
 - Ghi hóa đơn: `dbo.sp_LapHoaDonGoi` ([sp-thanh-toan-goi-hoa-don.sql](sp-thanh-toan-goi-hoa-don.sql)).
-- Đọc dữ liệu cho màn hình: 5 thủ tục trong [task7-tra-cuu-ban-goi.sql](task7-tra-cuu-ban-goi.sql).
+- Đọc dữ liệu cho màn hình: 6 thủ tục trong [task7-tra-cuu-ban-goi.sql](task7-tra-cuu-ban-goi.sql) (`sp_HoaDonCuaHoiVien` thêm ở SCRUM-90).
 - Cài trên CSDL đã có Final.sql, dữ liệu Task 5 và các file thanh toán theo [huong-dan-task6-hoa-don.md](huong-dan-task6-hoa-don.md), sau đó chạy `task7-tra-cuu-ban-goi.sql`.
 
 ## 1. Vai trò và thao tác
@@ -22,7 +22,7 @@ Mô tả màn hình bán gói để dựng web demo. Mọi thao tác gọi thủ
 1. **Tìm hội viên.** Ô tìm theo SĐT, CCCD hoặc tên → `EXEC dbo.sp_TimHoiVienBanGoi @TuKhoa`.
    Hiện: họ tên, SĐT, chi nhánh đăng ký, thẻ đang hoạt động (có/không), hạng, điểm. Chọn một hội viên.
 2. **Chọn loại giao dịch:** Mua mới / Gia hạn / Vé Spa lẻ.
-3. **Gia hạn:** hiện danh sách `EXEC dbo.sp_DangKyCoTheGiaHan @MaHV` (gói, ngày bắt đầu, ngày hết hạn, số buổi còn lại, còn hiệu lực). Chọn một đăng ký → `MaDKGiaHan`.
+3. **Gia hạn:** hiện danh sách `EXEC dbo.sp_DangKyCoTheGiaHan @MaHV` (gói, ngày bắt đầu, ngày hết hạn, số buổi còn lại, còn hiệu lực, `ChuaBatDau`), gồm cả Trọn gói đã mua trước chưa bắt đầu. Web hiện một dòng Trọn gói: gói có `NgayHetHan` xa nhất nếu còn hiệu lực, nếu không thì gói hết hạn gần nhất; khi gia hạn gửi `MaDKGiaHan` là đăng ký đã bắt đầu có hạn xa nhất. Gói PT hiện từng dòng, ẩn PT hết buổi nếu còn PT cùng chi nhánh.
 4. **Chọn gói.** `EXEC dbo.sp_DanhSachGoiBan @LoaiGoi` (để trống = tất cả). Hiện tên, loại, thời hạn tháng hoặc số buổi PT, giá.
    - Mua mới: chọn một hoặc nhiều gói Trọn gói/PT, mỗi gói có số lượng.
    - Gia hạn: đúng **1 gói, số lượng 1, cùng loại** với đăng ký đã chọn (Trọn gói ↔ Trọn gói, PT ↔ PT).
@@ -90,11 +90,13 @@ Mọi bước (hóa đơn, chi tiết, đăng ký gói, voucher, điểm, chi ti
 
 | Bảng | Cột chính | Hiển thị |
 | --- | --- | --- |
-| 1. Đầu hóa đơn | `MaHD`, `NgayLapVN`, `HoiVien`, `TenCN`, `NguoiLap`, `KenhBan`, `PhuongThucTT`, `TongTien`, `GiamGia`, `ThanhTien`, `DiemCong` | Thông tin hóa đơn, số tiền, điểm được cộng |
+| 1. Đầu hóa đơn | `MaHD`, `NgayLapVN`, `HoiVien`, `TenCN`, `NguoiLap`, `KenhBan`, `PhuongThucTT`, `TongTien`, `GiamGia`, `ThanhTien`, `MaDoi`, `TenVoucher`, `GiaTriVoucher`, `DiemCong` | Thông tin hóa đơn, số tiền, voucher đã dùng (`GiamGia` có thể nhỏ hơn `GiaTriVoucher` khi voucher lớn hơn tiền hàng), điểm được cộng |
 | 2. Dòng hóa đơn | `TenHang`, `SoLuong`, `DonGia`, `ThanhTienDong` | Bảng các gói đã mua |
 | 3. Đăng ký tạo ra | `MaDK`, `TenGoi`, `NgayBatDau`, `NgayHetHan`, `SoBuoiTong` | Gói có hiệu lực từ ngày nào; vé Spa không có dòng |
 
 Hạng hội viên **không đổi ngay** sau thanh toán; job 00:00 xét hạng. Màn hình không nên hiện "đã lên hạng".
+
+Hóa đơn gần đây của hội viên (SCRUM-90): `EXEC dbo.sp_HoaDonCuaHoiVien @MaHV, @MaCN, @SoDong` trả `MaHD`, `NgayLapVN`, `MaCN`, `TenCN`, `KenhBan`, `PhuongThucTT`, `TongTien`, `GiamGia`, `ThanhTien`, `MaDoi`, `TenVoucher`, `SoDangKy`, mới nhất trước. Lễ tân truyền chi nhánh trong phiên; `@MaCN = NULL` lấy mọi chi nhánh. `@SoDong` 1–50 (lỗi 59411).
 
 ## 6. Lỗi
 
@@ -102,16 +104,16 @@ Thủ tục báo lỗi bằng `THROW` với mã và câu tiếng Việt. Web hi�
 
 | Mã | Khi nào | Cách xử lý trên form |
 | --- | --- | --- |
-| 57003, 57004 | Tài khoản đăng nhập không phải lễ tân hoặc không công tác ở chi nhánh | Báo lỗi phân quyền |
-| 57013–57016 | Voucher sai chủ, chưa tới lúc dùng, hết hạn, đã dùng | Bỏ chọn voucher, tải lại danh sách voucher |
-| 57201, 57207 | Phương thức sai; Online chọn tiền mặt | Chặn sẵn trên form |
-| 57204, 57205 | Chưa chọn gói hoặc số lượng ≤ 0 | Chặn sẵn trên form |
-| 57214, 57215 | Trộn vé Spa với gói tập; vé Spa số lượng khác 1 | Chặn sẵn trên form |
+| 59003, 59004 | Tài khoản đăng nhập không phải lễ tân hoặc không công tác ở chi nhánh | Báo lỗi phân quyền |
+| 59013–59016 | Voucher sai chủ, chưa tới lúc dùng, hết hạn, đã dùng | Bỏ chọn voucher, tải lại danh sách voucher |
+| 59201, 59207 | Phương thức sai; Online chọn tiền mặt | Chặn sẵn trên form |
+| 59204, 59205 | Chưa chọn gói hoặc số lượng ≤ 0 | Chặn sẵn trên form |
+| 59214, 59215 | Trộn vé Spa với gói tập; vé Spa số lượng khác 1 | Chặn sẵn trên form |
 | 52606 | Online mà không chọn đăng ký gia hạn | Bắt chọn đăng ký |
 | 52607 | Online nhưng hội viên không có thẻ hoạt động | Báo liên hệ quầy |
 | 52608, 52609 | Gia hạn nhiều gói, khác loại, đăng ký chưa bắt đầu hoặc đã hủy | Lọc danh sách gói theo loại của đăng ký |
-| 52610 | Mua mới Trọn gói khi còn Trọn gói hiệu lực | Gợi ý chuyển sang gia hạn |
-| 57401, 57402 | Từ khóa tìm quá ngắn; hóa đơn không tồn tại | Báo lỗi |
+| 52610 | Gia hạn một Trọn gói đã hết hạn trong khi hội viên còn Trọn gói khác hiệu lực (mua mới không bị chặn, bắt đầu từ hôm nay; web cảnh báo dùng Gia hạn) | Gợi ý chọn đăng ký còn hiệu lực để gia hạn |
+| 59401, 59402 | Từ khóa tìm quá ngắn; hóa đơn không tồn tại | Báo lỗi |
 
 Danh sách đầy đủ ở mục "Mã lỗi" của [huong-dan-task6-hoa-don.md](huong-dan-task6-hoa-don.md).
 

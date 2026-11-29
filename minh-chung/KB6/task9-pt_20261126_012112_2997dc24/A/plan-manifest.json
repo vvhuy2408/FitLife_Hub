@@ -1,0 +1,12 @@
+[
+    {
+        "Path":  "S:\\Cơ sở dữ liệu nâng cao\\project\\FitLife_Hub\\minh-chung\\KB6\\task9-pt_20261126_012112_2997dc24\\A\\actual-plan_plan01.sqlplan",
+        "SHA256":  "1FD9082EE280D4F8BF61169993C43DD19E9998CCFB0C76BAAE5DF390D06540D6",
+        "HasActualCounters":  true
+    },
+    {
+        "Path":  "S:\\Cơ sở dữ liệu nâng cao\\project\\FitLife_Hub\\minh-chung\\KB6\\task9-pt_20261126_012112_2997dc24\\A\\actual-plan_plan02.sqlplan",
+        "SHA256":  "C08A2A07772F43679F17391EB7FF61B4FA35B3ABE45D1A374F26B3720E995907",
+        "HasActualCounters":  true
+    }
+]

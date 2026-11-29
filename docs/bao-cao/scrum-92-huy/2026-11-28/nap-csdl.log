@@ -1,0 +1,213 @@
+**********************
+PowerShell transcript start
+Start time: 20261128164930
+Username: ADMIN-PC\Admin
+RunAs User: ADMIN-PC\Admin
+Configuration Name:
+Machine: ADMIN-PC (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.dll -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+
+$ErrorActionPreference='Stop'
+$base='D:\Huy\hk7\CSDLNC\project\_artifacts\scrum92-sql2022-20261128-0bb81e11'
+$source=Join-Path $base 'source-main'
+$out=Join-Path $base 'review-3fbb171'
+$null=New-Item -ItemType Directory -Path $out
+$sha=git rev-parse HEAD
+$zip=Join-Path $out 'tested-source.zip'
+git archive --format=zip "--output=$zip" $sha -- web scripts sql data-gen
+if($LASTEXITCODE -ne 0){throw 'Archive failed'}
+Expand-Archive -LiteralPath $zip -DestinationPath $source -Force
+Remove-Item -LiteralPath $zip
+$db='FitLife_Task7_Scrum92_SQL2022_0bb81e11_review'
+@{commit=$sha;server='localhost\MSSQL2022';database=$db;sourceDirectory=$source;outputDirectory=$out;seedDateVN='2026-11-27'} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $out 'manifest.json') -Encoding utf8
+Set-Location -LiteralPath $source
+Start-Transcript -LiteralPath (Join-Path $out 'nap-csdl.log') | Out-Null
+try {
+ Write-Host "SOURCE_COMMIT=$sha"
+ Write-Host "RUN_DIRECTORY=$source"
+ & .\scripts\nap-task5-chung.ps1 -ServerInstance 'localhost\MSSQL2022' -TenCsdl $db -NgayTap '2026-11-27'
+ & .\scripts\cai-task8-quyen.ps1 -ServerInstance 'localhost\MSSQL2022' -TenCsdl $db
+ foreach($file in @('sql/04-procedure-function/cai-task7-pt.sql','web/backend/src/modules/hoi-vien/quyen-service-huy.sql','scripts/task7-kb7-chuan-bi.sql')){
+  sqlcmd -S 'localhost\MSSQL2022' -E -C -b -I -f 65001 -d $db -i $file
+  if($LASTEXITCODE -ne 0){throw "Failed $file"}
+ }
+} finally {Stop-Transcript | Out-Null}
+$env:SCRUM92_SOURCE_DIR=$source
+$env:SCRUM92_OUTPUT_DIR=$out
+$env:SCRUM92_SERVER='localhost\MSSQL2022'
+$env:SCRUM92_DATABASE=$db
+$env:SCRUM92_COMMIT=$sha
+node scripts/scrum92-browser.mjs 2>&1 | Tee-Object -FilePath (Join-Path $out 'browser-console.log')
+exit $LASTEXITCODE
+
+Process ID: 99900
+PSVersion: 7.6.9
+PSEdition: Core
+GitCommitId: 7.6.9
+OS: Microsoft Windows 10.0.26200
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+SOURCE_COMMIT=3fbb171b6708978f35540fe70e9f28e75f578d19
+RUN_DIRECTORY=D:\Huy\hk7\CSDLNC\project\_artifacts\scrum92-sql2022-20261128-0bb81e11\source-main
+Nap sql/01-schema/Final.sql
+Nap data-gen/danh-muc-dich-vu-spa.sql
+Nap data-gen/data-chi-nhanh.sql
+Nap data-gen/task5-hoi-vien-goi.sql
+Nap data-gen/task5-hoi-vien-kb3.sql
+Nap data-gen/task5-hoa-don-kho-loyalty.sql
+Nap data-gen/task5-dang-ky-the-checkin.sql
+Nap data-gen/task5-pt-danh-muc.sql
+Nap data-gen/task5-pt-lich.sql
+KB1 AUTH
+
+MaCaThu           MaQR                     MaCong MocUTC              DuDieuKien
+-------           ----                     ------ ------              ----------
+TRON_HOP_LE       T5-HUY-TRON_HOP_LE           11 2026-11-01T03:00:00       True
+THE_KHOA          T5-HUY-THE_KHOA              11 2026-11-01T03:00:00      False
+TRON_HET_HAN      T5-HUY-TRON_HET_HAN          11 2026-11-01T03:00:00      False
+TRON_CHUA_BAT_DAU T5-HUY-TRON_CHUA_BAT_DAU     11 2026-11-01T03:00:00      False
+PT_A              T5-HUY-PT_A                   1 2026-11-01T03:00:00       True
+PT_A              T5-HUY-PT_A                  11 2026-11-01T03:00:00      False
+PT_B              T5-HUY-PT_B                   1 2026-11-01T03:00:00       True
+
+Ma hoi vien, hoa don, dang ky
+
+MaCaThu           MaHV MaGoi MaHD MaDK SoBuoiConLai
+-------           ---- ----- ---- ---- ------------
+TRON_HOP_LE          7     1   15    2
+THE_KHOA             4     1   16    3
+TRON_HET_HAN         6     1   12    1
+TRON_CHUA_BAT_DAU    5     1   32    7
+PT_A                 1     2   25    5 12
+PT_B                 2     2   26    6 12
+PT_HET_BUOI          3     2   17    4 12
+
+KB2
+
+MaLichHenBan SoLichThemMoi
+------------ -------------
+           1             1
+
+
+TinhHuong      MaHV MaDK MaHLV MaCN NgayTap            MaCa
+---------      ---- ---- ----- ---- -------            ----
+DAT_THANH_CONG    1    5    18    1 27/11/2026 0:00:00    1
+TRUNG_PT          1    5    18    1 27/11/2026 0:00:00    2
+TRUNG_HOI_VIEN    2    6    36    1 27/11/2026 0:00:00    2
+
+KB3 - hoi vien, san pham va voucher
+
+Loai Nhan Ma MaTK TenHang DiemHienTai
+---- ---- -- ---- ------- -----------
+HV   HV_A  8    8 Silver            0
+HV   HV_B  9    9 Gold           5000
+HV   HV_C 10   10 Silver            0
+HV   HV_D 11   11 Silver         5200
+HV   HV_E 12   12 Gold           7000
+HV   HV_F 13   13 Silver         1000
+HV   HV_G 14   14 Silver         5000
+
+
+MaSP TenSP                       GiaBan
+---- -----                       ------
+   1 Nước suối 500ml           10000,00
+   2 Whey Protein 1kg         950000,00
+   3 Bình nước thể thao 750ml 150000,00
+   4 Khăn tập thể thao         50000,00
+   5 Máy massage cầm tay      500000,00
+
+
+MaDoi MaHV NgayDoiVN          HanSuDung          HoaDonDaDung
+----- ---- ---------          ---------          ------------
+    1    8 01/10/2026 9:00:00 31/10/2026 0:00:00
+    2    8 05/10/2026 9:00:00 04/11/2026 0:00:00 29
+    3    8 20/10/2026 9:00:00 19/11/2026 0:00:00
+    4   10 25/10/2026 9:00:00 24/11/2026 0:00:00
+
+Hoa don va doanh thu theo chi nhanh
+
+MaCN SoHoaDon    DoanhThu
+---- --------    --------
+   1       44 30850000,00
+   2        2  1030000,00
+
+So dong tung bang
+
+Bang                    SoDong
+----                    ------
+CA_DAY                       2
+CHI_NHANH                   12
+CHI_SO_THE_HINH              0
+CHI_TIET_BUOI_TAP            0
+CHI_TIET_HOA_DON            47
+CHI_TIET_PHIEU_KHO           7
+CHI_TIEU_THANG_HOI_VIEN     25
+CHINH_SACH_HOA_HONG         12
+CHUC_VU                      6
+CHUYEN_MON                   3
+DANG_KY_GOI                  7
+DANH_GIA_PT                  0
+DANH_MUC_SP                  3
+DICH_VU_CHI_NHANH           48
+DOI_VOUCHER                  4
+GOI_DICH_VU                  2
+HANG_HOI_VIEN                3
+HOA_DON                     46
+HOA_HONG_BUOI_TAP            0
+HOI_VIEN                    14
+HUAN_LUYEN_VIEN              2
+KTV_CHUYEN_MON               0
+KY_THUAT_VIEN                0
+LICH_HEN_PT                  1
+LICH_HEN_SPA                 0
+LICH_SU_CHECKIN              8
+LICH_SU_DIEU_CHUYEN         63
+LICH_SU_THAY_DOI_HANG        2
+LICH_SU_TICH_DIEM           48
+MUC_TIEU_TAP_LUYEN           0
+NHAN_SU                     60
+PHIEU_KHO                    2
+SAN_PHAM                     5
+TAI_KHOAN_LOYALTY           14
+THE_HOI_VIEN                 7
+THIET_BI                   120
+TON_KHO                      7
+TONG_HOP_CHECKIN_GIO         0
+TONG_HOP_DOANH_THU_NGAY      0
+UU_DAI_VOUCHER               2
+
+Da nap xong FitLife_Task7_Scrum92_SQL2022_0bb81e11_review tren localhost\MSSQL2022.
+Cài sql/04-procedure-function/sp-tao-dang-ky-goi-hoi-vien.sql
+
+Cài sql/05-trigger/trg-giu-quyen-loi-goi-hoi-vien.sql
+
+Cài sql/04-procedure-function/sp-kiem-tra-check-in-hoi-vien.sql
+
+Cài sql/04-procedure-function/sp-thanh-toan-chung-hoa-don.sql
+
+Cài sql/04-procedure-function/sp-thanh-toan-goi-hoa-don.sql
+
+Cài sql/04-procedure-function/sp-thanh-toan-ban-le-hoa-don.sql
+
+Cài sql/04-procedure-function/task7-tra-cuu-ban-goi.sql
+
+Cài sql/04-procedure-function/task7-kho-loyalty.sql
+
+Cài scripts/task8-quyen-voucher-demo.sql
+
+
+Xong trên FitLife_Task7_Scrum92_SQL2022_0bb81e11_review. Tiếp theo:
+  1. web/backend/.env: MSSQL_SERVER=localhost\MSSQL2022, MSSQL_DATABASE=FitLife_Task7_Scrum92_SQL2022_0bb81e11_review
+  2. cd web/backend; npm run account -- LeTan 49 1; npm run server
+  3. cd web/frontend; npm run dev -- --host 127.0.0.1, vào Bán gói, dán token lễ tân
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261128164935
+**********************

@@ -1,0 +1,35 @@
+
+> fitlife-task8-hoi-vien@1.0.0 test:sql
+> node --test test/sql.test.mjs
+
+Database: FitLife_Task8_Huy_Test_2ee66d1e04124dc49dba137b3ac2ca5c; SQL: Microsoft SQL Server 2025 (RTM-GDR) (KB5132748) - 17.0.1155.3 (X64) ; compatibility: 160
+▶ HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch sử và đánh giá đúng chủ
+  ✔ Role service chỉ có SELECT/EXECUTE cần thiết, không được INSERT log trực tiếp (13.9256ms)
+  ✔ Phiên, cổng đúng chi nhánh; token cổng không chọn cổng khác (138.9207ms)
+  ✔ Không quyền gói, thẻ khóa, cổng hỏng: từ chối và không ghi log (101.2829ms)
+MaHD=3; MaCheckIn=1; registrations=[3,1]
+  ✔ Thủ tục thanh toán Quyên gọi tạo đăng ký Huy; gói vừa mua cấp quyền ngay (297.4463ms)
+  ✔ PT đúng chi nhánh được vào, sai chi nhánh bị từ chối; số buổi giữ nguyên (21.3606ms)
+  ✔ Lịch sử, gói, InBody đúng chủ; hội viên rỗng và khoảng ngày rỗng (116.8245ms)
+  ✔ Biên ngày Việt Nam: gồm 00:00 và cuối ngày, loại 00:00 hôm sau (15.8808ms)
+  ✔ Đánh giá sai chủ và trùng bị từ chối; đúng chủ lưu và hiện lại; không trừ buổi (79.0287ms)
+Dropped test database: FitLife_Task8_Huy_Test_2ee66d1e04124dc49dba137b3ac2ca5c
+✔ HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch sử và đánh giá đúng chủ (5537.6207ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5781.6451
+
+
+Bản ghi sau chuyển vào backend chung ngày 23/11/2026:
+Lệnh đã chạy: npm run test:sql:huy (web/backend).
+SQL Server 2025 17.0.1155.3; compatibility 160.
+CSDL lần thử: FitLife_Task8_Huy_Test_7320192466e048cfae22f4a638f0c240, đã xóa trong finally.
+Kết quả: 8 nhóm con đạt, Node đếm cả ca tổng thành 9/9; không có ca bỏ qua.
+Đã kiểm thêm cùng token hội viên gọi được /api/pt/session, /api/pt/dang-ky và API hội viên trên cùng app/pool;
+token lễ tân không được dùng PT. Mua gói qua SP Quyên → đăng ký → check-in vẫn ghi đúng một log.
+Phần console phía trên là lượt trước khi chuyển thư mục; không dùng tên package cũ làm cấu hình chạy hiện tại.

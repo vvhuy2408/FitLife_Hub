@@ -63,7 +63,8 @@ function Run-Step([string]$Path, [string]$Text) {
 
 $schemaPath = 'sql/01-schema/Final.sql'
 $myPath = 'data-gen/data-chi-nhanh.sql'
-$schema = (Read-Seed $schemaPath) -replace '(?im)^[ \t]*(USE\s+master|CREATE\s+DATABASE\s+FitLifeHubDB|USE\s+FitLifeHubDB)\s*;?[ \t\r]*$', ''
+$schemaPreamble = "\A\s*USE\s+master\s*;?\s*GO\s*(?:IF\s+DB_ID\('FitLifeHubDB'\)\s+IS\s+NOT\s+NULL\s+DROP\s+DATABASE\s+FitLifeHubDB\s*;\s*)?CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*GO\s*USE\s+FitLifeHubDB\s*;?\s*GO\s+"
+$schema = (Read-Seed $schemaPath) -replace $schemaPreamble, ''
 $mySeed = (Read-Seed $myPath) -replace '(?im)^[ \t]*USE[ \t]+FitLifeHubDB[ \t]*;[ \t\r]*$', ''
 $huyProfile = 'data-gen/task5-hoi-vien-goi.sql'
 $huyAccess = 'data-gen/task5-dang-ky-the-checkin.sql'
