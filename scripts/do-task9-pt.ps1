@@ -6,7 +6,8 @@ param(
     [string]$ServerInstance='.\MSSQL2022',
     [string]$ManifestDuLieu='data-gen/task9-pt/ket-qua-bo-lon.json',
     [string]$NguonCsv='data-gen/output/task9-pt/bolon/anh-xa-nguon.csv',
-    [string]$ThuMucMinhChung='minh-chung'
+    [string]$ThuMucMinhChung='minh-chung',
+    [string]$ThuMucDoiSoat='sql/06-benchmark/task9-pt'
 )
 $ErrorActionPreference='Stop'
 $repo=Split-Path -Parent $PSScriptRoot
@@ -54,6 +55,29 @@ function T9ContentHash([string]$path){
     $body=[IO.File]::ReadAllText($path,[Text.UTF8Encoding]::new($false,$true)).Replace("`r`n","`n")
     $sha=[Security.Cryptography.SHA256]::Create()
     try{return [BitConverter]::ToString($sha.ComputeHash([Text.UTF8Encoding]::new($false).GetBytes($body))) -replace '-',''}finally{$sha.Dispose()}
+}
+function T9StateSummary([string]$snapshot){
+    $state=ConvertFrom-Json $snapshot
+    return [ordered]@{
+        DangKy=@(foreach($row in $state.DangKy){[pscustomobject]@{
+            MaDK=$row.MaDK;MaHV=$row.MaHV;TrangThai=$row.TrangThai
+            SoBuoiConLai=$row.SoBuoiConLai;SoDaDat=$row.SoDaDat
+            SoBuoiKhaDung=([long]$row.SoBuoiConLai-[long]$row.SoDaDat)
+        }})
+        SoLichCuaCacDangKy=@($state.Lich).Count
+        TongSoDong=$state.Tong
+    }
+}
+function T9TrialIndexSize {
+    return @(T9Rows @'
+SELECT i.name,SUM(p.row_count) SoDong,SUM(p.used_page_count)*8 UsedKB,
+ SUM(p.reserved_page_count)*8 ReservedKB
+FROM sys.indexes i JOIN sys.dm_db_partition_stats p
+ ON p.object_id=i.object_id AND p.index_id=i.index_id
+WHERE i.object_id=OBJECT_ID(N'dbo.LICH_HEN_PT')
+ AND i.name IN(N'IX_TASK7_PT_DaDat_MaDK',N'IX_TASK7_PT_HLV_NgayTap')
+GROUP BY i.name ORDER BY i.name;
+'@)
 }
 function T9IndexSnapshot([switch]$ProtectedOnly){
     $filter=if($ProtectedOnly){"AND i.name IN(N'UQ_LICH_HEN_PT_HLV_NgayTap_MaCa',N'UQ_LICH_HEN_PT_HV_NgayTap_MaCa')"}else{''}
@@ -115,11 +139,20 @@ function T9Invoke([string]$operation,[string]$prefix='', [switch]$Metrics,[switc
     }finally{
         if($id -and $liveBookings.Contains($id)){T9DeleteBooking $id}
     }
-    if((T9Snapshot) -cne $before){throw "$operation chưa khôi phục trạng thái đầu lượt."}
+    $afterReset=T9Snapshot
+    if($afterReset -cne $before){throw "$operation chưa khôi phục trạng thái đầu lượt."}
+    $result|Add-Member -NotePropertyName DoiSoatTrangThai -NotePropertyValue ([ordered]@{
+        Truoc=(T9StateSummary $before)
+        SauGiaoDich=$(if($operation -eq 'KB2'){[ordered]@{
+            MaLichHen=$id;LichVaSoBuoi=$rows
+            SoBuoiKhaDung=([long]$rows[0].SoBuoiConLai-[long]$rows[0].SoDaDat)
+        }}else{[ordered]@{ThaoTac='ChiDoc';GhiDuLieu=$false}})
+        SauKhoiPhuc=(T9StateSummary $afterReset)
+    })
     $result|Add-Member -NotePropertyName DaKhoiPhuc -NotePropertyValue $true
     return $result
 }
-function T9CanonicalDefinition([string]$s){return ([regex]::Replace($s.Replace("`r`n","`n"),'(?i)CREATE\s+(?:OR\s+ALTER\s+)?PROCEDURE','CREATE PROCEDURE')).Trim()}
+function T9CanonicalDefinition([string]$s){return ([regex]::Replace($s.Replace("`r`n","`n"),'(?i)CREATE\s+(?:OR\s+ALTER\s+)?(PROCEDURE|TRIGGER)\b','CREATE $1')).Trim()}
 try{
     $null=New-Item -ItemType Directory -Path $work -Force
     if($CheDo -eq 'DoiSoat'){
@@ -140,7 +173,7 @@ try{
     $report['CSDL']=$testDb;$report['ServerInstance']=$ServerInstance
     $report['DuLieu']=[ordered]@{PhienBan=$source.PhienBan;ThamSo=$source.ThamSo;ManifestSHA256=if($CheDo -eq 'DoiSoat'){(Get-FileHash -LiteralPath (Join-Path $work 'seed/ket-qua.json') -Algorithm SHA256).Hash}else{(Get-FileHash -LiteralPath (Join-Path $repo $ManifestDuLieu) -Algorithm SHA256).Hash};AnhXaSHA256=(Get-FileHash -LiteralPath $sourceCsv -Algorithm SHA256).Hash}
     $report['NguonNoiDungLF']=[ordered]@{}
-    foreach($path in @('scripts/do-task9-pt.ps1','scripts/task9-pt-thu-thap.ps1','scripts/task9-pt-dong-thoi.ps1',
+    foreach($path in @('scripts/do-task9-pt.ps1','scripts/lay-schema-thu.ps1','scripts/task9-pt-thu-thap.ps1','scripts/task9-pt-dong-thoi.ps1',
         'sql/02-index/task7-pt-ab.sql','sql/01-schema/Final.sql',
         'sql/04-procedure-function/sp-dat-lich-hen-pt.sql','sql/04-procedure-function/task7-truy-van-pt.sql',
         'sql/05-trigger/task7-bao-ve-pt.sql')){$report.NguonNoiDungLF[$path]=T9ContentHash (Join-Path $repo $path)}
@@ -150,12 +183,25 @@ try{
     $report['SoDong']=@(T9Rows "SELECT N'LICH_HEN_PT' TenBang,COUNT_BIG(*) SoDong FROM dbo.LICH_HEN_PT UNION ALL SELECT N'CHI_TIET_BUOI_TAP',COUNT_BIG(*) FROM dbo.CHI_TIET_BUOI_TAP UNION ALL SELECT N'CHI_SO_THE_HINH',COUNT_BIG(*) FROM dbo.CHI_SO_THE_HINH;")
     foreach($item in $report.SoDong){$expected=@($source.SoDong|Where-Object {$_.TenBang -eq $item.TenBang});if($expected.Count -ne 1 -or $expected[0].SoDong -ne $item.SoDong){throw "Số dòng $($item.TenBang) không khớp manifest dữ liệu."}}
     if($CheDo -eq 'Do' -and @($report.SoDong|Where-Object {$_.TenBang -in @('LICH_HEN_PT','CHI_TIET_BUOI_TAP') -and $_.SoDong -lt 500000}).Count){throw 'Chế độ Do cần bộ lớn, ít nhất 500.000 lịch và buổi; dùng DoiSoat để kiểm fixture.'}
+    $installedChecks=[Collections.Generic.List[object]]::new()
     foreach($pair in @(@('sp_DatLichHenPT','sql/04-procedure-function/sp-dat-lich-hen-pt.sql'),@('sp_XemLichDayPT','sql/04-procedure-function/task7-truy-van-pt.sql'))){
         $file=Get-Content -LiteralPath (Join-Path $repo $pair[1]) -Raw -Encoding UTF8
         $rx='(?ims)^CREATE OR ALTER PROCEDURE dbo\.'+[regex]::Escape($pair[0])+'\b.*?(?=^GO\s*$|\z)'
         $m=[regex]::Match($file,$rx);$installed=@(T9Rows "SELECT definition FROM sys.sql_modules WHERE object_id=OBJECT_ID(N'dbo.$($pair[0])');")
         if(-not $m.Success -or $installed.Count -ne 1 -or (T9CanonicalDefinition $m.Value) -cne (T9CanonicalDefinition $installed[0].definition)){throw "SP trong CSDL khác nguồn repo: $($pair[0])."}
+        $installedChecks.Add([pscustomobject]@{Loai='PROCEDURE';Ten=('dbo.'+$pair[0]);TepNguon=$pair[1];KhopNguon=$true})
     }
+    $triggerFile='sql/05-trigger/task7-bao-ve-pt.sql'
+    $triggerSource=Get-Content -LiteralPath (Join-Path $repo $triggerFile) -Raw -Encoding UTF8
+    $triggers=[regex]::Matches($triggerSource,'(?ims)^CREATE OR ALTER TRIGGER dbo\.(?<name>\w+)\b.*?(?=^GO\s*$|\z)')
+    if($triggers.Count -ne 6){throw 'Danh sách trigger bảo vệ PT đã đổi; rà lại bộ đo trước khi chốt.'}
+    foreach($trigger in $triggers){
+        $name=$trigger.Groups['name'].Value
+        $installed=@(T9Rows "SELECT m.definition,t.is_disabled FROM sys.sql_modules m JOIN sys.triggers t ON t.object_id=m.object_id WHERE m.object_id=OBJECT_ID(N'dbo.$name');")
+        if($installed.Count -ne 1 -or $installed[0].is_disabled -or (T9CanonicalDefinition $trigger.Value) -cne (T9CanonicalDefinition $installed[0].definition)){throw "Trigger trong CSDL khác nguồn hoặc bị tắt: $name."}
+        $installedChecks.Add([pscustomobject]@{Loai='TRIGGER';Ten=('dbo.'+$name);TepNguon=$triggerFile;KhopNguon=$true;DangBat=$true})
+    }
+    $report['DoiTuongDaCai']=$installedChecks.ToArray()
     T9Sql 'CREATE TABLE #T9Map(ThuTuHV int,ThuTuDK int,MaDK int PRIMARY KEY,MaHLV int,MaCa int);'
     $table=[System.Data.DataTable]::new();foreach($name in @('ThuTuHV','ThuTuDK','MaDK','MaHLV','MaCa')){$null=$table.Columns.Add($name,[int])}
     foreach($row in (Import-Csv -LiteralPath $sourceCsv -Encoding UTF8)){$null=$table.Rows.Add([int]$row.ThuTuHV,[int]$row.ThuTuDK,[int]$row.MaDK,[int]$row.MaHLV,[int]$row.MaCa)}
@@ -196,11 +242,15 @@ ORDER BY c.GioBatDau,c.MaCa;
     if($abCount -notin @(0,2)){throw 'Index thử B đang có một phần; kiểm tra trước khi đo.'}
     $originalAB=$abCount
     $protectedBaseline=T9Json (T9IndexSnapshot -ProtectedOnly)
-    $comparison=[ordered]@{};$indexStates=[ordered]@{}
+    $comparison=[ordered]@{};$comparisonStates=[ordered]@{};$indexStates=[ordered]@{};$indexCosts=[ordered]@{}
     foreach($variant in @('A','B')){
-        T9AB $variant;$indexStates[$variant]=T9IndexSnapshot
+        $indexWatch=[Diagnostics.Stopwatch]::StartNew()
+        try{T9AB $variant}finally{$indexWatch.Stop()}
+        $indexCosts[$variant]=[ordered]@{ApDungScript_ms=$indexWatch.Elapsed.TotalMilliseconds;IndexThu=@(T9TrialIndexSize)}
+        $indexStates[$variant]=T9IndexSnapshot
         $kb2=T9Invoke 'KB2';$kb6=T9Invoke 'KB6'
         $comparison[$variant]=[ordered]@{KB2=$kb2.ChuKyNghiepVu;KB6=$kb6.ChuKyNghiepVu}
+        $comparisonStates[$variant]=[ordered]@{KB2=$kb2.DoiSoatTrangThai;KB6=$kb6.DoiSoatTrangThai}
         foreach($kind in @('TRANH_CA','TRANH_BUOI_CUOI')){
             $cases=if($kind -eq 'TRANH_CA'){@($booking,$rival)}else{@($booking,$last)}
             $race=Invoke-Task9PtRace -ConnectionString $db.ConnectionString -ObserverConnection $db -Cases $cases -Loai $kind -Variant $variant -OutputPath (Join-Path $work "$kind-$variant.json")
@@ -210,6 +260,7 @@ ORDER BY c.GioBatDau,c.MaCa;
     }
     if((T9Json $comparison.A) -cne (T9Json $comparison.B)){throw 'Kết quả nghiệp vụ A/B khác nhau.'}
     $report['ABDaDoiSoat']=$true;$report['DoiSoat']=$comparison;$report['IndexAB']=$indexStates
+    $report['DoiSoatTrangThai']=$comparisonStates;$report['ChiPhiIndexAB']=$indexCosts
     if($CheDo -eq 'DoiSoat'){
         $checks=[Collections.Generic.List[object]]::new()
         foreach($variant in @('A','B')){T9AB $variant;foreach($op in @('KB2','KB6')){
@@ -226,7 +277,7 @@ ORDER BY c.GioBatDau,c.MaCa;
                 $warm=T9Invoke $op;$null=$warm
                 foreach($n in 1..5){
                     $run=T9Invoke $op (Join-Path $folder ('run{0:00}' -f $n)) -Metrics
-                    $allRuns.Add([pscustomobject]@{KB=$op;Ban=$variant;Luot=$n;Metrics=$run.Metrics;DaKhoiPhuc=$run.DaKhoiPhuc})
+                    $allRuns.Add([pscustomobject]@{KB=$op;Ban=$variant;Luot=$n;Metrics=$run.Metrics;DoiSoatTrangThai=$run.DoiSoatTrangThai;DaKhoiPhuc=$run.DaKhoiPhuc})
                 }
                 $plan=T9Invoke $op (Join-Path $folder 'actual-plan') -Plan
                 T9Write (Join-Path $folder 'plan-manifest.json') $plan.Plans
@@ -266,7 +317,7 @@ finally{
         if(Test-Path -LiteralPath $racePath){$raceResults.Add((Get-Content -LiteralPath $racePath -Raw -Encoding UTF8|ConvertFrom-Json))}
     }}
     if($CheDo -eq 'DoiSoat'){
-        $dest=Join-Path $repo 'sql/06-benchmark/task9-pt'
+        $dest=[IO.Path]::GetFullPath((Join-Path $repo $ThuMucDoiSoat))
         T9Write (Join-Path $dest 'doi-soat.json') $report
         foreach($kind in @('TRANH_CA','TRANH_BUOI_CUOI')){T9Write (Join-Path $dest ('doi-soat-'+$kind.ToLowerInvariant().Replace('_','-')+'.json')) @($raceResults|Where-Object {$_.Loai -eq $kind})}
     }elseif($runId){

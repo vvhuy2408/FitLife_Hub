@@ -179,10 +179,8 @@ FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK WHERE l.MaLichHen
 DELETE dbo.LICH_HEN_PT WHERE MaLichHen=@id;
 "@).Tables[1].Rows[0].ItemArray -join '|'
 }
-$raw = Get-Content -LiteralPath (Join-Path $repoRoot 'sql/01-schema/Final.sql') -Raw -Encoding UTF8
-$prefix = [regex]::new('(?is)\A\s*USE\s+master\s*;?\s*\r?\n\s*GO\s*\r?\n\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*\r?\n\s*GO\s*\r?\n\s*USE\s+FitLifeHubDB\s*;\s*\r?\n\s*GO\s*\r?\n')
-if (-not $prefix.IsMatch($raw)) { throw 'Preamble Final.sql đã đổi; kiểm tra trước khi chạy.' }
-$ddl = $prefix.Replace($raw,'',1)
+. (Join-Path $PSScriptRoot 'lay-schema-thu.ps1')
+$ddl = Get-FitLifeTestSchema -RepoRoot $repoRoot
 if ($ddl -match '(?i)\bUSE\s|\bCREATE\s+DATABASE\b') { throw 'DDL còn lệnh đổi/tạo CSDL; dừng.' }
 $abBody = Get-Content -LiteralPath (Join-Path $repoRoot 'sql/02-index/task7-pt-ab.sql') -Raw -Encoding UTF8
 $master = Connection 'master'

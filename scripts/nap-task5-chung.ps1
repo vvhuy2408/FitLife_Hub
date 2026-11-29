@@ -63,8 +63,8 @@ function Run-Step([string]$Path, [string]$Text) {
 
 $schemaPath = 'sql/01-schema/Final.sql'
 $myPath = 'data-gen/data-chi-nhanh.sql'
-$schemaPreamble = "\A\s*USE\s+master\s*;?\s*GO\s*(?:IF\s+DB_ID\('FitLifeHubDB'\)\s+IS\s+NOT\s+NULL\s+DROP\s+DATABASE\s+FitLifeHubDB\s*;\s*)?CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*GO\s*USE\s+FitLifeHubDB\s*;?\s*GO\s+"
-$schema = (Read-Seed $schemaPath) -replace $schemaPreamble, ''
+. (Join-Path $PSScriptRoot 'lay-schema-thu.ps1')
+$schema = Get-FitLifeTestSchema -RepoRoot $repo
 $mySeed = (Read-Seed $myPath) -replace '(?im)^[ \t]*USE[ \t]+FitLifeHubDB[ \t]*;[ \t\r]*$', ''
 $huyProfile = 'data-gen/task5-hoi-vien-goi.sql'
 $huyAccess = 'data-gen/task5-dang-ky-the-checkin.sql'

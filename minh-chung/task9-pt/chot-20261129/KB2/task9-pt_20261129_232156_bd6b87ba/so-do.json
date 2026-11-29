@@ -1,0 +1,962 @@
+[
+    {
+        "KB":  "KB2",
+        "Ban":  "A",
+        "Luot":  1,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  4988,
+                        "CPU_us":  70844,
+                        "Elapsed_us":  96933,
+                        "CPU_ms":  70.844,
+                        "Elapsed_ms":  96.933,
+                        "ClientElapsed_ms":  100.7215,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x0500090061562F38E0918FAC5802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-29T23:22:00.0500000"
+                    },
+        "DoiSoatTrangThai":  {
+                                 "Truoc":  {
+                                               "DangKy":  [
+                                                              {
+                                                                  "MaDK":  11,
+                                                                  "MaHV":  1,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              },
+                                                              {
+                                                                  "MaDK":  22,
+                                                                  "MaHV":  2,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              }
+                                                          ],
+                                               "SoLichCuaCacDangKy":  26,
+                                               "TongSoDong":  [
+                                                                  {
+                                                                      "Lich":  617234,
+                                                                      "Buoi":  562100,
+                                                                      "HoaHong":  562100,
+                                                                      "InBody":  226180
+                                                                  }
+                                                              ]
+                                           },
+                                 "SauGiaoDich":  {
+                                                     "MaLichHen":  617265,
+                                                     "LichVaSoBuoi":  [
+                                                                          {
+                                                                              "MaHV":  1,
+                                                                              "MaDK":  11,
+                                                                              "MaHLV":  1,
+                                                                              "MaCN":  1,
+                                                                              "NgayTap":  "2026-12-01T00:00:00.0000000",
+                                                                              "MaCa":  5,
+                                                                              "TrangThai":  "DaDat",
+                                                                              "ThoiDiemHuy":  null,
+                                                                              "SoBuoiConLai":  1,
+                                                                              "SoDaDat":  1
+                                                                          }
+                                                                      ],
+                                                     "SoBuoiKhaDung":  0
+                                                 },
+                                 "SauKhoiPhuc":  {
+                                                     "DangKy":  [
+                                                                    {
+                                                                        "MaDK":  11,
+                                                                        "MaHV":  1,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    },
+                                                                    {
+                                                                        "MaDK":  22,
+                                                                        "MaHV":  2,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    }
+                                                                ],
+                                                     "SoLichCuaCacDangKy":  26,
+                                                     "TongSoDong":  [
+                                                                        {
+                                                                            "Lich":  617234,
+                                                                            "Buoi":  562100,
+                                                                            "HoaHong":  562100,
+                                                                            "InBody":  226180
+                                                                        }
+                                                                    ]
+                                                 }
+                             },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB2",
+        "Ban":  "A",
+        "Luot":  2,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  4988,
+                        "CPU_us":  58150,
+                        "Elapsed_us":  61511,
+                        "CPU_ms":  58.15,
+                        "Elapsed_ms":  61.511,
+                        "ClientElapsed_ms":  63.2395,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x0500090061562F38E0918FAC5802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-29T23:22:00.0500000"
+                    },
+        "DoiSoatTrangThai":  {
+                                 "Truoc":  {
+                                               "DangKy":  [
+                                                              {
+                                                                  "MaDK":  11,
+                                                                  "MaHV":  1,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              },
+                                                              {
+                                                                  "MaDK":  22,
+                                                                  "MaHV":  2,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              }
+                                                          ],
+                                               "SoLichCuaCacDangKy":  26,
+                                               "TongSoDong":  [
+                                                                  {
+                                                                      "Lich":  617234,
+                                                                      "Buoi":  562100,
+                                                                      "HoaHong":  562100,
+                                                                      "InBody":  226180
+                                                                  }
+                                                              ]
+                                           },
+                                 "SauGiaoDich":  {
+                                                     "MaLichHen":  617266,
+                                                     "LichVaSoBuoi":  [
+                                                                          {
+                                                                              "MaHV":  1,
+                                                                              "MaDK":  11,
+                                                                              "MaHLV":  1,
+                                                                              "MaCN":  1,
+                                                                              "NgayTap":  "2026-12-01T00:00:00.0000000",
+                                                                              "MaCa":  5,
+                                                                              "TrangThai":  "DaDat",
+                                                                              "ThoiDiemHuy":  null,
+                                                                              "SoBuoiConLai":  1,
+                                                                              "SoDaDat":  1
+                                                                          }
+                                                                      ],
+                                                     "SoBuoiKhaDung":  0
+                                                 },
+                                 "SauKhoiPhuc":  {
+                                                     "DangKy":  [
+                                                                    {
+                                                                        "MaDK":  11,
+                                                                        "MaHV":  1,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    },
+                                                                    {
+                                                                        "MaDK":  22,
+                                                                        "MaHV":  2,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    }
+                                                                ],
+                                                     "SoLichCuaCacDangKy":  26,
+                                                     "TongSoDong":  [
+                                                                        {
+                                                                            "Lich":  617234,
+                                                                            "Buoi":  562100,
+                                                                            "HoaHong":  562100,
+                                                                            "InBody":  226180
+                                                                        }
+                                                                    ]
+                                                 }
+                             },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB2",
+        "Ban":  "A",
+        "Luot":  3,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  4988,
+                        "CPU_us":  73668,
+                        "Elapsed_us":  78478,
+                        "CPU_ms":  73.668,
+                        "Elapsed_ms":  78.478,
+                        "ClientElapsed_ms":  80.7854,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x0500090061562F38E0918FAC5802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-29T23:22:00.0500000"
+                    },
+        "DoiSoatTrangThai":  {
+                                 "Truoc":  {
+                                               "DangKy":  [
+                                                              {
+                                                                  "MaDK":  11,
+                                                                  "MaHV":  1,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              },
+                                                              {
+                                                                  "MaDK":  22,
+                                                                  "MaHV":  2,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              }
+                                                          ],
+                                               "SoLichCuaCacDangKy":  26,
+                                               "TongSoDong":  [
+                                                                  {
+                                                                      "Lich":  617234,
+                                                                      "Buoi":  562100,
+                                                                      "HoaHong":  562100,
+                                                                      "InBody":  226180
+                                                                  }
+                                                              ]
+                                           },
+                                 "SauGiaoDich":  {
+                                                     "MaLichHen":  617267,
+                                                     "LichVaSoBuoi":  [
+                                                                          {
+                                                                              "MaHV":  1,
+                                                                              "MaDK":  11,
+                                                                              "MaHLV":  1,
+                                                                              "MaCN":  1,
+                                                                              "NgayTap":  "2026-12-01T00:00:00.0000000",
+                                                                              "MaCa":  5,
+                                                                              "TrangThai":  "DaDat",
+                                                                              "ThoiDiemHuy":  null,
+                                                                              "SoBuoiConLai":  1,
+                                                                              "SoDaDat":  1
+                                                                          }
+                                                                      ],
+                                                     "SoBuoiKhaDung":  0
+                                                 },
+                                 "SauKhoiPhuc":  {
+                                                     "DangKy":  [
+                                                                    {
+                                                                        "MaDK":  11,
+                                                                        "MaHV":  1,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    },
+                                                                    {
+                                                                        "MaDK":  22,
+                                                                        "MaHV":  2,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    }
+                                                                ],
+                                                     "SoLichCuaCacDangKy":  26,
+                                                     "TongSoDong":  [
+                                                                        {
+                                                                            "Lich":  617234,
+                                                                            "Buoi":  562100,
+                                                                            "HoaHong":  562100,
+                                                                            "InBody":  226180
+                                                                        }
+                                                                    ]
+                                                 }
+                             },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB2",
+        "Ban":  "A",
+        "Luot":  4,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  4988,
+                        "CPU_us":  67102,
+                        "Elapsed_us":  70621,
+                        "CPU_ms":  67.102,
+                        "Elapsed_ms":  70.621,
+                        "ClientElapsed_ms":  72.8308,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x0500090061562F38E0918FAC5802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-29T23:22:00.0500000"
+                    },
+        "DoiSoatTrangThai":  {
+                                 "Truoc":  {
+                                               "DangKy":  [
+                                                              {
+                                                                  "MaDK":  11,
+                                                                  "MaHV":  1,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              },
+                                                              {
+                                                                  "MaDK":  22,
+                                                                  "MaHV":  2,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              }
+                                                          ],
+                                               "SoLichCuaCacDangKy":  26,
+                                               "TongSoDong":  [
+                                                                  {
+                                                                      "Lich":  617234,
+                                                                      "Buoi":  562100,
+                                                                      "HoaHong":  562100,
+                                                                      "InBody":  226180
+                                                                  }
+                                                              ]
+                                           },
+                                 "SauGiaoDich":  {
+                                                     "MaLichHen":  617268,
+                                                     "LichVaSoBuoi":  [
+                                                                          {
+                                                                              "MaHV":  1,
+                                                                              "MaDK":  11,
+                                                                              "MaHLV":  1,
+                                                                              "MaCN":  1,
+                                                                              "NgayTap":  "2026-12-01T00:00:00.0000000",
+                                                                              "MaCa":  5,
+                                                                              "TrangThai":  "DaDat",
+                                                                              "ThoiDiemHuy":  null,
+                                                                              "SoBuoiConLai":  1,
+                                                                              "SoDaDat":  1
+                                                                          }
+                                                                      ],
+                                                     "SoBuoiKhaDung":  0
+                                                 },
+                                 "SauKhoiPhuc":  {
+                                                     "DangKy":  [
+                                                                    {
+                                                                        "MaDK":  11,
+                                                                        "MaHV":  1,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    },
+                                                                    {
+                                                                        "MaDK":  22,
+                                                                        "MaHV":  2,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    }
+                                                                ],
+                                                     "SoLichCuaCacDangKy":  26,
+                                                     "TongSoDong":  [
+                                                                        {
+                                                                            "Lich":  617234,
+                                                                            "Buoi":  562100,
+                                                                            "HoaHong":  562100,
+                                                                            "InBody":  226180
+                                                                        }
+                                                                    ]
+                                                 }
+                             },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB2",
+        "Ban":  "A",
+        "Luot":  5,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  4988,
+                        "CPU_us":  66463,
+                        "Elapsed_us":  69506,
+                        "CPU_ms":  66.463,
+                        "Elapsed_ms":  69.506,
+                        "ClientElapsed_ms":  70.206,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x0500090061562F38E0918FAC5802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-29T23:22:00.0500000"
+                    },
+        "DoiSoatTrangThai":  {
+                                 "Truoc":  {
+                                               "DangKy":  [
+                                                              {
+                                                                  "MaDK":  11,
+                                                                  "MaHV":  1,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              },
+                                                              {
+                                                                  "MaDK":  22,
+                                                                  "MaHV":  2,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              }
+                                                          ],
+                                               "SoLichCuaCacDangKy":  26,
+                                               "TongSoDong":  [
+                                                                  {
+                                                                      "Lich":  617234,
+                                                                      "Buoi":  562100,
+                                                                      "HoaHong":  562100,
+                                                                      "InBody":  226180
+                                                                  }
+                                                              ]
+                                           },
+                                 "SauGiaoDich":  {
+                                                     "MaLichHen":  617269,
+                                                     "LichVaSoBuoi":  [
+                                                                          {
+                                                                              "MaHV":  1,
+                                                                              "MaDK":  11,
+                                                                              "MaHLV":  1,
+                                                                              "MaCN":  1,
+                                                                              "NgayTap":  "2026-12-01T00:00:00.0000000",
+                                                                              "MaCa":  5,
+                                                                              "TrangThai":  "DaDat",
+                                                                              "ThoiDiemHuy":  null,
+                                                                              "SoBuoiConLai":  1,
+                                                                              "SoDaDat":  1
+                                                                          }
+                                                                      ],
+                                                     "SoBuoiKhaDung":  0
+                                                 },
+                                 "SauKhoiPhuc":  {
+                                                     "DangKy":  [
+                                                                    {
+                                                                        "MaDK":  11,
+                                                                        "MaHV":  1,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    },
+                                                                    {
+                                                                        "MaDK":  22,
+                                                                        "MaHV":  2,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    }
+                                                                ],
+                                                     "SoLichCuaCacDangKy":  26,
+                                                     "TongSoDong":  [
+                                                                        {
+                                                                            "Lich":  617234,
+                                                                            "Buoi":  562100,
+                                                                            "HoaHong":  562100,
+                                                                            "InBody":  226180
+                                                                        }
+                                                                    ]
+                                                 }
+                             },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB2",
+        "Ban":  "B",
+        "Luot":  1,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  54,
+                        "CPU_us":  2853,
+                        "Elapsed_us":  4061,
+                        "CPU_ms":  2.853,
+                        "Elapsed_ms":  4.061,
+                        "ClientElapsed_ms":  6.3052,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x0500090061562F38E0918FAC5802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-29T23:22:00.0500000"
+                    },
+        "DoiSoatTrangThai":  {
+                                 "Truoc":  {
+                                               "DangKy":  [
+                                                              {
+                                                                  "MaDK":  11,
+                                                                  "MaHV":  1,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              },
+                                                              {
+                                                                  "MaDK":  22,
+                                                                  "MaHV":  2,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              }
+                                                          ],
+                                               "SoLichCuaCacDangKy":  26,
+                                               "TongSoDong":  [
+                                                                  {
+                                                                      "Lich":  617234,
+                                                                      "Buoi":  562100,
+                                                                      "HoaHong":  562100,
+                                                                      "InBody":  226180
+                                                                  }
+                                                              ]
+                                           },
+                                 "SauGiaoDich":  {
+                                                     "MaLichHen":  617272,
+                                                     "LichVaSoBuoi":  [
+                                                                          {
+                                                                              "MaHV":  1,
+                                                                              "MaDK":  11,
+                                                                              "MaHLV":  1,
+                                                                              "MaCN":  1,
+                                                                              "NgayTap":  "2026-12-01T00:00:00.0000000",
+                                                                              "MaCa":  5,
+                                                                              "TrangThai":  "DaDat",
+                                                                              "ThoiDiemHuy":  null,
+                                                                              "SoBuoiConLai":  1,
+                                                                              "SoDaDat":  1
+                                                                          }
+                                                                      ],
+                                                     "SoBuoiKhaDung":  0
+                                                 },
+                                 "SauKhoiPhuc":  {
+                                                     "DangKy":  [
+                                                                    {
+                                                                        "MaDK":  11,
+                                                                        "MaHV":  1,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    },
+                                                                    {
+                                                                        "MaDK":  22,
+                                                                        "MaHV":  2,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    }
+                                                                ],
+                                                     "SoLichCuaCacDangKy":  26,
+                                                     "TongSoDong":  [
+                                                                        {
+                                                                            "Lich":  617234,
+                                                                            "Buoi":  562100,
+                                                                            "HoaHong":  562100,
+                                                                            "InBody":  226180
+                                                                        }
+                                                                    ]
+                                                 }
+                             },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB2",
+        "Ban":  "B",
+        "Luot":  2,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  54,
+                        "CPU_us":  3362,
+                        "Elapsed_us":  7429,
+                        "CPU_ms":  3.362,
+                        "Elapsed_ms":  7.429,
+                        "ClientElapsed_ms":  8.7172,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x0500090061562F38E0918FAC5802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-29T23:22:00.0500000"
+                    },
+        "DoiSoatTrangThai":  {
+                                 "Truoc":  {
+                                               "DangKy":  [
+                                                              {
+                                                                  "MaDK":  11,
+                                                                  "MaHV":  1,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              },
+                                                              {
+                                                                  "MaDK":  22,
+                                                                  "MaHV":  2,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              }
+                                                          ],
+                                               "SoLichCuaCacDangKy":  26,
+                                               "TongSoDong":  [
+                                                                  {
+                                                                      "Lich":  617234,
+                                                                      "Buoi":  562100,
+                                                                      "HoaHong":  562100,
+                                                                      "InBody":  226180
+                                                                  }
+                                                              ]
+                                           },
+                                 "SauGiaoDich":  {
+                                                     "MaLichHen":  617273,
+                                                     "LichVaSoBuoi":  [
+                                                                          {
+                                                                              "MaHV":  1,
+                                                                              "MaDK":  11,
+                                                                              "MaHLV":  1,
+                                                                              "MaCN":  1,
+                                                                              "NgayTap":  "2026-12-01T00:00:00.0000000",
+                                                                              "MaCa":  5,
+                                                                              "TrangThai":  "DaDat",
+                                                                              "ThoiDiemHuy":  null,
+                                                                              "SoBuoiConLai":  1,
+                                                                              "SoDaDat":  1
+                                                                          }
+                                                                      ],
+                                                     "SoBuoiKhaDung":  0
+                                                 },
+                                 "SauKhoiPhuc":  {
+                                                     "DangKy":  [
+                                                                    {
+                                                                        "MaDK":  11,
+                                                                        "MaHV":  1,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    },
+                                                                    {
+                                                                        "MaDK":  22,
+                                                                        "MaHV":  2,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    }
+                                                                ],
+                                                     "SoLichCuaCacDangKy":  26,
+                                                     "TongSoDong":  [
+                                                                        {
+                                                                            "Lich":  617234,
+                                                                            "Buoi":  562100,
+                                                                            "HoaHong":  562100,
+                                                                            "InBody":  226180
+                                                                        }
+                                                                    ]
+                                                 }
+                             },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB2",
+        "Ban":  "B",
+        "Luot":  3,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  54,
+                        "CPU_us":  3439,
+                        "Elapsed_us":  7717,
+                        "CPU_ms":  3.439,
+                        "Elapsed_ms":  7.717,
+                        "ClientElapsed_ms":  9.8954,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x0500090061562F38E0918FAC5802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-29T23:22:00.0500000"
+                    },
+        "DoiSoatTrangThai":  {
+                                 "Truoc":  {
+                                               "DangKy":  [
+                                                              {
+                                                                  "MaDK":  11,
+                                                                  "MaHV":  1,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              },
+                                                              {
+                                                                  "MaDK":  22,
+                                                                  "MaHV":  2,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              }
+                                                          ],
+                                               "SoLichCuaCacDangKy":  26,
+                                               "TongSoDong":  [
+                                                                  {
+                                                                      "Lich":  617234,
+                                                                      "Buoi":  562100,
+                                                                      "HoaHong":  562100,
+                                                                      "InBody":  226180
+                                                                  }
+                                                              ]
+                                           },
+                                 "SauGiaoDich":  {
+                                                     "MaLichHen":  617274,
+                                                     "LichVaSoBuoi":  [
+                                                                          {
+                                                                              "MaHV":  1,
+                                                                              "MaDK":  11,
+                                                                              "MaHLV":  1,
+                                                                              "MaCN":  1,
+                                                                              "NgayTap":  "2026-12-01T00:00:00.0000000",
+                                                                              "MaCa":  5,
+                                                                              "TrangThai":  "DaDat",
+                                                                              "ThoiDiemHuy":  null,
+                                                                              "SoBuoiConLai":  1,
+                                                                              "SoDaDat":  1
+                                                                          }
+                                                                      ],
+                                                     "SoBuoiKhaDung":  0
+                                                 },
+                                 "SauKhoiPhuc":  {
+                                                     "DangKy":  [
+                                                                    {
+                                                                        "MaDK":  11,
+                                                                        "MaHV":  1,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    },
+                                                                    {
+                                                                        "MaDK":  22,
+                                                                        "MaHV":  2,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    }
+                                                                ],
+                                                     "SoLichCuaCacDangKy":  26,
+                                                     "TongSoDong":  [
+                                                                        {
+                                                                            "Lich":  617234,
+                                                                            "Buoi":  562100,
+                                                                            "HoaHong":  562100,
+                                                                            "InBody":  226180
+                                                                        }
+                                                                    ]
+                                                 }
+                             },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB2",
+        "Ban":  "B",
+        "Luot":  4,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  53,
+                        "CPU_us":  4296,
+                        "Elapsed_us":  5268,
+                        "CPU_ms":  4.296,
+                        "Elapsed_ms":  5.268,
+                        "ClientElapsed_ms":  6.9613,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x0500090061562F38E0918FAC5802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-29T23:22:00.0500000"
+                    },
+        "DoiSoatTrangThai":  {
+                                 "Truoc":  {
+                                               "DangKy":  [
+                                                              {
+                                                                  "MaDK":  11,
+                                                                  "MaHV":  1,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              },
+                                                              {
+                                                                  "MaDK":  22,
+                                                                  "MaHV":  2,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              }
+                                                          ],
+                                               "SoLichCuaCacDangKy":  26,
+                                               "TongSoDong":  [
+                                                                  {
+                                                                      "Lich":  617234,
+                                                                      "Buoi":  562100,
+                                                                      "HoaHong":  562100,
+                                                                      "InBody":  226180
+                                                                  }
+                                                              ]
+                                           },
+                                 "SauGiaoDich":  {
+                                                     "MaLichHen":  617275,
+                                                     "LichVaSoBuoi":  [
+                                                                          {
+                                                                              "MaHV":  1,
+                                                                              "MaDK":  11,
+                                                                              "MaHLV":  1,
+                                                                              "MaCN":  1,
+                                                                              "NgayTap":  "2026-12-01T00:00:00.0000000",
+                                                                              "MaCa":  5,
+                                                                              "TrangThai":  "DaDat",
+                                                                              "ThoiDiemHuy":  null,
+                                                                              "SoBuoiConLai":  1,
+                                                                              "SoDaDat":  1
+                                                                          }
+                                                                      ],
+                                                     "SoBuoiKhaDung":  0
+                                                 },
+                                 "SauKhoiPhuc":  {
+                                                     "DangKy":  [
+                                                                    {
+                                                                        "MaDK":  11,
+                                                                        "MaHV":  1,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    },
+                                                                    {
+                                                                        "MaDK":  22,
+                                                                        "MaHV":  2,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    }
+                                                                ],
+                                                     "SoLichCuaCacDangKy":  26,
+                                                     "TongSoDong":  [
+                                                                        {
+                                                                            "Lich":  617234,
+                                                                            "Buoi":  562100,
+                                                                            "HoaHong":  562100,
+                                                                            "InBody":  226180
+                                                                        }
+                                                                    ]
+                                                 }
+                             },
+        "DaKhoiPhuc":  true
+    },
+    {
+        "KB":  "KB2",
+        "Ban":  "B",
+        "Luot":  5,
+        "Metrics":  {
+                        "Source":  "sys.dm_exec_procedure_stats: delta của một lần hoàn tất SP, không cộng Messages câu con",
+                        "LogicalReads":  54,
+                        "CPU_us":  3571,
+                        "Elapsed_us":  6855,
+                        "CPU_ms":  3.571,
+                        "Elapsed_ms":  6.855,
+                        "ClientElapsed_ms":  7.9907,
+                        "ExecutionCountDelta":  1,
+                        "PlanHandle":  "0x0500090061562F38E0918FAC5802000001000000000000000000000000000000000000000000000000000000",
+                        "CachedTime":  "2026-11-29T23:22:00.0500000"
+                    },
+        "DoiSoatTrangThai":  {
+                                 "Truoc":  {
+                                               "DangKy":  [
+                                                              {
+                                                                  "MaDK":  11,
+                                                                  "MaHV":  1,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              },
+                                                              {
+                                                                  "MaDK":  22,
+                                                                  "MaHV":  2,
+                                                                  "TrangThai":  "DangHoatDong",
+                                                                  "SoBuoiConLai":  1,
+                                                                  "SoDaDat":  0,
+                                                                  "SoBuoiKhaDung":  1
+                                                              }
+                                                          ],
+                                               "SoLichCuaCacDangKy":  26,
+                                               "TongSoDong":  [
+                                                                  {
+                                                                      "Lich":  617234,
+                                                                      "Buoi":  562100,
+                                                                      "HoaHong":  562100,
+                                                                      "InBody":  226180
+                                                                  }
+                                                              ]
+                                           },
+                                 "SauGiaoDich":  {
+                                                     "MaLichHen":  617276,
+                                                     "LichVaSoBuoi":  [
+                                                                          {
+                                                                              "MaHV":  1,
+                                                                              "MaDK":  11,
+                                                                              "MaHLV":  1,
+                                                                              "MaCN":  1,
+                                                                              "NgayTap":  "2026-12-01T00:00:00.0000000",
+                                                                              "MaCa":  5,
+                                                                              "TrangThai":  "DaDat",
+                                                                              "ThoiDiemHuy":  null,
+                                                                              "SoBuoiConLai":  1,
+                                                                              "SoDaDat":  1
+                                                                          }
+                                                                      ],
+                                                     "SoBuoiKhaDung":  0
+                                                 },
+                                 "SauKhoiPhuc":  {
+                                                     "DangKy":  [
+                                                                    {
+                                                                        "MaDK":  11,
+                                                                        "MaHV":  1,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    },
+                                                                    {
+                                                                        "MaDK":  22,
+                                                                        "MaHV":  2,
+                                                                        "TrangThai":  "DangHoatDong",
+                                                                        "SoBuoiConLai":  1,
+                                                                        "SoDaDat":  0,
+                                                                        "SoBuoiKhaDung":  1
+                                                                    }
+                                                                ],
+                                                     "SoLichCuaCacDangKy":  26,
+                                                     "TongSoDong":  [
+                                                                        {
+                                                                            "Lich":  617234,
+                                                                            "Buoi":  562100,
+                                                                            "HoaHong":  562100,
+                                                                            "InBody":  226180
+                                                                        }
+                                                                    ]
+                                                 }
+                             },
+        "DaKhoiPhuc":  true
+    }
+]

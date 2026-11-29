@@ -71,11 +71,8 @@ try {
             throw 'Chụp UI cần dependencies frontend và playwright-core; xem README Task 8 trước khi chạy.'
         }
     }
-    $raw = Get-Content -LiteralPath (Join-Path $repoRoot 'sql/01-schema/Final.sql') -Raw -Encoding UTF8
-    $prefix = [regex]::new('(?is)\A\s*USE\s+master\s*;?\s*\r?\n\s*GO\s*\r?\n\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*\r?\n\s*GO\s*\r?\n\s*USE\s+FitLifeHubDB\s*;\s*\r?\n\s*GO\s*\r?\n')
-    if (-not $prefix.IsMatch($raw)) { throw 'Preamble Final.sql đã đổi; kiểm tra trước khi chạy.' }
-    $ddl = $prefix.Replace($raw, '', 1)
-    if ($ddl -match '(?i)\bUSE\s|\bCREATE\s+DATABASE\b') { throw 'DDL còn lệnh đổi/tạo CSDL; dừng.' }
+    . (Join-Path $PSScriptRoot 'lay-schema-thu.ps1')
+    $ddl = Get-FitLifeTestSchema -RepoRoot $repoRoot
     Evidence ('Task8 PT integration; UTC ' + [datetime]::UtcNow.ToString('o'))
     Evidence 'Nguồn: Final.sql và thủ tục/trigger PT thật trong working tree. Dữ liệu tổng hợp, không phải seed chung hoặc benchmark.'
     $master = Connection 'master'

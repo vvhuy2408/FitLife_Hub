@@ -18,6 +18,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot 'lay-schema-thu.ps1')
 $seedRoot = Join-Path $repo 'data-gen/task9-pt'
 $created = $false
 $db = $null
@@ -117,12 +118,7 @@ try {
         throw "Bộ sinh này yêu cầu SQL Server 16.x với compatibility 160 hoặc 17.x với compatibility 160/170. Hiện tại: SQL Server $phienBanSQL, compatibility $compatibility."
     }
     if($created) {
-        $raw=ReadRepo 'sql/01-schema/Final.sql'
-        $prefix=[regex]::new('(?is)\A\s*USE\s+master\s*;?\s*\r?\n\s*GO\s*\r?\n\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*\r?\n\s*GO\s*\r?\n\s*USE\s+FitLifeHubDB\s*;\s*\r?\n\s*GO\s*\r?\n')
-        if(-not $prefix.IsMatch($raw)) { throw 'Preamble Final.sql đã đổi; cần kiểm tra trước khi chạy.' }
-        $ddl=$prefix.Replace($raw,'',1)
-        if($ddl -match '(?i)\bUSE\s|\bCREATE\s+DATABASE\b') { throw 'DDL còn lệnh đổi/tạo CSDL.' }
-        Batches $ddl
+        Batches (Get-FitLifeTestSchema -RepoRoot $repo)
         foreach($file in @('sp-dat-lich-hen-pt.sql','sp-huy-lich-hen-pt.sql','sp-hoan-thanh-buoi-pt.sql','sp-luu-inbody.sql','task7-truy-van-pt.sql')) { Batches (ReadRepo "sql/04-procedure-function/$file") }
         Batches (ReadRepo 'sql/05-trigger/task7-bao-ve-pt.sql')
         Batches (ReadRepo 'sql/05-trigger/trg-giu-quyen-loi-goi-hoi-vien.sql')
@@ -163,7 +159,7 @@ CREATE TABLE #Task9PTPhanBo(Nam int,Thang int,MaCN int,TrangThai nvarchar(20),So
     $report['SHA256NoiDung']=[ordered]@{}
     $report['QuyUocHashNoiDung']='UTF-8 không BOM; CRLF đổi thành LF; giữ nguyên nội dung và khoảng trắng khác.'
     $report['Nguon']='Các file trong working tree tại lúc chạy; không suy ra chỉ từ commit hoặc tên nhánh.'
-    $dependencyFiles=@('sql/01-schema/Final.sql','data-gen/task9-pt/sinh-pt.sql','data-gen/task9-pt/fixture-nen.sql','data-gen/task9-pt/doi-soat.sql','scripts/tao-task9-pt.ps1',
+    $dependencyFiles=@('sql/01-schema/Final.sql','scripts/lay-schema-thu.ps1','data-gen/task9-pt/sinh-pt.sql','data-gen/task9-pt/fixture-nen.sql','data-gen/task9-pt/doi-soat.sql','scripts/tao-task9-pt.ps1',
         'sql/04-procedure-function/sp-dat-lich-hen-pt.sql','sql/04-procedure-function/sp-huy-lich-hen-pt.sql',
         'sql/04-procedure-function/sp-hoan-thanh-buoi-pt.sql','sql/04-procedure-function/sp-luu-inbody.sql',
         'sql/04-procedure-function/task7-truy-van-pt.sql','sql/05-trigger/task7-bao-ve-pt.sql',

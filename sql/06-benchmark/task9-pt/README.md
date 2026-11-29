@@ -1,6 +1,8 @@
-# Task 09 — Vỹ: đo KB2/KB6, lượt đầu ngày 26/11/2026
+# Task 09 — Vỹ: chốt số đo, Actual Plan và báo cáo KB2/KB6
 
-Đã đo lượt đầu ngày **26/11/2026**, sau khi đối soát lại A/B trên bộ lớn. Đủ **20 mẫu đo**, **26 file Actual Plan**, hai thử nghiệm tranh chấp lưu riêng và trạng thái dữ liệu/index đã khôi phục. Kết quả, nguồn và giới hạn ở mục 6; rà nhánh mới ngày 27/11 ở mục 7. Bộ chuẩn bị/đối soát ngày 23/11 được giữ ở mục 8 để truy vết.
+Đã chốt số liệu kỹ thuật ngày **29/11/2026**, chọn **gói B** cho hai điểm gọi trong phạm vi bộ PT riêng đã đo. Lượt chốt có **20 mẫu đo, 26 Actual Plan**, hai ca tranh chấp A/B và trạng thái trước/sau/reset; chi tiết ở mục 10. Kết quả này chờ Huy review, không ghi thay trạng thái Jira hoặc áp dụng index vào CSDL chung.
+
+Lượt đầu ngày **26/11/2026** được giữ nguyên ở mục 6; rà nguồn ngày 27/11 ở mục 7, chuẩn bị ngày 23/11 ở mục 8 và sửa tái lập ngày 29/11 ở mục 9. Các lượt này dùng đúng mã phép đo của chúng, không trộn mẫu để tính trung vị.
 
 ## 1. Phạm vi và phiên bản A/B
 
@@ -15,9 +17,11 @@ A giữ schema và các index hiện có, không có hai index thử Task 7. B t
 
 | File | Vai trò |
 | --- | --- |
-| [do-task9-pt.ps1](../../../scripts/do-task9-pt.ps1) | Đối soát, quản lý A/B, chạy phép đo, khôi phục và dọn file tạm |
+| [do-task9-pt.ps1](../../../scripts/do-task9-pt.ps1) | Đối soát nguồn đã cài, quản lý A/B, lưu trạng thái giao dịch/số đo/chi phí index, khôi phục và dọn file tạm |
 | [task9-pt-thu-thap.ps1](../../../scripts/task9-pt-thu-thap.ps1) | Thu kết quả, raw Messages, bộ đếm SP và Actual Plan |
 | [task9-pt-dong-thoi.ps1](../../../scripts/task9-pt-dong-thoi.ps1) | Hai phiên thật; kiểm tra và lưu riêng tranh ca, tranh buổi cuối |
+| [task7-pt-ab.sql](../../02-index/task7-pt-ab.sql) | Script A/B được chốt: kiểm tra, thêm hai index B hoặc khôi phục A; giữ unique index nghiệp vụ |
+| [tao-hinh-plan-pt.ps1](../../../scripts/tao-hinh-plan-pt.ps1) | Dựng hình trích bộ đếm XML của lượt chốt; nhận tham số để dựng lại lượt lịch sử |
 
 Chạy từ gốc repo bằng Windows PowerShell 5.1. Cần SQL Server 2022, compatibility 160, quyền đọc DMV/SHOWPLAN và thêm/bỏ hai index thử; chế độ đối soát cần tạo/xóa CSDL GUID. SQL Server 2022 yêu cầu `VIEW SERVER PERFORMANCE STATE` để đọc bộ đếm dùng trong phép đo. Đây là quyền tài khoản kiểm thử CSDL, không phải role dịch vụ API.
 
@@ -99,7 +103,7 @@ Tham số cố định cho A/B: KB2 dùng HV1, DK11 còn đúng một buổi, PT
 
 | Phép đo | A | B | Ý nghĩa trong lượt này |
 | --- | --- | --- | --- |
-| KB2 — Đếm giữ chỗ của DK11 | [plan03 A](../../../minh-chung/KB2/task9-pt_20261126_012112_2997dc24/A/actual-plan_plan03.sqlplan), statement3/Node1: quét `PK_LICH_HEN_PT`, đọc 617.234 dòng, trả 0 | [plan03 B](../../../minh-chung/KB2/task9-pt_20261126_012112_2997dc24/B/actual-plan_plan03.sqlplan), cùng statement/Node: seek `IX_TASK7_PT_DaDat_MaDK`, đọc/trả 0 | Tránh quét toàn bộ lịch để biết đăng ký chưa có giữ chỗ |
+| KB2 — Đếm giữ chỗ của DK11 | [plan03 A](../../../minh-chung/KB2/task9-pt_20261126_012112_2997dc24/A/actual-plan_plan03.sqlplan), statement3/Node1: quét `PK_LICH_HEN_PT`, đọc 617.234 dòng, trả 0 | [plan03 B](../../../minh-chung/KB2/task9-pt_20261126_012112_2997dc24/B/actual-plan_plan03.sqlplan), cùng statement/Node: seek `IX_TASK7_PT_DaDat_MaDK`, trả 0, logical reads của operator là 2; XML không có `ActualRowsRead`, không suy số dòng đã đọc | Tránh quét toàn bộ lịch để biết đăng ký chưa có giữ chỗ |
 | KB6 — Lọc PT1/ngày chọn | [plan02 A](../../../minh-chung/KB6/task9-pt_20261126_012112_2997dc24/A/actual-plan_plan02.sqlplan), statement2/Node12: quét 617.234 lịch, trả 7; còn scan hội viên | [plan02 B](../../../minh-chung/KB6/task9-pt_20261126_012112_2997dc24/B/actual-plan_plan02.sqlplan), statement2/Node8: seek `IX_TASK7_PT_HLV_NgayTap`, đọc/trả 7; seek đúng các hội viên liên quan | Giảm dữ liệu đọc trước khi nối bảng; vẫn còn Sort theo giờ ca và lookup chi tiết buổi tập |
 
 Có 11 plan KB2 và 2 plan KB6 cho mỗi bản, tổng 26 file; các `plan-manifest.json` giữ hash và dấu có bộ đếm thực thi. Không thấy cảnh báo spill trong các plan này. KB6 A có cảnh báo cấp dư bộ nhớ: cấp 1.104 KB, dùng tối đa 24 KB. KB2 A/B cùng có cảnh báo parameterization với `IX_LICH_SU_DIEU_CHUYEN_DangMo`; đây không phải hai index PT đang thử.
@@ -115,7 +119,7 @@ INSERT lịch vẫn duy trì cả hai unique filtered index ở A/B. B phải du
 
 Bốn JSON đều xác nhận hai phiên chờ khóa có kiểm soát, kết quả đúng, unique index giữ nguyên và `DaKhoiPhuc=true`. Không dùng thời gian có blocker để so độ trễ tự nhiên. Runner đã xóa lịch do từng lượt tạo, khôi phục index về A như trước chạy và dọn thư mục tạm. Đã xóa thêm bốn `actual-plan_messages.txt` rỗng của lượt lấy plan; giữ đủ Messages của 20 lượt đo và toàn bộ plan/hash/kết quả cần bàn giao (81 file minh chứng). CSDL lớn được giữ để chạy lại khi cần.
 
-**Giới hạn:** đây là lượt đầu, cùng một bộ dữ liệu đã làm nóng và một bộ tham số. Lịch chờ chỉ có 384 dòng trên tổng lịch lớn nên index lọc có lợi rõ ở mẫu này. Chưa đo tải lạnh, p95, nhiều người dùng tự nhiên, nhiều mức mật độ giữ chỗ hoặc seed chung. Kết quả hỗ trợ tiếp tục đánh giá gói B; chưa phải kết luận tối ưu cuối hay xác nhận của reviewer. Chưa điền kết quả vào báo cáo chính.
+**Giới hạn lượt đầu 26/11:** cùng một bộ dữ liệu đã làm nóng và một bộ tham số; lịch chờ chỉ có 384 dòng nên index lọc có lợi rõ. Chưa đo tải lạnh, p95, nhiều người dùng tự nhiên, nhiều mức mật độ giữ chỗ hoặc seed chung. Tại lượt đầu chưa chốt phương án cuối hoặc có reviewer xác nhận. Lượt xác nhận chốt ngày 29/11 và số đang dùng tại mục 5.1.2/5.2.1 của [báo cáo](../../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md) nằm ở mục 10 bên dưới.
 
 ## 7. Rà lại sau bổ sung các nhánh ngày 27/11/2026
 
@@ -142,7 +146,86 @@ Lần rà này đọc source/manifest/plan trong repo, không chạy lại SQL, 
 
 Bộ thu Actual Plan đã được kiểm bằng bốn lượt riêng trên fixture (KB2/KB6 × A/B); các plan thử và đầu ra trung gian đã được dọn. Trường `DaThuSoDoChinhThuc=false` trong JSON ngày 23/11 xác nhận lượt chuẩn bị chưa lấy số hiệu năng. Đã thử gọi chế độ `Do` ngày 23/11 và bị chặn trước khi kết nối SQL hoặc tạo thư mục đo. Lượt đo chính thức ngày 26/11 được ghi riêng ở mục 6; bằng chứng chuẩn bị vẫn giữ trạng thái lịch sử của nó.
 
-Chưa có review/xác nhận của nhóm, số đo trên seed chung, p95 hoặc kết luận tối ưu cuối. Chưa điền kết quả thực nghiệm vào báo cáo chính.
+Tại lượt chuẩn bị 23/11 chưa có số hiệu năng chính thức hoặc phương án cuối. Lượt đầu 26/11 ở mục 6, lượt xác nhận chốt 29/11 ở mục 10; hạn của Word là 06/12. Chưa có review của Huy, số đo trên seed chung hoặc p95.
+
+## 9. Sửa tái lập và xác nhận ngày 29/11/2026
+
+Đã sửa bộ sinh dùng [helper schema thử](../../../scripts/lay-schema-thu.ps1), nhận đầu `Final.sql` cũ và bản mới có điều kiện `DROP DATABASE` đúng tên `FitLifeHubDB`; các lệnh CSDL bị loại khỏi thân DDL trước khi chạy trong CSDL GUID do runner sở hữu. [Parser đạt 14/14 ca](../../../minh-chung/task9-pt/xac-nhan-20261129/kiem-tra-parser.json). [Bộ nhỏ mới](../../../minh-chung/task9-pt/xac-nhan-20261129/sinh-nho-final/ket-qua.json) đạt 17 đối soát cùng rollback/gọi lại.
+
+[Đối soát A/B mới](../../../minh-chung/task9-pt/xac-nhan-20261129/doi-soat-final/doi-soat.json) trên SQL Server 2022 Express `16.0.1220.3`, compatibility `160`, ghi `TrangThai=Dat`, `ABDaDoiSoat=true`, `IndexDaKhoiPhuc=true`, `CsdlThuDaXoa=true`. Hai ca [tranh ca](../../../minh-chung/task9-pt/xac-nhan-20261129/doi-soat-final/doi-soat-tranh-ca.json) và [tranh buổi cuối](../../../minh-chung/task9-pt/xac-nhan-20261129/doi-soat-final/doi-soat-tranh-buoi-cuoi.json) đạt riêng cho A/B; bộ thu Actual Plan được kiểm trên fixture. `DaThuSoDoChinhThuc=false`: đây là xác nhận khả năng chạy lại, không tạo số hiệu năng mới.
+
+Tham số mới `-ThuMucDoiSoat` cho phép lưu lượt xác nhận riêng, giữ nguyên JSON chuẩn bị ngày 23/11. Ví dụ:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\do-task9-pt.ps1 -CheDo DoiSoat -ThuMucDoiSoat minh-chung\task9-pt\xac-nhan-20261129\doi-soat-moi
+```
+
+Không đo lại bộ lớn: thân DDL bảng, SP, logic thu số đo/tranh chấp và gói index A/B không đổi. Hash `Final.sql` đổi vì preamble; hash runner đổi vì đường dẫn xuất đối soát và danh sách nguồn có helper. Vì vậy phát biểu 8/8 hash ở mục 7 chỉ đúng tại lần rà HEAD `d21bfc13` ngày 27/11, không mô tả mã sau lần sửa này. Giữ nguyên manifest/20 mẫu/26 plan ngày 26/11; hash nguồn bổ sung cho các lượt mới, không sửa nguồn gốc lịch sử. Đối soát SQL mới chạy trước lần bổ sung duy nhất tên helper vào danh sách hash của runner; phần thực thi/thu số đo không đổi.
+
+Tại lượt rà ảnh Jira trước bước chốt, **6/8 hash nguồn** của manifest 26/11 khớp nội dung LF; hai file khác là `Final.sql` và runner vì các thay đổi nêu trên. **26/26 plan** cũ đúng hash và có bộ đếm thực thi; hash manifest bộ lớn và CSV ánh xạ khớp đầu vào lượt đo. Bốn JSON tranh chấp cũ có đúng một `0`/một từ chối (`56013` cho tranh ca, `56007` cho buổi cuối), giữ `ControlledBarrier=true`, `DaKhoiPhuc=true`. Lượt rà này chỉ đọc tệp/source; số đo mới và các kiểm tra bổ sung trong runner chốt được ghi riêng ở mục 10.
+
+## 10. Chốt kỹ thuật ngày 29/11/2026
+
+Nguồn yêu cầu: thẻ **[Task 9] Chốt số đo, execution plan và báo cáo — Vỹ** do người dùng cung cấp. Chỉ chốt KB2/KB6 của Vỹ; không làm lại bàn giao đã có hoặc viết nhật ký AI.
+
+### 10.1. Ảnh hưởng Task 7 và lượt xác nhận chốt
+
+So với lượt 26/11, thân DDL bảng, hai SP, trigger PT, gói index, thư viện thu số đo và thư viện đồng thời không đổi; không có ca nghiệp vụ bị ảnh hưởng cần sinh lại bộ lớn. Khác biệt trước đó ở preamble `Final.sql` và phần output/metadata runner đã được xác nhận riêng tại mục 9. Lượt chốt bổ sung kiểm định nghĩa **hai SP và sáu trigger đang bật ngay trên CSDL**, lưu `DoiSoatTrangThai` mỗi mẫu và đo chi phí áp dụng/dung lượng index ngoài thời gian SP. Bộ nhỏ đã kiểm tra [A/B/Actual Plan/tranh chấp](../../../minh-chung/task9-pt/chot-20261129/doi-soat-nho/doi-soat.json), khôi phục index và xóa CSDL GUID trước khi chạy lượt lớn.
+
+Mã lượt chốt: **`task9-pt_20261129_232156_bd6b87ba`**. [Manifest tổng](../../../minh-chung/task9-pt/chot-20261129/task9-pt/task9-pt_20261129_232156_bd6b87ba/manifest.json) ghi SQL Server 2022 Express `16.0.1220.3`, compatibility 160, 8 CPU logic, RAM khoảng 15,64 GiB và 617.234 lịch/562.100 buổi/226.180 InBody. Dùng lại CSDL PT GUID riêng theo manifest dữ liệu, không đo hoặc sửa CSDL chung. KB2 dùng HV1/DK11/PT1/CN1/ca5 ngày **01/12/2026**; KB6 dùng PT1 ngày **04/01/2026**, trả bảy lịch.
+
+### 10.2. Số đo và plan được chốt
+
+Mỗi bản/mỗi KB: một warmup, năm mẫu hợp lệ, một lượt thu Actual Plan riêng. Trung vị từng chỉ số lấy từ năm mẫu; các lượt khác ngày không được gộp.
+
+| Điểm gọi | Reads A → B | CPU ms A → B | Elapsed ms A → B | Giảm reads / CPU / elapsed |
+| --- | ---: | ---: | ---: | ---: |
+| KB2 đặt lịch | 4.988 → 54 | 67,102 → 3,439 | 70,621 → 6,855 | 98,92% / 94,87% / 90,29% |
+| KB6 xem lịch | 5.082 → 85 | 78,575 → 1,058 | 78,583 → 1,059 | 98,33% / 98,65% / 98,65% |
+
+[Số đo gốc KB2](../../../minh-chung/task9-pt/chot-20261129/KB2/task9-pt_20261129_232156_bd6b87ba/so-do.json) và [KB6](../../../minh-chung/task9-pt/chot-20261129/KB6/task9-pt_20261129_232156_bd6b87ba/so-do.json) giữ đủ 20 mẫu; raw Messages và kết quả ở `A/`, `B/` cùng thư mục. Không cộng thời gian câu con hoặc dùng thời gian có blocker làm độ trễ SP.
+
+Có **26/26 Actual Plan đúng hash và có bộ đếm thực thi**: 11 plan KB2 và hai plan KB6 mỗi bản. [Plan03 KB2 A](../../../minh-chung/task9-pt/chot-20261129/KB2/task9-pt_20261129_232156_bd6b87ba/A/actual-plan_plan03.sqlplan) quét 617.234 lịch/4.941 reads, [B](../../../minh-chung/task9-pt/chot-20261129/KB2/task9-pt_20261129_232156_bd6b87ba/B/actual-plan_plan03.sqlplan) seek trả 0/2 reads; operator B không có `ActualRowsRead`. [Plan02 KB6 A](../../../minh-chung/task9-pt/chot-20261129/KB6/task9-pt_20261129_232156_bd6b87ba/A/actual-plan_plan02.sqlplan) quét 617.234 lịch/4.941 reads để trả bảy, [B](../../../minh-chung/task9-pt/chot-20261129/KB6/task9-pt_20261129_232156_bd6b87ba/B/actual-plan_plan02.sqlplan) đọc/trả bảy/ba reads. B vẫn có Sort và lookup chi tiết buổi; A cấp 1.104 KB bộ nhớ, dùng 24 KB. Không thấy spill; cảnh báo parameterization của `IX_LICH_SU_DIEU_CHUYEN_DangMo` vẫn ở KB2 A/B.
+
+[Hình KB2](../../../docs/bao-cao/images/task9-vy/chot-20261129/kb2-ab-plan.svg) và [KB6](../../../docs/bao-cao/images/task9-vy/chot-20261129/kb6-ab-plan.svg) dựng từ XML, chỉ trích operator đọc lịch. Chúng không thay file `.sqlplan` hoặc được gọi là ảnh SSMS. [Báo cáo](../../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md) mục 5.1.2/5.2.1 dùng số và hình của lượt chốt này.
+
+### 10.3. Đồng thời, số buổi và lịch sau giao dịch
+
+Manifest lưu `DoiSoatTrangThai` trong từng mẫu và đối soát A/B: trước đặt DK11 còn **1 buổi/0 giữ chỗ/1 khả dụng**; sau đặt còn **1/1/0**, trạng thái `DaDat`; sau reset về **1/0/1**. Ví dụ A/run01 là lịch `617265`. Toàn bộ 20 trace trước/reset khớp; KB6 chỉ đọc. Tổng lịch/buổi/hoa hồng/InBody sau khôi phục khớp trạng thái đầu. Không reseed IDENTITY.
+
+| Thử nghiệm | A | B | Trạng thái sau giao dịch |
+| --- | --- | --- | --- |
+| [Tranh ca](../../../minh-chung/task9-pt/chot-20261129/KB2/task9-pt_20261129_232156_bd6b87ba/dong-thoi/TRANH_CA/A.json) | Một `0`, một `56011` | Một `0`, một `56013` | Đúng một lịch; số buổi hai đăng ký không giảm |
+| [Tranh buổi cuối](../../../minh-chung/task9-pt/chot-20261129/KB2/task9-pt_20261129_232156_bd6b87ba/dong-thoi/TRANH_BUOI_CUOI/A.json) | Một `0`, một `56007` | Một `0`, một `56007` | Còn một buổi/một giữ chỗ/khả dụng 0 |
+
+Mỗi thư mục có bản B tương ứng. Cả bốn JSON ghi đúng hai phiên chờ khóa có điều khiển, `IsCorrect=true`, `DaKhoiPhuc=true`, unique index trước/sau khớp. Trạng thái sau transaction được chụp trước reset. Chứng cứ này xác nhận tính đúng khi tranh chấp, không phải đo tải đồng thời tự nhiên.
+
+### 10.4. Quyết định và chi phí
+
+**Chọn gói B cho KB2/KB6 trong phạm vi thực nghiệm đã xác định.** Cả hai SP giảm reads/CPU/elapsed, đầu ra A/B khớp và tính đúng vẫn được giữ. INSERT đã bao gồm chi phí duy trì hai index thêm. Snapshot dung lượng và thời gian áp dụng script được lưu trong `ChiPhiIndexAB`:
+
+| Index B | Dòng | UsedKB | ReservedKB |
+| --- | ---: | ---: | ---: |
+| `IX_TASK7_PT_DaDat_MaDK` | 384 | 16 | 72 |
+| `IX_TASK7_PT_HLV_NgayTap` | 617.234 | 33.344 | 33.416 |
+| Tổng | — | 33.360 | 33.488 |
+
+Đơn vị KB của snapshot là 1.024 byte: tổng dùng khoảng **32,58 MiB**. Một lần áp dụng script A/B tốn **202,3909/1.864,6148 ms**, gồm SQL/roundtrip/kiểm metadata; không phải thời gian build thuần hoặc trung vị. Các bước này không nằm trong năm mẫu SP.
+
+Giữ giới hạn cache nóng, một bộ tham số, mật độ chỉ 384 lịch chờ, KB6 chỉ xem lịch và race có blocker. Chưa tách đóng góp từng index hoặc xác nhận p95, tải lạnh, mọi PT/ngày, mọi mật độ giữ chỗ và bộ chung Quyên. Không gán biến động CPU giữa ngày 26/11 và 29/11 cho thay đổi mã nghiệp vụ. Hai unique filtered index vẫn bắt buộc ở A/B.
+
+### 10.5. Chạy lại và trạng thái hoàn thành
+
+```powershell
+# Xác nhận bộ đo trên CSDL nhỏ mới, tự xóa sau thử.
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\do-task9-pt.ps1 -CheDo DoiSoat -ThuMucDoiSoat minh-chung\task9-pt\luot-chot-moi\doi-soat-nho
+# Đo trên bộ PT lớn đã bàn giao, tạo mã phép đo mới; không ghi đè lượt chốt cũ.
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\do-task9-pt.ps1 -CheDo Do -ThuMucMinhChung minh-chung\task9-pt\luot-chot-moi
+# Dựng lại hai hình của lượt chốt hiện tại, không kết nối SQL.
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\tao-hinh-plan-pt.ps1
+```
+
+Đã lưu script/nguồn/hash, số gốc, trung vị, Actual Plan, đối soát và nhận xét mục 5; số liệu kỹ thuật phần Vỹ được chốt trước hạn 06/12. Chưa ghi nhận Huy duyệt, không đổi Jira hoặc áp dụng B vào CSDL chung. Index và dữ liệu thử đã khôi phục; CSDL nhỏ đã xóa, CSDL lớn cùng CSV ánh xạ được giữ để chạy lại. Chỉ dọn file tạm/rỗng và hình cũ đã được thay trong báo cáo; giữ nguyên toàn bộ raw/plan của lượt đầu ngày 26/11.
 
 | Tác vụ / Mục đích | Kiến thức truyền cho AI (Prompt Input) | Kết quả nhận được (Output) | Đánh giá và Điều chỉnh |
 | --- | --- | --- | --- |

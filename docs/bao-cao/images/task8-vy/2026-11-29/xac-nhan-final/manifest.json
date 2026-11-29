@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "database": "FitLife_Task8_PT_Chung_e8124c0d13cf498db3a408c1fa756f9a",
+  "sqlServer": {
+    "Version": "16.0.1220.3",
+    "Edition": "Express Edition (64-bit)",
+    "Compatibility": 160
+  },
+  "cases": 14,
+  "sqlQueries": 31,
+  "screenshots": 5,
+  "files": [
+    "doi-soat-sql.json",
+    "runner.log",
+    "cleanup.json",
+    "01-dat-lich-cookie.png",
+    "02-huy-lich-cookie.png",
+    "03-hoan-thanh-cookie.png",
+    "04-inbody-cookie.png",
+    "05-sua-inbody-cookie.png"
+  ],
+  "sourceFiles": [
+    {
+      "path": "sql/01-schema/Final.sql",
+      "sha256": "b7c7ef7769bdcbfcf3f8965b65f58b4048a107849263d12dfeed1b5111c6ce04"
+    },
+    {
+      "path": "scripts/nap-task5-chung.ps1",
+      "sha256": "c19c98961a429198c089b3f0be04b825592e8fe6f5288ae9da8e84d123760a5b"
+    },
+    {
+      "path": "scripts/test-task8-pt-seed-chung.ps1",
+      "sha256": "9462a512148cb077d39f6d465d70fe01240be08ecb5d6f90473cb63b38011758"
+    },
+    {
+      "path": "web/backend/test/pt-seed-chung-browser.mjs",
+      "sha256": "bb344c4dc1cc1a7f161d5f3853af5c444005757ff9f796cd2563655c01f9c3d1"
+    },
+    {
+      "path": "web/backend/src/app.mjs",
+      "sha256": "7cf79596af0729aa8c8b2779e231d9427da69764e1799d0d2009af2809919d8f"
+    },
+    {
+      "path": "web/backend/src/modules/auth/browser-session.mjs",
+      "sha256": "71d790b13cda018b9e477ebc2d6241cecebf6922d1c261d2261fcf1f5f96b084"
+    },
+    {
+      "path": "web/backend/src/modules/auth/accounts.mjs",
+      "sha256": "5c87b584794c1b62e7bf4956148de4997c70158df89c1281bc08b5836ae0cb19"
+    },
+    {
+      "path": "web/backend/src/db/session-repository.mjs",
+      "sha256": "ad9e9dc2c74f6c2b0b598425d09ad0efea815ffc7a467b479f40100aa0a6e3e6"
+    },
+    {
+      "path": "web/backend/src/modules/pt/router.mjs",
+      "sha256": "33738eba2b274364d427b96070286169a52619c05b33039df448a5c35c0a354f"
+    },
+    {
+      "path": "web/backend/src/modules/pt/repository.mjs",
+      "sha256": "840ef6a093eca71521552bd89bfe429ac07b0078ebabc528a17d2c621442de07"
+    },
+    {
+      "path": "web/backend/src/modules/pt/errors.mjs",
+      "sha256": "ef1a2248f52ee856d195bd0f966120989588593989d631b2c010f827779ff347"
+    },
+    {
+      "path": "web/backend/src/modules/pt/validation.mjs",
+      "sha256": "2111e2f1739699affcaef60a7836faf87f284883e5a05e734fbbdc3b95010224"
+    },
+    {
+      "path": "web/frontend/src/features/hoi-vien/DatLichPTTab.jsx",
+      "sha256": "bb1f48e030acf92fe4e57a4f0304589f609520472c60fc181fd2b53d8a8329c5"
+    },
+    {
+      "path": "web/frontend/src/features/hoi-vien/api-pt.js",
+      "sha256": "064388d95dafaf48d48851d7f36c5a86a327534618f780dd7a7b51d9bd3d88e0"
+    },
+    {
+      "path": "web/frontend/src/features/pt/PtPage.jsx",
+      "sha256": "0523a5602ef6d00fe92ddc8be8fd7b2407137362277a7ca65bd3b9183e68131e"
+    },
+    {
+      "path": "web/frontend/src/features/pt/api.js",
+      "sha256": "09cafe3cc52860895a90a2cc2b098e674cd43585f2d1d849957f8a0af156d253"
+    },
+    {
+      "path": "web/frontend/src/features/pt/client.js",
+      "sha256": "fa5eafa5f323be8a54fb78a24ce1874a779a92f3bb23f6862436c6772ca269d6"
+    },
+    {
+      "path": "web/frontend/src/features/auth-mode.js",
+      "sha256": "c037860a6526e7d973e3938dc97039ab10e3cf986db1915321bc3f7f7228d9e7"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-dat-lich-hen-pt.sql",
+      "sha256": "b035d4420473000cd1d7c4edbd7ebbc4fecfe5686b3d4c5b5e43db343ad72aec"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-huy-lich-hen-pt.sql",
+      "sha256": "649c452302207f27c0ddc59f19f5b0d894b880656de9a0830af437efd9276771"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-hoan-thanh-buoi-pt.sql",
+      "sha256": "6c48a3842f7c0b1fde408be2a285cd3febc7b134a65817fd3938795ff9c07932"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-luu-inbody.sql",
+      "sha256": "bcc061548d8976651a3817409e5c09971d3e4e3e73e67df7e62306dcac092a73"
+    },
+    {
+      "path": "sql/05-trigger/task7-bao-ve-pt.sql",
+      "sha256": "888278d7184735503afa2d76bea54e64c686e5d9864e1c258bb3f96599617ad9"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Task9 PT v1; chế độ ThuNho; CSDL FitLife_Task9_PT_Test_2322e52b310d457b9efb1f46e3b36204.
+Tạo mã nền giả lập riêng để thử bộ sinh; không thay thế seed chung.
+PASS: lỗi cố ý khi ghi InBody hoàn nguyên lịch, buổi, hoa hồng và số dư.
+Sinh lịch, buổi, hoa hồng và InBody; kiểm tra trong cùng giao dịch.
+PASS: 17 phép đối soát; số dòng và mã mẫu đã xuất JSON.
+PASS: gọi lại bị từ chối; lịch và số dư không đổi.
+Đã xóa đúng CSDL GUID do lượt chạy tạo.

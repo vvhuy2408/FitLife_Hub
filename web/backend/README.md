@@ -126,7 +126,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt.ps1
 `npm test` giữ 23 ca backend/xác thực PT và thêm 16 ca API/client/ghép module Huy. Các ca PT gồm: phạm vi hội viên/PT, giả mạo ID, kiểu/ngày/độ dài/độ chính xác, mã lỗi và bind InBody. [Runner SQL](../../scripts/test-task8-pt.ps1) dựng CSDL GUID từ Final.sql, cài SP/trigger thật, nạp fixture, gọi HTTP rồi tự xóa đúng CSDL đó. [Log chạy lại ngày 23/11/2026](test/ket-qua-tich-hop.txt) có 16 ca con đạt (17 khi tính ca tổng): tranh ca một 201/một 409; hoàn thành 12→11 buổi, một chi tiết/một hoa hồng 8.333đ; thêm/sửa InBody không trừ thêm buổi hoặc tạo thêm hoa hồng. Phần cuối log ghi riêng kết quả bốn bước UI.
 Ngày 24/11/2026, chạy lại `npm test` đạt 23/23 ca backend/xác thực: phạm vi hội viên/PT, giả mạo ID, kiểu/ngày/độ dài/độ chính xác, mã lỗi và bind InBody. [Runner SQL](../../scripts/test-task8-pt.ps1) dựng CSDL GUID từ Final.sql, cài SP/trigger thật, nạp fixture, gọi HTTP rồi tự xóa đúng CSDL đó. [Log chạy lại ngày 24/11/2026](test/ket-qua-tich-hop.txt) có 16 ca con đạt (17 khi tính ca tổng): tranh ca một 201/một 409; hoàn thành 12→11 buổi, một chi tiết/một hoa hồng 8.333đ; thêm/sửa InBody không trừ thêm buổi hoặc tạo thêm hoa hồng. Phần cuối log ghi riêng kết quả bốn bước UI và ca chuyển ngày/chọn lại lịch để kiểm tra xóa bản nháp nội dung, tiến độ. Đã sửa màn PT xóa hai trường này khi đổi lịch, tránh ghi nhầm bản nháp sang buổi khác.
 
-Đây là phần Vỹ chạy local, chưa phải kết quả tích hợp đăng nhập/seed chung. Bộ HTTP dùng Windows user đủ quyền; role service kiểm tra metadata bằng user WITHOUT LOGIN, chưa thử HTTP qua SQL service login thật. Không dùng thời gian kiểm thử làm benchmark Task 9.
+Các kết quả ngày 23–24/11 trên dùng fixture/token riêng. Ngày **29/11/2026**, [runner seed chung và cookie](../../scripts/test-task8-pt-seed-chung.ps1) đã chạy form React hiện tại → `createApp`/các repository/pool chung → SQL Server 2022 Express `16.0.1220.3`, compatibility 160: **14/14 ca**, **31 truy vấn đối soát**, **5 ảnh**. Đã kiểm đặt/hủy, lịch dạy/hoàn thành, thêm/sửa InBody, quyền/sai chủ/gọi lặp và hai phiên cookie tranh ca; CSDL GUID, API/Vite/Edge/pool/cache đã dọn. Xem [kết quả và cách chạy lại](../../docs/bao-cao/images/task8-vy/2026-11-29/xac-nhan-final/ket-qua-thu.md).
+
+Bộ HTTP dùng Windows user đủ quyền; role service ở lượt fixture kiểm tra metadata bằng user WITHOUT LOGIN, chưa thử HTTP qua SQL service login ít quyền thật. Lượt mới xác nhận phần Vỹ trong app chung, chưa nghiệm thu đầy đủ năm vai trò. Không dùng thời gian kiểm thử làm benchmark Task 9.
 
 ## Chạy lại và chụp ảnh sau đối soát SQL
 
@@ -141,7 +143,7 @@ Runner dựng CSDL GUID riêng từ schema/SP/trigger hiện tại, chạy 16 ca
 
 Khi đạt cả bốn bước, lưu `01-dat-lich.png`, `02-hoan-thanh.png`, `03-inbody.png`, `04-sua-inbody.png`, `ket-qua-thu.md` và `doi-soat-sql.json` trong `docs/bao-cao/images/task8-vy/YYYY-MM-DD/`. JSON giữ câu truy vấn, tham số, dữ liệu trả về, mốc kiểm tra/chụp và SHA-256 của ảnh/mã nguồn. Log tổng tại [ket-qua-tich-hop.txt](test/ket-qua-tich-hop.txt). Sau chạy, tự đóng API/Vite/trình duyệt và xóa CSDL, profile, cache và ảnh trung gian do lượt đó tạo.
 
-Ảnh cắt đúng vùng PT/đặt lịch để loại các vùng còn mock trong khung chung. Kết quả này dùng fixture tổng hợp trên SQL Server local; chưa xác nhận seed chung hoặc demo toàn hệ thống. Xem [kết quả và chú thích ảnh ngày 23/11/2026](../../docs/bao-cao/images/task8-vy/2026-11-23/ket-qua-thu.md).
+Ảnh của runner fixture được cắt đúng vùng PT/đặt lịch để loại các vùng còn mock trong khung token cũ. Xem [kết quả và chú thích ảnh ngày 23/11/2026](../../docs/bao-cao/images/task8-vy/2026-11-23/ket-qua-thu.md). Ảnh seed chung/cookie ngày 29/11 dùng runner riêng nêu trên và giữ đầy đủ phiên đăng nhập của app hiện tại; hai loại minh chứng không thay thế nhau.
 
 ## Phần Huy trên cùng backend
 
