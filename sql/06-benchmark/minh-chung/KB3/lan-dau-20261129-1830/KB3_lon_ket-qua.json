@@ -1,0 +1,251 @@
+﻿{
+    "CSDL":  "FitLife_Task9_Chung_Lon_d89725933d3c",
+    "NgayChayUTC":  "2026-10-31T17:00:00",
+    "MaHV":  2720,
+    "KetQua":  {
+                   "TOAN_BO":  {
+                                   "A":  {
+                                             "Ban":  "A",
+                                             "QueryHash":  "896C476427FC3E29DE3778BCBC2666D68271333DA5BC955768AA7511B443B3B7",
+                                             "Luot":  [
+                                                          {
+                                                              "Luot":  "KB3_lon_A_TOAN_BO_run01",
+                                                              "LogicalReads":  10264,
+                                                              "LobLogicalReads":  0,
+                                                              "CPU_ms":  218,
+                                                              "Elapsed_ms":  151,
+                                                              "Compile_CPU_ms":  9,
+                                                              "Compile_Elapsed_ms":  9,
+                                                              "ReadsTheoBang":  "HANG_HOI_VIEN=8; HOA_DON=9838; TAI_KHOAN_LOYALTY=418; Workfile=0; Worktable=0"
+                                                          },
+                                                          {
+                                                              "Luot":  "KB3_lon_A_TOAN_BO_run02",
+                                                              "LogicalReads":  10264,
+                                                              "LobLogicalReads":  0,
+                                                              "CPU_ms":  345,
+                                                              "Elapsed_ms":  143,
+                                                              "Compile_CPU_ms":  0,
+                                                              "Compile_Elapsed_ms":  9,
+                                                              "ReadsTheoBang":  "HANG_HOI_VIEN=8; HOA_DON=9838; TAI_KHOAN_LOYALTY=418; Workfile=0; Worktable=0"
+                                                          },
+                                                          {
+                                                              "Luot":  "KB3_lon_A_TOAN_BO_run03",
+                                                              "LogicalReads":  10264,
+                                                              "LobLogicalReads":  0,
+                                                              "CPU_ms":  357,
+                                                              "Elapsed_ms":  143,
+                                                              "Compile_CPU_ms":  0,
+                                                              "Compile_Elapsed_ms":  9,
+                                                              "ReadsTheoBang":  "HANG_HOI_VIEN=8; HOA_DON=9838; TAI_KHOAN_LOYALTY=418; Workfile=0; Worktable=0"
+                                                          },
+                                                          {
+                                                              "Luot":  "KB3_lon_A_TOAN_BO_run04",
+                                                              "LogicalReads":  10264,
+                                                              "LobLogicalReads":  0,
+                                                              "CPU_ms":  409,
+                                                              "Elapsed_ms":  147,
+                                                              "Compile_CPU_ms":  10,
+                                                              "Compile_Elapsed_ms":  10,
+                                                              "ReadsTheoBang":  "HANG_HOI_VIEN=8; HOA_DON=9838; TAI_KHOAN_LOYALTY=418; Workfile=0; Worktable=0"
+                                                          },
+                                                          {
+                                                              "Luot":  "KB3_lon_A_TOAN_BO_run05",
+                                                              "LogicalReads":  10264,
+                                                              "LobLogicalReads":  0,
+                                                              "CPU_ms":  422,
+                                                              "Elapsed_ms":  142,
+                                                              "Compile_CPU_ms":  9,
+                                                              "Compile_Elapsed_ms":  9,
+                                                              "ReadsTheoBang":  "HANG_HOI_VIEN=8; HOA_DON=9838; TAI_KHOAN_LOYALTY=418; Workfile=0; Worktable=0"
+                                                          }
+                                                      ],
+                                             "TV_LogicalReads":  10264,
+                                             "TV_LobLogicalReads":  0,
+                                             "TV_CPU_ms":  357,
+                                             "TV_Elapsed_ms":  143
+                                         },
+                                   "B":  {
+                                             "Ban":  "B",
+                                             "QueryHash":  "9F1A19C0D10CE33BBFD8B784FC7D923DF40FB4D10AF4A5D209BF518BBC27F4C8",
+                                             "Luot":  [
+                                                          {
+                                                              "Luot":  "KB3_lon_B_TOAN_BO_run01",
+                                                              "LogicalReads":  2155,
+                                                              "LobLogicalReads":  0,
+                                                              "CPU_ms":  312,
+                                                              "Elapsed_ms":  146,
+                                                              "Compile_CPU_ms":  0,
+                                                              "Compile_Elapsed_ms":  12,
+                                                              "ReadsTheoBang":  "CHI_TIEU_THANG_HOI_VIEN=1729; HANG_HOI_VIEN=8; TAI_KHOAN_LOYALTY=418; Workfile=0; Worktable=0"
+                                                          },
+                                                          {
+                                                              "Luot":  "KB3_lon_B_TOAN_BO_run02",
+                                                              "LogicalReads":  2155,
+                                                              "LobLogicalReads":  0,
+                                                              "CPU_ms":  418,
+                                                              "Elapsed_ms":  148,
+                                                              "Compile_CPU_ms":  8,
+                                                              "Compile_Elapsed_ms":  8,
+                                                              "ReadsTheoBang":  "CHI_TIEU_THANG_HOI_VIEN=1729; HANG_HOI_VIEN=8; TAI_KHOAN_LOYALTY=418; Workfile=0; Worktable=0"
+                                                          },
+                                                          {
+                                                              "Luot":  "KB3_lon_B_TOAN_BO_run03",
+                                                              "LogicalReads":  2155,
+                                                              "LobLogicalReads":  0,
+                                                              "CPU_ms":  267,
+                                                              "Elapsed_ms":  148,
+                                                              "Compile_CPU_ms":  0,
+                                                              "Compile_Elapsed_ms":  8,
+                                                              "ReadsTheoBang":  "CHI_TIEU_THANG_HOI_VIEN=1729; HANG_HOI_VIEN=8; TAI_KHOAN_LOYALTY=418; Workfile=0; Worktable=0"
+                                                          },
+                                                          {
+                                                              "Luot":  "KB3_lon_B_TOAN_BO_run04",
+                                                              "LogicalReads":  2155,
+                                                              "LobLogicalReads":  0,
+                                                              "CPU_ms":  186,
+                                                              "Elapsed_ms":  147,
+                                                              "Compile_CPU_ms":  8,
+                                                              "Compile_Elapsed_ms":  8,
+                                                              "ReadsTheoBang":  "CHI_TIEU_THANG_HOI_VIEN=1729; HANG_HOI_VIEN=8; TAI_KHOAN_LOYALTY=418; Workfile=0; Worktable=0"
+                                                          },
+                                                          {
+                                                              "Luot":  "KB3_lon_B_TOAN_BO_run05",
+                                                              "LogicalReads":  2155,
+                                                              "LobLogicalReads":  0,
+                                                              "CPU_ms":  439,
+                                                              "Elapsed_ms":  142,
+                                                              "Compile_CPU_ms":  0,
+                                                              "Compile_Elapsed_ms":  8,
+                                                              "ReadsTheoBang":  "CHI_TIEU_THANG_HOI_VIEN=1729; HANG_HOI_VIEN=8; TAI_KHOAN_LOYALTY=418; Workfile=0; Worktable=0"
+                                                          }
+                                                      ],
+                                             "TV_LogicalReads":  2155,
+                                             "TV_LobLogicalReads":  0,
+                                             "TV_CPU_ms":  312,
+                                             "TV_Elapsed_ms":  147
+                                         }
+                               },
+                   "MOT_HV":  {
+                                  "A":  {
+                                            "Ban":  "A",
+                                            "QueryHash":  "A859FC8545F68045C6BD2C2198B75343E30F5160FC5B971BBB48C15AEAA18D6D",
+                                            "Luot":  [
+                                                         {
+                                                             "Luot":  "KB3_lon_A_MOT_HV_run01",
+                                                             "LogicalReads":  9848,
+                                                             "LobLogicalReads":  0,
+                                                             "CPU_ms":  125,
+                                                             "Elapsed_ms":  9,
+                                                             "Compile_CPU_ms":  0,
+                                                             "Compile_Elapsed_ms":  5,
+                                                             "ReadsTheoBang":  "HANG_HOI_VIEN=8; HOA_DON=9838; TAI_KHOAN_LOYALTY=2"
+                                                         },
+                                                         {
+                                                             "Luot":  "KB3_lon_A_MOT_HV_run02",
+                                                             "LogicalReads":  9848,
+                                                             "LobLogicalReads":  0,
+                                                             "CPU_ms":  0,
+                                                             "Elapsed_ms":  9,
+                                                             "Compile_CPU_ms":  3,
+                                                             "Compile_Elapsed_ms":  3,
+                                                             "ReadsTheoBang":  "HANG_HOI_VIEN=8; HOA_DON=9838; TAI_KHOAN_LOYALTY=2"
+                                                         },
+                                                         {
+                                                             "Luot":  "KB3_lon_A_MOT_HV_run03",
+                                                             "LogicalReads":  9848,
+                                                             "LobLogicalReads":  0,
+                                                             "CPU_ms":  126,
+                                                             "Elapsed_ms":  9,
+                                                             "Compile_CPU_ms":  0,
+                                                             "Compile_Elapsed_ms":  3,
+                                                             "ReadsTheoBang":  "HANG_HOI_VIEN=8; HOA_DON=9838; TAI_KHOAN_LOYALTY=2"
+                                                         },
+                                                         {
+                                                             "Luot":  "KB3_lon_A_MOT_HV_run04",
+                                                             "LogicalReads":  9848,
+                                                             "LobLogicalReads":  0,
+                                                             "CPU_ms":  126,
+                                                             "Elapsed_ms":  9,
+                                                             "Compile_CPU_ms":  0,
+                                                             "Compile_Elapsed_ms":  4,
+                                                             "ReadsTheoBang":  "HANG_HOI_VIEN=8; HOA_DON=9838; TAI_KHOAN_LOYALTY=2"
+                                                         },
+                                                         {
+                                                             "Luot":  "KB3_lon_A_MOT_HV_run05",
+                                                             "LogicalReads":  9848,
+                                                             "LobLogicalReads":  0,
+                                                             "CPU_ms":  107,
+                                                             "Elapsed_ms":  11,
+                                                             "Compile_CPU_ms":  0,
+                                                             "Compile_Elapsed_ms":  4,
+                                                             "ReadsTheoBang":  "HANG_HOI_VIEN=8; HOA_DON=9838; TAI_KHOAN_LOYALTY=2"
+                                                         }
+                                                     ],
+                                            "TV_LogicalReads":  9848,
+                                            "TV_LobLogicalReads":  0,
+                                            "TV_CPU_ms":  125,
+                                            "TV_Elapsed_ms":  9
+                                        },
+                                  "B":  {
+                                            "Ban":  "B",
+                                            "QueryHash":  "A547F6FA8018761FE7619D4CB447A43D92B37637A5B100CF44312F3F194D89B1",
+                                            "Luot":  [
+                                                         {
+                                                             "Luot":  "KB3_lon_B_MOT_HV_run01",
+                                                             "LogicalReads":  13,
+                                                             "LobLogicalReads":  0,
+                                                             "CPU_ms":  0,
+                                                             "Elapsed_ms":  0,
+                                                             "Compile_CPU_ms":  0,
+                                                             "Compile_Elapsed_ms":  3,
+                                                             "ReadsTheoBang":  "CHI_TIEU_THANG_HOI_VIEN=3; HANG_HOI_VIEN=8; TAI_KHOAN_LOYALTY=2"
+                                                         },
+                                                         {
+                                                             "Luot":  "KB3_lon_B_MOT_HV_run02",
+                                                             "LogicalReads":  13,
+                                                             "LobLogicalReads":  0,
+                                                             "CPU_ms":  0,
+                                                             "Elapsed_ms":  0,
+                                                             "Compile_CPU_ms":  4,
+                                                             "Compile_Elapsed_ms":  4,
+                                                             "ReadsTheoBang":  "CHI_TIEU_THANG_HOI_VIEN=3; HANG_HOI_VIEN=8; TAI_KHOAN_LOYALTY=2"
+                                                         },
+                                                         {
+                                                             "Luot":  "KB3_lon_B_MOT_HV_run03",
+                                                             "LogicalReads":  13,
+                                                             "LobLogicalReads":  0,
+                                                             "CPU_ms":  0,
+                                                             "Elapsed_ms":  0,
+                                                             "Compile_CPU_ms":  0,
+                                                             "Compile_Elapsed_ms":  4,
+                                                             "ReadsTheoBang":  "CHI_TIEU_THANG_HOI_VIEN=3; HANG_HOI_VIEN=8; TAI_KHOAN_LOYALTY=2"
+                                                         },
+                                                         {
+                                                             "Luot":  "KB3_lon_B_MOT_HV_run04",
+                                                             "LogicalReads":  13,
+                                                             "LobLogicalReads":  0,
+                                                             "CPU_ms":  0,
+                                                             "Elapsed_ms":  0,
+                                                             "Compile_CPU_ms":  4,
+                                                             "Compile_Elapsed_ms":  4,
+                                                             "ReadsTheoBang":  "CHI_TIEU_THANG_HOI_VIEN=3; HANG_HOI_VIEN=8; TAI_KHOAN_LOYALTY=2"
+                                                         },
+                                                         {
+                                                             "Luot":  "KB3_lon_B_MOT_HV_run05",
+                                                             "LogicalReads":  13,
+                                                             "LobLogicalReads":  0,
+                                                             "CPU_ms":  0,
+                                                             "Elapsed_ms":  0,
+                                                             "Compile_CPU_ms":  0,
+                                                             "Compile_Elapsed_ms":  3,
+                                                             "ReadsTheoBang":  "CHI_TIEU_THANG_HOI_VIEN=3; HANG_HOI_VIEN=8; TAI_KHOAN_LOYALTY=2"
+                                                         }
+                                                     ],
+                                            "TV_LogicalReads":  13,
+                                            "TV_LobLogicalReads":  0,
+                                            "TV_CPU_ms":  0,
+                                            "TV_Elapsed_ms":  0
+                                        }
+                              }
+               }
+}

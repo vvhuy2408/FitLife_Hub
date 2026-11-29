@@ -73,12 +73,27 @@ BEGIN
         GROUP BY tk.MaTK, tk.MaHang;
 
         -- ===== D. Đối chiếu ngưỡng: ChiTieuTu <= chi tiêu < ChiTieuDen =====
-        UPDATE x
-        SET MaHangMoi = h.MaHang
-        FROM #Xet x
-        JOIN dbo.HANG_HOI_VIEN h
-          ON x.ChiTieu12T >= h.ChiTieuTu
-         AND (h.ChiTieuDen IS NULL OR x.ChiTieu12T < h.ChiTieuDen);
+        -- Đọc bảng ngưỡng MỘT lần ra biến (thứ tự theo ChiTieuTu), rồi xếp hạng bằng CASE.
+        -- Trước đây nối khoảng với HANG_HOI_VIEN làm SQL Server seek bảng ngưỡng một lần cho
+        -- mỗi tài khoản (80.000 tài khoản ~ 336.000 logical reads, đo Task 9 ngày 29/11/2026).
+        -- Ngưỡng vẫn lấy từ bảng, không gõ cứng số tiền; mục B đã bảo đảm ngưỡng liền từ 0.
+        DECLARE @Hang1 INT, @Hang2 INT, @Hang3 INT,
+                @Nguong2 DECIMAL(18,0), @Nguong3 DECIMAL(18,0);
+        WITH h AS (
+            SELECT MaHang, ChiTieuTu, ROW_NUMBER() OVER (ORDER BY ChiTieuTu) AS Bac
+            FROM dbo.HANG_HOI_VIEN
+        )
+        SELECT @Hang1   = MAX(IIF(Bac = 1, MaHang, NULL)),
+               @Hang2   = MAX(IIF(Bac = 2, MaHang, NULL)),
+               @Nguong2 = MAX(IIF(Bac = 2, ChiTieuTu, NULL)),
+               @Hang3   = MAX(IIF(Bac = 3, MaHang, NULL)),
+               @Nguong3 = MAX(IIF(Bac = 3, ChiTieuTu, NULL))
+        FROM h;
+
+        UPDATE #Xet
+        SET MaHangMoi = CASE WHEN ChiTieu12T >= @Nguong3 THEN @Hang3
+                             WHEN ChiTieu12T >= @Nguong2 THEN @Hang2
+                             ELSE @Hang1 END;
 
         IF EXISTS (SELECT 1 FROM #Xet WHERE MaHangMoi IS NULL)
             THROW 59303, N'Có tài khoản không xác định được hạng mới.', 1;
@@ -96,12 +111,13 @@ BEGIN
         JOIN #Xet x ON x.MaTK = tk.MaTK
         WHERE tk.MaHang <> x.MaHangMoi;
 
+        -- Đếm lên/xuống theo bậc hạng (1 < 2 < 3), không nối lại HANG_HOI_VIEN cho từng tài khoản.
         SELECT @SoTaiKhoanXet = COUNT(*),
-               @SoLenHang     = ISNULL(SUM(IIF(hm.ChiTieuTu > hc.ChiTieuTu, 1, 0)), 0),
-               @SoXuongHang   = ISNULL(SUM(IIF(hm.ChiTieuTu < hc.ChiTieuTu, 1, 0)), 0)
+               @SoLenHang     = ISNULL(SUM(IIF(b.Moi > b.Cu, 1, 0)), 0),
+               @SoXuongHang   = ISNULL(SUM(IIF(b.Moi < b.Cu, 1, 0)), 0)
         FROM #Xet x
-        JOIN dbo.HANG_HOI_VIEN hc ON hc.MaHang = x.MaHangCu
-        JOIN dbo.HANG_HOI_VIEN hm ON hm.MaHang = x.MaHangMoi;
+        CROSS APPLY (SELECT CASE x.MaHangCu  WHEN @Hang1 THEN 1 WHEN @Hang2 THEN 2 WHEN @Hang3 THEN 3 END AS Cu,
+                            CASE x.MaHangMoi WHEN @Hang1 THEN 1 WHEN @Hang2 THEN 2 WHEN @Hang3 THEN 3 END AS Moi) b;
 
         COMMIT TRANSACTION;
     END TRY

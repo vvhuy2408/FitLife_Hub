@@ -19,7 +19,18 @@ DECLARE @ThangDau  DATE = DATEADD(MONTH, -11, @ThangCuoi);
 DECLARE @TuUTC  DATETIME2(0) = DATEADD(HOUR, -7, CAST(@ThangDau AS DATETIME2(0)));
 DECLARE @DenUTC DATETIME2(0) = DATEADD(HOUR, -7, CAST(DATEADD(MONTH, 1, @ThangCuoi) AS DATETIME2(0)));
 
-SELECT x.MaTK, x.MaHV, x.ChiTieu12T, h.MaHang AS MaHangTinh, h.TenHang AS HangTinh
+-- Ngưỡng đọc MỘT lần từ HANG_HOI_VIEN (giống mục D của sp_XetHangLoyalty), không nối khoảng cho từng tài khoản.
+DECLARE @Hang1 INT, @Hang2 INT, @Hang3 INT, @Nguong2 DECIMAL(18,0), @Nguong3 DECIMAL(18,0),
+        @Ten1 NVARCHAR(50), @Ten2 NVARCHAR(50), @Ten3 NVARCHAR(50);
+WITH h AS (SELECT MaHang, TenHang, ChiTieuTu, ROW_NUMBER() OVER (ORDER BY ChiTieuTu) AS Bac FROM dbo.HANG_HOI_VIEN)
+SELECT @Hang1 = MAX(IIF(Bac = 1, MaHang, NULL)), @Ten1 = MAX(IIF(Bac = 1, TenHang, NULL)),
+       @Hang2 = MAX(IIF(Bac = 2, MaHang, NULL)), @Ten2 = MAX(IIF(Bac = 2, TenHang, NULL)), @Nguong2 = MAX(IIF(Bac = 2, ChiTieuTu, NULL)),
+       @Hang3 = MAX(IIF(Bac = 3, MaHang, NULL)), @Ten3 = MAX(IIF(Bac = 3, TenHang, NULL)), @Nguong3 = MAX(IIF(Bac = 3, ChiTieuTu, NULL))
+FROM h;
+
+SELECT x.MaTK, x.MaHV, x.ChiTieu12T,
+       CASE WHEN x.ChiTieu12T >= @Nguong3 THEN @Hang3 WHEN x.ChiTieu12T >= @Nguong2 THEN @Hang2 ELSE @Hang1 END AS MaHangTinh,
+       CASE WHEN x.ChiTieu12T >= @Nguong3 THEN @Ten3  WHEN x.ChiTieu12T >= @Nguong2 THEN @Ten2  ELSE @Ten1  END AS HangTinh
 FROM (
     SELECT tk.MaTK, tk.MaHV, ISNULL(SUM(hd.ThanhTien), 0) AS ChiTieu12T
     FROM dbo.TAI_KHOAN_LOYALTY tk
@@ -30,8 +41,5 @@ FROM (
     WHERE @MaHV IS NULL OR tk.MaHV = @MaHV
     GROUP BY tk.MaTK, tk.MaHV
 ) x
-JOIN dbo.HANG_HOI_VIEN h
-  ON x.ChiTieu12T >= h.ChiTieuTu
- AND (h.ChiTieuDen IS NULL OR x.ChiTieu12T < h.ChiTieuDen)
 ORDER BY x.MaTK
 OPTION (RECOMPILE);
