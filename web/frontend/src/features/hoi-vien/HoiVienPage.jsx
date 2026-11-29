@@ -176,7 +176,7 @@ export default function HoiVienPage() {
               </h3>
               <table className="w-full text-sm">
                 <thead><tr className="text-slate-500 border-b border-slate-100 text-xs">
-                  {['MaCheckIn','Tên Chi Nhánh','MaThietBi','Giờ vào'].map(h => (
+                  {['MaCheckIn','Tên Chi Nhánh','MaThietBi','Giờ vào (UTC+7)'].map(h => (
                     <th key={h} className="text-left pb-2 font-semibold">{h}</th>
                   ))}
                 </tr></thead>

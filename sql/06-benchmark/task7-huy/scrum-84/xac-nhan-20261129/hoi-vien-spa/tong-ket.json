@@ -1,0 +1,9 @@
+{
+  "Database": "FitLife_Task7_Huy_c2ddc456778644deaea71dcbd9fe3674",
+  "SourceCommit": "7e84051e9671546f3b7994911f72c6a84f52ec0d",
+  "ProductVersion": "17.0.1155.3",
+  "Passed": 97,
+  "Scope": "CN01/CN03..07 and SQL user permissions; no web, Agent schedule or benchmark",
+  "RunnerSha256": "C742E2186370892573440CFA4BF14C481E447F75B960646E20C516AC1FE2C7BB",
+  "Status": "PASS"
+}

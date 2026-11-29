@@ -189,7 +189,7 @@ export default function CheckInPage() {
                   ['MaHV', result.MaHV],
                   ['MaCN', result.MaCN],
                   ['MaThietBi', result.MaThietBi],
-                  ['GioVaoUTC', result.GioVaoUTC ? new Date(result.GioVaoUTC).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—'],
+                  ['Giờ vào (UTC+7)', result.GioVaoUTC ? new Date(result.GioVaoUTC).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—'],
                 ].map(([k, v]) => (
                   <div key={k} className="bg-white rounded-lg p-3 border border-emerald-200">
                     <div className="text-xs text-slate-400 mb-0.5">{k}</div>
@@ -216,7 +216,7 @@ export default function CheckInPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead><tr className="text-slate-500 border-b border-slate-100">
-                {['MaCheckIn','MaHV','MaThietBi','Giờ vào','Kết quả'].map(h => (
+                {['MaCheckIn','MaHV','MaThietBi','Giờ vào (UTC+7)','Kết quả'].map(h => (
                   <th key={h} className="text-left pb-2 font-semibold">{h}</th>
                 ))}
               </tr></thead>

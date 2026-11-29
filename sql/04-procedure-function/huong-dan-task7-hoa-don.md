@@ -90,7 +90,7 @@ EXEC dbo.sp_XetHangLoyalty;
 | BR-CN13-01, RB-REL-07: đủ điểm trước giao dịch | `sp_DoiDiemLayVoucher` khóa tài khoản rồi so điểm (59505) |
 | BR-LOY07, RB-ATT-15, RB-TUP-12: một lượt đổi tạo đúng một dòng `TruDiem` | `sp_DoiDiemLayVoucher`; CHECK nguồn điểm; unique index `UQ_LICH_SU_TICH_DIEM_MaDoi` |
 | BR-LOY08: giá trị và hạn chốt lúc đổi | `DOI_VOUCHER.GiaTriGiam`, `HanSuDung = ngày đổi (UTC+7) + SoNgayHieuLuc` |
-| BR-LOY04, BR-LOY05: xét hạng 12 tháng, chỉ ghi khi đổi hạng | `sp_XetHangLoyalty`, job 00:00 |
+| BR-LOY04, BR-LOY05: xét hạng 12 tháng, chỉ ghi khi đổi hạng | `sp_XetHangLoyalty`, job 00:00. Từ 29/11/2026 thủ tục đọc bảng ngưỡng một lần ra biến (theo thứ tự `ChiTieuTu`) rồi xếp hạng bằng `CASE`, thay cho nối khoảng với `HANG_HOI_VIEN` cho từng tài khoản; ngưỡng vẫn lấy từ bảng, cách xếp dùng cho 3 hạng như đề bài |
 
 ## 6. Mã lỗi mới
 

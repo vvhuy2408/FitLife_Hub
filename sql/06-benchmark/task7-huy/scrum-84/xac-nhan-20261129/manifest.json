@@ -1,0 +1,158 @@
+{
+  "Status": "PASS",
+  "DateVN": "2026-11-29",
+  "Server": "localhost",
+  "BaseCommit": "7e84051e9671546f3b7994911f72c6a84f52ec0d",
+  "CandidateBranch": "task-07/huy",
+  "CandidateBaseCommit": "c7735d48629e2fe0ddb55f7a2d93cd1e27566dbe",
+  "CandidateStatus": "Uncommitted reviewed fix; base commit alone does not contain the fix",
+  "Environment": {
+    "ProductVersion": "17.0.1155.3",
+    "Version": "Microsoft SQL Server 2025 (RTM-GDR) (KB5132748) - 17.0.1155.3 (X64) \n\tOct 21 2026 13:19:27 \n\tCopyright (C) 2025 Microsoft Corporation\n\tStandard Developer Edition (64-bit) on Windows 10 Pro 10.0 <X64> (Build 26200: ) (Hypervisor)\n",
+    "Compatibility": 160,
+    "Machine": "Admin-PC"
+  },
+  "Results": {
+    "MemberSpaPassed": 97,
+    "ConcurrentCasesPassed": 2,
+    "MemberScopePass26Line": 215,
+    "MemberScopePass30Line": 220
+  },
+  "Sources": [
+    {
+      "Path": "scripts/test-task7-hoi-vien-bo-sung.ps1",
+      "Location": "task-07/huy working tree",
+      "SHA256": "C742E2186370892573440CFA4BF14C481E447F75B960646E20C516AC1FE2C7BB"
+    },
+    {
+      "Path": "scripts/test-task7-hoi-vien-review.ps1",
+      "Location": "task-07/huy working tree",
+      "SHA256": "C91664CA9B1A67F6DA4FFA80408893942956F67EF94D7FB940B1B75AC40104AD"
+    },
+    {
+      "Path": "scripts/test-task7-ktv-spa-dong-thoi.ps1",
+      "Location": "task-07/huy working tree",
+      "SHA256": "F621069DD8153A10CF8B049265C54FAF284BB07DEDDAB9DD547EB402FD0FF55C"
+    },
+    {
+      "Path": "scripts/test-task7-spa-lich-su-cong-tac.ps1",
+      "Location": "task-07/huy working tree",
+      "SHA256": "191DA1C88D4B4758EF08A5277A46A5D7F6D5FD40E68A5990B5584268C2EA5222"
+    },
+    {
+      "Path": "scripts/test-task7-seed-tich-hop.ps1",
+      "Location": "task-07/huy working tree",
+      "SHA256": "CC8A5245868FEB869821008861B6C283C590C9DAF526532563916D5BB9071FFF"
+    },
+    {
+      "Path": "sql/04-procedure-function/sp-dieu-chuyen-nhan-su.sql",
+      "Location": "task-07/huy working tree",
+      "SHA256": "26CA681D9D4525FD4ED4C4D6EEF8E64D645AC6561335B73C32C5D5C022135016"
+    },
+    {
+      "Path": "data-gen/task7-hoi-vien-bo-sung.sql",
+      "Location": "base main checkout",
+      "SHA256": "F6A287CEF6FB937D9B5AA7788791F21EA407B438A6B30059F3427CD149AB604A"
+    },
+    {
+      "Path": "data-gen/task7-hoi-vien-tich-hop.sql",
+      "Location": "base main checkout",
+      "SHA256": "B4105FE078274D941C367918F84DB78A0A15F6EA1D8125AFA4015BB6737286EB"
+    },
+    {
+      "Path": "scripts/nap-task5-chung.ps1",
+      "Location": "base main checkout",
+      "SHA256": "0FB7776EB8D1767291C7298C8ED5CDA3D6E9C29986429BC3B2C046D60FD2E456"
+    },
+    {
+      "Path": "sql/04-procedure-function/sp-dat-lich-hen-spa.sql",
+      "Location": "base main checkout",
+      "SHA256": "419CE438607CD018AF494E8B153BFB6A76EE4F9DF8C3299928DF8C67CC2B5F7A"
+    },
+    {
+      "Path": "sql/05-trigger/trg-lich-su-dieu-chuyen-check-overlap.sql",
+      "Location": "base main checkout",
+      "SHA256": "36B71F21C13CB9E8E465928B8B90B62273F1D0171A3ACACF4605AE99C4F780D3"
+    }
+  ],
+  "SeedManifest": "hoi-vien-spa/ban-ghep-thu.json",
+  "MemberSqlManifest": "hoi-vien-spa/nguon-sha256.json",
+  "PersonnelSourceManifest": "hoi-vien-spa/nguon-cong-tac-my.json",
+  "ConcurrencyResult": "dong-thoi/dong-thoi-ktv-spa.json",
+  "EvidenceFiles": [
+    {
+      "Path": "dong-thoi/dong-thoi-ktv-spa.json",
+      "SHA256": "773054B9758F54A9BD44D2A7CB545F7591542A4ADB4C479F9474792F14D80947"
+    },
+    {
+      "Path": "hoi-vien-spa/ban-ghep-thu.json",
+      "SHA256": "6241E6FAA9143182DFBA83CA46DD704326A8C0FB7C9ACC5051A866B105A4230E"
+    },
+    {
+      "Path": "hoi-vien-spa/bien-spa-2-gio.json",
+      "SHA256": "CD4AAC0C5E9CA6F4EEE2BA0E0FC7E33513E87B6D61E4986D0AEBE2CD67D5D49C"
+    },
+    {
+      "Path": "hoi-vien-spa/ket-qua.txt",
+      "SHA256": "D51697F61E92F85CCFC335265AC17194A85B8C1CF767DA5EABFE3E6A986A255A"
+    },
+    {
+      "Path": "hoi-vien-spa/ma-mau.json",
+      "SHA256": "AA158EFEE3C540B90228B49B4B7C3C819BE59EFF502A47AE1B092E30084A6C63"
+    },
+    {
+      "Path": "hoi-vien-spa/moi-truong.json",
+      "SHA256": "91E51D08E4B06223E5D831FEF0A4A21D160A5A84F01D1DD79A7D282EA43FEDBB"
+    },
+    {
+      "Path": "hoi-vien-spa/my-sp-dieu-chuyen-nhan-su.sql",
+      "SHA256": "CDA4B62F3AB1A3C755B19D0FB77A39C0A5B43849529ABCFE9B4FFFF4B7315EBF"
+    },
+    {
+      "Path": "hoi-vien-spa/my-trg-lich-su-dieu-chuyen-check-overlap.sql",
+      "SHA256": "F645E4EFDBEDD19B2EB8B12DFD7E844D522F4E446D038987F0EDA47EB2774557"
+    },
+    {
+      "Path": "hoi-vien-spa/nap-ban-ghep-thu.txt",
+      "SHA256": "18A74E8B1A12157C389EF2921C782FC5937B3BB21EC7F5348040296E1656F28A"
+    },
+    {
+      "Path": "hoi-vien-spa/nap-seed.txt",
+      "SHA256": "CF32F15DB5721E621981E4A52393A65E3215168D7817308DD7F9CA93E584A0E8"
+    },
+    {
+      "Path": "hoi-vien-spa/nguon-cong-tac-my.json",
+      "SHA256": "5747B09D965504D2EE4EAFFF7651C552FD0BD776B6B4DE28C764BC416DD9200A"
+    },
+    {
+      "Path": "hoi-vien-spa/nguon-sha256.json",
+      "SHA256": "E504A794B47A59B840A35FEB6AC3D8DF9A01ABB0F064461ACBB1FFCB66F482E8"
+    },
+    {
+      "Path": "hoi-vien-spa/seed-ban-giao-ma-mau.json",
+      "SHA256": "EA9CC0E0FE5F9FD8CDACD9B1C77688209CFF296394A57BA071F72B07F49BC8C8"
+    },
+    {
+      "Path": "hoi-vien-spa/spa-lich-su-cong-tac.json",
+      "SHA256": "E240CD6609CACB7E1672F550499BF00F0466A8C1D6C11DBDBF2826751B53B3FA"
+    },
+    {
+      "Path": "hoi-vien-spa/tong-ket.json",
+      "SHA256": "00E0CD22B3A7C0FB4A0F242826DEE907F0A2E1B61FC8FD986CA09CF79D76B850"
+    },
+    {
+      "Path": "hoi-vien-spa/tranh-cung-ca.json",
+      "SHA256": "36215F37930D5063FD9033719E9AB525C05BCC563DA99D34952C1D9C3ADA4C40"
+    },
+    {
+      "Path": "hoi-vien-spa/tranh-cung-ve.json",
+      "SHA256": "28D7A3CCC56E3B8A0CA6726CC0FAE912798FAB77847593147B6D5C52135CB102"
+    }
+  ],
+  "Limitations": [
+    "Controlled two-session tests; not proof all operations are deadlock-free",
+    "SQL Server 2025 compatibility 160; not native SQL Server 2022 validation",
+    "Await My/Vy review and shared team acceptance",
+    "KB1 AUTH A/B does not measure whole check-in transaction or prove FULL below 50 ms"
+  ]
+}

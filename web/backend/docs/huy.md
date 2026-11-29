@@ -52,6 +52,18 @@ npm run test:browser:cn03
 ```
 
 Kết quả 28/11/2026: backend 102/102; React Huy/PT/CN01/CN07/CN06/CN03 29/29 (CN03 8 ca); HTTP/SQL CN03 8/8 (7 nhóm); Edge headless + seed Task 5 chung 1/1; build đạt, còn cảnh báo bundle >500 kB. SQL thực tế 2025 `17.0.1155.3`, compatibility 160; chưa native SQL Server 2022 hoặc HTTP bằng login SQL dịch vụ ít quyền thật. Browser thêm hai hồ sơ riêng vào bản seed trong CSDL GUID, mua gói/cấp thẻ qua API thật rồi thao tác UI gia hạn Trọn gói/PT, chủ động làm mất phản hồi sau commit, tải lại trang và đối chiếu hóa đơn mà không gửi lại POST. Ảnh/JSON nằm trong `web/backend/.local/cn03-shared-seed/` (không commit). Không sửa CSDL nhóm hay `.env` đang dùng.
+## SCRUM-92 cập nhật ngày 28/11/2026
+
+Đã kiểm thử code 3fbb171 trên Edge, API chung và SQL Server 2022 Developer 16.0.1000.6, compatibility 160. Nhãn kết quả quét, nhật ký cổng và lịch sử hội viên hiển thị “Giờ vào (UTC+7)”.
+
+- Đạt 11/11 ca, gồm bán gói rồi check-in, gói hết hạn, PT giữ nguyên 11 buổi, lịch sử đúng chủ, đánh giá hợp lệ/lặp/sai chủ và lịch chưa hoàn thành.
+- Backend 34/34, frontend 21/21, build thành công với cảnh báo bundle lớn.
+- [Báo cáo, SQL và ảnh](../../../docs/bao-cao/scrum-92-huy/2026-11-28/ket-qua.md) và [lệnh chạy lại từ đúng thư mục/commit](../../../docs/bao-cao/scrum-92-huy/2026-11-28/chay-lai.md).
+- [Lượt 27/11 trên SQL Server 2025](../../../docs/bao-cao/scrum-92-huy/ket-qua-scrum-92.md) được giữ theo môi trường và phạm vi đã chạy.
+
+Các mục ghi ngày bên dưới phản ánh cấu hình và kết quả ở thời điểm của từng lượt.
+
+
 
 ## CN06 — Hội viên đặt, đổi và hủy lịch Spa (28/11/2026)
 

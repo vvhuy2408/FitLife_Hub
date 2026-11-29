@@ -1,0 +1,16 @@
+Nap sql/01-schema/Final.sql
+Nap data-gen/danh-muc-dich-vu-spa.sql
+Nap data-gen/data-chi-nhanh.sql
+Nap data-gen/task5-hoi-vien-goi.sql
+Nap data-gen/task5-hoi-vien-kb3.sql
+Nap data-gen/task5-hoa-don-kho-loyalty.sql
+Nap data-gen/task5-dang-ky-the-checkin.sql
+Nap data-gen/task5-pt-danh-muc.sql
+Nap data-gen/task5-pt-lich.sql
+KB1 AUTH
+Ma hoi vien, hoa don, dang ky
+KB2
+KB3 - hoi vien, san pham va voucher
+Hoa don va doanh thu theo chi nhanh
+So dong tung bang
+Da nap xong FitLife_Ghep_Huy_39e48f9548854530b5c2226ab038a487 tren localhost.

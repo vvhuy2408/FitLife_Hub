@@ -1,4 +1,4 @@
-<# Được dot-source bởi runner; dùng Query/Check/Expect/As-User và seed của runner. #>
+﻿<# Được dot-source bởi runner; dùng Query/Check/Expect/As-User và seed của runner. #>
 if($db.Database -notmatch '^FitLife_Task7_Huy_[0-9a-f]{32}$'){throw 'Review tests require isolated runner DB.'}
 Write-Host 'REVIEW Task 7: CN07, CN05 PT, lifecycle and exact Spa cancellation boundary'
 $look=As-User 't7_le_tan' "EXEC hv_api.sp_TraCuuTinhTrangGoi @MaThe=$($m.THE_B);"
@@ -70,18 +70,35 @@ foreach($operation in @('Cancel','Move')){
  }
 }
 $boundaryRows|ConvertTo-Json -Depth 4|Set-Content (Join-Path $OutputDirectory 'bien-spa-2-gio.json') -Encoding UTF8
-# Đọc đúng bản Mỹ hiện có trên remote-tracking main, giữ nguyên SQL nguồn trong minh chứng.
-$nhanSuCommit=(& git -C $repo rev-parse origin/main).Trim()
-if($LASTEXITCODE -ne 0){throw 'Need local origin/main ref for integration tests.'}
+# Trigger Mỹ từ main đã chọn; thủ tục điều chuyển lấy file sửa được chỉ định và lưu hash.
+$nhanSuCommit=$sourceCommit
+$nhanSuSources=@()
 foreach($rel in @('sql/05-trigger/trg-lich-su-dieu-chuyen-check-overlap.sql','sql/04-procedure-function/sp-dieu-chuyen-nhan-su.sql')){
- $raw=(& git -C $repo show "${nhanSuCommit}:$rel") -join "`n"
- if($LASTEXITCODE -ne 0){throw "Cannot read My source $rel"}
+ if($rel -like '*sp-dieu-chuyen-nhan-su.sql'){
+  $raw=Get-Content -Raw -Encoding UTF8 -LiteralPath $TransferSourceFile
+  $source=$TransferSourceFile
+ }else{
+  $source=Join-Path $repo $rel
+  if(Test-Path -LiteralPath $source){
+   $raw=Get-Content -Raw -Encoding UTF8 -LiteralPath $source
+  }else{
+   # Nhánh Huy cũ chưa chứa trigger Mỹ: giữ khả năng chạy như runner trước.
+   $triggerCommit=(& git -C $repo rev-parse origin/main).Trim()
+   if($LASTEXITCODE -ne 0){throw 'Need origin/main for personnel trigger.'}
+   $raw=(& git -C $repo show ("{0}:{1}" -f $triggerCommit,$rel)) -join [Environment]::NewLine
+   if($LASTEXITCODE -ne 0){throw "Cannot read personnel trigger $rel"}
+   $source="{0}:{1}" -f $triggerCommit,$rel
+  }
+ }
  $filename=Split-Path $rel -Leaf
- $raw | Set-Content (Join-Path $OutputDirectory "my-$filename") -Encoding UTF8
+ $savedSource=Join-Path $OutputDirectory "my-$filename"
+ $raw | Set-Content -LiteralPath $savedSource -Encoding UTF8
+ $sourceHash=if(Test-Path -LiteralPath $source){(Get-FileHash -LiteralPath $source).Hash}else{(Get-FileHash -LiteralPath $savedSource).Hash}
+ $nhanSuSources+=@{Path=$rel;Source=$source;SHA256=$sourceHash;SavedSHA256=(Get-FileHash -LiteralPath $savedSource).Hash}
  $text=$raw -replace '(?im)^\s*USE\s+FitLifeHubDB\s*;\s*$',''
  foreach($batch in [regex]::Split($text,'(?im)^[ \t]*GO[ \t]*\r?$')){if($batch.Trim()){$null=Query $batch}}
 }
-@{Commit=$nhanSuCommit;Source='origin/main';Change='Strip USE only, install in isolated database'}|ConvertTo-Json|Set-Content (Join-Path $OutputDirectory 'nguon-cong-tac-my.json') -Encoding UTF8
+@{Commit=$nhanSuCommit;Sources=$nhanSuSources;Change='Strip USE only, install official candidate in isolated database'}|ConvertTo-Json|Set-Content (Join-Path $OutputDirectory 'nguon-cong-tac-my.json') -Encoding UTF8
 $lifeDay=[datetime]::ParseExact($day,'yyyyMMdd',$null).AddDays(6).ToString('yyyyMMdd')
 $lifeSpa=$spa.Replace("'$day'","'$lifeDay'")
 $null=As-User 't7_a' $lifeSpa
