@@ -1,0 +1,16 @@
+Backend local: http://127.0.0.1:3117/api (PT, check-in, hội viên, bán gói, bán lẻ, báo cáo)
+
+  VITE v5.4.21  ready in 312 ms
+
+  ➜  Local:   http://127.0.0.1:5317/
+PASS Gói hết hạn bị từ chối và không thêm nhật ký
+PASS Lễ tân mua gói mới qua web và SQL có đúng hóa đơn/đăng ký
+PASS Cùng QR được vào ngay sau khi mua và SQL có đúng một log mới
+PASS Hội viên đối chứng dùng gói PT tại đúng chi nhánh, có log riêng
+PASS Lịch sử đúng hội viên 6 và truy cập lịch sử tài khoản kia trả 403
+PASS Lịch sử đúng hội viên 2 và truy cập lịch sử tài khoản kia trả 403
+PASS Đánh giá PT lưu đúng buổi và InBody hiển thị hai dòng đúng hội viên
+PASS Đánh giá lặp trả 409/58206 và SQL giữ nguyên
+PASS Đánh giá buổi của hội viên khác trả 403/58204 và SQL giữ nguyên
+PASS Buổi chưa hoàn thành chưa có mã buổi để đánh giá, API từ chối mã chưa tồn tại
+PASS SQL chặn tạo chi tiết cho lịch chưa hoàn thành bằng 58602, không tạo thêm buổi/đánh giá

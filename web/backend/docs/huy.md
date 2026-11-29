@@ -1,5 +1,18 @@
 # Task 8 — Huy: API check-in, lịch sử và đánh giá hội viên
 
+## SCRUM-92 cập nhật ngày 28/11/2026
+
+Đã kiểm thử code 3fbb171 trên Edge, API chung và SQL Server 2022 Developer 16.0.1000.6, compatibility 160. Nhãn kết quả quét, nhật ký cổng và lịch sử hội viên hiển thị “Giờ vào (UTC+7)”.
+
+- Đạt 11/11 ca, gồm bán gói rồi check-in, gói hết hạn, PT giữ nguyên 11 buổi, lịch sử đúng chủ, đánh giá hợp lệ/lặp/sai chủ và lịch chưa hoàn thành.
+- Backend 34/34, frontend 21/21, build thành công với cảnh báo bundle lớn.
+- [Báo cáo, SQL và ảnh](../../../docs/bao-cao/scrum-92-huy/2026-11-28/ket-qua.md) và [lệnh chạy lại từ đúng thư mục/commit](../../../docs/bao-cao/scrum-92-huy/2026-11-28/chay-lai.md).
+- [Lượt 27/11 trên SQL Server 2025](../../../docs/bao-cao/scrum-92-huy/ket-qua-scrum-92.md) được giữ theo môi trường và phạm vi đã chạy.
+
+Các mục ghi ngày bên dưới phản ánh cấu hình và kết quả ở thời điểm của từng lượt.
+
+
+
 ## CN06 — Hội viên đặt, đổi và hủy lịch Spa (28/11/2026)
 
 - Trên nhánh `feat/huy-phan-he-web`, hội viên vào **Hội Viên → Đặt & Hủy lịch Spa (CN06)**. Tab dùng dữ liệu thật, giữ kiểu form/nút/card của web. Lễ tân bán vé bằng màn bán gói hiện có; CN06 chỉ dành cho hội viên xử lý lịch của chính mình.
