@@ -1,7 +1,18 @@
-<# CN01/CN03..07 + phân quyền SQL ít quyền + hai phiên Spa. Giữ CSDL GUID và minh chứng. #>
-param([string]$ServerInstance='localhost',[string]$OutputDirectory)
+﻿<# CN01/CN03..07 + phân quyền SQL ít quyền + hai phiên Spa. Giữ CSDL GUID và minh chứng. #>
+param(
+ [string]$ServerInstance='localhost',
+ [string]$OutputDirectory,
+ [string]$SourceRoot,
+ [string]$TransferSourceFile
+)
 $ErrorActionPreference='Stop'
-$repo=Split-Path -Parent $PSScriptRoot
+$runnerRoot=Split-Path -Parent $PSScriptRoot
+if(!$SourceRoot){$SourceRoot=$runnerRoot}
+$repo=[IO.Path]::GetFullPath($SourceRoot)
+if(!$TransferSourceFile){$TransferSourceFile=Join-Path $runnerRoot 'sql/04-procedure-function/sp-dieu-chuyen-nhan-su.sql'}
+if(!(Test-Path -LiteralPath $TransferSourceFile)){throw 'Transfer source file required.'}
+$sourceCommit=(& git -C $repo rev-parse HEAD).Trim()
+if($LASTEXITCODE -ne 0){throw 'Need source Git checkout.'}
 $name='FitLife_Task7_Huy_'+[guid]::NewGuid().ToString('N')
 if(!$OutputDirectory){$OutputDirectory=Join-Path $repo ('../_artifacts/task7-huy-'+$name.Substring(18))}
 $OutputDirectory=[IO.Path]::GetFullPath($OutputDirectory)
@@ -164,7 +175,7 @@ INSERT dbo.HV_DANH_TINH_SQL(PrincipalSid,Loai,MaThietBi) SELECT sid,'Cong',1 FRO
  Check ((Query 'SELECT @@TRANCOUNT N;').Tables[0].Rows[0].N -eq 0) 'No transaction leak'
  $constraint=Query 'DBCC CHECKCONSTRAINTS WITH ALL_CONSTRAINTS;'
  Check (@($constraint.Tables|Where-Object {$_.Rows.Count -gt 0}).Count -eq 0) 'All FK and CHECK constraints pass'
- @{Status='PASS';Database=$name;Passed=$passed;ProductVersion=$env.ProductVersion;Scope='CN01/CN03..07 and SQL user permissions; no web, Agent schedule or benchmark'} | ConvertTo-Json | Set-Content (Join-Path $OutputDirectory 'tong-ket.json') -Encoding UTF8
+ @{Status='PASS';SourceCommit=$sourceCommit;RunnerSha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash;Database=$name;Passed=$passed;ProductVersion=$env.ProductVersion;Scope='CN01/CN03..07 and SQL user permissions; no web, Agent schedule or benchmark'} | ConvertTo-Json | Set-Content (Join-Path $OutputDirectory 'tong-ket.json') -Encoding UTF8
  Write-Host "PASS $passed; Database retained: $name; Evidence: $OutputDirectory"
 }catch{
  @{Status='FAIL';Database=$name;Passed=$passed;Error=$_.Exception.Message} | ConvertTo-Json | Set-Content (Join-Path $OutputDirectory 'tong-ket.json') -Encoding UTF8

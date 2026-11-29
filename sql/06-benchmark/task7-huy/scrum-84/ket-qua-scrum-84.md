@@ -2,6 +2,8 @@
 
 Ngày 27/11/2026 theo giờ Việt Nam. Mã nghiệp vụ lấy từ `main` commit `bf087a28d97ef3e5bab2b1eaf539b1b12b60645d`. SQL Server 2025 Standard Developer `17.0.1155.3`, compatibility 160, Windows Authentication. Tất cả các lần chạy dựng CSDL thử riêng từ seed nhỏ Task 5. Bản ghép bổ sung dùng mã chi nhánh, lễ tân và KTV của chính lần nạp.
 
+Cập nhật review ngày 29/11/2026: đã sửa thủ tục điều chuyển chính thức trên nhánh Huy và kiểm lại trên nền main 7e84051. Bộ hội viên/Spa đạt 97/97; hai thứ tự chạy điều chuyển/đặt Spa đạt 2/2, không gặp deadlock trong hai ca này. Chi tiết và giới hạn ở mục điều chuyển bên dưới. Bản sửa chưa được merge vào main và chưa có xác nhận review của Mỹ/Vỹ.
+
 ## Kết quả và minh chứng
 
 | Nhóm | Kết quả | Minh chứng |
@@ -49,7 +51,7 @@ Mỗi hàng xác định nơi thực thi, runner, ca và log. Những hàng chư
 | BR-SPA05 | [sp-huy-lich-hen-spa.sql](../../../../sql/04-procedure-function/sp-huy-lich-hen-spa.sql) | [ca biên](../../../../scripts/test-task7-hoi-vien-review.ps1) | PASS 59–62 mốc 2 giờ | [log 97](xac-nhan-20261128/hoi-vien-spa/ket-qua.txt) |
 | BR-SPA06 | [sp-dat-lich-hen-spa.sql](../../../../sql/04-procedure-function/sp-dat-lich-hen-spa.sql) và [DDL](../../../../sql/01-schema/tables-hoi-vien.sql) | [runner](../../../../scripts/test-task7-hoi-vien-bo-sung.ps1) | PASS 39,41 quyền chủ; FK tới hội viên có DBCC. Chưa có ca thiếu hồ sơ riêng | [log 97](xac-nhan-20261128/hoi-vien-spa/ket-qua.txt) |
 | BR-SPA07 | [sp-dat-lich-hen-spa.sql](../../../../sql/04-procedure-function/sp-dat-lich-hen-spa.sql) và [trigger Spa](../../../../sql/05-trigger/trg-giu-phan-cong-lich-spa.sql) | [ca lịch sử](../../../../scripts/test-task7-spa-lich-su-cong-tac.ps1) | PASS 67–88 giữ công tác/trạng thái. Thu hồi chuyên môn chưa có ca riêng trong lượt này | [log 97](xac-nhan-20261128/hoi-vien-spa/ket-qua.txt) |
-| BR-REV01 | [task7-quyen-hoi-vien.sql](../../../../sql/04-procedure-function/task7-quyen-hoi-vien.sql) | [runner KB7](../../../../scripts/test-task7-demo.ps1) | PASS 10–20,29; scope SQL, API có kiểm riêng Task 8 | [log 32](xac-nhan-20261128/kb1-kb7/ket-qua.txt) |
+| BR-REV01 | [task7-quyen-hoi-vien.sql](../../../../sql/04-procedure-function/task7-quyen-hoi-vien.sql) | [runner hội viên/Spa](../../../../scripts/test-task7-hoi-vien-bo-sung.ps1) và [runner KB7](../../../../scripts/test-task7-demo.ps1) | PASS 26: chỉ thấy gói của mình; PASS 30: bốn tập KB7 đúng hội viên qua SQL user. API kiểm riêng Task 8 | [PASS 26](xac-nhan-20261129/hoi-vien-spa/ket-qua.txt#L215), [PASS 30](xac-nhan-20261129/hoi-vien-spa/ket-qua.txt#L220); bổ sung [log 32](xac-nhan-20261128/kb1-kb7/ket-qua.txt) |
 | BR-REV02 | [sp-gui-danh-gia-pt.sql](../../../../sql/04-procedure-function/sp-gui-danh-gia-pt.sql) | [runner KB7](../../../../scripts/test-task7-demo.ps1) | PASS 27–28; sai chủ bị chặn | [log 32](xac-nhan-20261128/kb1-kb7/ket-qua.txt) |
 | BR-REV03 | [sp-gui-danh-gia-pt.sql](../../../../sql/04-procedure-function/sp-gui-danh-gia-pt.sql) | [runner KB7](../../../../scripts/test-task7-demo.ps1) | PASS 31 đánh giá lặp; miền sao có DDL, chưa thử 0/6 ở lượt này | [log 32](xac-nhan-20261128/kb1-kb7/ket-qua.txt) |
 | BR-REV04 | [task7-tra-cuu-hoi-vien.sql](../../../../sql/04-procedure-function/task7-tra-cuu-hoi-vien.sql) | [runner KB7](../../../../scripts/test-task7-demo.ps1) | PASS 28,30 cờ suy ra và dữ liệu buổi giữ nguyên | [log 32](xac-nhan-20261128/kb1-kb7/ket-qua.txt) |
@@ -73,7 +75,7 @@ Mỗi hàng xác định nơi thực thi, runner, ca và log. Những hàng chư
 | RB-REL-09 | [sp-gui-danh-gia-pt.sql](../../../../sql/04-procedure-function/sp-gui-danh-gia-pt.sql) | [runner KB7](../../../../scripts/test-task7-demo.ps1) | PASS 27–28 cho đánh giá; InBody/điều kiện hoàn thành thuộc Vỹ | [log 32](xac-nhan-20261128/kb1-kb7/ket-qua.txt) |
 | RB-REL-10 | [sp-kiem-tra-check-in-hoi-vien.sql](../../../../sql/04-procedure-function/sp-kiem-tra-check-in-hoi-vien.sql) | [runner KB7](../../../../scripts/test-task7-demo.ps1) | PASS 3,16; hoàn thành/trừ buổi thuộc Vỹ | [log 32](xac-nhan-20261128/kb1-kb7/ket-qua.txt) |
 | RB-REL-11 | [sp-tao-dang-ky-goi-hoi-vien.sql](../../../../sql/04-procedure-function/sp-tao-dang-ky-goi-hoi-vien.sql) và [sp-dat-lich-hen-spa.sql](../../../../sql/04-procedure-function/sp-dat-lich-hen-spa.sql) | [luồng thật](06-luong-that.sql) | Vé tạo 0 đăng ký, gói tạo 1; toàn nhánh hóa đơn thuộc Quyên | [kết quả](xac-nhan-20261128/luong-that/ket-qua.json) |
-| RB-REL-12 | [sp-dat-lich-hen-spa.sql](../../../../sql/04-procedure-function/sp-dat-lich-hen-spa.sql) | [ca đồng thời](../../../../scripts/test-task7-ktv-spa-dong-thoi.ps1) | Vé bán bởi lễ tân đúng công tác; phần nhân sự thuộc Mỹ/Quyên | [JSON](xac-nhan-20261128/dong-thoi/dong-thoi-ktv-spa.json) |
+| RB-REL-12 | [sp_KiemTraNguoiLapHoaDon](../../../../sql/04-procedure-function/sp-thanh-toan-chung-hoa-don.sql#L31), được gọi bởi [sp_LapHoaDonGoi](../../../../sql/04-procedure-function/sp-thanh-toan-goi-hoa-don.sql) | [ca đồng thời, có bước mua vé thật](../../../../scripts/test-task7-ktv-spa-dong-thoi.ps1) | Hai vé bán bởi lễ tân đúng công tác; đây là ca dương, chưa thay thế bộ ca âm nhân sự/hóa đơn của Mỹ/Quyên | [JSON đầu vào và vé](xac-nhan-20261129/dong-thoi/dong-thoi-ktv-spa.json) |
 | RB-REL-16 | [sp-huy-lich-hen-spa.sql](../../../../sql/04-procedure-function/sp-huy-lich-hen-spa.sql) | [ca biên](../../../../scripts/test-task7-hoi-vien-review.ps1) | PASS 59–66 | [log 97](xac-nhan-20261128/hoi-vien-spa/ket-qua.txt) |
 | RB-REL-17 | [sp-tao-dang-ky-goi-hoi-vien.sql](../../../../sql/04-procedure-function/sp-tao-dang-ky-goi-hoi-vien.sql) và [trigger quyền lợi](../../../../sql/05-trigger/trg-giu-quyen-loi-goi-hoi-vien.sql) | [runner](../../../../scripts/test-task7-hoi-vien-bo-sung.ps1) | PASS 11–12; đối soát tạo đăng ký, còn cần các ca sai mẫu riêng | [log 97](xac-nhan-20261128/hoi-vien-spa/ket-qua.txt) |
 
@@ -109,24 +111,40 @@ Runner lưu commit nguồn, SHA-256 các query/index và manifest seed trong JSO
 
 ### Điều chuyển KTV đồng thời với đặt Spa
 
-[Runner hai phiên](../../../../scripts/test-task7-ktv-spa-dong-thoi.ps1) nhận server, manifest bản ghép mới, checkout nguồn và output. Chạy một lần trên fixture mới của runner hội viên/Spa. Ca dùng KTV 39 ở CN3 và KTV 43 ở CN7, đã kiểm đầu vào công tác.
+Lượt ngày 28/11 tái hiện lỗi 1205 trên thủ tục điều chuyển gốc của main và kiểm chứng khóa KTV trước bằng clone thử. [JSON lịch sử](xac-nhan-20261128/dong-thoi/dong-thoi-ktv-spa.json) chỉ là bằng chứng trước sửa.
 
-- Với thủ tục điều chuyển nguyên bản của main, tái hiện lỗi 1205 ở phiên đặt Spa. Phiên điều chuyển hoàn tất và lịch đặt bị rollback. Hai thứ tự khóa đối nghịch là KTV → công tác ở đường đặt và công tác → KTV ở đường điều chuyển.
-- Để điều khiển thời điểm cạnh tranh, runner tạo clone thủ tục đặt chỉ thêm WAITFOR sau khi giữ khóa KTV. Giữ nguyên guard transaction và toàn bộ điều kiện nghiệp vụ. Đường điều chuyển nguyên bản được gọi trực tiếp.
-- Clone điều chuyển được thêm khóa KY_THUAT_VIEN WITH (UPDLOCK,HOLDLOCK) ngay sau BEGIN TRANSACTION, trước khóa NHAN_SU/công tác. Kết quả đặt thành công; điều chuyển đợi rồi bị từ chối 56215 vì làm lịch mất công tác. Kỳ công tác giữ nguyên và không có lịch sai chi nhánh. [JSON hai phiên, đầu vào, trạng thái và DMV chờ khóa](xac-nhan-20261128/dong-thoi/dong-thoi-ktv-spa.json).
-- Mỹ cần đưa thứ tự khóa đã kiểm chứng vào thủ tục chính thức và review cùng Huy, rồi chạy lại trên bản nhóm. Các clone được xóa khi kết thúc. Nguồn Mỹ trên main chưa được sửa.
+Ngày 29/11 đã đưa khóa KY_THUAT_VIEN WITH (UPDLOCK,HOLDLOCK) vào [dbo.sp_DieuChuyenNhanSu chính thức](../../../../sql/04-procedure-function/sp-dieu-chuyen-nhan-su.sql), ngay sau BEGIN TRANSACTION, trước NHAN_SU và lịch sử công tác. Bản sửa trên task-07/huy lấy nguyên thủ tục của main 7e84051 và chỉ thêm bước khóa này. Không dùng clone điều chuyển trong lượt xác nhận mới.
+
+[Runner hai phiên](../../../../scripts/test-task7-ktv-spa-dong-thoi.ps1) nhận server, manifest bản ghép mới, checkout SQL nền, file thủ tục điều chuyển và output. Ca dùng KTV 39 ở CN3 và KTV 43 ở CN7; kiểm công tác đầu vào trước khi thử.
+
+| Thứ tự thực thi | Đặt Spa | Điều chuyển chính thức | Đối soát |
+| --- | --- | --- | --- |
+| Đặt giữ khóa trước | Thành công, mã 0 | Đợi rồi từ chối 56215 | Một lịch đúng công tác; lịch sử và chi nhánh cũ giữ nguyên |
+| Điều chuyển giữ khóa trước | Đợi rồi từ chối 56203 | Thành công, mã 0 | Không sinh lịch; có kỳ công tác mới và chi nhánh hiện tại mới |
+
+- [Kết quả hai phiên](xac-nhan-20261129/dong-thoi/dong-thoi-ktv-spa.json) lưu đầu vào, SPID, DMV chờ khóa, mã kết quả và dữ liệu trước–sau. Cả hai ca không có lịch mất công tác và không gặp 1205.
+- Ca đặt trước dùng clone đặt chỉ thêm WAITFOR sau khóa KTV để điều khiển thời điểm. Ca điều chuyển trước gọi cả hai thủ tục chính thức; batch thử bao ngoài thủ tục điều chuyển bằng transaction và WAITFOR để giữ khóa trước lúc đặt. Không thêm delay hay sửa thân thủ tục điều chuyển khi chạy.
+- Chạy lại [97/97 hội viên/Spa](xac-nhan-20261129/hoi-vien-spa/tong-ket.json) với file thủ tục đã sửa: kiểm từ chối điều chuyển gây xung đột, rollback lịch sử/chi nhánh, điều chuyển hợp lệ sau lịch hẹn và giữ công tác lịch sử. [Log PASS 26/30](xac-nhan-20261129/hoi-vien-spa/ket-qua.txt) bổ sung minh chứng BR-REV01.
+- [Manifest lượt xác nhận](xac-nhan-20261129/manifest.json) lưu commit nền, hash runner/SQL/seed và engine. Đây là nền main 7e84051 cộng file sửa của nhánh Huy, không phải bằng chứng main đã chứa bản sửa.
+- Cần Mỹ review thay đổi của phân hệ nhân sự và Vỹ review SCRUM-84; chưa có xác nhận phối hợp/nghiệm thu của thành viên. Hai ca có điều khiển thời điểm không chứng minh mọi luồng đều hết deadlock.
+- Engine thử là SQL Server 2025, compatibility 160; chưa xác nhận native SQL Server 2022. Giới hạn A/B KB1 chỉ xác thực và FULL dưới 50 ms vẫn giữ nguyên.
 
 ~~~powershell
-# Output này được tạo bởi runner hội viên/Spa của checkout đã chọn.
-pwsh -File "$source/scripts/test-task7-hoi-vien-bo-sung.ps1" -ServerInstance localhost -OutputDirectory "$evidence/hoi-vien-spa"
+# Chạy từ root nhánh task-07/huy.
+# $source là checkout nền main 7e84051; $evidence là thư mục kết quả mới.
+$transfer = Join-Path (Get-Location) 'sql/04-procedure-function/sp-dieu-chuyen-nhan-su.sql'
+pwsh -File scripts/test-task7-hoi-vien-bo-sung.ps1 -ServerInstance localhost -SourceRoot $source -TransferSourceFile $transfer -OutputDirectory "$evidence/hoi-vien-spa"
 
-# Từ nhánh Huy, chạy ca hai phiên và luồng thanh toán thật.
-pwsh -File scripts/test-task7-ktv-spa-dong-thoi.ps1 -ServerInstance localhost -SeedDirectory "$evidence/hoi-vien-spa" -SourceRoot $source -OutputDirectory "$evidence/dong-thoi"
+# Mỗi lượt cần manifest bản ghép mới, chưa dùng chạy ca này.
+pwsh -File scripts/test-task7-ktv-spa-dong-thoi.ps1 -ServerInstance localhost -SeedDirectory "$evidence/hoi-vien-spa" -SourceRoot $source -TransferSourceFile $transfer -OutputDirectory "$evidence/dong-thoi"
+
+# Có thể chạy luồng thanh toán thật trên bản ghép đó.
 pwsh -File sql/06-benchmark/task7-huy/scrum-84/08-xac-nhan-main.ps1 -ServerInstance localhost -SeedDirectory "$evidence/hoi-vien-spa" -SourceRoot $source -OutputDirectory "$evidence/luong-that"
 ~~~
 
-Runner hội viên/Spa đọc nguồn Mỹ qua origin/main. Khi chạy lại bản đã chọn, checkout và origin/main cần cùng commit thử. Lưu commit, hash và fixture thực tế với mỗi lần chạy. CSDL bản ghép được giữ để review.
+Runner hội viên/Spa nhận SourceRoot cho SQL/seed nền và TransferSourceFile cho thủ tục sửa. File mặc định là thủ tục trên nhánh Huy. Trigger công tác lấy từ checkout nền; với checkout Huy cũ chưa chứa trigger, runner lấy origin/main và ghi rõ commit thực tế. Minh chứng lưu riêng nguồn và SHA-256 từng file, không coi commit nền là commit chứa bản sửa. CSDL thử được giữ để review; clone đặt được xóa khi kết thúc.
 
 | Công việc | Đầu vào | Đầu ra | Đánh giá và điều chỉnh |
 | --- | --- | --- | --- |
-| Sửa review SCRUM-84 | Năm ý review của Huy và main 7e84051 | Runner A/B có tham số, index/manifest, ma trận, luồng thật và thử đồng thời | 32/32, 97/97, 15/15 đạt. Tái hiện deadlock và kiểm chứng khóa KTV trước bằng clone. Chờ Mỹ review sửa chính thức và nhóm chốt nghiệm thu. |
+| Sửa review SCRUM-84 | Năm ý review của Huy và main 7e84051 | Runner A/B có tham số, index/manifest, ma trận, luồng thật và thử đồng thời | 32/32, 97/97, 15/15 đạt. Tái hiện deadlock và kiểm chứng khóa KTV trước bằng clone. Kết quả lượt 28/11; bản sửa chính thức được kiểm riêng ngày 29/11 bên trên. |
+| Sửa ba ý review SCRUM-84 ngày 29/11 | Review deadlock, RB-REL-12, BR-REV01; nền main 7e84051 | Sửa SP điều chuyển chính thức, runner nhận nguồn sửa, ma trận và log mới | 97/97 và 2/2 đồng thời đạt; giữ rõ chờ Mỹ/Vỹ review, native 2022 và nghiệm thu chung. |
