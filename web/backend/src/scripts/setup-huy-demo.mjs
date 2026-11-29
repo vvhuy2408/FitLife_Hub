@@ -23,7 +23,7 @@ try {
   const prefix = /^\s*USE\s+master\s*;?\s*GO\s*(?:if\s+DB_ID\('FitLifeHubDB'\)\s+is\s+not\s+null\s+drop\s+database\s+FitLifeHubDB\s*;\s*)?CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*GO\s*USE\s+FitLifeHubDB\s*;?\s*GO\s*/i;
   if (!prefix.test(ddl) || /\b(?:USE\s|CREATE\s+DATABASE)/i.test(ddl.replace(prefix, ''))) throw new Error('Preamble Final.sql đã đổi. Cần kiểm tra trước khi dựng demo.');
   await batches(ddl.replace(prefix, ''));
-  for (const path of ['sp-kiem-tra-check-in-hoi-vien.sql','sp-tao-dang-ky-goi-hoi-vien.sql','sp-thanh-toan-chung-hoa-don.sql','sp-thanh-toan-goi-hoa-don.sql','sp-gui-danh-gia-pt.sql','task7-hoi-vien-the.sql','task7-tra-cuu-ban-goi.sql','sp-dat-lich-hen-spa.sql','sp-huy-lich-hen-spa.sql'])
+  for (const path of ['sp-kiem-tra-check-in-hoi-vien.sql','sp-tao-dang-ky-goi-hoi-vien.sql','sp-thanh-toan-chung-hoa-don.sql','sp-thanh-toan-goi-hoa-don.sql','sp-gui-danh-gia-pt.sql','task7-hoi-vien-the.sql','task7-tra-cuu-ban-goi.sql','task7-tra-cuu-hoi-vien.sql','sp-dat-lich-hen-spa.sql','sp-huy-lich-hen-spa.sql'])
     await batches(await readFile(new URL('../../../../sql/04-procedure-function/'+path, import.meta.url), 'utf8'));
   await batches(await readFile(new URL('../../test/huy/fixture.sql', import.meta.url), 'utf8'));
   await batches("UPDATE dbo.HANG_HOI_VIEN SET TenHang=N'Silver' WHERE TenHang=N'Test' AND ChiTieuTu=0;");
