@@ -1,0 +1,65 @@
+[
+    {
+        "Nam":  2026,
+        "Thang":  10,
+        "MaCN":  1,
+        "TrangThai":  "DaHuy",
+        "SoDong":  12
+    },
+    {
+        "Nam":  2026,
+        "Thang":  10,
+        "MaCN":  1,
+        "TrangThai":  "HoanThanh",
+        "SoDong":  88
+    },
+    {
+        "Nam":  2026,
+        "Thang":  10,
+        "MaCN":  2,
+        "TrangThai":  "DaHuy",
+        "SoDong":  6
+    },
+    {
+        "Nam":  2026,
+        "Thang":  10,
+        "MaCN":  2,
+        "TrangThai":  "HoanThanh",
+        "SoDong":  32
+    },
+    {
+        "Nam":  2026,
+        "Thang":  11,
+        "MaCN":  1,
+        "TrangThai":  "DaHuy",
+        "SoDong":  45
+    },
+    {
+        "Nam":  2026,
+        "Thang":  11,
+        "MaCN":  1,
+        "TrangThai":  "HoanThanh",
+        "SoDong":  296
+    },
+    {
+        "Nam":  2026,
+        "Thang":  11,
+        "MaCN":  2,
+        "TrangThai":  "DaDat",
+        "SoDong":  8
+    },
+    {
+        "Nam":  2026,
+        "Thang":  11,
+        "MaCN":  2,
+        "TrangThai":  "DaHuy",
+        "SoDong":  21
+    },
+    {
+        "Nam":  2026,
+        "Thang":  11,
+        "MaCN":  2,
+        "TrangThai":  "HoanThanh",
+        "SoDong":  144
+    }
+]

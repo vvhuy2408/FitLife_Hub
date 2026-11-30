@@ -1,0 +1,499 @@
+﻿{
+    "Status":  "PASS",
+    "Database":  "FitLife_Task7_PT_Seed_ea428f8f9eb4433fbf5c4b1056f5e5c6",
+    "Server":  ".\\MSSQL2022",
+    "StartedUtc":  "2026-11-29T15:49:14.3488394Z",
+    "Scope":  "Task5 shared seed in a new GUID database; real SP and low-privilege SQL users; no team acceptance or benchmark claim",
+    "Cleanup":  "DROPPED",
+    "Checks":  [
+                   {
+                       "Name":  "Tên GUID chưa tồn tại trước khi nạp",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Engine SQL Server 2022 thật, compatibility 160",
+                       "Passed":  true,
+                       "Actual":  [
+                                      {
+                                          "ProductVersion":  "16.0.1220.3",
+                                          "Edition":  "Express Edition (64-bit)",
+                                          "Compatibility":  160
+                                      }
+                                  ]
+                   },
+                   {
+                       "Name":  "Nhận đủ mã thật từ seed chung, không giả mã fixture",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Thanh toán thật tạo một đăng ký12 buổi độc lập",
+                       "Passed":  true,
+                       "Actual":  [
+                                      {
+                                          "MaHD":  47,
+                                          "SoDangKyTao":  1,
+                                          "MaDK":  8,
+                                          "SoBuoiConLai":  12,
+                                          "DonGia":  1000000
+                                      }
+                                  ]
+                   },
+                   {
+                       "Name":  "Đặt qua user hội viên thật giữ nguyên12 buổi",
+                       "Passed":  true,
+                       "Actual":  {
+                                      "MaLichHen":  2
+                                  }
+                   },
+                   {
+                       "Name":  "PT xem đúng lịch vừa đặt qua quyền SQL",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Ngày trống trả tập rỗng",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Hủy đúng hạn thật giải phóng ca và không cộng/trừ buổi",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Hoàn thành thật trừ1, tạo1 chi tiết và hoa hồng theo giá lúc bán",
+                       "Passed":  true,
+                       "Actual":  [
+                                      {
+                                          "MaBuoiTap":  1,
+                                          "MaLichHen":  3,
+                                          "TrangThai":  "HoanThanh",
+                                          "MaDK":  8,
+                                          "SoBuoiConLai":  11,
+                                          "ThuTuHoanThanh":  1,
+                                          "SoTienHoaHong":  8333,
+                                          "ThoiDiemHoanThanhUTC":  "\/Date(1795942159000)\/"
+                                      }
+                                  ]
+                   },
+                   {
+                       "Name":  "Hoàn thành lặp bị từ chối, không trừ thêm",
+                       "Passed":  true,
+                       "Actual":  {
+                                      "Expected":  58004,
+                                      "Unchanged":  true,
+                                      "Actual":  58004
+                                  }
+                   },
+                   {
+                       "Name":  "Sửa InBody đúng mã tính lại BMI, không trừ/ghi hoa hồng lần hai",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Hội viên khác không đánh giá được",
+                       "Passed":  true,
+                       "Actual":  {
+                                      "Expected":  58204,
+                                      "Unchanged":  true,
+                                      "Actual":  58204
+                                  }
+                   },
+                   {
+                       "Name":  "Sao ngoài1–5 bị từ chối",
+                       "Passed":  true,
+                       "Actual":  {
+                                      "Expected":  58201,
+                                      "Unchanged":  true,
+                                      "Actual":  58201
+                                  }
+                   },
+                   {
+                       "Name":  "Đánh giá lặp bị từ chối",
+                       "Passed":  true,
+                       "Actual":  {
+                                      "Expected":  58206,
+                                      "Unchanged":  true,
+                                      "Actual":  58206
+                                  }
+                   },
+                   {
+                       "Name":  "PT không đọc bảng đăng ký trực tiếp",
+                       "Passed":  true,
+                       "Actual":  {
+                                      "Expected":  229,
+                                      "Unchanged":  true,
+                                      "Actual":  229
+                                  }
+                   },
+                   {
+                       "Name":  "PT không gọi core để giả danh",
+                       "Passed":  true,
+                       "Actual":  {
+                                      "Expected":  229,
+                                      "Unchanged":  true,
+                                      "Actual":  229
+                                  }
+                   },
+                   {
+                       "Name":  "Lịch sử Huy chứa buổi/InBody/đánh giá đúng chủ, không lộ sang B",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Báo cáo Mỹ cộng đúng khoản hoa hồng đã ghi, không ghi đè lịch sử",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "CN09 hiệu suất cá nhân khớp hoa hồng và đánh giá",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "CN08 quản lý xem đúng hiệu suất chi nhánh",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "CN10 giữ học viên đã tập với PT trong đúng đăng ký",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "CN20 tạo mục tiêu đúng hội viên qua quyền SQL",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "CN20 đối chiếu đúng lần InBody gần nhất",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "A/B nhỏ KB2/KB6 cùng đầu ra và dữ liệu nghiệp vụ",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Khôi phục A bỏ index thử, giữ hai unique chống trùng",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Tranh cùng PT/ngày/ca : hai phiên thực sự chờ khóa",
+                       "Passed":  true,
+                       "Actual":  {
+                                      "Dmv":  [
+                                                  {
+                                                      "session_id":  61,
+                                                      "blocking_session_id":  59,
+                                                      "status":  "suspended",
+                                                      "wait_type":  "LCK_M_U",
+                                                      "wait_resource":  "KEY: 13:72057594048675840 (c9fb1da9313f)"
+                                                  },
+                                                  {
+                                                      "session_id":  62,
+                                                      "blocking_session_id":  59,
+                                                      "status":  "suspended",
+                                                      "wait_type":  "LCK_M_U",
+                                                      "wait_resource":  "KEY: 13:72057594048675840 (b9b173bbe8d5)"
+                                                  }
+                                              ],
+                                      "Sessions":  [
+                                                       61,
+                                                       62
+                                                   ],
+                                      "Blocker":  59
+                                  }
+                   },
+                   {
+                       "Name":  "Tranh cùng PT/ngày/ca : một thành công, một từ chối, không transaction mở",
+                       "Passed":  true,
+                       "Actual":  [
+                                      {
+                                          "Error":  0,
+                                          "StartedUtc":  "\/Date(1795942160917)\/",
+                                          "EndedUtc":  "\/Date(1795942161100)\/",
+                                          "TranCount":  0
+                                      },
+                                      {
+                                          "Error":  56013,
+                                          "StartedUtc":  "\/Date(1795942160927)\/",
+                                          "EndedUtc":  "\/Date(1795942161101)\/",
+                                          "TranCount":  0
+                                      }
+                                  ]
+                   },
+                   {
+                       "Name":  "Sau tranh ca có đúng1 lịch, các bộ đếm giữ nguyên",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Tranh buổi cuối bắt đầu từ11 hoàn thành thật, không sửa bộ đếm",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Tranh buổi khả dụng cuối ở hai ca : hai phiên thực sự chờ khóa",
+                       "Passed":  true,
+                       "Actual":  {
+                                      "Dmv":  [
+                                                  {
+                                                      "session_id":  61,
+                                                      "blocking_session_id":  59,
+                                                      "status":  "suspended",
+                                                      "wait_type":  "LCK_M_U",
+                                                      "wait_resource":  "KEY: 13:72057594048675840 (c9fb1da9313f)"
+                                                  },
+                                                  {
+                                                      "session_id":  62,
+                                                      "blocking_session_id":  61,
+                                                      "status":  "suspended",
+                                                      "wait_type":  "LCK_M_U",
+                                                      "wait_resource":  "KEY: 13:72057594048675840 (c9fb1da9313f)"
+                                                  }
+                                              ],
+                                      "Sessions":  [
+                                                       61,
+                                                       62
+                                                   ],
+                                      "Blocker":  59
+                                  }
+                   },
+                   {
+                       "Name":  "Tranh buổi khả dụng cuối ở hai ca : một thành công, một từ chối, không transaction mở",
+                       "Passed":  true,
+                       "Actual":  [
+                                      {
+                                          "Error":  0,
+                                          "StartedUtc":  "\/Date(1795942161401)\/",
+                                          "EndedUtc":  "\/Date(1795942161548)\/",
+                                          "TranCount":  0
+                                      },
+                                      {
+                                          "Error":  56007,
+                                          "StartedUtc":  "\/Date(1795942161427)\/",
+                                          "EndedUtc":  "\/Date(1795942161550)\/",
+                                          "TranCount":  0
+                                      }
+                                  ]
+                   },
+                   {
+                       "Name":  "Sau tranh buổi cuối chỉ1 giữ chỗ, chưa trừ buổi",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Hai yêu cầu hoàn thành cùng lịch : hai phiên thực sự chờ khóa",
+                       "Passed":  true,
+                       "Actual":  {
+                                      "Dmv":  [
+                                                  {
+                                                      "session_id":  61,
+                                                      "blocking_session_id":  59,
+                                                      "status":  "suspended",
+                                                      "wait_type":  "LCK_M_U",
+                                                      "wait_resource":  "KEY: 13:72057594048675840 (c9fb1da9313f)"
+                                                  },
+                                                  {
+                                                      "session_id":  62,
+                                                      "blocking_session_id":  61,
+                                                      "status":  "suspended",
+                                                      "wait_type":  "LCK_M_U",
+                                                      "wait_resource":  "KEY: 13:72057594048675840 (c9fb1da9313f)"
+                                                  }
+                                              ],
+                                      "Sessions":  [
+                                                       61,
+                                                       62
+                                                   ],
+                                      "Blocker":  59
+                                  }
+                   },
+                   {
+                       "Name":  "Hai yêu cầu hoàn thành cùng lịch : một thành công, một từ chối, không transaction mở",
+                       "Passed":  true,
+                       "Actual":  [
+                                      {
+                                          "Error":  0,
+                                          "StartedUtc":  "\/Date(1795942161612)\/",
+                                          "EndedUtc":  "\/Date(1795942161771)\/",
+                                          "TranCount":  0
+                                      },
+                                      {
+                                          "Error":  58004,
+                                          "StartedUtc":  "\/Date(1795942161621)\/",
+                                          "EndedUtc":  "\/Date(1795942161772)\/",
+                                          "TranCount":  0
+                                      }
+                                  ]
+                   },
+                   {
+                       "Name":  "Đủ12 buổi thật về0/HetHan và tổng hoa hồng đúng10% giá bán",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "DBCC tất cả ràng buộc đạt và không transaction mở",
+                       "Passed":  true,
+                       "Actual":  null
+                   },
+                   {
+                       "Name":  "Đã xóa đúng CSDL GUID, không để CSDL thử",
+                       "Passed":  true,
+                       "Actual":  null
+                   }
+               ],
+    "Environment":  [
+                        {
+                            "ProductVersion":  "16.0.1220.3",
+                            "Edition":  "Express Edition (64-bit)",
+                            "Compatibility":  160
+                        }
+                    ],
+    "TodayVietnam":  "2026-11-29",
+    "NewInvoice":  47,
+    "NewRegistration":  8,
+    "SourcePrice":  1000000,
+    "Passed":  37,
+    "CompletedUtc":  "2026-11-29T15:49:22.9326680Z",
+    "SourceCommit":  "15fd0101ecf7e7ff3d3154f1bd64aef5d50c078b",
+    "WorktreeStatus":  [
+                           " M data-gen/task9-pt/README.md",
+                           " M docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md",
+                           " M scripts/do-task9-pt.ps1",
+                           " M scripts/nap-task5-chung.ps1",
+                           " M scripts/tao-task9-pt.ps1",
+                           " M scripts/test-task6-pt.ps1",
+                           " M scripts/test-task7-pt.ps1",
+                           " M scripts/test-task8-pt.ps1",
+                           " M sql/06-benchmark/task9-pt/README.md",
+                           "?? docs/bao-cao/images/task8-vy/2026-11-29/",
+                           "?? docs/bao-cao/images/task9-vy/",
+                           "?? minh-chung/task7-pt/",
+                           "?? minh-chung/task9-pt/xac-nhan-20261129/",
+                           "?? scripts/lay-schema-thu.ps1",
+                           "?? scripts/tao-hinh-plan-pt.ps1",
+                           "?? scripts/test-task7-pt-seed-chung.ps1",
+                           "?? scripts/test-task8-pt-seed-chung.ps1",
+                           "?? web/backend/test/pt-seed-chung-browser.mjs"
+                       ],
+    "SourceHashes":  [
+                         {
+                             "Path":  "data-gen/danh-muc-dich-vu-spa.sql",
+                             "Sha256":  "0CB8971ED0BE63BF16F0A60B449751E87ABF764722430C26F3EEBC1FF32C623B"
+                         },
+                         {
+                             "Path":  "data-gen/data-chi-nhanh.sql",
+                             "Sha256":  "FB704C4D79B2D0947DC2DF5A42762699EE8320F3C96F0F2CC612EEE6FEA17CCE"
+                         },
+                         {
+                             "Path":  "data-gen/task5-dang-ky-the-checkin.sql",
+                             "Sha256":  "3E4132564D7372F73F0A47E0A15EDB3F9BAE8F1CC43C3EC7107627C70459AD8A"
+                         },
+                         {
+                             "Path":  "data-gen/task5-hoa-don-kho-loyalty.sql",
+                             "Sha256":  "7F47A853ACC3272F40D6DFABDEB88469AA7116792544A80F9C605086BDFABCAB"
+                         },
+                         {
+                             "Path":  "data-gen/task5-hoi-vien-goi.sql",
+                             "Sha256":  "A2495084DC01DA88F4F43451CE18CD18F4E0F96764CD5746517B15FF6DA203CD"
+                         },
+                         {
+                             "Path":  "data-gen/task5-hoi-vien-kb3.sql",
+                             "Sha256":  "50B1F976288C56D5CCD6C017F350443C9BAC87C054338259643E5D6181BB3859"
+                         },
+                         {
+                             "Path":  "data-gen/task5-pt-danh-muc.sql",
+                             "Sha256":  "37E481D367D9F5DA1ABAB7C0F245EA949E8E0F79EAF03BC5084AD8D45132A1C3"
+                         },
+                         {
+                             "Path":  "data-gen/task5-pt-lich.sql",
+                             "Sha256":  "72587CE745C3B346DD4D6577C6BF7ABE011946928209BCC17FF268987E752491"
+                         },
+                         {
+                             "Path":  "scripts/lay-schema-thu.ps1",
+                             "Sha256":  "3476384F46352339DBA2A17C61B4E02B961E71AECA4D0AE9D9F25DB8152741CF"
+                         },
+                         {
+                             "Path":  "scripts/nap-task5-chung.ps1",
+                             "Sha256":  "C19C98961A429198C089B3F0BE04B825592E8FE6F5288AE9DA8E84D123760A5B"
+                         },
+                         {
+                             "Path":  "scripts/test-task7-pt-seed-chung.ps1",
+                             "Sha256":  "1DE8526E12177169FB25F4066E19CF7581626ACA6A0C26630433D9CC203A980B"
+                         },
+                         {
+                             "Path":  "sql/01-schema/Final.sql",
+                             "Sha256":  "B7C7EF7769BDCBFCF3F8965B65F58B4048A107849263D12DFEED1B5111C6CE04"
+                         },
+                         {
+                             "Path":  "sql/02-index/task7-pt-ab.sql",
+                             "Sha256":  "CA05118428F8779859913785B5B579520121C9667355B2A43AEBD3D122D2E171"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/sp-bao-cao-hoa-hong-thang.sql",
+                             "Sha256":  "426F3E464C2D98BE54A46068D70141B123B4C1122F157F1889B28A78E11FDF9F"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/sp-dat-lich-hen-pt.sql",
+                             "Sha256":  "B035D4420473000CD1D7C4EDBD7EBBC4FECFE5686B3D4C5B5E43DB343AD72AEC"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/sp-gui-danh-gia-pt.sql",
+                             "Sha256":  "1B8583F8D1D1889E8C7A1488A5F1B60302C25C4EC687FCFFDD18BC8E157B1BC1"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/sp-hoan-thanh-buoi-pt.sql",
+                             "Sha256":  "6C48A3842F7C0B1FDE408BE2A285CD3FEBC7B134A65817FD3938795FF9C07932"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/sp-huy-lich-hen-pt.sql",
+                             "Sha256":  "649C452302207F27C0DDC59F19F5B0D894B880656DE9A0830AF437EFD9276771"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/sp-luu-inbody.sql",
+                             "Sha256":  "BCC061548D8976651A3817409E5C09971D3E4E3E73E67DF7E62306DCAC092A73"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/sp-tao-dang-ky-goi-hoi-vien.sql",
+                             "Sha256":  "E90492F745BA808DDA923F0D85749BB7CD5BE49648BF7AD17020B185467D2BEE"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/sp-thanh-toan-chung-hoa-don.sql",
+                             "Sha256":  "2146704C4F2AAAB1BA8BFAD804234C1F2891374C8A478BF8C7B6F1B019ED16C2"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/sp-thanh-toan-goi-hoa-don.sql",
+                             "Sha256":  "33742ABECAF989BB647BC55DB09E6E09C4DA79603A96E13BD201FE4F7676A091"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/task7-muc-tieu-pt.sql",
+                             "Sha256":  "9A03E065A1D99FA63A3050DF180DF2220C3D3A303EAAE3D0BBAA8FFBA1177D3C"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/task7-quyen-pt.sql",
+                             "Sha256":  "98B962782C95C73C0FB12D61B9C0ECBF82E2FDA924101BEB573CE63F6FB94623"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/task7-tra-cuu-hoi-vien.sql",
+                             "Sha256":  "FCF14C2763298EC150EFB478C74AA487156A13887D931C8619B0583440BCF25D"
+                         },
+                         {
+                             "Path":  "sql/04-procedure-function/task7-truy-van-pt.sql",
+                             "Sha256":  "7F4EEE2D871137AAC2BBCC85626A91C7F1671F5572D1648F4E09457E3AA81980"
+                         },
+                         {
+                             "Path":  "sql/05-trigger/task7-bao-ve-pt.sql",
+                             "Sha256":  "888278D7184735503AFA2D76BEA54E64C686E5D9864E1C258BB3F96599617AD9"
+                         },
+                         {
+                             "Path":  "sql/05-trigger/trg-giu-quyen-loi-goi-hoi-vien.sql",
+                             "Sha256":  "0A0DC25103C25C5F5612F28E87BCC01DE4232911C6AC7958195CD56975E3B67E"
+                         }
+                     ]
+}

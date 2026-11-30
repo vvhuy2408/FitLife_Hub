@@ -1,6 +1,6 @@
 # Task 7 — Phần Vỹ: PT, buổi tập, InBody, đánh giá và mục tiêu
 
-Ngày thực hiện ban đầu: 14/11/2026; cập nhật kết quả chạy lại ngày 24/11/2026 (giờ Việt Nam). Phiên bản: `task7-pt-v3`, áp dụng review CN10 của Huy sau bản v2 rà merge Task 6 tại `455e59b`. Đã triển khai và kiểm thử lại trên CSDL cô lập bằng mã hiện có trong working tree; review được chuyển trong chat chỉ xác định thay đổi CN10, chưa phải xác nhận lại toàn bộ Task 7 hoặc tích hợp CSDL chung.
+Ngày thực hiện ban đầu: 14/11/2026; bổ sung xác nhận trên seed chung ngày 29/11/2026 (giờ Việt Nam). Phiên bản nghiệp vụ: `task7-pt-v3`, áp dụng review CN10 của Huy sau bản v2 rà merge Task 6 tại `455e59b`. Lượt mới dựng CSDL GUID từ seed Task 5 của cả nhóm, chạy thủ tục thật và quyền SQL; đạt 37 bước kiểm tra/đối soát/dọn CSDL. Đây là kiểm thử tích hợp local phần Vỹ, chưa phải xác nhận nghiệm thu hoặc review của thành viên.
 
 ## Phạm vi và nguồn
 
@@ -49,7 +49,7 @@ Bảng này là đầu vào cho danh sách 67 RB/90 BR do Quyên tích hợp. �
 | `BR-SES06`, `BR-REV05`, `BR-REV06`, `RB-REL-14` | Hoàn thành, TVF/SP hiệu suất và SP chi nhánh | 12 khoản hoa hồng; giá lúc bán; thiếu/trùng/sai chính sách/giá; tháng và KPI d−89..d; PT/chi nhánh; sau điều chuyển, NULL khi chưa đánh giá. Chính sách/công tác/giá sau giao dịch cần Mỹ/Quyên ghép. |
 | `BR-INB01`, `BR-INB02`, `RB-DOM-15`, phần InBody `RB-REL-09` | `sp_LuuInBody`, CHECK chỉ số, trigger InBody | Sai PT/HV, chỉ số không dương, BMI vượt miền, thêm/sửa đúng mã, tự tính lại BMI và không trừ/ghi thêm. Trigger từ chối tạo chi tiết dưới lịch DaDat. |
 | `BR-REV02`, `BR-REV03`, `BR-REV04`, `RB-DOM-06`, `RB-TUP-06`, phần đánh giá `RB-REL-09` | SP gửi đánh giá, CHECK sao/UNIQUE MaBuoiTap, trigger và wrapper hội viên | Sai hội viên; sao 0/6; gửi thành công/lần hai; suy đã đánh giá từ dòng tồn tại. Core SQL nhận INT; API phải chặn số sao lẻ trước chuyển kiểu. |
-| `BR-REV01` | Lịch sử KB7 do Huy phụ trách | Chưa xác nhận phân quyền toàn bộ điểm gọi lịch sử của Huy. Task 7 Vỹ chỉ bàn giao dữ liệu buổi/InBody/đánh giá và giới hạn mục tiêu của mình; cần kiểm thử KB7 trên bản chung. |
+| `BR-REV01` | Lịch sử KB7 do Huy phụ trách | Lượt seed chung 29/11 đối soát SP lịch sử của Huy chứa đúng buổi/InBody/đánh giá của A, không lộ sang B. Đây là kiểm tra dữ liệu trả theo hội viên; xác thực ứng dụng và toàn bộ điểm gọi lịch sử vẫn theo phạm vi Huy/Task 8. |
 | `BR-GOAL01`, `BR-GOAL02`, `BR-GOAL03`, `BR-GOAL04` | Hai SP mục tiêu, CHECK và wrapper hội viên | Tạo mặc định, sai loại/trạng thái ban đầu, không sửa mục tiêu người khác, cập nhật DatDuoc và xem InBody gần nhất; không tự suy mục tiêu đạt. |
 | `RB-DOM-16`, `RB-DOM-05`, `RB-DOM-17`, `RB-REL-17` | CHECK gốc và kiểm đầu vào nghiệp vụ PT | Kiểm tra trạng thái/số buổi/loại đăng ký trong đường đặt/hoàn thành; chưa phải bộ thử DML riêng đầy đủ cho mọi CHECK của schema chung. |
 
@@ -73,7 +73,7 @@ Tham số, tập kết quả, mã lỗi và EXEC mẫu của từng chức năng
 - [Truy vấn CN08/09/10/20, hồ sơ và lịch trống](huong-dan-task7-truy-van-pt.md).
 - [Đặt/hủy và các mã lỗi Task 6](huong-dan-task6-pt.md).
 - [A/B, khôi phục dữ liệu và phạm vi đo](../06-benchmark/huong-dan-task7-ab-pt.md).
-- [Bản mô tả KB2/KB6 và nhật ký AI để chọn đưa vào báo cáo](../../docs/bao-cao/Tham_Khao.md): đã cập nhật đúng khu vực tương ứng, chưa điền báo cáo chính.
+- [Báo cáo chính](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md) đã có phần triển khai PT tại 4.1.2 và thực nghiệm KB2/KB6 tại 5.1.2/5.2.1. Hướng dẫn này giữ hợp đồng cài/gọi và kiểm thử chi tiết; các bản nháp cũ trong `Tham_Khao.md` không thay kết quả đã lưu.
 
 ## Dữ liệu nhỏ và luồng bàn giao
 
@@ -81,7 +81,7 @@ Seed chung cần có chi nhánh hoạt động, nhân sự PT đúng chức vụ
 
 Hoàn thành buổi cần đúng một dòng `CHI_TIET_HOA_DON` theo `(MaHD,MaGoi)`, lấy `DonGia` một đơn vị gói trước voucher, và đúng một chính sách theo chi nhánh/`GoiPT`/ngày tập, `HieuLuc`, `TyLeHoaHong=10`, `DonGia IS NULL`. Mỹ chuẩn bị chính sách; Quyên bảo vệ nguồn hóa đơn; Vỹ từ chối thiếu/trùng/sai nguồn, không tạo chính sách thay Mỹ. Gói 1.000.000đ/12 buổi cho các khoản đầu 8.333đ, 8.334đ, 8.333đ, tổng đủ 12 buổi là 100.000đ.
 
-Luồng ghép: đặt → hoàn thành → lưu InBody → gửi đánh giá → xem lại lịch sử/hiệu suất. Mã `MaLichHen`, `MaBuoiTap`, `MaInBody`, `MaDanhGia` lấy từ OUTPUT hoặc dòng kết quả thật; không hard-code mã fixture vào seed chung. Gửi Huy `MaBuoiTap` để thử đánh giá/lịch sử KB7, Mỹ để đối soát hoa hồng theo ngày tập và chi nhánh buổi; Quyên nhận các SQL cùng thứ tự cài. Chưa có bằng chứng đã chạy luồng này trên seed chung hoặc được hai bạn xác nhận.
+Luồng ghép: đặt → hoàn thành → lưu InBody → gửi đánh giá → xem lại lịch sử/hiệu suất. Mã `MaLichHen`, `MaBuoiTap`, `MaInBody`, `MaDanhGia` lấy từ OUTPUT hoặc dòng kết quả thật; không hard-code mã fixture vào seed chung. Gửi Huy `MaBuoiTap` để thử đánh giá/lịch sử KB7, Mỹ để đối soát hoa hồng theo ngày tập và chi nhánh buổi; Quyên nhận các SQL cùng thứ tự cài. Lượt 29/11 đã xác nhận luồng trên bản seed chung mới nạp, gồm thủ tục lịch sử của Huy và báo cáo hoa hồng của Mỹ; chưa có xác nhận review của hai bạn.
 
 ## Quyền gọi và định danh
 
@@ -100,6 +100,37 @@ Các role bị từ chối đọc/ghi trực tiếp bảng nghiệp vụ PT, đ�
 Kiểm thử dùng user `WITHOUT LOGIN` ít quyền và `EXECUTE AS USER`, không dùng quyền sysadmin/db_owner để kết luận các ca phân quyền đạt. Mô hình này yêu cầu user SQL riêng cho danh tính thử. API dùng một login chung cần tự xác thực và gắn danh tính ở lớp dịch vụ; không thể dùng ánh xạ một SID để đại diện đồng thời nhiều người. Việc viết/nối API thuộc Task 8.
 
 ## Kiểm thử và bằng chứng
+
+### Xác nhận seed chung ngày 29/11/2026
+
+[Runner seed chung](../../scripts/test-task7-pt-seed-chung.ps1) gọi `nap-task5-chung.ps1` để dựng CSDL GUID mới từ DDL và seed Task 5 của bốn phân hệ. Sau đó cài các thủ tục PT, thanh toán/tạo đăng ký của Quyên/Huy, lịch sử của Huy và báo cáo hoa hồng của Mỹ. Bộ nạp và hai runner hồi quy PT dùng [helper đọc DDL thử](../../scripts/lay-schema-thu.ps1); helper chỉ lấy phần schema đã kiểm tra, không thực thi preamble tạo/xóa `FitLifeHubDB` trong `Final.sql`.
+
+Kết quả thực: **37/37 bước đạt**, gồm chuẩn bị, kiểm tra hành vi, đối soát và xác nhận dọn CSDL. Engine **SQL Server 2022 Express 16.0.1220.3**, compatibility **160**, instance `.\MSSQL2022`. [Manifest và hash nguồn](../../minh-chung/task7-pt/xac-nhan-20261129/seed-chung-pass/manifest.json), [log](../../minh-chung/task7-pt/xac-nhan-20261129/seed-chung-pass/ket-qua.txt) giữ kết quả của lượt chạy thành công. Không cộng số bước này với các bộ 74/51 thành số ca nghiệp vụ độc lập vì có phần giao nhau.
+
+| Nội dung | Kết quả được kiểm tra |
+| :--- | :--- |
+| Gói và lịch thật | Gọi thanh toán tạo hóa đơn **47**, đăng ký **8**, giá bán **1.000.000đ/12 buổi**; đặt/hủy bằng user SQL hội viên, xem lịch có/trống bằng user PT. Đặt/hủy không đổi số buổi. |
+| Hoàn thành, InBody, đánh giá | Hoàn thành tạo một chi tiết, trừ một buổi, ghi hoa hồng; gọi lại bị từ chối. Sửa đúng mã InBody tính lại BMI, không trừ buổi/ghi hoa hồng thêm; sai chủ, sao ngoài 1–5 và đánh giá lặp bị từ chối. |
+| Quyền và chức năng bổ sung | User ít quyền không đọc bảng đăng ký hoặc gọi core SP để giả PT. CN08/CN09 khớp hoa hồng/đánh giá; CN10 trả đúng học viên đã tập trong đăng ký; CN20 tạo mục tiêu đúng chủ và đọc lần InBody gần nhất. |
+| Ghép Huy/Mỹ | [Lịch sử Huy](../../minh-chung/task7-pt/xac-nhan-20261129/seed-chung-pass/lich-su.json) chứa đúng buổi/InBody/đánh giá của A, không lộ sang B. [Báo cáo Mỹ](../../minh-chung/task7-pt/xac-nhan-20261129/seed-chung-pass/hoa-hong-my.json) cộng khoản đã ghi và không đổi dữ liệu hoa hồng. |
+| A/B nhỏ KB2/KB6 | Đặt lịch và xem lịch có cùng đầu ra nghiệp vụ; chỉ xóa đúng lịch thử chưa hoàn thành để khôi phục dữ liệu. Gỡ hai index B sau thử, giữ hai unique chống trùng. Không thu số hiệu năng. |
+| Ba ca đồng thời | Tranh cùng PT/ngày/ca, tranh buổi khả dụng cuối ở hai ca và hoàn thành cùng lịch: mỗi ca một thành công/một từ chối; DMV ghi nhận cả hai phiên chờ khóa. [JSON đồng thời](../../minh-chung/task7-pt/xac-nhan-20261129/seed-chung-pass/dong-thoi.json) giữ SPID, câu gọi, chờ khóa, thời điểm và mã lỗi. |
+| Đối soát cuối và dọn | Hoàn thành đủ **12 buổi bằng SP thật**, đăng ký về **0/HetHan**, tổng hoa hồng **100.000đ**; DBCC không báo vi phạm. CSDL GUID `FitLife_Task7_PT_Seed_ea428f8f9eb4433fbf5c4b1056f5e5c6` đã xóa và kiểm tra không còn tồn tại. |
+
+Seed bổ sung được ghi rõ: mua một đăng ký mới cho hội viên A có sẵn bằng thủ tục thanh toán thật; không sửa số buổi/trạng thái trực tiếp. Để tạo ca tranh buổi cuối, runner hoàn thành thật 11 lần rồi thử hai lệnh đặt. Ngày tập là ngày tương lai để thao tác đặt/hủy còn hợp lệ. Theo báo cáo hiện hành, hoàn thành chưa có mốc giờ sớm nhất; lượt thử dùng đúng hành vi đó, không chứng minh đã chờ tới ngày tập thực tế. Các mã trên chỉ thuộc lượt minh chứng đã xóa, không phải mã dùng cố định khi chạy lại.
+
+```powershell
+.\scripts\test-task7-pt-seed-chung.ps1 -ServerInstance '.\MSSQL2022' `
+    -OutputDirectory 'minh-chung/task7-pt/luot-moi'
+```
+
+Mỗi lượt phải dùng thư mục output mới. Runner từ chối CSDL GUID đã có trước lượt chạy, tự xóa đúng CSDL của mình cả khi kiểm thử lỗi và lưu manifest. Các phép thử chỉ xác nhận luồng SQL và quyền SQL nêu trên; xác thực ứng dụng/giao diện thuộc Task 8, hiệu năng thuộc Task 9, nghiệm thu chung vẫn cần thành viên review.
+
+### Hồi quy trên mã hiện tại ngày 29/11/2026
+
+Sau sửa cách đọc preamble schema trong runner, chạy lại hai bộ cũ trên cùng SQL Server 2022 Express: [Task 7 đạt 74/74](../../minh-chung/task7-pt/xac-nhan-20261129/hoi-quy-task7.txt), [Task 6 đạt 51/51](../../minh-chung/task7-pt/xac-nhan-20261129/hoi-quy-task6.txt). Hai log ghi rõ đã xóa đúng CSDL GUID `FitLife_Task7_PT_Test_1656e8c48dd44fe2bde0fe1f0d099841` và `FitLife_Task6_PT_Test_93a2db26aa4247049a0559717adf7b51`. Các bộ này dùng fixture cô lập; bộ 37 bước phía trên mới là xác nhận bổ sung trên seed chung. Không thay đổi kỳ vọng nghiệp vụ để vượt kiểm thử.
+
+### Lịch sử kiểm thử cô lập ngày 24/11/2026
 
 Ngày 24/11/2026 (giờ Việt Nam), chạy trực tiếp hai runner dưới đây với `Final.sql`, helper thanh toán và các script nghiệp vụ hiện có trong working tree. Bộ Task 7 đạt 74/74; hồi quy Task 6 đạt 51/51. Fixture voucher dùng `DOI_VOUCHER.GiaTriGiam = 100000`, phù hợp schema hiện tại; không cần ghép file từ ref khác. Hai runner dựng và đã xóa đúng hai CSDL GUID của lượt thử, không nạp hoặc sửa CSDL chung. Đây là kiểm thử trên fixture tổng hợp, chưa phải kết quả seed chung, benchmark hoặc review của nhóm.
 
@@ -135,4 +166,4 @@ Kiểm tra tĩnh: SQL thực thi qua `TSql160Parser`; PowerShell parse, UTF-8, l
 - Bộ đếm/nguồn seed cũ cần đối soát. Kiểm thử fixture không chứng minh mọi đăng ký của nhóm đã có đủ lịch sử để tái tính `SoBuoiConLai`.
 - Trigger và quyền bảo vệ các đường PT nêu trên; chưa chứng minh toàn bộ 67 RB/90 BR của hệ thống. Mỹ cần ghép bảo vệ kỳ công tác/chính sách, Quyên nguồn giá/hóa đơn đã dùng, Huy quyền lợi đăng ký/gói. Khóa `HOLDLOCK` của SP giữ nguồn trong giao dịch hiện tại, không ngăn mọi sửa nguồn sau này của tài khoản đặc quyền.
 - DBA có thể gọi DML trực tiếp. Trigger không tự làm trọn giao dịch hoàn thành, xác thực người gửi đánh giá hoặc tính BMI thay SP. Ứng dụng phải gọi lớp đã được cấp quyền; không cấp ghi trực tiếp. Thay ca/cho HLV nghỉ đồng thời có thể phát sinh deadlock: retry toàn giao dịch khi gặp `1205`.
-- Chưa cập nhật sơ đồ Drive, báo cáo, Word, Google Docs, Jira, CSDL chung hoặc số đo Task 9. Kết quả ở đây không phải review/xác nhận của nhóm. Bước ghép tiếp theo là Quyên dựng bản chung và Huy/Mỹ đối soát các đầu ra đã nêu.
+- Lượt 29/11 bổ sung kiểm thử tích hợp phần Vỹ trên seed chung trong CSDL GUID đã xóa. Không cập nhật Jira/Drive/Google Docs hoặc CSDL nhóm đang dùng; kết quả không thay xác nhận review/nghiệm thu của nhóm. Quyên vẫn cần chốt bộ cài nghiệm thu chung và các thành viên review đúng phạm vi phụ trách. Số đo hiệu năng được giữ riêng ở Task 9.

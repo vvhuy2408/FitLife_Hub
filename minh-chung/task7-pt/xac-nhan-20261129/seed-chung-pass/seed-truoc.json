@@ -1,0 +1,215 @@
+﻿{
+    "Tables":  [
+                   [
+                       [
+                           {
+                               "Bang":  "CA_DAY",
+                               "SoDong":  2
+                           },
+                           {
+                               "Bang":  "CHI_NHANH",
+                               "SoDong":  12
+                           },
+                           {
+                               "Bang":  "CHI_SO_THE_HINH",
+                               "SoDong":  0
+                           },
+                           {
+                               "Bang":  "CHI_TIET_BUOI_TAP",
+                               "SoDong":  0
+                           },
+                           {
+                               "Bang":  "CHI_TIET_HOA_DON",
+                               "SoDong":  47
+                           },
+                           {
+                               "Bang":  "CHI_TIET_PHIEU_KHO",
+                               "SoDong":  7
+                           },
+                           {
+                               "Bang":  "CHI_TIEU_THANG_HOI_VIEN",
+                               "SoDong":  25
+                           },
+                           {
+                               "Bang":  "CHINH_SACH_HOA_HONG",
+                               "SoDong":  12
+                           },
+                           {
+                               "Bang":  "CHUC_VU",
+                               "SoDong":  6
+                           },
+                           {
+                               "Bang":  "CHUYEN_MON",
+                               "SoDong":  3
+                           },
+                           {
+                               "Bang":  "DANG_KY_GOI",
+                               "SoDong":  7
+                           },
+                           {
+                               "Bang":  "DANH_GIA_PT",
+                               "SoDong":  0
+                           },
+                           {
+                               "Bang":  "DANH_MUC_SP",
+                               "SoDong":  3
+                           },
+                           {
+                               "Bang":  "DICH_VU_CHI_NHANH",
+                               "SoDong":  48
+                           },
+                           {
+                               "Bang":  "DOI_VOUCHER",
+                               "SoDong":  4
+                           },
+                           {
+                               "Bang":  "GOI_DICH_VU",
+                               "SoDong":  2
+                           },
+                           {
+                               "Bang":  "HANG_HOI_VIEN",
+                               "SoDong":  3
+                           },
+                           {
+                               "Bang":  "HOA_DON",
+                               "SoDong":  46
+                           },
+                           {
+                               "Bang":  "HOA_HONG_BUOI_TAP",
+                               "SoDong":  0
+                           },
+                           {
+                               "Bang":  "HOI_VIEN",
+                               "SoDong":  14
+                           },
+                           {
+                               "Bang":  "HUAN_LUYEN_VIEN",
+                               "SoDong":  2
+                           },
+                           {
+                               "Bang":  "KTV_CHUYEN_MON",
+                               "SoDong":  0
+                           },
+                           {
+                               "Bang":  "KY_THUAT_VIEN",
+                               "SoDong":  0
+                           },
+                           {
+                               "Bang":  "LICH_HEN_PT",
+                               "SoDong":  1
+                           },
+                           {
+                               "Bang":  "LICH_HEN_SPA",
+                               "SoDong":  0
+                           },
+                           {
+                               "Bang":  "LICH_SU_CHECKIN",
+                               "SoDong":  8
+                           },
+                           {
+                               "Bang":  "LICH_SU_DIEU_CHUYEN",
+                               "SoDong":  63
+                           },
+                           {
+                               "Bang":  "LICH_SU_THAY_DOI_HANG",
+                               "SoDong":  2
+                           },
+                           {
+                               "Bang":  "LICH_SU_TICH_DIEM",
+                               "SoDong":  48
+                           },
+                           {
+                               "Bang":  "MUC_TIEU_TAP_LUYEN",
+                               "SoDong":  0
+                           },
+                           {
+                               "Bang":  "NHAN_SU",
+                               "SoDong":  60
+                           },
+                           {
+                               "Bang":  "PHIEU_KHO",
+                               "SoDong":  2
+                           },
+                           {
+                               "Bang":  "SAN_PHAM",
+                               "SoDong":  5
+                           },
+                           {
+                               "Bang":  "TAI_KHOAN_LOYALTY",
+                               "SoDong":  14
+                           },
+                           {
+                               "Bang":  "THE_HOI_VIEN",
+                               "SoDong":  7
+                           },
+                           {
+                               "Bang":  "THIET_BI",
+                               "SoDong":  120
+                           },
+                           {
+                               "Bang":  "TON_KHO",
+                               "SoDong":  7
+                           },
+                           {
+                               "Bang":  "TONG_HOP_CHECKIN_GIO",
+                               "SoDong":  0
+                           },
+                           {
+                               "Bang":  "TONG_HOP_DOANH_THU_NGAY",
+                               "SoDong":  0
+                           },
+                           {
+                               "Bang":  "UU_DAI_VOUCHER",
+                               "SoDong":  2
+                           }
+                       ]
+                   ],
+                   [
+                       [
+                           {
+                               "MaDK":  1,
+                               "MaHV":  6,
+                               "SoBuoiTong":  null,
+                               "SoBuoiConLai":  null
+                           },
+                           {
+                               "MaDK":  2,
+                               "MaHV":  7,
+                               "SoBuoiTong":  null,
+                               "SoBuoiConLai":  null
+                           },
+                           {
+                               "MaDK":  3,
+                               "MaHV":  4,
+                               "SoBuoiTong":  null,
+                               "SoBuoiConLai":  null
+                           },
+                           {
+                               "MaDK":  4,
+                               "MaHV":  3,
+                               "SoBuoiTong":  12,
+                               "SoBuoiConLai":  12
+                           },
+                           {
+                               "MaDK":  5,
+                               "MaHV":  1,
+                               "SoBuoiTong":  12,
+                               "SoBuoiConLai":  12
+                           },
+                           {
+                               "MaDK":  6,
+                               "MaHV":  2,
+                               "SoBuoiTong":  12,
+                               "SoBuoiConLai":  12
+                           },
+                           {
+                               "MaDK":  7,
+                               "MaHV":  5,
+                               "SoBuoiTong":  null,
+                               "SoBuoiConLai":  null
+                           }
+                       ]
+                   ]
+               ],
+    "Sql":  "SELECT t.name Bang,SUM(p.rows) SoDong FROM sys.tables t JOIN sys.partitions p ON p.object_id=t.object_id AND p.index_id IN(0,1) GROUP BY t.name ORDER BY t.name; SELECT MaDK,MaHV,SoBuoiTong,SoBuoiConLai FROM dbo.DANG_KY_GOI ORDER BY MaDK;"
+}

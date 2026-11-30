@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="476" viewBox="0 0 1160 476" role="img" aria-labelledby="title desc">
+  <title id="title">KB2 — trích operator truy cập LICH_HEN_PT trong Actual Plan A/B</title>
+  <desc id="desc">Hình dựng từ bộ đếm XML của lượt đo ngày 29/11/2026. Không phải ảnh SSMS hoặc toàn bộ cây plan.</desc>
+  <style>text{font-family:Arial,'Segoe UI',sans-serif;fill:#0f172a}.heading{font-size:25px;font-weight:700}.subtitle{font-size:17px;fill:#475569}.variant{font-size:19px;font-weight:700}.operation{font-size:23px;font-weight:700}.index{font-family:Consolas,monospace;font-size:17px}.metric{font-size:19px}.small{font-size:14px;fill:#64748b}.foot{font-size:15px;fill:#475569}</style>
+  <rect width="1160" height="476" fill="#f8fafc"/>
+  <text x="24" y="40" class="heading">KB2 · Actual Plan: truy cập LICH_HEN_PT trước/sau</text>
+  <text x="24" y="76" class="subtitle">Đếm lịch giữ chỗ của đăng ký thử; statement 3, plan03 của mỗi bản.</text>
+  <g transform="translate(24 112)">
+    <rect width="544" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="38" class="variant" fill="#9a3412">Bản A · Node 1</text>
+    <text x="24" y="76" class="operation">Clustered Index Scan</text>
+    <text x="24" y="106" class="index">[PK_LICH_HEN_PT]</text>
+    <line x1="24" y1="126" x2="520" y2="126" stroke="#e2e8f0"/>
+    <text x="24" y="160" class="metric">ActualRowsRead: 617.234</text>
+    <text x="24" y="194" class="metric">ActualRows: 0</text>
+    <text x="24" y="228" class="metric">ActualLogicalReads: 4.941</text>
+    <text x="24" y="256" class="small">Đơn vị: dòng; logical reads: trang 8 KB</text>
+  </g>
+  <g transform="translate(592 112)">
+    <rect width="544" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="38" class="variant" fill="#047857">Bản B · Node 1</text>
+    <text x="24" y="76" class="operation">Index Seek</text>
+    <text x="24" y="106" class="index">[IX_TASK7_PT_DaDat_MaDK]</text>
+    <line x1="24" y1="126" x2="520" y2="126" stroke="#e2e8f0"/>
+    <text x="24" y="160" class="metric">ActualRowsRead: không có thuộc tính trong XML</text>
+    <text x="24" y="194" class="metric">ActualRows: 0</text>
+    <text x="24" y="228" class="metric">ActualLogicalReads: 2</text>
+    <text x="24" y="256" class="small">Đơn vị: dòng; logical reads: trang 8 KB</text>
+  </g>
+  <text x="24" y="420" class="foot">Nguồn: task9-pt_20261129_232156_bd6b87ba · 29/11/2026</text>
+  <text x="24" y="450" class="foot">Chỉ số thuộc operator được trích; trung vị toàn thủ tục được trình bày riêng trong bảng thực nghiệm.</text>
+</svg>

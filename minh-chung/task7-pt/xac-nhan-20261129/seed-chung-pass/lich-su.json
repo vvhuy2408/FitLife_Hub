@@ -1,0 +1,80 @@
+﻿{
+    "Tables":  [
+                   [
+                       [
+
+                       ]
+                   ],
+                   [
+                       [
+                           {
+                               "MaLichHen":  3,
+                               "MaBuoiTap":  1,
+                               "MaHV":  1,
+                               "NgayTap":  "\/Date(1796144400000)\/",
+                               "MaCa":  1,
+                               "MaCN":  1,
+                               "MaHLV":  18,
+                               "TenHLV":  "Võ Văn Thắng",
+                               "NoiDungTap":  "T7 seed chung",
+                               "GhiChuTienDo":  null,
+                               "MaDanhGia":  1,
+                               "SoSao":  5,
+                               "NhanXet":  "T7 seed chung",
+                               "NgayDanhGia":  "\/Date(1795942159000)\/",
+                               "DaDanhGia":  true
+                           }
+                       ]
+                   ],
+                   [
+                       [
+                           {
+                               "MaInBody":  1,
+                               "MaHV":  1,
+                               "MaHLV":  18,
+                               "MaBuoiTap":  1,
+                               "NgayDo":  "\/Date(1796144400000)\/",
+                               "ChieuCao":  170.00,
+                               "CanNang":  66.00,
+                               "TyLeMo_PBF":  18.00,
+                               "KhoiLuongCo_SMM":  30.00,
+                               "BMI":  22.84,
+                               "GhiChu":  null
+                           }
+                       ]
+                   ],
+                   [
+                       [
+                           {
+                               "MaDK":  8,
+                               "MaHV":  1,
+                               "MaGoi":  2,
+                               "TenGoi":  "T5-HUY PT 12 buổi",
+                               "LoaiGoi":  "GoiPT",
+                               "MaCN":  1,
+                               "NgayDangKy":  "\/Date(1795942159000)\/",
+                               "NgayBatDau":  "\/Date(1795885200000)\/",
+                               "NgayHetHan":  null,
+                               "SoBuoiTong":  12,
+                               "SoBuoiConLai":  11,
+                               "TrangThai":  "DangHoatDong"
+                           },
+                           {
+                               "MaDK":  5,
+                               "MaHV":  1,
+                               "MaGoi":  2,
+                               "TenGoi":  "T5-HUY PT 12 buổi",
+                               "LoaiGoi":  "GoiPT",
+                               "MaCN":  1,
+                               "NgayDangKy":  "\/Date(1790794800000)\/",
+                               "NgayBatDau":  "\/Date(1790787600000)\/",
+                               "NgayHetHan":  null,
+                               "SoBuoiTong":  12,
+                               "SoBuoiConLai":  12,
+                               "TrangThai":  "DangHoatDong"
+                           }
+                       ]
+                   ]
+               ],
+    "Sql":  "EXEC dbo.sp_XemLichSuHoiVien @MaHV=1,@TuNgayVN=\u002720261202\u0027,@DenNgayVN=\u002720261203\u0027;"
+}

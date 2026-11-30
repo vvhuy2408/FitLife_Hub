@@ -1,6 +1,6 @@
 # Task 9 — Vỹ: dữ liệu PT và InBody bàn giao Quyên
 
-Phạm vi bộ sinh theo yêu cầu ngày 23/11/2026: sinh lịch PT, buổi tập và InBody cho KB2/KB6; bàn giao script, số dòng và mã mẫu. Kết quả đo nằm trong bộ đo riêng bên dưới; chưa điền kết quả tối ưu vào báo cáo chính.
+Phạm vi bộ sinh theo yêu cầu ngày 23/11/2026: sinh lịch PT, buổi tập và InBody cho KB2/KB6; bàn giao script, số dòng và mã mẫu. [Bộ đo riêng](../../sql/06-benchmark/task9-pt/README.md#10-chốt-kỹ-thuật-ngày-29112026) đã xác nhận và chốt gói B ngày 29/11, dùng lại bộ PT lớn này; mục 5.1.2/5.2.1 của [báo cáo](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md) dùng số liệu chốt, chờ Huy review. Bộ sinh và bàn giao dữ liệu không được tạo lại chỉ để đổi nhãn kết quả.
 
 [Bộ đo KB2/KB6](../../sql/06-benchmark/task9-pt/README.md) đã đối soát và đo lượt đầu trên bộ lớn ngày 26/11/2026, giữ hai unique filtered index. Có 20 mẫu đo, 26 Actual Plan và kết quả riêng hai ca đồng thời; dữ liệu/index đã khôi phục sau chạy.
 
@@ -9,6 +9,7 @@ Phạm vi bộ sinh theo yêu cầu ngày 23/11/2026: sinh lịch PT, buổi t�
 | File | Công dụng |
 | --- | --- |
 | [tao-task9-pt.ps1](../../scripts/tao-task9-pt.ps1) | Chọn chế độ, nhận mã nền, chạy sinh/đối soát và xuất kết quả |
+| [lay-schema-thu.ps1](../../scripts/lay-schema-thu.ps1) | Phụ thuộc của runner; đọc/xác thực thân DDL khi dựng CSDL GUID thử từ `Final.sql` |
 | [sinh-pt.sql](sinh-pt.sql) | Sinh dữ liệu PT theo tập trong một giao dịch; không tạo dữ liệu nền chung |
 | [doi-soat.sql](doi-soat.sql) | 17 phép đối soát sau nạp, chỉ đọc |
 | [fixture-nen.sql](fixture-nen.sql) | Nền tổng hợp dùng riêng để kiểm chứng bộ sinh trong CSDL GUID trống |
@@ -116,18 +117,26 @@ Rà lại trên nhánh `task-09/vy`, HEAD `f1c1e80`, ngày 23/11/2026: so với 
 
 Kết quả bộ lớn và mã mẫu bên dưới thuộc lượt sinh trước; lần rà nhánh này kiểm tra bằng bộ nhỏ. Hash trong JSON bộ lớn là hash byte của lượt cũ: ba SQL khớp khi đổi CRLF về LF; runner cũ khớp thêm BOM UTF-8. Runner hiện bổ sung thông tin nguồn/hash, còn số lượng và cách sinh PT/InBody giữ nguyên.
 
-Bộ lớn hiện giữ trên instance `.\MSSQL2022`, CSDL `FitLife_Task9_PT_Test_1a99acaa402f445e8c40b6cdf36e0d55`. Các mã dưới đây chỉ có ý nghĩa trong CSDL này:
+Bản manifest bộ lớn ghi instance `.\MSSQL2022`, CSDL `FitLife_Task9_PT_Test_1a99acaa402f445e8c40b6cdf36e0d55`, `CsdlDaXoa=false` tại lượt sinh. Lần rà tài liệu không kiểm lại sự tồn tại của CSDL. Các mã dưới đây trích đúng `MaMau` của manifest này:
 
-| Mẫu | MaHV | MaHLV | MaDK | MaLichHen | MaBuoiTap | MaInBody |
-| --- | --- | --- | --- | --- | --- | --- |
-| Hoàn thành, ngày 23/11/2025 | 1 | 1 | 1 | 1 | 1 | 1 |
-| Đã hủy, ngày 23/11/2025 | 1 | 1 | 1 | 562101 | — | — |
-| Chờ, ngày 24/11/2026 | 501 | 117 | 5511 | 616851 | — | — |
-| Tham số ca trống, ngày 25/11/2026 | 884 | 116 | 9724 | Chưa tạo | — | — |
+| Mẫu | MaHV | MaHLV | MaDK | MaCN | MaCa | MaLichHen | MaBuoiTap | MaInBody |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Hoàn thành, ngày 23/11/2025 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Đã hủy, ngày 23/11/2025 | 1 | 1 | 1 | 1 | 1 | 562101 | — | — |
+| Chờ, ngày 24/11/2026 | 501 | 117 | 5511 | 4 | 2 | 616851 | — | — |
+| Tham số ca trống, ngày 25/11/2026 | 884 | 116 | 9724 | 4 | 3 | Chưa tạo | — | — |
 
 Mẫu ca trống dùng `MaCN=4`, `MaCa=3`; tại lúc sinh, đăng ký còn buổi khả dụng và ca của PT/hội viên chưa có lịch. Đây là tham số chuẩn bị KB2, chưa phải kết quả đo hoặc ca tranh chấp đã chạy. File JSON có đủ các mã mẫu khác, chi nhánh và ca tương ứng. Output đầy đủ theo tháng × chi nhánh nằm tại `data-gen/output/task9-pt/bolon/phan-bo.json` trên máy sinh.
 
-Sau bàn giao đã dọn các file đầu ra của lượt nhỏ và bản JSON/log trùng lặp trong thư mục output. Hai JSON bằng chứng ở mục này được giữ; output bộ lớn còn CSV ánh xạ nguồn và JSON phân bố chi tiết. Các lệnh chạy lại vẫn xuất đủ bốn file như mục 4.
+Sau lượt chuẩn bị đã dọn các file đầu ra của lượt nhỏ và bản JSON/log trùng lặp trong thư mục output. Hai JSON bằng chứng ở mục này được giữ; output bộ lớn còn CSV ánh xạ nguồn và JSON phân bố chi tiết. Các lệnh chạy lại vẫn xuất đủ bốn file như mục 4.
+
+### Xác nhận tái lập ngày 29/11/2026
+
+Đầu `Final.sql` hiện có thêm `IF DB_ID(...) ... DROP DATABASE FitLifeHubDB;`, làm kiểm tra preamble cũ của bộ sinh từ chối. Bộ sinh đã chuyển sang [helper đọc schema thử](../../scripts/lay-schema-thu.ps1): chỉ nhận hai preamble đã biết gắn đúng tên `FitLifeHubDB`, bỏ toàn bộ phần đổi/tạo/xóa CSDL, rồi chạy thân DDL trong CSDL GUID do runner vừa tạo. Helper không thực thi SQL và từ chối lệnh đổi/tạo/sửa/xóa CSDL còn lọt trong thân DDL.
+
+[Kiểm tra parser](../../minh-chung/task9-pt/xac-nhan-20261129/kiem-tra-parser.json) đạt **14/14 ca**, gồm preamble cũ/mới, CRLF, file hiện tại, tên CSDL sai và lệnh CSDL còn trong thân. [Lượt bộ nhỏ mới](../../minh-chung/task9-pt/xac-nhan-20261129/sinh-nho-final/ket-qua.json) trên SQL Server 2022 Express `16.0.1220.3`, compatibility `160`, đạt **17/17 đối soát**: 652 lịch, 560 buổi/hoa hồng và 192 InBody. Lỗi InBody hoàn nguyên toàn bộ, gọi lại bị từ chối và số dư không đổi; `CsdlDaXoa=true` xác nhận đã xóa CSDL thử do lượt này sở hữu.
+
+Không sinh lại bộ lớn: phần DDL bảng, logic sinh, hai SP và index được đo không đổi. Giữ nguyên JSON bộ lớn và bằng chứng lượt đo 26/11; lượt xác nhận mới chỉ chứng minh khả năng dựng/đối soát bộ nhỏ với mã hiện tại. Chưa có kiểm độc lập đủ 17 tiêu chí của bộ chung trên máy Quyên hoặc xác nhận nghiệm thu nhóm.
 
 ## 6. Kiểm chứng và giới hạn
 

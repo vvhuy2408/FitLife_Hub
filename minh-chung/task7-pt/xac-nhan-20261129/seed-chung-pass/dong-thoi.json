@@ -1,0 +1,128 @@
+﻿[
+    {
+        "Name":  "Tranh cùng PT/ngày/ca",
+        "Sessions":  [
+                         61,
+                         62
+                     ],
+        "Calls":  [
+                      "EXEC dbo.sp_DatLichHenPT @MaHV=1,@MaDK=8,@MaHLV=36,@MaCN=1,@NgayTap=\u002720261205\u0027,@MaCa=1;",
+                      "EXEC dbo.sp_DatLichHenPT @MaHV=2,@MaDK=6,@MaHLV=36,@MaCN=1,@NgayTap=\u002720261205\u0027,@MaCa=1;"
+                  ],
+        "Blocker":  59,
+        "ObservedWaits":  [
+                              {
+                                  "session_id":  61,
+                                  "blocking_session_id":  59,
+                                  "status":  "suspended",
+                                  "wait_type":  "LCK_M_U",
+                                  "wait_resource":  "KEY: 13:72057594048675840 (c9fb1da9313f)"
+                              },
+                              {
+                                  "session_id":  62,
+                                  "blocking_session_id":  59,
+                                  "status":  "suspended",
+                                  "wait_type":  "LCK_M_U",
+                                  "wait_resource":  "KEY: 13:72057594048675840 (b9b173bbe8d5)"
+                              }
+                          ],
+        "Results":  [
+                        {
+                            "Error":  0,
+                            "StartedUtc":  "\/Date(1795942160917)\/",
+                            "EndedUtc":  "\/Date(1795942161100)\/",
+                            "TranCount":  0
+                        },
+                        {
+                            "Error":  56013,
+                            "StartedUtc":  "\/Date(1795942160927)\/",
+                            "EndedUtc":  "\/Date(1795942161101)\/",
+                            "TranCount":  0
+                        }
+                    ]
+    },
+    {
+        "Name":  "Tranh buổi khả dụng cuối ở hai ca",
+        "Sessions":  [
+                         61,
+                         62
+                     ],
+        "Calls":  [
+                      "EXEC dbo.sp_DatLichHenPT @MaHV=1,@MaDK=8,@MaHLV=18,@MaCN=1,@NgayTap=\u002720261224\u0027,@MaCa=1;",
+                      "EXEC dbo.sp_DatLichHenPT @MaHV=1,@MaDK=8,@MaHLV=18,@MaCN=1,@NgayTap=\u002720261224\u0027,@MaCa=2;"
+                  ],
+        "Blocker":  59,
+        "ObservedWaits":  [
+                              {
+                                  "session_id":  61,
+                                  "blocking_session_id":  59,
+                                  "status":  "suspended",
+                                  "wait_type":  "LCK_M_U",
+                                  "wait_resource":  "KEY: 13:72057594048675840 (c9fb1da9313f)"
+                              },
+                              {
+                                  "session_id":  62,
+                                  "blocking_session_id":  61,
+                                  "status":  "suspended",
+                                  "wait_type":  "LCK_M_U",
+                                  "wait_resource":  "KEY: 13:72057594048675840 (c9fb1da9313f)"
+                              }
+                          ],
+        "Results":  [
+                        {
+                            "Error":  0,
+                            "StartedUtc":  "\/Date(1795942161401)\/",
+                            "EndedUtc":  "\/Date(1795942161548)\/",
+                            "TranCount":  0
+                        },
+                        {
+                            "Error":  56007,
+                            "StartedUtc":  "\/Date(1795942161427)\/",
+                            "EndedUtc":  "\/Date(1795942161550)\/",
+                            "TranCount":  0
+                        }
+                    ]
+    },
+    {
+        "Name":  "Hai yêu cầu hoàn thành cùng lịch",
+        "Sessions":  [
+                         61,
+                         62
+                     ],
+        "Calls":  [
+                      "EXEC dbo.sp_HoanThanhBuoiPT @MaHLV=18,@MaLichHen=18;",
+                      "EXEC dbo.sp_HoanThanhBuoiPT @MaHLV=18,@MaLichHen=18;"
+                  ],
+        "Blocker":  59,
+        "ObservedWaits":  [
+                              {
+                                  "session_id":  61,
+                                  "blocking_session_id":  59,
+                                  "status":  "suspended",
+                                  "wait_type":  "LCK_M_U",
+                                  "wait_resource":  "KEY: 13:72057594048675840 (c9fb1da9313f)"
+                              },
+                              {
+                                  "session_id":  62,
+                                  "blocking_session_id":  61,
+                                  "status":  "suspended",
+                                  "wait_type":  "LCK_M_U",
+                                  "wait_resource":  "KEY: 13:72057594048675840 (c9fb1da9313f)"
+                              }
+                          ],
+        "Results":  [
+                        {
+                            "Error":  0,
+                            "StartedUtc":  "\/Date(1795942161612)\/",
+                            "EndedUtc":  "\/Date(1795942161771)\/",
+                            "TranCount":  0
+                        },
+                        {
+                            "Error":  58004,
+                            "StartedUtc":  "\/Date(1795942161621)\/",
+                            "EndedUtc":  "\/Date(1795942161772)\/",
+                            "TranCount":  0
+                        }
+                    ]
+    }
+]

@@ -166,10 +166,8 @@ END CATCH;
     }
 }
 
-$raw = Get-Content -LiteralPath (Join-Path $repoRoot 'sql/01-schema/Final.sql') -Raw -Encoding UTF8
-$prefix = [regex]::new('(?is)\A\s*USE\s+master\s*;?\s*\r?\n\s*GO\s*\r?\n\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*\r?\n\s*GO\s*\r?\n\s*USE\s+FitLifeHubDB\s*;\s*\r?\n\s*GO\s*\r?\n')
-if (-not $prefix.IsMatch($raw)) { throw 'Preamble Final.sql đã đổi; cần kiểm tra lại trước khi chạy.' }
-$ddl = $prefix.Replace($raw,'',1)
+. (Join-Path $PSScriptRoot 'lay-schema-thu.ps1')
+$ddl = Get-FitLifeTestSchema -RepoRoot $repoRoot
 if ($ddl -match '(?i)\bUSE\s|\bCREATE\s+DATABASE\b') { throw 'DDL còn lệnh đổi/tạo CSDL; dừng.' }
 $bookingBody = Get-Content -LiteralPath (Join-Path $repoRoot 'sql/04-procedure-function/sp-dat-lich-hen-pt.sql') -Raw -Encoding UTF8
 $cancelBody = Get-Content -LiteralPath (Join-Path $repoRoot 'sql/04-procedure-function/sp-huy-lich-hen-pt.sql') -Raw -Encoding UTF8

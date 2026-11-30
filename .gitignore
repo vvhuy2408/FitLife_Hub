@@ -12,6 +12,7 @@ desktop.ini
 build/
 *.aux
 *.log
+!docs/bao-cao/images/task8-vy/**/runner.log
 *.out
 *.toc
 *.synctex.gz
@@ -19,6 +20,7 @@ build/
 # Dữ liệu sinh ra (không commit)
 data-gen/output/
 *.csv
+!minh-chung/task9-pt/xac-nhan-*/sinh-nho-*/anh-xa-nguon.csv
 *.bak
 *.mdf
 *.ldf

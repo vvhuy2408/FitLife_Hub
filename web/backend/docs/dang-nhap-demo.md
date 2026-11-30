@@ -31,7 +31,7 @@
 
 ## Kết quả ngày 27/11/2026
 
-Chạy trên Edge qua Vite và Express với seed nhóm trong CSDL thử riêng. SQL Server 2025 build 17.0.1155.3, compatibility 160. Chưa chạy trên engine SQL Server 2022.
+Chạy trên Edge qua Vite và Express với seed nhóm trong CSDL thử riêng. Riêng lượt ngày 27/11 dùng SQL Server 2025 build 17.0.1155.3, compatibility 160; chưa chạy trên engine SQL Server 2022 trong lượt này.
 
 - Lễ tân đăng nhập một lần, bán Trọn gói cho MaHV 6 và chuyển sang cổng 1. SQL ghi hóa đơn 47, một đăng ký gói và lượt check-in 9. Sai mật khẩu trả 401. Tải lại giữ phiên. Gửi lại cookie đã đăng xuất trả 401.
 - Hội viên A và B đọc được lịch sử của mình và danh sách gói để đặt lịch PT. Hội viên B gọi thẳng API lịch sử của A nhận 403.
@@ -42,3 +42,20 @@ Chạy trên Edge qua Vite và Express với seed nhóm trong CSDL thử riêng.
 - Kiểm lại chức năng mật khẩu bằng Edge và bản sao file tài khoản. Email sai bị từ chối, email đúng mở ngay form đặt lại, và hội viên đăng nhập được bằng mật khẩu mới. Giám đốc cấp lại mật khẩu bán hàng và nhân viên đăng nhập được ngay. Trình duyệt dùng phiên cũ phải đăng nhập lại. API từ chối hội viên và nhân viên gọi quyền cấp lại. Bộ hồi quy đạt 84 ca backend, 18 ca frontend và build Vite.
 
 Hai hóa đơn và lượt check-in trên được giữ lại để đối chiếu. Dùng CSDL mới nạp seed nếu cần lặp lại từ trạng thái ban đầu.
+
+## Bổ sung phần Vỹ ngày 29/11/2026 — seed chung và cookie trên SQL Server 2022
+
+[Lượt kiểm thử mới](../../../docs/bao-cao/images/task8-vy/2026-11-29/xac-nhan-final/ket-qua-thu.md) đạt **14/14 ca**, có **31 truy vấn đối soát SQL và 5 ảnh giao diện**. Engine SQL Server 2022 Express `16.0.1220.3`, compatibility 160. Runner dựng CSDL GUID bằng seed Task 5 chung, cài SP/trigger PT hiện hành và dùng `createApp` của backend chung cùng các repository/pool SQL. Hội viên/PT đăng nhập qua form React; API xác thực bằng cookie `HttpOnly`, `SameSite=Strict`, không dùng Bearer.
+
+- Hội viên đặt → hủy đúng hạn → đặt lại trên màn web. Đặt/hủy giữ nguyên 12 buổi; sai chủ không hủy được, ca đã có lịch trả 409.
+- PT xem đúng lịch của mình và hoàn thành từ web: 12→11 buổi, một chi tiết và một khoản hoa hồng 8.333đ theo giá bán 1.000.000đ/12 buổi. PT khác bị từ chối; gọi hoàn thành lần hai trả 409 và SQL giữ nguyên.
+- Thêm/sửa cùng lần đo InBody qua web cho BMI 22,49→23,53; số buổi, chi tiết và hoa hồng giữ nguyên. Sai PT/học viên bị từ chối.
+- Hai phiên cookie cùng tranh một PT/ngày/ca cho đúng một 201 và một 409; chỉ có một lịch, không trừ buổi. Không ghi nhận lỗi JavaScript hoặc yêu cầu Bearer trong các màn đã thử.
+
+Chạy lại từ gốc repo sau khi cài dependencies ở hai thư mục web:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt-seed-chung.ps1 -ServerInstance .\MSSQL2022 -EvidenceDirectory docs/bao-cao/images/task8-vy/chay-lai-seed-chung
+```
+
+Runner dùng bốn tài khoản thử có hash mật khẩu chỉ trong bộ nhớ, cổng API/Vite riêng và Edge headless; không sửa `.env`, file tài khoản hoặc CSDL có sẵn. API/Vite/Edge/pool/cache và CSDL GUID đã được dọn sau lượt đạt. Minh chứng giữ câu SQL, tham số, dữ liệu, thời điểm và SHA-256 ảnh/mã nguồn. Ngày tập minh họa là **02/12/2026**; SQL hiện chưa quy định giờ sớm nhất được hoàn thành, nên lượt này không kiểm chứng điều kiện đó. Phạm vi kết luận là phần Vỹ; chưa thay thế kiểm thử đủ năm nhóm vai trò hoặc HTTP bằng SQL service login ít quyền thật.
