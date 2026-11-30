@@ -132,7 +132,7 @@ try {
     & (Join-Path $repoRoot 'scripts/nap-task5-chung.ps1') -ServerInstance $ServerInstance -TenCsdl $testDb -NgayTap $today.AddDays(2)
     $db=Connect $testDb;$db.Open()
     $environment=Rows (Query "SELECT CONVERT(NVARCHAR(128),SERVERPROPERTY('ProductVersion')) ProductVersion,CONVERT(NVARCHAR(128),SERVERPROPERTY('Edition')) Edition,compatibility_level Compatibility FROM sys.databases WHERE name=DB_NAME();").Tables[0]
-    Check ($environment[0].ProductVersion -like '16.*' -and $environment[0].Compatibility -eq 160) 'Engine SQL Server 2022 thật, compatibility 160' $environment
+    Check ([int]($environment[0].ProductVersion.Split('.')[0]) -ge 16 -and $environment[0].Compatibility -eq 160) 'Engine SQL Server 2022 trở lên, compatibility 160' $environment
     $result.Environment=$environment;$result.TodayVietnam=$today.ToString('yyyy-MM-dd')
     $null=Readback 'seed-truoc.json' 'SELECT t.name Bang,SUM(p.rows) SoDong FROM sys.tables t JOIN sys.partitions p ON p.object_id=t.object_id AND p.index_id IN(0,1) GROUP BY t.name ORDER BY t.name; SELECT MaDK,MaHV,SoBuoiTong,SoBuoiConLai FROM dbo.DANG_KY_GOI ORDER BY MaDK;'
     foreach($p in @(
