@@ -1,6 +1,7 @@
 import { ApiError } from './errors.mjs';
 
-const dateColumns = new Set(['NgayTap', 'NgayDo', 'NgayBatDau', 'NgayHetHan']);
+const dateColumns = new Set(['NgayTap', 'NgayDo', 'NgayBatDau', 'NgayHetHan', 'HanHoanThanh',
+  'DauThang', 'CuoiThang', 'DauKPI', 'NgayBaoCao', 'NgayTapGanNhat']);
 const timeColumns = new Set(['GioBatDau', 'GioKetThuc']);
 
 function normalizedRow(row) {
@@ -15,6 +16,9 @@ function normalizedRow(row) {
 }
 
 function rows(result) { return (result.recordset ?? []).map(normalizedRow); }
+function resultRows(result, index = 0) {
+  return (result.recordsets?.[index] ?? (index === 0 ? result.recordset : null) ?? []).map(normalizedRow);
+}
 function one(result) {
   const data = rows(result)[0];
   if (!data) throw new Error('SQL procedure returned no result row.');
@@ -41,6 +45,65 @@ export function createSqlPtRepository(pool, sql) {
       AND dk.SoBuoiConLai>0`;
 
   return {
+    async getProfiles({ maCN, ngayTap }) {
+      return rows(await request().input('MaCN', sql.Int, maCN).input('NgayTap', sql.Date, asDate(ngayTap))
+        .execute('dbo.sp_TraCuuHoSoPT'));
+    },
+    async updateProgress(maHLV, { maBuoiTap, noiDungTap, ghiChuTienDo }) {
+      return one(await request().input('MaHLV', sql.Int, maHLV).input('MaBuoiTap', sql.Int, maBuoiTap)
+        .input('NoiDungTap', sql.NVarChar(500), noiDungTap).input('GhiChuTienDo', sql.NVarChar(500), ghiChuTienDo)
+        .execute('dbo.sp_CapNhatTienDoBuoiPT'));
+    },
+    async getPerformance(maHLV, { nam, thang, ngayBaoCao }) {
+      const result = await request().input('MaHLV', sql.Int, maHLV).input('Nam', sql.Int, nam).input('Thang', sql.Int, thang)
+        .input('NgayBaoCao', sql.Date, ngayBaoCao === null ? null : asDate(ngayBaoCao))
+        .execute('dbo.sp_XemHieuSuatCaNhanPT');
+      const tongHop = resultRows(result)[0];
+      if (!tongHop) throw new Error('SQL performance procedure returned no summary.');
+      return { tongHop, theoChiNhanh: resultRows(result, 1) };
+    },
+    async getBranchPerformance(maNguoiXem, { maCN, nam, thang, ngayBaoCao }) {
+      return rows(await request().input('MaNguoiXem', sql.Int, maNguoiXem).input('MaCN', sql.Int, maCN)
+        .input('Nam', sql.Int, nam).input('Thang', sql.Int, thang)
+        .input('NgayBaoCao', sql.Date, ngayBaoCao === null ? null : asDate(ngayBaoCao))
+        .execute('dbo.sp_XemHieuSuatPTChiNhanh'));
+    },
+    async getStudents(maHLV, ngayXem) {
+      const students = rows(await request().input('MaHLV', sql.Int, maHLV)
+        .input('NgayXem', sql.Date, ngayXem === null ? null : asDate(ngayXem)).execute('dbo.sp_XemHocVienPT'));
+      if (!students.length) return [];
+      // Bổ sung tiến độ từ đúng PT và tập đăng ký do SP có kiểm quyền vừa trả.
+      // Một truy vấn cho cả danh sách; mã đăng ký truyền bằng tham số JSON, không ghép vào SQL.
+      const latest = rows(await request().input('MaHLV', sql.Int, maHLV)
+        .input('DangKy', sql.NVarChar(sql.MAX), JSON.stringify(students.map((student) => student.MaDK))).query(`
+          SELECT scope.MaDK,p.MaBuoiTapGanNhat,p.NgayTapGanNhat,p.ThoiDiemHoanThanhGanNhat,
+                 p.NoiDungTapGanNhat,p.GhiChuTienDoGanNhat
+          FROM OPENJSON(@DangKy) WITH (MaDK INT '$') AS scope
+          OUTER APPLY (
+            SELECT TOP (1) b.MaBuoiTap AS MaBuoiTapGanNhat,l.NgayTap AS NgayTapGanNhat,
+                   b.ThoiDiemHoanThanh AS ThoiDiemHoanThanhGanNhat,
+                   b.NoiDungTap AS NoiDungTapGanNhat,b.GhiChuTienDo AS GhiChuTienDoGanNhat
+            FROM dbo.LICH_HEN_PT l JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen
+            WHERE l.MaDK=scope.MaDK AND l.MaHLV=@MaHLV AND l.TrangThai=N'HoanThanh'
+            ORDER BY l.NgayTap DESC,b.ThoiDiemHoanThanh DESC,b.MaBuoiTap DESC
+          ) p;`));
+      const byRegistration = new Map(latest.map((progress) => [progress.MaDK, progress]));
+      return students.map((student) => ({ ...student, ...{
+        MaBuoiTapGanNhat: null, NgayTapGanNhat: null, ThoiDiemHoanThanhGanNhat: null,
+        NoiDungTapGanNhat: null, GhiChuTienDoGanNhat: null,
+      }, ...byRegistration.get(student.MaDK) }));
+    },
+    async getGoals(maHV) {
+      const result = await request().input('MaHV', sql.Int, maHV).execute('dbo.sp_XemMucTieuTapLuyen');
+      return { mucTieu: resultRows(result), inBodyGanNhat: resultRows(result, 1)[0] ?? null };
+    },
+    async saveGoal(maHV, { maMucTieu, loaiMucTieu, canNangMucTieu, hanHoanThanh, trangThai }) {
+      return one(await request().input('MaHV', sql.Int, maHV).input('LoaiMucTieu', sql.NVarChar(50), loaiMucTieu)
+        .input('CanNangMucTieu', sql.Decimal(5, 2), canNangMucTieu)
+        .input('HanHoanThanh', sql.Date, hanHoanThanh === null ? null : asDate(hanHoanThanh))
+        .input('TrangThai', sql.NVarChar(20), trangThai).output('MaMucTieu', sql.Int, maMucTieu)
+        .execute('dbo.sp_LuuMucTieuTapLuyen'));
+    },
     async getRegistrations(maHV) {
       return rows(await request().input('MaHV', sql.Int, maHV).query(`${registrations} ORDER BY dk.MaDK;`));
     },

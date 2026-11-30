@@ -6,7 +6,7 @@ export { USE_PT_MOCK as USE_MOCK } from '../auth-mode'
 import { USE_PT_MOCK as USE_MOCK } from '../auth-mode'
 export const BASE_URL = '/api'
 
-import { MOCK_LICH_HEN_PT, MOCK_INBODY } from '../../mock'
+import { MOCK_LICH_HEN_PT, MOCK_INBODY, MOCK_PT_HIEU_SUAT, MOCK_PT_HOC_VIEN } from '../../mock'
 import { requestPt } from './client'
 
 export async function getPtSession() {
@@ -45,4 +45,42 @@ export async function themInBody(maBuoiTap, payload) {
 export async function capNhatInBody(maInBody, payload, maBuoiTap) {
   if (USE_MOCK) return { success: true, data: { MaInBody: maInBody } }
   return requestPt(`/buoi-tap/${maBuoiTap}/inbody/${maInBody}`, { method: 'PUT', body: payload })
+}
+
+export async function capNhatTienDoBuoiTap(maBuoiTap, payload) {
+  if (USE_MOCK) return { success: true, data: { MaBuoiTap: maBuoiTap, NoiDungTap: payload.noiDungTap, GhiChuTienDo: payload.ghiChuTienDo } }
+  return requestPt(`/buoi-tap/${maBuoiTap}/tien-do`, { method: 'PUT', body: payload })
+}
+
+const performanceQuery = ({ nam, thang, ngayBaoCao, maCN }) => {
+  const query = new URLSearchParams({ nam, thang })
+  if (ngayBaoCao) query.set('ngayBaoCao', ngayBaoCao)
+  if (maCN) query.set('maCN', maCN)
+  return query
+}
+const mockPerformance = row => ({ MaHLV: row.MaHLV, HoTen: row.HoTen,
+  SoBuoiHoanThanhThang: row.SoBuoiHoanThanh, SoDanhGiaThang: row.SoLuotDanhGia,
+  DiemTrungBinhThang: row.DiemDanhGiaTB, SoDanhGia90Ngay: 0, DiemKPI90Ngay: null,
+  TongHoaHongThang: row.HoaHongTamTinh, SoBuoiThieuHoaHongThang: 0 })
+
+export async function getHieuSuatPT(filters) {
+  if (USE_MOCK) return { success: true, data: { tongHop: mockPerformance(MOCK_PT_HIEU_SUAT[0]), theoChiNhanh: [] } }
+  return requestPt(`/hieu-suat?${performanceQuery(filters)}`)
+}
+
+export async function getHocVienPT(ngayXem) {
+  if (USE_MOCK) return { success: true, data: MOCK_PT_HOC_VIEN.map((row, index) => ({
+    MaHV: row.MaHV, MaDK: index + 1, HoTenHoiVien: row.HoTen, TenGoi: row.TenGoi,
+    SoBuoiTong: row.SoBuoiTong, SoBuoiConLai: row.SoBuoiConLai, SoLichDaDat: 0,
+    SoBuoiKhaDung: row.SoBuoiConLai, NgayTapGanNhat: row.BuoiGanNhat,
+    NoiDungTapGanNhat: null, GhiChuTienDoGanNhat: null,
+  })) }
+  const query = new URLSearchParams()
+  if (ngayXem) query.set('ngayXem', ngayXem)
+  return requestPt(`/hoc-vien?${query}`)
+}
+
+export async function getHieuSuatPTChiNhanh(filters) {
+  if (USE_MOCK) return { success: true, data: MOCK_PT_HIEU_SUAT.filter(row => row.MaCN === Number(filters.maCN)).map(mockPerformance) }
+  return requestPt(`/hieu-suat-chi-nhanh?${performanceQuery(filters)}`)
 }

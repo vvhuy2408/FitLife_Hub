@@ -58,3 +58,35 @@ export function inBodyInput(body) {
     ghiChu: optionalText(body.ghiChu, 255, 'Ghi chú'),
   };
 }
+
+export function optionalDate(value, label) {
+  return value === undefined || value === null ? null : dateOnly(value, label);
+}
+
+export function performanceInput(query) {
+  const nam = intId(query.nam, 'Năm', true);
+  const thang = intId(query.thang, 'Tháng', true);
+  if (nam > 9999 || thang > 12) invalid('Năm phải từ 1 đến 9999 và tháng từ 1 đến 12.');
+  const ngayBaoCao = optionalDate(query.ngayBaoCao, 'Ngày báo cáo');
+  if (ngayBaoCao !== null && ngayBaoCao < '0001-03-31') invalid('Ngày báo cáo phải đủ miền ngày cho KPI 90 ngày.');
+  return { nam, thang, ngayBaoCao };
+}
+
+export function goalInput(body, creating = false) {
+  fields(body, ['loaiMucTieu', 'canNangMucTieu', 'hanHoanThanh', 'trangThai']);
+  if (!['Giảm mỡ', 'Tăng cơ', 'Giữ dáng'].includes(body.loaiMucTieu)) invalid('Chọn loại mục tiêu Giảm mỡ, Tăng cơ hoặc Giữ dáng.');
+  let canNangMucTieu = null;
+  if (body.canNangMucTieu !== undefined && body.canNangMucTieu !== null) {
+    if (typeof body.canNangMucTieu !== 'number') invalid('Cân nặng mục tiêu phải là số hoặc null.');
+    canNangMucTieu = decimal52(body.canNangMucTieu, 'Cân nặng mục tiêu');
+  }
+  const trangThai = creating && body.trangThai === undefined ? 'DangThucHien' : body.trangThai;
+  if (!['DangThucHien', 'DatDuoc', 'Huy'].includes(trangThai)) invalid('Trạng thái mục tiêu không hợp lệ.');
+  if (creating && trangThai !== 'DangThucHien') invalid('Mục tiêu mới phải ở trạng thái đang thực hiện.');
+  return {
+    loaiMucTieu: body.loaiMucTieu,
+    canNangMucTieu,
+    hanHoanThanh: optionalDate(body.hanHoanThanh, 'Hạn hoàn thành'),
+    trangThai,
+  };
+}

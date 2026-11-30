@@ -9,7 +9,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-if (-not $EvidenceDirectory) { $EvidenceDirectory = Join-Path $repoRoot 'docs/bao-cao/images/task8-vy/2026-11-29' }
+if (-not $EvidenceDirectory) {
+    $vnNow = [DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(7))
+    $EvidenceDirectory = Join-Path $repoRoot ('docs/bao-cao/images/task8-vy/' + $vnNow.ToString('yyyy-MM-dd') + '/chay-' + $vnNow.ToString('HHmmss'))
+}
 $EvidenceDirectory = [IO.Path]::GetFullPath($EvidenceDirectory)
 $null = New-Item -ItemType Directory -Path $EvidenceDirectory -Force
 $testDb = 'FitLife_Task8_PT_Chung_' + [guid]::NewGuid().ToString('N')

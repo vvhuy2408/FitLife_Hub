@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { ApiError, ptErrorHandler } from './errors.mjs';
-import { fields, intId, dateOnly, dateRange, optionalText, inBodyInput } from './validation.mjs';
+import { fields, intId, dateOnly, dateRange, optionalText, inBodyInput, optionalDate, performanceInput, goalInput } from './validation.mjs';
 
 // authenticate phải xác thực credential ở server và gắn principal tin cậy.
 // Không lấy role/maHV/maHLV từ body, query hoặc header định danh của client.
@@ -10,19 +10,61 @@ export function createPtRouter({ repository, authenticate }) {
   router.use(authenticate);
   router.use((req, _res, next) => {
     const identity = req.principal;
-    if (!identity || !['HoiVien', 'PT'].includes(identity.role)) return next(new ApiError(401, 'UNAUTHENTICATED', 'Cần đăng nhập để dùng phân hệ PT.'));
-    const id = identity.role === 'HoiVien' ? identity.maHV : identity.maHLV;
+    if (!identity || !['HoiVien', 'PT', 'QuanLy', 'GiamDoc'].includes(identity.role)) return next(new ApiError(401, 'UNAUTHENTICATED', 'Cần đăng nhập để dùng phân hệ PT.'));
+    const id = identity.role === 'HoiVien' ? identity.maHV : identity.role === 'PT' ? identity.maHLV : identity.maNV;
     if (!Number.isInteger(id) || id <= 0 || id > 2147483647) return next(new ApiError(401, 'UNAUTHENTICATED', 'Danh tính đăng nhập không hợp lệ.'));
+    if (identity.role === 'QuanLy' && (!Number.isInteger(identity.maCN) || identity.maCN <= 0 || identity.maCN > 2147483647))
+      return next(new ApiError(401, 'UNAUTHENTICATED', 'Quản lý cần danh tính chi nhánh hợp lệ.'));
     next();
   });
-  const role = (expected) => (req, _res, next) => req.principal.role === expected
+  const role = (...expected) => (req, _res, next) => expected.includes(req.principal.role)
     ? next() : next(new ApiError(403, 'FORBIDDEN', 'Vai trò hiện tại không được thực hiện thao tác này.'));
   const answer = (res, data, status = 200) => res.status(status).json({ data });
 
   router.get('/session', (req, res) => {
     fields(req.query, []);
-    const { role: currentRole, maHV, maHLV } = req.principal;
-    answer(res, currentRole === 'HoiVien' ? { role: currentRole, maHV } : { role: currentRole, maHLV });
+    const { role: currentRole, maHV, maHLV, maNV, maCN } = req.principal;
+    answer(res, currentRole === 'HoiVien' ? { role: currentRole, maHV }
+      : currentRole === 'PT' ? { role: currentRole, maHLV } : { role: currentRole, maNV, maCN: maCN ?? null });
+  });
+  router.get('/ho-so', role('HoiVien'), async (req, res) => {
+    fields(req.query, ['maCN', 'ngayTap']);
+    answer(res, await repository.getProfiles({ maCN: intId(req.query.maCN, 'Mã chi nhánh', true), ngayTap: dateOnly(req.query.ngayTap, 'Ngày tập') }));
+  });
+  router.get('/hieu-suat', role('PT'), async (req, res) => {
+    fields(req.query, ['nam', 'thang', 'ngayBaoCao']);
+    answer(res, await repository.getPerformance(req.principal.maHLV, performanceInput(req.query)));
+  });
+  router.get('/hoc-vien', role('PT'), async (req, res) => {
+    fields(req.query, ['ngayXem']);
+    answer(res, await repository.getStudents(req.principal.maHLV, optionalDate(req.query.ngayXem, 'Ngày xem')));
+  });
+  router.get('/hieu-suat-chi-nhanh', role('QuanLy', 'GiamDoc'), async (req, res) => {
+    fields(req.query, ['maCN', 'nam', 'thang', 'ngayBaoCao']);
+    const maCN = intId(req.query.maCN, 'Mã chi nhánh', true);
+    if (req.principal.role === 'QuanLy' && maCN !== req.principal.maCN)
+      throw new ApiError(403, 'FORBIDDEN', 'Quản lý chỉ được xem hiệu suất PT trong chi nhánh của mình.');
+    answer(res, await repository.getBranchPerformance(req.principal.maNV, { maCN, ...performanceInput(req.query) }));
+  });
+  router.get('/muc-tieu', role('HoiVien'), async (req, res) => {
+    fields(req.query, []);
+    answer(res, await repository.getGoals(req.principal.maHV));
+  });
+  router.post('/muc-tieu', role('HoiVien'), async (req, res) => {
+    fields(req.query, []);
+    answer(res, await repository.saveGoal(req.principal.maHV, { ...goalInput(req.body, true), maMucTieu: null }), 201);
+  });
+  router.put('/muc-tieu/:maMucTieu', role('HoiVien'), async (req, res) => {
+    fields(req.query, []);
+    answer(res, await repository.saveGoal(req.principal.maHV, { ...goalInput(req.body), maMucTieu: intId(req.params.maMucTieu, 'Mã mục tiêu', true) }));
+  });
+  router.put('/buoi-tap/:maBuoiTap/tien-do', role('PT'), async (req, res) => {
+    fields(req.query, []); fields(req.body, ['noiDungTap', 'ghiChuTienDo']);
+    answer(res, await repository.updateProgress(req.principal.maHLV, {
+      maBuoiTap: intId(req.params.maBuoiTap, 'Mã buổi tập', true),
+      noiDungTap: optionalText(req.body.noiDungTap, 500, 'Nội dung tập'),
+      ghiChuTienDo: optionalText(req.body.ghiChuTienDo, 500, 'Ghi chú tiến độ'),
+    }));
   });
   router.get('/dang-ky', role('HoiVien'), async (req, res) => {
     fields(req.query, []);

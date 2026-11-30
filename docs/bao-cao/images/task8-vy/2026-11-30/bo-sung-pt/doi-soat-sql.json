@@ -1,0 +1,2157 @@
+{
+  "status": "PASS",
+  "createdUTC": "2026-11-30T04:31:27.122Z",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "commit": "ad739423961553e025140e09de652989d99945ef",
+  "server": ".\\MSSQL2022",
+  "database": "FitLife_Task8_PT_Chung_38192acc4d0d4c7dbbe055e298a1684a",
+  "businessDay": "2026-12-03",
+  "seed": "Task 5 chung, scripts/nap-task5-chung.ps1; không thay bộ đếm hoặc giá nguồn để tạo kết quả.",
+  "authentication": "Form đăng nhập React, cookie HttpOnly/SameSite Strict; không Bearer; tài khoản hash chỉ trong bộ nhớ lượt chạy.",
+  "scope": "Phần Vỹ KB2/KB6, hồ sơ/tiến độ và CN08/09/10/20 trong backend chung; chưa kết luận nghiệm thu toàn hệ thống hoặc HTTP qua SQL service login ít quyền.",
+  "queries": [
+    {
+      "id": 1,
+      "label": "Môi trường",
+      "statement": "SELECT CONVERT(varchar(128),SERVERPROPERTY('ProductVersion')) AS Version,\n    CONVERT(varchar(128),SERVERPROPERTY('Edition')) AS Edition,compatibility_level AS Compatibility\n    FROM sys.databases WHERE name=DB_NAME();",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:27.312Z",
+      "checkedUTC": "2026-11-30T04:31:27.3607674Z",
+      "rows": [
+        {
+          "Version": "16.0.1220.3",
+          "Edition": "Express Edition (64-bit)",
+          "Compatibility": 160
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Mã đăng ký từ seed chung",
+      "statement": "SELECT dk.MaDK,dk.MaHV,dk.MaCN,dk.SoBuoiTong,dk.SoBuoiConLai,\n    ct.DonGia AS DonGiaLucBan,hv.SDT FROM dbo.DANG_KY_GOI dk JOIN dbo.HOI_VIEN hv ON hv.MaHV=dk.MaHV\n    JOIN dbo.CHI_TIET_HOA_DON ct ON ct.MaHD=dk.MaHD AND ct.MaGoi=dk.MaGoi\n    WHERE hv.SDT IN ('0990000505','0990000506') ORDER BY hv.SDT;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:27.362Z",
+      "checkedUTC": "2026-11-30T04:31:27.3727702Z",
+      "rows": [
+        {
+          "MaDK": 5,
+          "MaHV": 1,
+          "MaCN": 1,
+          "SoBuoiTong": 12,
+          "SoBuoiConLai": 12,
+          "DonGiaLucBan": 1000000,
+          "SDT": "0990000505"
+        },
+        {
+          "MaDK": 6,
+          "MaHV": 2,
+          "MaCN": 1,
+          "SoBuoiTong": 12,
+          "SoBuoiConLai": 12,
+          "DonGiaLucBan": 1000000,
+          "SDT": "0990000506"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Ca 17–18 từ danh mục chung",
+      "statement": "SELECT MaCa FROM dbo.CA_DAY WHERE GioBatDau='17:00' AND GioKetThuc='18:00';",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:27.383Z",
+      "checkedUTC": "2026-11-30T04:31:27.3972987Z",
+      "rows": [
+        {
+          "MaCa": 1
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "PT từ hồ sơ/công tác seed chung",
+      "statement": "SELECT ns.MaNV,ns.MaCN_HienTai,h.HangHLV\n    FROM dbo.NHAN_SU ns JOIN dbo.HUAN_LUYEN_VIEN h ON h.MaHLV=ns.MaNV WHERE ns.MaNV IN (18,36) ORDER BY ns.MaNV;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:27.404Z",
+      "checkedUTC": "2026-11-30T04:31:27.4132910Z",
+      "rows": [
+        {
+          "MaNV": 18,
+          "MaCN_HienTai": 1,
+          "HangHLV": "Junior"
+        },
+        {
+          "MaNV": 36,
+          "MaCN_HienTai": 1,
+          "HangHLV": "Junior"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Quản lý và giám đốc từ seed chung",
+      "statement": "SELECT ns.MaNV,ns.MaCN_HienTai,cv.TenCV\n    FROM dbo.NHAN_SU ns JOIN dbo.CHUC_VU cv ON cv.MaChucVu=ns.MaChucVu\n    WHERE cv.TenCV=N'GiamDoc' OR (cv.TenCV=N'QuanLy' AND ns.MaCN_HienTai=@branch)\n    ORDER BY cv.TenCV,ns.MaNV;",
+      "parameters": {
+        "branch": 1
+      },
+      "startedUTC": "2026-11-30T04:31:27.417Z",
+      "checkedUTC": "2026-11-30T04:31:27.4264163Z",
+      "rows": [
+        {
+          "MaNV": 1,
+          "MaCN_HienTai": 1,
+          "TenCV": "GiamDoc"
+        },
+        {
+          "MaNV": 2,
+          "MaCN_HienTai": 1,
+          "TenCV": "GiamDoc"
+        },
+        {
+          "MaNV": 3,
+          "MaCN_HienTai": 1,
+          "TenCV": "QuanLy"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Trước ca từ chối /pt/lich-day?ngayTap=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:38.818Z",
+      "checkedUTC": "2026-11-30T04:31:38.8335606Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": null,
+          "InBody": null,
+          "HoaHong": null,
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Sau ca từ chối /pt/lich-day?ngayTap=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:38.852Z",
+      "checkedUTC": "2026-11-30T04:31:38.8563161Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": null,
+          "InBody": null,
+          "HoaHong": null,
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Trước ca từ chối /pt/ca-trong?maDK=5&ngayTap=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:38.859Z",
+      "checkedUTC": "2026-11-30T04:31:38.8633171Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": null,
+          "InBody": null,
+          "HoaHong": null,
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Sau ca từ chối /pt/ca-trong?maDK=5&ngayTap=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:38.893Z",
+      "checkedUTC": "2026-11-30T04:31:38.8978858Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": null,
+          "InBody": null,
+          "HoaHong": null,
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Đặt lịch React giữ nguyên buổi",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 2
+      },
+      "startedUTC": "2026-11-30T04:31:39.379Z",
+      "checkedUTC": "2026-11-30T04:31:39.4045739Z",
+      "rows": [
+        {
+          "MaLichHen": 2,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "DaDat",
+          "SoBuoiConLai": 12,
+          "MaBuoiTap": null,
+          "SoChiTiet": 0,
+          "SoHoaHong": 0,
+          "TienHoaHong": null,
+          "SoLanDo": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "label": "Trước ca từ chối /pt/lich-hen/2/huy",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:39.536Z",
+      "checkedUTC": "2026-11-30T04:31:39.5407124Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": null,
+          "InBody": null,
+          "HoaHong": null,
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "label": "Sau ca từ chối /pt/lich-hen/2/huy",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:39.606Z",
+      "checkedUTC": "2026-11-30T04:31:39.6111181Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": null,
+          "InBody": null,
+          "HoaHong": null,
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "label": "Trước ca từ chối /pt/lich-hen",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:39.612Z",
+      "checkedUTC": "2026-11-30T04:31:39.6151152Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": null,
+          "InBody": null,
+          "HoaHong": null,
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "label": "Sau ca từ chối /pt/lich-hen",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:39.640Z",
+      "checkedUTC": "2026-11-30T04:31:39.6447422Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": null,
+          "InBody": null,
+          "HoaHong": null,
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "label": "Hủy từ React giữ số buổi",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 2
+      },
+      "startedUTC": "2026-11-30T04:31:39.724Z",
+      "checkedUTC": "2026-11-30T04:31:39.7404493Z",
+      "rows": [
+        {
+          "MaLichHen": 2,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "DaHuy",
+          "SoBuoiConLai": 12,
+          "MaBuoiTap": null,
+          "SoChiTiet": 0,
+          "SoHoaHong": 0,
+          "TienHoaHong": null,
+          "SoLanDo": 0
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "label": "Trước hoàn thành",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 3
+      },
+      "startedUTC": "2026-11-30T04:31:39.968Z",
+      "checkedUTC": "2026-11-30T04:31:39.9859558Z",
+      "rows": [
+        {
+          "MaLichHen": 3,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "DaDat",
+          "SoBuoiConLai": 12,
+          "MaBuoiTap": null,
+          "SoChiTiet": 0,
+          "SoHoaHong": 0,
+          "TienHoaHong": null,
+          "SoLanDo": 0
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "label": "Trước ca từ chối /pt/lich-hen/3/hoan-thanh",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:40.018Z",
+      "checkedUTC": "2026-11-30T04:31:40.0220138Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": null,
+          "InBody": null,
+          "HoaHong": null,
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "label": "Sau ca từ chối /pt/lich-hen/3/hoan-thanh",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:40.113Z",
+      "checkedUTC": "2026-11-30T04:31:40.1167980Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": null,
+          "InBody": null,
+          "HoaHong": null,
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "label": "Sau hoàn thành từ React",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 3
+      },
+      "startedUTC": "2026-11-30T04:31:40.407Z",
+      "checkedUTC": "2026-11-30T04:31:40.4338579Z",
+      "rows": [
+        {
+          "MaLichHen": 3,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "HoanThanh",
+          "SoBuoiConLai": 11,
+          "MaBuoiTap": 1,
+          "SoChiTiet": 1,
+          "SoHoaHong": 1,
+          "TienHoaHong": 8333,
+          "SoLanDo": 0
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "label": "Trước ca từ chối /pt/lich-hen/3/hoan-thanh",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:40.563Z",
+      "checkedUTC": "2026-11-30T04:31:40.5809880Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Task08 seed chung: squat và kiểm tra kỹ thuật\",\"GhiChuTienDo\":\"Đối soát qua cookie với seed Task5 chung\"}]",
+          "InBody": null,
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "label": "Sau ca từ chối /pt/lich-hen/3/hoan-thanh",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:40.608Z",
+      "checkedUTC": "2026-11-30T04:31:40.6144627Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Task08 seed chung: squat và kiểm tra kỹ thuật\",\"GhiChuTienDo\":\"Đối soát qua cookie với seed Task5 chung\"}]",
+          "InBody": null,
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "label": "Trước ca từ chối /pt/buoi-tap/1/inbody",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:40.635Z",
+      "checkedUTC": "2026-11-30T04:31:40.6414679Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Task08 seed chung: squat và kiểm tra kỹ thuật\",\"GhiChuTienDo\":\"Đối soát qua cookie với seed Task5 chung\"}]",
+          "InBody": null,
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "label": "Sau ca từ chối /pt/buoi-tap/1/inbody",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:40.714Z",
+      "checkedUTC": "2026-11-30T04:31:40.7214762Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Task08 seed chung: squat và kiểm tra kỹ thuật\",\"GhiChuTienDo\":\"Đối soát qua cookie với seed Task5 chung\"}]",
+          "InBody": null,
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "label": "Trước ca từ chối /pt/buoi-tap/1/inbody",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:40.724Z",
+      "checkedUTC": "2026-11-30T04:31:40.7284832Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Task08 seed chung: squat và kiểm tra kỹ thuật\",\"GhiChuTienDo\":\"Đối soát qua cookie với seed Task5 chung\"}]",
+          "InBody": null,
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "label": "Sau ca từ chối /pt/buoi-tap/1/inbody",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:40.772Z",
+      "checkedUTC": "2026-11-30T04:31:40.7794647Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Task08 seed chung: squat và kiểm tra kỹ thuật\",\"GhiChuTienDo\":\"Đối soát qua cookie với seed Task5 chung\"}]",
+          "InBody": null,
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "label": "Sau thêm InBody từ React",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 3
+      },
+      "startedUTC": "2026-11-30T04:31:40.942Z",
+      "checkedUTC": "2026-11-30T04:31:40.9657747Z",
+      "rows": [
+        {
+          "MaLichHen": 3,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "HoanThanh",
+          "SoBuoiConLai": 11,
+          "MaBuoiTap": 1,
+          "SoChiTiet": 1,
+          "SoHoaHong": 1,
+          "TienHoaHong": 8333,
+          "SoLanDo": 1
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "label": "Số đo sau thêm",
+      "statement": "SELECT MaInBody,MaHV,MaHLV,BMI,CanNang FROM dbo.CHI_SO_THE_HINH WHERE MaInBody=@inbody;",
+      "parameters": {
+        "inbody": 1
+      },
+      "startedUTC": "2026-11-30T04:31:40.968Z",
+      "checkedUTC": "2026-11-30T04:31:40.9788077Z",
+      "rows": [
+        {
+          "MaInBody": 1,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "BMI": 22.49,
+          "CanNang": 65
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "label": "Sau sửa InBody từ React",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 3
+      },
+      "startedUTC": "2026-11-30T04:31:41.252Z",
+      "checkedUTC": "2026-11-30T04:31:41.2591006Z",
+      "rows": [
+        {
+          "MaLichHen": 3,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "HoanThanh",
+          "SoBuoiConLai": 11,
+          "MaBuoiTap": 1,
+          "SoChiTiet": 1,
+          "SoHoaHong": 1,
+          "TienHoaHong": 8333,
+          "SoLanDo": 1
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "label": "Số đo sau sửa",
+      "statement": "SELECT MaInBody,MaHV,MaHLV,BMI,CanNang FROM dbo.CHI_SO_THE_HINH WHERE MaInBody=@inbody;",
+      "parameters": {
+        "inbody": 1
+      },
+      "startedUTC": "2026-11-30T04:31:41.261Z",
+      "checkedUTC": "2026-11-30T04:31:41.2660997Z",
+      "rows": [
+        {
+          "MaInBody": 1,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "BMI": 23.53,
+          "CanNang": 68
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "label": "Trước kiểm thử chức năng PT bổ sung",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 3
+      },
+      "startedUTC": "2026-11-30T04:31:41.390Z",
+      "checkedUTC": "2026-11-30T04:31:41.3952484Z",
+      "rows": [
+        {
+          "MaLichHen": 3,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "HoanThanh",
+          "SoBuoiConLai": 11,
+          "MaBuoiTap": 1,
+          "SoChiTiet": 1,
+          "SoHoaHong": 1,
+          "TienHoaHong": 8333,
+          "SoLanDo": 1
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "label": "Hồ sơ PT theo công tác ngày được chọn",
+      "statement": "EXEC dbo.sp_TraCuuHoSoPT @MaCN=@branch,@NgayTap=@day;",
+      "parameters": {
+        "branch": 1,
+        "day": "2026-12-03"
+      },
+      "startedUTC": "2026-11-30T04:31:41.417Z",
+      "checkedUTC": "2026-11-30T04:31:41.4222221Z",
+      "rows": [
+        {
+          "MaHLV": 18,
+          "HoTen": "Võ Văn Thắng",
+          "HangHLV": "Junior",
+          "TrangThai": "DangLamViec",
+          "MaCN": 1,
+          "TenCN": "FitLife Hub Bến Nghé - Quận 1",
+          "NgayTap": "2026-12-03T00:00:00.000Z"
+        },
+        {
+          "MaHLV": 36,
+          "HoTen": "Huỳnh Kiến Quốc",
+          "HangHLV": "Junior",
+          "TrangThai": "DangLamViec",
+          "MaCN": 1,
+          "TenCN": "FitLife Hub Bến Nghé - Quận 1",
+          "NgayTap": "2026-12-03T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "label": "Giáo án/tiến độ sau sửa qua UI",
+      "statement": "SELECT NoiDungTap,GhiChuTienDo FROM dbo.CHI_TIET_BUOI_TAP WHERE MaBuoiTap=@session;",
+      "parameters": {
+        "session": 1
+      },
+      "startedUTC": "2026-11-30T04:31:41.734Z",
+      "checkedUTC": "2026-11-30T04:31:41.7402649Z",
+      "rows": [
+        {
+          "NoiDungTap": "Giáo án đã sửa sau hoàn thành: squat 3 hiệp",
+          "GhiChuTienDo": "Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "label": "Sửa tiến độ không trừ thêm buổi hoặc ghi thêm hoa hồng",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 3
+      },
+      "startedUTC": "2026-11-30T04:31:41.743Z",
+      "checkedUTC": "2026-11-30T04:31:41.7497390Z",
+      "rows": [
+        {
+          "MaLichHen": 3,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "HoanThanh",
+          "SoBuoiConLai": 11,
+          "MaBuoiTap": 1,
+          "SoChiTiet": 1,
+          "SoHoaHong": 1,
+          "TienHoaHong": 8333,
+          "SoLanDo": 1
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "label": "Trước ca từ chối /pt/buoi-tap/1/tien-do",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:41.761Z",
+      "checkedUTC": "2026-11-30T04:31:41.7775521Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "label": "Sau ca từ chối /pt/buoi-tap/1/tien-do",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:41.797Z",
+      "checkedUTC": "2026-11-30T04:31:41.8005591Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "label": "Trước ca từ chối /pt/buoi-tap/1/tien-do",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:41.802Z",
+      "checkedUTC": "2026-11-30T04:31:41.8065532Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "label": "Sau ca từ chối /pt/buoi-tap/1/tien-do",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:41.829Z",
+      "checkedUTC": "2026-11-30T04:31:41.8335514Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": null
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "label": "Đánh giá thật qua API dùng thủ tục của Vỹ",
+      "statement": "SELECT dg.MaBuoiTap,l.MaHV,dg.SoSao\n    FROM dbo.DANH_GIA_PT dg JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaBuoiTap=dg.MaBuoiTap\n    JOIN dbo.LICH_HEN_PT l ON l.MaLichHen=b.MaLichHen WHERE dg.MaBuoiTap=@session;",
+      "parameters": {
+        "session": 1
+      },
+      "startedUTC": "2026-11-30T04:31:46.836Z",
+      "checkedUTC": "2026-11-30T04:31:46.8497272Z",
+      "rows": [
+        {
+          "MaBuoiTap": 1,
+          "MaHV": 1,
+          "SoSao": 5
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "label": "Đối soát hiệu suất tháng và KPI 90 ngày",
+      "statement": "EXEC dbo.sp_XemHieuSuatCaNhanPT @MaHLV=@pt,@Nam=@year,@Thang=@month,@NgayBaoCao=@day;",
+      "parameters": {
+        "pt": 18,
+        "year": 2026,
+        "month": 12,
+        "day": "2026-12-03"
+      },
+      "startedUTC": "2026-11-30T04:31:46.977Z",
+      "checkedUTC": "2026-11-30T04:31:46.9864994Z",
+      "rows": [
+        {
+          "MaHLV": 18,
+          "HoTen": "Võ Văn Thắng",
+          "HangHLV": "Junior",
+          "TrangThaiHLV": "DangLamViec",
+          "SoBuoiHoanThanhThang": "1",
+          "SoDanhGiaThang": "1",
+          "DiemTrungBinhThang": 5,
+          "SoDanhGia90Ngay": "1",
+          "DiemKPI90Ngay": 5,
+          "TongHoaHongThang": 8333,
+          "SoBuoiThieuHoaHongThang": "0",
+          "DauThang": "2026-12-01T00:00:00.000Z",
+          "CuoiThang": "2026-12-31T00:00:00.000Z",
+          "DauKPI": "2026-09-05T00:00:00.000Z",
+          "NgayBaoCao": "2026-12-03T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "label": "Trước ca từ chối /pt/hieu-suat?nam=2026&thang=12&ngayBaoCao=2026-12-03&maHLV=36",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:47.288Z",
+      "checkedUTC": "2026-11-30T04:31:47.3023325Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "label": "Sau ca từ chối /pt/hieu-suat?nam=2026&thang=12&ngayBaoCao=2026-12-03&maHLV=36",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:47.321Z",
+      "checkedUTC": "2026-11-30T04:31:47.3256139Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "label": "Trước ca từ chối /pt/hieu-suat?nam=2026&thang=13",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:47.328Z",
+      "checkedUTC": "2026-11-30T04:31:47.3316168Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "label": "Sau ca từ chối /pt/hieu-suat?nam=2026&thang=13",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:47.363Z",
+      "checkedUTC": "2026-11-30T04:31:47.3673501Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "label": "Trước ca từ chối /pt/hieu-suat?nam=2026&thang=12&ngayBaoCao=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:47.370Z",
+      "checkedUTC": "2026-11-30T04:31:47.3743469Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "label": "Sau ca từ chối /pt/hieu-suat?nam=2026&thang=12&ngayBaoCao=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:47.398Z",
+      "checkedUTC": "2026-11-30T04:31:47.4023440Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": null,
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "label": "Danh sách học viên đúng quan hệ PT và đăng ký",
+      "statement": "EXEC dbo.sp_XemHocVienPT @MaHLV=@pt,@NgayXem=@day;",
+      "parameters": {
+        "pt": 18,
+        "day": "2026-12-03"
+      },
+      "startedUTC": "2026-11-30T04:31:47.713Z",
+      "checkedUTC": "2026-11-30T04:31:47.7187035Z",
+      "rows": [
+        {
+          "MaHV": 1,
+          "HoTenHoiVien": "T5 Huy - PT A ít lịch sử",
+          "MaDK": 5,
+          "MaGoi": 2,
+          "TenGoi": "T5-HUY PT 12 buổi",
+          "MaCN": 1,
+          "NgayBatDau": "2026-10-01T00:00:00.000Z",
+          "SoBuoiTong": 12,
+          "SoBuoiConLai": 11,
+          "SoLichDaDat": "0",
+          "SoBuoiKhaDung": "11"
+        },
+        {
+          "MaHV": 2,
+          "HoTenHoiVien": "T5 Huy - PT B đặt lịch",
+          "MaDK": 6,
+          "MaGoi": 2,
+          "TenGoi": "T5-HUY PT 12 buổi",
+          "MaCN": 1,
+          "NgayBatDau": "2026-10-01T00:00:00.000Z",
+          "SoBuoiTong": 12,
+          "SoBuoiConLai": 12,
+          "SoLichDaDat": "1",
+          "SoBuoiKhaDung": "11"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "label": "Tạo mục tiêu qua UI",
+      "statement": "SELECT MaMucTieu,MaHV,CanNangMucTieu,TrangThai FROM dbo.MUC_TIEU_TAP_LUYEN WHERE MaMucTieu=@goal;",
+      "parameters": {
+        "goal": 1
+      },
+      "startedUTC": "2026-11-30T04:31:48.098Z",
+      "checkedUTC": "2026-11-30T04:31:48.1092318Z",
+      "rows": [
+        {
+          "MaMucTieu": 1,
+          "MaHV": 1,
+          "CanNangMucTieu": 65.5,
+          "TrangThai": "DangThucHien"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "label": "Tạo mục tiêu qua UI: giữ buổi/hoa hồng",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 3
+      },
+      "startedUTC": "2026-11-30T04:31:48.112Z",
+      "checkedUTC": "2026-11-30T04:31:48.1172296Z",
+      "rows": [
+        {
+          "MaLichHen": 3,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "HoanThanh",
+          "SoBuoiConLai": 11,
+          "MaBuoiTap": 1,
+          "SoChiTiet": 1,
+          "SoHoaHong": 1,
+          "TienHoaHong": 8333,
+          "SoLanDo": 1
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "label": "Hội viên tự đánh dấu đạt, không suy từ InBody",
+      "statement": "SELECT MaMucTieu,MaHV,CanNangMucTieu,TrangThai FROM dbo.MUC_TIEU_TAP_LUYEN WHERE MaMucTieu=@goal;",
+      "parameters": {
+        "goal": 1
+      },
+      "startedUTC": "2026-11-30T04:31:48.266Z",
+      "checkedUTC": "2026-11-30T04:31:48.2723121Z",
+      "rows": [
+        {
+          "MaMucTieu": 1,
+          "MaHV": 1,
+          "CanNangMucTieu": 64,
+          "TrangThai": "DatDuoc"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "label": "Hội viên tự đánh dấu đạt, không suy từ InBody: giữ buổi/hoa hồng",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 3
+      },
+      "startedUTC": "2026-11-30T04:31:48.275Z",
+      "checkedUTC": "2026-11-30T04:31:48.2827663Z",
+      "rows": [
+        {
+          "MaLichHen": 3,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "HoanThanh",
+          "SoBuoiConLai": 11,
+          "MaBuoiTap": 1,
+          "SoChiTiet": 1,
+          "SoHoaHong": 1,
+          "TienHoaHong": 8333,
+          "SoLanDo": 1
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "label": "Hủy mục tiêu qua UI",
+      "statement": "SELECT MaMucTieu,MaHV,CanNangMucTieu,TrangThai FROM dbo.MUC_TIEU_TAP_LUYEN WHERE MaMucTieu=@goal;",
+      "parameters": {
+        "goal": 1
+      },
+      "startedUTC": "2026-11-30T04:31:48.429Z",
+      "checkedUTC": "2026-11-30T04:31:48.4413778Z",
+      "rows": [
+        {
+          "MaMucTieu": 1,
+          "MaHV": 1,
+          "CanNangMucTieu": 64,
+          "TrangThai": "Huy"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "label": "Hủy mục tiêu qua UI: giữ buổi/hoa hồng",
+      "statement": "SELECT l.MaLichHen,l.MaHV,l.MaHLV,l.MaDK,l.TrangThai,d.SoBuoiConLai,\n    b.MaBuoiTap,\n    (SELECT COUNT(*) FROM dbo.CHI_TIET_BUOI_TAP x WHERE x.MaLichHen=l.MaLichHen) AS SoChiTiet,\n    (SELECT COUNT(*) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS SoHoaHong,\n    (SELECT SUM(h.SoTienHoaHong) FROM dbo.HOA_HONG_BUOI_TAP h WHERE h.MaBuoiTap=b.MaBuoiTap) AS TienHoaHong,\n    (SELECT COUNT(*) FROM dbo.CHI_SO_THE_HINH i WHERE i.MaBuoiTap=b.MaBuoiTap) AS SoLanDo\n    FROM dbo.LICH_HEN_PT l JOIN dbo.DANG_KY_GOI d ON d.MaDK=l.MaDK\n    LEFT JOIN dbo.CHI_TIET_BUOI_TAP b ON b.MaLichHen=l.MaLichHen WHERE l.MaLichHen=@schedule;",
+      "parameters": {
+        "schedule": 3
+      },
+      "startedUTC": "2026-11-30T04:31:48.444Z",
+      "checkedUTC": "2026-11-30T04:31:48.4513800Z",
+      "rows": [
+        {
+          "MaLichHen": 3,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "HoanThanh",
+          "SoBuoiConLai": 11,
+          "MaBuoiTap": 1,
+          "SoChiTiet": 1,
+          "SoHoaHong": 1,
+          "TienHoaHong": 8333,
+          "SoLanDo": 1
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "label": "Trước ca từ chối /pt/muc-tieu/1",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:48.467Z",
+      "checkedUTC": "2026-11-30T04:31:48.4844865Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "label": "Sau ca từ chối /pt/muc-tieu/1",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:48.503Z",
+      "checkedUTC": "2026-11-30T04:31:48.5074973Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "label": "Trước ca từ chối /pt/muc-tieu",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:48.509Z",
+      "checkedUTC": "2026-11-30T04:31:48.5124974Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "label": "Sau ca từ chối /pt/muc-tieu",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:48.537Z",
+      "checkedUTC": "2026-11-30T04:31:48.5434867Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "label": "Trước ca từ chối /pt/muc-tieu",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:48.546Z",
+      "checkedUTC": "2026-11-30T04:31:48.5504854Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "label": "Sau ca từ chối /pt/muc-tieu",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:48.576Z",
+      "checkedUTC": "2026-11-30T04:31:48.5805974Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "label": "Trước ca từ chối /pt/muc-tieu",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:48.584Z",
+      "checkedUTC": "2026-11-30T04:31:48.5894858Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "label": "Sau ca từ chối /pt/muc-tieu",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:48.613Z",
+      "checkedUTC": "2026-11-30T04:31:48.6189579Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "label": "Trước ca từ chối /pt/muc-tieu",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:48.622Z",
+      "checkedUTC": "2026-11-30T04:31:48.6260208Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "label": "Sau ca từ chối /pt/muc-tieu",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:48.651Z",
+      "checkedUTC": "2026-11-30T04:31:48.6579892Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "label": "Mục tiêu riêng hội viên và InBody gần nhất",
+      "statement": "EXEC dbo.sp_XemMucTieuTapLuyen @MaHV=@member;",
+      "parameters": {
+        "member": 1
+      },
+      "startedUTC": "2026-11-30T04:31:48.854Z",
+      "checkedUTC": "2026-11-30T04:31:48.8633047Z",
+      "rows": [
+        {
+          "MaMucTieu": 2,
+          "MaHV": 1,
+          "LoaiMucTieu": "Giữ dáng",
+          "CanNangMucTieu": null,
+          "HanHoanThanh": null,
+          "TrangThai": "DangThucHien"
+        },
+        {
+          "MaMucTieu": 1,
+          "MaHV": 1,
+          "LoaiMucTieu": "Giảm mỡ",
+          "CanNangMucTieu": 64,
+          "HanHoanThanh": "2026-12-03T00:00:00.000Z",
+          "TrangThai": "Huy"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "label": "Chi nhánh khác để thử giới hạn quản lý",
+      "statement": "SELECT TOP(1) MaCN FROM dbo.CHI_NHANH WHERE MaCN<>@branch AND TrangThai=N'HoatDong' ORDER BY MaCN;",
+      "parameters": {
+        "branch": 1
+      },
+      "startedUTC": "2026-11-30T04:31:52.133Z",
+      "checkedUTC": "2026-11-30T04:31:52.1478393Z",
+      "rows": [
+        {
+          "MaCN": 2
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "label": "Trước ca từ chối /pt/hieu-suat-chi-nhanh?maCN=2&nam=2026&thang=12&ngayBaoCao=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:52.150Z",
+      "checkedUTC": "2026-11-30T04:31:52.1569466Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"},{\"MaMucTieu\":2,\"MaHV\":1,\"LoaiMucTieu\":\"Giữ dáng\",\"TrangThai\":\"DangThucHien\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "label": "Sau ca từ chối /pt/hieu-suat-chi-nhanh?maCN=2&nam=2026&thang=12&ngayBaoCao=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:52.186Z",
+      "checkedUTC": "2026-11-30T04:31:52.1919120Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"},{\"MaMucTieu\":2,\"MaHV\":1,\"LoaiMucTieu\":\"Giữ dáng\",\"TrangThai\":\"DangThucHien\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "label": "Trước ca từ chối /pt/hieu-suat-chi-nhanh?maCN=1&nam=2026&thang=12&ngayBaoCao=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:52.196Z",
+      "checkedUTC": "2026-11-30T04:31:52.2000855Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"},{\"MaMucTieu\":2,\"MaHV\":1,\"LoaiMucTieu\":\"Giữ dáng\",\"TrangThai\":\"DangThucHien\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "label": "Sau ca từ chối /pt/hieu-suat-chi-nhanh?maCN=1&nam=2026&thang=12&ngayBaoCao=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:52.224Z",
+      "checkedUTC": "2026-11-30T04:31:52.2274856Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"},{\"MaMucTieu\":2,\"MaHV\":1,\"LoaiMucTieu\":\"Giữ dáng\",\"TrangThai\":\"DangThucHien\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "label": "Trước ca từ chối /pt/hieu-suat?nam=2026&thang=12&ngayBaoCao=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:52.230Z",
+      "checkedUTC": "2026-11-30T04:31:52.2344864Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"},{\"MaMucTieu\":2,\"MaHV\":1,\"LoaiMucTieu\":\"Giữ dáng\",\"TrangThai\":\"DangThucHien\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "label": "Sau ca từ chối /pt/hieu-suat?nam=2026&thang=12&ngayBaoCao=2026-12-03",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:52.259Z",
+      "checkedUTC": "2026-11-30T04:31:52.2628218Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"},{\"MaMucTieu\":2,\"MaHV\":1,\"LoaiMucTieu\":\"Giữ dáng\",\"TrangThai\":\"DangThucHien\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "label": "Đối soát CN08 bằng người xem SQL thật",
+      "statement": "EXEC dbo.sp_XemHieuSuatPTChiNhanh @MaNguoiXem=@manager,@MaCN=@branch,@Nam=@year,@Thang=@month,@NgayBaoCao=@day;",
+      "parameters": {
+        "manager": 3,
+        "branch": 1,
+        "year": 2026,
+        "month": 12,
+        "day": "2026-12-03"
+      },
+      "startedUTC": "2026-11-30T04:31:52.342Z",
+      "checkedUTC": "2026-11-30T04:31:52.3481047Z",
+      "rows": [
+        {
+          "MaHLV": 18,
+          "HoTen": "Võ Văn Thắng",
+          "HangHLV": "Junior",
+          "TrangThaiHLV": "DangLamViec",
+          "SoBuoiHoanThanhThang": "1",
+          "SoDanhGiaThang": "1",
+          "DiemTrungBinhThang": 5,
+          "SoDanhGia90Ngay": "1",
+          "DiemKPI90Ngay": 5,
+          "TongHoaHongThang": 8333,
+          "SoBuoiThieuHoaHongThang": "0",
+          "MaCNBaoCao": 1,
+          "DauThang": "2026-12-01T00:00:00.000Z",
+          "CuoiThang": "2026-12-31T00:00:00.000Z",
+          "DauKPI": "2026-09-05T00:00:00.000Z",
+          "NgayBaoCao": "2026-12-03T00:00:00.000Z"
+        },
+        {
+          "MaHLV": 36,
+          "HoTen": "Huỳnh Kiến Quốc",
+          "HangHLV": "Junior",
+          "TrangThaiHLV": "DangLamViec",
+          "SoBuoiHoanThanhThang": "0",
+          "SoDanhGiaThang": "0",
+          "DiemTrungBinhThang": null,
+          "SoDanhGia90Ngay": "0",
+          "DiemKPI90Ngay": null,
+          "TongHoaHongThang": 0,
+          "SoBuoiThieuHoaHongThang": "0",
+          "MaCNBaoCao": 1,
+          "DauThang": "2026-12-01T00:00:00.000Z",
+          "CuoiThang": "2026-12-31T00:00:00.000Z",
+          "DauKPI": "2026-09-05T00:00:00.000Z",
+          "NgayBaoCao": "2026-12-03T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "label": "Quyền SQL service PT bổ sung trong CSDL thử",
+      "statement": "\n    CREATE USER pt_browser_service WITHOUT LOGIN;\n    ALTER ROLE flh_task8_service_pt ADD MEMBER pt_browser_service;\n    EXECUTE AS USER=N'pt_browser_service';\n    BEGIN TRY\n      SELECT HAS_PERMS_BY_NAME(N'dbo.sp_TraCuuHoSoPT',N'OBJECT',N'EXECUTE') HoSo,\n        HAS_PERMS_BY_NAME(N'dbo.sp_CapNhatTienDoBuoiPT',N'OBJECT',N'EXECUTE') TienDo,\n        HAS_PERMS_BY_NAME(N'dbo.sp_XemHieuSuatCaNhanPT',N'OBJECT',N'EXECUTE') CaNhan,\n        HAS_PERMS_BY_NAME(N'dbo.sp_XemHieuSuatPTChiNhanh',N'OBJECT',N'EXECUTE') ChiNhanh,\n        HAS_PERMS_BY_NAME(N'dbo.sp_XemHocVienPT',N'OBJECT',N'EXECUTE') HocVien,\n        HAS_PERMS_BY_NAME(N'dbo.sp_LuuMucTieuTapLuyen',N'OBJECT',N'EXECUTE') LuuMucTieu,\n        HAS_PERMS_BY_NAME(N'dbo.sp_XemMucTieuTapLuyen',N'OBJECT',N'EXECUTE') XemMucTieu,\n        HAS_PERMS_BY_NAME(N'dbo.CHI_TIET_BUOI_TAP',N'OBJECT',N'UPDATE') SuaTrucTiep,\n        HAS_PERMS_BY_NAME(N'dbo.MUC_TIEU_TAP_LUYEN',N'OBJECT',N'INSERT') ThemTrucTiep;\n      REVERT;\n    END TRY BEGIN CATCH REVERT; THROW; END CATCH;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:52.459Z",
+      "checkedUTC": "2026-11-30T04:31:52.4768971Z",
+      "rows": [
+        {
+          "HoSo": 1,
+          "TienDo": 1,
+          "CaNhan": 1,
+          "ChiNhanh": 1,
+          "HocVien": 1,
+          "LuuMucTieu": 1,
+          "XemMucTieu": 1,
+          "SuaTrucTiep": 0,
+          "ThemTrucTiep": 0
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "label": "Trước hai cookie tranh ca",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:52.502Z",
+      "checkedUTC": "2026-11-30T04:31:52.5098993Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"},{\"MaMucTieu\":2,\"MaHV\":1,\"LoaiMucTieu\":\"Giữ dáng\",\"TrangThai\":\"DangThucHien\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "label": "Sau hai cookie tranh ca",
+      "statement": "SELECT\n    (SELECT * FROM dbo.LICH_HEN_PT ORDER BY MaLichHen FOR JSON PATH) AS Lich,\n    (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,\n    (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,\n    (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,\n    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,\n    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,\n    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;",
+      "parameters": {},
+      "startedUTC": "2026-11-30T04:31:52.554Z",
+      "checkedUTC": "2026-11-30T04:31:52.5589016Z",
+      "rows": [
+        {
+          "Lich": "[{\"MaLichHen\":1,\"MaHV\":2,\"MaHLV\":18,\"MaDK\":6,\"MaCa\":2,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaDat\"},{\"MaLichHen\":2,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"DaHuy\",\"ThoiDiemHuy\":\"2026-11-30T04:31:39\"},{\"MaLichHen\":3,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-03\",\"TrangThai\":\"HoanThanh\"},{\"MaLichHen\":4,\"MaHV\":1,\"MaHLV\":18,\"MaDK\":5,\"MaCa\":1,\"MaCN\":1,\"NgayTap\":\"2026-12-04\",\"TrangThai\":\"DaDat\"}]",
+          "DangKy": "[{\"MaDK\":1,\"MaHV\":6,\"MaGoi\":1,\"MaHD\":12,\"NgayDangKy\":\"2026-07-15T02:00:00\",\"NgayBatDau\":\"2026-07-15\",\"NgayHetHan\":\"2026-10-15\",\"TrangThai\":\"HetHan\"},{\"MaDK\":2,\"MaHV\":7,\"MaGoi\":1,\"MaHD\":15,\"NgayDangKy\":\"2026-08-01T02:00:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":3,\"MaHV\":4,\"MaGoi\":1,\"MaHD\":16,\"NgayDangKy\":\"2026-08-01T02:15:00\",\"NgayBatDau\":\"2026-08-01\",\"NgayHetHan\":\"2026-11-01\",\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":4,\"MaHV\":3,\"MaGoi\":2,\"MaHD\":17,\"MaCN\":1,\"NgayDangKy\":\"2026-08-01T02:30:00\",\"NgayBatDau\":\"2026-08-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":5,\"MaHV\":1,\"MaGoi\":2,\"MaHD\":25,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:00:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":11,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":6,\"MaHV\":2,\"MaGoi\":2,\"MaHD\":26,\"MaCN\":1,\"NgayDangKy\":\"2026-10-01T02:15:00\",\"NgayBatDau\":\"2026-10-01\",\"SoBuoiTong\":12,\"SoBuoiConLai\":12,\"TrangThai\":\"DangHoatDong\"},{\"MaDK\":7,\"MaHV\":5,\"MaGoi\":1,\"MaHD\":32,\"NgayDangKy\":\"2026-10-31T02:00:00\",\"NgayBatDau\":\"2026-11-02\",\"NgayHetHan\":\"2027-02-02\",\"TrangThai\":\"DangHoatDong\"}]",
+          "Buoi": "[{\"MaBuoiTap\":1,\"MaLichHen\":3,\"ThoiDiemHoanThanh\":\"2026-11-30T04:31:40\",\"NoiDungTap\":\"Giáo án đã sửa sau hoàn thành: squat 3 hiệp\",\"GhiChuTienDo\":\"Tiến độ đã sửa: tăng 2 lần lặp, giữ kỹ thuật\"}]",
+          "InBody": "[{\"MaInBody\":1,\"MaHV\":1,\"MaHLV\":18,\"MaBuoiTap\":1,\"NgayDo\":\"2026-12-03\",\"ChieuCao\":170.00,\"CanNang\":68.00,\"TyLeMo_PBF\":18.00,\"KhoiLuongCo_SMM\":30.00,\"BMI\":23.53}]",
+          "HoaHong": "[{\"MaHoaHong\":1,\"MaBuoiTap\":1,\"MaHLV\":18,\"MaCN\":1,\"SoTienHoaHong\":8333.00,\"ThoiGianGhiNhan\":\"2026-11-30T04:31:40\"}]",
+          "MucTieu": "[{\"MaMucTieu\":1,\"MaHV\":1,\"LoaiMucTieu\":\"Giảm mỡ\",\"CanNangMucTieu\":64.00,\"HanHoanThanh\":\"2026-12-03\",\"TrangThai\":\"Huy\"},{\"MaMucTieu\":2,\"MaHV\":1,\"LoaiMucTieu\":\"Giữ dáng\",\"TrangThai\":\"DangThucHien\"}]",
+          "DanhGia": "[{\"MaDanhGia\":1,\"MaBuoiTap\":1,\"SoSao\":5,\"NhanXet\":\"Kiểm thử tích hợp PT: hướng dẫn rõ ràng\",\"NgayDanhGia\":\"2026-11-30T04:31:46\"}]"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "label": "Đối soát ca đồng thời cookie",
+      "statement": "SELECT MaLichHen,MaHV,MaHLV,MaDK,TrangThai FROM dbo.LICH_HEN_PT\n    WHERE MaHLV=@pt AND MaCa=@slot AND NgayTap=@day AND TrangThai<>N'DaHuy';",
+      "parameters": {
+        "pt": 18,
+        "slot": 1,
+        "day": "2026-12-04"
+      },
+      "startedUTC": "2026-11-30T04:31:52.563Z",
+      "checkedUTC": "2026-11-30T04:31:52.5729126Z",
+      "rows": [
+        {
+          "MaLichHen": 4,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "DaDat"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "Bốn tài khoản đăng nhập qua form, cookie HttpOnly; danh tính lấy từ SQL chung",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:38.779Z",
+      "memberA": 1,
+      "memberB": 2,
+      "ptA": 18,
+      "ptB": 36
+    },
+    {
+      "name": "Danh sách đăng ký chỉ thuộc hội viên đăng nhập",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:38.817Z",
+      "memberA": [
+        {
+          "MaDK": 5,
+          "MaHV": 1,
+          "MaGoi": 2,
+          "TenGoi": "T5-HUY PT 12 buổi",
+          "MaCN": 1,
+          "TenCN": "FitLife Hub Bến Nghé - Quận 1",
+          "NgayBatDau": "2026-10-01",
+          "NgayHetHan": null,
+          "TrangThai": "DangHoatDong",
+          "SoBuoiTong": 12,
+          "SoBuoiConLai": 12,
+          "SoBuoiDaDat": 0,
+          "SoBuoiKhaDung": 12
+        }
+      ],
+      "memberB": [
+        {
+          "MaDK": 6,
+          "MaHV": 2,
+          "MaGoi": 2,
+          "TenGoi": "T5-HUY PT 12 buổi",
+          "MaCN": 1,
+          "TenCN": "FitLife Hub Bến Nghé - Quận 1",
+          "NgayBatDau": "2026-10-01",
+          "NgayHetHan": null,
+          "TrangThai": "DangHoatDong",
+          "SoBuoiTong": 12,
+          "SoBuoiConLai": 12,
+          "SoBuoiDaDat": 1,
+          "SoBuoiKhaDung": 11
+        }
+      ]
+    },
+    {
+      "name": "Sai vai trò hoặc tra đăng ký của người khác bị từ chối, SQL giữ nguyên",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:38.899Z"
+    },
+    {
+      "name": "Đặt lịch từ React trên seed chung, chưa trừ buổi",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:39.535Z",
+      "state": {
+        "MaLichHen": 2,
+        "MaHV": 1,
+        "MaHLV": 18,
+        "MaDK": 5,
+        "TrangThai": "DaDat",
+        "SoBuoiConLai": 12,
+        "MaBuoiTap": null,
+        "SoChiTiet": 0,
+        "SoHoaHong": 0,
+        "TienHoaHong": null,
+        "SoLanDo": 0
+      }
+    },
+    {
+      "name": "Sai chủ không hủy được; ca đã có người đặt trả 409 và SQL không đổi",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:39.645Z",
+      "conflict": {
+        "status": 409,
+        "code": "56011"
+      }
+    },
+    {
+      "name": "Hủy đúng hạn từ React giải phóng ca, không cộng/trừ buổi",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:39.875Z",
+      "state": {
+        "MaLichHen": 2,
+        "MaHV": 1,
+        "MaHLV": 18,
+        "MaDK": 5,
+        "TrangThai": "DaHuy",
+        "SoBuoiConLai": 12,
+        "MaBuoiTap": null,
+        "SoChiTiet": 0,
+        "SoHoaHong": 0,
+        "TienHoaHong": null,
+        "SoLanDo": 0
+      }
+    },
+    {
+      "name": "PT chỉ thấy lịch của mình và không hoàn thành buổi PT khác",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:40.118Z"
+    },
+    {
+      "name": "PT hoàn thành từ React: trừ đúng một buổi, một chi tiết/một hoa hồng theo giá bán",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:40.561Z",
+      "state": {
+        "MaLichHen": 3,
+        "MaHV": 1,
+        "MaHLV": 18,
+        "MaDK": 5,
+        "TrangThai": "HoanThanh",
+        "SoBuoiConLai": 11,
+        "MaBuoiTap": 1,
+        "SoChiTiet": 1,
+        "SoHoaHong": 1,
+        "TienHoaHong": 8333,
+        "SoLanDo": 0
+      },
+      "expectedCommission": 8333
+    },
+    {
+      "name": "Gọi hoàn thành lần hai trả 409, mọi dữ liệu nghiệp vụ giữ nguyên",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:40.633Z"
+    },
+    {
+      "name": "InBody sai PT hoặc sai học viên bị từ chối, SQL không đổi",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:40.782Z"
+    },
+    {
+      "name": "Thêm InBody qua React/cookie: BMI 22,49, giữ nguyên buổi và hoa hồng",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:41.102Z",
+      "state": {
+        "MaLichHen": 3,
+        "MaHV": 1,
+        "MaHLV": 18,
+        "MaDK": 5,
+        "TrangThai": "HoanThanh",
+        "SoBuoiConLai": 11,
+        "MaBuoiTap": 1,
+        "SoChiTiet": 1,
+        "SoHoaHong": 1,
+        "TienHoaHong": 8333,
+        "SoLanDo": 1
+      },
+      "measure": {
+        "MaInBody": 1,
+        "MaHV": 1,
+        "MaHLV": 18,
+        "BMI": 22.49,
+        "CanNang": 65
+      }
+    },
+    {
+      "name": "Sửa cùng InBody qua React/cookie: BMI 23,53, không tạo thêm buổi/hoa hồng/lần đo",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:41.387Z",
+      "state": {
+        "MaLichHen": 3,
+        "MaHV": 1,
+        "MaHLV": 18,
+        "MaDK": 5,
+        "TrangThai": "HoanThanh",
+        "SoBuoiConLai": 11,
+        "MaBuoiTap": 1,
+        "SoChiTiet": 1,
+        "SoHoaHong": 1,
+        "TienHoaHong": 8333,
+        "SoLanDo": 1
+      },
+      "measure": {
+        "MaInBody": 1,
+        "MaHV": 1,
+        "MaHLV": 18,
+        "BMI": 23.53,
+        "CanNang": 68
+      }
+    },
+    {
+      "name": "Hồ sơ PT thật hiển thị tên, hạng, trạng thái và chi nhánh theo ngày; không phụ thuộc ca còn trống",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:41.561Z"
+    },
+    {
+      "name": "Sửa tiến độ sau hoàn thành qua React/SQL; giữ buổi, lần đo, hoa hồng; chặn PT khác và hội viên",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:41.969Z"
+    },
+    {
+      "name": "CN09 lấy số thật, đổi kỳ truy vấn thật; điểm tháng/KPI độc lập, NULL khi chưa đánh giá; không giả mã PT",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:47.404Z"
+    },
+    {
+      "name": "CN10 đúng PT, số buổi còn/khả dụng và tiến độ mới nhất; PT khác không đọc được danh sách này",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:47.805Z"
+    },
+    {
+      "name": "CN20 tạo/sửa/đạt/hủy, trường tùy chọn NULL, đối chiếu InBody thật, chặn truy cập chéo và dữ liệu sai",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:48.976Z"
+    },
+    {
+      "name": "CN08 mở qua đăng nhập chung, quản lý đúng chi nhánh; giám đốc chọn chi nhánh, số tháng/KPI/hoa hồng khớp SQL",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:52.441Z"
+    },
+    {
+      "name": "Role SQL service được thực thi đủ bảy SP bổ sung và không có quyền sửa/thêm trực tiếp bảng",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:52.481Z"
+    },
+    {
+      "name": "Hai phiên cookie đồng thời tranh một PT/ngày/ca: một 201, một 409; một lịch và không trừ buổi",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:52.584Z",
+      "responses": [
+        {
+          "status": 201
+        },
+        {
+          "status": 409,
+          "code": "56013"
+        }
+      ],
+      "rows": [
+        {
+          "MaLichHen": 4,
+          "MaHV": 1,
+          "MaHLV": 18,
+          "MaDK": 5,
+          "TrangThai": "DaDat"
+        }
+      ]
+    },
+    {
+      "name": "Không dùng Bearer và không có lỗi JavaScript ở các màn đã thử",
+      "status": "PASS",
+      "checkedUTC": "2026-11-30T04:31:52.598Z"
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-dat-lich-cookie.png",
+      "sha256": "0af843ed9096369d137aa0398fa6833ea5e524bcab3e9d1e3fadcb72291995e3",
+      "reconciledQueryIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:39.438Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:39.534Z"
+    },
+    {
+      "file": "02-huy-lich-cookie.png",
+      "sha256": "2f6eac39ab2d03f4f0a6b62b7ca3a9cb5d2482eabe7689024ece3db008c06581",
+      "reconciledQueryIds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:39.784Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:39.874Z"
+    },
+    {
+      "file": "03-hoan-thanh-cookie.png",
+      "sha256": "3c892d6fa4f685ce78d4d297acd593b963ea12d7e21ba4c5e2b9ed98bceb08e3",
+      "reconciledQueryIds": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:40.458Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:40.560Z"
+    },
+    {
+      "file": "04-inbody-cookie.png",
+      "sha256": "017dc647680ead69b1a0b96013f2b667d7f60375ac42c0477588c75ac9909f41",
+      "reconciledQueryIds": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:40.992Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:41.100Z"
+    },
+    {
+      "file": "05-sua-inbody-cookie.png",
+      "sha256": "d7bd4c60b42b8b231d2e6b6da377b975bb346b9c61638ee7071ad89eb02b3867",
+      "reconciledQueryIds": [
+        28,
+        29
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:41.290Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:41.386Z"
+    },
+    {
+      "file": "06-ho-so-pt.png",
+      "sha256": "e8f2ff1eff4fb29913a1accd0dcc08775e00bb9501ed77cc2c46736939aec174",
+      "reconciledQueryIds": [
+        30,
+        31
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:41.446Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:41.559Z"
+    },
+    {
+      "file": "07-sua-tien-do.png",
+      "sha256": "e30a18c1cf6cb4a9e075bdb3a5df55e6e46b126c3568a0fe34bd6cc89f653f8f",
+      "reconciledQueryIds": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:41.835Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:41.967Z"
+    },
+    {
+      "file": "08-hieu-suat-ca-nhan.png",
+      "sha256": "c5ab1f133de28034250c143795056e5076e786affa01ad808dcc8d23110361da",
+      "reconciledQueryIds": [
+        38,
+        39
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:46.991Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:47.088Z"
+    },
+    {
+      "file": "09-hoc-vien-phu-trach.png",
+      "sha256": "7bf833a7e925a2aede989078a7e1c36fc13cf4b985754dda3c486382c6ee9895",
+      "reconciledQueryIds": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:47.720Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:47.803Z"
+    },
+    {
+      "file": "10-muc-tieu-tap-luyen.png",
+      "sha256": "816dc573f36458d6149a067f0d926f218db89dd47fb2c53226862d9bb9b90943",
+      "reconciledQueryIds": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:48.865Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:48.973Z"
+    },
+    {
+      "file": "11-hieu-suat-chi-nhanh.png",
+      "sha256": "62b98f63f1961dc03576a0812a985b389658ce2235fd2f2a0d3c84c7cecc4803",
+      "reconciledQueryIds": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "screenshotStartedUTC": "2026-11-30T04:31:52.355Z",
+      "screenshotCompletedUTC": "2026-11-30T04:31:52.438Z"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "sql/01-schema/Final.sql",
+      "sha256": "b7c7ef7769bdcbfcf3f8965b65f58b4048a107849263d12dfeed1b5111c6ce04"
+    },
+    {
+      "path": "scripts/nap-task5-chung.ps1",
+      "sha256": "c19c98961a429198c089b3f0be04b825592e8fe6f5288ae9da8e84d123760a5b"
+    },
+    {
+      "path": "scripts/test-task8-pt-seed-chung.ps1",
+      "sha256": "0f43a40300393f272ee936aee1cfbc0ad9450df0783cb1215f951ba2207676eb"
+    },
+    {
+      "path": "web/backend/test/pt-seed-chung-browser.mjs",
+      "sha256": "fefbeedb97bd38613c75e5e866e16c14027dc7d8c2e52e190288be997715fc37"
+    },
+    {
+      "path": "web/backend/src/app.mjs",
+      "sha256": "7cf79596af0729aa8c8b2779e231d9427da69764e1799d0d2009af2809919d8f"
+    },
+    {
+      "path": "web/backend/src/modules/auth/browser-session.mjs",
+      "sha256": "71d790b13cda018b9e477ebc2d6241cecebf6922d1c261d2261fcf1f5f96b084"
+    },
+    {
+      "path": "web/backend/src/modules/auth/accounts.mjs",
+      "sha256": "5c87b584794c1b62e7bf4956148de4997c70158df89c1281bc08b5836ae0cb19"
+    },
+    {
+      "path": "web/backend/src/db/session-repository.mjs",
+      "sha256": "ad9e9dc2c74f6c2b0b598425d09ad0efea815ffc7a467b479f40100aa0a6e3e6"
+    },
+    {
+      "path": "web/backend/src/modules/pt/router.mjs",
+      "sha256": "49edf1bf7f39d8c5de8bd74f1237a6042b273bd9cf7dbf1af280d1ac5d030edf"
+    },
+    {
+      "path": "web/backend/src/modules/pt/repository.mjs",
+      "sha256": "4db2f388028509b5fc189cfcd722de13307efcda223a10a988e4dd48ed8050d1"
+    },
+    {
+      "path": "web/backend/src/modules/pt/errors.mjs",
+      "sha256": "f62a68b3d20242e32c72819ade209f5fa2ecae18e41aa42f9b0c0b163c866466"
+    },
+    {
+      "path": "web/backend/src/modules/pt/validation.mjs",
+      "sha256": "bb0ba52c92d5fcaba5d0f75aadb5e70025951207fcdbc4efad276f46d1aac4f9"
+    },
+    {
+      "path": "web/frontend/src/features/hoi-vien/DatLichPTTab.jsx",
+      "sha256": "b6b566c966516b1695a6ab546d7316b70ebb50abb2ad5974129e8a0eda061c73"
+    },
+    {
+      "path": "web/frontend/src/features/hoi-vien/api-pt.js",
+      "sha256": "4d6a526e89dda930ae0e16428b932d0985b0f2e5485584899698a7fc7f95a12e"
+    },
+    {
+      "path": "web/frontend/src/features/pt/PtPage.jsx",
+      "sha256": "2ccfe7d8532c934cd1d767610a0fc8d7c531c5571720bfac1fe7d3986c9f44ae"
+    },
+    {
+      "path": "web/frontend/src/features/pt/api.js",
+      "sha256": "f8fe45a176b021691a0d44c59d20b48fb321142fea8a299a6777515dde95a7e4"
+    },
+    {
+      "path": "web/frontend/src/features/pt/client.js",
+      "sha256": "fa5eafa5f323be8a54fb78a24ce1874a779a92f3bb23f6862436c6772ca269d6"
+    },
+    {
+      "path": "web/frontend/src/features/auth-mode.js",
+      "sha256": "c037860a6526e7d973e3938dc97039ab10e3cf986db1915321bc3f7f7228d9e7"
+    },
+    {
+      "path": "web/backend/test/pt-extensions-browser.mjs",
+      "sha256": "29011734901b1d40aa8ae78d14f009b29bbc9513bf63366ba31284984c52f195"
+    },
+    {
+      "path": "web/frontend/src/features/pt/PtExtensionTabs.jsx",
+      "sha256": "b0f646b62eb7e190753c4f417002959b4198cb230838a660172c5acc5366fc90"
+    },
+    {
+      "path": "web/frontend/src/features/pt/MucTieuTapLuyenTab.jsx",
+      "sha256": "013005fa31584b63d2d05945eaf9725c07045832c3d82bd95a423dd3a748d4bf"
+    },
+    {
+      "path": "web/frontend/src/features/hoi-vien/HoiVienPage.jsx",
+      "sha256": "5c02b7e4fece78e7878f43cb6627e4d7c2d85fc100f88a74cc262c6f201d3c99"
+    },
+    {
+      "path": "web/frontend/src/features/bao-cao/BaoCaoPage.jsx",
+      "sha256": "310be8809845be3b05a316124131fc1ccf6698446954479580412e22c38664ad"
+    },
+    {
+      "path": "sql/04-procedure-function/task7-truy-van-pt.sql",
+      "sha256": "7f4eee2d871137aac2bbcc85626a91c7f1671f5572d1648f4e09457e3aa81980"
+    },
+    {
+      "path": "sql/04-procedure-function/task7-muc-tieu-pt.sql",
+      "sha256": "9a03e065a1d99fa63a3050df180df2220c3d3a303eaae3d0bbaa8ffba1177d3c"
+    },
+    {
+      "path": "web/backend/src/modules/pt/quyen-service-pt.sql",
+      "sha256": "847a698ce40443fa26258e0810ab6a193c8a2259fdde5492c31ab58b163f41b0"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-dat-lich-hen-pt.sql",
+      "sha256": "b035d4420473000cd1d7c4edbd7ebbc4fecfe5686b3d4c5b5e43db343ad72aec"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-huy-lich-hen-pt.sql",
+      "sha256": "649c452302207f27c0ddc59f19f5b0d894b880656de9a0830af437efd9276771"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-hoan-thanh-buoi-pt.sql",
+      "sha256": "6c48a3842f7c0b1fde408be2a285cd3febc7b134a65817fd3938795ff9c07932"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-luu-inbody.sql",
+      "sha256": "bcc061548d8976651a3817409e5c09971d3e4e3e73e67df7e62306dcac092a73"
+    },
+    {
+      "path": "sql/05-trigger/task7-bao-ve-pt.sql",
+      "sha256": "888278d7184735503afa2d76bea54e64c686e5d9864e1c258bb3f96599617ad9"
+    }
+  ],
+  "pageErrors": [],
+  "bearerObserved": false,
+  "sqlServer": {
+    "Version": "16.0.1220.3",
+    "Edition": "Express Edition (64-bit)",
+    "Compatibility": 160
+  },
+  "fixture": {
+    "memberA": {
+      "MaDK": 5,
+      "MaHV": 1,
+      "MaCN": 1,
+      "SoBuoiTong": 12,
+      "SoBuoiConLai": 12,
+      "DonGiaLucBan": 1000000,
+      "SDT": "0990000505"
+    },
+    "memberB": {
+      "MaDK": 6,
+      "MaHV": 2,
+      "MaCN": 1,
+      "SoBuoiTong": 12,
+      "SoBuoiConLai": 12,
+      "DonGiaLucBan": 1000000,
+      "SDT": "0990000506"
+    },
+    "ptA": 18,
+    "ptB": 36,
+    "maCa": 1
+  },
+  "completedUTC": "2026-11-30T04:31:52.617Z"
+}

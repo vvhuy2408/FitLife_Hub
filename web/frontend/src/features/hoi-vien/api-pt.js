@@ -16,7 +16,7 @@ export async function getDangKyPT() {
   return requestPt('/dang-ky')
 }
 
-// Danh tính người gọi lấy từ token đã xác thực, không truyền maHV lên API.
+// Danh tính người gọi lấy từ phiên đã xác thực, không truyền maHV lên API.
 export async function getLichHenPT(_maHV, tuNgay, denNgay) {
   if (USE_MOCK) return { success: true, data: MOCK_LICH_HEN_PT }
   const query = new URLSearchParams({ tuNgay, denNgay })
@@ -37,4 +37,21 @@ export async function datLichHen(payload) {
 export async function huyLichHen(maLichHen, _ghiChu) {
   if (USE_MOCK) return { success: true }
   return requestPt(`/lich-hen/${maLichHen}/huy`, { method: 'POST', body: {} })
+}
+
+export async function getHoSoPT(maCN, ngayTap, options = {}) {
+  const query = new URLSearchParams({ maCN, ngayTap })
+  return requestPt(`/ho-so?${query}`, options)
+}
+
+export async function getMucTieuTapLuyen(options = {}) {
+  return requestPt('/muc-tieu', options)
+}
+
+export async function taoMucTieuTapLuyen(payload) {
+  return requestPt('/muc-tieu', { method: 'POST', body: { ...payload, trangThai: 'DangThucHien' } })
+}
+
+export async function capNhatMucTieuTapLuyen(maMucTieu, payload) {
+  return requestPt(`/muc-tieu/${maMucTieu}`, { method: 'PUT', body: payload })
 }

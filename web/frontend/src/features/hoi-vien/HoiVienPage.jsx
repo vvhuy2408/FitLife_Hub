@@ -3,6 +3,7 @@ import { Clock, Dumbbell, Activity, Star } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import Modal from '../../components/Modal'
 import DatLichPTTab from './DatLichPTTab'
+import MucTieuTapLuyenTab from '../pt/MucTieuTapLuyenTab'
 import {
   getDangKyGoi, getLichSuCheckIn,
   getBuoiTap, guiDanhGia, getInBody, USE_MOCK,
@@ -27,6 +28,7 @@ const TABS = [
   'Điểm Loyalty (CN12)',
   'Voucher (CN13)',
   'Hóa đơn của tôi',
+  'Mục tiêu tập luyện (CN20)',
 ]
 const EMPTY_PT_PACKAGES = []
 const NHAN_HIEU_LUC = {
@@ -169,7 +171,7 @@ export default function HoiVienPage() {
           {/* Giữ tab PT được mount để không mất lựa chọn khi chuyển tab. */}
           <div hidden={activeTab !== 0}>
             {(!USE_PT_MOCK || currentAccount.MaHV)
-              ? <DatLichPTTab key={USE_PT_MOCK ? currentAccount.MaHV : 'pt-session'} maHV={currentAccount.MaHV} dsGoi={visible ? dsGoi : USE_PT_MOCK ? MOCK_DANG_KY : EMPTY_PT_PACKAGES} />
+              ? <DatLichPTTab key={USE_PT_MOCK ? currentAccount.MaHV : `pt-${currentAccount.id}-${session?.generation ?? 0}`} maHV={currentAccount.MaHV} dsGoi={visible ? dsGoi : USE_PT_MOCK ? MOCK_DANG_KY : EMPTY_PT_PACKAGES} />
               : <p className="text-sm text-slate-500">Chọn tài khoản hội viên để đặt lịch PT.</p>}
           </div>
 
@@ -274,6 +276,9 @@ export default function HoiVienPage() {
 
           {/* Tab 8: Hóa đơn của tôi */}
           {activeTab === 7 && <HoaDonCuaToiTab reload={loyaltyReload} />}
+
+          {/* Tab 9: Mục tiêu tập luyện (CN20) */}
+          {activeTab === 8 && <MucTieuTapLuyenTab accountKey={`${currentAccount.id}-${currentAccount.MaHV}-${session?.generation ?? 0}`} />}
         </div>
       </div>
 

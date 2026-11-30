@@ -1,0 +1,51 @@
+Task08 Vỹ seed chung; SQL 16.0.1220.3; CSDL FitLife_Task8_PT_Chung_38192acc4d0d4c7dbbe055e298a1684a; ngày tập 2026-12-03.
+Nap sql/01-schema/Final.sql
+Nap data-gen/danh-muc-dich-vu-spa.sql
+Nap data-gen/data-chi-nhanh.sql
+Nap data-gen/task5-hoi-vien-goi.sql
+Nap data-gen/task5-hoi-vien-kb3.sql
+Nap data-gen/task5-hoa-don-kho-loyalty.sql
+Nap data-gen/task5-dang-ky-the-checkin.sql
+Nap data-gen/task5-pt-danh-muc.sql
+Nap data-gen/task5-pt-lich.sql
+KB1 AUTH
+Ma hoi vien, hoa don, dang ky
+KB2
+KB3 - hoi vien, san pham va voucher
+Hoa don va doanh thu theo chi nhanh
+So dong tung bang
+Da nap xong FitLife_Task8_PT_Chung_38192acc4d0d4c7dbbe055e298a1684a tren .\MSSQL2022.
+Cài sql/04-procedure-function/sp-dat-lich-hen-pt.sql
+Cài sql/04-procedure-function/sp-huy-lich-hen-pt.sql
+Cài sql/04-procedure-function/sp-hoan-thanh-buoi-pt.sql
+Cài sql/04-procedure-function/sp-luu-inbody.sql
+Cài sql/04-procedure-function/sp-gui-danh-gia-pt.sql
+Cài sql/04-procedure-function/task7-truy-van-pt.sql
+Cài sql/04-procedure-function/task7-muc-tieu-pt.sql
+Cài sql/05-trigger/task7-bao-ve-pt.sql
+Cài sql/04-procedure-function/task7-quyen-pt.sql
+Cài web/backend/src/modules/pt/quyen-service-pt.sql
+PASS Bốn tài khoản đăng nhập qua form, cookie HttpOnly; danh tính lấy từ SQL chung
+PASS Danh sách đăng ký chỉ thuộc hội viên đăng nhập
+PASS Sai vai trò hoặc tra đăng ký của người khác bị từ chối, SQL giữ nguyên
+PASS Đặt lịch từ React trên seed chung, chưa trừ buổi
+PASS Sai chủ không hủy được; ca đã có người đặt trả 409 và SQL không đổi
+PASS Hủy đúng hạn từ React giải phóng ca, không cộng/trừ buổi
+PASS PT chỉ thấy lịch của mình và không hoàn thành buổi PT khác
+PASS PT hoàn thành từ React: trừ đúng một buổi, một chi tiết/một hoa hồng theo giá bán
+PASS Gọi hoàn thành lần hai trả 409, mọi dữ liệu nghiệp vụ giữ nguyên
+PASS InBody sai PT hoặc sai học viên bị từ chối, SQL không đổi
+PASS Thêm InBody qua React/cookie: BMI 22,49, giữ nguyên buổi và hoa hồng
+PASS Sửa cùng InBody qua React/cookie: BMI 23,53, không tạo thêm buổi/hoa hồng/lần đo
+PASS Hồ sơ PT thật hiển thị tên, hạng, trạng thái và chi nhánh theo ngày; không phụ thuộc ca còn trống
+PASS Sửa tiến độ sau hoàn thành qua React/SQL; giữ buổi, lần đo, hoa hồng; chặn PT khác và hội viên
+PASS CN09 lấy số thật, đổi kỳ truy vấn thật; điểm tháng/KPI độc lập, NULL khi chưa đánh giá; không giả mã PT
+PASS CN10 đúng PT, số buổi còn/khả dụng và tiến độ mới nhất; PT khác không đọc được danh sách này
+PASS CN20 tạo/sửa/đạt/hủy, trường tùy chọn NULL, đối chiếu InBody thật, chặn truy cập chéo và dữ liệu sai
+PASS CN08 mở qua đăng nhập chung, quản lý đúng chi nhánh; giám đốc chọn chi nhánh, số tháng/KPI/hoa hồng khớp SQL
+PASS Role SQL service được thực thi đủ bảy SP bổ sung và không có quyền sửa/thêm trực tiếp bảng
+PASS Hai phiên cookie đồng thời tranh một PT/ngày/ca: một 201, một 409; một lịch và không trừ buổi
+PASS Không dùng Bearer và không có lỗi JavaScript ở các màn đã thử
+PASS tổng: 21 ca, 75 truy vấn SQL, 11 ảnh.
+PASS cleanup: API/Vite/Edge/pool/cache của lượt chạy đã đóng và dọn.
+PASS cleanup: đã xóa đúng CSDL GUID của lượt thử.

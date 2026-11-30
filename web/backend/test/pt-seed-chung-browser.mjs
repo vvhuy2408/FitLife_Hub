@@ -18,6 +18,7 @@ import { createMemberRepository } from '../src/modules/hoi-vien/repository.mjs';
 import { createBanGoiRepository } from '../src/modules/ban-goi/repository.mjs';
 import { createBanLeRepository } from '../src/modules/ban-le/repository.mjs';
 import { createBaoCaoRepository } from '../src/modules/bao-cao/repository.mjs';
+import { verifyPtExtensions } from './pt-extensions-browser.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const frontend = join(repo, 'web/frontend');
@@ -33,7 +34,7 @@ const evidence = {
   server: process.env.MSSQL_SERVER, database, businessDay: day,
   seed: 'Task 5 chung, scripts/nap-task5-chung.ps1; không thay bộ đếm hoặc giá nguồn để tạo kết quả.',
   authentication: 'Form đăng nhập React, cookie HttpOnly/SameSite Strict; không Bearer; tài khoản hash chỉ trong bộ nhớ lượt chạy.',
-  scope: 'Phần Vỹ KB2/KB6 trong backend chung; chưa kết luận kiểm thử đủ năm vai trò hoặc HTTP qua SQL service login ít quyền.',
+  scope: 'Phần Vỹ KB2/KB6, hồ sơ/tiến độ và CN08/09/10/20 trong backend chung; chưa kết luận nghiệm thu toàn hệ thống hoặc HTTP qua SQL service login ít quyền.',
   queries: [], cases: [], captures: [], sourceFiles: [], pageErrors: [], bearerObserved: false,
 };
 let pool, sql, apiServer, vite, browser, workTemp;
@@ -64,7 +65,9 @@ async function snapshot(label) {
     (SELECT * FROM dbo.DANG_KY_GOI ORDER BY MaDK FOR JSON PATH) AS DangKy,
     (SELECT * FROM dbo.CHI_TIET_BUOI_TAP ORDER BY MaBuoiTap FOR JSON PATH) AS Buoi,
     (SELECT * FROM dbo.CHI_SO_THE_HINH ORDER BY MaInBody FOR JSON PATH) AS InBody,
-    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong;`);
+    (SELECT * FROM dbo.HOA_HONG_BUOI_TAP ORDER BY MaHoaHong FOR JSON PATH) AS HoaHong,
+    (SELECT * FROM dbo.MUC_TIEU_TAP_LUYEN ORDER BY MaMucTieu FOR JSON PATH) AS MucTieu,
+    (SELECT * FROM dbo.DANH_GIA_PT ORDER BY MaDanhGia FOR JSON PATH) AS DanhGia;`);
   return Object.fromEntries(Object.entries(row).map(([k, v]) => [k, JSON.parse(v)]));
 }
 async function api(page, path, method = 'GET', body) {
@@ -105,6 +108,9 @@ async function capture(page, name) {
   lastCaptureQuery = evidence.queries.length; await save();
 }
 async function posted(page, locator, path, method = 'POST', expected = 200) {
+  // Đợi lượt tải trước kết thúc để response được ghép với đúng thao tác vừa bấm.
+  await locator.waitFor({ state: 'visible' });
+  await page.waitForFunction(element => !element.disabled, await locator.elementHandle());
   const pending = page.waitForResponse(r => new URL(r.url()).pathname === '/api' + path && r.request().method() === method);
   await locator.click();
   const result = await pending; const body = await result.json();
@@ -128,11 +134,20 @@ try {
     FROM dbo.NHAN_SU ns JOIN dbo.HUAN_LUYEN_VIEN h ON h.MaHLV=ns.MaNV WHERE ns.MaNV IN (18,36) ORDER BY ns.MaNV;`);
   assert.equal(ptIds.length, 2); assert.ok(ptIds.every(p => p.MaCN_HienTai === a.MaCN));
   evidence.fixture = { memberA: a, memberB: b, ptA: ptIds[0].MaNV, ptB: ptIds[1].MaNV, maCa: slot.MaCa };
+  const staff = await query('Quản lý và giám đốc từ seed chung', `SELECT ns.MaNV,ns.MaCN_HienTai,cv.TenCV
+    FROM dbo.NHAN_SU ns JOIN dbo.CHUC_VU cv ON cv.MaChucVu=ns.MaChucVu
+    WHERE cv.TenCV=N'GiamDoc' OR (cv.TenCV=N'QuanLy' AND ns.MaCN_HienTai=@branch)
+    ORDER BY cv.TenCV,ns.MaNV;`, { branch: a.MaCN });
+  const manager = staff.find(s => s.TenCV === 'QuanLy');
+  const director = staff.find(s => s.TenCV === 'GiamDoc');
+  assert.ok(manager && director, 'Seed chung phải có quản lý và giám đốc thật.');
   const identities = [
     { username: 'task8-vy-member-a', kind: 'HoiVien', id: a.MaHV },
     { username: 'task8-vy-member-b', kind: 'HoiVien', id: b.MaHV },
     { username: 'task8-vy-pt-a', kind: 'NhanSu', id: ptIds[0].MaNV },
     { username: 'task8-vy-pt-b', kind: 'NhanSu', id: ptIds[1].MaNV },
+    { username: 'task8-vy-manager', kind: 'NhanSu', id: manager.MaNV },
+    { username: 'task8-vy-director', kind: 'NhanSu', id: director.MaNV },
   ];
   for (const identity of identities) { identity.password = randomBytes(24).toString('base64url'); identity.passwordHash = await hashPassword(identity.password); }
   apiServer = createServer();
@@ -142,7 +157,7 @@ try {
   process.chdir(frontend);
   const { createServer: createViteServer } = await import(pathToFileURL(join(frontend, 'node_modules/vite/dist/node/index.js')));
   vite = await createViteServer({ root: frontend, configFile: join(frontend, 'vite.config.js'), cacheDir: join(workTemp, 'vite-cache'),
-    logLevel: 'error', server: { host: '127.0.0.1', port: 0, strictPort: false,
+    logLevel: 'error', server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false,
       proxy: { '/api': { target: `http://127.0.0.1:${apiServer.address().port}`, changeOrigin: true } } } });
   await vite.listen();
   const origin = `http://127.0.0.1:${vite.httpServer.address().port}`;
@@ -239,6 +254,8 @@ try {
   assert.deepEqual(updated, added); assert.equal(updatedMeasure.BMI, 23.53); assert.equal(updatedMeasure.CanNang, 68);
   await ptA.getByTestId(`inbody-row-${inbody}`).filter({ hasText: '23.53' }).waitFor();
   await capture(ptA, '05-sua-inbody-cookie'); await note('Sửa cùng InBody qua React/cookie: BMI 23,53, không tạo thêm buổi/hoa hồng/lần đo', { state: updated, measure: updatedMeasure });
+  await verifyPtExtensions({ memberA, memberB, ptA, ptB, a, b, day, session, schedule,
+    ptId: identities[2].id, identities, login, api, denied, query, note, state, capture, posted });
   const raceDay = new Date(day + 'T00:00:00Z'); raceDay.setUTCDate(raceDay.getUTCDate() + 1);
   const raceDate = raceDay.toISOString().slice(0, 10);
   const beforeRace = await snapshot('Trước hai cookie tranh ca');
@@ -261,6 +278,10 @@ try {
     'web/backend/src/modules/pt/router.mjs','web/backend/src/modules/pt/repository.mjs','web/backend/src/modules/pt/errors.mjs','web/backend/src/modules/pt/validation.mjs',
     'web/frontend/src/features/hoi-vien/DatLichPTTab.jsx','web/frontend/src/features/hoi-vien/api-pt.js','web/frontend/src/features/pt/PtPage.jsx',
     'web/frontend/src/features/pt/api.js','web/frontend/src/features/pt/client.js','web/frontend/src/features/auth-mode.js',
+    'web/backend/test/pt-extensions-browser.mjs','web/frontend/src/features/pt/PtExtensionTabs.jsx',
+    'web/frontend/src/features/pt/MucTieuTapLuyenTab.jsx','web/frontend/src/features/hoi-vien/HoiVienPage.jsx',
+    'web/frontend/src/features/bao-cao/BaoCaoPage.jsx','sql/04-procedure-function/task7-truy-van-pt.sql',
+    'sql/04-procedure-function/task7-muc-tieu-pt.sql','web/backend/src/modules/pt/quyen-service-pt.sql',
     'sql/04-procedure-function/sp-dat-lich-hen-pt.sql','sql/04-procedure-function/sp-huy-lich-hen-pt.sql',
     'sql/04-procedure-function/sp-hoan-thanh-buoi-pt.sql','sql/04-procedure-function/sp-luu-inbody.sql','sql/05-trigger/task7-bao-ve-pt.sql',
   ];

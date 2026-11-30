@@ -25,8 +25,8 @@ Mở [FitLife Hub](http://127.0.0.1:5173). Mặc định giao diện dùng đăn
 | **Quyên** | Bán Gói Dịch Vụ | `src/features/ban-goi/api.js` | KB3: Bán gói mới, Gia hạn, Vé Spa lẻ, Voucher, Hóa đơn |
 | **Huy** | Check-in & Hội viên | `src/features/check-in/api.js` | KB1: Cổng kiểm soát QR |
 | **Huy** | Hội viên | `src/features/hoi-vien/api.js` | KB7: Gói sở hữu, lịch sử check-in, buổi tập, đánh giá và xem InBody |
-| **Vỹ** | Đặt/Hủy lịch PT | `src/features/hoi-vien/api-pt.js` | KB2: Lịch hẹn, ca trống, đặt/hủy PT |
-| **Vỹ** | PT | `src/features/pt/api.js` | KB6: Lịch dạy, Hoàn thành buổi tập, InBody |
+| **Vỹ** | Đặt/Hủy lịch PT, mục tiêu | `src/features/hoi-vien/api-pt.js` | KB2: Hồ sơ PT, lịch hẹn, ca trống, đặt/hủy; CN20: mục tiêu/InBody gần nhất |
+| **Vỹ** | PT | `src/features/pt/api.js` | KB6: Lịch dạy, hoàn thành/sửa tiến độ, InBody; CN08/09: hiệu suất; CN10: học viên |
 | **Mỹ** | Báo cáo | `src/features/bao-cao/api.js` | KB4,5,8: Lấp đầy, Doanh thu, 12 CN 6 tháng, Hoa hồng |
 
 ---
@@ -41,7 +41,16 @@ Chế độ token dùng biến trong [.env.example](.env.example). Có thể đ�
 - **Vỹ** sửa [DatLichPTTab.jsx](src/features/hoi-vien/DatLichPTTab.jsx) và [api-pt.js](src/features/hoi-vien/api-pt.js): toàn bộ tab đặt/hủy PT, gồm state, tải lịch hẹn, ca trống và xử lý đặt/hủy.
 - Trang cha truyền `maHV` và `dsGoi` cho chế độ mock. Khi gọi API thật, tab PT tự lấy danh tính từ `/api/pt/session` và đăng ký từ `/api/pt/dang-ky`; không dùng gói mock của trang cha để đặt lịch.
 - Tab PT được giữ mount và ẩn bằng `hidden` khi chọn tab khác để giữ ngày, gói, ca đang chọn và trạng thái lịch hẹn.
+- [Mục tiêu tập luyện CN20](src/features/pt/MucTieuTapLuyenTab.jsx) thuộc Vỹ, được nhúng bằng một tab riêng trong trang Hội viên; tạo/sửa và tự cập nhật trạng thái, đối chiếu InBody gần nhất. CN09/CN10 mở ở trang PT; CN08 nhúng trong trang Báo cáo. Các tab này gọi API thật trong chế độ đăng nhập chung, không lấy số liệu mẫu khi API lỗi.
 - Phần Huy cấu hình bằng `VITE_HUY_*`; `api-pt.js` giữ cấu hình riêng của Vỹ. Khi Vỹ dùng mock, tab PT vẫn có gói minh họa mà không cần API Huy. Khi Vỹ tắt mock, tab PT tự lấy phiên và đăng ký từ API PT, không phụ thuộc trạng thái kết nối Huy. Tab PT thật vẫn mở được khi tài khoản demo của khung chưa có MaHV.
+
+Kiểm thử các phần bổ sung của Vỹ từ `web/frontend`:
+
+```powershell
+node --test --test-concurrency=1 test/pt-workspace.test.mjs test/pt-member-pages.test.mjs
+```
+
+Ngày 30/11/2026: 14/14 ca mới đạt; hồi quy `npm run test:huy` 35/35 và màn báo cáo 1/1 đạt; build thành công. [Minh chứng trình duyệt và SQL thật](../../docs/bao-cao/images/task8-vy/2026-11-30/bo-sung-pt/manifest.json) có 21 ca/75 truy vấn/11 ảnh, gồm cả các luồng PT trước đây. Xem [hợp đồng API và cách chạy lại](../backend/README.md#hợp-đồng-api).
 
 ### Kiểm thử PT với token Bearer
 

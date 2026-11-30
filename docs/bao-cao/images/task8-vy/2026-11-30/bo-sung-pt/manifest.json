@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "database": "FitLife_Task8_PT_Chung_38192acc4d0d4c7dbbe055e298a1684a",
+  "sqlServer": {
+    "Version": "16.0.1220.3",
+    "Edition": "Express Edition (64-bit)",
+    "Compatibility": 160
+  },
+  "cases": 21,
+  "sqlQueries": 75,
+  "screenshots": 11,
+  "files": [
+    "doi-soat-sql.json",
+    "runner.log",
+    "cleanup.json",
+    "01-dat-lich-cookie.png",
+    "02-huy-lich-cookie.png",
+    "03-hoan-thanh-cookie.png",
+    "04-inbody-cookie.png",
+    "05-sua-inbody-cookie.png",
+    "06-ho-so-pt.png",
+    "07-sua-tien-do.png",
+    "08-hieu-suat-ca-nhan.png",
+    "09-hoc-vien-phu-trach.png",
+    "10-muc-tieu-tap-luyen.png",
+    "11-hieu-suat-chi-nhanh.png"
+  ],
+  "sourceFiles": [
+    {
+      "path": "sql/01-schema/Final.sql",
+      "sha256": "b7c7ef7769bdcbfcf3f8965b65f58b4048a107849263d12dfeed1b5111c6ce04"
+    },
+    {
+      "path": "scripts/nap-task5-chung.ps1",
+      "sha256": "c19c98961a429198c089b3f0be04b825592e8fe6f5288ae9da8e84d123760a5b"
+    },
+    {
+      "path": "scripts/test-task8-pt-seed-chung.ps1",
+      "sha256": "0f43a40300393f272ee936aee1cfbc0ad9450df0783cb1215f951ba2207676eb"
+    },
+    {
+      "path": "web/backend/test/pt-seed-chung-browser.mjs",
+      "sha256": "fefbeedb97bd38613c75e5e866e16c14027dc7d8c2e52e190288be997715fc37"
+    },
+    {
+      "path": "web/backend/src/app.mjs",
+      "sha256": "7cf79596af0729aa8c8b2779e231d9427da69764e1799d0d2009af2809919d8f"
+    },
+    {
+      "path": "web/backend/src/modules/auth/browser-session.mjs",
+      "sha256": "71d790b13cda018b9e477ebc2d6241cecebf6922d1c261d2261fcf1f5f96b084"
+    },
+    {
+      "path": "web/backend/src/modules/auth/accounts.mjs",
+      "sha256": "5c87b584794c1b62e7bf4956148de4997c70158df89c1281bc08b5836ae0cb19"
+    },
+    {
+      "path": "web/backend/src/db/session-repository.mjs",
+      "sha256": "ad9e9dc2c74f6c2b0b598425d09ad0efea815ffc7a467b479f40100aa0a6e3e6"
+    },
+    {
+      "path": "web/backend/src/modules/pt/router.mjs",
+      "sha256": "49edf1bf7f39d8c5de8bd74f1237a6042b273bd9cf7dbf1af280d1ac5d030edf"
+    },
+    {
+      "path": "web/backend/src/modules/pt/repository.mjs",
+      "sha256": "4db2f388028509b5fc189cfcd722de13307efcda223a10a988e4dd48ed8050d1"
+    },
+    {
+      "path": "web/backend/src/modules/pt/errors.mjs",
+      "sha256": "f62a68b3d20242e32c72819ade209f5fa2ecae18e41aa42f9b0c0b163c866466"
+    },
+    {
+      "path": "web/backend/src/modules/pt/validation.mjs",
+      "sha256": "bb0ba52c92d5fcaba5d0f75aadb5e70025951207fcdbc4efad276f46d1aac4f9"
+    },
+    {
+      "path": "web/frontend/src/features/hoi-vien/DatLichPTTab.jsx",
+      "sha256": "b6b566c966516b1695a6ab546d7316b70ebb50abb2ad5974129e8a0eda061c73"
+    },
+    {
+      "path": "web/frontend/src/features/hoi-vien/api-pt.js",
+      "sha256": "4d6a526e89dda930ae0e16428b932d0985b0f2e5485584899698a7fc7f95a12e"
+    },
+    {
+      "path": "web/frontend/src/features/pt/PtPage.jsx",
+      "sha256": "2ccfe7d8532c934cd1d767610a0fc8d7c531c5571720bfac1fe7d3986c9f44ae"
+    },
+    {
+      "path": "web/frontend/src/features/pt/api.js",
+      "sha256": "f8fe45a176b021691a0d44c59d20b48fb321142fea8a299a6777515dde95a7e4"
+    },
+    {
+      "path": "web/frontend/src/features/pt/client.js",
+      "sha256": "fa5eafa5f323be8a54fb78a24ce1874a779a92f3bb23f6862436c6772ca269d6"
+    },
+    {
+      "path": "web/frontend/src/features/auth-mode.js",
+      "sha256": "c037860a6526e7d973e3938dc97039ab10e3cf986db1915321bc3f7f7228d9e7"
+    },
+    {
+      "path": "web/backend/test/pt-extensions-browser.mjs",
+      "sha256": "29011734901b1d40aa8ae78d14f009b29bbc9513bf63366ba31284984c52f195"
+    },
+    {
+      "path": "web/frontend/src/features/pt/PtExtensionTabs.jsx",
+      "sha256": "b0f646b62eb7e190753c4f417002959b4198cb230838a660172c5acc5366fc90"
+    },
+    {
+      "path": "web/frontend/src/features/pt/MucTieuTapLuyenTab.jsx",
+      "sha256": "013005fa31584b63d2d05945eaf9725c07045832c3d82bd95a423dd3a748d4bf"
+    },
+    {
+      "path": "web/frontend/src/features/hoi-vien/HoiVienPage.jsx",
+      "sha256": "5c02b7e4fece78e7878f43cb6627e4d7c2d85fc100f88a74cc262c6f201d3c99"
+    },
+    {
+      "path": "web/frontend/src/features/bao-cao/BaoCaoPage.jsx",
+      "sha256": "310be8809845be3b05a316124131fc1ccf6698446954479580412e22c38664ad"
+    },
+    {
+      "path": "sql/04-procedure-function/task7-truy-van-pt.sql",
+      "sha256": "7f4eee2d871137aac2bbcc85626a91c7f1671f5572d1648f4e09457e3aa81980"
+    },
+    {
+      "path": "sql/04-procedure-function/task7-muc-tieu-pt.sql",
+      "sha256": "9a03e065a1d99fa63a3050df180df2220c3d3a303eaae3d0bbaa8ffba1177d3c"
+    },
+    {
+      "path": "web/backend/src/modules/pt/quyen-service-pt.sql",
+      "sha256": "847a698ce40443fa26258e0810ab6a193c8a2259fdde5492c31ab58b163f41b0"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-dat-lich-hen-pt.sql",
+      "sha256": "b035d4420473000cd1d7c4edbd7ebbc4fecfe5686b3d4c5b5e43db343ad72aec"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-huy-lich-hen-pt.sql",
+      "sha256": "649c452302207f27c0ddc59f19f5b0d894b880656de9a0830af437efd9276771"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-hoan-thanh-buoi-pt.sql",
+      "sha256": "6c48a3842f7c0b1fde408be2a285cd3febc7b134a65817fd3938795ff9c07932"
+    },
+    {
+      "path": "sql/04-procedure-function/sp-luu-inbody.sql",
+      "sha256": "bcc061548d8976651a3817409e5c09971d3e4e3e73e67df7e62306dcac092a73"
+    },
+    {
+      "path": "sql/05-trigger/task7-bao-ve-pt.sql",
+      "sha256": "888278d7184735503afa2d76bea54e64c686e5d9864e1c258bb3f96599617ad9"
+    }
+  ]
+}
