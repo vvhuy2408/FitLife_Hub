@@ -3,6 +3,7 @@ import { Clock, Dumbbell, Activity, Star } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import Modal from '../../components/Modal'
 import DatLichPTTab from './DatLichPTTab'
+import MucTieuTapLuyenTab from '../pt/MucTieuTapLuyenTab'
 import {
   getDangKyGoi, getLichSuCheckIn,
   getBuoiTap, guiDanhGia, getInBody, USE_MOCK,
@@ -24,6 +25,7 @@ const TABS = [
   'Đặt & Hủy lịch Spa (CN06)',
   'Gia hạn gói (CN03)',
   'Loyalty & Đổi Voucher (CN12, CN13)',
+  'Mục tiêu tập luyện (CN20)',
 ]
 const EMPTY_PT_PACKAGES = []
 const NHAN_HIEU_LUC = {
@@ -154,7 +156,7 @@ export default function HoiVienPage() {
       {/* Tabs */}
       <div className="card overflow-hidden">
         <div className="flex gap-1 p-2 border-b border-slate-100">
-          {TABS.slice(0, commonAuth ? 5 : TABS.length).map((t, i) => (
+          {TABS.map((t, i) => commonAuth && i === 5 ? null : (
             <button key={i} onClick={() => setActiveTab(i)}
               className={`tab-btn flex-1 ${activeTab === i ? 'active' : ''}`}>{t}</button>
           ))}
@@ -164,7 +166,7 @@ export default function HoiVienPage() {
           {/* Giữ tab PT được mount để không mất lựa chọn khi chuyển tab. */}
           <div hidden={activeTab !== 0}>
             {(!USE_PT_MOCK || currentAccount.MaHV)
-              ? <DatLichPTTab key={USE_PT_MOCK ? currentAccount.MaHV : 'pt-session'} maHV={currentAccount.MaHV} dsGoi={visible ? dsGoi : USE_PT_MOCK ? MOCK_DANG_KY : EMPTY_PT_PACKAGES} />
+              ? <DatLichPTTab key={USE_PT_MOCK ? currentAccount.MaHV : `pt-${currentAccount.id}-${session?.generation ?? 0}`} maHV={currentAccount.MaHV} dsGoi={visible ? dsGoi : USE_PT_MOCK ? MOCK_DANG_KY : EMPTY_PT_PACKAGES} />
               : <p className="text-sm text-slate-500">Chọn tài khoản hội viên để đặt lịch PT.</p>}
           </div>
 
@@ -263,6 +265,7 @@ export default function HoiVienPage() {
 
           {/* Tab 6: Loyalty & Đổi Voucher (CN12, CN13) */}
           {activeTab === 5 && <LoyaltyVaDoiVoucherTab />}
+          {activeTab === 6 && <MucTieuTapLuyenTab accountKey={`${currentAccount.id}-${currentAccount.MaHV}-${session?.generation ?? 0}`} />}
         </div>
       </div>
 

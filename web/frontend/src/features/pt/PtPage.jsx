@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Calendar, CheckCircle, Activity, Dumbbell, Plus, Edit } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
-import { USE_MOCK, getPtSession, getLichDayPT, hoanThanhBuoiTap, getInBodyBuoiTap, themInBody, capNhatInBody } from './api'
+import { USE_MOCK, getPtSession, getLichDayPT, hoanThanhBuoiTap, getInBodyBuoiTap, themInBody, capNhatInBody, capNhatTienDoBuoiTap } from './api'
 import { PtHieuSuatHoaHongTab, PtHocVienPhuTrachTab } from './PtExtensionTabs'
+import { useHuySession } from '../huy-session'
 
 const PT_SUB_TABS = [
   'Lịch dạy & InBody (KB6)',
@@ -16,7 +17,11 @@ const TRANG_THAI_COLOR = {
 }
 
 export default function PtPage() {
-  const { addToast, setApiLatency, currentAccount, commonAuth } = useApp()
+  const { addToast, setApiLatency, currentAccount } = useApp()
+  const sharedSession = useHuySession()
+  const ownerKey = `${currentAccount.id}:${sharedSession?.generation ?? 0}`
+  const ownerRef = useRef(ownerKey)
+  ownerRef.current = ownerKey
   const maHLV = currentAccount.MaHLV || 77704
   const [session, setSession] = useState(null)
   const [error, setError] = useState('')
@@ -29,6 +34,9 @@ export default function PtPage() {
   const [noiDungTap, setNoiDungTap] = useState('')
   const [ghiChuTienDo, setGhiChuTienDo] = useState('')
   const [hoanThanhLoading, setHoanThanhLoading] = useState(false)
+  const [editingProgress, setEditingProgress] = useState(false)
+  const [progressDraft, setProgressDraft] = useState({ noiDungTap: '', ghiChuTienDo: '' })
+  const [progressLoading, setProgressLoading] = useState(false)
 
   // InBody
   const [inBodyList, setInBodyList] = useState([])
@@ -40,13 +48,20 @@ export default function PtPage() {
   useEffect(() => {
     let active = true
     setSession(null)
+    setError('')
+    setSubTab(0)
+    setLichDayDs([])
+    setSelLich(null)
+    setHoanThanhLoading(false)
+    setInBodyLoading(false)
+    setProgressLoading(false)
     getPtSession().then(r => {
       if (!active) return
       if (r.success && r.data.role === 'PT') setSession(r.data)
       else setError(r.message || 'Cần đăng nhập bằng tài khoản PT.')
     })
     return () => { active = false }
-  }, [maHLV])
+  }, [maHLV, ownerKey])
 
   useEffect(() => {
     let active = true
@@ -67,7 +82,9 @@ export default function PtPage() {
     // Bản nháp chỉ thuộc lịch đang chọn; tránh ghi nội dung sang buổi khác.
     setNoiDungTap('')
     setGhiChuTienDo('')
-  }, [selLich?.MaLichHen])
+    setEditingProgress(false)
+    setProgressDraft({ noiDungTap: '', ghiChuTienDo: '' })
+  }, [selLich?.MaLichHen, ownerKey])
 
   useEffect(() => {
     let active = true
@@ -84,8 +101,9 @@ export default function PtPage() {
     return () => { active = false }
   }, [selLich])
 
-  async function reloadSchedule(maLichHen) {
+  async function reloadSchedule(maLichHen, expectedOwner = ownerKey) {
     const r = await getLichDayPT(session.maHLV, ngayTap)
+    if (ownerRef.current !== expectedOwner) return
     setLichDayDs(r.data || [])
     setSelLich((r.data || []).find(l => l.MaLichHen === maLichHen) || null)
     if (!r.success) setError(r.message)
@@ -93,9 +111,11 @@ export default function PtPage() {
 
   async function handleHoanThanh() {
     if (!selLich || selLich.TrangThai !== 'DaDat') return
+    const expectedOwner = ownerKey
     setError('')
     setHoanThanhLoading(true)
     const r = await hoanThanhBuoiTap(selLich.MaLichHen, { noiDungTap, ghiChuTienDo })
+    if (ownerRef.current !== expectedOwner) return
     if (r.success) {
       addToast({ type: 'success', title: 'Hoàn thành buổi tập', message: `Buổi tập MaLichHen ${selLich.MaLichHen} đã được xác nhận.` })
     } else {
@@ -109,19 +129,21 @@ export default function PtPage() {
       setSelLich(completed)
     } else {
       // Đọc lại cả sau timeout để xác định lệnh trước đã ghi hay chưa.
-      await reloadSchedule(selLich.MaLichHen)
+      await reloadSchedule(selLich.MaLichHen, expectedOwner)
     }
-    setHoanThanhLoading(false)
+    if (ownerRef.current === expectedOwner) setHoanThanhLoading(false)
   }
 
   async function handleThemInBody() {
     if (!selLich?.MaBuoiTap) return
+    const expectedOwner = ownerKey
     setError('')
     setInBodyLoading(true)
     const payload = { ...inBodyForm, maHV: selLich.MaHV, ghiChu: inBodyForm.ghiChu || null }
     const r = editingInBody
       ? await capNhatInBody(editingInBody.MaInBody, payload, selLich.MaBuoiTap)
       : await themInBody(selLich.MaBuoiTap, payload)
+    if (ownerRef.current !== expectedOwner) return
     if (r.success) {
       addToast({ type: 'success', message: editingInBody ? 'Đã cập nhật chỉ số InBody.' : 'Đã thêm chỉ số InBody.' })
       setEditingInBody(null)
@@ -131,9 +153,35 @@ export default function PtPage() {
       addToast({ type: 'error', message: r.message, code: r.code })
     }
     const saved = await getInBodyBuoiTap(selLich.MaBuoiTap)
+    if (ownerRef.current !== expectedOwner) return
     setInBodyList(saved.data || [])
     if (!saved.success) setError(saved.message)
     setInBodyLoading(false)
+  }
+
+  async function handleSaveProgress() {
+    if (selLich?.TrangThai !== 'HoanThanh' || !selLich.MaBuoiTap || progressLoading) return
+    const expectedOwner = ownerKey
+    setError('')
+    setProgressLoading(true)
+    const result = await capNhatTienDoBuoiTap(selLich.MaBuoiTap, progressDraft)
+    if (ownerRef.current !== expectedOwner) return
+    if (result.success) {
+      if (USE_MOCK) {
+        const updated = { ...selLich, NoiDungTap: progressDraft.noiDungTap, GhiChuTienDo: progressDraft.ghiChuTienDo }
+        setSelLich(updated)
+        setLichDayDs(previous => previous.map(row => row.MaLichHen === updated.MaLichHen ? updated : row))
+      } else await reloadSchedule(selLich.MaLichHen, expectedOwner)
+      if (ownerRef.current !== expectedOwner) return
+      setEditingProgress(false)
+      addToast({ type: 'success', message: 'Đã cập nhật nội dung và tiến độ buổi tập.' })
+    } else {
+      setError(result.message)
+      addToast({ type: 'error', message: result.message, code: result.code })
+      // Kể cả lỗi mạng, tải lại để xác định dữ liệu đã được lưu hay chưa.
+      if (!USE_MOCK) await reloadSchedule(selLich.MaLichHen, expectedOwner)
+    }
+    if (ownerRef.current === expectedOwner) setProgressLoading(false)
   }
 
   const isHoanThanh = selLich?.TrangThai === 'HoanThanh'
@@ -142,17 +190,18 @@ export default function PtPage() {
     <section data-testid="pt-workspace" className="bg-white p-4 rounded-xl">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <h2 className="font-bold text-slate-800">Lịch dạy và InBody · PT #{session?.maHLV || (USE_MOCK ? maHLV : '—')}</h2>
-        {!commonAuth && <div className="flex gap-1 bg-slate-100 p-1 rounded-xl">
+        <div className="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-xl">
           {PT_SUB_TABS.map((t, i) => (
-            <button key={i} onClick={() => setSubTab(i)}
+            <button data-testid={`pt-subtab-${i}`} key={i} disabled={hoanThanhLoading || inBodyLoading || progressLoading} onClick={() => setSubTab(i)}
               className={`tab-btn text-xs py-1.5 px-3 ${subTab === i ? 'active shadow-sm' : ''}`}>
               {t}
             </button>
           ))}
-        </div>}
+        </div>
       </div>
-      {subTab === 1 && <PtHieuSuatHoaHongTab maHLV={session?.maHLV || maHLV} />}
-      {subTab === 2 && <PtHocVienPhuTrachTab />}
+      {USE_MOCK && <p className="text-sm text-amber-800 mb-3">Đang xem dữ liệu minh họa.</p>}
+      {subTab === 1 && <PtHieuSuatHoaHongTab key={ownerKey} maHLV={session?.maHLV || maHLV} />}
+      {subTab === 2 && <PtHocVienPhuTrachTab key={ownerKey} maHLV={session?.maHLV || maHLV} />}
       {subTab === 0 && (
         <>
       {error && <p role="alert" className="text-red-700 text-sm mb-3">{error}</p>}
@@ -165,13 +214,13 @@ export default function PtPage() {
           </h2>
           <div className="mb-4">
             <label className="label">Chọn ngày</label>
-            <input data-testid="pt-date" aria-label="Ngày dạy" type="date" disabled={hoanThanhLoading || inBodyLoading} className="input-field" value={ngayTap} onChange={e => setNgayTap(e.target.value)} />
+            <input data-testid="pt-date" aria-label="Ngày dạy" type="date" disabled={hoanThanhLoading || inBodyLoading || progressLoading} className="input-field" value={ngayTap} onChange={e => setNgayTap(e.target.value)} />
           </div>
           <div className="space-y-2">
             {lichDayDs.length === 0 ? (
               <p className="text-sm text-slate-400 text-center py-4">Không có lịch dạy ngày này.</p>
             ) : lichDayDs.map(l => (
-              <button data-testid={`pt-lesson-${l.MaLichHen}`} key={l.MaLichHen} disabled={hoanThanhLoading || inBodyLoading}
+              <button data-testid={`pt-lesson-${l.MaLichHen}`} key={l.MaLichHen} disabled={hoanThanhLoading || inBodyLoading || progressLoading}
                 onClick={() => setSelLich(l)}
                 className={`w-full text-left p-4 rounded-xl border-2 transition-all
                   ${selLich?.MaLichHen === l.MaLichHen ? 'border-accent bg-accent-light' : 'border-slate-200 hover:border-accent/40'}`}
@@ -203,6 +252,18 @@ export default function PtPage() {
               <p>Buổi tập này đã hoàn thành.</p>
               <p className="text-slate-600 text-xs mt-2">Nội dung: {selLich.NoiDungTap || '—'}</p>
               <p className="text-slate-600 text-xs mt-1">Tiến độ: {selLich.GhiChuTienDo || '—'}</p>
+              {!editingProgress ? <button data-testid="progress-edit" className="btn-secondary mt-3" disabled={inBodyLoading} onClick={() => {
+                setProgressDraft({ noiDungTap: selLich.NoiDungTap || '', ghiChuTienDo: selLich.GhiChuTienDo || '' })
+                setEditingProgress(true)
+              }}>Sửa nội dung và tiến độ</button> : <div className="space-y-3 mt-3">
+                <label className="block"><span className="label">Nội dung buổi tập đã hoàn thành</span><textarea data-testid="progress-content" aria-label="Nội dung buổi tập đã hoàn thành" maxLength={500} className="input-field" rows={2} disabled={progressLoading}
+                  value={progressDraft.noiDungTap} onChange={event => setProgressDraft(previous => ({ ...previous, noiDungTap: event.target.value }))} /></label>
+                <label className="block"><span className="label">Tiến độ buổi tập đã hoàn thành</span><textarea data-testid="progress-note" aria-label="Tiến độ buổi tập đã hoàn thành" maxLength={500} className="input-field" rows={2} disabled={progressLoading}
+                  value={progressDraft.ghiChuTienDo} onChange={event => setProgressDraft(previous => ({ ...previous, ghiChuTienDo: event.target.value }))} /></label>
+                <p className="text-xs text-slate-500">Cập nhật ghi chép không xác nhận hoàn thành lại và không trừ thêm buổi.</p>
+                <div className="flex gap-2"><button data-testid="progress-save" className="btn-primary" disabled={progressLoading} onClick={handleSaveProgress}>{progressLoading ? 'Đang lưu…' : 'Lưu nội dung và tiến độ'}</button>
+                  <button className="btn-secondary" disabled={progressLoading} onClick={() => setEditingProgress(false)}>Hủy chỉnh sửa</button></div>
+              </div>}
             </div>
           ) : (
             <>
@@ -248,7 +309,7 @@ export default function PtPage() {
             ].map(([lbl, key, type]) => (
               <div key={key}>
                 <label className="label">{lbl}</label>
-                <input data-testid={`inbody-${key}`} aria-label={lbl} type={type} step={type === 'number' ? '0.01' : undefined} className="input-field" disabled={!isHoanThanh || inBodyLoading}
+                <input data-testid={`inbody-${key}`} aria-label={lbl} type={type} step={type === 'number' ? '0.01' : undefined} className="input-field" disabled={!isHoanThanh || inBodyLoading || progressLoading}
                   value={inBodyForm[key]} onChange={e => setInBodyForm(f => ({ ...f, [key]: e.target.value }))} />
               </div>
             ))}
@@ -263,17 +324,17 @@ export default function PtPage() {
           </div>
           <div className="mb-4">
             <label className="label">Ghi chú</label>
-            <input data-testid="inbody-ghiChu" aria-label="Ghi chú InBody" maxLength={255} className="input-field" value={inBodyForm.ghiChu} disabled={!isHoanThanh || inBodyLoading}
+            <input data-testid="inbody-ghiChu" aria-label="Ghi chú InBody" maxLength={255} className="input-field" value={inBodyForm.ghiChu} disabled={!isHoanThanh || inBodyLoading || progressLoading}
               onChange={e => setInBodyForm(f => ({ ...f, ghiChu: e.target.value }))} placeholder="Ghi chú thêm..." />
           </div>
           <div className="flex gap-2">
             <button data-testid="inbody-submit" className="btn-primary flex items-center gap-2 flex-1"
-              onClick={handleThemInBody} disabled={!isHoanThanh || inBodyLoading}>
+              onClick={handleThemInBody} disabled={!isHoanThanh || inBodyLoading || progressLoading}>
               <Plus className="w-4 h-4" />
-              {editingInBody ? 'Cập nhật lần đo (PUT)' : 'Thêm lần đo (POST)'}
+              {editingInBody ? 'Cập nhật lần đo' : 'Thêm lần đo'}
             </button>
             {editingInBody && (
-              <button className="btn-secondary" onClick={() => { setEditingInBody(null); setInBodyForm({ ngayDo: '', chieuCao: '', canNang: '', tyLeMoPBF: '', khoiLuongCoSMM: '', ghiChu: '' }) }}>
+              <button className="btn-secondary" disabled={inBodyLoading || progressLoading} onClick={() => { setEditingInBody(null); setInBodyForm({ ngayDo: '', chieuCao: '', canNang: '', tyLeMoPBF: '', khoiLuongCoSMM: '', ghiChu: '' }) }}>
                 Hủy
               </button>
             )}
@@ -299,7 +360,7 @@ export default function PtPage() {
                       <td>{ib.KhoiLuongCo_SMM}</td>
                       <td><span className="badge bg-blue-100 text-blue-700">{ib.BMI}</span></td>
                       <td>
-                        <button data-testid={`inbody-edit-${ib.MaInBody}`} aria-label={`Sửa lần đo ${ib.MaInBody}`} disabled={inBodyLoading} className="text-accent hover:text-emerald-700" onClick={() => {
+                        <button data-testid={`inbody-edit-${ib.MaInBody}`} aria-label={`Sửa lần đo ${ib.MaInBody}`} disabled={inBodyLoading || progressLoading} className="text-accent hover:text-emerald-700" onClick={() => {
                           setEditingInBody(ib)
                           setInBodyForm({
                             ngayDo: ib.NgayDo, chieuCao: ib.ChieuCao, canNang: ib.CanNang,

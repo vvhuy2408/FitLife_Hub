@@ -10,14 +10,14 @@ Xem [hướng dẫn đăng nhập chung](docs/dang-nhap-demo.md) để chạy de
 - `src/db/database.mjs`: kết nối SQL Server và pool dùng chung.
 - `src/modules/auth/`, `src/middleware/auth.mjs`: xác thực phiên trình duyệt và token Bearer. Hồ sơ và công tác hiện tại được đối chiếu qua `src/db/session-repository.mjs`.
 - `src/scripts/create-demo-account.mjs`: tạo danh tính thử local.
-- `src/modules/pt/`: đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody của Vỹ; có script quyền dịch vụ.
+- `src/modules/pt/`: đặt/hủy, hồ sơ PT, lịch dạy, hoàn thành/sửa tiến độ, InBody, hiệu suất CN08/CN09, học viên CN10 và mục tiêu CN20 của Vỹ; có script quyền dịch vụ.
 - `src/modules/check-in/`, `src/modules/hoi-vien/`: check-in, gói đang sở hữu, lịch sử và đánh giá của Huy; xem [hợp đồng và ca thử Huy](docs/huy.md).
 - `src/modules/ban-goi/`: bán gói tại quầy và gia hạn Online của Quyên (`/api/ban-goi`); xem [hướng dẫn Quyên](docs/quyen.md).
 - `src/modules/bao-cao/`: báo cáo và nhân sự của Mỹ. Xem phần quyền báo cáo bên dưới.
 - `src/config/`, `src/utils/`: vị trí cấu hình và tiện ích dùng chung khi cần.
 - `test/`: bộ kiểm thử API, HTTP/SQL và UI; không chứa token hoặc cấu hình thật.
 
-Nguồn nghiệp vụ: [báo cáo đang làm](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md), [đặc tả](../../docs/dac-ta/Dac_Ta_Nghiep_Vu_FitLife_Hub.md) và [SQL Task 6/7 PT](../../sql/04-procedure-function/huong-dan-task7-pt.md). Vỹ bàn giao đặt/hủy PT, lịch dạy, hoàn thành buổi và InBody. API lịch sử/đánh giá thuộc Huy; Mỹ làm giao diện và ghép web chung.
+Nguồn nghiệp vụ: [báo cáo đang làm](../../docs/bao-cao/Bao_Cao_Template_FitLife_Hub.md), [đặc tả](../../docs/dac-ta/Dac_Ta_Nghiep_Vu_FitLife_Hub.md) và [SQL Task 6/7 PT](../../sql/04-procedure-function/huong-dan-task7-pt.md). Module Vỹ nối các luồng PT, InBody, hiệu suất, học viên và mục tiêu vào API chung. API lịch sử/đánh giá thuộc Huy; tab CN08 của Vỹ được nhúng trong trang báo cáo chung.
 
 ## Quyền báo cáo và nhân sự
 
@@ -42,7 +42,15 @@ Tiền tố `/api/pt`. Thành công trả `{ "data": ... }`; lỗi trả `{ "err
 
 | Method và đường dẫn | Vai trò | Query/body | Đầu ra chính |
 | :--- | :--- | :--- | :--- |
-| `GET /session` | Hội viên/PT | Không | `{role,maHV}` hoặc `{role,maHLV}` đã xác thực |
+| `GET /session` | Hội viên/PT/Quản lý/Giám đốc | Không | Danh tính đã xác thực: `role`, `maHV` hoặc `maHLV`, hoặc `maNV`/`maCN` |
+| `GET /ho-so` | Hội viên | `maCN`, `ngayTap` | Hồ sơ PT công tác đúng chi nhánh/ngày: tên, hạng, trạng thái, chi nhánh; không quản lý chuyên môn/chứng chỉ |
+| `PUT /buoi-tap/:maBuoiTap/tien-do` | PT | `{noiDungTap?,ghiChuTienDo?}` | Sửa buổi đã hoàn thành của mình; không trừ buổi/ghi hoa hồng lần nữa |
+| `GET /hieu-suat` | PT | `nam`, `thang`, `ngayBaoCao?` | `{tongHop,theoChiNhanh}`; hiệu suất/hoa hồng tháng, KPI 90 ngày riêng; chưa đánh giá trả `null` |
+| `GET /hoc-vien` | PT | `ngayXem?` | Học viên có gói còn buổi khả dụng, đúng quan hệ PT; kèm tiến độ gần nhất |
+| `GET /hieu-suat-chi-nhanh` | Quản lý/Giám đốc | `maCN`, `nam`, `thang`, `ngayBaoCao?` | CN08; quản lý chỉ xem chi nhánh trong principal, SQL kiểm lại người xem |
+| `GET /muc-tieu` | Hội viên | Không | `{mucTieu,inBodyGanNhat}` của chính mình |
+| `POST /muc-tieu` | Hội viên | Body mục tiêu bên dưới | 201; tạo trạng thái `DangThucHien` |
+| `PUT /muc-tieu/:maMucTieu` | Hội viên | Body mục tiêu bên dưới | Cập nhật mục tiêu của mình; không tự suy trạng thái từ InBody |
 | `GET /dang-ky` | Hội viên | Không | Đăng ký PT đang hoạt động, còn buổi; `MaDK`, `TenGoi`, `MaCN`, `TenCN`, `NgayBatDau`, `SoBuoiConLai`, `SoBuoiDaDat`, `SoBuoiKhaDung` |
 | `GET /lich-hen` | Hội viên | `tuNgay`, `denNgay` | Lịch của mình trong khoảng tối đa 93 ngày, gồm ngày/giờ/PT/trạng thái |
 | `GET /ca-trong` | Hội viên | `maDK`, `ngayTap` | PT/ca trống tại chi nhánh suy từ đăng ký đúng chủ: `MaHLV`, `HoTen`, `MaCa`, `TenCa`, `GioBatDau`, `GioKetThuc` |
@@ -72,9 +80,13 @@ ID trong JSON là số nguyên dương thuộc `INT`; ngày có dạng `YYYY-MM-
 
 HTTP 400: đầu vào sai; 401: chưa xác thực; 403: sai quyền/chủ thể; 404: không tìm thấy; 409: xung đột trạng thái/điều kiện nghiệp vụ; 503: kết nối/timeout. Giữ `error.code` để đối chiếu ca thử và hiển thị `error.message` tiếng Việt; không hiện raw exception hoặc câu SQL.
 
+Body mục tiêu: `{loaiMucTieu,canNangMucTieu:null|number,hanHoanThanh:null|"YYYY-MM-DD",trangThai}`. Loại là `Giảm mỡ`, `Tăng cơ` hoặc `Giữ dáng`; cân nặng nếu có phải dương, tối đa 999,99 và hai chữ số thập phân. Trạng thái sửa là `DangThucHien`, `DatDuoc` hoặc `Huy`; tạo mới chỉ nhận `DangThucHien`. Không gửi `maHV`/`maHLV`/`maNguoiXem` để tự nhận danh tính. Mục tiêu không tồn tại và mục tiêu của người khác cùng trả 404.
+
+Giao diện đăng nhập chung mở thêm CN09/CN10 ở trang PT, CN20 ở trang Hội viên và CN08 ở trang Báo cáo. CN08/CN09/CN10 gọi API thật; lỗi API không thay bằng dữ liệu mẫu. Kỳ tháng dùng ngày tập; KPI dùng cửa sổ ngày báo cáo trừ 89 đến ngày báo cáo. Hoa hồng đọc số đã ghi, chưa phải bảng chốt lương.
+
 ## Ghép module vào backend chung
 
-[Router](src/modules/pt/router.mjs) xuất `createPtRouter({repository,authenticate})`. Middleware của web chung xác thực session/token rồi gắn `req.principal={role:'HoiVien',maHV}` hoặc `{role:'PT',maHLV}`. Không lấy mã người gọi/vai trò từ body, query hoặc header tự khai. Riêng `maHLV` khi đặt là PT được chọn; `maHV` của InBody là học viên được đo, được SP kiểm tra lại.
+[Router](src/modules/pt/router.mjs) xuất `createPtRouter({repository,authenticate})`. Middleware của web chung xác thực session/token rồi gắn `req.principal={role:'HoiVien',maHV}`, `{role:'PT',maHLV}`, `{role:'QuanLy',maNV,maCN}` hoặc `{role:'GiamDoc',maNV}`. Không lấy mã người gọi/vai trò từ body, query hoặc header tự khai. Riêng `maHLV` khi đặt là PT được chọn; `maHV` của InBody là học viên được đo, được SP kiểm tra lại.
 
 Mỹ dùng pool chung hoặc [connectDatabase()](src/db/database.mjs), tạo repository bằng cùng driver module rồi mount sau JSON parser:
 
@@ -104,7 +116,7 @@ Copy-Item .env.example .env
 
 Điền `.env` theo CSDL thật. Mẫu dùng Windows Authentication tại `.\MSSQL2022`; trust chứng chỉ chỉ dùng cho máy local có chứng chỉ tự ký. SQL login dùng `MSSQL_DRIVER=tedious`, trusted connection `false`, `MSSQL_USER`/`MSSQL_PASSWORD`; nếu dùng `MSSQL_PORT` thì đặt server là host, không kèm instance. `MSSQL_PORT` chưa áp dụng nhánh Windows Authentication.
 
-DBA cấp user dịch vụ vào [role service PT](src/modules/pt/quyen-service-pt.sql): SELECT chín bảng và EXECUTE sáu SP, không cấp DML trực tiếp. Mã hội viên/PT phải lấy từ seed Quyên bàn giao. Để thử module PT, tạo token bằng các lệnh sau sau khi thay mã ví dụ:
+DBA cấp user dịch vụ vào [role service PT](src/modules/pt/quyen-service-pt.sql): SELECT chín bảng và EXECUTE 13 SP (gồm bảy SP bổ sung), không cấp DML trực tiếp. Mã hội viên/PT phải lấy từ seed Quyên bàn giao. Để thử module PT, tạo token bằng các lệnh sau sau khi thay mã ví dụ:
 
 ```powershell
 npm run account -- HoiVien 101
@@ -123,10 +135,18 @@ npm test
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt.ps1
 ```
 
-`npm test` giữ 23 ca backend/xác thực PT và thêm 16 ca API/client/ghép module Huy. Các ca PT gồm: phạm vi hội viên/PT, giả mạo ID, kiểu/ngày/độ dài/độ chính xác, mã lỗi và bind InBody. [Runner SQL](../../scripts/test-task8-pt.ps1) dựng CSDL GUID từ Final.sql, cài SP/trigger thật, nạp fixture, gọi HTTP rồi tự xóa đúng CSDL đó. [Log chạy lại ngày 23/11/2026](test/ket-qua-tich-hop.txt) có 16 ca con đạt (17 khi tính ca tổng): tranh ca một 201/một 409; hoàn thành 12→11 buổi, một chi tiết/một hoa hồng 8.333đ; thêm/sửa InBody không trừ thêm buổi hoặc tạo thêm hoa hồng. Phần cuối log ghi riêng kết quả bốn bước UI.
+Kết quả lịch sử ngày 23/11/2026: `npm test` khi đó giữ 23 ca backend/xác thực PT và thêm 16 ca API/client/ghép module Huy. Các ca PT gồm: phạm vi hội viên/PT, giả mạo ID, kiểu/ngày/độ dài/độ chính xác, mã lỗi và bind InBody. [Runner SQL](../../scripts/test-task8-pt.ps1) dựng CSDL GUID từ Final.sql, cài SP/trigger thật, nạp fixture, gọi HTTP rồi tự xóa đúng CSDL đó. [Log chạy lại ngày 23/11/2026](test/ket-qua-tich-hop.txt) có 16 ca con đạt (17 khi tính ca tổng): tranh ca một 201/một 409; hoàn thành 12→11 buổi, một chi tiết/một hoa hồng 8.333đ; thêm/sửa InBody không trừ thêm buổi hoặc tạo thêm hoa hồng. Phần cuối log ghi riêng kết quả bốn bước UI.
 Ngày 24/11/2026, chạy lại `npm test` đạt 23/23 ca backend/xác thực: phạm vi hội viên/PT, giả mạo ID, kiểu/ngày/độ dài/độ chính xác, mã lỗi và bind InBody. [Runner SQL](../../scripts/test-task8-pt.ps1) dựng CSDL GUID từ Final.sql, cài SP/trigger thật, nạp fixture, gọi HTTP rồi tự xóa đúng CSDL đó. [Log chạy lại ngày 24/11/2026](test/ket-qua-tich-hop.txt) có 16 ca con đạt (17 khi tính ca tổng): tranh ca một 201/một 409; hoàn thành 12→11 buổi, một chi tiết/một hoa hồng 8.333đ; thêm/sửa InBody không trừ thêm buổi hoặc tạo thêm hoa hồng. Phần cuối log ghi riêng kết quả bốn bước UI và ca chuyển ngày/chọn lại lịch để kiểm tra xóa bản nháp nội dung, tiến độ. Đã sửa màn PT xóa hai trường này khi đổi lịch, tránh ghi nhầm bản nháp sang buổi khác.
 
 Các kết quả ngày 23–24/11 trên dùng fixture/token riêng. Ngày **29/11/2026**, [runner seed chung và cookie](../../scripts/test-task8-pt-seed-chung.ps1) đã chạy form React hiện tại → `createApp`/các repository/pool chung → SQL Server 2022 Express `16.0.1220.3`, compatibility 160: **14/14 ca**, **31 truy vấn đối soát**, **5 ảnh**. Đã kiểm đặt/hủy, lịch dạy/hoàn thành, thêm/sửa InBody, quyền/sai chủ/gọi lặp và hai phiên cookie tranh ca; CSDL GUID, API/Vite/Edge/pool/cache đã dọn. Xem [kết quả và cách chạy lại](../../docs/bao-cao/images/task8-vy/2026-11-29/xac-nhan-final/ket-qua-thu.md).
+
+Ngày **30/11/2026**, đã nối đủ sáu nhóm web PT còn thiếu: hồ sơ, sửa tiến độ, CN08/09/10/20. Backend `npm test` đạt **121/121**, riêng PT **31/31**; frontend đạt **35/35** hồi quy Huy/PT và **15/15** mục tiêu/hồ sơ/hiệu suất/tiến độ/báo cáo. `npm run build` đạt, còn cảnh báo bundle lớn hơn 500 kB của app chung. [Lượt tích hợp mới](../../docs/bao-cao/images/task8-vy/2026-11-30/bo-sung-pt/manifest.json) đạt **21/21 ca, 75 truy vấn, 11 ảnh**; [đối soát gốc](../../docs/bao-cao/images/task8-vy/2026-11-30/bo-sung-pt/doi-soat-sql.json) giữ hash 31 nguồn/11 ảnh, sáu tài khoản thử chỉ tồn tại trong bộ nhớ. Đã xác nhận đổi tháng/năm/ngày báo cáo thực sự đổi truy vấn, tháng và KPI 90 ngày độc lập, mục tiêu nullable/đạt/hủy và quyền chéo bị chặn. Sửa tiến độ, InBody và mục tiêu không thay số buổi/hoa hồng. [Cleanup](../../docs/bao-cao/images/task8-vy/2026-11-30/bo-sung-pt/cleanup.json) xác nhận CSDL GUID đã xóa; không sửa CSDL có sẵn. CN10 lấy danh sách và tiến độ bằng hai lượt đọc, không cam kết snapshot chung khi có giao dịch đồng thời.
+
+Chạy lại toàn bộ phần Vỹ từ gốc repo; dùng thư mục mới để giữ nguyên minh chứng:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-task8-pt-seed-chung.ps1 -ServerInstance .\MSSQL2022 -EvidenceDirectory docs/bao-cao/images/task8-vy/chay-lai-pt
+```
 
 Bộ HTTP dùng Windows user đủ quyền; role service ở lượt fixture kiểm tra metadata bằng user WITHOUT LOGIN, chưa thử HTTP qua SQL service login ít quyền thật. Lượt mới xác nhận phần Vỹ trong app chung, chưa nghiệm thu đầy đủ năm vai trò. Không dùng thời gian kiểm thử làm benchmark Task 9.
 
