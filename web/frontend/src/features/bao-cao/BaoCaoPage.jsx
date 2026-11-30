@@ -68,7 +68,7 @@ export default function BaoCaoPage() {
 }
 
 function BaoCaoContent() {
-  const { addToast, setApiLatency, currentAccount, commonAuth } = useApp()
+  const { addToast, setApiLatency, currentAccount } = useApp()
   const isQuanLy = currentAccount?.role === 'QuanLy'
   const isGiamDoc = currentAccount?.role === 'GiamDoc'
 
@@ -359,7 +359,7 @@ function BaoCaoContent() {
     <div className="flex flex-col gap-4">
       {/* Sub-tabs */}
       <div className="flex flex-wrap gap-1 bg-white p-1 rounded-xl shadow-sm border border-slate-200">
-        {SUB_TABS.slice(0, commonAuth ? 10 : SUB_TABS.length).map((t, i) => (isGiamDoc || (i !== 1 && i !== 8)) && (
+        {SUB_TABS.map((t, i) => (isGiamDoc || (i !== 1 && i !== 8)) && (
           <button key={i} onClick={() => setSubTab(i)}
             className={`tab-btn flex-1 text-xs py-2 px-3 rounded-lg font-medium transition-all ${subTab === i ? 'active shadow-sm' : ''}`}>
             {t}

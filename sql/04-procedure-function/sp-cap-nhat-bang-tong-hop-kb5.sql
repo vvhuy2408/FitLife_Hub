@@ -1,5 +1,3 @@
-USE FitLifeHubDB;
-GO
 
 CREATE OR ALTER PROCEDURE dbo.sp_CapNhatBangTongHopKB5
     @TuNgay                     DATE = NULL,    -- Ngày bắt đầu đồng bộ (giờ VN UTC+7), NULL = hôm qua

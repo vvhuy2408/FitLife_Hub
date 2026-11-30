@@ -239,6 +239,22 @@ try {
     Reject "$p INSERT @P VALUES ($($f.SP2), 1), ($($f.SP1), -1); $call, @LoaiPhieu = N'DieuChinh', @LyDo = N'Hỏng';" 59622 'CN17: điều chỉnh làm tồn âm thì rollback cả phiếu, kể cả dòng hợp lệ (RB-DOM-09)'
     Reject "$p INSERT @P VALUES ($($f.SP3), -1); EXEC dbo.sp_LapPhieuKho @MaCN = $($f.CNB), @MaNV = $($f.NVB), @LoaiPhieu = N'DieuChinh', @DanhSach = @P, @LyDo = N'Mất', @MaPhieu = @Ma OUTPUT;" 59622 'CN17: giảm sản phẩm chưa có dòng tồn tại chi nhánh'
 
+    # CN17: tra cứu phiếu kho đã lập.
+    $set = QueryAll "EXEC dbo.sp_TraCuuPhieuKho @MaNV = $($f.NVA), @MaCN = $($f.CNA);"
+    $dau = @($set.Tables[0].Rows); $dong = @($set.Tables[1].Rows)
+    $pn = $dau | Where-Object { $_.MaPhieu -eq $maPhieuNhap }
+    Check ($pn -and $pn.LoaiPhieu -eq 'Nhap' -and [int]$pn.SoDong -eq 2 -and [int]$pn.TongTang -eq 8 -and [int]$pn.TongGiam -eq 0 -and @($dong | Where-Object { $_.MaPhieu -eq $maPhieuNhap }).Count -eq 2 -and @($dau | Where-Object { $_.MaPhieu -ne $maPhieuNhap -and $_.LoaiPhieu -eq 'DieuChinh' -and [int]$_.TongGiam -eq 15 }).Count -ge 1) 'CN17: tra cứu phiếu trả đầu phiếu (số dòng, tổng tăng/giảm) và dòng phiếu của chi nhánh'
+    $r = Rows "EXEC dbo.sp_TraCuuPhieuKho @MaNV = $($f.NVA), @MaCN = $($f.CNA), @LoaiPhieu = N'DieuChinh';"
+    Check ($r.Count -ge 1 -and @($r | Where-Object { $_.LoaiPhieu -ne 'DieuChinh' }).Count -eq 0) 'CN17: tra cứu lọc theo loại phiếu'
+    $r = Rows "EXEC dbo.sp_TraCuuPhieuKho @MaNV = $($f.NVA), @MaCN = $($f.CNA), @MaPhieu = $maPhieuNhap;"
+    Check ($r.Count -eq 1 -and [int]$r[0].MaPhieu -eq $maPhieuNhap) 'CN17: tra cứu theo mã phiếu'
+    Reject "EXEC dbo.sp_TraCuuPhieuKho @MaNV = $($f.QL), @MaCN = $($f.CNA);" 59633 'CN17: quản lý không xem phiếu kho (chỉ nhân viên bán hàng)'
+    Reject "EXEC dbo.sp_TraCuuPhieuKho @MaNV = $($f.NVB), @MaCN = $($f.CNA);" 59633 'CN17: NV CN B không xem phiếu kho CN A'
+    Reject "EXEC dbo.sp_TraCuuPhieuKho @MaNV = $($f.LT), @MaCN = $($f.CNA);" 59633 'CN17: lễ tân không xem phiếu kho'
+    Reject "EXEC dbo.sp_TraCuuPhieuKho @MaNV = $($f.GD), @MaCN = $($f.CNA);" 59633 'CN17: giám đốc không xem phiếu kho (theo dõi kho qua CN15)'
+    Reject "EXEC dbo.sp_TraCuuPhieuKho @MaNV = $($f.NVA), @MaCN = $($f.CNA), @TuNgay = '20261110', @DenNgay = '20261101';" 59631 'CN17: tra cứu phiếu với từ ngày sau đến ngày'
+    Reject "EXEC dbo.sp_TraCuuPhieuKho @MaNV = $($f.NVA), @MaCN = $($f.CNA), @LoaiPhieu = N'Xuat';" 59632 'CN17: tra cứu phiếu với loại phiếu sai'
+
     # Bán lẻ sau nhập kho: hóa đơn dùng đúng tồn mới (hồi quy sp_LapHoaDonBanLe).
     $before = [int](Scalar "SELECT SoLuongTon FROM dbo.TON_KHO WHERE MaCN = $($f.CNA) AND MaSP = $($f.SP4);")
     Sql "DECLARE @DS dbo.DS_SAN_PHAM_BAN, @MaHD INT; INSERT @DS VALUES ($($f.SP4), 2); EXEC dbo.sp_LapHoaDonBanLe @MaCN = $($f.CNA), @MaNV = $($f.NVA), @PhuongThucTT = N'TienMat', @DanhSachSP = @DS, @MaHD = @MaHD OUTPUT;"
@@ -360,6 +376,10 @@ INSERT dbo.CHI_TIEU_THANG_HOI_VIEN (MaHV, Nam, Thang, TongChiTieu) VALUES
     Check ($a.MaLoi -eq 0 -and $a.Data.Tables[0].Rows.Count -ge 1) 'Quyền/CN11: NV bán hàng tra tồn chi nhánh mình qua hd_api'
     $a = AsUser 'u_t7_nvban' "DECLARE @P dbo.DS_DONG_PHIEU_KHO, @Ma INT; INSERT @P VALUES ($($f.SP2), 4); EXEC hd_api.sp_LapPhieuKho @LoaiPhieu = N'Nhap', @DanhSach = @P, @MaPhieu = @Ma OUTPUT;"
     Check ($a.MaLoi -eq 0 -and [string](Scalar "SELECT TOP (1) CONCAT(MaCN, '|', MaNV) FROM dbo.PHIEU_KHO ORDER BY MaPhieu DESC;") -eq "$($f.CNA)|$($f.NVA)") "Quyền/CN17: phiếu kho lấy chi nhánh và người lập từ danh tính (lỗi: $($a.ThongBao))"
+    $a = AsUser 'u_t7_nvban' "EXEC hd_api.sp_TraCuuPhieuKho;"
+    Check ($a.MaLoi -eq 0 -and $a.Data.Tables[0].Rows.Count -ge 1) 'Quyền/CN17: NV bán hàng tra cứu phiếu kho chi nhánh mình qua hd_api'
+    $a = AsUser 'u_t7_letan' "EXEC hd_api.sp_TraCuuPhieuKho;"
+    Check ($a.MaLoi -eq 229) "Quyền/CN17: lễ tân không được cấp quyền tra cứu phiếu kho (lỗi $($a.MaLoi))"
     $a = AsUser 'u_t7_letan' "EXEC hd_api.sp_TraCuuTonKho;"
     Check ($a.MaLoi -eq 229) "Quyền/CN11: lễ tân không được cấp quyền tra tồn kho (lỗi $($a.MaLoi))"
     $a = AsUser 'u_t7_letan' "DECLARE @Ma INT; EXEC hd_api.sp_DoiDiemLayVoucher @MaUuDai = $($f.UD1), @MaDoi = @Ma OUTPUT;"

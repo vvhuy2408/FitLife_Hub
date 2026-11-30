@@ -8,6 +8,7 @@ import { createMemberRepository } from './modules/hoi-vien/repository.mjs';
 import { createBanGoiRepository } from './modules/ban-goi/repository.mjs';
 import { createBanLeRepository } from './modules/ban-le/repository.mjs';
 import { createBaoCaoRepository } from './modules/bao-cao/repository.mjs';
+import { createLoyaltyRepository } from './modules/loyalty/repository.mjs';
 import { createSessionRepository } from './db/session-repository.mjs';
 import { readAccounts, replacePassword } from './modules/auth/accounts.mjs';
 
@@ -39,12 +40,13 @@ try {
     banGoiRepository: createBanGoiRepository(pool, connection.sql),
     banLeRepository: createBanLeRepository(pool, connection.sql),
     baoCaoRepository: createBaoCaoRepository(pool, connection.sql),
+    loyaltyRepository: createLoyaltyRepository(pool, connection.sql),
     sessionRepository: createSessionRepository(pool, connection.sql),
   });
   const port = Number(process.env.PORT || 3000);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT không hợp lệ.');
   const server = app.listen(port, '127.0.0.1', () => {
-    process.stdout.write(`Backend local: http://127.0.0.1:${port}/api (PT, check-in, hội viên, bán gói, bán lẻ, báo cáo)\n`);
+    process.stdout.write(`Backend local: http://127.0.0.1:${port}/api (PT, check-in, hội viên, bán gói, bán lẻ, loyalty, báo cáo)\n`);
   });
   server.on('error', async () => {
     process.stderr.write('Không mở được cổng backend. Kiểm tra PORT.\n');

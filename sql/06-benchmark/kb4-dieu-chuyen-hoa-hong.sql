@@ -1,5 +1,3 @@
-USE FitLifeHubDB;
-GO
 
 /*
 CÁC TÌNH HUỐNG KIỂM THỬ (3/3 TEST CASES):

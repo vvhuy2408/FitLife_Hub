@@ -234,6 +234,82 @@ END;
 GO
 
 -- ============================================================
+-- 8. Hội viên tra cứu hóa đơn của mình, phân trang (30/11/2026)
+-- ============================================================
+-- Màn hội viên "Hóa đơn của tôi": mỗi trang @SoDong hóa đơn (mặc định 10), mới nhất trước,
+-- lọc ngay trong truy vấn để số trang và tổng tiền đúng với bộ lọc. Hóa đơn ở mọi chi nhánh
+-- (BR-REV01: chỉ của chính hội viên; API lấy @MaHV từ phiên). Chỉ đọc.
+-- Ngày lọc theo giờ Việt Nam, đổi sang mốc UTC để so trực tiếp NgayLap (SARGable).
+-- @TuKhoa là số: tìm đúng MaHD; còn lại: tìm trong tên chi nhánh hoặc tên voucher.
+-- Bảng 1: TongSo, TongThanhTien, SoTrang, Trang. Bảng 2: các hóa đơn của trang.
+-- Không sửa sp_HoaDonCuaHoiVien vì màn lễ tân đang dùng. Mã lỗi 59414–59417.
+CREATE OR ALTER PROCEDURE dbo.sp_TraCuuHoaDonCuaToi
+    @MaHV    INT,
+    @Trang   INT           = 1,
+    @SoDong  INT           = 10,
+    @KenhBan NVARCHAR(20)  = NULL,
+    @TuNgay  DATE          = NULL,
+    @DenNgay DATE          = NULL,
+    @TuKhoa  NVARCHAR(100) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @SoDong IS NULL OR @SoDong NOT BETWEEN 1 AND 50
+        THROW 59414, N'Số hóa đơn mỗi trang phải từ 1 đến 50.', 1;
+    IF @Trang IS NULL OR @Trang < 1
+        THROW 59415, N'Số trang phải từ 1 trở lên.', 1;
+    IF @KenhBan IS NOT NULL AND @KenhBan NOT IN (N'TaiQuay', N'Online')
+        THROW 59416, N'Kênh bán phải là TaiQuay hoặc Online.', 1;
+    IF @TuNgay IS NOT NULL AND @DenNgay IS NOT NULL AND @TuNgay > @DenNgay
+        THROW 59417, N'Từ ngày không được lớn hơn đến ngày.', 1;
+
+    SET @TuKhoa = NULLIF(LTRIM(RTRIM(@TuKhoa)), N'');
+    DECLARE @MaHDTim INT = TRY_CONVERT(INT, REPLACE(@TuKhoa, N'#', N''));
+    DECLARE @Mau NVARCHAR(400) = CASE WHEN @TuKhoa IS NULL OR @MaHDTim IS NOT NULL THEN NULL
+        ELSE N'%' + REPLACE(REPLACE(REPLACE(@TuKhoa, N'[', N'[[]'), N'%', N'[%]'), N'_', N'[_]') + N'%' END;
+    DECLARE @TuUTC  DATETIME2(0) = DATEADD(HOUR, -7, CAST(@TuNgay AS DATETIME2(0)));
+    DECLARE @DenUTC DATETIME2(0) = DATEADD(HOUR, -7, CAST(DATEADD(DAY, 1, @DenNgay) AS DATETIME2(0)));
+
+    -- Một hội viên chỉ có vài chục hóa đơn: lọc một lần vào biến bảng rồi đếm và cắt trang.
+    DECLARE @Loc TABLE (MaHD INT PRIMARY KEY, NgayLap DATETIME2(0) NOT NULL, ThanhTien DECIMAL(18,0) NOT NULL);
+    INSERT @Loc (MaHD, NgayLap, ThanhTien)
+    SELECT h.MaHD, h.NgayLap, h.ThanhTien
+    FROM dbo.HOA_DON h
+    JOIN dbo.CHI_NHANH cn ON cn.MaCN = h.MaCN
+    LEFT JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi
+    LEFT JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = dv.MaUuDai
+    WHERE h.MaHV = @MaHV
+      AND (@KenhBan IS NULL OR h.KenhBan = @KenhBan)
+      AND (@TuUTC IS NULL OR h.NgayLap >= @TuUTC)
+      AND (@DenUTC IS NULL OR h.NgayLap < @DenUTC)
+      AND (@TuKhoa IS NULL
+           OR (@MaHDTim IS NOT NULL AND h.MaHD = @MaHDTim)
+           OR (@Mau IS NOT NULL AND (cn.TenCN LIKE @Mau OR u.TenUuDai LIKE @Mau)))
+    OPTION (RECOMPILE);
+
+    DECLARE @TongSo INT = (SELECT COUNT(*) FROM @Loc);
+
+    -- Bảng 1: tổng theo bộ lọc
+    SELECT @TongSo AS TongSo,
+           ISNULL((SELECT SUM(ThanhTien) FROM @Loc), 0) AS TongThanhTien,
+           CASE WHEN @TongSo = 0 THEN 1 ELSE (@TongSo + @SoDong - 1) / @SoDong END AS SoTrang,
+           @Trang AS Trang, @SoDong AS SoDong;
+
+    -- Bảng 2: hóa đơn của trang, mới nhất trước
+    SELECT h.MaHD, DATEADD(HOUR, 7, h.NgayLap) AS NgayLapVN, h.MaCN, cn.TenCN,
+           h.KenhBan, h.PhuongThucTT, h.TongTien, h.GiamGia, h.ThanhTien,
+           h.MaDoi, u.TenUuDai AS TenVoucher
+    FROM @Loc l
+    JOIN dbo.HOA_DON h ON h.MaHD = l.MaHD
+    JOIN dbo.CHI_NHANH cn ON cn.MaCN = h.MaCN
+    LEFT JOIN dbo.DOI_VOUCHER dv ON dv.MaDoi = h.MaDoi
+    LEFT JOIN dbo.UU_DAI_VOUCHER u ON u.MaUuDai = dv.MaUuDai
+    ORDER BY l.NgayLap DESC, l.MaHD DESC
+    OFFSET (@Trang - 1) * @SoDong ROWS FETCH NEXT @SoDong ROWS ONLY;
+END;
+GO
+
+-- ============================================================
 -- Gọi thử trên FitLife_Task5_Chung (bỏ chú thích để chạy)
 -- ============================================================
 -- EXEC dbo.sp_TimHoiVienBanGoi @TuKhoa = N'0919300001';
@@ -242,4 +318,5 @@ GO
 -- EXEC dbo.sp_DangKyCoTheGiaHan @MaHV = 8;
 -- EXEC dbo.sp_XemHoaDon @MaHD = 1;
 -- EXEC dbo.sp_HoaDonCuaHoiVien @MaHV = 8, @MaCN = 1, @SoDong = 10;
+-- EXEC dbo.sp_TraCuuHoaDonCuaToi @MaHV = 8, @Trang = 2, @SoDong = 10, @KenhBan = N'TaiQuay';
 -- DECLARE @G dbo.DS_GOI_BAN; INSERT @G VALUES (1, 1); EXEC dbo.sp_KiemTraMuaMoiTronGoi @MaHV = 8, @DanhSachGoi = @G;

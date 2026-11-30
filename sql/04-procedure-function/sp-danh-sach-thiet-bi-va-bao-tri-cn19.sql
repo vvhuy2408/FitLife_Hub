@@ -1,5 +1,3 @@
-USE FitLifeHubDB;
-GO
 
 CREATE OR ALTER PROCEDURE dbo.sp_DanhSachThietBiVaBaoTri
     @MaNV               INT,                    -- Mã nhân sự yêu cầu tra cứu (bắt buộc)

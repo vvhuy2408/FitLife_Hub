@@ -94,6 +94,7 @@ test('Hội viên + voucher: gửi đúng payload, không hiện mã kỹ thuậ
     await act(async () => button(tree.root, 'Hội viên').props.onClick());
     await act(async () => tree.root.findByProps({ placeholder: 'Số điện thoại hoặc họ tên' }).props.onChange({ target: { value: '0919300001' } }));
     await act(async () => { await tree.root.findByProps({ 'aria-label': 'Tìm hội viên' }).props.onClick(); });
+    await act(async () => { await tree.root.findAllByType('button').find(b => b.props['aria-pressed'] !== undefined && text(b).includes('0919300001')).props.onClick(); });
     json = text(tree.toJSON());
     assert.ok(json.includes('Nguyễn Thu An') && json.includes('1.898 điểm') && json.includes('Giảm 100.000đ · HSD 27/12/2026'));
     await act(async () => tree.root.findByType('select').props.onChange({ target: { value: '6' } }));

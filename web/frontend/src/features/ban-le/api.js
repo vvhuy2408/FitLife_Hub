@@ -35,3 +35,30 @@ export function lapHoaDonBanLe(payload) {
 export function xemHoaDon(maHD, options) {
   return huyRequest(`/ban-le/hoa-don/${maHD}`, options)
 }
+
+/**
+ * sp_LapPhieuKho — CN17 lập phiếu nhập/điều chỉnh kho.
+ * payload = { loaiPhieu: 'Nhap'|'DieuChinh', lyDo?, danhSach: [{ maSP, soLuong }] }
+ * Chi nhánh và người lập do backend lấy từ phiên đăng nhập.
+ */
+export function lapPhieuKho(payload) {
+  return huyRequest('/ban-le/phieu-kho', { method: 'POST', body: payload })
+}
+
+/** sp_TraCuuPhieuKho — phiếu kho chi nhánh đang công tác; lọc ngày (YYYY-MM-DD), loại, mã phiếu. */
+export function traCuuPhieuKho({ tuNgay, denNgay, loaiPhieu, maPhieu } = {}, options) {
+  const q = new URLSearchParams()
+  for (const [k, v] of Object.entries({ tuNgay, denNgay, loaiPhieu, maPhieu })) if (v !== undefined && v !== null && v !== '') q.set(k, v)
+  const s = q.toString()
+  return huyRequest(`/ban-le/phieu-kho${s ? '?' + s : ''}`, options)
+}
+
+/** sp_BaoCaoTonKho — CN15; maCN chỉ giám đốc gửi, quản lý dùng chi nhánh của phiên. */
+export function baoCaoTonKho({ maCN, maDM, nguongSapHet } = {}, options) {
+  const q = new URLSearchParams()
+  if (maCN !== undefined) q.set('maCN', maCN)
+  if (maDM !== undefined) q.set('maDM', maDM)
+  if (nguongSapHet !== undefined) q.set('nguongSapHet', nguongSapHet)
+  const s = q.toString()
+  return huyRequest(`/ton-kho/bao-cao${s ? '?' + s : ''}`, options)
+}

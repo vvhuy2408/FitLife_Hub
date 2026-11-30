@@ -13,7 +13,8 @@ import { USE_MOCK as USE_PT_MOCK } from './api-pt'
 import { MOCK_DANG_KY } from '../../mock'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
-import { LoyaltyVaDoiVoucherTab } from './SpaLoyaltyTabs'
+import { DiemLoyaltyTab, LoyaltyTomTat, VoucherTab } from './LoyaltyTab'
+import HoaDonCuaToiTab from './HoaDonCuaToiTab'
 import DatLichSpaTab from './DatLichSpaTab'
 import GiaHanGoiTab from './GiaHanGoiTab'
 
@@ -24,7 +25,9 @@ const TABS = [
   'Buổi tập, Đánh giá & InBody',
   'Đặt & Hủy lịch Spa (CN06)',
   'Gia hạn gói (CN03)',
-  'Loyalty & Đổi Voucher (CN12, CN13)',
+  'Điểm Loyalty (CN12)',
+  'Voucher (CN13)',
+  'Hóa đơn của tôi',
   'Mục tiêu tập luyện (CN20)',
 ]
 const EMPTY_PT_PACKAGES = []
@@ -42,7 +45,7 @@ const NHAN_HOP_DONG = {
 }
 
 export default function HoiVienPage() {
-  const { addToast, setApiLatency, currentAccount, commonAuth } = useApp()
+  const { addToast, setApiLatency, currentAccount } = useApp()
   const session = useHuySession()
   const canRead = USE_MOCK || (session?.account.id === currentAccount.id && currentAccount.role === 'HoiVien')
   const maHV = canRead ? currentAccount.MaHV : null
@@ -50,6 +53,7 @@ export default function HoiVienPage() {
   const [range, setRange] = useState({ tuNgay: vnDay(Date.now() - 89 * 86400000), denNgay: vnDay(Date.now()) })
   const [draftRange, setDraftRange] = useState(range)
   const [reload, setReload] = useState(0)
+  const [loyaltyReload, setLoyaltyReload] = useState(0)
   const [loadError, setLoadError] = useState('')
   const [loading, setLoading] = useState(false)
   const [loadedFor, setLoadedFor] = useState(null)
@@ -119,6 +123,7 @@ export default function HoiVienPage() {
         <button className="btn-primary" disabled={loading}>{loading ? 'Đang tải...' : 'Tải lịch sử'}</button>
       </form>}
       {loadError && canRead && <p className="text-sm text-red-600" role="alert">{loadError}</p>}
+      <LoyaltyTomTat reload={loyaltyReload} onOpen={() => setActiveTab(5)} />
       {visible && <>
       {!dsGoi.length && <p className="text-sm text-slate-500">Chưa có đăng ký gói.</p>}
       {!checkInLog.length && !buoiTap.length && !inBody.length && <p className="text-sm text-slate-500">Không có lịch sử trong khoảng ngày đã chọn.</p>}
@@ -155,8 +160,8 @@ export default function HoiVienPage() {
 
       {/* Tabs */}
       <div className="card overflow-hidden">
-        <div className="flex gap-1 p-2 border-b border-slate-100">
-          {TABS.map((t, i) => commonAuth && i === 5 ? null : (
+        <div className="flex flex-wrap gap-1 p-2 border-b border-slate-100">
+          {TABS.map((t, i) => (
             <button key={i} onClick={() => setActiveTab(i)}
               className={`tab-btn flex-1 ${activeTab === i ? 'active' : ''}`}>{t}</button>
           ))}
@@ -261,11 +266,19 @@ export default function HoiVienPage() {
           {activeTab === 3 && <DatLichSpaTab />}
 
           {/* Giữ CN03 mount khi đổi tab để không mất trạng thái giao dịch đang xử lý. */}
-          <div hidden={activeTab !== 4}><GiaHanGoiTab onRenewed={() => setReload(n => n + 1)} /></div>
+          <div hidden={activeTab !== 4}><GiaHanGoiTab onRenewed={() => { setReload(n => n + 1); setLoyaltyReload(n => n + 1) }} /></div>
 
-          {/* Tab 6: Loyalty & Đổi Voucher (CN12, CN13) */}
-          {activeTab === 5 && <LoyaltyVaDoiVoucherTab />}
-          {activeTab === 6 && <MucTieuTapLuyenTab accountKey={`${currentAccount.id}-${currentAccount.MaHV}-${session?.generation ?? 0}`} />}
+          {/* Tab 6: Điểm Loyalty (CN12) */}
+          {activeTab === 5 && <DiemLoyaltyTab reload={loyaltyReload} />}
+
+          {/* Tab 7: Voucher (CN13) */}
+          {activeTab === 6 && <VoucherTab onChanged={() => setLoyaltyReload(n => n + 1)} />}
+
+          {/* Tab 8: Hóa đơn của tôi */}
+          {activeTab === 7 && <HoaDonCuaToiTab reload={loyaltyReload} />}
+
+          {/* Tab 9: Mục tiêu tập luyện (CN20) */}
+          {activeTab === 8 && <MucTieuTapLuyenTab accountKey={`${currentAccount.id}-${currentAccount.MaHV}-${session?.generation ?? 0}`} />}
         </div>
       </div>
 
