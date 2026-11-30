@@ -1,6 +1,4 @@
-﻿USE FitLifeHubDB;
-GO
-
+﻿
 CREATE OR ALTER PROCEDURE dbo.sp_DieuChuyenNhanSu
     @MaNV               INT,            -- Mã nhân sự cần điều chuyển (PK trong NHAN_SU)
     @MaCN_Moi           INT,            -- Mã chi nhánh tiếp nhận công tác mới

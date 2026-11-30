@@ -1,5 +1,3 @@
-USE FitLifeHubDB;
-GO
 
 CREATE OR ALTER PROCEDURE dbo.sp_BaoCaoLapDayVaDoanhThuChiNhanh
     @MaCN           INT,                        -- Mã chi nhánh cần xem báo cáo
