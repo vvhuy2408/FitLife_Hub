@@ -1,32 +1,6 @@
 USE FitLifeHubDB;
 GO
 
-/*
-====================================================================================================
-    DỰ ÁN: FITLIFE HUB - HỆ THỐNG QUẢN LÝ VẬN HÀNH VÀ CHĂM SÓC KHÁCH HÀNG CHUỖI PHÒNG TẬP
-    Phân hệ: Phân hệ 4 - Cơ cấu Chi nhánh, Nhân sự và Báo cáo (Châu Phụng Mỹ - 24127453)
-    Tên thủ tục: dbo.sp_CapNhatBangTongHopKB5
-    File: sql/04-procedure-function/sp-cap-nhat-bang-tong-hop-kb5.sql
-    Kịch bản: KB5 (Bài toán 3 - Giám sát tỷ lệ lấp đầy phòng tập và Doanh thu chi nhánh)
-
-    MỤC TIÊU KỸ THUẬT & GIẢI THÍCH GIẢI PHÁP:
-      - Bối cảnh: Bảng log check-in (LICH_SU_CHECKIN) phát sinh hơn 540.000 dòng/tháng và bảng HOA_DON
-        phát sinh ~33.000 dòng/tháng. Nếu truy vấn phân tích trực tiếp trên bảng gốc trong giờ cao điểm
-        (17h-20h), việc quét bảng lớn sẽ gây khóa bảng, nghẽn cổng check-in và làm chậm POS bán hàng.
-      - Giải pháp: Xây dựng bảng tổng hợp chuyên biệt (Aggregation Tables):
-          + TONG_HOP_DOANH_THU_NGAY: Doanh thu theo từng chi nhánh và từng ngày.
-          + TONG_HOP_CHECKIN_GIO: Lượt check-in theo từng chi nhánh, từng ngày và từng khung giờ (0-23h).
-      - Thủ tục batch job này chạy định kỳ (lịch 01:00 UTC+7 mỗi đêm) sử dụng lệnh MERGE để đồng bộ
-        nhanh chóng, lũy kế chính xác dữ liệu từ bảng gốc sang bảng tổng hợp.
-      - Tính Idempotent (Chạy lại an toàn): Lệnh MERGE dựa trên khóa tự nhiên duy nhất (MaCN, Ngay) và
-        (MaCN, Ngay, KhungGio). Khi chạy lại cùng kỳ nhiều lần, dữ liệu được cập nhật ghi đè giá trị chuẩn,
-        tuyệt đối không bị nhân đôi doanh thu hay đếm trùng lượt check-in.
-      - Chuẩn hóa Biên ngày (Boundary Date): Quy đổi mốc ngày Việt Nam (UTC+7) sang khoảng thời gian nửa mở
-        UTC [BatDauUTC, TiepTheoUTC) để không bỏ sót bất kỳ giây/mili-giây nào cuối ngày và tối ưu SARGable.
-      - BR-REP06: Hóa đơn Online được tính về cơ sở đăng ký của hội viên (HOI_VIEN.MaCN).
-====================================================================================================
-*/
-
 CREATE OR ALTER PROCEDURE dbo.sp_CapNhatBangTongHopKB5
     @TuNgay                     DATE = NULL,    -- Ngày bắt đầu đồng bộ (giờ VN UTC+7), NULL = hôm qua
     @DenNgay                    DATE = NULL,    -- Ngày kết thúc đồng bộ (giờ VN UTC+7), NULL = hôm qua

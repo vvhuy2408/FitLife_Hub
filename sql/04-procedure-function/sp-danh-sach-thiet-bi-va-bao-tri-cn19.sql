@@ -1,32 +1,6 @@
 USE FitLifeHubDB;
 GO
 
-/*
-====================================================================================================
-    DỰ ÁN: FITLIFE HUB - HỆ THỐNG QUẢN LÝ VẬN HÀNH VÀ CHĂM SÓC KHÁCH HÀNG CHUỖI PHÒNG TẬP
-    Phân hệ: Phân hệ 4 - Cơ cấu Chi nhánh, Nhân sự và Báo cáo (Châu Phụng Mỹ - 24127453)
-    Tên thủ tục: dbo.sp_DanhSachThietBiVaBaoTri & dbo.sp_CapNhatTrangThaiThietBi
-    File: sql/04-procedure-function/sp-danh-sach-thiet-bi-va-bao-tri-cn19.sql
-    Chức năng: CN19 — Danh sách thiết bị phòng tập và tình trạng bảo trì
-
-    QUY TẮC NGHIỆP VỤ (BUSINESS RULES):
-      - BR-CN19-01 Phân quyền truy cập thiết bị theo chi nhánh:
-          + Quản lý chi nhánh chỉ được phép tra cứu, xem và cập nhật danh sách thiết bị
-            thuộc đúng chi nhánh do mình phụ trách (THIET_BI.MaCN = @MaCN).
-          + Ban Giám đốc có quyền xem danh sách thiết bị toàn chuỗi (@MaCN IS NULL)
-            hoặc lọc theo từng chi nhánh cụ thể.
-          + Các vai trò khác bị từ chối truy cập (Mã lỗi 57003).
-      - BR-CN19-02 Quan hệ chi nhánh – thiết bị phòng tập:
-          + Mỗi thiết bị thuộc về đúng một chi nhánh cố định, không điều chuyển giữa các chi nhánh.
-      - BR-CN19-03 Phân loại và theo dõi tình trạng thiết bị:
-          + Phân loại Loai: N'MayTap', N'ThietBiCong', N'Khac'.
-          + Trạng thái TrangThai: N'DangHoatDong', N'BaoTri', N'Hong'.
-          + Theo dõi NgayBaoTriGanNhat và HanBaoTriTiepTheo:
-            HanBaoTriTiepTheo >= NgayBaoTriGanNhat (ràng buộc CK_THIET_BI_HanBaoTri).
-          + Cảnh báo bảo trì: Quá hạn bảo trì, Sắp đến hạn (trong vòng 7 ngày), Bình thường.
-====================================================================================================
-*/
-
 CREATE OR ALTER PROCEDURE dbo.sp_DanhSachThietBiVaBaoTri
     @MaNV               INT,                    -- Mã nhân sự yêu cầu tra cứu (bắt buộc)
     @MaCN               INT = NULL,             -- Mã chi nhánh (NULL: toàn chuỗi cho Giám đốc)
