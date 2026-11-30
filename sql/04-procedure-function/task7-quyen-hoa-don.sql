@@ -313,6 +313,23 @@ BEGIN
 END;
 GO
 
+-- Nhân viên bán hàng tra cứu phiếu kho chi nhánh mình đang công tác.
+CREATE OR ALTER PROCEDURE hd_api.sp_TraCuuPhieuKho
+    @TuNgay    DATE         = NULL,
+    @DenNgay   DATE         = NULL,
+    @LoaiPhieu NVARCHAR(20) = NULL,
+    @MaPhieu   INT          = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @MaNV INT, @TenCV NVARCHAR(50), @MaCN INT;
+    EXEC hd_api.sp_YeuCauNhanSu N'NhanVienBanHang', 1, @MaNV OUTPUT, @TenCV OUTPUT, @MaCN OUTPUT;
+    EXEC dbo.sp_TraCuuPhieuKho
+        @MaNV = @MaNV, @MaCN = @MaCN, @TuNgay = @TuNgay, @DenNgay = @DenNgay,
+        @LoaiPhieu = @LoaiPhieu, @MaPhieu = @MaPhieu;
+END;
+GO
+
 -- ============================================================
 -- 5. Quản lý / giám đốc: báo cáo tồn kho (CN15)
 -- ============================================================
@@ -384,6 +401,7 @@ GRANT EXECUTE ON OBJECT::hd_api.sp_DoiDiemLayVoucher        TO flh_hoi_vien;
 GRANT EXECUTE ON OBJECT::hd_api.sp_TraCuuTonKho             TO flh_nv_ban_hang;
 GRANT EXECUTE ON OBJECT::hd_api.sp_LapHoaDonBanLe           TO flh_nv_ban_hang;
 GRANT EXECUTE ON OBJECT::hd_api.sp_LapPhieuKho              TO flh_nv_ban_hang;
+GRANT EXECUTE ON OBJECT::hd_api.sp_TraCuuPhieuKho            TO flh_nv_ban_hang;
 
 -- Quản lý, giám đốc
 GRANT EXECUTE ON OBJECT::hd_api.sp_BaoCaoTonKho             TO flh_quan_ly, flh_giam_doc;
@@ -403,6 +421,7 @@ GRANT EXECUTE ON OBJECT::dbo.sp_DangKyCoTheGiaHan     TO flh_api;
 GRANT EXECUTE ON OBJECT::dbo.sp_XemHoaDon             TO flh_api;
 GRANT EXECUTE ON OBJECT::dbo.sp_TraCuuTonKho          TO flh_api;
 GRANT EXECUTE ON OBJECT::dbo.sp_LapPhieuKho           TO flh_api;
+GRANT EXECUTE ON OBJECT::dbo.sp_TraCuuPhieuKho        TO flh_api;
 GRANT EXECUTE ON OBJECT::dbo.sp_BaoCaoTonKho          TO flh_api;
 GRANT EXECUTE ON OBJECT::dbo.sp_TraCuuLoyaltyHoiVien  TO flh_api;
 GRANT EXECUTE ON OBJECT::dbo.sp_DanhSachUuDaiDoiDuoc  TO flh_api;
@@ -412,6 +431,9 @@ IF OBJECT_ID(N'dbo.sp_HoaDonCuaHoiVien', N'P') IS NOT NULL
     GRANT EXECUTE ON OBJECT::dbo.sp_HoaDonCuaHoiVien TO flh_api;
 IF OBJECT_ID(N'dbo.sp_KiemTraMuaMoiTronGoi', N'P') IS NOT NULL
     GRANT EXECUTE ON OBJECT::dbo.sp_KiemTraMuaMoiTronGoi TO flh_api;
+-- Hội viên tra cứu hóa đơn của mình, phân trang (30/11/2026).
+IF OBJECT_ID(N'dbo.sp_TraCuuHoaDonCuaToi', N'P') IS NOT NULL
+    GRANT EXECUTE ON OBJECT::dbo.sp_TraCuuHoaDonCuaToi TO flh_api;
 
 -- Chặn đọc/ghi bảng trực tiếp cho mọi role (DENY thắng GRANT nếu ai đó lỡ cấp sau).
 -- Không DENY EXECUTE trên schema dbo vì sẽ chặn luôn quyền dùng các kiểu bảng ở trên.
