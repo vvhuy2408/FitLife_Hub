@@ -8,6 +8,10 @@ Giai đoạn hiện tại: Giai đoạn 1 - Thiết kế mức quan niệm và m
 Hạn nộp nội bộ: 04/11/2026. Hạn Moodle: 23h59 ngày 05/11/2026.
 Hệ quản trị CSDL: Microsoft SQL Server (Giai đoạn 2)
 
+## Chạy demo
+
+Nhận `FitLife-Demo.zip` riêng trong nhóm và làm theo [hướng dẫn chạy demo](docs/huong-dan-chay-demo.md). Backup và tài khoản demo không lưu trên GitHub.
+
 ## Thành viên
 
 | Thành viên | Phân hệ phụ trách | Vai trò chính |
