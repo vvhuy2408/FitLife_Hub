@@ -5,6 +5,7 @@
 --         dbo.sp_DoiDiemLayVoucher         Đổi điểm lấy voucher
 --   CN15  dbo.sp_BaoCaoTonKho              Quản lý xem tồn kho chi nhánh mình
 --   CN17  dbo.sp_LapPhieuKho               Nhập kho / điều chỉnh tồn kho
+--         dbo.sp_TraCuuPhieuKho            Tra cứu phiếu kho đã lập
 -- CN02, CN03 (bán/gia hạn gói, vé Spa) đã có ở sp-thanh-toan-goi-hoa-don.sql;
 -- bán lẻ CN11 đã có ở sp-thanh-toan-ban-le-hoa-don.sql; xét hạng CN21 ở sp-xet-hang-loyalty.sql.
 --
@@ -248,6 +249,80 @@ BEGIN
     FROM @Dong d
     JOIN dbo.SAN_PHAM sp ON sp.MaSP = d.MaSP
     ORDER BY d.MaSP;
+END;
+GO
+
+-- ============================================================
+-- 2b. CN17 — Tra cứu phiếu kho đã lập
+-- ============================================================
+-- Chỉ nhân viên bán hàng đang công tác tại chi nhánh xem phiếu kho của chi nhánh đó (cùng người lập phiếu ở CN17).
+-- Quản lý/giám đốc theo dõi kho qua báo cáo tồn CN15.
+-- Lọc theo khoảng ngày lập (giờ Việt Nam, mặc định 30 ngày gần nhất, tối đa 366 ngày), loại phiếu, mã phiếu.
+-- Bảng 1: đầu phiếu (tối đa 200 phiếu mới nhất). Bảng 2: dòng phiếu của các phiếu ở bảng 1.
+-- Tồn trước/sau không lưu trong CHI_TIET_PHIEU_KHO nên chỉ có ở kết quả sp_LapPhieuKho lúc ghi.
+CREATE OR ALTER PROCEDURE dbo.sp_TraCuuPhieuKho
+    @MaNV        INT,
+    @MaCN        INT,
+    @TuNgay      DATE         = NULL,   -- ngày lập theo giờ Việt Nam
+    @DenNgay     DATE         = NULL,
+    @LoaiPhieu   NVARCHAR(20) = NULL,   -- NULL: cả Nhap và DieuChinh
+    @MaPhieu     INT          = NULL,
+    @ThoiDiemUTC DATETIME2(0) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF @ThoiDiemUTC IS NULL SET @ThoiDiemUTC = SYSUTCDATETIME();
+    DECLARE @NgayVN DATE = CONVERT(DATE, DATEADD(HOUR, 7, @ThoiDiemUTC));
+    IF @DenNgay IS NULL SET @DenNgay = @NgayVN;
+    IF @TuNgay  IS NULL SET @TuNgay  = DATEADD(DAY, -29, @DenNgay);
+
+    IF @TuNgay > @DenNgay OR DATEDIFF(DAY, @TuNgay, @DenNgay) > 365
+        THROW 59631, N'Khoảng ngày tra cứu phiếu kho không hợp lệ (từ ngày không sau đến ngày, tối đa 366 ngày).', 1;
+
+    IF @LoaiPhieu IS NOT NULL AND @LoaiPhieu NOT IN (N'Nhap', N'DieuChinh')
+        THROW 59632, N'Loại phiếu phải là Nhap hoặc DieuChinh.', 1;
+
+    IF NOT EXISTS (SELECT 1 FROM dbo.CHI_NHANH WHERE MaCN = @MaCN)
+        THROW 59634, N'Chi nhánh không tồn tại.', 1;
+
+    IF NOT EXISTS (SELECT 1 FROM dbo.fn_CongTacNhanSu(@MaNV, @NgayVN)
+                   WHERE TenCV = N'NhanVienBanHang' AND MaCN = @MaCN)
+        THROW 59633, N'Chỉ nhân viên bán hàng đang công tác tại chi nhánh mới xem được phiếu kho của chi nhánh đó.', 1;
+
+    -- NgayLap lưu UTC; đổi biên ngày Việt Nam sang UTC để so sánh thẳng trên cột NgayLap, không bọc hàm.
+    DECLARE @TuUTC  DATETIME2(0) = DATEADD(HOUR, -7, CONVERT(DATETIME2(0), @TuNgay)),
+            @DenUTC DATETIME2(0) = DATEADD(HOUR, -7, CONVERT(DATETIME2(0), DATEADD(DAY, 1, @DenNgay)));
+
+    CREATE TABLE #Phieu (MaPhieu INT NOT NULL PRIMARY KEY);
+    INSERT #Phieu (MaPhieu)
+    SELECT TOP (200) pk.MaPhieu
+    FROM dbo.PHIEU_KHO pk
+    WHERE pk.MaCN = @MaCN
+      AND pk.NgayLap >= @TuUTC AND pk.NgayLap < @DenUTC
+      AND (@LoaiPhieu IS NULL OR pk.LoaiPhieu = @LoaiPhieu)
+      AND (@MaPhieu IS NULL OR pk.MaPhieu = @MaPhieu)
+    ORDER BY pk.MaPhieu DESC
+    OPTION (RECOMPILE);
+
+    SELECT pk.MaPhieu, pk.LoaiPhieu, pk.NgayLap AS NgayLapUTC,
+           DATEADD(HOUR, 7, pk.NgayLap) AS NgayLapVN,
+           pk.MaNV, ns.HoTen AS NguoiLap, pk.LyDo,
+           COUNT(ct.MaSP) AS SoDong,
+           ISNULL(SUM(CASE WHEN ct.SoLuong > 0 THEN ct.SoLuong END), 0)  AS TongTang,
+           ISNULL(SUM(CASE WHEN ct.SoLuong < 0 THEN -ct.SoLuong END), 0) AS TongGiam
+    FROM #Phieu p
+    JOIN dbo.PHIEU_KHO pk ON pk.MaPhieu = p.MaPhieu
+    JOIN dbo.NHAN_SU ns ON ns.MaNV = pk.MaNV
+    LEFT JOIN dbo.CHI_TIET_PHIEU_KHO ct ON ct.MaPhieu = pk.MaPhieu
+    GROUP BY pk.MaPhieu, pk.LoaiPhieu, pk.NgayLap, pk.MaNV, ns.HoTen, pk.LyDo
+    ORDER BY pk.MaPhieu DESC;
+
+    SELECT ct.MaPhieu, ct.MaSP, sp.TenSP, ct.SoLuong
+    FROM #Phieu p
+    JOIN dbo.CHI_TIET_PHIEU_KHO ct ON ct.MaPhieu = p.MaPhieu
+    JOIN dbo.SAN_PHAM sp ON sp.MaSP = ct.MaSP
+    ORDER BY ct.MaPhieu DESC, sp.TenSP;
 END;
 GO
 
@@ -546,6 +621,7 @@ GO
 -- DECLARE @P dbo.DS_DONG_PHIEU_KHO, @MaPhieu INT;
 -- INSERT @P VALUES (3, 20), (5, 10);
 -- EXEC dbo.sp_LapPhieuKho @MaCN = 1, @MaNV = 55, @LoaiPhieu = N'Nhap', @DanhSach = @P, @MaPhieu = @MaPhieu OUTPUT;
+-- EXEC dbo.sp_TraCuuPhieuKho @MaNV = 55, @MaCN = 1, @LoaiPhieu = NULL;
 -- EXEC dbo.sp_BaoCaoTonKho @MaNV = 2, @MaCN = 1, @NguongSapHet = 5;
 -- EXEC dbo.sp_TraCuuLoyaltyHoiVien @MaHV = 8;
 -- EXEC dbo.sp_DanhSachUuDaiDoiDuoc @MaHV = 8;

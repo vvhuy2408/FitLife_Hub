@@ -1,5 +1,3 @@
-USE FitLifeHubDB;
-GO
 
 CREATE OR ALTER PROCEDURE dbo.sp_BaoCaoDoanhThu12ChiNhanh6Thang
     @NgayChot       DATE = NULL     -- Mốc ngày chốt báo cáo (NULL: lấy ngày hiện tại CAST(GETDATE() AS DATE))

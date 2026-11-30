@@ -1,5 +1,3 @@
-USE FitLifeHubDB;
-GO
 
 CREATE OR ALTER PROCEDURE dbo.sp_BaoCaoHoaHongThang
     @Thang          INT,            -- Tháng báo cáo (1 - 12)

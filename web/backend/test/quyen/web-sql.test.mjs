@@ -71,6 +71,7 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
     await waitFor(() => screen().includes('Trọn gói thử 1 tháng') && screen().includes('Lễ tân: Lễ tân CN1'), 'kết nối lễ tân và tải danh mục gói');
     await act(async () => tree.root.findByProps({ placeholder: 'Số điện thoại, CCCD hoặc họ tên' }).props.onChange({ target: { value: '0919800001' } }));
     await act(async () => { await button('Tìm').props.onClick(); });
+    await act(async () => { await tree.root.findAllByType('button').find(n => n.props['aria-pressed'] !== undefined && text(n).includes('0919800001')).props.onClick(); });
     await waitFor(() => optionValues().length === 4 && screen().includes('Hóa đơn gần đây'), 'tải voucher và hóa đơn của A');
     assert.deepEqual(optionValues(), [1, 2, 5, 6]);
 

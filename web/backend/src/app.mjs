@@ -5,13 +5,15 @@ import { createCheckInRouter } from './modules/check-in/router.mjs';
 import { createMemberRouter } from './modules/hoi-vien/router.mjs';
 import { createBanGoiRouter } from './modules/ban-goi/router.mjs';
 import { createBanLeRouter } from './modules/ban-le/router.mjs';
+import { createTonKhoRouter } from './modules/ban-le/ton-kho-router.mjs';
 import { createBaoCaoRouter } from './modules/bao-cao/router.mjs';
+import { createLoyaltyRouter } from './modules/loyalty/router.mjs';
 import { ApiError, errorHandler } from './utils/api-errors.mjs';
 import { createBrowserSession } from './modules/auth/browser-session.mjs';
 
 export function createApp({
   repository, ptRepository = repository, checkInRepository, memberRepository,
-  banGoiRepository, banLeRepository, baoCaoRepository, sessionRepository, identities, authenticate, browserAuth,
+  banGoiRepository, banLeRepository, baoCaoRepository, loyaltyRepository, sessionRepository, identities, authenticate, browserAuth,
 }) {
   const app = express();
   app.disable('x-powered-by');
@@ -41,6 +43,11 @@ export function createApp({
   // Bán lẻ sản phẩm CN11 (Quyên), cũng đặt trước router chung /api.
   if (banLeRepository) app.use('/api/ban-le',
     createBanLeRouter({ repository: banLeRepository, sessionRepository, authenticate: authentication }));
+  if (banLeRepository?.baoCaoTonKho) app.use('/api/ton-kho',
+    createTonKhoRouter({ repository: banLeRepository, sessionRepository, authenticate: authentication }));
+  // Loyalty hội viên CN12–CN13 (Quyên), đặt trước router chung /api.
+  if (loyaltyRepository) app.use('/api/loyalty',
+    createLoyaltyRouter({ repository: loyaltyRepository, sessionRepository, authenticate: authentication }));
   if (memberRepository) app.use('/api',
     createMemberRouter({ repository: memberRepository, sessionRepository, authenticate: authentication }));
   if (baoCaoRepository) {

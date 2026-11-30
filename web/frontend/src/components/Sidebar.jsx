@@ -34,7 +34,7 @@ const NAV_ITEMS = [
     id: 'phieu-kho',
     label: 'Phiếu Kho (CN17)',
     icon: ClipboardPlus,
-    desc: 'Dữ liệu mẫu',
+    desc: 'Quyên',
   },
   {
     id: 'pt',

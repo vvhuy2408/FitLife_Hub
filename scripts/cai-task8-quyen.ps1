@@ -25,7 +25,9 @@ $files = @(
     'sql/04-procedure-function/sp-thanh-toan-goi-hoa-don.sql',
     'sql/04-procedure-function/sp-thanh-toan-ban-le-hoa-don.sql',
     'sql/04-procedure-function/task7-tra-cuu-ban-goi.sql',
-    'sql/04-procedure-function/task7-kho-loyalty.sql'
+    'sql/04-procedure-function/task7-kho-loyalty.sql',
+    # Cài sau cùng để cấp quyền flh_api cho mọi thủ tục ở trên (gồm sp_TraCuuHoaDonCuaToi, 30/11/2026).
+    'sql/04-procedure-function/task7-quyen-hoa-don.sql'
 )
 if (-not $BoQuaVoucherDemo) { $files += 'scripts/task8-quyen-voucher-demo.sql' }
 

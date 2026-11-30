@@ -1,5 +1,3 @@
-USE FitLifeHubDB; -- Thay tên Database của bạn vào đây
-GO
 
 -- ============================================================================
 -- BƯỚC A: ÉP BẢNG HOA_DON RỜI KHỎI PARTITION SCHEME VỀ LẠI PRIMARY

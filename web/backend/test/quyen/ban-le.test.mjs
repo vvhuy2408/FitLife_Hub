@@ -19,6 +19,9 @@ const repository = {
   timHoiVien: async q => { calls.push(['tim', q]); return [{ MaHV: 8 }]; },
   voucherDungDuoc: async maHV => { calls.push(['voucher', maHV]); return []; },
   lapHoaDonBanLe: async input => { calls.push(['lap', input]); if (failure) throw failure; return { MaHD: 905 }; },
+  traCuuPhieuKho: async input => { calls.push(['traPhieu', input]); if (failure) throw failure; return [{ MaPhieu: 31, LoaiPhieu: 'Nhap', ChiTiet: [] }]; },
+  lapPhieuKho: async input => { calls.push(['phieu', input]); if (failure) throw failure;
+    return { MaPhieu: 31, LoaiPhieu: input.loaiPhieu, LyDo: input.lyDo, ChiTiet: input.danhSach.map(d => ({ MaPhieu: 31, MaSP: d.maSP, SoLuong: d.soLuong, TonTruoc: 10, TonSau: 10 + d.soLuong })) }; },
   xemHoaDon: async maHD => {
     calls.push(['xem', maHD]);
     if (viewFailure) throw viewFailure;
@@ -132,4 +135,77 @@ test('Tìm hội viên và voucher cho bán lẻ', async () => {
   assert.equal((await api('/hoi-vien?tuKhoa=0919300001')).status, 200);
   assert.equal((await api('/hoi-vien/8/voucher')).status, 200);
   assert.deepEqual(calls, [['tim', '0919300001'], ['voucher', 8]]);
+});
+
+const phieuNhap = { loaiPhieu: 'Nhap', lyDo: ' Nhập lô mới ', danhSach: [{ maSP: 5, soLuong: 12 }, { maSP: 11, soLuong: 3 }] };
+
+test('CN17: chỉ nhân viên bán hàng lập phiếu kho; chi nhánh và người lập lấy từ token', async () => {
+  assert.equal((await api('/phieu-kho', { actor: null, method: 'POST', body: phieuNhap })).status, 401);
+  assert.equal((await api('/phieu-kho', { actor: 'letan', method: 'POST', body: phieuNhap })).status, 403);
+  assert.deepEqual(calls, []);
+  const r = await api('/phieu-kho', { method: 'POST', body: phieuNhap });
+  assert.equal(r.status, 201);
+  assert.equal(r.body.data.MaPhieu, 31);
+  assert.deepEqual(calls, [['phieu', { maCN: 1, maNV: 423, loaiPhieu: 'Nhap', lyDo: 'Nhập lô mới',
+    danhSach: [{ maSP: 5, soLuong: 12 }, { maSP: 11, soLuong: 3 }] }]]);
+  assert.equal((await api('/phieu-kho', { method: 'POST', body: { ...phieuNhap, maCN: 2 } })).status, 400, 'không nhận chi nhánh từ form');
+});
+
+test('CN17: kiểm tra đầu vào trả đúng mã lỗi trước khi gọi SQL', async () => {
+  const cases = [
+    [{ ...phieuNhap, loaiPhieu: 'Xuat' }, '59611'],
+    [{ loaiPhieu: 'DieuChinh', lyDo: '   ', danhSach: [{ maSP: 5, soLuong: -1 }] }, '59612'],
+    [{ ...phieuNhap, danhSach: [] }, '59613'],
+    [{ ...phieuNhap, danhSach: [{ maSP: 5, soLuong: 0 }] }, '59615'],
+    [{ loaiPhieu: 'DieuChinh', lyDo: 'Kiểm kê', danhSach: [{ maSP: 5, soLuong: 0 }] }, '59616'],
+    [{ ...phieuNhap, danhSach: [{ maSP: 5, soLuong: 1 }, { maSP: 5, soLuong: 2 }] }, '59617'],
+    [{ ...phieuNhap, danhSach: [{ maSP: 5, soLuong: 1.5 }] }, 'VALIDATION'],
+  ];
+  for (const [body, code] of cases) {
+    const r = await api('/phieu-kho', { method: 'POST', body });
+    assert.equal(r.status, 400, code);
+    assert.equal(r.body.error.code, code);
+  }
+  assert.deepEqual(calls, []);
+  const ok = await api('/phieu-kho', { method: 'POST', body: { loaiPhieu: 'DieuChinh', lyDo: 'Kiểm kê', danhSach: [{ maSP: 5, soLuong: -2 }] } });
+  assert.equal(ok.status, 201, 'điều chỉnh giảm hợp lệ');
+});
+
+test('CN17: lỗi SQL của phiếu kho đổi sang mã và thông báo tiếng Việt', async () => {
+  failure = sqlError(59622, 'Điều chỉnh làm tồn kho âm (RB-DOM-09): MaSP 5 còn 2, giảm 4');
+  let r = await api('/phieu-kho', { method: 'POST', body: { loaiPhieu: 'DieuChinh', lyDo: 'Hỏng', danhSach: [{ maSP: 5, soLuong: -4 }] } });
+  assert.equal(r.status, 409);
+  assert.equal(r.body.error.code, '59622');
+  assert.equal(r.body.error.message, 'Điều chỉnh làm tồn kho âm: MaSP 5 còn 2, giảm 4. Phiếu không được ghi.');
+  for (const [number, status] of [[59619, 409], [59620, 403], [59621, 403], [59623, 409]]) {
+    failure = sqlError(number);
+    r = await api('/phieu-kho', { method: 'POST', body: phieuNhap });
+    assert.equal(r.status, status, String(number));
+    assert.equal(r.body.error.code, String(number));
+    assert.notEqual(r.body.error.message, 'raw SQL message');
+  }
+});
+
+test('CN17: tra cứu phiếu kho lấy chi nhánh từ token, kiểm tra ngày/loại/mã phiếu', async () => {
+  assert.equal((await api('/phieu-kho', { actor: 'letan' })).status, 403);
+  let r = await api('/phieu-kho');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.data[0].MaPhieu, 31);
+  r = await api('/phieu-kho?tuNgay=2026-11-01&denNgay=2026-11-30&loaiPhieu=DieuChinh&maPhieu=31');
+  assert.equal(r.status, 200);
+  assert.deepEqual(calls, [
+    ['traPhieu', { maNV: 423, maCN: 1, tuNgay: null, denNgay: null, loaiPhieu: null, maPhieu: null }],
+    ['traPhieu', { maNV: 423, maCN: 1, tuNgay: '2026-11-01', denNgay: '2026-11-30', loaiPhieu: 'DieuChinh', maPhieu: 31 }],
+  ]);
+  calls = [];
+  assert.equal((await api('/phieu-kho?maCN=2')).status, 400, 'không nhận chi nhánh từ query');
+  assert.equal((await api('/phieu-kho?tuNgay=2026-11-31')).body.error.code, 'VALIDATION');
+  assert.equal((await api('/phieu-kho?tuNgay=2026-11-30&denNgay=2026-11-01')).body.error.code, '59631');
+  assert.equal((await api('/phieu-kho?loaiPhieu=Xuat')).body.error.code, '59632');
+  assert.equal((await api('/phieu-kho?maPhieu=abc')).status, 400);
+  assert.deepEqual(calls, []);
+  failure = sqlError(59633);
+  r = await api('/phieu-kho');
+  assert.equal(r.status, 403);
+  assert.equal(r.body.error.code, '59633');
 });

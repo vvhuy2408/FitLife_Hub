@@ -87,7 +87,7 @@ const AUTHENTICATED_PAGES = {
   PT: ['pt'],
   LeTan: ['ban-goi', 'check-in'],
   QuanLy: ['bao-cao', 'check-in'],
-  NhanVienBanHang: ['ban-le'],
+  NhanVienBanHang: ['ban-le', 'phieu-kho'],
   GiamDoc: ['bao-cao', 'tai-khoan-nhan-vien'],
 }
 

@@ -1,5 +1,3 @@
-USE FitLifeHubDB;
-GO
 
 CREATE TABLE CHUC_VU (
     MaChucVu        INT IDENTITY(1,1)   NOT NULL,

@@ -229,9 +229,25 @@ Kiểm thử: backend `test/quyen/ban-le.test.mjs` 8 ca, frontend `test/ban-le-p
 
 Kiểm tra là bước đọc riêng trước giao dịch lập hóa đơn, nên hai quầy cùng bán cho một hội viên trong cùng tích tắc vẫn có thể lọt; muốn chặn tuyệt đối cần đưa điều kiện vào `sp_TaoDangKyGoi` (thủ tục của Huy).
 
+## Loyalty và hóa đơn trên màn hội viên CN12–CN13 (30/11/2026)
+
+Trang **Hội viên** trước đây chỉ có tab Loyalty dùng dữ liệu giả và bị ẩn khi đăng nhập thật; hội viên chưa xem được điểm và hóa đơn. Phần này nối màn hội viên với thủ tục đã có trong `task7-kho-loyalty.sql` và `task7-tra-cuu-ban-goi.sql`, không đổi SQL.
+
+| Phần | Nội dung |
+| --- | --- |
+| API `/api/loyalty` (`src/modules/loyalty/`) | Chỉ vai trò `HoiVien`; `MaHV` lấy từ phiên, không nhận từ URL/body (BR-REV01). `GET /cua-toi?soDong=` → `sp_TraCuuLoyaltyHoiVien` (5 bảng: `TongQuan`, `ChiTieuThang`, `LichSuDiem`, `HoaDon`, `LichSuHang`; `soDong` 1–500, mặc định 50); `GET /uu-dai` → `sp_DanhSachUuDaiDoiDuoc`; `GET /voucher` → `sp_VoucherDungDuoc`; `POST /doi-voucher` `{ "maUuDai": 1 }` → `sp_DoiDiemLayVoucher`, trả 201 |
+| Lỗi | 59501–59506, 59701–59703 đổi sang HTTP; 59505 (không đủ điểm) giữ câu SQL có số điểm |
+| Đầu trang hội viên | Thẻ tóm tắt hạng, điểm, chi tiêu 12 tháng; bấm để mở tab điểm |
+| Tab *Điểm Loyalty (CN12)* | Hạng, điểm, chi tiêu 12 tháng, tiến độ lên hạng; lịch sử điểm (hiện 8 dòng, nút *Xem thêm*), chi tiêu tháng, lịch sử hạng |
+| Tab *Voucher (CN13)* | Voucher chưa dùng gộp theo tên và mệnh giá thành một thẻ có nhãn ×N, hiện hạn gần nhất và các mốc hạn khi mở; danh sách ưu đãi đổi điểm dạng bảng gọn. Đổi điểm có hộp xác nhận, chặn bấm hai lần, mất phản hồi thì nhắc tải lại trước khi đổi lần nữa |
+| Tab *Hóa đơn của tôi* | `GET /api/loyalty/hoa-don?trang=&soDong=&kenhBan=&tuNgay=&denNgay=&tuKhoa=` → thủ tục mới `sp_TraCuuHoaDonCuaToi` (`task7-tra-cuu-ban-goi.sql`, lỗi 59414–59417, quyền `flh_api` trong `task7-quyen-hoa-don.sql`). 10 hóa đơn mỗi trang, lọc và đếm trong SQL nên số trang, tổng tiền đúng theo bộ lọc; tìm theo số hóa đơn, tên chi nhánh hoặc voucher. Xem chi tiết qua `GET /api/ban-goi/hoa-don/:maHD` (hội viên chỉ xem hóa đơn của mình). `sp_HoaDonCuaHoiVien` của màn lễ tân giữ nguyên |
+
+Cài đặt: `scripts/cai-task8-quyen.ps1 -ServerInstance <server> -TenCsdl <CSDL> -BoQuaVoucherDemo` (đã gồm `task7-tra-cuu-ban-goi.sql`, `task7-kho-loyalty.sql` và cuối cùng `task7-quyen-hoa-don.sql` để cấp quyền), rồi khởi động lại backend. Xem thêm `sql/huong-dan-tai-lap-bo-cai.md` bước 7. `HOA_DON` chưa có index theo `MaHV`; thủ tục chạy đúng nhưng chưa đo hiệu năng trên bộ dữ liệu lớn.
+
+Kiểm thử ngày 30/11/2026 (repository/fetch giả, chạy trên bản sao Linux, Node 22): backend `test/quyen/loyalty.test.mjs` 9/9, toàn bộ `npm test` 124/124; frontend `test/loyalty-page.test.mjs` 3/3, `test:quyen` 18/18, `test:huy` 35/35, `vite build` thành công. **Chưa chạy trên SQL Server thật.** File cũ `src/features/hoi-vien/SpaLoyaltyTabs.jsx` (dữ liệu giả) không còn được dùng, có thể xóa.
+
 ## Giới hạn
 
-- Màn web hiện chỉ cho lễ tân. API đã hỗ trợ hội viên tự gia hạn Online nhưng menu hội viên chưa có màn này (làm tiếp ở CN02, 23–26/11).
 - Chưa thử HTTP qua SQL login dịch vụ ít quyền; backend demo đang dùng Windows Authentication.
 - **Mua mới Trọn gói khi còn Trọn gói hiệu lực:** `sp_TaoDangKyGoi` (Huy) chỉ nối tiếp khi *Gia hạn*; *Mua mới* bắt đầu từ hôm nay và trùng thời gian với gói cũ. Web cảnh báo lễ tân dùng tab *Gia hạn*.
 - Dữ liệu thử trên `FitLife_Task5_Chung` làm hội viên 6 (QR `T5-HUY-TRON_HET_HAN`) còn Trọn gói, nên ca demo "gói hết hạn" của màn Check-in không còn bị từ chối trên CSDL này cho tới khi dựng lại CSDL.
