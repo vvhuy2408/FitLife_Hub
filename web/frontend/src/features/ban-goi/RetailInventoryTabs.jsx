@@ -1,7 +1,10 @@
-import React, { useState } from 'react'
-import { ShoppingBag, Boxes, ClipboardPlus, AlertTriangle, Plus, Trash2, CheckCircle } from 'lucide-react'
+import React, { useState, useEffect, useMemo } from 'react'
+import { ShoppingBag, Boxes, ClipboardPlus, AlertTriangle, Plus, Trash2, CheckCircle, Search } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
-import { MOCK_SAN_PHAM_TON_KHO, MOCK_PHIEU_KHO, MOCK_HV_DANH_SACH } from '../../mock'
+import { MOCK_HV_DANH_SACH } from '../../mock'
+import HuyConnection from '../HuyConnection'
+import { useHuySession } from '../huy-session'
+import { traCuuTonKho, lapPhieuKho, baoCaoTonKho, traCuuPhieuKho } from '../ban-le/api'
 
 function formatVND(n) {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(n || 0)
@@ -130,14 +133,93 @@ export function BanLeVaTonKhoTab({ tonKho, setTonKho }) {
   )
 }
 
-/** CN17 — Nhập kho và điều chỉnh tồn kho */
+
+// ── CN17 — Lập phiếu nhập kho / điều chỉnh tồn kho (Quyên) ──
+// Nối API POST /api/ban-le/phieu-kho → sp_LapPhieuKho. Chi nhánh và người lập lấy từ phiên đăng nhập.
+// Sau khi ghi phiếu thì tải lại tồn từ sp_TraCuuTonKho; lỗi SQL (59612 thiếu lý do, 59622 tồn âm...) hiện nguyên văn đã dịch.
+const LOAI_PHIEU_LABEL = { Nhap: 'Nhập kho', DieuChinh: 'Điều chỉnh' }
+
+// 59622 trả "MaSP 5 còn 2, giảm 4": đổi mã sang tên sản phẩm cho người lập phiếu đọc.
+export function moTaLoiKho(message, tenTheoMa) {
+  return String(message || '').replace(/MaSP (\d+)/g, (m, ma) => tenTheoMa[ma] || `Sản phẩm #${ma}`)
+}
+
+// Ngày theo máy người dùng dạng YYYY-MM-DD (ô <input type="date">).
+function ngayISO(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+// 'YYYY-MM-DD HH:mm' (giờ Việt Nam từ SQL) → 'DD/MM/YYYY HH:mm'.
+function hienNgayGio(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(.*)$/.exec(String(s || ''))
+  return m ? `${m[3]}/${m[2]}/${m[1]}${m[4]}` : (s || '')
+}
+// Bộ lọc trống: chỉ tra cứu khi người dùng bấm "Tra cứu" (ngày trống thì SQL lấy 30 ngày gần nhất).
+function locMacDinh() {
+  return { tuNgay: '', denNgay: '', loaiPhieu: '', maPhieu: '' }
+}
+const PHIEU_MOI_TRANG = 5
+
 export function NhapDieuChinhKhoTab() {
-  const { addToast, currentAccount } = useApp()
-  const [tonKho, setTonKho] = useState(MOCK_SAN_PHAM_TON_KHO)
-  const [loaiPhieu, setLoaiPhieu] = useState('NhapKho')
+  const { addToast, setApiLatency, currentAccount } = useApp()
+  const session = useHuySession()
+  const connected = session?.account.id === currentAccount.id
+  const account = session?.account
+  const isNV = connected && account?.role === 'NhanVienBanHang'
+  const dataKey = `${currentAccount.id}-${session?.generation ?? 0}`
+
+  const [tonKho, setTonKho] = useState([])
+  const [taiTon, setTaiTon] = useState(false)
+  const [loaiPhieu, setLoaiPhieu] = useState('Nhap')
   const [lyDo, setLyDo] = useState('')
-  const [dongPhieu, setDongPhieu] = useState([{ MaSP: tonKho[0]?.MaSP || 101, SoLuong: 10 }])
-  const [lichSu, setLichSu] = useState(MOCK_PHIEU_KHO)
+  const [dongPhieu, setDongPhieu] = useState([])   // [{ MaSP, SoLuong: chuỗi trong ô nhập }]
+  const [vuaGhi, setVuaGhi] = useState(null)        // phiếu vừa ghi, kèm tồn trước/sau do sp_LapPhieuKho trả
+  const [locPhieu, setLocPhieu] = useState(locMacDinh)
+  const [dsPhieu, setDsPhieu] = useState(null)      // kết quả sp_TraCuuPhieuKho; null = chưa tra cứu
+  const [trang, setTrang] = useState(1)
+  const [taiPhieu, setTaiPhieu] = useState(false)
+  const [moPhieu, setMoPhieu] = useState(null)      // MaPhieu đang mở chi tiết
+  const [loi, setLoi] = useState(null)              // { code, message } lỗi gần nhất từ API
+  const [dangGhi, setDangGhi] = useState(false)
+
+  async function taiTonKho(options) {
+    setTaiTon(true)
+    const t0 = Date.now()
+    try {
+      const r = await traCuuTonKho({}, options)
+      setApiLatency?.(Date.now() - t0)
+      const ds = r.data || []
+      setTonKho(ds)
+      return ds
+    } finally { setTaiTon(false) }
+  }
+
+  async function taiDsPhieu(loc = locPhieu, options) {
+    setTaiPhieu(true)
+    try {
+      const r = await traCuuPhieuKho(loc, options)
+      setDsPhieu(r.data || [])
+      setTrang(1)
+    } catch (e) {
+      if (options?.signal?.aborted) return
+      setDsPhieu(null)
+      addToast({ type: 'error', title: 'Không tra cứu được phiếu kho', message: e.message, code: e.code })
+    } finally { setTaiPhieu(false) }
+  }
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const loc = locMacDinh()
+    setTonKho([]); setDongPhieu([]); setVuaGhi(null); setDsPhieu(null); setTrang(1); setMoPhieu(null); setLocPhieu(loc)
+    setLoi(null); setLyDo(''); setLoaiPhieu('Nhap')
+    if (!isNV) return () => controller.abort()
+    taiTonKho({ signal: controller.signal })
+      .then(ds => { if (ds.length) setDongPhieu([{ MaSP: ds[0].MaSP, SoLuong: '' }]) })
+      .catch(e => { if (!controller.signal.aborted) addToast({ type: 'error', title: 'Không tải được tồn kho', message: e.message, code: e.code }) })
+    return () => controller.abort()
+  }, [dataKey, isNV])
+
+  const tonTheoMa = useMemo(() => Object.fromEntries(tonKho.map(sp => [sp.MaSP, Number(sp.SoLuongTon) || 0])), [tonKho])
+  const tenTheoMa = useMemo(() => Object.fromEntries(tonKho.map(sp => [sp.MaSP, sp.TenSP])), [tonKho])
 
   function themDong() {
     const chon = new Set(dongPhieu.map(d => Number(d.MaSP)))
@@ -146,153 +228,321 @@ export function NhapDieuChinhKhoTab() {
       addToast({ type: 'warning', message: 'Mỗi sản phẩm chỉ xuất hiện 1 dòng trong phiếu (BR-CN17-02).' })
       return
     }
-    setDongPhieu(prev => [...prev, { MaSP: conLai.MaSP, SoLuong: 5 }])
+    setDongPhieu(prev => [...prev, { MaSP: conLai.MaSP, SoLuong: '' }])
+  }
+  const suaDong = (idx, patch) => setDongPhieu(prev => prev.map((x, i) => i === idx ? { ...x, ...patch } : x))
+
+  async function handleLuuPhieu(e) {
+    e.preventDefault()
+    if (dangGhi) return
+    setLoi(null)
+    const payload = {
+      loaiPhieu,
+      ...(lyDo.trim() ? { lyDo: lyDo.trim() } : {}),
+      danhSach: dongPhieu.map(d => ({ maSP: Number(d.MaSP), soLuong: d.SoLuong === '' ? NaN : Number(d.SoLuong) })),
+    }
+    if (payload.danhSach.some(d => !Number.isInteger(d.soLuong))) {
+      setLoi({ code: 'VALIDATION', message: 'Nhập số lượng nguyên cho mọi dòng.' })
+      return
+    }
+    setDangGhi(true)
+    try {
+      const r = await lapPhieuKho(payload)
+      const phieu = r.data
+      setVuaGhi(phieu)
+      if (dsPhieu !== null) taiDsPhieu()   // đã tra cứu thì làm mới kết quả theo bộ lọc hiện tại
+      addToast({ type: 'success', message: `Đã ghi phiếu ${LOAI_PHIEU_LABEL[loaiPhieu].toLowerCase()} #${phieu.MaPhieu}.` })
+      setLyDo('')
+      const ds = await taiTonKho().catch(() => null)
+      setDongPhieu([{ MaSP: (ds || tonKho)[0]?.MaSP, SoLuong: '' }])
+    } catch (err) {
+      const message = moTaLoiKho(err.message, tenTheoMa)
+      setLoi({ code: err.code, message })
+      addToast({ type: 'error', title: 'Không ghi được phiếu kho', message, code: err.code })
+      if (['59619', '59622', '59623'].includes(String(err.code))) taiTonKho().catch(() => {})
+    } finally { setDangGhi(false) }
   }
 
-  function handleLuuPhieu(e) {
-    e.preventDefault()
-    if (loaiPhieu === 'DieuChinh' && !lyDo.trim()) {
-      addToast({ type: 'error', message: 'Phiếu điều chỉnh bắt buộc phải ghi lý do (BR-CN17-01).' })
-      return
-    }
-    const maSet = new Set(dongPhieu.map(d => Number(d.MaSP)))
-    if (maSet.size !== dongPhieu.length) {
-      addToast({ type: 'error', message: 'Không được lặp cùng 1 sản phẩm trên nhiều dòng phiếu (BR-CN17-02).' })
-      return
-    }
-    setTonKho(prev => prev.map(sp => {
-      const dong = dongPhieu.find(d => Number(d.MaSP) === sp.MaSP)
-      if (!dong) return sp
-      return { ...sp, SoLuongTon: Math.max(0, sp.SoLuongTon + Number(dong.SoLuong)) }
-    }))
-    setLichSu(prev => [{
-      MaPhieu: Date.now().toString().slice(-4), LoaiPhieu: loaiPhieu, MaCN: currentAccount.MaCN || 1,
-      NgayLap: new Date().toISOString().replace('T', ' ').slice(0, 16),
-      NguoiLap: currentAccount.name, LyDo: lyDo || 'Nhập kho định kỳ', SoDong: dongPhieu.length,
-    }, ...prev])
-    setLyDo('')
-    addToast({ type: 'success', message: `Đã lưu phiếu ${loaiPhieu === 'NhapKho' ? 'Nhập kho' : 'Điều chỉnh'} thành công.` })
+  if (!isNV) {
+    return (
+      <div className="flex flex-col gap-4 max-w-2xl">
+        <HuyConnection />
+        {connected && <div className="card p-4 text-sm text-amber-700">Chức năng này dành cho nhân viên bán hàng.</div>}
+      </div>
+    )
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <form onSubmit={handleLuuPhieu} className="card p-5 space-y-4">
-        <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-          <ClipboardPlus className="w-4 h-4 text-accent" /> CN17: Lập phiếu nhập kho / điều chỉnh tồn kho
-        </h3>
-        <p className="text-xs text-amber-700">Dữ liệu mẫu. Phiếu chỉ được lưu trong phiên mở màn hình này.</p>
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="label">Loại phiếu</label>
-            <select className="input-field" value={loaiPhieu} onChange={e => setLoaiPhieu(e.target.value)}>
-              <option value="NhapKho">Nhập kho (+)</option>
-              <option value="DieuChinh">Điều chỉnh (+/-)</option>
-            </select>
-          </div>
-          <div>
-            <label className="label">Lý do {loaiPhieu === 'DieuChinh' ? '*' : '(tùy chọn)'}</label>
-            <input className="input-field" placeholder="Nhập lô mới / Kiểm kê..." value={lyDo} onChange={e => setLyDo(e.target.value)} />
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex justify-between items-center">
-            <span className="label mb-0">Chi tiết sản phẩm</span>
-            <button type="button" onClick={themDong} className="text-xs text-accent font-semibold flex items-center gap-1">
-              <Plus className="w-3.5 h-3.5" /> Thêm dòng
-            </button>
-          </div>
-          {dongPhieu.map((d, idx) => (
-            <div key={idx} className="flex gap-2 items-center">
-              <select className="input-field flex-1" value={d.MaSP}
-                onChange={e => setDongPhieu(prev => prev.map((x, i) => i === idx ? { ...x, MaSP: Number(e.target.value) } : x))}>
-                {tonKho.map(sp => <option key={sp.MaSP} value={sp.MaSP}>{sp.TenSP} (Tồn: {sp.SoLuongTon})</option>)}
+    <div className="flex flex-col gap-4">
+      <HuyConnection />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <form onSubmit={handleLuuPhieu} className="card p-5 space-y-4">
+          <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+            <ClipboardPlus className="w-4 h-4 text-accent" /> CN17: Lập phiếu nhập kho / điều chỉnh tồn kho
+          </h3>
+          <p className="text-xs text-slate-500">Chi nhánh: <b>{account?.TenCN}</b> · Người lập: <b>{account?.HoTen || account?.name}</b></p>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="label">Loại phiếu</label>
+              <select className="input-field" value={loaiPhieu} onChange={e => { setLoaiPhieu(e.target.value); setLoi(null) }}>
+                <option value="Nhap">Nhập kho (+)</option>
+                <option value="DieuChinh">Điều chỉnh (+/-)</option>
               </select>
-              <input type="number" className="input-field w-24" value={d.SoLuong}
-                onChange={e => setDongPhieu(prev => prev.map((x, i) => i === idx ? { ...x, SoLuong: Number(e.target.value) } : x))} />
-              {dongPhieu.length > 1 && (
-                <button type="button" onClick={() => setDongPhieu(prev => prev.filter((_, i) => i !== idx))} className="text-red-500">
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              )}
             </div>
-          ))}
-        </div>
-        <button type="submit" className="btn-primary w-full">Xác nhận ghi phiếu kho</button>
-      </form>
+            <div>
+              <label className="label">Lý do {loaiPhieu === 'DieuChinh' ? '*' : '(tùy chọn)'}</label>
+              <input className="input-field" maxLength={255} placeholder="Nhập lô mới / Kiểm kê..." value={lyDo} onChange={e => setLyDo(e.target.value)} />
+            </div>
+          </div>
 
-      <div className="card p-5">
-        <h3 className="font-bold text-slate-800 text-sm mb-3">Lịch sử phiếu kho gần đây</h3>
-        <table className="w-full text-xs">
-          <thead><tr className="text-slate-500 border-b">
-            <th className="text-left pb-2">Mã</th><th className="text-left pb-2">Loại</th><th className="text-left pb-2">Lý do</th><th className="text-right pb-2">Số dòng</th>
-          </tr></thead>
-          <tbody>
-            {lichSu.map(p => (
-              <tr key={p.MaPhieu} className="border-b border-slate-50">
-                <td className="py-2 font-mono">#{p.MaPhieu}</td>
-                <td className="py-2"><span className={`badge ${p.LoaiPhieu === 'NhapKho' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{p.LoaiPhieu}</span></td>
-                <td className="py-2">{p.LyDo}<div className="text-slate-400">{p.NgayLap} · {p.NguoiLap}</div></td>
-                <td className="py-2 text-right font-bold">{p.SoDong}</td>
-              </tr>
+          <div className="space-y-2">
+            <div className="flex justify-between items-center">
+              <span className="label mb-0">Chi tiết sản phẩm {loaiPhieu === 'DieuChinh' && <span className="text-slate-400 font-normal">(số âm = giảm tồn)</span>}</span>
+              <button type="button" onClick={themDong} className="text-xs text-accent font-semibold flex items-center gap-1">
+                <Plus className="w-3.5 h-3.5" /> Thêm dòng
+              </button>
+            </div>
+            {taiTon && !tonKho.length && <p className="text-xs text-slate-400">Đang tải tồn kho...</p>}
+            {dongPhieu.map((d, idx) => {
+              const ton = tonTheoMa[d.MaSP] ?? 0
+              const sl = Number(d.SoLuong)
+              const tonSau = d.SoLuong === '' || !Number.isFinite(sl) ? null : ton + sl
+              return (
+                <div key={idx} className="flex gap-2 items-center">
+                  <select className="input-field flex-1" aria-label={`Sản phẩm dòng ${idx + 1}`} value={d.MaSP}
+                    onChange={e => suaDong(idx, { MaSP: Number(e.target.value) })}>
+                    {tonKho.map(sp => <option key={sp.MaSP} value={sp.MaSP}>{sp.TenSP} (Tồn: {sp.SoLuongTon})</option>)}
+                  </select>
+                  <input type="number" step="1" className="input-field w-24" aria-label={`Số lượng dòng ${idx + 1}`}
+                    placeholder={loaiPhieu === 'Nhap' ? 'SL' : '±SL'} value={d.SoLuong}
+                    onChange={e => suaDong(idx, { SoLuong: e.target.value })} />
+                  <span className={`text-xs w-16 text-right ${tonSau !== null && tonSau < 0 ? 'text-red-600 font-bold' : 'text-slate-500'}`}>
+                    {tonSau === null ? '' : `→ ${tonSau}`}
+                  </span>
+                  {dongPhieu.length > 1 && (
+                    <button type="button" aria-label={`Xóa dòng ${idx + 1}`} onClick={() => setDongPhieu(prev => prev.filter((_, i) => i !== idx))} className="text-red-500">
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+          {loi && (
+            <div role="alert" className="text-xs text-red-700 bg-red-50 border border-red-200 rounded p-2 flex gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span>{/^\d+$/.test(String(loi.code)) && <b>[{loi.code}] </b>}{loi.message}</span>
+            </div>
+          )}
+          <button type="submit" className="btn-primary w-full" disabled={dangGhi || !dongPhieu.length}>
+            {dangGhi ? 'Đang ghi phiếu...' : 'Xác nhận ghi phiếu kho'}
+          </button>
+        </form>
+
+        <div className="card p-5 space-y-4">
+          {vuaGhi && (
+            <div className="border border-emerald-200 bg-emerald-50 rounded p-3">
+              <div className="flex justify-between text-xs">
+                <span className="font-bold text-emerald-800">Phiếu vừa ghi #{vuaGhi.MaPhieu}</span>
+                <span className={`badge ${vuaGhi.LoaiPhieu === 'Nhap' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{LOAI_PHIEU_LABEL[vuaGhi.LoaiPhieu]}</span>
+              </div>
+              <table className="w-full text-xs mt-1">
+                <thead><tr className="text-slate-500"><th className="text-left">Sản phẩm</th><th className="text-right">SL</th><th className="text-right">Tồn trước</th><th className="text-right">Tồn sau</th></tr></thead>
+                <tbody>
+                  {(vuaGhi.ChiTiet || []).map(c => (
+                    <tr key={c.MaSP}>
+                      <td>{c.TenSP}</td>
+                      <td className="text-right">{c.SoLuong > 0 ? `+${c.SoLuong}` : c.SoLuong}</td>
+                      <td className="text-right">{c.TonTruoc}</td>
+                      <td className="text-right font-bold">{c.TonSau}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          <form onSubmit={e => { e.preventDefault(); setMoPhieu(null); taiDsPhieu() }} className="space-y-2">
+            <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+              <Search className="w-4 h-4 text-accent" /> Tra cứu phiếu kho
+            </h3>
+            <div className="grid grid-cols-2 gap-2">
+              <input type="date" className="input-field" aria-label="Từ ngày" value={locPhieu.tuNgay}
+                onChange={e => setLocPhieu(l => ({ ...l, tuNgay: e.target.value }))} />
+              <input type="date" className="input-field" aria-label="Đến ngày" value={locPhieu.denNgay}
+                onChange={e => setLocPhieu(l => ({ ...l, denNgay: e.target.value }))} />
+              <select className="input-field" aria-label="Lọc loại phiếu" value={locPhieu.loaiPhieu}
+                onChange={e => setLocPhieu(l => ({ ...l, loaiPhieu: e.target.value }))}>
+                <option value="">Mọi loại phiếu</option>
+                <option value="Nhap">Nhập kho</option>
+                <option value="DieuChinh">Điều chỉnh</option>
+              </select>
+              <input type="number" min="1" className="input-field" aria-label="Mã phiếu" placeholder="Mã phiếu" value={locPhieu.maPhieu}
+                onChange={e => setLocPhieu(l => ({ ...l, maPhieu: e.target.value }))} />
+            </div>
+            <button type="submit" className="btn-secondary w-full text-sm" disabled={taiPhieu}>{taiPhieu ? 'Đang tra cứu...' : 'Tra cứu'}</button>
+          </form>
+
+          {dsPhieu === null ? (
+            <p className="text-xs text-slate-400">Chọn khoảng ngày rồi bấm Tra cứu để xem phiếu kho đã lập.</p>
+          ) : (
+          <div>
+            <p className="text-xs text-slate-500 mb-1">{dsPhieu.length} phiếu{dsPhieu.length >= 200 ? ' (200 phiếu mới nhất, thu hẹp khoảng ngày để xem thêm)' : ''}</p>
+            {!taiPhieu && !dsPhieu.length && <p className="text-xs text-slate-400">Không có phiếu kho trong khoảng đã chọn.</p>}
+            {dsPhieu.slice((trang - 1) * PHIEU_MOI_TRANG, trang * PHIEU_MOI_TRANG).map(p => (
+              <div key={p.MaPhieu} className="border-b border-slate-100 py-2">
+                <button type="button" className="w-full text-left" aria-expanded={moPhieu === p.MaPhieu}
+                  onClick={() => setMoPhieu(m => m === p.MaPhieu ? null : p.MaPhieu)}>
+                  <div className="flex justify-between text-xs">
+                    <span className="font-mono font-bold">#{p.MaPhieu}</span>
+                    <span className={`badge ${p.LoaiPhieu === 'Nhap' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{LOAI_PHIEU_LABEL[p.LoaiPhieu]}</span>
+                  </div>
+                  <div className="text-xs text-slate-500">{hienNgayGio(p.NgayLapVN)} · {p.NguoiLap}{p.LyDo ? ` · ${p.LyDo}` : ''}</div>
+                  <div className="text-xs text-slate-600">
+                    {p.SoDong} sản phẩm{p.TongTang ? ` · tăng ${p.TongTang}` : ''}{p.TongGiam ? ` · giảm ${p.TongGiam}` : ''}
+                  </div>
+                </button>
+                {moPhieu === p.MaPhieu && (
+                  <table className="w-full text-xs mt-1">
+                    <thead><tr className="text-slate-500"><th className="text-left">Sản phẩm</th><th className="text-right">SL</th></tr></thead>
+                    <tbody>
+                      {(p.ChiTiet || []).map(c => (
+                        <tr key={c.MaSP}><td>{c.TenSP}</td><td className="text-right">{c.SoLuong > 0 ? `+${c.SoLuong}` : c.SoLuong}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
             ))}
-          </tbody>
-        </table>
+            {dsPhieu.length > PHIEU_MOI_TRANG && (() => {
+              const soTrang = Math.ceil(dsPhieu.length / PHIEU_MOI_TRANG)
+              return (
+                <div className="flex items-center justify-between pt-2 text-xs">
+                  <button type="button" className="btn-secondary px-3 py-1" disabled={trang <= 1}
+                    onClick={() => { setTrang(t => t - 1); setMoPhieu(null) }}>‹ Trước</button>
+                  <span className="text-slate-500">Trang {trang}/{soTrang}</span>
+                  <button type="button" className="btn-secondary px-3 py-1" disabled={trang >= soTrang}
+                    onClick={() => { setTrang(t => t + 1); setMoPhieu(null) }}>Sau ›</button>
+                </div>
+              )
+            })()}
+          </div>
+          )}
+        </div>
       </div>
     </div>
   )
 }
 
-/** CN15 — Quản lý chi nhánh xem báo cáo tồn kho thực phẩm bổ sung & phụ kiện */
+/** CN15 — Báo cáo tồn kho chi nhánh. Nối API GET /api/ton-kho/bao-cao → sp_BaoCaoTonKho.
+ *  Quản lý xem chi nhánh mình; giám đốc chọn chi nhánh. Hiển thị trong trang Báo cáo (của Mỹ). */
 export function BaoCaoTonKhoTab() {
-  const { currentAccount } = useApp()
-  const [danhMuc, setDanhMuc] = useState('Tất cả')
-  const rows = MOCK_SAN_PHAM_TON_KHO.filter(sp => danhMuc === 'Tất cả' || sp.TenDanhMuc === danhMuc)
-  const sapHet = rows.filter(r => r.SoLuongTon <= r.MucCanhBao).length
+  const { currentAccount, addToast } = useApp()
+  const session = useHuySession()
+  const account = session?.account.id === currentAccount.id ? session.account : null
+  const isGD = account?.role === 'GiamDoc'
+  const coQuyen = isGD || account?.role === 'QuanLy'
+  const [maCN, setMaCN] = useState(1)
+  const [maDM, setMaDM] = useState('')
+  const [nguong, setNguong] = useState('5')   // mặc định 5, khớp nhãn "sắp hết" của màn bán lẻ
+  const [dsDanhMuc, setDsDanhMuc] = useState([])
+  const [data, setData] = useState(null)
+  const [loi, setLoi] = useState(null)
+  const [dangTai, setDangTai] = useState(false)
+
+  useEffect(() => {
+    if (!coQuyen) return
+    const controller = new AbortController()
+    setDangTai(true); setLoi(null)
+    baoCaoTonKho({ maCN: isGD ? maCN : undefined, maDM: maDM || undefined, nguongSapHet: nguong === '' ? undefined : nguong },
+      { signal: controller.signal })
+      .then(r => {
+        setData(r.data)
+        if (!maDM) setDsDanhMuc((r.data?.DanhMuc || []).map(d => ({ MaDM: d.MaDM, TenDM: d.TenDM })))
+      })
+      .catch(e => {
+        if (controller.signal.aborted) return
+        setData(null); setLoi({ code: e.code, message: e.message })
+        addToast({ type: 'error', title: 'Không tải được báo cáo tồn kho', message: e.message, code: e.code })
+      })
+      .finally(() => { if (!controller.signal.aborted) setDangTai(false) })
+    return () => controller.abort()
+  }, [coQuyen, isGD, maCN, maDM, nguong, session?.generation])
+
+  if (!coQuyen) return <div className="card p-5 text-sm text-amber-700">Báo cáo tồn kho dành cho quản lý chi nhánh hoặc giám đốc đã đăng nhập.</div>
+
+  const rows = data?.SanPham || []
+  const sapHet = rows.filter(r => r.SapHet).length
+  const tenCN = rows[0]?.TenCN || (isGD ? `Chi nhánh ${maCN}` : account?.TenCN)
 
   return (
     <div className="card p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-            <Boxes className="w-4 h-4 text-accent" /> CN15: Báo cáo tồn kho TP bổ sung & Phụ kiện ({currentAccount.TenCN})
+            <Boxes className="w-4 h-4 text-accent" /> CN15: Báo cáo tồn kho TP bổ sung & Phụ kiện ({tenCN})
           </h3>
           {sapHet > 0 && (
             <p className="text-xs text-amber-700 mt-1 flex items-center gap-1">
-              <AlertTriangle className="w-3.5 h-3.5" /> Có {sapHet} mặt hàng dưới mức cảnh báo cần nhập bổ sung.
+              <AlertTriangle className="w-3.5 h-3.5" /> Có {sapHet} mặt hàng sắp hết cần nhập bổ sung.
             </p>
           )}
         </div>
-        <select className="input-field w-48" value={danhMuc} onChange={e => setDanhMuc(e.target.value)}>
-          <option value="Tất cả">Tất cả danh mục</option>
-          <option value="Thực phẩm bổ sung">Thực phẩm bổ sung</option>
-          <option value="Phụ kiện tập luyện">Phụ kiện tập luyện</option>
-        </select>
+        <div className="flex flex-wrap gap-2 items-center">
+          {isGD && (
+            <select className="input-field w-36" aria-label="Chi nhánh" value={maCN} onChange={e => { setMaCN(Number(e.target.value)); setMaDM(''); }}>
+              {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>Chi nhánh {i + 1}</option>)}
+            </select>
+          )}
+          <select className="input-field w-48" aria-label="Danh mục" value={maDM} onChange={e => setMaDM(e.target.value)}>
+            <option value="">Tất cả danh mục</option>
+            {dsDanhMuc.map(d => <option key={d.MaDM} value={d.MaDM}>{d.TenDM}</option>)}
+          </select>
+          <input type="number" min="0" className="input-field w-32" aria-label="Ngưỡng sắp hết" placeholder="Ngưỡng sắp hết"
+            value={nguong} onChange={e => setNguong(e.target.value)} />
+        </div>
       </div>
+      {loi && <div role="alert" className="text-xs text-red-700 bg-red-50 border border-red-200 rounded p-2">{/^\d+$/.test(String(loi.code)) && <b>[{loi.code}] </b>}{loi.message}</div>}
+      {dangTai && <p className="text-xs text-slate-400">Đang tải...</p>}
+
+      {!!data?.DanhMuc?.length && (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {data.DanhMuc.map(d => (
+            <div key={d.MaDM} className="border border-slate-100 rounded p-3 text-xs">
+              <div className="font-semibold text-slate-700">{d.TenDM}</div>
+              <div>{d.SoSanPham} sản phẩm · tồn {d.TongSoLuongTon}</div>
+              <div>Giá trị: {formatVND(d.TongGiaTriTheoGiaBan)}</div>
+              {d.SoSanPhamHetHang > 0 && <div className="text-red-600">{d.SoSanPhamHetHang} hết hàng</div>}
+            </div>
+          ))}
+        </div>
+      )}
+
       <table className="w-full text-sm">
         <thead><tr className="text-xs text-slate-500 border-b">
-          <th className="text-left pb-2">MaSP</th>
           <th className="text-left pb-2">Tên sản phẩm</th>
           <th className="text-left pb-2">Danh mục</th>
           <th className="text-right pb-2">Đơn giá</th>
           <th className="text-right pb-2">Tồn kho</th>
+          <th className="text-right pb-2">Giá trị tồn</th>
           <th className="text-right pb-2">Cảnh báo</th>
         </tr></thead>
         <tbody>
           {rows.map(sp => (
             <tr key={sp.MaSP} className="border-b border-slate-50 hover:bg-slate-50">
-              <td className="py-2 font-mono text-xs">{sp.MaSP}</td>
               <td className="py-2 font-semibold">{sp.TenSP}</td>
-              <td className="py-2 text-xs text-slate-500">{sp.TenDanhMuc}</td>
+              <td className="py-2 text-xs text-slate-500">{sp.TenDM}</td>
               <td className="py-2 text-right">{formatVND(sp.GiaBan)}</td>
-              <td className="py-2 text-right font-bold">{sp.SoLuongTon} {sp.DonVi}</td>
+              <td className="py-2 text-right font-bold">{sp.SoLuongTon}</td>
+              <td className="py-2 text-right">{formatVND(sp.GiaTriTonTheoGiaBan)}</td>
               <td className="py-2 text-right">
-                <span className={`badge ${sp.SoLuongTon <= sp.MucCanhBao ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}`}>
-                  {sp.SoLuongTon <= sp.MucCanhBao ? 'Sắp hết' : 'Đủ hàng'}
+                <span className={`badge ${Number(sp.SoLuongTon) <= 0 ? 'bg-red-100 text-red-700' : sp.SapHet ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
+                  {Number(sp.SoLuongTon) <= 0 ? 'Hết hàng' : sp.SapHet ? 'Sắp hết' : 'Đủ hàng'}
                 </span>
               </td>
             </tr>
           ))}
+          {!dangTai && data && !rows.length && <tr><td colSpan={6} className="py-3 text-center text-xs text-slate-400">Không có sản phẩm.</td></tr>}
         </tbody>
       </table>
     </div>
