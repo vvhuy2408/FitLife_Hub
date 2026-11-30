@@ -2,7 +2,7 @@
 
 Dựng lại toàn bộ CSDL của nhóm (phần Huy, Vỹ, Quyên, Mỹ) từ CSDL trống với seed nhỏ, kèm web demo.
 
-Yêu cầu: SQL Server 2022 trở lên (có SQL Server Agent), `sqlcmd` trong PATH, Node.js 22.12 trở lên, ODBC Driver 17 for SQL Server, Windows PowerShell. Chạy tại gốc repo.
+Yêu cầu: SQL Server 2022 trở lên (có SQL Server Agent). Chạy tại gốc repo.
 
 Mọi lệnh dưới đây chép nguyên khung vào PowerShell.
 
