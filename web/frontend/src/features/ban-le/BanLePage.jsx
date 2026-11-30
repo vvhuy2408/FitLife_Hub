@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
-import { Search, ShoppingBag, Package, Tag, CreditCard, CheckCircle, User, FileText, Trash2, AlertTriangle } from 'lucide-react'
+import { Search, ShoppingBag, Package, Tag, CreditCard, CheckCircle, User, FileText, Trash2, AlertTriangle, X } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
@@ -134,21 +134,37 @@ export default function BanLePage() {
 
   async function chonHoiVien(hv) {
     hvHienTai.current = hv.MaHV
-    setHoiVien(hv); setVouChon(null); setVouchers([]); setKetQuaTim([])
+    setHoiVien(hv); setVouChon(null); setVouchers([])
     try {
       const v = await voucherDungDuoc(hv.MaHV)
       if (hvHienTai.current === hv.MaHV) setVouchers(v.data || [])
     } catch (e) { if (hvHienTai.current === hv.MaHV) showError(e, 'Không tải được voucher') }
   }
 
+  // Bỏ chọn hội viên, giữ danh sách kết quả tìm.
+  function boChonHoiVien() {
+    hvHienTai.current = null; setHoiVien(null); setVouchers([]); setVouChon(null)
+  }
+
+  // Xóa ô tìm: về trạng thái ban đầu.
+  function xoaTimHV() {
+    setSearchHV(''); setKetQuaTim([]); boChonHoiVien()
+  }
+
+  // Bấm một dòng kết quả: chọn hội viên; bấm lại dòng đang chọn: bỏ chọn.
+  function bamKetQua(hv) {
+    if (hoiVien?.MaHV === hv.MaHV) boChonHoiVien()
+    else chonHoiVien(hv)
+  }
+
   async function handleTimHV() {
     const q = searchHV.trim()
+    if (q.length === 0) { xoaTimHV(); return }
     if (q.length < 2) { addToast({ type: 'warning', message: 'Nhập số điện thoại hoặc họ tên hội viên.' }); return }
     try {
       const r = await timHoiVien(q)
       const ds = r.data || []
-      if (ds.length === 1) await chonHoiVien(ds[0])
-      else { setKetQuaTim(ds); hvHienTai.current = null; setHoiVien(null); setVouchers([]); setVouChon(null) }
+      setKetQuaTim(ds); boChonHoiVien()
       if (!ds.length) addToast({ type: 'warning', title: 'Không tìm thấy hội viên', message: 'Kiểm tra lại số điện thoại hoặc họ tên.' })
     } catch (e) { showError(e, 'Không tìm được hội viên') }
   }
@@ -238,25 +254,39 @@ export default function BanLePage() {
           {khach === 'HoiVien' && (
             <>
               <div className="flex gap-2 mt-3">
-                <input className="input-field flex-1" placeholder="Số điện thoại hoặc họ tên" value={searchHV}
-                  onChange={e => setSearchHV(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleTimHV()} />
+                <div className="relative flex-1">
+                  <input className="input-field w-full pr-9" placeholder="Số điện thoại hoặc họ tên" value={searchHV}
+                    onChange={e => setSearchHV(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleTimHV()} />
+                  {(searchHV || ketQuaTim.length > 0) && (
+                    <button type="button" aria-label="Xóa tìm kiếm" title="Xóa tìm kiếm" onClick={xoaTimHV}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
                 <button aria-label="Tìm hội viên" className="btn-primary flex items-center gap-2 px-5" onClick={handleTimHV}><Search className="w-4 h-4" />Tìm</button>
               </div>
-              {ketQuaTim.length > 1 && (
+              {ketQuaTim.length > 0 && (
                 <div className="mt-3 border border-slate-200 rounded-xl overflow-hidden">
-                  {ketQuaTim.map(hv => (
-                    <button key={hv.MaHV} onClick={() => chonHoiVien(hv)}
-                      className="w-full text-left px-3 py-2 text-sm border-b border-slate-100 last:border-b-0 hover:bg-slate-50">
-                      <span className="font-semibold">{hv.HoTen}</span> <span className="text-slate-500">· {hv.SDT}</span>
-                    </button>
-                  ))}
+                  {ketQuaTim.map(hv => {
+                    const dangChon = hoiVien?.MaHV === hv.MaHV
+                    return (
+                      <button key={hv.MaHV} type="button" onClick={() => bamKetQua(hv)} aria-pressed={dangChon}
+                        title={dangChon ? 'Bấm lần nữa để bỏ chọn' : 'Bấm để chọn hội viên'}
+                        className={`w-full text-left px-3 py-2 text-sm border-b border-slate-100 last:border-b-0 flex items-center justify-between gap-2
+                          ${dangChon ? 'bg-accent-light' : 'hover:bg-slate-50'}`}>
+                        <span><span className="font-semibold">{hv.HoTen}</span> <span className="text-slate-500">· {hv.SDT}{hv.ChiNhanhDangKy ? ` · ${hv.ChiNhanhDangKy}` : ''}</span></span>
+                        {dangChon && <CheckCircle className="w-4 h-4 text-accent shrink-0" />}
+                      </button>
+                    )
+                  })}
                 </div>
               )}
               {hoiVien && (
                 <div className="mt-3 p-4 rounded-xl bg-accent-light border border-accent/30 flex items-center justify-between gap-3">
                   <div>
                     <div className="font-bold text-slate-800">{hoiVien.HoTen}</div>
-                    <div className="text-sm text-slate-600">{hoiVien.SDT}</div>
+                    <div className="text-sm text-slate-600">{hoiVien.SDT}{hoiVien.ChiNhanhDangKy ? ` · ${hoiVien.ChiNhanhDangKy}` : ''}</div>
                   </div>
                   <div className="flex gap-2">
                     <span className="badge bg-yellow-100 text-yellow-700">Hạng {hoiVien.TenHang || '—'}</span>

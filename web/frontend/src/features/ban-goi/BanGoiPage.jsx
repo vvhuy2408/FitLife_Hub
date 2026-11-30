@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
-import { Search, ShoppingCart, Tag, CreditCard, CheckCircle, User, FileText, RefreshCw } from 'lucide-react'
+import { Search, ShoppingCart, Tag, CreditCard, CheckCircle, User, FileText, RefreshCw, X, Trash2 } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
@@ -147,8 +147,27 @@ export default function BanGoiPage() {
     ])
   }
 
+  // Bỏ chọn hội viên: xóa toàn bộ dữ liệu gắn với hội viên đang chọn, giữ danh sách kết quả tìm.
+  function boChonHoiVien() {
+    hvHienTai.current = null
+    setHoiVien(null); setHoaDon(null); setGoiChon([]); setVouChon(null); setMaDKGiaHan(null)
+    setVouchers([]); setDsGiaHan([]); setDsHoaDon([])
+  }
+
+  // Xóa ô tìm: về trạng thái ban đầu (không kết quả, không hội viên).
+  function xoaTimKiem() {
+    setSearchQ(''); setKetQuaTim([]); boChonHoiVien()
+  }
+
+  // Bấm một dòng kết quả: chọn hội viên; bấm lại dòng đang chọn: bỏ chọn.
+  function bamKetQua(hv) {
+    if (hoiVien?.MaHV === hv.MaHV) boChonHoiVien()
+    else chonHoiVien(hv)
+  }
+
   async function handleSearch() {
     const q = searchQ.trim()
+    if (q.length === 0) { xoaTimKiem(); return }
     if (q.length < 2) { addToast({ type: 'warning', message: 'Nhập ít nhất 2 ký tự để tìm hội viên.' }); return }
     setLoading(true)
     const t0 = Date.now()
@@ -157,11 +176,7 @@ export default function BanGoiPage() {
       setApiLatency(Date.now() - t0)
       const ds = r.data || []
       setKetQuaTim(ds)
-      if (ds.length === 1) await chonHoiVien(ds[0])
-      else {
-        hvHienTai.current = null
-        setHoiVien(null); setGoiChon([]); setVouChon(null); setVouchers([]); setDsGiaHan([]); setDsHoaDon([])
-      }
+      boChonHoiVien()
       if (!ds.length) addToast({ type: 'warning', title: 'Không tìm thấy', message: 'Không có hội viên khớp với thông tin tìm kiếm.' })
     } catch (e) { showError(e, 'Lỗi tìm hội viên') }
     finally { setLoading(false) }
@@ -201,6 +216,8 @@ export default function BanGoiPage() {
       return [...giu, { ...goi, SoLuong: 1 }]
     })
   }
+
+  function boGoi(maGoi) { setGoiChon(prev => prev.filter(g => g.MaGoi !== maGoi)) }
 
   function changeSoLuong(maGoi, delta) {
     setGoiChon(prev => prev.map(g => g.MaGoi === maGoi && g.LoaiGoi !== 'TronGoi'
@@ -309,28 +326,41 @@ export default function BanGoiPage() {
             <User className="w-4 h-4 text-accent" /> Hội viên
           </h2>
           <div className="flex gap-2">
-            <input
-              className="input-field flex-1"
-              placeholder="Số điện thoại, CCCD hoặc họ tên"
-              value={searchQ}
-              onChange={e => setSearchQ(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && handleSearch()}
-            />
+            <div className="relative flex-1">
+              <input
+                className="input-field w-full pr-9"
+                placeholder="Số điện thoại, CCCD hoặc họ tên"
+                value={searchQ}
+                onChange={e => setSearchQ(e.target.value)}
+                onKeyDown={e => e.key === 'Enter' && handleSearch()}
+              />
+              {(searchQ || ketQuaTim.length > 0) && (
+                <button type="button" aria-label="Xóa tìm kiếm" title="Xóa tìm kiếm" onClick={xoaTimKiem}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
             <button className="btn-primary flex items-center gap-2 px-5" onClick={handleSearch} disabled={loading}>
               <Search className="w-4 h-4" />
               {loading ? 'Tìm...' : 'Tìm'}
             </button>
           </div>
 
-          {ketQuaTim.length > 1 && (
+          {ketQuaTim.length > 0 && (
             <div className="mt-3 border border-slate-200 rounded-xl overflow-hidden">
-              {ketQuaTim.map(hv => (
-                <button key={hv.MaHV} onClick={() => chonHoiVien(hv)}
-                  className={`w-full text-left px-3 py-2 text-sm border-b border-slate-100 last:border-b-0 hover:bg-slate-50
-                    ${hoiVien?.MaHV === hv.MaHV ? 'bg-accent-light' : ''}`}>
-                  <span className="font-semibold">{hv.HoTen}</span> <span className="text-slate-500">· {hv.SDT} · {hv.ChiNhanhDangKy}</span>
-                </button>
-              ))}
+              {ketQuaTim.map(hv => {
+                const dangChon = hoiVien?.MaHV === hv.MaHV
+                return (
+                  <button key={hv.MaHV} type="button" onClick={() => bamKetQua(hv)} aria-pressed={dangChon}
+                    title={dangChon ? 'Bấm lần nữa để bỏ chọn' : 'Bấm để chọn hội viên'}
+                    className={`w-full text-left px-3 py-2 text-sm border-b border-slate-100 last:border-b-0 flex items-center justify-between gap-2
+                      ${dangChon ? 'bg-accent-light' : 'hover:bg-slate-50'}`}>
+                    <span><span className="font-semibold">{hv.HoTen}</span> <span className="text-slate-500">· {hv.SDT} · {hv.ChiNhanhDangKy}</span></span>
+                    {dangChon && <CheckCircle className="w-4 h-4 text-accent shrink-0" />}
+                  </button>
+                )
+              })}
             </div>
           )}
 
@@ -463,16 +493,39 @@ export default function BanGoiPage() {
             <div className="text-xs text-slate-500 mt-1">{account?.TenCN} · Lễ tân: {account?.HoTen || account?.name}</div>
           </div>
 
-          {goiChon.length > 0 && (
-            <div className="border border-slate-200 rounded-xl overflow-hidden">
-              {goiChon.map(g => (
-                <div key={g.MaGoi} className="flex items-center justify-between px-3 py-2.5 border-b border-slate-100 last:border-b-0">
-                  <div className="text-sm text-slate-700 flex-1 truncate">{g.TenGoi} × {g.SoLuong}</div>
-                  <div className="text-sm font-semibold text-slate-800 ml-2">{formatVND(Number(g.GiaTien) * g.SoLuong)}</div>
-                </div>
-              ))}
-            </div>
-          )}
+          {goiChon.length === 0
+            ? <div className="text-sm text-slate-400 text-center p-6 border border-dashed border-slate-300 rounded-xl">Chưa có gói nào</div>
+            : (
+              <div className="border border-slate-200 rounded-xl overflow-hidden">
+                {goiChon.map(g => {
+                  // Trọn gói, gia hạn và vé Spa chỉ bán số lượng 1 (59413, 52608, 59215).
+                  const doiDuocSL = !motGoi && g.LoaiGoi !== 'TronGoi'
+                  return (
+                    <div key={g.MaGoi} className="px-3 py-2.5 border-b border-slate-100 last:border-b-0">
+                      <div className="flex items-start gap-2">
+                        <div className="flex-1 min-w-0 text-sm text-slate-700 leading-snug">{g.TenGoi}</div>
+                        <button aria-label={`Bỏ ${g.TenGoi} khỏi đơn`} className="text-slate-400 hover:text-red-500 shrink-0" onClick={() => boGoi(g.MaGoi)}><Trash2 className="w-4 h-4" /></button>
+                      </div>
+                      <div className="flex items-center justify-between mt-1.5">
+                        <div className="flex items-center gap-1.5">
+                          {doiDuocSL ? (<>
+                            <button aria-label="Giảm" className="w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 font-bold text-sm disabled:opacity-40"
+                              disabled={g.SoLuong <= 1} onClick={() => changeSoLuong(g.MaGoi, -1)}>−</button>
+                            <span className="w-6 text-center font-bold text-sm">{g.SoLuong}</span>
+                            <button aria-label="Tăng" className="w-6 h-6 rounded-full bg-accent text-white hover:bg-emerald-600 font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+                              disabled={g.SoLuong >= 100} onClick={() => changeSoLuong(g.MaGoi, 1)}>+</button>
+                          </>) : (
+                            <span className="w-6 text-center font-bold text-sm" title="Trọn gói, gia hạn và vé Spa chỉ bán số lượng 1">{g.SoLuong}</span>
+                          )}
+                          <span className="text-xs text-slate-400 ml-1">× {formatVND(g.GiaTien)}</span>
+                        </div>
+                        <div className="text-sm font-semibold">{formatVND(Number(g.GiaTien) * g.SoLuong)}</div>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
 
           <div>
             <label className="label flex items-center gap-1"><Tag className="w-3 h-3" /> Voucher</label>

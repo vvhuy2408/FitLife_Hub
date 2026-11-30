@@ -17,6 +17,8 @@ before(async () => {
 after(async () => { await vite.close(); globalThis.fetch = previousFetch; globalThis.document = previousDocument; });
 const text = node => typeof node === 'string' ? node : node?.children?.map(text).join('') || '';
 const button = (root, label) => root.findAllByType('button').find(n => text(n).includes(label));
+// Kết quả tìm không tự chọn: bấm dòng hội viên để chọn.
+const chonKetQua = async (root, label) => act(async () => { await root.findAllByType('button').find(n => n.props['aria-pressed'] !== undefined && text(n).includes(label)).props.onClick(); });
 // Bấm Thanh toán rồi xác nhận thu tiền trong cửa sổ XacNhanThanhToan (tiền mặt: chọn "Đúng số tiền"; thẻ/VNPay: tick xác nhận).
 async function thanhToan(tree) {
   await act(async () => { await button(tree.root, 'Thanh toán').props.onClick(); });
@@ -70,6 +72,7 @@ test('Lễ tân bán gói PT: gửi đúng payload, không gửi chi nhánh/ngư
     const search = tree.root.findByProps({ placeholder: 'Số điện thoại, CCCD hoặc họ tên' });
     await act(async () => search.props.onChange({ target: { value: '0919300001' } }));
     await act(async () => { await button(tree.root, 'Tìm').props.onClick(); });
+    await chonKetQua(tree.root, 'HV A');
     assert.ok(text(tree.toJSON()).includes('HV A'));
     const card = tree.root.findAll(n => n.type === 'div' && typeof n.props.onClick === 'function' && text(n).includes('PT 12 buổi'))[0];
     await act(async () => card.props.onClick());
@@ -139,11 +142,12 @@ test('Gia hạn gộp chuỗi Trọn gói còn hiệu lực, hiện ngày cuối
     await connect(tree, 'l'.repeat(40));
     await act(async () => tree.root.findByProps({ placeholder: 'Số điện thoại, CCCD hoặc họ tên' }).props.onChange({ target: { value: '0919' } }));
     await act(async () => { await button(tree.root, 'Tìm').props.onClick(); });
+    await chonKetQua(tree.root, 'HV A');
     // Mua mới Trọn gói khi còn gói hiệu lực: thẻ gói bị khóa, bấm không thêm vào đơn, nút Thanh toán vẫn khóa.
     const tronCard = () => tree.root.findAll(n => n.type === 'div' && typeof n.props.onClick === 'function' && text(n).includes('Trọn gói 1 tháng'))[0];
     assert.equal(tronCard().props['aria-disabled'], true);
     await act(async () => tronCard().props.onClick());
-    assert.ok(!text(tree.toJSON()).includes('Trọn gói 1 tháng × 1'), 'Trọn gói không được thêm vào đơn');
+    assert.equal(tree.root.findAll(n => n.props?.['aria-label'] === 'Bỏ Trọn gói 1 tháng khỏi đơn').length, 0, 'Trọn gói không được thêm vào đơn');
     assert.equal(button(tree.root, 'Thanh toán').props.disabled, true);
     assert.equal(posts.length, 0);
     await act(async () => button(tree.root, 'Gia hạn').props.onClick());
@@ -192,6 +196,7 @@ test('SCRUM-90: voucher lớn hơn tiền hàng được cảnh báo, hóa đơn
     await connect(tree, 'l'.repeat(40));
     await act(async () => tree.root.findByProps({ placeholder: 'Số điện thoại, CCCD hoặc họ tên' }).props.onChange({ target: { value: '0919300001' } }));
     await act(async () => { await button(tree.root, 'Tìm').props.onClick(); });
+    await chonKetQua(tree.root, 'HV A');
     let json = text(tree.toJSON());
     assert.ok(json.includes('Giảm 2 triệu · HSD 31/12/2026') && json.includes('Hóa đơn gần đây') && json.includes('#880'));
     await act(async () => button(tree.root, 'Vé Spa lẻ').props.onClick());
