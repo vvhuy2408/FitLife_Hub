@@ -1,0 +1,668 @@
+{
+  "status": "PASS",
+  "createdUTC": "2026-12-02T12:07:58.996Z",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "commit": "60537a35ca5792078177704cba60e0fa13541fcc",
+  "server": "DESKTOP-G5KTLFE",
+  "database": "FitLife_Task8_My_Chung_96b73f86c0794f02b13ae8e314e3bb20",
+  "seed": "Task 5 chung (scripts/nap-task5-chung.ps1) + 1 buổi PT hoàn thành qua sp_HoanThanhBuoiPT + 1 lịch DaDat tương lai qua sp_DatLichHenPT.",
+  "authentication": "Form đăng nhập React, cookie HttpOnly/SameSite Strict; không Bearer; tài khoản hash chỉ trong bộ nhớ lượt chạy.",
+  "scope": "Phân hệ 4 (Mỹ): KB5, KB8, KB4 (Điều chuyển + Hoa hồng), CN14, CN16, CN18, CN19, Chính sách hoa hồng và Job 01:00 trong app chung.",
+  "queries": [
+    {
+      "id": 1,
+      "label": "Môi trường SQL Server",
+      "statement": "SELECT CONVERT(varchar(128),SERVERPROPERTY('ProductVersion')) AS Version,\n            CONVERT(varchar(128),SERVERPROPERTY('Edition')) AS Edition,\n            compatibility_level AS Compatibility\n     FROM sys.databases WHERE name = DB_NAME();",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:07:59.132Z",
+      "checkedUTC": "2026-12-02T12:07:59.2231594Z",
+      "rows": [
+        {
+          "Version": "17.0.1155.3",
+          "Edition": "Standard Developer Edition (64-bit)",
+          "Compatibility": 160
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Nhân sự thật cho đăng nhập (GiamDoc, QuanLy CN1, LeTan CN1)",
+      "statement": "SELECT ns.MaNV, ns.HoTen, ns.MaCN_HienTai, cv.TenCV\n     FROM dbo.NHAN_SU ns\n     JOIN dbo.CHUC_VU cv ON cv.MaChucVu = ns.MaChucVu\n     WHERE ns.MaNV IN (1, 3, 49)\n     ORDER BY ns.MaNV;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:07:59.225Z",
+      "checkedUTC": "2026-12-02T12:07:59.2365987Z",
+      "rows": [
+        {
+          "MaNV": 1,
+          "HoTen": "Nguyễn Thế Anh",
+          "MaCN_HienTai": 1,
+          "TenCV": "GiamDoc"
+        },
+        {
+          "MaNV": 3,
+          "HoTen": "Lê Hoàng Nam",
+          "MaCN_HienTai": 1,
+          "TenCV": "QuanLy"
+        },
+        {
+          "MaNV": 49,
+          "HoTen": "Nguyễn Thị Ngọc Trâm",
+          "MaCN_HienTai": 1,
+          "TenCV": "LeTan"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Đối soát TONG_HOP_DOANH_THU_NGAY vs HOA_DON [2026-08-01..2026-11-30]",
+      "statement": "WITH Nguon AS (\n       SELECT CASE WHEN hd.KenhBan = N'Online' AND hv.MaCN IS NOT NULL THEN hv.MaCN ELSE hd.MaCN END AS MaCN,\n              CONVERT(DATE, DATEADD(HOUR, 7, hd.NgayLap)) AS Ngay,\n              SUM(hd.ThanhTien) AS TongDoanhThu, COUNT(hd.MaHD) AS SoHoaDon\n       FROM dbo.HOA_DON hd LEFT JOIN dbo.HOI_VIEN hv ON hd.MaHV = hv.MaHV\n       WHERE hd.NgayLap >= '2026-07-31 17:00:00' AND hd.NgayLap < '2026-11-30 17:00:00'\n       GROUP BY CASE WHEN hd.KenhBan = N'Online' AND hv.MaCN IS NOT NULL THEN hv.MaCN ELSE hd.MaCN END,\n                CONVERT(DATE, DATEADD(HOUR, 7, hd.NgayLap))\n     ),\n     Dich AS (\n       SELECT MaCN, Ngay, TongDoanhThu, SoHoaDon\n       FROM dbo.TONG_HOP_DOANH_THU_NGAY WHERE Ngay BETWEEN '2026-08-01' AND '2026-11-30'\n     )\n     SELECT (SELECT ISNULL(SUM(TongDoanhThu),0) FROM Nguon) AS NguonDoanhThu,\n            (SELECT ISNULL(SUM(TongDoanhThu),0) FROM Dich) AS DichDoanhThu,\n            (SELECT ISNULL(SUM(SoHoaDon),0) FROM Nguon) AS NguonHoaDon,\n            (SELECT ISNULL(SUM(SoHoaDon),0) FROM Dich) AS DichHoaDon;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:06.613Z",
+      "checkedUTC": "2026-12-02T12:08:06.6628431Z",
+      "rows": [
+        {
+          "NguonDoanhThu": 14980000,
+          "DichDoanhThu": 14980000,
+          "NguonHoaDon": 32,
+          "DichHoaDon": 32
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Đối soát TONG_HOP_CHECKIN_GIO vs LICH_SU_CHECKIN [2026-08-01..2026-11-30]",
+      "statement": "SELECT\n       (SELECT COUNT(*) FROM dbo.LICH_SU_CHECKIN WHERE GioVao >= '2026-07-31 17:00:00' AND GioVao < '2026-11-30 17:00:00') AS NguonLuot,\n       (SELECT ISNULL(SUM(SoLuotCheckIn),0) FROM dbo.TONG_HOP_CHECKIN_GIO WHERE Ngay BETWEEN '2026-08-01' AND '2026-11-30') AS DichLuot;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:06.665Z",
+      "checkedUTC": "2026-12-02T12:08:06.6799391Z",
+      "rows": [
+        {
+          "NguonLuot": 8,
+          "DichLuot": 8
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "label": "Đối soát KB5 CN1 [2026-08-01..2026-11-30]",
+      "statement": "SELECT ISNULL(SUM(SoHoaDon),0) AS TongSoHoaDon, ISNULL(SUM(TongDoanhThu),0) AS TongDoanhThu\n     FROM dbo.TONG_HOP_DOANH_THU_NGAY\n     WHERE MaCN = 1 AND Ngay BETWEEN '2026-08-01' AND '2026-11-30';",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:07.013Z",
+      "checkedUTC": "2026-12-02T12:08:07.0234987Z",
+      "rows": [
+        {
+          "TongSoHoaDon": 31,
+          "TongDoanhThu": 14950000
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Đối soát KB8 doanh thu 12 CN kỳ 6 tháng chốt 2026-11-30",
+      "statement": "SELECT cn.MaCN, cn.TenCN, COUNT(hd.MaHD) AS SoHoaDon, ISNULL(SUM(hd.ThanhTien), 0) AS TongDoanhThu\n     FROM dbo.CHI_NHANH cn\n     LEFT JOIN (\n       SELECT hd.MaHD, hd.ThanhTien,\n              CASE WHEN hd.KenhBan = N'Online' AND hv.MaCN IS NOT NULL THEN hv.MaCN ELSE hd.MaCN END AS MaCN_GhiNhan\n       FROM dbo.HOA_DON hd LEFT JOIN dbo.HOI_VIEN hv ON hd.MaHV = hv.MaHV\n       WHERE hd.NgayLap >= '2026-05-31 17:00:00' AND hd.NgayLap <= '2026-11-30 16:59:59'\n     ) hd ON hd.MaCN_GhiNhan = cn.MaCN\n     GROUP BY cn.MaCN, cn.TenCN\n     ORDER BY TongDoanhThu DESC, cn.MaCN ASC;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:07.302Z",
+      "checkedUTC": "2026-12-02T12:08:07.3248917Z",
+      "rows": [
+        {
+          "MaCN": 1,
+          "TenCN": "FitLife Hub Bến Nghé - Quận 1",
+          "SoHoaDon": 40,
+          "TongDoanhThu": 21350000
+        },
+        {
+          "MaCN": 2,
+          "TenCN": "FitLife Hub Thảo Điền - Thủ Đức",
+          "SoHoaDon": 1,
+          "TongDoanhThu": 30000
+        },
+        {
+          "MaCN": 3,
+          "TenCN": "FitLife Hub Landmark 81",
+          "SoHoaDon": 0,
+          "TongDoanhThu": 0
+        },
+        {
+          "MaCN": 4,
+          "TenCN": "FitLife Hub Phú Mỹ Hưng - Quận 7",
+          "SoHoaDon": 0,
+          "TongDoanhThu": 0
+        },
+        {
+          "MaCN": 5,
+          "TenCN": "FitLife Hub Cộng Hòa - Tân Bình",
+          "SoHoaDon": 0,
+          "TongDoanhThu": 0
+        },
+        {
+          "MaCN": 6,
+          "TenCN": "FitLife Hub Vạn Hạnh - Quận 10",
+          "SoHoaDon": 0,
+          "TongDoanhThu": 0
+        },
+        {
+          "MaCN": 7,
+          "TenCN": "FitLife Hub Tràng Tiền - Hoàn Kiếm",
+          "SoHoaDon": 0,
+          "TongDoanhThu": 0
+        },
+        {
+          "MaCN": 8,
+          "TenCN": "FitLife Hub Liễu Giai - Ba Đình",
+          "SoHoaDon": 0,
+          "TongDoanhThu": 0
+        },
+        {
+          "MaCN": 9,
+          "TenCN": "FitLife Hub Duy Tân - Cầu Giấy",
+          "SoHoaDon": 0,
+          "TongDoanhThu": 0
+        },
+        {
+          "MaCN": 10,
+          "TenCN": "FitLife Hub Xuân Diệu - Tây Hồ",
+          "SoHoaDon": 0,
+          "TongDoanhThu": 0
+        },
+        {
+          "MaCN": 11,
+          "TenCN": "FitLife Hub Quang Trung - Hà Đông",
+          "SoHoaDon": 0,
+          "TongDoanhThu": 0
+        },
+        {
+          "MaCN": 12,
+          "TenCN": "FitLife Hub Thái Hà - Đống Đa",
+          "SoHoaDon": 0,
+          "TongDoanhThu": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Kiểm tra MaNV 36 vẫn ở CN1 sau lỗi 54007",
+      "statement": "SELECT MaNV, MaCN_HienTai FROM dbo.NHAN_SU WHERE MaNV = 36;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:07.557Z",
+      "checkedUTC": "2026-12-02T12:08:07.5636387Z",
+      "rows": [
+        {
+          "MaNV": 36,
+          "MaCN_HienTai": 1
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Đối soát NHAN_SU và LICH_SU_DIEU_CHUYEN sau điều chuyển MaNV 19",
+      "statement": "SELECT ns.MaNV, ns.MaCN_HienTai,\n            (SELECT COUNT(*) FROM dbo.LICH_SU_DIEU_CHUYEN WHERE MaNV = 19 AND NgayKetThuc IS NULL AND MaCN = 3) AS BanGhiMoCN3,\n            (SELECT COUNT(*) FROM dbo.LICH_SU_DIEU_CHUYEN WHERE MaNV = 19 AND NgayKetThuc = '2026-12-02' AND MaCN = 2) AS BanGhiDongCN2\n     FROM dbo.NHAN_SU ns WHERE ns.MaNV = 19;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:07.709Z",
+      "checkedUTC": "2026-12-02T12:08:07.7261114Z",
+      "rows": [
+        {
+          "MaNV": 19,
+          "MaCN_HienTai": 3,
+          "BanGhiMoCN3": 1,
+          "BanGhiDongCN2": 1
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Đối soát hoa hồng tháng 11/2026 trong HOA_HONG_BUOI_TAP",
+      "statement": "SELECT hh.MaHLV, ns.HoTen, hh.MaCN, COUNT(*) AS SoBuoi, SUM(hh.SoTienHoaHong) AS TongHoaHong\n     FROM dbo.HOA_HONG_BUOI_TAP hh\n     JOIN dbo.NHAN_SU ns ON ns.MaNV = hh.MaHLV\n     JOIN dbo.CHI_TIET_BUOI_TAP ct ON ct.MaBuoiTap = hh.MaBuoiTap\n     JOIN dbo.LICH_HEN_PT lh ON lh.MaLichHen = ct.MaLichHen\n     WHERE lh.NgayTap >= '2026-11-01' AND lh.NgayTap <= '2026-11-30'\n     GROUP BY hh.MaHLV, ns.HoTen, hh.MaCN;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:07.917Z",
+      "checkedUTC": "2026-12-02T12:08:07.9372846Z",
+      "rows": [
+        {
+          "MaHLV": 18,
+          "HoTen": "Võ Văn Thắng",
+          "MaCN": 1,
+          "SoBuoi": 1,
+          "TongHoaHong": 8333
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Đối soát CN14 top gói bán chạy [2026-07-01..2026-11-30]",
+      "statement": "SELECT TOP 5 g.MaGoi, g.TenGoi, SUM(ct.SoLuong) AS TongSoLuongBan\n     FROM dbo.CHI_TIET_HOA_DON ct\n     JOIN dbo.HOA_DON hd ON hd.MaHD = ct.MaHD\n     JOIN dbo.GOI_DICH_VU g ON g.MaGoi = ct.MaGoi\n     WHERE ct.MaGoi IS NOT NULL AND hd.NgayLap >= '2026-06-30 17:00:00' AND hd.NgayLap < '2026-11-30 17:00:00'\n     GROUP BY g.MaGoi, g.TenGoi\n     ORDER BY TongSoLuongBan DESC, g.MaGoi ASC;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:08.287Z",
+      "checkedUTC": "2026-12-02T12:08:08.3041958Z",
+      "rows": [
+        {
+          "MaGoi": 1,
+          "TenGoi": "T5-HUY Trọn gói 3 tháng",
+          "TongSoLuongBan": 4
+        },
+        {
+          "MaGoi": 2,
+          "TenGoi": "T5-HUY PT 12 buổi",
+          "TongSoLuongBan": 3
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "label": "Đối soát CN16 tổng số tài khoản Loyalty",
+      "statement": "SELECT COUNT(*) AS TongSoHoiVienLoyalty FROM dbo.TAI_KHOAN_LOYALTY;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:08.561Z",
+      "checkedUTC": "2026-12-02T12:08:08.5660485Z",
+      "rows": [
+        {
+          "TongSoHoiVienLoyalty": 14
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "label": "Đối soát CN18 tổng nhân sự và số bản ghi điều chuyển",
+      "statement": "SELECT (SELECT COUNT(*) FROM dbo.NHAN_SU) AS TongNhanSu,\n            (SELECT COUNT(*) FROM dbo.LICH_SU_DIEU_CHUYEN) AS TongLichSu;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:10.544Z",
+      "checkedUTC": "2026-12-02T12:08:10.5523178Z",
+      "rows": [
+        {
+          "TongNhanSu": 60,
+          "TongLichSu": 64
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "label": "Đối soát THIET_BI sau cập nhật từ Quản lý CN1",
+      "statement": "SELECT MaThietBi, MaCN, TrangThai, CONVERT(CHAR(10),NgayBaoTriGanNhat,23) AS NgayBaoTriGanNhat FROM dbo.THIET_BI WHERE MaThietBi = @id;",
+      "parameters": {
+        "id": 4
+      },
+      "startedUTC": "2026-12-02T12:08:10.944Z",
+      "checkedUTC": "2026-12-02T12:08:10.9523857Z",
+      "rows": [
+        {
+          "MaThietBi": 4,
+          "MaCN": 1,
+          "TrangThai": "BaoTri",
+          "NgayBaoTriGanNhat": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "label": "Đối soát CHINH_SACH_HOA_HONG CN1 sau đóng chính sách cũ và duyệt chính sách mới",
+      "statement": "SELECT MaChinhSach, MaCN, LoaiGoi, TyLeHoaHong,\n            CONVERT(CHAR(10),NgayHieuLuc,23) AS NgayHieuLuc,\n            CONVERT(CHAR(10),NgayHetHieuLuc,23) AS NgayHetHieuLuc,\n            TrangThai\n     FROM dbo.CHINH_SACH_HOA_HONG\n     WHERE MaCN = 1 AND LoaiGoi = N'GoiPT'\n     ORDER BY MaChinhSach;",
+      "parameters": {},
+      "startedUTC": "2026-12-02T12:08:11.792Z",
+      "checkedUTC": "2026-12-02T12:08:11.7999851Z",
+      "rows": [
+        {
+          "MaChinhSach": 1,
+          "MaCN": 1,
+          "LoaiGoi": "GoiPT",
+          "TyLeHoaHong": 10,
+          "NgayHieuLuc": "2025-01-01",
+          "NgayHetHieuLuc": "2026-12-02",
+          "TrangThai": "HetHieuLuc"
+        },
+        {
+          "MaChinhSach": 13,
+          "MaCN": 1,
+          "LoaiGoi": "GoiPT",
+          "TyLeHoaHong": 12,
+          "NgayHieuLuc": "2027-01-01",
+          "NgayHetHieuLuc": null,
+          "TrangThai": "HieuLuc"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "Đăng nhập qua form React với cookie HttpOnly cho Giám đốc (1), Quản lý CN1 (3) và Lễ tân (49)",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:06.320Z"
+    },
+    {
+      "name": "Kiểm tra rào phân quyền HTTP 403: Lễ tân bị chặn báo cáo; Quản lý CN1 bị chặn toàn chuỗi, CN2 và Job 01:00",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:06.396Z",
+      "letanDeny": 403,
+      "qlDenyChain": 403,
+      "qlDenyOtherBranch": 403,
+      "qlDenyJob": 403
+    },
+    {
+      "name": "Job 01:00 tổng hợp KB5 khớp 100% dữ liệu nguồn (Delta doanh thu = 0, Delta check-in = 0)",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:06.772Z",
+      "reconcileRev": {
+        "NguonDoanhThu": 14980000,
+        "DichDoanhThu": 14980000,
+        "NguonHoaDon": 32,
+        "DichHoaDon": 32
+      },
+      "reconcileCheckin": {
+        "NguonLuot": 8,
+        "DichLuot": 8
+      },
+      "apiData": {
+        "TuNgay": "2026-08-01T00:00:00.000Z",
+        "DenNgay": "2026-11-30T00:00:00.000Z",
+        "SoBanGhiDoanhThuDongBo": 26,
+        "SoBanGhiCheckInDongBo": 8,
+        "ThoiGianThucThiUTC": "2026-12-02T12:08:06.589Z",
+        "TrangThai": "Đồng bộ dữ liệu bảng tổng hợp KB5 thành công mỹ mãn."
+      }
+    },
+    {
+      "name": "KB5 Lấp đầy & Doanh thu CN1 khớp SQL tổng hợp",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:07.083Z",
+      "sqlKb5": {
+        "TongSoHoaDon": 31,
+        "TongDoanhThu": 14950000
+      },
+      "uiKb5Invoices": 31,
+      "uiKb5Revenue": 14950000,
+      "kpiDoanhThu": {
+        "MaCN": 1,
+        "TenCN": "FitLife Hub Bến Nghé - Quận 1",
+        "KyBaoCao": "2026-08-01",
+        "TongSoHoaDon": 3,
+        "TongDoanhThu": 3400000,
+        "DoanhThuTrungBinhMoiHoaDon": 1133333
+      }
+    },
+    {
+      "name": "KB8 So sánh 12 chi nhánh 6 tháng khớp tổng doanh thu toàn chuỗi từ HOA_DON",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:07.382Z",
+      "sumUiKb8": 21380000,
+      "sumSqlKb8": 21380000,
+      "topBranch": {
+        "MaCN": 1,
+        "TenCN": "FitLife Hub Bến Nghé - Quận 1",
+        "DiaChi": "02 Bến Nghé, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+        "SucChua": 600,
+        "SoHoaDon": 40,
+        "TongDoanhThu": 21350000,
+        "TyTrongDoanhThuPhanTram": 99.86,
+        "XepHangDoanhThu": "1",
+        "TuNgay": "2026-06-01T00:00:00.000Z",
+        "DenNgay": "2026-11-30T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "KB4: Chặn điều chuyển xung đột PT (54007), điều chuyển MaNV 19 (CN2 -> CN3) và đối soát hoa hồng tháng 11/2026 khớp SQL",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:08.069Z",
+      "pt19After": {
+        "MaNV": 19,
+        "MaCN_HienTai": 3,
+        "BanGhiMoCN3": 1,
+        "BanGhiDongCN2": 1
+      },
+      "sqlHh": [
+        {
+          "MaHLV": 18,
+          "HoTen": "Võ Văn Thắng",
+          "MaCN": 1,
+          "SoBuoi": 1,
+          "TongHoaHong": 8333
+        }
+      ]
+    },
+    {
+      "name": "CN14 Top Gói & Sản phẩm bán chạy khớp SQL",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:08.381Z",
+      "topGoiSql": {
+        "MaGoi": 1,
+        "TenGoi": "T5-HUY Trọn gói 3 tháng",
+        "TongSoLuongBan": 4
+      },
+      "topGoiApi": {
+        "XepHang": "1",
+        "MaGoi": 1,
+        "TenGoi": "T5-HUY Trọn gói 3 tháng",
+        "LoaiGoi": "TronGoi",
+        "GiaNiemYet": 1200000,
+        "TongSoLuongBan": 4,
+        "TongDoanhThuThuan": 4800000,
+        "DoanhThuTrungBinhMoiLuot": 1200000
+      }
+    },
+    {
+      "name": "CN16 Phân bổ hạng hội viên Loyalty khớp SQL",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:10.241Z",
+      "sqlCn16Total": {
+        "TongSoHoiVienLoyalty": 14
+      },
+      "phanBo": [
+        {
+          "MaHang": 1,
+          "TenHang": "Silver",
+          "ChiTieuTu": 0,
+          "ChiTieuDen": 5000000,
+          "SoLuongHoiVien": 12,
+          "TyLePhanTram": 85.71,
+          "TongDiemTichLuyHang": 19000,
+          "DiemTrungBinhHang": 1583.3
+        },
+        {
+          "MaHang": 2,
+          "TenHang": "Gold",
+          "ChiTieuTu": 5000000,
+          "ChiTieuDen": 15000000,
+          "SoLuongHoiVien": 2,
+          "TyLePhanTram": 14.29,
+          "TongDiemTichLuyHang": 12000,
+          "DiemTrungBinhHang": 6000
+        },
+        {
+          "MaHang": 3,
+          "TenHang": "Platinum",
+          "ChiTieuTu": 15000000,
+          "ChiTieuDen": null,
+          "SoLuongHoiVien": 0,
+          "TyLePhanTram": 0,
+          "TongDiemTichLuyHang": 0,
+          "DiemTrungBinhHang": null
+        }
+      ]
+    },
+    {
+      "name": "CN18 Nhân sự đang công tác và lịch sử điều chuyển khớp SQL",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:10.628Z",
+      "sqlCn18": {
+        "TongNhanSu": 60,
+        "TongLichSu": 64
+      }
+    },
+    {
+      "name": "CN19 Quản lý CN1 xem đúng thiết bị CN1 và cập nhật trạng thái BaoTri khớp SQL",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:11.350Z",
+      "tbAfter": {
+        "MaThietBi": 4,
+        "MaCN": 1,
+        "TrangThai": "BaoTri",
+        "NgayBaoTriGanNhat": "2026-12-02"
+      }
+    },
+    {
+      "name": "Chính sách hoa hồng: Quản lý đề xuất ChoDuyet -> trigger RB-TUP-07 chặn 54001 khi chồng lấn -> Giám đốc đóng cũ & duyệt mới thành HieuLuc",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:12.005Z",
+      "overlapCode": "54001",
+      "policySql": [
+        {
+          "MaChinhSach": 1,
+          "MaCN": 1,
+          "LoaiGoi": "GoiPT",
+          "TyLeHoaHong": 10,
+          "NgayHieuLuc": "2025-01-01",
+          "NgayHetHieuLuc": "2026-12-02",
+          "TrangThai": "HetHieuLuc"
+        },
+        {
+          "MaChinhSach": 13,
+          "MaCN": 1,
+          "LoaiGoi": "GoiPT",
+          "TyLeHoaHong": 12,
+          "NgayHieuLuc": "2027-01-01",
+          "NgayHetHieuLuc": null,
+          "TrangThai": "HieuLuc"
+        }
+      ]
+    },
+    {
+      "name": "Không dùng Bearer và không có lỗi JavaScript ở tất cả màn hình Phân hệ 4",
+      "status": "PASS",
+      "checkedUTC": "2026-12-02T12:08:12.006Z"
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-job-01h-tong-hop-kb5.png",
+      "sha256": "195d20dbeab56788f0a2bf1bc886680f73f25bdd83a3b2b217116e68fae405ab",
+      "reconciledQueryIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "screenshotStartedUTC": "2026-12-02T12:08:06.721Z",
+      "screenshotCompletedUTC": "2026-12-02T12:08:06.771Z"
+    },
+    {
+      "file": "02-kb5-lap-day-doanh-thu.png",
+      "sha256": "6cee3b3d5a960d5b73d9f49d2c4558ebcdfa014a9bf11015d43fbf584d945eeb",
+      "reconciledQueryIds": [
+        5
+      ],
+      "screenshotStartedUTC": "2026-12-02T12:08:07.028Z",
+      "screenshotCompletedUTC": "2026-12-02T12:08:07.082Z"
+    },
+    {
+      "file": "03-kb8-so-sanh-12-chi-nhanh.png",
+      "sha256": "f15114dcab2642e60fe1ef28361f498ad546709248ae6d3088755322a071908a",
+      "reconciledQueryIds": [
+        6
+      ],
+      "screenshotStartedUTC": "2026-12-02T12:08:07.329Z",
+      "screenshotCompletedUTC": "2026-12-02T12:08:07.381Z"
+    },
+    {
+      "file": "04-kb4-dieu-chuyen-va-hoa-hong.png",
+      "sha256": "e028c4a1459c5bda3a82b229ede508957ca6761faf41ed73e238019ec69b0c90",
+      "reconciledQueryIds": [
+        7,
+        8,
+        9
+      ],
+      "screenshotStartedUTC": "2026-12-02T12:08:08.003Z",
+      "screenshotCompletedUTC": "2026-12-02T12:08:08.068Z"
+    },
+    {
+      "file": "05-cn14-top-ban-chay.png",
+      "sha256": "d4ffdf4d59bdf0d2ba8fc1ed00a3be3cf203d5e36f76a48d1ff09c9cb39d7cd7",
+      "reconciledQueryIds": [
+        10
+      ],
+      "screenshotStartedUTC": "2026-12-02T12:08:08.309Z",
+      "screenshotCompletedUTC": "2026-12-02T12:08:08.380Z"
+    },
+    {
+      "file": "06-cn16-phan-bo-hang-hoi-vien.png",
+      "sha256": "42d825164ea32e5e49c18a575a9beb17661de325e7f155c675073053974b5dca",
+      "reconciledQueryIds": [
+        11
+      ],
+      "screenshotStartedUTC": "2026-12-02T12:08:10.185Z",
+      "screenshotCompletedUTC": "2026-12-02T12:08:10.240Z"
+    },
+    {
+      "file": "07-cn18-nhan-su-va-lich-su.png",
+      "sha256": "581374d5dac1ffec59db4417a2b5058a783f58c608fcba132aff2ea1378e3451",
+      "reconciledQueryIds": [
+        12
+      ],
+      "screenshotStartedUTC": "2026-12-02T12:08:10.567Z",
+      "screenshotCompletedUTC": "2026-12-02T12:08:10.627Z"
+    },
+    {
+      "file": "08-cn19-thiet-bi-bao-tri-quan-ly.png",
+      "sha256": "220a53e594a5eb1c2aaf6a5a78abe7a315f9e3c642843d1f92a85e2008b6c5bb",
+      "reconciledQueryIds": [
+        13
+      ],
+      "screenshotStartedUTC": "2026-12-02T12:08:11.290Z",
+      "screenshotCompletedUTC": "2026-12-02T12:08:11.350Z"
+    },
+    {
+      "file": "09-chinh-sach-hoa-hong.png",
+      "sha256": "232fcd803c40c125099af1e755944a156aac8da251e7cb25e26fe472e1ec2f99",
+      "reconciledQueryIds": [
+        14
+      ],
+      "screenshotStartedUTC": "2026-12-02T12:08:11.927Z",
+      "screenshotCompletedUTC": "2026-12-02T12:08:12.005Z"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "sql/01-schema/Final.sql",
+      "sha256": "b7c7ef7769bdcbfcf3f8965b65f58b4048a107849263d12dfeed1b5111c6ce04"
+    },
+    {
+      "path": "scripts/nap-task5-chung.ps1",
+      "sha256": "c19c98961a429198c089b3f0be04b825592e8fe6f5288ae9da8e84d123760a5b"
+    },
+    {
+      "path": "scripts/test-task8-phan-he-4-chung.ps1",
+      "sha256": "be70be2c264587b6a8847647db4143c675ffdefb53c12cf7ff26dbfec1448fbe"
+    },
+    {
+      "path": "web/backend/test/phan-he-4-seed-chung-browser.mjs",
+      "sha256": "9d0a361ed698a13e23fb93beae2590c6b6b82327343e759fa5d6d839b9ef02d4"
+    },
+    {
+      "path": "web/backend/src/app.mjs",
+      "sha256": "eb9991cb3b3e36ec9ca8adf22b7dd8cca7c566509ae503a275538fbeb65c4f0d"
+    },
+    {
+      "path": "web/backend/src/modules/auth/browser-session.mjs",
+      "sha256": "71d790b13cda018b9e477ebc2d6241cecebf6922d1c261d2261fcf1f5f96b084"
+    },
+    {
+      "path": "web/backend/src/modules/bao-cao/router.mjs",
+      "sha256": "767ee1b09b77f3cc6b4a83ed4cbeb701cf0fb7f07eefb8bee9a113da5ac698c1"
+    },
+    {
+      "path": "web/backend/src/modules/bao-cao/repository.mjs",
+      "sha256": "d29e1774ce317eb1ac837cdb73ee267bb41ac2f4a1b9fdbfd8e5fbfe1141dad6"
+    },
+    {
+      "path": "web/frontend/src/features/bao-cao/BaoCaoPage.jsx",
+      "sha256": "a71ebdbb45b405b615fc11aaa8af37c8eeb8c28ce9caaf754768d02e3f41f182"
+    },
+    {
+      "path": "web/frontend/src/features/bao-cao/api.js",
+      "sha256": "ef3edc2652a443e7b8320c4b90c6825fe13f72ae7560c2b8f323f18d75768c70"
+    }
+  ],
+  "pageErrors": [],
+  "bearerObserved": false,
+  "sqlServer": {
+    "Version": "17.0.1155.3",
+    "Edition": "Standard Developer Edition (64-bit)",
+    "Compatibility": 160
+  },
+  "completedUTC": "2026-12-02T12:08:12.008Z"
+}
