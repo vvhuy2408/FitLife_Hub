@@ -248,16 +248,16 @@ try {
   });
 
   // Đảm bảo Giám đốc đang ở tab Báo Cáo & Phân Tích
-  await directorPage.getByRole('button', { name: 'Lấp đầy & Doanh thu (KB5)', exact: true }).waitFor();
+  await directorPage.getByRole('button', { name: 'Lấp đầy & Doanh thu', exact: true }).waitFor();
 
   // 1. Job 01:00 & Đối soát tổng hợp KB5 (Tab 8)
-  await directorPage.getByRole('button', { name: 'Job 01:00 & Đối soát', exact: true }).click();
+  await directorPage.getByRole('button', { name: 'Tổng hợp báo cáo', exact: true }).click();
   const jobInputs = directorPage.locator('input[type="date"]');
   await jobInputs.nth(0).fill('2026-08-01');
   await jobInputs.nth(1).fill('2026-11-30');
   const jobResp = await clickAndWaitApi(
     directorPage,
-    directorPage.getByRole('button', { name: /Kích hoạt làm mới/i }),
+    directorPage.getByRole('button', { name: /Cập nhật báo cáo/i }),
     '/bao-cao/tong-hop-kb5',
     'POST'
   );
@@ -294,7 +294,7 @@ try {
        (SELECT ISNULL(SUM(SoLuotCheckIn),0) FROM dbo.TONG_HOP_CHECKIN_GIO WHERE Ngay BETWEEN '2026-08-01' AND '2026-11-30') AS DichLuot;`
   );
   assert.equal(reconcileCheckin.NguonLuot, reconcileCheckin.DichLuot);
-  await directorPage.getByText(/Đồng bộ dữ liệu bảng tổng hợp KB5 thành công/i).first().waitFor();
+  await directorPage.getByText('Đã cập nhật báo cáo thành công.', { exact: true }).waitFor();
   await capture(directorPage, '01-job-01h-tong-hop-kb5');
   await note('Job 01:00 tổng hợp KB5 khớp 100% dữ liệu nguồn (Delta doanh thu = 0, Delta check-in = 0)', {
     reconcileRev,
@@ -303,7 +303,7 @@ try {
   });
 
   // 2. KB5: Lấp đầy & Doanh thu (Tab 0)
-  await directorPage.getByRole('button', { name: 'Lấp đầy & Doanh thu (KB5)', exact: true }).click();
+  await directorPage.getByRole('button', { name: 'Lấp đầy & Doanh thu', exact: true }).click();
   const kb5Dates = directorPage.locator('input[type="date"]');
   await kb5Dates.nth(0).fill('2026-08-01');
   await kb5Dates.nth(1).fill('2026-11-30');
@@ -331,7 +331,7 @@ try {
   await note('KB5 Lấp đầy & Doanh thu CN1 khớp SQL tổng hợp', { sqlKb5, uiKb5Invoices, uiKb5Revenue, kpiDoanhThu: kb5Resp.body.kpiDoanhThu });
 
   // 3. KB8: So sánh 12 Chi nhánh 6 tháng (Tab 1)
-  await directorPage.getByRole('button', { name: 'So sánh 12 Chi nhánh (KB8)', exact: true }).click();
+  await directorPage.getByRole('button', { name: 'So sánh 12 Chi nhánh', exact: true }).click();
   await directorPage.locator('input[type="date"]').nth(0).fill('2026-11-30');
   const kb8Resp = await clickAndWaitApi(
     directorPage,
@@ -367,7 +367,7 @@ try {
   });
 
   // 4. KB4: Điều chuyển & Hoa hồng (Tab 2)
-  await directorPage.getByRole('button', { name: 'Điều chuyển & Hoa hồng (KB4)', exact: true }).click();
+  await directorPage.getByRole('button', { name: 'Điều chuyển & Hoa hồng', exact: true }).click();
   // 4a. Test xung đột lịch PT RB-REL-03 (54007) với MaNV = 36 (đang có lịch DaDat 2026-12-05 tại CN1)
   await directorPage.getByPlaceholder('Ví dụ: 77704').fill('36');
   await directorPage.locator('div:has(> label:text-is("Chi nhánh tiếp nhận mới")) select').selectOption('2');
@@ -440,7 +440,7 @@ try {
   });
 
   // 5. CN14: Top Bán chạy (Tab 3)
-  await directorPage.getByRole('button', { name: 'Top Bán chạy (CN14)', exact: true }).click();
+  await directorPage.getByRole('button', { name: 'Top Bán chạy', exact: true }).click();
   const cn14Dates = directorPage.locator('input[type="date"]');
   await cn14Dates.nth(0).fill('2026-07-01');
   await cn14Dates.nth(1).fill('2026-11-30');
@@ -468,7 +468,7 @@ try {
   await note('CN14 Top Gói & Sản phẩm bán chạy khớp SQL', { topGoiSql: sqlCn14[0], topGoiApi: cn14Resp.body.topGoi[0] });
 
   // 6. CN16: Hạng Hội viên (Tab 4)
-  await directorPage.getByRole('button', { name: 'Hạng Hội viên (CN16)', exact: true }).click();
+  await directorPage.getByRole('button', { name: 'Hạng Hội viên', exact: true }).click();
   const cn16Resp = await clickAndWaitApi(
     directorPage,
     directorPage.getByRole('button', { name: 'Xem phân bổ hạng', exact: true }),
@@ -487,7 +487,7 @@ try {
   await note('CN16 Phân bổ hạng hội viên Loyalty khớp SQL', { sqlCn16Total, phanBo: cn16Resp.body.phanBoHang });
 
   // 7. CN18: Nhân sự & Lịch sử Điều chuyển (Tab 5)
-  await directorPage.getByRole('button', { name: 'Nhân sự & Lịch sử (CN18)', exact: true }).click();
+  await directorPage.getByRole('button', { name: 'Nhân sự & Lịch sử', exact: true }).click();
   await directorPage.locator('div:has(> label:text-is("Chi nhánh")) select').selectOption('');
   const cn18Resp = await clickAndWaitApi(
     directorPage,
@@ -503,12 +503,12 @@ try {
   );
   assert.equal(cn18Resp.body.nhanSuHienTai.length, sqlCn18.TongNhanSu);
   assert.equal(cn18Resp.body.lichSuDieuChuyen.length, sqlCn18.TongLichSu);
-  await directorPage.getByText('Lịch sử Biến động Điều chuyển (BR-CN18-02)').waitFor();
+  await directorPage.getByText('Lịch sử Biến động Điều chuyển').waitFor();
   await capture(directorPage, '07-cn18-nhan-su-va-lich-su');
   await note('CN18 Nhân sự đang công tác và lịch sử điều chuyển khớp SQL', { sqlCn18 });
 
   // 8. CN19: Thiết bị & Bảo trì trên vai trò Quản lý CN1 (Tab 6)
-  await managerPage.getByRole('button', { name: 'Thiết bị & Bảo trì (CN19)', exact: true }).click();
+  await managerPage.getByRole('button', { name: 'Thiết bị & Bảo trì', exact: true }).click();
   const cn19Resp = await clickAndWaitApi(
     managerPage,
     managerPage.getByRole('button', { name: 'Xem danh sách thiết bị', exact: true }),

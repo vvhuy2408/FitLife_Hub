@@ -25,6 +25,7 @@ export default function ToastContainer() {
     <div className="fixed top-4 right-4 z-50 flex flex-col gap-2 w-96 max-w-full">
       {toasts.map(toast => (
         <div key={toast.id}
+          role={toast.type === 'error' || toast.type === 'warning' ? 'alert' : 'status'} aria-atomic="true"
           className={`flex items-start gap-3 p-4 rounded-xl border shadow-lg ${BG[toast.type] || BG.info}`}
         >
           <div className="mt-0.5 shrink-0">{ICONS[toast.type] || ICONS.info}</div>
@@ -35,7 +36,7 @@ export default function ToastContainer() {
               <p className="text-xs text-slate-400 mt-1 font-mono">Mã lỗi: {toast.code}</p>
             )}
           </div>
-          <button onClick={() => removeToast(toast.id)}
+          <button type="button" aria-label="Đóng thông báo" onClick={() => removeToast(toast.id)}
             className="shrink-0 text-slate-400 hover:text-slate-700 transition-colors">
             <X className="w-4 h-4" />
           </button>

@@ -1,19 +1,29 @@
+import DateInput from '../../components/DateInput'
+import CompactList from '../../components/CompactList'
 import React, { useState, useEffect, useRef } from 'react'
 import { Calendar, CheckCircle, Activity, Dumbbell, Plus, Edit } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
-import { USE_MOCK, getPtSession, getLichDayPT, hoanThanhBuoiTap, getInBodyBuoiTap, themInBody, capNhatInBody, capNhatTienDoBuoiTap } from './api'
+import { USE_MOCK, getPtSession, getLichDayPT, getNgayDayGanNhat, hoanThanhBuoiTap, getInBodyBuoiTap, themInBody, capNhatInBody, capNhatTienDoBuoiTap } from './api'
 import { PtHieuSuatHoaHongTab, PtHocVienPhuTrachTab } from './PtExtensionTabs'
 import { useHuySession } from '../huy-session'
+import { formatDate } from '../../utils/formatDate'
 
 const PT_SUB_TABS = [
-  'Lịch dạy & InBody (KB6)',
-  'Hiệu suất & Hoa hồng tạm tính (CN09)',
-  'Học viên phụ trách (CN10)',
+  'Lịch dạy & InBody',
+  'Hiệu suất & Hoa hồng tạm tính',
+  'Học viên phụ trách',
 ]
 
 const TRANG_THAI_COLOR = {
   DaDat: 'bg-blue-100 text-blue-700',
   HoanThanh: 'bg-emerald-100 text-emerald-700',
+  DaHuy: 'bg-slate-100 text-slate-600',
+}
+const TRANG_THAI_LABEL = { DaDat: 'Đã đặt', HoanThanh: 'Hoàn thành', DaHuy: 'Đã hủy' }
+function lessonTime(lesson) {
+  const start = String(lesson.GioBatDau ?? '').slice(0, 5)
+  const end = String(lesson.GioKetThuc ?? '').slice(0, 5)
+  return start && end ? `${start}–${end}` : start || end || String(lesson.TenCa ?? '').replace(/^ca\b\s*:?\s*/i, '') || '—'
 }
 
 export default function PtPage() {
@@ -44,12 +54,33 @@ export default function PtPage() {
   const [editingInBody, setEditingInBody] = useState(null)
   const [inBodyLoading, setInBodyLoading] = useState(false)
   const [subTab, setSubTab] = useState(0)
+  const [visited, setVisited] = useState([0])
+  const [scheduleLoading, setScheduleLoading] = useState(false)
+  const [nearestLoading, setNearestLoading] = useState(false)
+  const [scheduleNotice, setScheduleNotice] = useState('')
+  const nearestRequest = useRef(0)
+  const currentDay = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' })
+  const shiftDay = offset => {
+    const day = new Date(`${ngayTap || currentDay()}T00:00:00Z`)
+    day.setUTCDate(day.getUTCDate() + offset)
+    setNgayTap(day.toISOString().slice(0, 10))
+  }
+  async function nearestDay() {
+    const request = ++nearestRequest.current, expectedOwner = ownerKey
+    setNearestLoading(true); setScheduleNotice('')
+    const result = await getNgayDayGanNhat(currentDay())
+    if (ownerRef.current !== expectedOwner || request !== nearestRequest.current) return
+    setNearestLoading(false)
+    if (!result.success) setScheduleNotice(result.message || 'Không tải được lịch sắp tới. Hãy thử lại.')
+    else if (result.data?.NgayTap) { setNgayTap(result.data.NgayTap); if (result.data.NgayTap === ngayTap) setScheduleNotice('Ngày đang xem có lịch đã đặt sắp tới.') }
+    else setScheduleNotice('Chưa có lịch đã đặt từ hôm nay trở đi.')
+  }
 
   useEffect(() => {
     let active = true
     setSession(null)
     setError('')
-    setSubTab(0)
+    setSubTab(0); setVisited([0]); nearestRequest.current++; setNearestLoading(false); setScheduleNotice('')
     setLichDayDs([])
     setSelLich(null)
     setHoanThanhLoading(false)
@@ -67,11 +98,14 @@ export default function PtPage() {
     let active = true
     setSelLich(null)
     setLichDayDs([])
-    if (!session) return
+    setScheduleNotice(''); setError('')
+    if (!session || !ngayTap) { setScheduleLoading(false); return }
+    setScheduleLoading(true)
     const t0 = Date.now()
     getLichDayPT(session.maHLV, ngayTap).then(r => {
       if (!active) return
       setLichDayDs(r.data || [])
+      setScheduleLoading(false)
       setApiLatency(Date.now() - t0)
       if (!r.success) setError(r.message)
     })
@@ -117,7 +151,7 @@ export default function PtPage() {
     const r = await hoanThanhBuoiTap(selLich.MaLichHen, { noiDungTap, ghiChuTienDo })
     if (ownerRef.current !== expectedOwner) return
     if (r.success) {
-      addToast({ type: 'success', title: 'Hoàn thành buổi tập', message: `Buổi tập MaLichHen ${selLich.MaLichHen} đã được xác nhận.` })
+      addToast({ type: 'success', title: 'Hoàn thành buổi tập', message: `Đã xác nhận buổi tập của ${selLich.HoTenHoiVien || 'học viên'}.` })
     } else {
       setError(r.message)
       addToast({ type: 'error', message: r.message, code: r.code })
@@ -136,6 +170,7 @@ export default function PtPage() {
 
   async function handleThemInBody() {
     if (!selLich?.MaBuoiTap) return
+    if (!inBodyForm.ngayDo) { setError('Nhập ngày đo hợp lệ theo dd/mm/yyyy.'); return }
     const expectedOwner = ownerKey
     setError('')
     setInBodyLoading(true)
@@ -185,39 +220,48 @@ export default function PtPage() {
   }
 
   const isHoanThanh = selLich?.TrangThai === 'HoanThanh'
+  const trainerName = session?.HoTen || session?.hoTen || ((USE_MOCK || Number(session?.maHLV) === Number(currentAccount.MaHLV)) ? currentAccount.HoTen || currentAccount.name : null)
 
   return (
-    <section data-testid="pt-workspace" className="bg-white p-4 rounded-xl">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <h2 className="font-bold text-slate-800">Lịch dạy và InBody · PT #{session?.maHLV || (USE_MOCK ? maHLV : '—')}</h2>
-        <div className="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-xl">
+    <section data-testid="pt-workspace" className="card p-5 sm:p-6 min-w-0">
+      <div className="space-y-5 border-b border-slate-100 pb-5 mb-6">
+        <div className="flex items-center gap-3"><span className="p-3 rounded-xl bg-emerald-50 text-emerald-700"><Dumbbell aria-hidden="true" className="w-5 h-5" /></span>
+          <div className="min-w-0"><h2 className="font-bold text-lg text-slate-800">Lịch dạy và InBody</h2><p data-testid="pt-trainer-name" className="text-sm text-slate-500 mt-0.5">{trainerName || 'Huấn luyện viên'}</p></div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 bg-slate-50 p-1 rounded-xl" aria-label="Chức năng PT">
           {PT_SUB_TABS.map((t, i) => (
-            <button data-testid={`pt-subtab-${i}`} key={i} disabled={hoanThanhLoading || inBodyLoading || progressLoading} onClick={() => setSubTab(i)}
-              className={`tab-btn text-xs py-1.5 px-3 ${subTab === i ? 'active shadow-sm' : ''}`}>
+            <button data-testid={`pt-subtab-${i}`} key={i} disabled={hoanThanhLoading || inBodyLoading || progressLoading} aria-pressed={subTab === i} onClick={() => { setSubTab(i); setVisited(previous => previous.includes(i) ? previous : [...previous, i]) }}
+              className={`tab-btn text-xs py-2.5 px-3 leading-snug ${subTab === i ? 'active shadow-sm' : ''}`}>
               {t}
             </button>
           ))}
         </div>
       </div>
       {USE_MOCK && <p className="text-sm text-amber-800 mb-3">Đang xem dữ liệu minh họa.</p>}
-      {subTab === 1 && <PtHieuSuatHoaHongTab key={ownerKey} maHLV={session?.maHLV || maHLV} />}
-      {subTab === 2 && <PtHocVienPhuTrachTab key={ownerKey} maHLV={session?.maHLV || maHLV} />}
-      {subTab === 0 && (
-        <>
+      {visited.includes(1) && <div hidden={subTab !== 1}><PtHieuSuatHoaHongTab key={ownerKey} maHLV={session?.maHLV || maHLV} /></div>}
+      {visited.includes(2) && <div hidden={subTab !== 2}><PtHocVienPhuTrachTab key={ownerKey} maHLV={session?.maHLV || maHLV} /></div>}
+      <div hidden={subTab !== 0}>
       {error && <p role="alert" className="text-red-700 text-sm mb-3">{error}</p>}
-      <div className="flex gap-6 h-full">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
       {/* ── Cột trái ── */}
-      <div className="flex-[45] flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         <div className="card p-5">
           <h2 className="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
             <Calendar className="w-4 h-4 text-accent" /> Lịch dạy của tôi
           </h2>
           <div className="mb-4">
-            <label className="label">Chọn ngày</label>
-            <input data-testid="pt-date" aria-label="Ngày dạy" type="date" disabled={hoanThanhLoading || inBodyLoading || progressLoading} className="input-field" value={ngayTap} onChange={e => setNgayTap(e.target.value)} />
+            <label className="label" htmlFor="pt-teaching-date">Chọn ngày</label>
+            <DateInput id="pt-teaching-date" data-testid="pt-date" aria-label="Ngày dạy"  disabled={hoanThanhLoading || inBodyLoading || progressLoading || nearestLoading} className="input-field" value={ngayTap} onChange={e => setNgayTap(e.target.value)} />
           </div>
-          <div className="space-y-2">
-            {lichDayDs.length === 0 ? (
+          <div className="flex flex-wrap gap-2 mb-3">
+            <button type="button" className="btn-secondary" disabled={hoanThanhLoading || inBodyLoading || progressLoading || nearestLoading} onClick={() => shiftDay(-1)}>Ngày trước</button>
+            <button type="button" className="btn-secondary" disabled={hoanThanhLoading || inBodyLoading || progressLoading || nearestLoading} onClick={() => setNgayTap(currentDay())}>Hôm nay</button>
+            <button type="button" className="btn-secondary" disabled={hoanThanhLoading || inBodyLoading || progressLoading || nearestLoading} onClick={() => shiftDay(1)}>Ngày sau</button>
+            <button type="button" className="btn-secondary" disabled={!session || hoanThanhLoading || inBodyLoading || progressLoading || nearestLoading} onClick={nearestDay}>{nearestLoading ? 'Đang tìm lịch…' : 'Lịch sắp tới'}</button>
+          </div>
+          {scheduleNotice && <p role="status" className="text-sm text-slate-600 mb-3">{scheduleNotice}</p>}
+          <div className="space-y-2" aria-busy={scheduleLoading}>
+            {scheduleLoading ? <p role="status" className="text-sm text-slate-500 py-4">Đang tải lịch dạy…</p> : lichDayDs.length === 0 ? (
               <p className="text-sm text-slate-400 text-center py-4">Không có lịch dạy ngày này.</p>
             ) : lichDayDs.map(l => (
               <button data-testid={`pt-lesson-${l.MaLichHen}`} key={l.MaLichHen} disabled={hoanThanhLoading || inBodyLoading || progressLoading}
@@ -225,15 +269,14 @@ export default function PtPage() {
                 className={`w-full text-left p-4 rounded-xl border-2 transition-all
                   ${selLich?.MaLichHen === l.MaLichHen ? 'border-accent bg-accent-light' : 'border-slate-200 hover:border-accent/40'}`}
               >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <div className="font-semibold text-slate-800 text-sm">HV: {l.MaHV} · {l.GioBatDau} — {l.GioKetThuc}</div>
-                    <div className="text-xs text-slate-500">Ca: {l.TenCa} · Còn {l.SoBuoiConLai} buổi</div>
-                    <div className="text-xs text-slate-500">MaLichHen: {l.MaLichHen} · MaDK: {l.MaDK}</div>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-slate-800 text-sm">{l.HoTenHoiVien || l.TenHoiVien || 'Hội viên'}</div>
+                    <div className="text-sm text-slate-600 mt-1">Ca: {lessonTime(l)}</div>
                   </div>
-                  <span className={`badge text-xs ${TRANG_THAI_COLOR[l.TrangThai]}`}>{l.TrangThai}</span>
+                  <span className={`badge text-xs shrink-0 ${TRANG_THAI_COLOR[l.TrangThai] || 'bg-slate-100 text-slate-600'}`}>{TRANG_THAI_LABEL[l.TrangThai] || l.TrangThai}</span>
                 </div>
-                {l.MaBuoiTap && <div className="text-xs text-slate-400 mt-1 font-mono">MaBuoiTap: {l.MaBuoiTap}</div>}
+                {l.SoBuoiConLai != null && <p className="text-xs text-slate-500 mt-2">Còn {l.SoBuoiConLai} buổi</p>}
               </button>
             ))}
           </div>
@@ -241,7 +284,7 @@ export default function PtPage() {
       </div>
 
       {/* ── Cột phải ── */}
-      <div className="flex-[55] flex flex-col gap-4">
+      <div className="min-w-0 flex flex-col gap-4">
         {/* Hoàn thành buổi tập */}
         <div className={`card p-5 ${!selLich || selLich.TrangThai !== 'DaDat' ? 'opacity-60' : ''}`}>
           <h2 className="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
@@ -309,8 +352,9 @@ export default function PtPage() {
             ].map(([lbl, key, type]) => (
               <div key={key}>
                 <label className="label">{lbl}</label>
-                <input data-testid={`inbody-${key}`} aria-label={lbl} type={type} step={type === 'number' ? '0.01' : undefined} className="input-field" disabled={!isHoanThanh || inBodyLoading || progressLoading}
-                  value={inBodyForm[key]} onChange={e => setInBodyForm(f => ({ ...f, [key]: e.target.value }))} />
+                {type === 'date' ? <DateInput data-testid={`inbody-${key}`} aria-label={lbl} required className="input-field w-full" disabled={!isHoanThanh || inBodyLoading || progressLoading}
+                  value={inBodyForm[key]} onChange={e => setInBodyForm(f => ({ ...f, [key]: e.target.value }))} /> : <input data-testid={`inbody-${key}`} aria-label={lbl} type={type} step="0.01" className="input-field" disabled={!isHoanThanh || inBodyLoading || progressLoading}
+                  value={inBodyForm[key]} onChange={e => setInBodyForm(f => ({ ...f, [key]: e.target.value }))} />}
               </div>
             ))}
             <div>
@@ -342,18 +386,18 @@ export default function PtPage() {
 
           {/* Bảng InBody */}
           {inBodyList.length > 0 && (
-            <div className="mt-4 overflow-x-auto">
+            <CompactList items={inBodyList} label="Tìm lịch sử InBody của PT" placeholder="Ngày đo hoặc chỉ số...">{visibleRows => (<div className="mt-4 overflow-x-auto">
               <table className="w-full text-xs">
                 <thead><tr className="text-slate-500 border-b border-slate-100">
-                  {['MaInBody','Ngày đo','Cao','Nặng','Mỡ%','Cơ','BMI',''].map(h => (
+                  {['Lần đo','Ngày đo','Cao (cm)','Nặng (kg)','Mỡ (%)','Cơ (kg)','BMI',''].map(h => (
                     <th key={h} className="text-left pb-2 font-semibold">{h}</th>
                   ))}
                 </tr></thead>
                 <tbody>
-                  {inBodyList.map(ib => (
+                  {visibleRows.map(ib => (
                     <tr data-testid={`inbody-row-${ib.MaInBody}`} key={ib.MaInBody} className="border-b border-slate-50">
                       <td className="py-2 font-mono">{ib.MaInBody}</td>
-                      <td>{ib.NgayDo}</td>
+                      <td className="whitespace-nowrap">{formatDate(ib.NgayDo)}</td>
                       <td>{ib.ChieuCao}</td>
                       <td>{ib.CanNang}</td>
                       <td>{ib.TyLeMo_PBF}%</td>
@@ -374,13 +418,12 @@ export default function PtPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </div>)}</CompactList>
           )}
         </div>
       </div>
       </div>
-        </>
-      )}
+      </div>
     </section>
   )
 }

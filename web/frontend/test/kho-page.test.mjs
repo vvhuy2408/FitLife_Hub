@@ -18,7 +18,7 @@ before(async () => {
 });
 after(async () => { await vite.close(); globalThis.fetch = previousFetch; globalThis.document = previousDocument; });
 const text = node => typeof node === 'string' ? node : Array.isArray(node) ? node.map(text).join('') : node?.children?.map(text).join('') || '';
-const button = (root, label) => root.findAllByType('button').find(n => text(n).includes(label));
+const button = (root, label) => root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).includes(label));
 const wait = () => act(async () => new Promise(r => setTimeout(r, 10)));
 async function mount(...children) {
   let context, tree;
@@ -178,7 +178,7 @@ test('CN15: giám đốc chọn chi nhánh, lọc danh mục và ngưỡng; qu�
     assert.deepEqual(calls.at(-1), { maCN: '1', nguongSapHet: '5' }, 'ngưỡng sắp hết mặc định 5');
     await act(async () => tree.root.findByProps({ 'aria-label': 'Chi nhánh' }).props.onChange({ target: { value: '7' } }));
     await wait();
-    assert.ok(text(tree.toJSON()).includes('(CN 7)'));
+    assert.ok(text(tree.toJSON()).includes('CN 7'));
     await act(async () => tree.root.findByProps({ 'aria-label': 'Danh mục' }).props.onChange({ target: { value: '1' } }));
     await act(async () => tree.root.findByProps({ 'aria-label': 'Ngưỡng sắp hết' }).props.onChange({ target: { value: '10' } }));
     await wait();

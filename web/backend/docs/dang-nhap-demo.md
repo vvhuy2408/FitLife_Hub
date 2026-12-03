@@ -1,6 +1,14 @@
 # Đăng nhập chung cho demo local
 
-## Chạy demo
+## Bộ demo hiện hành — 03/12/2026
+
+Bản ZIP bàn giao mới dùng DB `FitLifeHub` gồm 43 bảng nghiệp vụ với dữ liệu tự nhiên hơn và giao diện menu ngang cho sáu vai trò. Username/password/mã liên kết giữ nguyên; tên hiển thị có thể khác các ảnh và bộ seed cũ. PT `pt-demo` hiện có tên Trần Anh Lâm; có lịch mẫu ngày 10/12/2026.
+
+Web trên máy Huy dùng `.\MSSQL2022 / FitLifeHub`, DB lớn tích hợp cả bốn phân hệ. Thành viên dùng `FitLife-Demo.zip` và [hướng dẫn khôi phục/chạy web](../../../docs/huong-dan-chay-demo.md). File sao lưu trong gói là `FitLifeHub.bak`; script tự tạo `.env` và chép tài khoản.
+
+Mật khẩu trên máy Huy nằm trong `web/backend/.local/tai-khoan-demo.txt`; trong gói là `tai-khoan/TAI_KHOAN_DEMO.txt`. Mã liên kết hiện tại: lễ tân 411, hội viên A 1/B 3601, PT 27, quản lý 3, giám đốc 1, bán hàng 423. Dùng bộ tài khoản bàn giao, không tạo lại theo mã seed nhỏ bên dưới.
+
+## Chạy demo bằng seed nhỏ — hướng dẫn và kết quả cũ
 
 - Dùng CSDL thử có seed nhóm và thủ tục của các màn cần demo. Trên máy đã kiểm thử, `web/backend/.env` trỏ tới `FitLife_AuthDemo_20261127_f843633`. Trên máy khác, có thể tạo CSDL thử mới bằng [script nạp seed nhóm](../../../scripts/nap-task5-chung.ps1), cài [SQL bán gói, bán lẻ và check-in](../../../scripts/cai-task8-quyen.ps1), [SQL PT](../../../sql/04-procedure-function/cai-task7-pt.sql) và các thủ tục báo cáo theo [hướng dẫn phần hệ 4](../../../sql/04-procedure-function/huong-dan-demo-phan-he-4.md). Với file SQL có dòng `USE FitLifeHubDB`, chạy bản sao bỏ dòng đó khi đã chọn tên CSDL thử khác. Điền kết nối theo [cấu hình mẫu](../.env.example).
 - Chạy `npm ci` trong cả hai thư mục web khi chưa cài phụ thuộc. Từ `web/backend`, chạy `npm run server`. Từ `web/frontend`, chạy `npm run dev -- --host 127.0.0.1`. Mở [giao diện demo local](http://127.0.0.1:5173) và đăng nhập. Nếu đổi địa chỉ trình duyệt, đặt `AUTH_ORIGIN` đúng địa chỉ đó, gồm giao thức và cổng.

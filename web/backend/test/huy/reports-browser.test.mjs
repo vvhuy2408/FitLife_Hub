@@ -28,9 +28,9 @@ test('CN04/05 Edge + seed chung: quản lý lọc giờ, phân trang và xem dan
     await page.getByLabel('Tên đăng nhập').fill(f.credentials.managerUsername);
     await page.getByLabel('Mật khẩu', { exact: true }).fill(f.credentials.managerPassword);
     await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
-    await page.getByRole('button', { name: 'Kiểm Soát Cổng (KB1)' }).click();
-    await page.getByRole('button', { name: 'DS Check-in & Cảnh báo (CN04, CN05)', exact: true }).click();
-    const attendance = page.getByRole('region', { name: 'CN04 danh sách check-in' }), care = page.getByRole('region', { name: 'CN05 hội viên cần chăm sóc' });
+    await page.getByRole('button', { name: 'Kiểm Soát Cổng' }).click();
+    await page.getByRole('button', { name: 'DS Check-in & Cảnh báo', exact: true }).click();
+    const attendance = page.getByRole('region', { name: 'Danh sách check-in' }), care = page.getByRole('region', { name: 'Hội viên cần chăm sóc' });
     await care.getByText('C405 PT 3 buổi CN1 hồ sơ CN2', { exact: false }).waitFor();
     assert.equal(await care.getByText('C405 PT CN2 hồ sơ CN1', { exact: false }).count(), 0);
     assert.equal(await care.getByText('C405 Trọn gói hồ sơ CN2', { exact: false }).count(), 0);

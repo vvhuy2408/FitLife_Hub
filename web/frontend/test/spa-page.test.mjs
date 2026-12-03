@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 let vite, Page, AppProvider, connectHuy, disconnectHuy;
 const oldFetch = globalThis.fetch, oldMode = process.env.VITE_AUTH_MODE;
 const text = n => typeof n === 'string' ? n : n?.children?.map(text).join('') || '';
-const button = (tree, label) => tree.root.findAllByType('button').find(n => text(n).trim() === label);
+const button = (tree, label) => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).trim() === label);
 const ticket = { MaHD: 20, TenCN: 'private-spa-branch', MaCN: 1, TrangThaiSuDung: 'ChuaDatLich', MaLichSpa: null };
 const slot = { MaKTV: 3, MaCa: 4, TenKTV: 'KTV thật', GioBatDau: '09:00', GioKetThuc: '10:00' };
 const appointment = { MaLichSpa: 8, MaHD: 20, MaKTV: 3, MaCa: 4, MaChuyenMon: 1, NgayHen: '2030-01-01',
@@ -57,8 +57,8 @@ test('CN06 books once, reloads real appointment/ticket state, and valid cancella
     await selectSlot(tree); let pending;
     await act(async () => { pending = submit(tree); submit(tree); }); assert.equal(state.writes.length, 1);
     await act(async () => { resolve(); await pending; });
-    assert.ok(text(tree.toJSON()).includes('Lịch #8')); assert.equal(button(tree, 'Đặt lịch Spa').props.disabled, true);
-    await act(async () => { await button(tree, 'Hủy lịch #8').props.onClick(); });
+    assert.ok(tree.root.findAllByProps({ 'data-testid': 'spa-appointment-8' }).length > 0); assert.equal(button(tree, 'Đặt lịch Spa').props.disabled, true);
+    await act(async () => { await button(tree, 'Hủy lịch').props.onClick(); });
     assert.ok(text(tree.toJSON()).includes('Đã hủy')); assert.equal(state.writes.length, 2);
     assert.ok(tree.root.findByProps({ 'aria-label': 'Vé Spa đã thanh toán' }).findAllByType('option').some(o => text(o).includes('HĐ #20')));
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
@@ -71,7 +71,7 @@ test('CN06 lost write response blocks retry until manual reload reveals committe
     assert.ok(text(tree.toJSON()).includes('Tải lại vé và lịch')); assert.equal(button(tree, 'Đặt lịch Spa').props.disabled, true);
     await act(async () => { await submit(tree); }); assert.equal(state.writes.length, 1);
     await act(async () => button(tree, 'Tải lại vé và lịch').props.onClick());
-    assert.ok(text(tree.toJSON()).includes('Lịch #8')); assert.equal(state.writes.length, 1);
+    assert.ok(tree.root.findAllByProps({ 'data-testid': 'spa-appointment-8' }).length > 0); assert.equal(state.writes.length, 1);
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });
 test('CN06 lost response outside the history window reloads the attempted date without retrying the write', async () => {
@@ -89,7 +89,7 @@ test('CN06 lost response outside the history window reloads the attempted date w
     assert.equal(state.writes.length, 1);
     await act(async () => button(tree, 'Tải lại vé và lịch').props.onClick());
     assert.equal(tree.root.findByProps({ 'aria-label': 'Spa từ ngày' }).props.value, outside);
-    assert.ok(text(tree.toJSON()).includes('Lịch #8'));
+    assert.ok(tree.root.findAllByProps({ 'data-testid': 'spa-appointment-8' }).length > 0);
     assert.equal(state.writes.length, 1);
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });
@@ -111,12 +111,12 @@ test('CN06 editing keeps ticket and sends PUT; stopping edit clears an unavailab
   state.appointments = [appointment]; state.tickets = [{ ...ticket, MaLichSpa: 8, TrangThaiSuDung: 'DaDat' }];
   const tree = await mount();
   try {
-    await act(async () => button(tree, 'Đổi lịch #8').props.onClick());
+    await act(async () => button(tree, 'Đổi lịch').props.onClick());
     assert.equal(tree.root.findByProps({ 'aria-label': 'Vé Spa đã thanh toán' }).props.disabled, true);
     await selectSlot(tree); await act(async () => { await submit(tree); });
     assert.equal(state.writes[0].method, 'PUT'); assert.equal(state.writes[0].path, '/api/spa/lich/8'); assert.equal(state.writes[0].body.maHD, 20);
     assert.equal(tree.root.findByProps({ 'aria-label': 'Spa từ ngày' }).props.value, appointment.NgayHen);
-    await act(async () => button(tree, 'Đổi lịch #8').props.onClick());
+    await act(async () => button(tree, 'Đổi lịch').props.onClick());
     await act(async () => button(tree, 'Dừng đổi lịch').props.onClick());
     assert.equal(tree.root.findByProps({ 'aria-label': 'Vé Spa đã thanh toán' }).props.value, '');
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
@@ -132,6 +132,6 @@ test('CN06 session change during write hides old data and releases the busy stat
     assert.ok(!text(tree.toJSON()).includes('private-spa-branch'));
     await act(async () => { resolve(); await pending; });
     assert.equal(button(tree, 'Tải lại vé và lịch').props.disabled, false);
-    assert.ok(!text(tree.toJSON()).includes('Lịch #8'));
+    assert.equal(tree.root.findAllByProps({ 'data-testid': 'spa-appointment-8' }).length, 0);
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });

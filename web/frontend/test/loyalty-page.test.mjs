@@ -9,7 +9,7 @@ let vite, Parent, AppProvider, connectHuy, disconnectHuy;
 const oldFetch = globalThis.fetch, oldDocument = globalThis.document, oldMode = process.env.VITE_AUTH_MODE;
 const text = n => typeof n === 'string' ? n : n?.children?.map(text).join('') || '';
 const cells = tree => tree.root.findAllByType('td').map(n => text(n)).join('|');
-const button = (tree, label) => tree.root.findAllByType('button').find(n => text(n).trim().startsWith(label));
+const button = (tree, label) => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).trim().startsWith(label));
 before(async () => {
   process.env.VITE_AUTH_MODE = 'login'; globalThis.document = { body: { style: {} } };
   vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
@@ -22,9 +22,10 @@ after(async () => {
   if (oldMode === undefined) delete process.env.VITE_AUTH_MODE; else process.env.VITE_AUTH_MODE = oldMode;
 });
 function setup() {
-  const s = { diem: 1500, voucher: [], doi: [], hoaDonDoc: [], hoaDonQuery: [] };
+  const s = { diem: 1500, voucher: [], doi: [], hoaDonDoc: [], hoaDonQuery: [], paths: [] };
   globalThis.fetch = async (url, options) => {
     const u = new URL(url, 'http://local'), path = u.pathname;
+    s.paths.push(path);
     if (path.endsWith('/huy/session')) return Response.json({ data: { role: 'HoiVien', MaHV: 1, HoTen: 'Member' } });
     if (path === '/api/loyalty/cua-toi') return Response.json({ data: {
       TongQuan: { MaHV: 1, DiemHienTai: s.diem, TenHang: 'Silver', NguongHangHienTai: 0, ChiTieu12Thang: 1500000,
@@ -57,38 +58,49 @@ function setup() {
   };
   return s;
 }
-async function mount() {
+async function mount(options) {
   await connectHuy('member-token'); let tree;
-  await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Parent))); });
+  await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Parent)), options); });
   return tree;
 }
 
 test('Tab Điểm Loyalty hiện hạng, điểm, lịch sử và thu gọn lịch sử dài', async () => {
   const s = setup(); s.lichSu = Array.from({ length: 12 }, (_, i) => ({ MaLSTD: 100 + i, ThoiGianVN: '2026-11-20 10:00',
     LoaiBienDong: 'TruDiem', DiemBienDong: -200, TenUuDai: `Voucher dòng ${i}` }));
-  const tree = await mount();
+  const scrolls = [];
+  const tree = await mount({ createNodeMock: element => element.props.className === 'space-y-6 scroll-mt-4'
+    ? { scrollIntoView: options => scrolls.push(options) } : null });
   try {
     assert.ok(text(tree.toJSON()).includes('Silver') && text(tree.toJSON()).includes('1.500 điểm'));
-    await act(async () => button(tree, 'Điểm Loyalty').props.onClick());
-    assert.ok(text(tree.toJSON()).includes('11/2026') && text(tree.toJSON()).includes('Còn thiếu'));
+    assert.equal(button(tree, 'Lịch sử Check-in'), undefined);
+    assert.ok(!s.paths.some(path => path.includes('check-in')));
+    await act(async () => button(tree, 'Chi tiêu 12 tháng').props.onClick());
+    assert.deepEqual(scrolls, [{ behavior: 'smooth', block: 'start' }]);
+    await act(async () => button(tree, 'Chi tiêu 12 tháng').props.onClick());
+    assert.equal(scrolls.length, 2, 'Mở lại khi đang ở tab điểm vẫn cuộn xuống chi tiết');
+    assert.ok(text(tree.toJSON()).includes('11/2026'));
+    assert.match(text(tree.toJSON()), /1\.500\.000\s₫ \/ 5\.000\.000\s₫/);
+    assert.equal(tree.root.findByProps({ role: 'progressbar' }).props['aria-valuenow'], 30);
     assert.ok(cells(tree).includes('Voucher dòng 7') && !cells(tree).includes('Voucher dòng 8'));
-    await act(async () => button(tree, 'Xem thêm 4 dòng').props.onClick());
+    await act(async () => button(tree, 'Xem thêm').props.onClick());
     assert.ok(cells(tree).includes('Voucher dòng 11'));
     assert.ok(!text(tree.toJSON()).includes('Giảm 100k thật'));
   } finally { await act(async () => tree.unmount()); }
 });
 
-test('Tab Voucher gộp voucher cùng loại thành ×N và đổi điểm qua API thật', async () => {
+test('Tab Voucher groups matching benefits and expiry dates, shows quantity and exchanges through the API', async () => {
   const s = setup();
   s.voucher = [1, 2, 3, 4, 5].map(i => ({ MaDoi: i, TenUuDai: 'Voucher giảm 50.000đ', GiaTriGiam: 50000, HanSuDung: i < 5 ? '2026-12-30' : '2027-01-05' }))
     .concat({ MaDoi: 6, TenUuDai: 'Voucher giảm 100.000đ', GiaTriGiam: 100000, HanSuDung: '2026-12-30' });
   const tree = await mount();
   try {
-    await act(async () => button(tree, 'Voucher (CN13)').props.onClick());
+    await act(async () => button(tree, 'Voucher').props.onClick());
     const badges = tree.root.findAll(n => typeof n.props?.['aria-label'] === 'string' && n.props['aria-label'].startsWith('Số lượng'));
-    assert.deepEqual(badges.map(b => b.props['aria-label']), ['Số lượng 5']);
-    assert.ok(text(tree.toJSON()).includes('6 voucher chưa dùng · 2 loại'));
-    assert.ok(text(tree.toJSON()).includes('Hạn gần nhất: 30/12/2026'));
+    assert.deepEqual(badges.map(b => b.props['aria-label']), ['Số lượng 4']);
+    assert.ok(text(tree.toJSON()).includes('6 voucher chưa dùng'));
+    assert.ok(!text(tree.toJSON()).includes('· 2 loại') && !text(tree.toJSON()).includes('Hạn gần nhất'));
+    assert.ok(text(tree.toJSON()).includes('Hạn sử dụng:'));
+    assert.deepEqual(tree.root.findAllByType('time').map(text), ['30/12/2026', '30/12/2026', '05/01/2027']);
     assert.equal(tree.root.findAllByType('button').filter(n => text(n).trim() === 'Đổi').at(-1).props.disabled, true);
     await act(async () => tree.root.findAllByType('button').find(n => text(n).trim() === 'Đổi').props.onClick());
     await act(async () => { await button(tree, 'Xác nhận đổi').props.onClick(); });

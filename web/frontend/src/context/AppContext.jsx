@@ -62,13 +62,13 @@ export const DEMO_ACCOUNTS = [
 ]
 
 export const ACTIVE_PAGE_LABELS = {
-  'ban-goi': 'Bán Gói Dịch Vụ (KB3)',
-  'ban-le': 'Bán Lẻ Sản Phẩm (CN11)',
-  'phieu-kho': 'Nhập và Điều Chỉnh Kho (CN17)',
-  'check-in': 'Kiểm Soát Cổng Check-in (KB1)',
-  'hoi-vien': 'Hồ Sơ & Dịch Vụ Hội Viên (KB2 & KB7)',
-  'pt': 'Lịch Dạy & Chỉ Số PT (KB6)',
-  'bao-cao': 'Báo Cáo & Phân Tích (KB4, KB5, KB8)',
+  'ban-goi': 'Bán Gói Dịch Vụ',
+  'ban-le': 'Bán Lẻ Sản Phẩm',
+  'phieu-kho': 'Nhập và Điều Chỉnh Kho',
+  'check-in': 'Kiểm Soát Cổng Check-in',
+  'hoi-vien': 'Hồ Sơ & Dịch Vụ Hội Viên',
+  'pt': 'Lịch Dạy & Chỉ Số PT',
+  'bao-cao': 'Báo Cáo & Phân Tích',
   'tai-khoan-nhan-vien': 'Tài khoản nhân viên',
 }
 
@@ -114,9 +114,9 @@ export function AppProvider({ children, commonAuth = false }) {
   }
 
   function addToast(toast) {
-    const id = Date.now()
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`
     setToasts(prev => [...prev, { id, ...toast }])
-    setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 5000)
+    if (!['error', 'warning'].includes(toast.type)) setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 8000)
   }
 
   function removeToast(id) {

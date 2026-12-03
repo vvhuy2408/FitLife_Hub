@@ -9,6 +9,7 @@ let server, baseUrl;
 let calls = [], sqlFailure = null;
 const fixture = {
   getRegistrations: [{ MaDK: 5, MaHV: 11, SoBuoiConLai: 12, SoBuoiDaDat: 1, SoBuoiKhaDung: 11 }],
+  getNextTeachingDay: { NgayTap: '2026-12-10' },
   getMemberBookings: [], getAvailableSlots: [], getTeachingSchedule: [], getInBody: [],
   book: { MaLichHen: 88, TrangThai: 'DaDat', SoBuoiConLai: 12 },
   cancel: { MaLichHen: 88, TrangThai: 'DaHuy' },
@@ -413,4 +414,16 @@ test('Repository CN20 bind chủ thể/mã mục tiêu input-output, nullable op
   assert.ok(invoked[1].bindings.some(b => b[1] === 'CanNangMucTieu' && b[2] === 'DECIMAL(5,2)' && b[3] === null));
   assert.ok(invoked[1].bindings.some(b => b[1] === 'HanHoanThanh' && b[3] === null));
   assert.equal((await repo.getGoals(11)).inBodyGanNhat.NgayDo, '2026-11-30');
+});
+
+
+test('Nearest teaching day uses the signed-in PT and rejects forged identities or invalid dates', async () => {
+  const result = await api('/lich-day-gan-nhat?tuNgay=2026-12-03', { actor: 'pt' });
+  assert.equal(result.status, 200); assert.equal(result.body.data.NgayTap, '2026-12-10');
+  assert.deepEqual(calls.at(-1), { method: 'getNextTeachingDay', args: [21, '2026-12-03'] });
+  const before = calls.length;
+  assert.equal((await api('/lich-day-gan-nhat?tuNgay=2026-12-03&maHLV=99', { actor: 'pt' })).status, 400);
+  assert.equal((await api('/lich-day-gan-nhat?tuNgay=2026-02-30', { actor: 'pt' })).status, 400);
+  assert.equal((await api('/lich-day-gan-nhat?tuNgay=2026-12-03', { actor: 'hv' })).status, 403);
+  assert.equal(calls.length, before);
 });

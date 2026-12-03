@@ -1,7 +1,7 @@
 ﻿# Run from the private FitLife-Demo bundle, or provide -ThuMucGoi when using this Git copy.
 param(
     [string]$ServerInstance='.\MSSQL2022',
-    [ValidatePattern('^[A-Za-z][A-Za-z0-9_]{0,100}$')][string]$TenCsdl='FitLifeHubDB',
+    [ValidatePattern('^[A-Za-z][A-Za-z0-9_]{0,100}$')][string]$TenCsdl='FitLifeHub',
     [string]$ThuMucGoi=$PSScriptRoot,
     [ValidateSet('ODBC Driver 17 for SQL Server','ODBC Driver 18 for SQL Server')]
     [string]$OdbcDriver='ODBC Driver 17 for SQL Server',
@@ -11,8 +11,8 @@ $ErrorActionPreference='Stop'
 if($ServerInstance -match '[;{}\r\n]'){throw 'Tên server không hợp lệ.'}
 $ThuMucGoi=(Resolve-Path -LiteralPath $ThuMucGoi).Path
 $backend=Join-Path $ThuMucGoi 'web/backend'
-$bak=Join-Path $ThuMucGoi 'FitLifeHubDB.bak'
-$required=@('FitLifeHubDB.bak','manifest.json','tai-khoan/accounts.json',
+$bak=Join-Path $ThuMucGoi 'FitLifeHub.bak'
+$required=@('FitLifeHub.bak','manifest.json','tai-khoan/accounts.json',
     'tai-khoan/TAI_KHOAN_DEMO.txt','web/backend/package.json','web/frontend/package.json')
 if(-not $BoQuaJob){$required+=@('sql-job/job-xet-hang-loyalty.sql','sql-job/job-tong-hop-kb5-01h00-vn.sql')}
 foreach($file in $required){
@@ -89,6 +89,15 @@ try{
     }
     $null=Query ("RESTORE DATABASE [$TenCsdl] FROM DISK=$bakLiteral WITH CHECKSUM,RECOVERY,"+($moves -join ','))
     $db.ChangeDatabase($TenCsdl)
+    if(-not $manifest.database_expected){throw 'Manifest thiếu số dòng dữ liệu lớn để đối chiếu.'}
+    foreach($expected in $manifest.database_expected){
+        if($expected.schema -cnotmatch '^[A-Za-z_][A-Za-z0-9_]*$' -or
+           $expected.table -cnotmatch '^[A-Za-z_][A-Za-z0-9_]*$' -or [long]$expected.rows -lt 0){
+            throw 'Danh sách bảng trong manifest không hợp lệ.'
+        }
+        $count=(Query "SELECT COUNT_BIG(*) N FROM [$($expected.schema)].[$($expected.table)];").Tables[0].Rows[0].N
+        if([long]$count -ne [long]$expected.rows){throw "Số dòng sau restore không khớp bảng $($expected.schema).$($expected.table)."}
+    }
     $check=Query "DBCC CHECKDB(N'$TenCsdl') WITH NO_INFOMSGS; DBCC CHECKCONSTRAINTS WITH ALL_CONSTRAINTS,NO_INFOMSGS;"
     foreach($table in $check.Tables){if($table.Rows.Count){throw 'CHECKDB/CHECKCONSTRAINTS có kết quả cần kiểm tra.'}}
     foreach($a in $accounts){

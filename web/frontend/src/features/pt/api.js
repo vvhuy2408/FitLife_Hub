@@ -21,6 +21,11 @@ export async function getLichDayPT(_maHLV, ngayTap) {
   return requestPt(`/lich-day?${query}`)
 }
 
+export async function getNgayDayGanNhat(tuNgay) {
+  if (USE_MOCK) return { success: true, data: MOCK_LICH_HEN_PT.filter(row => row.TrangThai === 'DaDat' && row.NgayTap >= tuNgay).sort((a, b) => a.NgayTap.localeCompare(b.NgayTap))[0] ?? null }
+  return requestPt(`/lich-day-gan-nhat?${new URLSearchParams({ tuNgay })}`)
+}
+
 export async function hoanThanhBuoiTap(maLichHen, payload) {
   if (USE_MOCK) return { success: true, data: { MaBuoiTap: Date.now() } }
   return requestPt(`/lich-hen/${maLichHen}/hoan-thanh`, { method: 'POST', body: payload })

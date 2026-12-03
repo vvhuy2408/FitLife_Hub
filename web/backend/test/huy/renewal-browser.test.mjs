@@ -31,7 +31,7 @@ test('CN03 Edge + seed chung: gia hạn Trọn gói/PT và đối chiếu sau m�
     await page.getByLabel('Tên đăng nhập').fill(f.credentials.memberUsername);
     await page.getByLabel('Mật khẩu', { exact: true }).fill(f.credentials.memberPassword);
     await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
-    const tab = () => page.getByRole('button', { name: 'Gia hạn gói (CN03)', exact: true });
+    const tab = () => page.getByRole('button', { name: 'Gia hạn gói', exact: true });
     await tab().click();
     const choose = async (id, packageId) => {
       await page.getByLabel('Đăng ký muốn gia hạn', { exact: true }).selectOption(String(id));
@@ -39,7 +39,7 @@ test('CN03 Edge + seed chung: gia hạn Trọn gói/PT và đối chiếu sau m�
       await page.getByRole('button', { name: 'Tiếp tục gia hạn', exact: true }).click();
       await page.getByRole('checkbox').check();
     };
-    assert.equal(await page.getByRole('button', { name: `Xem hóa đơn #${foreign.data.MaHD}`, exact: true }).count(), 0);
+    assert.equal(await page.getByTestId(`renewal-invoice-${foreign.data.MaHD}`).getByRole('button', { name: 'Xem hóa đơn', exact: true }).count(), 0);
     await choose(tron.MaDK, d.TronGoi);
     const paidResponse = page.waitForResponse(r => r.url().endsWith('/api/ban-goi/hoa-don') && r.request().method() === 'POST');
     await page.getByRole('button', { name: 'Xác nhận gia hạn demo', exact: true }).click();
@@ -66,7 +66,7 @@ test('CN03 Edge + seed chung: gia hạn Trọn gói/PT và đối chiếu sau m�
     await page.reload(); await tab().click();
     await page.getByRole('alert').filter({ hasText: 'Chưa xác định kết quả' }).waitFor();
     assert.equal(await page.getByRole('button', { name: 'Tiếp tục gia hạn', exact: true }).isDisabled(), true);
-    await page.getByRole('button', { name: `Xem hóa đơn #${lostInvoice.MaHD}`, exact: true }).click();
+    await page.getByTestId(`renewal-invoice-${lostInvoice.MaHD}`).getByRole('button', { name: 'Xem hóa đơn', exact: true }).click();
     await page.getByRole('button', { name: 'Đã đối chiếu, kết thúc lượt này', exact: true }).click();
     await page.getByRole('button', { name: 'Gia hạn gói khác', exact: true }).waitFor();
     const restored = (await f.query(`SELECT d.MaDK,d.SoBuoiTong,d.SoBuoiConLai,d.NgayHetHan,d.MaCN,h.KenhBan,h.MaNV,h.PhuongThucTT

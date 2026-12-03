@@ -1,8 +1,13 @@
+import DateInput from '../../components/DateInput'
+import CompactList from '../../components/CompactList'
+import { displayLabel } from '../../utils/displayLabel'
 import React, { useState, useEffect, useRef } from 'react'
-import { Calendar } from 'lucide-react'
+import { Calendar, Search } from 'lucide-react'
+import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
 import { useHuySession } from '../huy-session'
 import { USE_MOCK, getPtSession, getDangKyPT, getLichHenPT, getCaTrong, getHoSoPT, datLichHen, huyLichHen } from './api-pt'
+import { formatDate } from '../../utils/formatDate'
 
 const TRANG_THAI_COLOR = {
   DaDat: 'bg-blue-100 text-blue-700',
@@ -12,6 +17,7 @@ const TRANG_THAI_COLOR = {
 
 const EMPTY_PACKAGES = []
 const dateOnly = value => value ? String(value).slice(0, 10) : ''
+const searchName = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim()
 
 export default function DatLichPTTab(props) {
   const { currentAccount, commonAuth } = useApp()
@@ -32,6 +38,7 @@ function BookingWorkspace({ maHV, dsGoi = EMPTY_PACKAGES }) {
   const [loading, setLoading] = useState(true)
   const [profiles, setProfiles] = useState([]), [profilesFor, setProfilesFor] = useState('')
   const [profileError, setProfileError] = useState(''), [profileLoading, setProfileLoading] = useState(false)
+  const [profileQuery, setProfileQuery] = useState(''), [profilesExpanded, setProfilesExpanded] = useState(false)
   const [slotsFor, setSlotsFor] = useState(''), [slotError, setSlotError] = useState(''), [slotLoading, setSlotLoading] = useState(false)
   const mounted = useRef(false), writing = useRef(false)
 
@@ -46,6 +53,10 @@ function BookingWorkspace({ maHV, dsGoi = EMPTY_PACKAGES }) {
   const selectionKey = selectedPackage && ngayTap ? `${selectedPackage.MaDK}-${selectedPackage.MaCN}-${ngayTap}` : ''
   const visibleSlots = slotsFor === selectionKey ? caTrong : []
   const visibleProfiles = profilesFor === selectionKey ? profiles : []
+  const matchedProfiles = visibleProfiles.filter(profile => searchName(profile.HoTen).includes(searchName(profileQuery)))
+  const displayedProfiles = profilesExpanded ? matchedProfiles : matchedProfiles.slice(0, 4)
+
+  useEffect(() => { setProfileQuery(''); setProfilesExpanded(false) }, [selectionKey])
 
   useEffect(() => {
     mounted.current = true
@@ -130,7 +141,7 @@ function BookingWorkspace({ maHV, dsGoi = EMPTY_PACKAGES }) {
     if (!mounted.current) return
     setRefresh(n => n + 1)
     if (r.success) {
-      addToast({ type: 'success', title: 'Đặt lịch thành công', message: `Lịch tập ngày ${ngayTap} đã được xác nhận.` })
+      addToast({ type: 'success', title: 'Đặt lịch thành công', message: `Lịch tập ngày ${formatDate(ngayTap)} đã được xác nhận.` })
     } else {
       setError(r.message || 'Không đặt được lịch. Hãy tải lại lịch trước khi thử tiếp.')
       addToast({ type: 'error', title: 'Lỗi đặt lịch', message: r.message || 'Có lỗi xảy ra.', code: r.code })
@@ -159,9 +170,9 @@ function BookingWorkspace({ maHV, dsGoi = EMPTY_PACKAGES }) {
   return (
     <section data-testid="pt-booking" className="bg-white p-4 rounded-xl">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-        <h2 className="font-bold text-slate-800">Đặt lịch PT · Hội viên #{session?.maHV || (USE_MOCK ? maHV : '—')}</h2>
-        <button data-testid="booking-reload" className="btn-secondary text-sm" disabled={loading || datingLoading || (!USE_MOCK && !session)}
-          onClick={() => { setError(''); setRefresh(n => n + 1) }}>Tải lại gói và lịch PT</button>
+        <h2 className="font-bold text-slate-800">Đặt lịch PT</h2>
+        <RefreshButton data-testid="booking-reload" label="Tải lại gói và lịch PT" loading={loading} disabled={datingLoading || (!USE_MOCK && !session)}
+          onClick={() => { setError(''); setRefresh(n => n + 1) }} />
       </div>
       {error && <p role="alert" className="text-red-700 text-sm mb-3">{error}</p>}
       {loading && <p role="status" className="text-sm text-slate-500 mb-3">Đang tải gói và lịch PT...</p>}
@@ -176,29 +187,37 @@ function BookingWorkspace({ maHV, dsGoi = EMPTY_PACKAGES }) {
             <select data-testid="booking-package" aria-label="Chọn gói PT" disabled={datingLoading || loading} className="input-field" value={selDK} onChange={e => { setSelDK(e.target.value); setSelCa(null); setError('') }}>
               <option value="">— Chọn gói PT —</option>
               {goiPT.map(g => (
-                <option key={g.MaDK} value={g.MaDK}>{g.TenGoi} (Còn {g.SoBuoiConLai} buổi{g.SoBuoiKhaDung != null ? ` · Khả dụng ${g.SoBuoiKhaDung}` : ''})</option>
+                <option key={g.MaDK} value={g.MaDK}>{g.TenGoi} (Có thể đặt: {g.SoBuoiKhaDung ?? Math.max(0, g.SoBuoiConLai - (g.SoLichDaDat ?? g.SoBuoiDaDat ?? 0))} buổi)</option>
               ))}
             </select>
-            {!loading && !goiPT.length && <p className="text-sm text-slate-500 mt-2">Chưa có đăng ký PT khả dụng.</p>}
+            {!loading && !goiPT.length && <p className="text-sm text-slate-500 mt-2">Bạn chưa có gói PT có thể đặt lịch.</p>}
           </div>
           <div>
             <label className="label">Ngày tập</label>
-            <input data-testid="booking-date" aria-label="Ngày tập" type="date" disabled={datingLoading} className="input-field" value={ngayTap}
+            <DateInput data-testid="booking-date" aria-label="Ngày tập"  disabled={datingLoading} className="input-field" value={ngayTap}
               onChange={e => { setNgayTap(e.target.value); setSelCa(null); setError('') }} />
           </div>
         </div>
         <div data-testid="booking-profiles" className="mb-5 space-y-2">
-          <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wide">Hồ sơ PT theo chi nhánh và ngày tập</h4>
-          {selectedPackage && <p className="text-sm text-slate-600">{selectedPackage.TenCN || `Chi nhánh #${selectedPackage.MaCN}`} · {ngayTap}</p>}
+          <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wide">Huấn luyện viên</h4>
+          {selectedPackage && <p className="text-sm text-slate-600">{selectedPackage.TenCN || `Chi nhánh #${selectedPackage.MaCN}`} · {formatDate(ngayTap)}</p>}
           {!selectionKey && <p className="text-sm text-slate-500">Chọn gói PT và ngày tập để xem hồ sơ huấn luyện viên.</p>}
           {profileLoading && <p role="status" className="text-sm text-slate-500">Đang tải hồ sơ PT...</p>}
           {profileError && <p role="alert" className="text-sm text-red-700">{profileError}</p>}
+          {visibleProfiles.length > 0 && <label className="relative block">
+            <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <input data-testid="profile-search" aria-label="Tìm PT theo tên" type="search" className="input-field pl-9" placeholder="Tìm tên huấn luyện viên..." value={profileQuery}
+              onChange={event => { setProfileQuery(event.target.value); setProfilesExpanded(false) }} />
+          </label>}
           {selectionKey && profilesFor === selectionKey && !profileLoading && !profileError && !visibleProfiles.length && <p className="text-sm text-slate-500">Không có PT phù hợp tại chi nhánh/ngày đã chọn.</p>}
-          {visibleProfiles.map(profile => <article data-testid={`profile-${profile.MaHLV}`} key={profile.MaHLV} className="rounded-xl border border-slate-200 p-3">
-            <h5 className="font-semibold text-sm text-slate-800">{profile.HoTen}</h5>
-            <p className="text-xs text-slate-600">Hạng {profile.HangHLV} · {profile.TrangThai === 'DangLamViec' ? 'Đang làm việc' : profile.TrangThai}</p>
-            <p className="text-xs text-slate-500">{profile.TenCN || `Chi nhánh #${profile.MaCN}`}</p>
-          </article>)}
+          {visibleProfiles.length > 0 && !matchedProfiles.length && <p className="text-sm text-slate-500">Không tìm thấy huấn luyện viên theo tên này.</p>}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {displayedProfiles.map(profile => <article data-testid={`profile-${profile.MaHLV}`} key={profile.MaHLV} className="rounded-lg border border-slate-200 px-3 py-2">
+              <h5 className="font-semibold text-sm text-slate-800">{profile.HoTen}</h5>
+              <p className="text-xs text-slate-500 mt-0.5">{profile.HangHLV || 'PT'}{profile.TrangThai && profile.TrangThai !== 'DangLamViec' ? ` · ${displayLabel(profile.TrangThai)}` : ''}</p>
+            </article>)}
+          </div>
+          {matchedProfiles.length > 4 && <button type="button" data-testid="profiles-expand" className="text-xs font-semibold text-accent py-1" onClick={() => setProfilesExpanded(value => !value)}>{profilesExpanded ? 'Thu gọn' : 'Xem thêm'}</button>}
         </div>
         <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Chọn PT & Ca trống</h4>
         {slotLoading && <p role="status" className="text-sm text-slate-500">Đang tải ca trống...</p>}
@@ -230,15 +249,14 @@ function BookingWorkspace({ maHV, dsGoi = EMPTY_PACKAGES }) {
         <h3 className="font-bold text-slate-700 mb-4">Lịch hẹn của tôi</h3>
         {!loading && !lichHen.length && <p className="text-sm text-slate-500">Chưa có lịch hẹn trong ngày đã chọn.</p>}
         <div className="space-y-3">
-          {lichHen.map(l => (
+          <CompactList items={lichHen} label="Tìm lịch PT đã đặt" placeholder="Ngày tập, huấn luyện viên hoặc trạng thái...">{visibleRows => <>{visibleRows.map(l => (
             <div data-testid={`booking-${l.MaLichHen}`} key={l.MaLichHen} className="border border-slate-200 rounded-xl p-4">
               <div className="flex items-start justify-between">
                 <div>
-                  <div className="font-semibold text-slate-800 text-sm">{l.NgayTap}</div>
+                  <div className="font-semibold text-slate-800 text-sm">{formatDate(l.NgayTap)}</div>
                   <div className="text-xs text-slate-500">{l.HoTenHLV || l.TenHLV} · {l.TenCa} ({l.GioBatDau}—{l.GioKetThuc})</div>
-                  <div className="text-xs text-slate-500">MaLichHen: {l.MaLichHen} · MaDK: {l.MaDK} · Còn {l.SoBuoiConLai} buổi</div>
                 </div>
-                <span className={`badge text-xs ${TRANG_THAI_COLOR[l.TrangThai]}`}>{l.TrangThai}</span>
+                <span className={`badge text-xs ${TRANG_THAI_COLOR[l.TrangThai]}`}>{displayLabel(l.TrangThai)}</span>
               </div>
               {l.TrangThai === 'DaDat' && (
                 <div className="mt-2 flex items-center gap-2">
@@ -249,7 +267,7 @@ function BookingWorkspace({ maHV, dsGoi = EMPTY_PACKAGES }) {
                 </div>
               )}
             </div>
-          ))}
+          ))}</>}</CompactList>
         </div>
       </div>
       </div>

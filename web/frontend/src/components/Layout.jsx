@@ -1,6 +1,6 @@
 import React from 'react'
 import { useApp } from '../context/AppContext'
-import Sidebar from './Sidebar'
+import TopNavigation from './TopNavigation'
 import Header from './Header'
 import BanGoiPage from '../features/ban-goi/BanGoiPage'
 import BanLePage from '../features/ban-le/BanLePage'
@@ -27,11 +27,11 @@ export default function Layout() {
   const PageComponent = PAGE_COMPONENTS[activePage] || HoiVienPage
 
   return (
-    <div className="flex h-screen overflow-hidden bg-bg-main">
-      <Sidebar />
-      <div className="flex-1 flex flex-col overflow-hidden">
+    <div className="flex flex-col h-screen overflow-hidden bg-bg-main">
+      <TopNavigation />
+      <div className="flex-1 min-h-0 min-w-0 flex flex-col overflow-hidden">
         <Header />
-        <main className="flex-1 overflow-y-auto p-6">
+        <main id="main-content" tabIndex={-1} className="flex-1 min-h-0 min-w-0 overflow-y-auto p-4 md:p-6">
           <PageComponent />
         </main>
       </div>

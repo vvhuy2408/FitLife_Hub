@@ -1,11 +1,14 @@
+import DateInput from '../../components/DateInput'
+import CompactList from '../../components/CompactList'
 import React, { useState, useEffect, useRef } from 'react'
-import { Clock, Dumbbell, Activity, Star } from 'lucide-react'
+import { Dumbbell, Activity, Star } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import Modal from '../../components/Modal'
+import RefreshButton from '../../components/RefreshButton'
 import DatLichPTTab from './DatLichPTTab'
 import MucTieuTapLuyenTab from '../pt/MucTieuTapLuyenTab'
 import {
-  getDangKyGoi, getLichSuCheckIn,
+  getDangKyGoi,
   getBuoiTap, guiDanhGia, getInBody, USE_MOCK,
 } from './api'
 
@@ -17,18 +20,18 @@ import { DiemLoyaltyTab, LoyaltyTomTat, VoucherTab } from './LoyaltyTab'
 import HoaDonCuaToiTab from './HoaDonCuaToiTab'
 import DatLichSpaTab from './DatLichSpaTab'
 import GiaHanGoiTab from './GiaHanGoiTab'
+import { formatDate } from '../../utils/formatDate'
 
 const vnDay = value => new Date(value + 7 * 3600000).toISOString().slice(0, 10)
 const TABS = [
   'Đặt & Hủy lịch PT',
-  'Lịch sử Check-in',
   'Buổi tập, Đánh giá & InBody',
-  'Đặt & Hủy lịch Spa (CN06)',
-  'Gia hạn gói (CN03)',
-  'Điểm Loyalty (CN12)',
-  'Voucher (CN13)',
+  'Đặt & Hủy lịch Spa',
+  'Gia hạn gói',
+  'Điểm Loyalty',
+  'Voucher',
   'Hóa đơn của tôi',
-  'Mục tiêu tập luyện (CN20)',
+  'Mục tiêu tập luyện',
 ]
 const EMPTY_PT_PACKAGES = []
 const NHAN_HIEU_LUC = {
@@ -63,8 +66,11 @@ export default function HoiVienPage() {
   owner.current = { maHV, session }
 
   const [dsGoi, setDsGoi] = useState([])
+  const [packageTab, setPackageTab] = useState('active')
   const [activeTab, setActiveTab] = useState(0)
-  const [checkInLog, setCheckInLog] = useState([])
+  const serviceRef = useRef(null)
+  function openService(index) { setActiveTab(index); serviceRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }) }
+  const [loyaltyOpenRequest, setLoyaltyOpenRequest] = useState(0)
   const [buoiTap, setBuoiTap] = useState([])
   const [inBody, setInBody] = useState([])
 
@@ -73,21 +79,22 @@ export default function HoiVienPage() {
   const [soSao, setSoSao] = useState(5)
   const [nhanXet, setNhanXet] = useState('')
 
+  useEffect(() => { setPackageTab('active') }, [dataKey])
+
   useEffect(() => {
     const controller = new AbortController()
-    setDsGoi([]); setCheckInLog([]); setBuoiTap([]); setInBody([])
+    setDsGoi([]); setBuoiTap([]); setInBody([])
     setDanhGiaModal(null); setLoadedFor(null); setLoadError('')
     if (!canRead || !maHV) return () => controller.abort()
     setLoading(true)
     const t0 = Date.now(), options = { signal: controller.signal }
     Promise.all([
       getDangKyGoi(maHV, options),
-      getLichSuCheckIn(maHV, range.tuNgay, range.denNgay, options),
       getBuoiTap(maHV, range.tuNgay, range.denNgay, options),
       getInBody(maHV, range.tuNgay, range.denNgay, options),
-    ]).then(([goi, ci, bt, ib]) => {
+    ]).then(([goi, bt, ib]) => {
       if (controller.signal.aborted) return
-      setDsGoi(goi.data); setCheckInLog(ci.data); setBuoiTap(bt.data); setInBody(ib.data)
+      setDsGoi(goi.data); setBuoiTap(bt.data); setInBody(ib.data)
       setLoadedFor(dataKey); setApiLatency(Date.now() - t0)
     }).catch(e => { if (!controller.signal.aborted) setLoadError(e.message) })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
@@ -112,26 +119,44 @@ export default function HoiVienPage() {
   }
 
   const visible = canRead && loadedFor === dataKey
+  const packageGroups = [
+    { id: 'active', label: 'Còn hiệu lực', packages: dsGoi.filter(d => d.TinhTrangSuDung === 'ConHieuLuc') },
+    { id: 'upcoming', label: 'Sắp bắt đầu', packages: dsGoi.filter(d => d.TinhTrangSuDung === 'ChuaBatDau') },
+    { id: 'expired', label: 'Đã hết hiệu lực', packages: dsGoi.filter(d => !['ConHieuLuc', 'ChuaBatDau'].includes(d.TinhTrangSuDung)) },
+  ]
+  const displayedPackages = packageGroups.find(group => group.id === packageTab).packages
 
   return (
     <div className="flex flex-col gap-6">
       <HuyConnection />
+      <nav aria-label="Dịch vụ hội viên" className="card">        <div className="section-tabs border-b border-slate-100">
+          {TABS.map((t, i) => (
+            <button type="button" aria-pressed={activeTab === i} key={i} onClick={() => openService(i)}
+              className={`tab-btn flex-1 ${activeTab === i ? 'active' : ''}`}>{t}</button>
+          ))}
+        </div><p className="px-3 pb-2 text-xs text-slate-500 xl:hidden">Cuộn ngang để xem thêm dịch vụ.</p></nav>
       {!canRead && <p className="text-sm text-slate-500">Kết nối bằng tài khoản hội viên để xem lịch sử và gửi đánh giá của mình.</p>}
-      {canRead && <form className="card p-4 flex flex-wrap items-end gap-3" onSubmit={e => { e.preventDefault(); setRange({ ...draftRange }); setReload(n => n + 1) }}>
-        <div><label className="label">Từ ngày</label><input type="date" className="input-field" required value={draftRange.tuNgay} onChange={e => setDraftRange(r => ({ ...r, tuNgay: e.target.value }))} /></div>
-        <div><label className="label">Đến ngày</label><input type="date" className="input-field" required value={draftRange.denNgay} onChange={e => setDraftRange(r => ({ ...r, denNgay: e.target.value }))} /></div>
-        <button className="btn-primary" disabled={loading}>{loading ? 'Đang tải...' : 'Tải lịch sử'}</button>
-      </form>}
       {loadError && canRead && <p className="text-sm text-red-600" role="alert">{loadError}</p>}
-      <LoyaltyTomTat reload={loyaltyReload} onOpen={() => setActiveTab(5)} />
+      <LoyaltyTomTat reload={loyaltyReload} onOpen={() => { setActiveTab(4); setLoyaltyOpenRequest(n => n + 1) }} />
       {visible && <>
       {!dsGoi.length && <p className="text-sm text-slate-500">Chưa có đăng ký gói.</p>}
-      {!checkInLog.length && !buoiTap.length && !inBody.length && <p className="text-sm text-slate-500">Không có lịch sử trong khoảng ngày đã chọn.</p>}
+      {activeTab === 1 && !buoiTap.length && !inBody.length && <p className="text-sm text-slate-500">Không có lịch sử tập luyện trong khoảng ngày đã chọn.</p>}
       {/* Thẻ gói tập */}
       <div>
         <h2 className="text-sm font-bold text-slate-700 mb-3">Gói dịch vụ đang sở hữu</h2>
+        <div role="tablist" aria-label="Nhóm gói dịch vụ" className="flex flex-wrap gap-2 mb-4">
+          {packageGroups.map(group => <button key={group.id} id={`package-tab-${group.id}`} type="button" role="tab" aria-selected={packageTab === group.id} aria-controls="member-packages" tabIndex={packageTab === group.id ? 0 : -1}
+            onKeyDown={event => {
+              const index = packageGroups.findIndex(item => item.id === group.id)
+              const target = event.key === 'ArrowRight' ? (index + 1) % packageGroups.length : event.key === 'ArrowLeft' ? (index + packageGroups.length - 1) % packageGroups.length : event.key === 'Home' ? 0 : event.key === 'End' ? packageGroups.length - 1 : -1
+              if (target >= 0) { event.preventDefault(); setPackageTab(packageGroups[target].id); event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[target]?.focus() }
+            }}
+            className={`tab-btn ${packageTab === group.id ? 'active' : ''}`} onClick={() => setPackageTab(group.id)}>{group.label} ({group.packages.length})</button>)}
+        </div>
+        <div id="member-packages" role="tabpanel" aria-labelledby={`package-tab-${packageTab}`}>
+        {!displayedPackages.length && <p className="text-sm text-slate-500 py-4">{packageTab === 'active' ? 'Bạn chưa có gói còn hiệu lực.' : packageTab === 'upcoming' ? 'Bạn chưa có gói sắp bắt đầu.' : 'Bạn chưa có gói hết hiệu lực.'}</p>}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {dsGoi.map(dk => (
+          {displayedPackages.map(dk => (
             <div key={dk.MaDK} className="card p-4">
               <div className="flex items-start justify-between mb-2">
                 <div className="font-bold text-slate-800 text-sm leading-tight">{dk.TenGoi}</div>
@@ -142,30 +167,25 @@ export default function HoiVienPage() {
               <div className="text-xs text-slate-500 space-y-1">
                 <div>Chi nhánh: <span className="font-medium text-slate-700">{dk.LoaiGoi === 'TronGoi' ? 'Toàn chuỗi' : dk.TenCN}</span></div>
                 <div>Trạng thái hợp đồng: <span className="font-medium">{NHAN_HOP_DONG[dk.TrangThai] ?? dk.TrangThai}</span></div>
-                <div>Thời hạn: <span className="font-medium">{dk.NgayBatDau} → {dk.NgayHetHan || 'Theo số buổi'}</span></div>
+                <div>Thời hạn: <span className="font-medium">{formatDate(dk.NgayBatDau)} → {formatDate(dk.NgayHetHan, 'Theo số buổi')}</span></div>
                 {dk.SoBuoiConLai != null && (
-                  <div>Còn <span className="text-accent font-bold text-sm">{dk.SoBuoiConLai}</span> buổi / Đã đặt {dk.SoBuoiDaDat} / Khả dụng {dk.SoBuoiKhaDung}</div>
+                  <div>Có thể đặt: <span className="text-accent font-bold text-sm">{dk.SoBuoiKhaDung ?? Math.max(0, dk.SoBuoiConLai - (dk.SoBuoiDaDat ?? 0))}</span> buổi</div>
                 )}
                 {dk.LoaiGoi === 'GoiPT' && dk.TinhTrangSuDung === 'ConHieuLuc' && dk.SoBuoiKhaDung === 0 && (
                   <div className="font-medium text-amber-700">Không còn buổi để đặt</div>
                 )}
               </div>
-              <div className="text-xs text-slate-400 mt-2 font-mono">MaDK: {dk.MaDK}</div>
             </div>
           ))}
+        </div>
         </div>
       </div>
 
       </>}
 
       {/* Tabs */}
-      <div className="card overflow-hidden">
-        <div className="flex flex-wrap gap-1 p-2 border-b border-slate-100">
-          {TABS.map((t, i) => (
-            <button key={i} onClick={() => setActiveTab(i)}
-              className={`tab-btn flex-1 ${activeTab === i ? 'active' : ''}`}>{t}</button>
-          ))}
-        </div>
+      <div ref={serviceRef} className="card overflow-hidden scroll-mt-4" aria-label="Nội dung dịch vụ đang chọn">
+
 
         <div className="p-5">
           {/* Giữ tab PT được mount để không mất lựa chọn khi chuyển tab. */}
@@ -175,50 +195,30 @@ export default function HoiVienPage() {
               : <p className="text-sm text-slate-500">Chọn tài khoản hội viên để đặt lịch PT.</p>}
           </div>
 
-          {/* Tab 2: Lịch sử check-in */}
+          {/* Buổi tập & InBody */}
+          {activeTab === 1 && <div className="mb-5"><h2 className="font-semibold mb-3">Lọc buổi tập và InBody theo ngày</h2>      {canRead && <form className="card p-4 flex flex-wrap items-end gap-3" onSubmit={e => { e.preventDefault(); setRange({ ...draftRange }); setReload(n => n + 1) }}>
+        <div><label className="label" htmlFor="member-history-from">Từ ngày</label><DateInput id="member-history-from" aria-label="Lịch sử từ ngày" className="input-field" required value={draftRange.tuNgay} onChange={e => setDraftRange(r => ({ ...r, tuNgay: e.target.value }))} /></div>
+        <div><label className="label" htmlFor="member-history-to">Đến ngày</label><DateInput id="member-history-to" aria-label="Lịch sử đến ngày" className="input-field" required value={draftRange.denNgay} onChange={e => setDraftRange(r => ({ ...r, denNgay: e.target.value }))} /></div>
+        <RefreshButton type="submit" label="Tải lịch sử" loading={loading} />
+      </form>}
+</div>}
           {activeTab === 1 && visible && (
-            <div>
-              <h3 className="font-bold text-slate-700 mb-4 flex items-center gap-2">
-                <Clock className="w-4 h-4 text-accent" /> Lịch sử Check-in
-              </h3>
-              <table className="w-full text-sm">
-                <thead><tr className="text-slate-500 border-b border-slate-100 text-xs">
-                  {['MaCheckIn','Tên Chi Nhánh','MaThietBi','Giờ vào (UTC+7)'].map(h => (
-                    <th key={h} className="text-left pb-2 font-semibold">{h}</th>
-                  ))}
-                </tr></thead>
-                <tbody>
-                  {checkInLog.map((l, i) => (
-                    <tr key={i} className="border-b border-slate-50 hover:bg-slate-50">
-                      <td className="py-2 font-mono text-xs">{l.MaCheckIn}</td>
-                      <td className="text-xs">{l.TenCN || `Chi nhánh ${l.MaCN}`}</td>
-                      <td className="text-xs">{l.MaThietBi}</td>
-                      <td className="text-xs">{l.GioVaoUTC ? new Date(l.GioVaoUTC).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          {/* Tab 3: Buổi tập & InBody */}
-          {activeTab === 2 && visible && (
             <div className="space-y-6">
               <div>
                 <h3 className="font-bold text-slate-700 mb-3 flex items-center gap-2">
                   <Dumbbell className="w-4 h-4 text-accent" /> Buổi tập hoàn thành
                 </h3>
                 <div className="space-y-3">
-                  {buoiTap.map(b => (
+                  <CompactList items={buoiTap} label="Tìm buổi tập hoàn thành" placeholder="Tên PT, ngày tập hoặc nội dung...">{visibleRows => <>{visibleRows.map(b => (
                     <div key={b.MaBuoiTap} className="border border-slate-200 rounded-xl p-4">
                       <div className="flex items-start justify-between mb-2">
                         <div>
-                          <div className="font-semibold text-sm text-slate-800">{b.NgayTap} · {b.TenHLV}</div>
-                          <div className="text-xs text-slate-500">{b.NoiDungTap}</div>
+                          <div className="font-semibold text-sm text-slate-800">{formatDate(b.NgayTap)} · {b.TenHLV}</div>
+                          <div className="text-xs text-slate-500 mt-1">Nội dung buổi tập: {b.NoiDungTap}</div>
                         </div>
                         <div className="flex items-center gap-2">
                           {b.DaDanhGia
-                            ? <span className="badge bg-emerald-100 text-emerald-700 text-xs">Đã đánh giá {b.SoSao ? `· ${b.SoSao}/5` : ''}</span>
+                            ? <span aria-label={b.SoSao ? `${b.SoSao} trên 5 sao` : 'Chưa có điểm đánh giá'} className="badge bg-amber-50 text-amber-700 text-xs flex items-center gap-1"><Star aria-hidden="true" className="w-3 h-3 fill-current" />{b.SoSao ? `${b.SoSao}/5` : '—'}</span>
                             : (
                               <button onClick={() => { setDanhGiaModal(b); setSoSao(5); setNhanXet('') }}
                                 className="flex items-center gap-1 text-xs text-amber-600 hover:text-amber-700 font-semibold">
@@ -228,8 +228,15 @@ export default function HoiVienPage() {
                           }
                         </div>
                       </div>
+                      {b.DaDanhGia && <div className="border-t border-slate-100 pt-3 mt-3">
+                        <p className="text-xs font-semibold text-slate-700 mb-1">Nhận xét của bạn</p>
+                        {b.NhanXet?.trim()
+                          ? <p className="text-sm text-slate-600 whitespace-pre-wrap">{b.NhanXet}</p>
+                          : <p aria-label="Không có nhận xét" className="text-sm text-slate-400">—</p>}
+                        {b.NgayDanhGia && <time dateTime={String(b.NgayDanhGia).slice(0, 10)} aria-label={`Ngày gửi ${formatDate(b.NgayDanhGia)}`} className="block text-xs text-slate-400 mt-2">{formatDate(b.NgayDanhGia)}</time>}
+                      </div>}
                     </div>
-                  ))}
+                  ))}</>}</CompactList>
                 </div>
               </div>
 
@@ -237,7 +244,7 @@ export default function HoiVienPage() {
                 <h3 className="font-bold text-slate-700 mb-3 flex items-center gap-2">
                   <Activity className="w-4 h-4 text-accent" /> Lịch sử đo InBody
                 </h3>
-                <div className="overflow-x-auto">
+                <CompactList items={inBody} label="Tìm lịch sử InBody" placeholder="Ngày đo hoặc chỉ số...">{visibleRows => (<div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead><tr className="text-xs text-slate-500 border-b border-slate-100">
                       {['Ngày đo','Chiều cao (cm)','Cân nặng (kg)','Mỡ cơ thể (%)','Cơ bắp (kg)','BMI'].map(h => (
@@ -245,9 +252,9 @@ export default function HoiVienPage() {
                       ))}
                     </tr></thead>
                     <tbody>
-                      {inBody.map(ib => (
+                      {visibleRows.map(ib => (
                         <tr key={ib.MaInBody} className="border-b border-slate-50 hover:bg-slate-50 text-sm">
-                          <td className="py-2">{ib.NgayDo}</td>
+                          <td className="py-2">{formatDate(ib.NgayDo)}</td>
                           <td>{ib.ChieuCao}</td>
                           <td>{ib.CanNang}</td>
                           <td>{ib.TyLeMoPBF}%</td>
@@ -257,28 +264,28 @@ export default function HoiVienPage() {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </div>)}</CompactList>
               </div>
             </div>
           )}
 
-          {/* Tab 4: Đặt & Hủy lịch Spa (CN06) */}
-          {activeTab === 3 && <DatLichSpaTab />}
+          {/* Đặt & Hủy lịch Spa (CN06) */}
+          {activeTab === 2 && <DatLichSpaTab />}
 
           {/* Giữ CN03 mount khi đổi tab để không mất trạng thái giao dịch đang xử lý. */}
-          <div hidden={activeTab !== 4}><GiaHanGoiTab onRenewed={() => { setReload(n => n + 1); setLoyaltyReload(n => n + 1) }} /></div>
+          <div hidden={activeTab !== 3}><GiaHanGoiTab onRenewed={() => { setReload(n => n + 1); setLoyaltyReload(n => n + 1) }} /></div>
 
-          {/* Tab 6: Điểm Loyalty (CN12) */}
-          {activeTab === 5 && <DiemLoyaltyTab reload={loyaltyReload} />}
+          {/* Điểm Loyalty (CN12) */}
+          {activeTab === 4 && <DiemLoyaltyTab reload={loyaltyReload} scrollRequest={loyaltyOpenRequest} />}
 
-          {/* Tab 7: Voucher (CN13) */}
-          {activeTab === 6 && <VoucherTab onChanged={() => setLoyaltyReload(n => n + 1)} />}
+          {/* Voucher (CN13) */}
+          {activeTab === 5 && <VoucherTab onChanged={() => setLoyaltyReload(n => n + 1)} />}
 
-          {/* Tab 8: Hóa đơn của tôi */}
-          {activeTab === 7 && <HoaDonCuaToiTab reload={loyaltyReload} />}
+          {/* Hóa đơn của tôi */}
+          {activeTab === 6 && <HoaDonCuaToiTab reload={loyaltyReload} />}
 
-          {/* Tab 9: Mục tiêu tập luyện (CN20) */}
-          {activeTab === 8 && <MucTieuTapLuyenTab accountKey={`${currentAccount.id}-${currentAccount.MaHV}-${session?.generation ?? 0}`} />}
+          {/* Mục tiêu tập luyện (CN20) */}
+          {activeTab === 7 && <MucTieuTapLuyenTab accountKey={`${currentAccount.id}-${currentAccount.MaHV}-${session?.generation ?? 0}`} />}
         </div>
       </div>
 

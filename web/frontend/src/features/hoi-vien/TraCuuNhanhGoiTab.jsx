@@ -1,5 +1,8 @@
+import CompactList from '../../components/CompactList'
+import { formatDate } from '../../utils/formatDate'
 import React, { useEffect, useRef, useState } from 'react'
-import { Search, CreditCard, RefreshCw } from 'lucide-react'
+import { Search, CreditCard } from 'lucide-react'
+import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
@@ -8,7 +11,7 @@ import { timTheoTen, traCuuHoiVien } from './lookup-api'
 const KINDS = { SDT: 'Số điện thoại', CCCD: 'CCCD', maHV: 'Mã hội viên', maThe: 'Mã thẻ', MaQR: 'Mã QR', hoTen: 'Họ tên' }
 const EFFECT = { ConHieuLuc: 'Còn hiệu lực', ChuaBatDau: 'Chưa bắt đầu', HetHan: 'Hết hạn', HetBuoi: 'Hết buổi', KhongHieuLuc: 'Không còn hiệu lực' }
 const CONTRACT = { DangHoatDong: 'Đang hoạt động', HetHan: 'Hết hạn', DaHuy: 'Đã hủy' }
-const day = value => value ? value.split('-').reverse().join('/') : '—'
+const day = formatDate
 
 export default function TraCuuNhanhGoiTab() {
   const { currentAccount } = useApp()
@@ -68,9 +71,9 @@ export default function TraCuuNhanhGoiTab() {
           <label className="block flex-1 min-w-48"><span className="label">{KINDS[kind]}</span><input className="input-field" aria-label="Giá trị tra cứu" required minLength={kind === 'hoTen' ? 2 : 1}
             maxLength={kind === 'MaQR' ? 255 : kind === 'SDT' ? 15 : kind === 'hoTen' ? 100 : 20} value={value}
             placeholder={`Nhập ${KINDS[kind].toLowerCase()}...`} onChange={e => { clear(); setValue(e.target.value) }} /></label>
-          <button className="btn-primary flex items-center gap-2" disabled={loading}><Search className="w-4 h-4" /> {loading ? 'Đang tra cứu...' : 'Tra cứu nhanh (CN07)'}</button>
+          <button className="btn-primary flex items-center gap-2" disabled={loading}><Search className="w-4 h-4" /> {loading ? 'Đang tra cứu...' : 'Tra cứu nhanh'}</button>
         </form>
-        <p className="text-xs text-slate-500">Tra cứu toàn chuỗi. Tìm theo tên chỉ hiển thị danh sách sơ bộ; chọn đúng hội viên để xem thẻ và gói. Thao tác này không ghi nhận check-in.</p>
+        <p className="text-xs text-slate-500">Nhập số điện thoại, CCCD hoặc tên để tìm hội viên. Chọn hội viên trong danh sách để xem thông tin thẻ và gói dịch vụ.</p>
         {error && <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl p-3">{error}</p>}
         {loading && <p role="status" className="text-sm text-slate-500">Đang tải dữ liệu hội viên...</p>}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -87,7 +90,7 @@ export default function TraCuuNhanhGoiTab() {
             {!selected ? <p className="text-sm text-slate-400 text-center py-8">{matches.length && visible ? 'Chọn hội viên bên trái để xem chi tiết thẻ và gói.' : 'Thông tin thẻ và gói sẽ hiển thị tại đây.'}</p> : <div className="space-y-5">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
                 <div><h3 className="font-bold text-slate-800 text-base">{selected.HoTen}</h3><p className="text-xs text-slate-500 mt-1">Mã HV: {selected.MaHV} · SĐT: {selected.SDT}</p><p className="text-xs text-slate-500">Cơ sở gốc: {selected.TenCN} · Hạng: {selected.TenHang || '—'}</p></div>
-                <button className="btn-secondary text-xs flex items-center gap-1" disabled={loading} onClick={() => search(lastLookup, false, true)}><RefreshCw className="w-3.5 h-3.5" /> Tải lại thông tin</button>
+                <RefreshButton label="Tải lại thông tin" loading={loading} onClick={() => search(lastLookup, false, true)} />
               </div>
               <div className="space-y-2"><h4 className="text-xs font-bold uppercase text-slate-500 flex items-center gap-1"><CreditCard className="w-4 h-4" /> Thẻ hội viên</h4>
                 {!selected.The.length && <p className="text-sm text-slate-500">Hội viên chưa được cấp thẻ.</p>}
@@ -97,15 +100,15 @@ export default function TraCuuNhanhGoiTab() {
                 </div>)}
               </div>
               <div><h4 className="text-xs font-bold uppercase text-slate-500 mb-3">Gói dịch vụ đã đăng ký</h4>
-                {!selected.DangKy.length ? <p className="text-sm text-slate-500">Hội viên chưa đăng ký gói dịch vụ.</p> : <div className="overflow-x-auto"><table className="w-full text-sm">
+                {!selected.DangKy.length ? <p className="text-sm text-slate-500">Hội viên chưa đăng ký gói dịch vụ.</p> : <CompactList items={selected.DangKy} label="Tìm gói của hội viên" placeholder="Tên gói dịch vụ...">{visibleRows => (<div className="overflow-x-auto"><table className="w-full text-sm">
                   <thead><tr className="text-xs text-slate-500 border-b border-slate-100">{['Tên gói / Phạm vi', 'Thời hạn', 'Buổi PT', 'Tình trạng sử dụng'].map(label => <th key={label} className="text-left pb-2 pr-3 font-semibold">{label}</th>)}</tr></thead>
-                  <tbody>{selected.DangKy.map(g => <tr key={g.MaDK} className="border-b border-slate-50">
+                  <tbody>{visibleRows.map(g => <tr key={g.MaDK} className="border-b border-slate-50">
                     <td className="py-3 pr-3"><div className="font-medium">{g.TenGoi}</div><div className="text-xs text-slate-500">{g.LoaiGoi === 'TronGoi' ? 'Toàn chuỗi' : g.TenCN}</div></td>
                     <td className="py-3 pr-3 text-xs whitespace-nowrap">{day(g.NgayBatDau)}<br />{g.LoaiGoi === 'GoiPT' ? 'Theo số buổi' : `đến ${day(g.NgayHetHan)}`}</td>
                     <td className="py-3 pr-3 text-xs">{g.LoaiGoi === 'GoiPT' ? <><div>Còn: {g.SoBuoiConLai}</div><div>Đã đặt: {g.SoBuoiDaDat}</div><div className="font-semibold text-accent">Khả dụng: {g.SoBuoiKhaDung}</div></> : '—'}</td>
                     <td className="py-3"><span className={`badge ${g.TinhTrangSuDung === 'ConHieuLuc' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>{EFFECT[g.TinhTrangSuDung] || 'Chưa xác định'}</span><div className="text-xs text-slate-500 mt-1">Hợp đồng: {CONTRACT[g.TrangThai] || g.TrangThai}</div></td>
                   </tr>)}</tbody>
-                </table></div>}
+                </table></div>)}</CompactList>}
               </div>
               <p className="text-xs text-slate-500">Thông tin tại thời điểm tra cứu. Quyền vào cổng còn phụ thuộc thẻ, gói và chi nhánh tại lúc check-in.</p>
             </div>}

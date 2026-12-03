@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #047857;
+  outline-offset: 3px;
+}
+.section-tabs { display: flex; gap: .25rem; overflow-x: auto; padding: .5rem; scrollbar-width: thin; }
+.section-tabs > .tab-btn { flex: 1 0 8rem; min-width: 8rem; max-width: 15rem; line-height: 1.4; white-space: normal; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: .75rem; }
+@media (min-width: 1280px) {
+  .section-tabs > .tab-btn { flex: 1 1 0; min-width: 0; max-width: none; }
+}
+
 @layer base {
   body {
     @apply bg-bg-main font-sans text-slate-800 antialiased;
@@ -12,6 +23,15 @@
 }
 
 @layer components {
+  main table {
+    @apply border-collapse border border-slate-300;
+  }
+  main table :where(th, td) {
+    @apply border border-slate-300 px-3 py-2.5;
+  }
+  main table > thead > tr > th {
+    @apply bg-slate-50;
+  }
   .card {
     @apply bg-white rounded-xl border border-slate-200 shadow-sm;
   }

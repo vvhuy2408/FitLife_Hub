@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 let vite, Goals, Booking, Parent, AppProvider, login, disconnectHuy;
 const oldFetch = globalThis.fetch, oldMode = process.env.VITE_AUTH_MODE, oldDocument = globalThis.document;
 const text = n => typeof n === 'string' ? n : n?.children?.map(text).join('') || '';
-const find = (tree, id) => tree.root.findByProps({ 'data-testid': id });
+const find = (tree, id) => tree.root.find(node => typeof node.type === 'string' && node.props['data-testid'] === id);
 const change = (tree, id, value) => act(async () => find(tree, id).props.onChange({ target: { value } }));
 const submit = tree => tree.root.findByProps({ 'aria-label': 'Mục tiêu tập luyện' }).props.onSubmit({ preventDefault() {} });
 const goal = { MaMucTieu: 7, MaHV: 1, LoaiMucTieu: 'Giảm mỡ', CanNangMucTieu: 60, HanHoanThanh: null, TrangThai: 'DangThucHien' };
@@ -30,7 +30,7 @@ after(async () => {
 });
 
 function setup(overrides = {}) {
-  const state = { actor: 'member-one', goals: [], latest: inBody, writes: [], reads: [], profiles: [], slots: [] };
+  const state = { actor: 'member-one', goals: [], latest: inBody, writes: [], reads: [], profiles: [], slots: [], packages };
   globalThis.fetch = async (url, options) => {
     const p = new URL(url, 'http://local');
     assert.equal(options.credentials, 'same-origin');
@@ -53,7 +53,7 @@ function setup(overrides = {}) {
     }
     state.reads.push({ path: p.pathname, query: Object.fromEntries(p.searchParams) });
     if (p.pathname === '/api/pt/muc-tieu') return overrides.goals ? overrides.goals(state) : Response.json({ data: { mucTieu: state.goals, inBodyGanNhat: state.latest } });
-    if (p.pathname === '/api/pt/dang-ky') return Response.json({ data: packages });
+    if (p.pathname === '/api/pt/dang-ky') return Response.json({ data: state.packages });
     if (p.pathname === '/api/pt/lich-hen') return Response.json({ data: [] });
     if (p.pathname === '/api/pt/ho-so') return overrides.profiles ? overrides.profiles(state, p) : Response.json({ data: state.profiles });
     if (p.pathname === '/api/pt/ca-trong') return Response.json({ data: state.slots });
@@ -73,10 +73,35 @@ test('CN20 is reachable in common-login member page and loads goals only after t
   const state = setup(); const tree = await mount(Parent);
   try {
     assert.equal(state.reads.some(r => r.path.endsWith('/muc-tieu')), false);
-    const tab = tree.root.findAllByType('button').find(b => text(b) === 'Mục tiêu tập luyện (CN20)');
+    const tab = tree.root.findAllByType('button').find(b => text(b) === 'Mục tiêu tập luyện');
     assert.ok(tab); await act(async () => tab.props.onClick());
     assert.ok(state.reads.some(r => r.path === '/api/pt/muc-tieu'));
     assert.ok(text(find(tree, 'goals-inbody')).includes('60 kg'));
+  } finally { await close(tree); }
+});
+
+test('CN20 highlights the InBody metric for the active goal and ignores cancelled goals', async () => {
+  for (const [type, status, label] of [['Tăng cơ', 'DangThucHien', 'Khối lượng cơ'], ['Giảm mỡ', 'DangThucHien', 'Mỡ cơ thể'], ['Tăng cơ', 'Huy', 'Mỡ cơ thể']]) {
+    const state = setup(); state.goals = [{ ...goal, LoaiMucTieu: type, TrangThai: status }];
+    const tree = await mount();
+    try {
+      assert.ok(text(find(tree, 'inbody-primary')).startsWith(label));
+      assert.equal(find(tree, 'goals-reload').props['aria-label'], 'Tải lại mục tiêu');
+      assert.equal(text(find(tree, 'goals-reload')), '');
+    } finally { await close(tree); }
+  }
+});
+
+test('PT shows only sessions available for new bookings and the refresh icon reloads their count', async () => {
+  const state = setup(); state.packages = [{ ...packages[0], SoBuoiConLai: 12, SoLichDaDat: 5, SoBuoiKhaDung: 7 }];
+  const tree = await mount(Booking);
+  try {
+    assert.equal(text(find(tree, 'booking-package').findAllByType('option')[1]), 'PT 1 (Có thể đặt: 7 buổi)');
+    assert.equal(find(tree, 'booking-reload').props['aria-label'], 'Tải lại gói và lịch PT');
+    assert.equal(text(find(tree, 'booking-reload')), '');
+    state.packages = [{ ...state.packages[0], SoLichDaDat: 3, SoBuoiKhaDung: 9 }];
+    await act(async () => find(tree, 'booking-reload').props.onClick());
+    assert.equal(text(find(tree, 'booking-package').findAllByType('option')[1]), 'PT 1 (Có thể đặt: 9 buổi)');
   } finally { await close(tree); }
 });
 
@@ -88,7 +113,7 @@ test('CN20 creates in-progress goal, compares latest InBody without auto-achieve
     assert.deepEqual(state.writes[0], { path: '/api/pt/muc-tieu', method: 'POST', body: {
       loaiMucTieu: 'Giảm mỡ', canNangMucTieu: 60, hanHoanThanh: null, trangThai: 'DangThucHien' } });
     assert.ok(text(find(tree, 'goal-7')).includes('Đang thực hiện'));
-    assert.ok(text(find(tree, 'goal-7')).includes('0 kg'));
+    assert.ok(text(find(tree, 'goal-7')).includes('Cân nặng hiện tại đã bằng cân nặng mục tiêu.'));
     await act(async () => find(tree, 'goal-edit-7').props.onClick());
     await change(tree, 'goal-type', 'Tăng cơ'); await change(tree, 'goal-weight', '');
     await change(tree, 'goal-deadline', '2026-12-20'); await change(tree, 'goal-status', 'DatDuoc');
@@ -111,6 +136,10 @@ test('CN20 handles empty InBody and optional values, rejects invalid weight, and
   const tree = await mount();
   try {
     assert.ok(text(tree.toJSON()).includes('Chưa có chỉ số InBody'));
+    assert.ok(!text(tree.toJSON()).toLowerCase().includes('tùy chọn'));
+    await change(tree, 'goal-type', ''); await act(async () => { await submit(tree); });
+    assert.equal(state.writes.length, 0); assert.ok(text(tree.toJSON()).includes('Vui lòng chọn loại mục tiêu.'));
+    await change(tree, 'goal-type', 'Giảm mỡ');
     await change(tree, 'goal-weight', '0'); await act(async () => { await submit(tree); }); assert.equal(state.writes.length, 0);
     await change(tree, 'goal-weight', ''); let pending;
     await act(async () => { pending = submit(tree); submit(tree); });
@@ -119,6 +148,21 @@ test('CN20 handles empty InBody and optional values, rejects invalid weight, and
     await act(async () => { state.goals = [{ ...goal, CanNangMucTieu: null }]; resolve(Response.json({ data: state.goals[0] })); await pending; });
     assert.ok(text(find(tree, 'goal-7')).includes('Chưa đặt'));
   } finally { await close(tree); }
+});
+
+test('CN20 formats dates and describes weight changes toward the target without signed differences', async () => {
+  for (const [target, expected] of [[63.23, 'Cần tăng 3,23 kg'], [56.77, 'Cần giảm 3,23 kg'], [60, 'Cân nặng hiện tại đã bằng cân nặng mục tiêu.']]) {
+    const state = setup(); state.goals = [{ ...goal, CanNangMucTieu: target, HanHoanThanh: '2026-12-20' }];
+    const tree = await mount();
+    try {
+      assert.ok(text(find(tree, 'goal-7')).includes(expected));
+      assert.ok(text(find(tree, 'goal-7')).includes('20/12/2026'));
+      assert.ok(text(find(tree, 'goals-inbody')).includes('30/11/2026'));
+      assert.ok(!text(find(tree, 'goal-7')).includes('Trạng thái do bạn cập nhật'));
+      await act(async () => find(tree, 'goal-edit-7').props.onClick());
+      assert.equal(find(tree, 'goal-deadline').props.value, '20/12/2026', 'Ô nhập hiển thị dd/mm/yyyy; payload ISO được kiểm tra ở ca lưu');
+    } finally { await close(tree); }
+  }
 });
 
 test('CN20 lost write response requires reload and shows committed goal without sending a duplicate', async () => {
@@ -172,6 +216,26 @@ test('CN20 shows read failure, retries explicitly and keeps an unsaved form sepa
     await act(async () => find(tree, 'goal-new').props.onClick());
     assert.equal(find(tree, 'goal-weight').props.value, '');
     assert.ok(text(find(tree, 'goal-7')).includes('60 kg'));
+  } finally { await close(tree); }
+});
+
+test('profile roster is compact, searches Vietnamese names without accents, and resets on date change', async () => {
+  const names = ['Trần Anh Lâm', 'Lê Nhật Minh Hải', 'Phạm Gia Bình', 'Dương Nhật Sơn', 'Đặng Ngọc Đức', 'Nguyễn Minh Quân'];
+  setup({ profiles: (_, url) => Response.json({ data: names.map((HoTen, index) => ({ MaHLV: index + 1, HoTen, HangHLV: 'Junior', TrangThai: 'DangLamViec', MaCN: 1, NgayTap: url.searchParams.get('ngayTap') })) }) });
+  const tree = await mount(Booking);
+  const profiles = () => tree.root.findAll(node => node.type === 'article' && node.props['data-testid']?.startsWith('profile-'));
+  try {
+    await change(tree, 'booking-package', '1');
+    assert.equal(profiles().length, 4);
+    await change(tree, 'profile-search', 'dang ngoc duc');
+    assert.equal(profiles().length, 1); assert.ok(text(profiles()[0]).includes('Đặng Ngọc Đức'));
+    await change(tree, 'profile-search', 'khong-co-ten-nay');
+    assert.equal(profiles().length, 0); assert.ok(text(tree.toJSON()).includes('Không tìm thấy huấn luyện viên'));
+    await change(tree, 'profile-search', '');
+    await act(async () => find(tree, 'profiles-expand').props.onClick()); assert.equal(profiles().length, 6);
+    await change(tree, 'profile-search', 'Trần');
+    await change(tree, 'booking-date', '2030-01-03');
+    assert.equal(find(tree, 'profile-search').props.value, ''); assert.equal(profiles().length, 4);
   } finally { await close(tree); }
 });
 

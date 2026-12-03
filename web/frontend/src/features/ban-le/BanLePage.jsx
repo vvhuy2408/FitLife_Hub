@@ -1,3 +1,4 @@
+import { formatDateTime } from '../../utils/formatDate'
 import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { Search, ShoppingBag, Package, Tag, CreditCard, CheckCircle, User, FileText, Trash2, AlertTriangle, X } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
@@ -25,8 +26,7 @@ function formatVND(n) {
 
 // 'YYYY-MM-DD' hoặc 'YYYY-MM-DD HH:mm' → 'DD/MM/YYYY' (giữ phần giờ nếu có).
 export function ngayVN(s) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})(.*)$/.exec(String(s || ''))
-  return m ? `${m[3]}/${m[2]}/${m[1]}${m[4]}` : (s || '')
+  return formatDateTime(s, '')
 }
 
 function stockBadge(ton) {
@@ -304,7 +304,7 @@ export default function BanLePage() {
           </h2>
           <div className="flex gap-2">
             <input className="input-field flex-1" placeholder="Tìm sản phẩm..." maxLength={100}
-              value={tuKhoaSP} onChange={e => setTuKhoaSP(e.target.value)} />
+              value={tuKhoaSP} aria-label="Tìm sản phẩm" onKeyDown={e => { if (e.key === 'Enter') taiSanPham().catch(err => showError(err, 'Không tải được danh sách sản phẩm')) }} onChange={e => setTuKhoaSP(e.target.value)} />
             <button aria-label="Tìm sản phẩm" className="btn-primary flex items-center gap-2 px-5" disabled={taiSP}
               onClick={() => taiSanPham().catch(err => showError(err, 'Không tải được danh sách sản phẩm'))}>
               <Search className="w-4 h-4" />Tìm
@@ -317,21 +317,21 @@ export default function BanLePage() {
             ))}
           </div>
           {!taiSP && spHienThi.length === 0 && <div className="text-sm text-slate-500 mt-4">Không tìm thấy sản phẩm.</div>}
-          <div className="grid grid-cols-3 gap-3 mt-4">
+          <div className="product-grid mt-4">
             {spHienThi.map(sp => {
               const ton = Number(sp.SoLuongTon), b = stockBadge(ton), sel = gio.some(g => g.MaSP === sp.MaSP)
               return (
-                <div key={sp.MaSP} onClick={() => themVaoGio(sp)}
-                  className={`p-3.5 rounded-xl border-2 transition-all
+                <button type="button" key={sp.MaSP} aria-label={`Thêm ${sp.TenSP} vào đơn`} aria-pressed={sel} disabled={ton <= 0} onClick={() => themVaoGio(sp)}
+                  className={`text-left min-w-0 p-3.5 rounded-xl border-2 transition-all
                     ${ton <= 0 ? 'opacity-50 bg-slate-50 border-slate-200 cursor-not-allowed'
                       : sel ? 'border-accent bg-accent-light cursor-pointer' : 'border-slate-200 hover:border-accent/50 bg-white cursor-pointer'}`}>
                   <div className="text-sm font-bold text-slate-800 leading-tight">{sp.TenSP}</div>
                   <div className="text-xs text-slate-500 mt-1">{sp.TenDM}</div>
-                  <div className="flex items-center justify-between mt-2">
+                  <div className="flex flex-wrap gap-2 items-center justify-between mt-2">
                     <span className="text-accent font-bold">{formatVND(sp.GiaBan)}</span>
                     <span className={`badge ${b.cls}`}>{b.text}</span>
                   </div>
-                </div>
+                </button>
               )
             })}
           </div>

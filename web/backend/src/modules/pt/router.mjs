@@ -97,6 +97,10 @@ export function createPtRouter({ repository, authenticate }) {
     fields(req.query, ['ngayTap']);
     answer(res, await repository.getTeachingSchedule(req.principal.maHLV, dateOnly(req.query.ngayTap, 'Ngày tập')));
   });
+  router.get('/lich-day-gan-nhat', role('PT'), async (req, res) => {
+    fields(req.query, ['tuNgay']);
+    answer(res, await repository.getNextTeachingDay(req.principal.maHLV, dateOnly(req.query.tuNgay, 'Từ ngày')));
+  });
   router.post('/lich-hen/:maLichHen/hoan-thanh', role('PT'), async (req, res) => {
     fields(req.query, []); fields(req.body ?? {}, ['noiDungTap', 'ghiChuTienDo']);
     const body = req.body ?? {};

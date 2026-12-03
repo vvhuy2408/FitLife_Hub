@@ -5,10 +5,11 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
 
 const flatten = tree => JSON.stringify(tree.toJSON());
-const byId = (tree, id) => tree.root.find(node => node.props['data-testid'] === id);
+const text = node => typeof node === 'string' ? node : node?.children?.map(text).join('') || '';
+const byId = (tree, id) => tree.root.find(node => typeof node.type === 'string' && node.props['data-testid'] === id);
 const summary = (name, overrides = {}) => ({ MaHLV: 18, HoTen: name, SoBuoiHoanThanhThang: 2,
   SoDanhGiaThang: 0, DiemTrungBinhThang: null, SoDanhGia90Ngay: 3, DiemKPI90Ngay: 4.5,
-  TongHoaHongThang: 16667, SoBuoiThieuHoaHongThang: 0, NgayBaoCao: '2026-12-02', ...overrides });
+  TongHoaHongThang: 16667, SoBuoiThieuHoaHongThang: 0, NgayBaoCao: '2026-12-02', DauKPI: '2026-09-04', ...overrides });
 const deferred = () => { let resolve; const promise = new Promise(accept => { resolve = accept; }); return { promise, resolve }; };
 
 async function workspace(t, handler) {
@@ -64,6 +65,9 @@ test('CN09 loads real cookie data, separates monthly/90-day scores, drops stale 
   assert.match(flatten(tree), /Chưa có đánh giá/);
   assert.match(flatten(tree), /4,5 \/ 5/);
   assert.match(flatten(tree), /Chi nhánh thật/);
+  assert.match(text(tree.toJSON()), /04\/09\/2026 – 02\/12\/2026/);
+  assert.ok(!text(tree.toJSON()).includes('2026-12-02'));
+  assert.ok(!text(tree.toJSON()).includes('đây chưa phải bảng chốt lương'));
   assert.doesNotMatch(flatten(tree), /Dữ liệu minh họa/);
   await act(async () => byId(tree, 'performance-month').props.onChange({ target: { value: '1' } }));
   assert.doesNotMatch(flatten(tree), /PT thật/);
@@ -88,8 +92,21 @@ test('CN10 renders actual remaining/available sessions and latest progress; erro
   });
   await w.login(); const { PtHocVienPhuTrachTab } = await w.module('/src/features/pt/PtExtensionTabs.jsx');
   const tree = await w.mount(PtHocVienPhuTrachTab, { maHLV: 18 });
-  assert.ok(byId(tree, 'student-5')); assert.match(flatten(tree), /Học viên từ SQL/); assert.match(flatten(tree), /Tiến độ đã lưu/);
-  phase = 'empty'; await act(async () => byId(tree, 'students-date').props.onChange({ target: { value: '2026-12-03' } }));
+  assert.ok(byId(tree, 'student-5')); assert.match(flatten(tree), /Học viên từ SQL/);
+  assert.match(text(byId(tree, 'student-5')), /02\/12\/2026/);
+  assert.match(text(byId(tree, 'student-5')), /Đã đặt2/);
+  assert.match(text(byId(tree, 'student-5')), /Còn lại11/);
+  assert.doesNotMatch(text(byId(tree, 'student-5')), /Còn \/ tổng|Có thể đặt/);
+  assert.doesNotMatch(text(tree.toJSON()), /Tiến độ đã lưu|Hội viên #|Đăng ký #/);
+  await act(async () => byId(tree, 'student-expand-5').props.onClick());
+  assert.equal(byId(tree, 'student-expand-5').props['aria-expanded'], true);
+  assert.match(text(byId(tree, 'student-details-5')), /Nội dung buổi gần nhất/);
+  assert.match(text(byId(tree, 'student-details-5')), /Tiến độ đã lưu/);
+  await act(async () => byId(tree, 'student-expand-5').props.onClick());
+  assert.doesNotMatch(text(tree.toJSON()), /Tiến độ đã lưu/);
+  const nextDate = new Date(byId(tree, 'students-date').props.value.split('/').reverse().join('-') + 'T00:00:00Z');
+  nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+  phase = 'empty'; await act(async () => byId(tree, 'students-date').props.onChange({ target: { value: nextDate.toISOString().slice(0, 10) } }));
   assert.match(flatten(tree), /Chưa có học viên/); assert.doesNotMatch(flatten(tree), /Học viên từ SQL/);
   phase = 'error'; await act(async () => byId(tree, 'students-apply').props.onClick());
   assert.match(flatten(tree), /Chưa kết nối được dữ liệu học viên/); assert.doesNotMatch(flatten(tree), /Học viên từ SQL/);
@@ -105,6 +122,11 @@ test('CN08 fixes a manager to their branch and lets a director select another br
   const tree = await w.mount(QuanLyHieuSuatHlvTab);
   assert.equal(byId(tree, 'manager-performance-branch').props.disabled, true);
   assert.equal(w.requests.at(-1).search.get('maCN'), '2'); assert.match(flatten(tree), /PT chi nhánh 2/);
+  assert.doesNotMatch(text(byId(tree, 'manager-performance-table')), /PT #|lượt đến|Buổi thiếu hoa hồng/);
+  assert.match(text(byId(tree, 'manager-performance-table')), /3 lượt đánh giá/);
+  assert.match(text(byId(tree, 'manager-performance-table')), /Tính đến 02\/12\/2026/);
+  assert.match(text(byId(tree, 'manager-performance-table')), /Buổi chưa ghi nhận hoa hồng/);
+  assert.match(flatten(tree), /buổi đã hoàn thành nhưng chưa có khoản hoa hồng tương ứng/);
   await w.login({ role: 'GiamDoc', MaNV: 1, MaCN: null, HoTen: 'Giám đốc' });
   assert.equal(byId(tree, 'manager-performance-branch').props.disabled, false);
   await act(async () => byId(tree, 'manager-performance-branch').props.onChange({ target: { value: '3' } }));
@@ -113,7 +135,7 @@ test('CN08 fixes a manager to their branch and lets a director select another br
 });
 
 test('Completed lesson progress uses a separate PUT, reloads its saved content and exposes CN09/CN10 under cookie login', async t => {
-  let lesson = { MaLichHen: 7, MaBuoiTap: 9, MaHLV: 18, MaHV: 1, MaDK: 5, TenCa: '17–18', GioBatDau: '17:00', GioKetThuc: '18:00',
+  let lesson = { MaLichHen: 7, MaBuoiTap: 9, MaHLV: 18, MaHV: 1, HoTenHoiVien: 'Nguyễn Thu Hà', MaDK: 5, TenCa: 'Ca 17:00', GioBatDau: '17:00:00', GioKetThuc: '18:00:00',
     TrangThai: 'HoanThanh', SoBuoiConLai: 11, NoiDungTap: 'Nội dung cũ', GhiChuTienDo: 'Tiến độ cũ' };
   const w = await workspace(t, async (url, options) => {
     if (url.pathname === '/api/pt/session') return Response.json({ data: { role: 'PT', maHLV: 18 } });
@@ -127,7 +149,14 @@ test('Completed lesson progress uses a separate PUT, reloads its saved content a
     throw new Error('Unexpected API ' + url.pathname);
   });
   await w.login(); const { default: PtPage } = await w.module('/src/features/pt/PtPage.jsx'); const tree = await w.mount(PtPage);
+  assert.equal(text(byId(tree, 'pt-trainer-name')), 'PT thật');
+  assert.ok(!text(tree.toJSON()).includes('PT #18'));
   assert.ok(byId(tree, 'pt-subtab-1')); assert.ok(byId(tree, 'pt-subtab-2'));
+  const lessonText = text(byId(tree, 'pt-lesson-7'));
+  assert.match(lessonText, /Nguyễn Thu Hà/);
+  assert.match(lessonText, /Ca: 17:00–18:00/);
+  assert.match(lessonText, /Hoàn thành/);
+  assert.doesNotMatch(lessonText, /MaLichHen|MaDK|MaBuoiTap|HV:|Ca: Ca|17:00:00|18:00:00/);
   await act(async () => byId(tree, 'pt-lesson-7').props.onClick());
   await act(async () => byId(tree, 'progress-edit').props.onClick());
   await act(async () => { byId(tree, 'progress-content').props.onChange({ target: { value: 'Nội dung đã chỉnh' } }); byId(tree, 'progress-note').props.onChange({ target: { value: 'Tiến độ đã chỉnh' } }); });
@@ -136,4 +165,30 @@ test('Completed lesson progress uses a separate PUT, reloads its saved content a
   assert.equal(w.requests.filter(r => r.method === 'PUT').length, 1);
   assert.equal(w.requests.filter(r => r.path.endsWith('/hoan-thanh')).length, 0);
   assert.equal(lesson.SoBuoiConLai, 11);
+});
+
+
+test('PT finds the next teaching day through a read, keeps dates and performance filters across tabs, and clears them for a new owner', async t => {
+  const w = await workspace(t, async (url, _options, actor) => {
+    if (url.pathname.endsWith('/session')) return Response.json({ data: { role: 'PT', maHLV: actor.MaHLV } });
+    if (url.pathname.endsWith('/lich-day-gan-nhat')) return Response.json({ data: { NgayTap: '2026-12-10' } });
+    if (url.pathname.endsWith('/lich-day')) return Response.json({ data: [] });
+    if (url.pathname.endsWith('/hieu-suat')) return Response.json({ data: { tongHop: summary(actor.HoTen), theoChiNhanh: [] } });
+    if (url.pathname.endsWith('/hoc-vien')) return Response.json({ data: [] });
+    throw new Error('Unexpected ' + url.pathname);
+  });
+  await w.login(); const { default: Page } = await w.module('/src/features/pt/PtPage.jsx'); const tree = await w.mount(Page);
+  const click = name => act(async () => tree.root.findAllByType('button').find(n => text(n) === name).props.onClick());
+  await click('Lịch sắp tới');
+  assert.equal(byId(tree, 'pt-date').props.value, '10/12/2026');
+  assert.ok(w.requests.some(r => r.path.endsWith('/lich-day') && r.search.get('ngayTap') === '2026-12-10'));
+  await act(async () => byId(tree, 'pt-subtab-1').props.onClick());
+  await act(async () => byId(tree, 'performance-month').props.onChange({ target: { value: '10' } }));
+  await act(async () => byId(tree, 'pt-subtab-0').props.onClick());
+  assert.equal(byId(tree, 'pt-date').props.value, '10/12/2026');
+  await act(async () => byId(tree, 'pt-subtab-1').props.onClick());
+  assert.equal(byId(tree, 'performance-month').props.value, '10');
+  assert.equal(w.requests.filter(r => r.method && r.method !== 'GET' && !r.path.endsWith('/login')).length, 0);
+  await w.login({ role: 'PT', MaNV: 36, MaHLV: 36, MaCN: 2, HoTen: 'PT khác' });
+  assert.equal(tree.root.findAll(n => typeof n.type === 'string' && n.props['data-testid'] === 'performance-month').length, 0);
 });

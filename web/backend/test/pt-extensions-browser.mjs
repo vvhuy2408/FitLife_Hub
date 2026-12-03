@@ -76,14 +76,15 @@ export async function verifyPtExtensions(ctx) {
   const student = students.find(r => r.MaDK === a.MaDK);
   assert.ok(student); assert.equal(student.MaHV, a.MaHV); assert.equal(student.SoBuoiConLai, 11);
   assert.equal(Number(student.SoBuoiKhaDung), 11); assert.equal(student.GhiChuTienDoGanNhat, progress);
-  await ptA.getByTestId(`student-${a.MaDK}`).filter({ hasText: progress }).waitFor();
+  await ptA.getByTestId(`student-expand-${a.MaDK}`).click();
+  await ptA.getByTestId(`student-details-${a.MaDK}`).filter({ hasText: progress }).waitFor();
   const others = await api(ptB, `/pt/hoc-vien?ngayXem=${day}`);
   assert.equal(others.status, 200); assert.ok(!others.body.data.some(r => r.MaDK === a.MaDK));
   await query('Danh sách học viên đúng quan hệ PT và đăng ký', `EXEC dbo.sp_XemHocVienPT @MaHLV=@pt,@NgayXem=@day;`, { pt: ptId, day });
   await capture(ptA, '09-hoc-vien-phu-trach');
   await note('CN10 đúng PT, số buổi còn/khả dụng và tiến độ mới nhất; PT khác không đọc được danh sách này');
 
-  await memberA.getByRole('button', { name: 'Mục tiêu tập luyện (CN20)', exact: true }).click();
+  await memberA.getByRole('button', { name: 'Mục tiêu tập luyện', exact: true }).click();
   await memberA.getByTestId('goals-inbody').filter({ hasText: '68' }).waitFor();
   await memberA.getByTestId('goal-type').selectOption('Giảm mỡ');
   await memberA.getByTestId('goal-weight').fill('65.5');
@@ -117,7 +118,7 @@ export async function verifyPtExtensions(ctx) {
   await memberA.getByTestId('goal-type').selectOption('Giữ dáng');
   const optional = await posted(memberA, memberA.getByTestId('goal-submit'), '/pt/muc-tieu', 'POST', 201);
   assert.equal(optional.CanNangMucTieu, null); assert.equal(optional.HanHoanThanh, null);
-  await memberB.getByRole('button', { name: 'Mục tiêu tập luyện (CN20)', exact: true }).click();
+  await memberB.getByRole('button', { name: 'Mục tiêu tập luyện', exact: true }).click();
   const foreignGoals = await api(memberB, '/pt/muc-tieu');
   assert.equal(foreignGoals.status, 200); assert.ok(!foreignGoals.body.data.mucTieu.some(g => g.MaMucTieu === goalId));
   assert.equal(foreignGoals.body.data.inBodyGanNhat, null);
@@ -125,10 +126,10 @@ export async function verifyPtExtensions(ctx) {
   await capture(memberA, '10-muc-tieu-tap-luyen');
   await note('CN20 tạo/sửa/đạt/hủy, trường tùy chọn NULL, đối chiếu InBody thật, chặn truy cập chéo và dữ liệu sai');
 
-  const managerPage = await login(identities[4], 'Báo Cáo & Phân Tích (KB4,5,8)');
-  const directorPage = await login(identities[5], 'Báo Cáo & Phân Tích (KB4,5,8)');
+  const managerPage = await login(identities[4], 'Báo Cáo & Phân Tích');
+  const directorPage = await login(identities[5], 'Báo Cáo & Phân Tích');
   for (const page of [managerPage, directorPage]) {
-    await page.getByRole('button', { name: 'Hiệu suất HLV (CN08)', exact: true }).click();
+    await page.getByRole('button', { name: 'Hiệu suất HLV', exact: true }).click();
     await page.getByTestId('manager-performance-month').selectOption(String(thang));
     await page.getByTestId('manager-performance-year').fill(String(nam));
     await page.getByTestId('manager-performance-date').fill(day);

@@ -8,7 +8,7 @@ let vite, Page, CheckInPage, AppProvider, connectHuy, disconnectHuy;
 const oldFetch = globalThis.fetch, oldMode = process.env.VITE_AUTH_MODE;
 const person = { MaHV: 50, HoTen: 'Hội viên thật', SDT: '0911111101', TenCN: 'Chi nhánh A', TenHang: 'Silver', DiemHienTai: 0, DaMuaGoi: false, The: [] };
 const text = node => typeof node === 'string' ? node : node?.children?.map(text).join('') || '';
-const button = (tree, label) => tree.root.findAllByType('button').find(n => text(n) === label);
+const button = (tree, label) => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n) === label);
 before(async () => {
   process.env.VITE_AUTH_MODE = 'login';
   vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
@@ -41,10 +41,10 @@ test('CN01 is reachable in common login; CN01 and CN07 tabs are exposed', async 
   mock(async url => Response.json({ data: [] }));
   const tree = await mount(CheckInPage);
   try {
-    assert.ok(button(tree, 'Đăng ký HV & Thẻ QR (CN01)'));
-    assert.ok(button(tree, 'Tra cứu nhanh gói (CN07)'));
-    assert.equal(button(tree, 'DS Check-in & Cảnh báo (CN04, CN05)'), undefined);
-    await act(async () => button(tree, 'Đăng ký HV & Thẻ QR (CN01)').props.onClick());
+    assert.ok(button(tree, 'Đăng ký HV & Thẻ QR'));
+    assert.ok(button(tree, 'Tra cứu nhanh gói'));
+    assert.equal(button(tree, 'DS Check-in & Cảnh báo'), undefined);
+    await act(async () => button(tree, 'Đăng ký HV & Thẻ QR').props.onClick());
     assert.ok(tree.root.findByProps({ 'aria-label': 'Đăng ký hội viên' }));
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });

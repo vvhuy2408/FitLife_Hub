@@ -21,7 +21,7 @@ after(async () => {
   else process.env.VITE_AUTH_MODE = previousAuthMode;
 });
 const text = node => typeof node === 'string' ? node : node?.children?.map(text).join('') || '';
-const button = (root, label) => root.findAllByType('button').find(n => text(n).includes(label));
+const button = (root, label) => root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).includes(label));
 const scanButton = root => root.findByProps({ 'aria-label': 'Quét mã QR' });
 async function mount(Page) {
   let context, tree;
@@ -59,7 +59,7 @@ test('Check-in page uses real gates, blocks duplicate clicks, recovers from lost
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }
 });
 test('Member page runs independently of PT backend, maps InBody, saves rating, reloads and hides another identity', async () => {
-  disconnectHuy(); let rated = false, ratingPosts = 0;
+  disconnectHuy(); let rated = false, ratingPosts = 0, review = null;
   globalThis.fetch = async (url, options) => {
     const path = new URL(url, 'http://local').pathname;
     if (path === '/api/huy/session') return Response.json({ data: { role: 'HoiVien', MaHV: 1, MaCN: 1, HoTen: 'Member A', TenCN: 'CN A' } });
@@ -67,11 +67,15 @@ test('Member page runs independently of PT backend, maps InBody, saves rating, r
       { MaDK: 1, TenGoi: 'Gói riêng A', LoaiGoi: 'TronGoi', TrangThai: 'DangHoatDong', TinhTrangSuDung: 'HetHan' },
       { MaDK: 2, TenGoi: 'Gói PT đã giữ chỗ', LoaiGoi: 'GoiPT', TrangThai: 'DangHoatDong', TinhTrangSuDung: 'ConHieuLuc',
         SoBuoiConLai: 1, SoBuoiDaDat: 1, SoBuoiKhaDung: 0 },
+      { MaDK: 3, TenGoi: 'Gói sắp bắt đầu', LoaiGoi: 'TronGoi', TrangThai: 'DangHoatDong', TinhTrangSuDung: 'ChuaBatDau' },
     ] });
     if (path.endsWith('/check-in')) return Response.json({ data: [] });
-    if (path.endsWith('/buoi-tap')) return Response.json({ data: [{ MaBuoiTap: 7, NoiDungTap: 'Session A', DaDanhGia: rated, SoSao: rated ? 5 : null }] });
+    if (path.endsWith('/buoi-tap')) return Response.json({ data: [
+      { MaBuoiTap: 7, NgayTap: '2026-10-23', NoiDungTap: 'Session A', DaDanhGia: rated, SoSao: rated ? 5 : null, NhanXet: review?.nhanXet, NgayDanhGia: rated ? '2026-10-24' : null },
+      { MaBuoiTap: 8, NgayTap: '2026-10-22', NoiDungTap: 'Session B', DaDanhGia: true, SoSao: 4, NhanXet: null, NgayDanhGia: '2026-10-23' },
+    ] });
     if (path.endsWith('/inbody')) return Response.json({ data: [{ MaInBody: 4, TyLeMo_PBF: 19.35, KhoiLuongCo_SMM: 31.25, BMI: 23.5 }] });
-    if (path.endsWith('/danh-gia')) { ratingPosts++; rated = true; return Response.json({ data: { MaDanhGia: 1 } }, { status: 201 }); }
+    if (path.endsWith('/danh-gia')) { ratingPosts++; rated = true; review = JSON.parse(options.body); return Response.json({ data: { MaDanhGia: 1 } }, { status: 201 }); }
     throw new Error('Unexpected path: ' + path);
   };
   const app = await mount(HoiVienPage), { tree } = app;
@@ -81,16 +85,31 @@ test('Member page runs independently of PT backend, maps InBody, saves rating, r
     assert.ok(text(tree.toJSON()).includes('Gói PT 10 Buổi'));
     await connect(tree, 'member-token');
     const badges = tree.root.findAll(node => node.type === 'span' && node.props.className?.startsWith('badge text-xs'));
-    assert.ok(badges.some(node => text(node) === 'Hết hạn' && !node.props.className.includes('emerald')));
+    assert.ok(!badges.some(node => text(node) === 'Hết hạn'));
     assert.ok(badges.some(node => text(node) === 'Còn hiệu lực' && node.props.className.includes('emerald')));
     assert.ok(text(tree.toJSON()).includes('Trạng thái hợp đồng: Đang hoạt động'));
     assert.ok(text(tree.toJSON()).includes('Không còn buổi để đặt'));
+    await act(async () => tree.root.findByProps({ id: 'package-tab-upcoming' }).props.onClick());
+    assert.ok(text(tree.root.findByProps({ role: 'tabpanel' })).includes('Gói sắp bắt đầu'));
+    assert.ok(!text(tree.root.findByProps({ role: 'tabpanel' })).includes('Gói PT đã giữ chỗ'));
+    await act(async () => tree.root.findByProps({ id: 'package-tab-expired' }).props.onClick());
+    const expired = tree.root.findByProps({ role: 'tabpanel' });
+    assert.ok(text(expired).includes('Gói riêng A'));
+    assert.ok(!text(expired).includes('Gói PT đã giữ chỗ'));
+    assert.ok(expired.findAllByType('span').some(node => text(node) === 'Hết hạn'));
     await act(async () => button(tree.root, 'Buổi tập, Đánh giá').props.onClick());
     assert.ok(text(tree.toJSON()).includes('19.35%'));
     await act(async () => button(tree.root, 'Gửi đánh giá').props.onClick());
+    await act(async () => tree.root.findByType('textarea').props.onChange({ target: { value: 'Bài tập vừa sức.' } }));
     await act(async () => { await tree.root.findAllByType('button').filter(n => text(n) === 'Gửi đánh giá').at(-1).props.onClick(); });
     assert.equal(ratingPosts, 1);
     assert.ok(text(tree.toJSON()).includes('5/5'));
+    assert.ok(text(tree.toJSON()).includes('Nhận xét của bạnBài tập vừa sức.'));
+    assert.ok(text(tree.toJSON()).includes('23/10/2026') && text(tree.toJSON()).includes('24/10/2026'));
+    assert.ok(!text(tree.toJSON()).includes('Gửi ngày'));
+    assert.equal(text(tree.root.findByProps({ 'aria-label': 'Không có nhận xét' })), '—');
+    assert.ok(!text(tree.toJSON()).includes('Bạn chưa viết nhận xét'));
+    assert.ok(!text(tree.toJSON()).includes('Đã đánh giá'));
     await act(async () => app.context.setCurrentAccount({ id: 'other', role: 'HoiVien', MaHV: 2 }));
     assert.ok(!text(tree.toJSON()).includes('Session A'));
   } finally { await act(async () => tree.unmount()); disconnectHuy(); }

@@ -37,6 +37,10 @@ export function createBaoCaoRouter({ repository, sessionRepository, authenticate
   });
   router.use(json({ limit: '32kb', strict: true }));
   router.get('/session', (req, res) => res.json({ data: req.reportSession }));
+  router.get('/chi-nhanh', async (req, res, next) => {
+    try { res.json({ success: true, data: await repository.getBranches(reportBranch(req, undefined)) }); }
+    catch (error) { next(error); }
+  });
 
   // 1. KB5: Báo cáo lấp đầy và doanh thu chi nhánh
   router.get('/lap-day-doanh-thu', async (req, res, next) => {
@@ -47,7 +51,7 @@ export function createBaoCaoRouter({ repository, sessionRepository, authenticate
         TuNgay: TuNgay || '2026-10-01',
         DenNgay: DenNgay || '2026-10-31',
         LoaiKy: LoaiKy || 'NGAY',
-        MocThoiGian: MocThoiGian || new Date().toISOString().replace('T', ' ').slice(0, 19)
+        MocThoiGian: MocThoiGian || new Date(Date.now() + 7 * 3600000).toISOString().replace('T', ' ').slice(0, 19)
       });
       res.json({ success: true, ...data });
     } catch (err) {

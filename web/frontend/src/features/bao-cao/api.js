@@ -16,8 +16,13 @@ async function reportRequest(path, options) {
   try {
     return await huyRequest(path, { ...options, raw: true })
   } catch (error) {
-    return { success: false, code: error.code, message: error.message }
+    return { success: false, code: error.code, message: error.message, uncertain: error.uncertain || (options?.method && options.method !== 'GET' && (!error.status || error.status >= 500)) }
   }
+}
+
+export async function getChiNhanhBaoCao() {
+  if (USE_MOCK) return { success: true, data: MOCK_12_CHI_NHANH }
+  return reportRequest('/bao-cao/chi-nhanh')
 }
 
 /** KB5 — sp_BaoCaoLapDayVaDoanhThuChiNhanh */
@@ -217,7 +222,7 @@ export async function chayJobTongHopKB5(payload) {
         SoBanGhiDoanhThuDongBo: 12,
         SoBanGhiCheckInDongBo: 288,
         ThoiGianThucThiUTC: new Date().toISOString(),
-        TrangThai: 'Đồng bộ dữ liệu bảng tổng hợp KB5 thành công mỹ mãn.',
+        TrangThai: 'Đã cập nhật báo cáo thành công.',
       }
     }
   }

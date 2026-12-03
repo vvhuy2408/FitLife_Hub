@@ -1,5 +1,7 @@
+import CompactList from '../../components/CompactList'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Award, ChevronDown, ChevronUp, Gift, RefreshCw, Ticket, TrendingUp } from 'lucide-react'
+import { Award, ChevronDown, ChevronUp, Gift, Ticket, TrendingUp } from 'lucide-react'
+import RefreshButton from '../../components/RefreshButton'
 import Modal from '../../components/Modal'
 import { useApp } from '../../context/AppContext'
 import { useHuySession } from '../huy-session'
@@ -47,7 +49,7 @@ function useLoyaltyData(loaders, reloadNgoai = 0) {
 function TieuDe({ icon: Icon, title, loading, busy, onReload }) {
   return <div className="flex flex-wrap justify-between items-center gap-3">
     <h3 className="font-bold text-slate-800 flex items-center gap-2"><Icon className="w-4 h-4 text-accent" /> {title}</h3>
-    <button className="btn-secondary flex items-center gap-2" disabled={loading || busy} onClick={onReload}><RefreshCw className="w-4 h-4" /> Tải lại</button>
+    <RefreshButton loading={loading} disabled={busy} onClick={onReload} />
   </div>
 }
 
@@ -83,19 +85,25 @@ export function LoyaltyTomTat({ reload = 0, onOpen }) {
 }
 
 /** CN12: hạng, điểm, chi tiêu 12 tháng, lịch sử điểm và lịch sử hạng. */
-export function DiemLoyaltyTab({ reload = 0 }) {
+export function DiemLoyaltyTab({ reload = 0, scrollRequest = 0 }) {
   const { canRead, data, loading, error, reload: taiLai } = useLoyaltyData({ tk: getLoyaltyCuaToi }, reload)
   const [moRong, setMoRong] = useState(false)
+  const section = useRef(null), scrolledRequest = useRef(0)
+  useEffect(() => {
+    if (!scrollRequest || scrollRequest === scrolledRequest.current || loading || (!data && !error)) return
+    section.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    scrolledRequest.current = scrollRequest
+  }, [scrollRequest, loading, data, error])
   if (!canRead) return <p className="text-sm text-slate-500">Đăng nhập bằng tài khoản hội viên để xem điểm Loyalty của mình.</p>
   const tq = data?.tk.TongQuan
-  const nguongKeTiep = Number(tq?.NguongHangKeTiep || 0), nguongHienTai = Number(tq?.NguongHangHienTai || 0)
+  const nguongKeTiep = Number(tq?.NguongHangKeTiep || 0)
   const tienDo = tq && tq.HangKeTiep
-    ? Math.max(0, Math.min(100, ((Number(tq.ChiTieu12Thang) - nguongHienTai) / Math.max(1, nguongKeTiep - nguongHienTai)) * 100))
+    ? Math.max(0, Math.min(100, Number(tq.ChiTieu12Thang) / Math.max(1, nguongKeTiep) * 100))
     : 100
   const lichSu = data?.tk.LichSuDiem ?? []
   const hienThi = moRong ? lichSu : lichSu.slice(0, SO_DONG_DAU)
 
-  return <div className="space-y-6">
+  return <div ref={section} className="space-y-6 scroll-mt-4">
     <TieuDe icon={Award} title="Điểm Loyalty và hạng thành viên" loading={loading} onReload={taiLai} />
     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
     {loading && !data && <p role="status" className="text-sm text-slate-500">Đang tải điểm...</p>}
@@ -115,8 +123,9 @@ export function DiemLoyaltyTab({ reload = 0 }) {
         </div>
         <div className="p-4 rounded-xl bg-purple-50 border border-purple-200">
           <div className="text-xs text-purple-700 font-semibold">{tq.HangKeTiep ? `Lên hạng ${tq.HangKeTiep}` : 'Hạng cao nhất'}</div>
-          <div className="text-sm font-bold text-purple-900 mt-1">{tq.HangKeTiep ? (Number(tq.ChiTieuConThieu) > 0 ? `Còn thiếu ${money(tq.ChiTieuConThieu)}` : 'Đủ điều kiện, cập nhật trong đêm nay') : 'Bạn đang ở hạng cao nhất'}</div>
-          <div className="h-1.5 bg-purple-100 rounded-full mt-2 overflow-hidden"><div className="h-full bg-purple-500" style={{ width: `${tienDo}%` }} /></div>
+          <div className="text-sm font-bold text-purple-900 mt-1 tabular-nums">{tq.HangKeTiep ? `${money(tq.ChiTieu12Thang)} / ${money(nguongKeTiep)}` : 'Bạn đang ở hạng cao nhất'}</div>
+          {tq.HangKeTiep && tienDo >= 100 && <p className="text-xs text-purple-700 mt-1">Đủ điều kiện, cập nhật trong đêm nay</p>}
+          <div role="progressbar" aria-label="Tiến độ lên hạng" aria-valuemin={0} aria-valuemax={100} aria-valuenow={tienDo} className="h-1.5 bg-purple-100 rounded-full mt-2 overflow-hidden"><div className="h-full bg-purple-500" style={{ width: `${tienDo}%` }} /></div>
         </div>
       </div>
       <p className="text-xs text-slate-500">Mỗi 1.000đ thanh toán được 1 điểm, cộng ngay khi thanh toán. Hạng xét lại mỗi đêm theo tổng chi tiêu 12 tháng gần nhất.</p>
@@ -135,7 +144,7 @@ export function DiemLoyaltyTab({ reload = 0 }) {
             </tr>)}</tbody>
           </table>
           {lichSu.length > SO_DONG_DAU && <button className="text-xs text-accent font-semibold mt-2 flex items-center gap-1" onClick={() => setMoRong(v => !v)}>
-            {moRong ? <><ChevronUp className="w-3.5 h-3.5" /> Thu gọn</> : <><ChevronDown className="w-3.5 h-3.5" /> Xem thêm {lichSu.length - SO_DONG_DAU} dòng</>}
+            {moRong ? <><ChevronUp className="w-3.5 h-3.5" /> Thu gọn</> : <><ChevronDown className="w-3.5 h-3.5" /> Xem thêm</>}
           </button>}
         </>}
       </section>
@@ -143,11 +152,11 @@ export function DiemLoyaltyTab({ reload = 0 }) {
         <div>
           <h4 className="font-bold text-slate-700 text-xs uppercase mb-2 flex items-center gap-1"><TrendingUp className="w-3.5 h-3.5" /> Chi tiêu theo tháng</h4>
           {!data.tk.ChiTieuThang.length ? <p className="text-sm text-slate-500">Chưa có chi tiêu trong 12 tháng gần nhất.</p> :
-          <table className="w-full text-xs">
-            <tbody>{data.tk.ChiTieuThang.map(c => <tr key={`${c.Nam}-${c.Thang}`} className="border-b border-slate-50">
+          <CompactList items={data.tk.ChiTieuThang} label="Tìm chi tiêu theo tháng">{visibleRows => (<table className="w-full text-xs">
+            <tbody>{visibleRows.map(c => <tr key={`${c.Nam}-${c.Thang}`} className="border-b border-slate-50">
               <td className="py-2">{thang(c.Nam, c.Thang)}</td><td className="py-2 text-right font-semibold">{money(c.TongChiTieu)}</td>
             </tr>)}</tbody>
-          </table>}
+          </table>)}</CompactList>}
         </div>
         <div>
           <h4 className="font-bold text-slate-700 text-xs uppercase mb-2">Lịch sử thay đổi hạng</h4>
@@ -161,43 +170,37 @@ export function DiemLoyaltyTab({ reload = 0 }) {
   </div>
 }
 
-// Gộp voucher cùng tên và mệnh giá; giữ danh sách hạn để hiện hạn gần nhất và chi tiết khi mở.
+// Chỉ gộp voucher cùng ưu đãi và hạn sử dụng để mỗi thẻ có một hạn rõ ràng.
 function gopVoucher(list) {
   const nhom = new Map()
   for (const v of list) {
-    const key = `${v.TenUuDai}|${v.GiaTriGiam}`
+    const key = `${v.TenUuDai}|${v.GiaTriGiam}|${v.HanSuDung}`
     if (!nhom.has(key)) nhom.set(key, { key, TenUuDai: v.TenUuDai, GiaTriGiam: v.GiaTriGiam, ds: [] })
     nhom.get(key).ds.push(v)
   }
   return [...nhom.values()].map(g => {
-    const theoHan = new Map()
-    for (const v of g.ds) theoHan.set(v.HanSuDung, (theoHan.get(v.HanSuDung) || 0) + 1)
-    const han = [...theoHan.entries()].sort(([a], [b]) => a.localeCompare(b))
-    return { ...g, soLuong: g.ds.length, hanGanNhat: han[0]?.[0], han, maDoi: new Set(g.ds.map(v => v.MaDoi)) }
-  }).sort((a, b) => Number(b.GiaTriGiam) - Number(a.GiaTriGiam))
+    return { ...g, soLuong: g.ds.length, hanSuDung: g.ds[0].HanSuDung, maDoi: new Set(g.ds.map(v => v.MaDoi)) }
+  }).sort((a, b) => Number(b.GiaTriGiam) - Number(a.GiaTriGiam) || a.hanSuDung.localeCompare(b.hanSuDung))
 }
 
 function TheVoucher({ g, moi }) {
-  const [mo, setMo] = useState(false)
-  return <div className={`relative flex rounded-xl border overflow-hidden bg-white ${moi ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-slate-200'}`}>
-    <div className="w-20 shrink-0 bg-accent text-white flex flex-col items-center justify-center border-r-2 border-dashed border-white/70">
-      <span className="text-lg font-black leading-none">{menhGia(g.GiaTriGiam)}</span>
-      <span className="text-[10px] uppercase tracking-wide mt-1 opacity-90">Giảm</span>
+  return <div className={`grid grid-cols-[5.5rem_minmax(0,1fr)] min-h-24 rounded-xl border overflow-hidden bg-white ${moi ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-slate-200'}`}>
+    <div className="bg-accent text-white flex flex-col items-center justify-center gap-1 px-2 py-4 text-center border-r-2 border-dashed border-white/70">
+      <span className="text-[10px] uppercase tracking-wide opacity-90">Giảm</span>
+      <span className="text-xl font-black leading-tight tabular-nums whitespace-nowrap">{menhGia(g.GiaTriGiam)}</span>
     </div>
-    <div className="flex-1 min-w-0 p-3 pr-12">
-      <div className="font-semibold text-sm text-slate-800 truncate">{g.TenUuDai}</div>
-      <div className="text-xs text-slate-500 mt-0.5">Hạn gần nhất: {ngayVN(g.hanGanNhat)}</div>
-      {g.han.length > 1 && <button className="text-xs text-accent font-semibold mt-1 flex items-center gap-1" onClick={() => setMo(v => !v)}>
-        {mo ? 'Ẩn' : `${g.han.length} mốc hạn khác nhau`} {mo ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-      </button>}
-      {mo && <ul className="text-xs text-slate-600 mt-1 space-y-0.5">{g.han.map(([han, n]) => <li key={han}>{n} voucher · đến hết {ngayVN(han)}</li>)}</ul>}
+    <div className="min-w-0 p-4 flex flex-col justify-center gap-2">
+      <div className="flex items-start justify-between gap-2">
+        <div className="font-semibold text-sm text-slate-800 break-words">{g.TenUuDai}</div>
+        {g.soLuong > 1 && <span aria-label={`Số lượng ${g.soLuong}`} className="shrink-0 rounded-full bg-slate-900 text-white text-xs font-bold px-2 py-0.5">×{g.soLuong}</span>}
+      </div>
+      <div className="flex flex-wrap gap-x-1 text-xs text-slate-500"><span>Hạn sử dụng:</span><time dateTime={g.hanSuDung} className="whitespace-nowrap">{ngayVN(g.hanSuDung)}</time></div>
+      {moi && <span className="self-start text-[10px] font-bold text-emerald-700 bg-emerald-50 rounded px-1.5">Mới</span>}
     </div>
-    {g.soLuong > 1 && <span aria-label={`Số lượng ${g.soLuong}`} className="absolute top-2 right-2 min-w-[2rem] text-center rounded-full bg-slate-900 text-white text-xs font-bold px-2 py-0.5">×{g.soLuong}</span>}
-    {moi && <span className="absolute bottom-2 right-2 text-[10px] font-bold text-emerald-700 bg-emerald-50 rounded px-1.5">Mới</span>}
   </div>
 }
 
-/** CN13: voucher của tôi (gộp theo loại) và đổi điểm lấy voucher. */
+/** CN13: voucher của tôi (gộp theo ưu đãi và hạn) và đổi điểm lấy voucher. */
 export function VoucherTab({ onChanged }) {
   const { addToast } = useApp()
   const { canRead, owner, context, data, loading, error, reload } = useLoyaltyData(
@@ -238,13 +241,13 @@ export function VoucherTab({ onChanged }) {
     {data && <section>
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
         <h4 className="font-bold text-slate-800 text-sm">Voucher của tôi</h4>
-        <span className="text-xs text-slate-500">{data.voucher.length} voucher chưa dùng · {nhom.length} loại</span>
+        <span className="text-xs text-slate-500">{data.voucher.length} voucher chưa dùng</span>
       </div>
       {!nhom.length ? <p className="text-sm text-slate-500">Bạn chưa có voucher còn hạn. Đổi điểm ở bên dưới để nhận voucher.</p> :
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
           {nhom.map(g => <TheVoucher key={g.key} g={g} moi={maDoiMoi != null && g.maDoi.has(maDoiMoi)} />)}
         </div>}
-      {!!nhom.length && <p className="text-xs text-slate-500 mt-2">Mỗi voucher dùng một lần cho một hóa đơn. Báo lễ tân khi thanh toán tại quầy, hoặc chọn ở tab Gia hạn gói.</p>}
+      {!!nhom.length && <p className="text-xs text-slate-500 mt-2">Mỗi voucher dùng một lần. Báo lễ tân hoặc chọn khi gia hạn trực tuyến.</p>}
     </section>}
 
     {data && <section className="border-t border-slate-100 pt-5">

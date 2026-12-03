@@ -1,5 +1,8 @@
+import CompactList from '../../components/CompactList'
+import { formatDateTime } from '../../utils/formatDate'
 import React, { useState, useEffect, useRef, useMemo } from 'react'
-import { Search, ShoppingCart, Tag, CreditCard, CheckCircle, User, FileText, RefreshCw, X, Trash2 } from 'lucide-react'
+import { Search, ShoppingCart, Tag, CreditCard, CheckCircle, User, FileText, X, Trash2 } from 'lucide-react'
+import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
@@ -57,8 +60,7 @@ export function gopDangKyGiaHan(ds) {
 
 // 'YYYY-MM-DD' hoặc 'YYYY-MM-DD HH:mm' → 'DD/MM/YYYY' (giữ phần giờ nếu có).
 export function ngayVN(s) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})(.*)$/.exec(String(s || ''))
-  return m ? `${m[3]}/${m[2]}/${m[1]}${m[4]}` : (s || '')
+  return formatDateTime(s, '')
 }
 
 function formatVND(n) {
@@ -445,13 +447,12 @@ export default function BanGoiPage() {
               const khoa = !sel && chanTronGoi && goi.LoaiGoi === 'TronGoi'
               return (
                 <div key={goi.MaGoi}
-                  onClick={() => toggleGoiChon(goi)}
-                  aria-disabled={khoa || undefined}
-                  className={`p-4 rounded-xl border-2 transition-all
+                  className={`rounded-xl border-2 transition-all
                     ${khoa ? 'border-slate-200 bg-slate-50 opacity-50 cursor-not-allowed'
                       : sel ? 'border-accent bg-accent-light cursor-pointer' : 'border-slate-200 hover:border-accent/50 bg-white cursor-pointer'}`}
                 >
-                  <div className="flex justify-between items-start mb-2">
+                  <button type="button" onClick={() => toggleGoiChon(goi)} disabled={khoa} aria-pressed={Boolean(sel)} aria-label={`Chọn ${goi.TenGoi}`} className="w-full text-left p-4 rounded-xl">
+                  <div className="flex flex-wrap gap-2 justify-between items-start mb-2">
                     <div className="text-sm font-bold text-slate-800 leading-tight">{goi.TenGoi}</div>
                     <span className={`badge text-xs ${
                       goi.LoaiGoi === 'TronGoi' ? 'bg-blue-100 text-blue-700' :
@@ -467,8 +468,9 @@ export default function BanGoiPage() {
                     {goi.LoaiGoi === 'VeSpaLe' ? '1 lượt' : ''}
                   </div>
                   <div className="text-accent font-bold text-base">{formatVND(goi.GiaTien)}</div>
+                  </button>
                   {sel && !motGoi && goi.LoaiGoi !== 'TronGoi' && (
-                    <div className="flex items-center gap-2 mt-2" onClick={e => e.stopPropagation()}>
+                    <div className="flex items-center gap-2 px-4 pb-4">
                       <button className="w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 font-bold"
                         onClick={() => changeSoLuong(goi.MaGoi, -1)}>−</button>
                       <span className="font-bold text-slate-800 w-5 text-center">{sel.SoLuong}</span>
@@ -501,13 +503,14 @@ export default function BanGoiPage() {
                   // Trọn gói, gia hạn và vé Spa chỉ bán số lượng 1 (59413, 52608, 59215).
                   const doiDuocSL = !motGoi && g.LoaiGoi !== 'TronGoi'
                   return (
-                    <div key={g.MaGoi} className="px-3 py-2.5 border-b border-slate-100 last:border-b-0">
+                    <div key={g.MaGoi} className="p-3 space-y-3 border-b border-slate-200 last:border-b-0">
                       <div className="flex items-start gap-2">
-                        <div className="flex-1 min-w-0 text-sm text-slate-700 leading-snug">{g.TenGoi}</div>
-                        <button aria-label={`Bỏ ${g.TenGoi} khỏi đơn`} className="text-slate-400 hover:text-red-500 shrink-0" onClick={() => boGoi(g.MaGoi)}><Trash2 className="w-4 h-4" /></button>
+                        <div className="flex-1 min-w-0 text-sm font-semibold text-slate-800 leading-snug break-words">{g.TenGoi}</div>
+                        <button aria-label={`Bỏ ${g.TenGoi} khỏi đơn`} className="p-1 -mt-1 -mr-1 rounded text-slate-400 hover:text-red-500 hover:bg-red-50 shrink-0" onClick={() => boGoi(g.MaGoi)}><Trash2 className="w-4 h-4" /></button>
                       </div>
-                      <div className="flex items-center justify-between mt-1.5">
-                        <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs text-slate-500">
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span>Số lượng</span>
                           {doiDuocSL ? (<>
                             <button aria-label="Giảm" className="w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 font-bold text-sm disabled:opacity-40"
                               disabled={g.SoLuong <= 1} onClick={() => changeSoLuong(g.MaGoi, -1)}>−</button>
@@ -517,9 +520,12 @@ export default function BanGoiPage() {
                           </>) : (
                             <span className="w-6 text-center font-bold text-sm" title="Trọn gói, gia hạn và vé Spa chỉ bán số lượng 1">{g.SoLuong}</span>
                           )}
-                          <span className="text-xs text-slate-400 ml-1">× {formatVND(g.GiaTien)}</span>
                         </div>
-                        <div className="text-sm font-semibold">{formatVND(Number(g.GiaTien) * g.SoLuong)}</div>
+                        <span className="whitespace-nowrap tabular-nums">Đơn giá {formatVND(g.GiaTien)}</span>
+                      </div>
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 pt-2 border-t border-slate-100">
+                        <span className="text-xs text-slate-500">Thành tiền</span>
+                        <span className="ml-auto text-base font-bold text-slate-800 whitespace-nowrap tabular-nums">{formatVND(Number(g.GiaTien) * g.SoLuong)}</span>
                       </div>
                     </div>
                   )
@@ -661,15 +667,12 @@ export default function BanGoiPage() {
             <div className="flex items-center gap-2 mb-3">
               <FileText className="w-4 h-4 text-accent" />
               <h3 className="text-sm font-bold text-slate-700">Hóa đơn gần đây</h3>
-              <button type="button" className="ml-auto text-xs text-accent flex items-center gap-1 disabled:opacity-50"
-                onClick={() => taiHoaDonHoiVien(hoiVien)} disabled={taiHoaDon}>
-                <RefreshCw className="w-3 h-3" />{taiHoaDon ? 'Đang tải...' : 'Tải lại'}
-              </button>
+              <RefreshButton className="ml-auto" onClick={() => taiHoaDonHoiVien(hoiVien)} loading={taiHoaDon} />
             </div>
             {dsHoaDon.length === 0
               ? <div className="text-xs text-slate-500">{taiHoaDon ? 'Đang tải...' : 'Chưa có hóa đơn.'}</div>
               : (
-                <table className="w-full text-xs">
+                <CompactList items={dsHoaDon} label="Tìm hóa đơn gần đây" placeholder="Thông tin hóa đơn...">{visibleRows => (<table className="w-full text-xs">
                   <thead><tr className="text-slate-500 border-b border-slate-100">
                     <th className="text-left pb-1">Số HĐ</th>
                     <th className="text-left pb-1">Ngày lập</th>
@@ -678,7 +681,7 @@ export default function BanGoiPage() {
                     <th />
                   </tr></thead>
                   <tbody>
-                    {dsHoaDon.map(hd => (
+                    {visibleRows.map(hd => (
                       <tr key={hd.MaHD} className={`border-b border-slate-50 ${hoaDon?.MaHD === hd.MaHD ? 'bg-accent-light' : ''}`}>
                         <td className="py-1 font-mono">#{hd.MaHD}</td>
                         <td>{ngayVN(hd.NgayLapVN)}</td>
@@ -690,7 +693,7 @@ export default function BanGoiPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table>)}</CompactList>
               )}
           </div>
         )}

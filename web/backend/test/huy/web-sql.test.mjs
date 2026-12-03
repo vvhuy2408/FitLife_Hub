@@ -42,7 +42,7 @@ test('React check-in → HTTP → SQL: gói mới, Trọn gói hết hạn, PT v
       return response;
     };
     const text=n=>typeof n==='string'?n:n?.children?.map(text).join('')||'';
-    const button=label=>tree.root.findAllByType('button').find(n=>text(n)===label);
+    const button=label=>tree.root.findAllByType('button').find(n=>n.props['aria-label']===label||text(n)===label);
     const rows=()=>tree.root.findByType('tbody').findAllByType('tr').map(text);
     await act(async()=>{tree=TestRenderer.create(React.createElement(AppProvider,null,React.createElement(Page)));});
     await act(async()=>tree.root.findByProps({id:'huy-token'}).props.onChange({target:{value:fixture.token}}));

@@ -47,12 +47,12 @@ test('CN07 Edge + seed chung: tên trùng, toàn chuỗi, thẻ cũ bị khóa, 
     await page.getByLabel('Tên đăng nhập').fill(f.credentials.username);
     await page.getByLabel('Mật khẩu', { exact: true }).fill(f.credentials.password);
     await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
-    await page.getByRole('button', { name: 'Kiểm Soát Cổng (KB1)' }).click();
-    await page.getByRole('button', { name: 'Tra cứu nhanh gói (CN07)', exact: true }).click();
+    await page.getByRole('button', { name: 'Kiểm Soát Cổng' }).click();
+    await page.getByRole('button', { name: 'Tra cứu nhanh gói', exact: true }).click();
     const search = async (kind, value) => {
       await page.getByLabel('Tìm theo', { exact: true }).selectOption(kind);
       await page.getByLabel('Giá trị tra cứu', { exact: true }).fill(value);
-      await page.getByRole('button', { name: 'Tra cứu nhanh (CN07)', exact: true }).click();
+      await page.getByRole('button', { name: 'Tra cứu nhanh', exact: true }).click();
     };
     await search('hoTen', name);
     const candidate = page.getByRole('button', { name: new RegExp(`Mã HV: ${maHV} ·`) }); await candidate.waitFor();

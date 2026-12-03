@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 let vite, Page, Parent, AppProvider, connectHuy, disconnectHuy;
 const oldFetch = globalThis.fetch, oldMode = process.env.VITE_AUTH_MODE;
 const text = n => typeof n === 'string' ? n : n?.children?.map(text).join('') || '';
-const button = (tree, label) => tree.root.findAllByType('button').find(n => text(n).trim() === label);
+const button = (tree, label) => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).trim() === label);
 const group = rows => ({ DanhSach: rows, Trang: 1, TongTrang: 1, TongHoiVien: rows.length, TongDangKy: rows.length });
 const registration = { MaHV: 5, MaDK: 8, HoTen: 'private-followup-member', SDT: '0901234567', TenGoi: 'PT thật', LoaiGoi: 'GoiPT', SoBuoiConLai: 3, MaCN_PT: 1, LanCuoiVN: null, SoNgayVang: 31 };
 const attendance = { NgayVN: '2026-11-28', TuGio: 17, DenGio: 20, TongLuot: 2, TongHoiVien: 1, Trang: 1, TongTrang: 1,
@@ -49,8 +49,8 @@ const change = async (tree, label, value) => act(async () => tree.root.findByPro
 test('CN04/05 is reachable for common-login manager; registration and global lookup tabs remain receptionist-only', async () => {
   setup(); const tree = await mount(Parent);
   try {
-    assert.ok(button(tree, 'DS Check-in & Cảnh báo (CN04, CN05)')); assert.ok(!button(tree, 'Đăng ký HV & Thẻ QR (CN01)'));
-    await act(async () => button(tree, 'DS Check-in & Cảnh báo (CN04, CN05)').props.onClick());
+    assert.ok(button(tree, 'DS Check-in & Cảnh báo')); assert.ok(!button(tree, 'Đăng ký HV & Thẻ QR'));
+    await act(async () => button(tree, 'DS Check-in & Cảnh báo').props.onClick());
     assert.ok(text(tree.toJSON()).includes('private-followup-member')); assert.ok(text(tree.toJSON()).includes('private-checkin-member'));
     assert.ok(text(tree.toJSON()).includes('không phải số người đang có mặt'));
   } finally { await close(tree); }
@@ -93,17 +93,54 @@ test('CN04 failure does not hide CN05; failed refresh hides stale check-in rows 
   try {
     fail = true; await act(async () => button(tree, 'Tải lại danh sách').props.onClick());
     assert.ok(!text(tree.toJSON()).includes('private-checkin-member')); assert.ok(text(tree.toJSON()).includes('private-followup-member'));
-    assert.ok(text(tree.toJSON()).includes('CN04: Không tải được dữ liệu')); assert.ok(!text(tree.toJSON()).includes('Không có lượt check-in'));
+    assert.ok(text(tree.toJSON()).includes('Không tải được dữ liệu')); assert.ok(!text(tree.toJSON()).includes('Không có lượt check-in'));
   } finally { await close(tree); }
 });
-test('CN05 paginates groups separately; current page data is cleared when manager identity changes', async () => {
-  const calls = setup(p => Response.json({ data: p.pathname.endsWith('/theo-gio') ? attendance : { NgayVN: '2026-11-28', SapHet: { ...group([registration]), TongTrang: 2 }, Vang: group([]) } }));
+test('CN05 shows five rows, expands every page without duplicates, collapses and clears on identity change', async () => {
+  const rows = Array.from({ length: 8 }, (_, i) => ({ ...registration, MaDK: i + 20, HoTen: `followup-member-${i}`, LanCuoiVN: '2026-10-20 18:30:00' }));
+  const calls = setup(p => Response.json({ data: p.pathname.endsWith('/theo-gio') ? attendance : {
+    NgayVN: '2026-11-28', SapHet: group([]), Vang: { ...group(rows), TongTrang: 2,
+      DanhSach: p.searchParams.get('trangVang') === '2' ? rows.slice(5) : rows.slice(0, 6) }
+  } }));
   const tree = await mount();
   try {
-    await act(async () => tree.root.findByProps({ 'aria-label': 'Sắp hết gói: trang sau' }).props.onClick());
-    assert.deepEqual(calls.at(-1).query, { trangSapHet: '2', trangVang: '1' });
+    const section = () => tree.root.findByProps({ 'aria-label': 'Lâu ngày chưa quay lại' });
+    assert.equal(section().findAllByType('article').length, 5);
+    assert.ok(text(section()).includes('20/10/2026 18:30'));
+    assert.ok(!text(tree.toJSON()).includes('2026-11-28'));
+    await act(async () => button(tree, 'Lâu ngày chưa quay lại: Xem thêm').props.onClick());
+    assert.equal(section().findAllByType('article').length, 8);
+    assert.deepEqual(calls.at(-1).query, { trangSapHet: '1', trangVang: '2' });
+    assert.equal(button(tree, 'Lâu ngày chưa quay lại: Thu gọn').props['aria-expanded'], true);
+    await act(async () => button(tree, 'Lâu ngày chưa quay lại: Thu gọn').props.onClick());
+    assert.equal(section().findAllByType('article').length, 5);
     await act(async () => { await connectHuy('other-token'); });
-    assert.ok(!text(tree.toJSON()).includes('private-followup-member')); assert.ok(!text(tree.toJSON()).includes('private-checkin-member'));
+    assert.ok(!text(tree.toJSON()).includes('followup-member-')); assert.ok(!text(tree.toJSON()).includes('private-checkin-member'));
     assert.deepEqual(calls.filter(c => c.path.endsWith('/can-cham-soc')).at(-1).query, { trangSapHet: '1', trangVang: '1' });
+  } finally { await close(tree); }
+});
+
+test('CN05 ignores expanded-page results from the old manager and reports expansion failures', async () => {
+  let resolvePage, fail = false;
+  const rows = Array.from({ length: 6 }, (_, i) => ({ ...registration, MaDK: 30 + i }));
+  setup(p => {
+    if (p.pathname.endsWith('/theo-gio')) return Response.json({ data: attendance });
+    if (p.searchParams.get('trangSapHet') === '2') {
+      if (fail) throw new TypeError('network lost');
+      return new Promise(resolve => { resolvePage = resolve; });
+    }
+    return Response.json({ data: { NgayVN: '2026-11-28', SapHet: { ...group(rows), TongTrang: 2 }, Vang: group([]) } });
+  });
+  const tree = await mount();
+  try {
+    await act(async () => button(tree, 'Sắp hết gói: Xem thêm').props.onClick());
+    await act(async () => { await connectHuy('other-token'); });
+    await act(async () => resolvePage(Response.json({ data: { SapHet: group([{ ...registration, HoTen: 'stale-expanded-member' }]) } })));
+    assert.ok(!text(tree.toJSON()).includes('stale-expanded-member'));
+    await act(async () => { await connectHuy('manager-token'); });
+    fail = true;
+    await act(async () => button(tree, 'Sắp hết gói: Xem thêm').props.onClick());
+    assert.ok(text(tree.toJSON()).includes('Hãy thu gọn rồi mở lại'));
+    assert.ok(text(tree.toJSON()).includes('private-followup-member'));
   } finally { await close(tree); }
 });

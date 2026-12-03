@@ -49,7 +49,7 @@ export default function XacNhanThanhToan({ open, soTien, phuongThuc, dangXuLy, o
   }
 
   return (
-    <Modal open={open} onClose={dangXuLy ? () => {} : onHuy} title="Xác nhận thanh toán" size="md">
+    <Modal busy={dangXuLy} open={open} onClose={dangXuLy ? () => {} : onHuy} title="Xác nhận thanh toán" size="md">
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between bg-slate-50 rounded-xl px-4 py-3">
           <div className="text-sm text-slate-600">Khách phải trả · {LABEL[phuongThuc]}</div>

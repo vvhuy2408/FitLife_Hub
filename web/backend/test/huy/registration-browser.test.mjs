@@ -27,8 +27,8 @@ test('CN01 trình duyệt thật: đăng nhập chung, tạo hồ sơ, cấp/kh�
     await page.getByLabel('Tên đăng nhập').fill(f.credentials.username);
     await page.getByLabel('Mật khẩu', { exact: true }).fill(f.credentials.password);
     await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
-    await page.getByRole('button', { name: 'Kiểm Soát Cổng (KB1)' }).click();
-    await page.getByRole('button', { name: 'Đăng ký HV & Thẻ QR (CN01)', exact: true }).click();
+    await page.getByRole('button', { name: 'Kiểm Soát Cổng' }).click();
+    await page.getByRole('button', { name: 'Đăng ký HV & Thẻ QR', exact: true }).click();
     await page.locator('[name="HoTen"]').fill('Nguyễn Minh An');
     await page.locator('[name="SDT"]').fill('0912345678');
     await page.locator('[name="CCCD"]').fill('911234567890');
@@ -59,13 +59,13 @@ test('CN01 trình duyệt thật: đăng nhập chung, tạo hồ sơ, cấp/kh�
     const cards = (await f.api(`/hoi-vien?maHV=${maHV}`)).data.The;
     assert.equal(cards.length, 2); assert.equal(cards.filter(c => c.TrangThai === 'DangHoatDong').length, 1);
     const active = cards.find(c => c.TrangThai === 'DangHoatDong');
-    await page.getByRole('button', { name: 'Quét QR vào cổng (KB1)', exact: true }).click();
+    await page.getByRole('button', { name: 'Quét QR vào cổng', exact: true }).click();
     await page.getByPlaceholder('T5-HUY-TRON_HET_HAN').fill(active.MaQR);
     await page.getByRole('button', { name: 'Quét mã QR', exact: true }).click();
     await page.getByText('ĐƯỢC PHÉP VÀO (OK)', { exact: true }).waitFor();
     assert.equal((await f.query(`SELECT COUNT(*) N FROM dbo.LICH_SU_CHECKIN WHERE MaHV=${maHV}`))[0].N, 1);
     await page.screenshot({ path: fileURLToPath(new URL('02-check-in.png', evidence)), fullPage: true });
-    await page.getByRole('button', { name: 'Đăng ký HV & Thẻ QR (CN01)', exact: true }).click();
+    await page.getByRole('button', { name: 'Đăng ký HV & Thẻ QR', exact: true }).click();
     await page.setViewportSize({ width: 1100, height: 900 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false);
     assert.deepEqual(errors, []);

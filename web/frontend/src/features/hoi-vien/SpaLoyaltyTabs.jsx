@@ -1,3 +1,6 @@
+import CompactList from '../../components/CompactList'
+import { formatDate } from '../../utils/formatDate'
+import { displayLabel } from '../../utils/displayLabel'
 import React, { useState } from 'react'
 import { Award, Gift } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
@@ -56,7 +59,7 @@ export function LoyaltyVaDoiVoucherTab() {
       {/* CN13: Đổi điểm lấy voucher */}
       <div>
         <h3 className="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2">
-          <Gift className="w-4 h-4 text-accent" /> CN13: Đổi điểm lấy Voucher ưu đãi
+          <Gift className="w-4 h-4 text-accent" /> Đổi điểm lấy Voucher ưu đãi
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {MOCK_LOYALTY_DETAIL.uuDaiDoiDiem.map(u => (
@@ -89,12 +92,12 @@ export function LoyaltyVaDoiVoucherTab() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <h4 className="font-bold text-slate-700 text-xs uppercase mb-2">Lịch sử tích / đổi điểm</h4>
-          <table className="w-full text-xs">
+          <CompactList items={lichSuDiem} label="Tìm lịch sử điểm">{visibleRows => (<table className="w-full text-xs">
             <thead><tr className="text-slate-500 border-b"><th className="text-left pb-1">Ngày</th><th className="text-left pb-1">Nội dung</th><th className="text-right pb-1">Điểm</th></tr></thead>
             <tbody>
-              {lichSuDiem.map(l => (
+              {visibleRows.map(l => (
                 <tr key={l.MaLSTichDiem} className="border-b border-slate-50">
-                  <td className="py-2">{l.NgayPhatSinh}</td>
+                  <td className="py-2">{formatDate(l.NgayPhatSinh)}</td>
                   <td className="py-2">{l.MoTa}</td>
                   <td className={`py-2 text-right font-bold ${l.SoDiemBienDong >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                     {l.SoDiemBienDong >= 0 ? `+${l.SoDiemBienDong}` : l.SoDiemBienDong}
@@ -102,25 +105,25 @@ export function LoyaltyVaDoiVoucherTab() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table>)}</CompactList>
         </div>
         <div>
           <h4 className="font-bold text-slate-700 text-xs uppercase mb-2">Lịch sử chi tiêu & Lên hạng</h4>
-          <table className="w-full text-xs mb-3">
+          <CompactList items={MOCK_LOYALTY_DETAIL.lichSuChiTieu} label="Tìm lịch sử chi tiêu">{visibleRows => (<table className="w-full text-xs mb-3">
             <thead><tr className="text-slate-500 border-b"><th className="text-left pb-1">HĐ</th><th className="text-left pb-1">Ngày</th><th className="text-right pb-1">Số tiền</th></tr></thead>
             <tbody>
-              {MOCK_LOYALTY_DETAIL.lichSuChiTieu.map(hd => (
+              {visibleRows.map(hd => (
                 <tr key={hd.MaHD} className="border-b border-slate-50">
                   <td className="py-2 font-mono">#{hd.MaHD}</td>
-                  <td className="py-2">{hd.NgayLap} ({hd.KenhBan})</td>
+                  <td className="py-2">{formatDate(hd.NgayLap)} ({displayLabel(hd.KenhBan)})</td>
                   <td className="py-2 text-right font-semibold">{formatVND(hd.ThanhTien)}</td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table>)}</CompactList>
           {MOCK_LOYALTY_DETAIL.lichSuHang.map((h, i) => (
             <div key={i} className="text-xs text-slate-600 bg-slate-50 p-2 rounded">
-              {h.NgayThayDoi}: <b>{h.HangCu} → {h.HangMoi}</b> ({h.LyDo})
+              {formatDate(h.NgayThayDoi)}: <b>{h.HangCu} → {h.HangMoi}</b> ({h.LyDo})
             </div>
           ))}
         </div>

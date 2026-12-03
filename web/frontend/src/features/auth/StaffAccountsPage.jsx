@@ -1,3 +1,4 @@
+import CompactList from '../../components/CompactList'
 import React, { useEffect, useState } from 'react'
 import { huyRequest } from '../huy-session'
 
@@ -35,7 +36,7 @@ export default function StaffAccountsPage() {
     <section className="card max-w-4xl space-y-4 p-5">
       {accounts === null && !error && <p role="status">Đang tải tài khoản nhân viên…</p>}
       {accounts?.length === 0 && <p className="text-sm text-slate-600">Chưa có tài khoản nhân viên.</p>}
-      {accounts?.map(account => (
+      <CompactList items={accounts || []} label="Tìm tài khoản nhân viên" placeholder="Tên nhân viên hoặc tài khoản...">{visibleRows => <>{visibleRows.map(account => (
         <div key={account.username} className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <div className="font-semibold text-slate-800">{account.HoTen}</div>
@@ -44,7 +45,7 @@ export default function StaffAccountsPage() {
           <button type="button" className="btn-secondary" aria-label={`Cấp lại mật khẩu cho ${account.username}`}
             disabled={pending} onClick={() => { setIssued(null); setError(''); setSelected(account) }}>Cấp lại mật khẩu</button>
         </div>
-      ))}
+      ))}</>}</CompactList>
       {selected && <div className="rounded-lg border border-slate-200 p-4">
         <p className="mb-3 text-sm text-slate-700">Cấp mật khẩu mới cho <strong>{selected.username}</strong>? Mật khẩu cũ và các phiên đang mở của tài khoản sẽ hết hiệu lực.</p>
         <div className="flex gap-2">

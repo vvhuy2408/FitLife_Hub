@@ -11,19 +11,32 @@ export function createBaoCaoRepository(pool, sql) {
         .input('TuNgay', sql.Date, TuNgay ?? null)
         .input('DenNgay', sql.Date, DenNgay ?? null)
         .input('LoaiKy', sql.NVarChar(20), LoaiKy || 'NGAY')
-        .input('MocThoiGian', sql.DateTime2(0), MocThoiGian ? new Date(MocThoiGian) : null);
+        .input('MocThoiGian', sql.DateTime2(0), MocThoiGian ? new Date(/(?:Z|[+-]\d{2}:\d{2})$/.test(MocThoiGian) ? MocThoiGian : MocThoiGian.replace(' ', 'T') + 'Z') : null);
 
       const res = await req.execute('dbo.sp_BaoCaoLapDayVaDoanhThuChiNhanh');
       const hasMocThoiGian = Boolean(MocThoiGian);
-      const kpiLapDay = hasMocThoiGian ? (res.recordsets[0] || [])[0] || null : null;
-      const khungGio = hasMocThoiGian ? (res.recordsets[1] || []) : (res.recordsets[0] || []);
-      const doanhThu = hasMocThoiGian ? (res.recordsets[2] || []) : (res.recordsets[1] || []);
+      // Khi cả hai nguồn trống, SP trả hai dòng ThongBao thay vì ba tập kết quả.
+      const noData = (res.recordsets || []).some(set => set.some(row => String(row.ThongBao || '').includes('[E5-02]')));
+      const occupancy = hasMocThoiGian && !noData ? (res.recordsets[0] || [])[0] : null;
+      const kpiLapDay = occupancy?.TyLeLapDayUocTinhPhanTram != null ? occupancy : null;
+      const khungGio = noData ? [] : hasMocThoiGian ? (res.recordsets[1] || []) : (res.recordsets[0] || []);
+      const doanhThu = (noData ? [] : hasMocThoiGian ? (res.recordsets[2] || []) : (res.recordsets[1] || []))
+        .filter(row => row.TongDoanhThu != null && row.TongSoHoaDon != null);
       return {
         kpiLapDay,
         khungGio,
         doanhThu,
-        kpiDoanhThu: (doanhThu || [])[0] || null,
+        kpiDoanhThu: doanhThu.length ? doanhThu.reduce((total, row) => ({
+          TongSoHoaDon: total.TongSoHoaDon + Number(row.TongSoHoaDon),
+          TongDoanhThu: total.TongDoanhThu + Number(row.TongDoanhThu),
+        }), { TongSoHoaDon: 0, TongDoanhThu: 0 }) : null,
+        noData,
       };
+    },
+
+    async getBranches(maCN) {
+      return (await request().input('MaCN', sql.Int, maCN ?? null)
+        .query('SELECT MaCN, TenCN FROM dbo.CHI_NHANH WHERE @MaCN IS NULL OR MaCN=@MaCN ORDER BY MaCN')).recordset || [];
     },
 
     // KB8: Báo cáo so sánh doanh thu 12 chi nhánh và gói bán chạy 6 tháng

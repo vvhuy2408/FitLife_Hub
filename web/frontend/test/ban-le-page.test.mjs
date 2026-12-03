@@ -17,8 +17,8 @@ before(async () => {
 });
 after(async () => { await vite.close(); globalThis.fetch = previousFetch; globalThis.document = previousDocument; });
 const text = node => typeof node === 'string' ? node : node?.children?.map(text).join('') || '';
-const button = (root, label) => root.findAllByType('button').find(n => text(n).includes(label));
-const card = (root, label) => root.findAll(n => n.type === 'div' && typeof n.props.onClick === 'function' && text(n).includes(label))[0];
+const button = (root, label) => root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).includes(label));
+const card = (root, label) => root.findAll(n => n.type === 'button' && String(n.props['aria-label'] || '').startsWith('Thêm ') && text(n).includes(label))[0];
 const vnd = n => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(n);
 // Bấm Thanh toán rồi xác nhận thu tiền (tiền mặt: "Đúng số tiền"; thẻ/VNPay: tick xác nhận).
 async function thanhToan(tree) {

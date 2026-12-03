@@ -31,7 +31,7 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
     while (!check() && Date.now() < deadline) await act(async () => new Promise(r => setTimeout(r, 25)));
     assert.ok(check(), 'Hết thời gian chờ: ' + label);
   };
-  const button = label => tree.root.findAllByType('button').find(n => text(n).includes(label));
+  const button = label => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).includes(label));
   const card = label => tree.root.findAll(n => n.type === 'div' && typeof n.props.onClick === 'function' && text(n).includes(label))[0];
   const optionValues = () => tree.root.findAllByType('option').map(o => o.props.value).filter(Boolean).map(Number).sort((a, b) => a - b);
   // Bấm Thanh toán rồi xác nhận đã thu tiền mặt (chọn "Đúng số tiền") trong cửa sổ XacNhanThanhToan.

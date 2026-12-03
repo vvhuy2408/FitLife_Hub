@@ -1,3 +1,6 @@
+import DateInput from '../../components/DateInput'
+import CompactList from '../../components/CompactList'
+import { formatDateTime } from '../../utils/formatDate'
 import React, { useState, useEffect, useMemo } from 'react'
 import { ShoppingBag, Boxes, ClipboardPlus, AlertTriangle, Plus, Trash2, CheckCircle, Search } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
@@ -40,7 +43,7 @@ export function BanLeVaTonKhoTab({ tonKho, setTonKho }) {
 
   function handleLapHoaDon() {
     if (gioHang.length === 0) {
-      addToast({ type: 'warning', message: 'Vui lòng chọn ít nhất 1 sản phẩm (BR-CN11-01).' })
+      addToast({ type: 'warning', message: 'Vui lòng chọn ít nhất 1 sản phẩm.' })
       return
     }
     const tongTien = gioHang.reduce((s, x) => s + x.GiaBan * x.SoLuong, 0)
@@ -66,7 +69,7 @@ export function BanLeVaTonKhoTab({ tonKho, setTonKho }) {
       <div className="lg:col-span-2 card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-            <ShoppingBag className="w-4 h-4 text-accent" /> CN11: Sản phẩm & Tồn kho ({currentAccount.TenCN})
+            <ShoppingBag className="w-4 h-4 text-accent" /> Sản phẩm & Tồn kho ({currentAccount.TenCN})
           </h3>
           <div className="flex gap-1">
             {['Tất cả', 'Thực phẩm bổ sung', 'Phụ kiện tập luyện'].map(dm => (
@@ -94,7 +97,7 @@ export function BanLeVaTonKhoTab({ tonKho, setTonKho }) {
       <div className="card p-5 space-y-4">
         <h3 className="font-bold text-slate-800 text-sm">Hóa đơn bán lẻ</h3>
         <div>
-          <label className="label">Đối tượng mua (BR-CN11-02)</label>
+          <label className="label">Đối tượng mua</label>
           <select className="input-field" value={khachHang} onChange={e => setKhachHang(e.target.value)}>
             <option value="">Khách vãng lai (không tích điểm)</option>
             {MOCK_HV_DANH_SACH.map(hv => <option key={hv.MaHV} value={hv.MaHV}>{hv.HoTen} ({hv.SDT})</option>)}
@@ -144,14 +147,13 @@ export function moTaLoiKho(message, tenTheoMa) {
   return String(message || '').replace(/MaSP (\d+)/g, (m, ma) => tenTheoMa[ma] || `Sản phẩm #${ma}`)
 }
 
-// Ngày theo máy người dùng dạng YYYY-MM-DD (ô <input type="date">).
+// Ngày theo máy người dùng dạng YYYY-MM-DD (ô <DateInput >).
 function ngayISO(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 // 'YYYY-MM-DD HH:mm' (giờ Việt Nam từ SQL) → 'DD/MM/YYYY HH:mm'.
 function hienNgayGio(s) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})(.*)$/.exec(String(s || ''))
-  return m ? `${m[3]}/${m[2]}/${m[1]}${m[4]}` : (s || '')
+  return formatDateTime(s, '')
 }
 // Bộ lọc trống: chỉ tra cứu khi người dùng bấm "Tra cứu" (ngày trống thì SQL lấy 30 ngày gần nhất).
 function locMacDinh() {
@@ -225,7 +227,7 @@ export function NhapDieuChinhKhoTab() {
     const chon = new Set(dongPhieu.map(d => Number(d.MaSP)))
     const conLai = tonKho.find(sp => !chon.has(sp.MaSP))
     if (!conLai) {
-      addToast({ type: 'warning', message: 'Mỗi sản phẩm chỉ xuất hiện 1 dòng trong phiếu (BR-CN17-02).' })
+      addToast({ type: 'warning', message: 'Mỗi sản phẩm chỉ xuất hiện 1 dòng trong phiếu.' })
       return
     }
     setDongPhieu(prev => [...prev, { MaSP: conLai.MaSP, SoLuong: '' }])
@@ -278,20 +280,20 @@ export function NhapDieuChinhKhoTab() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form onSubmit={handleLuuPhieu} className="card p-5 space-y-4">
           <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-            <ClipboardPlus className="w-4 h-4 text-accent" /> CN17: Lập phiếu nhập kho / điều chỉnh tồn kho
+            <ClipboardPlus className="w-4 h-4 text-accent" /> Lập phiếu nhập kho / điều chỉnh tồn kho
           </h3>
           <p className="text-xs text-slate-500">Chi nhánh: <b>{account?.TenCN}</b> · Người lập: <b>{account?.HoTen || account?.name}</b></p>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="label">Loại phiếu</label>
-              <select className="input-field" value={loaiPhieu} onChange={e => { setLoaiPhieu(e.target.value); setLoi(null) }}>
+              <label className="label" htmlFor="stock-kind">Loại phiếu</label>
+              <select id="stock-kind" className="input-field" value={loaiPhieu} onChange={e => { setLoaiPhieu(e.target.value); setLoi(null) }}>
                 <option value="Nhap">Nhập kho (+)</option>
                 <option value="DieuChinh">Điều chỉnh (+/-)</option>
               </select>
             </div>
             <div>
-              <label className="label">Lý do {loaiPhieu === 'DieuChinh' ? '*' : '(tùy chọn)'}</label>
-              <input className="input-field" maxLength={255} placeholder="Nhập lô mới / Kiểm kê..." value={lyDo} onChange={e => setLyDo(e.target.value)} />
+              <label className="label" htmlFor="stock-reason">Lý do {loaiPhieu === 'DieuChinh' ? '*' : ''}</label>
+              <input id="stock-reason" className="input-field" maxLength={255} placeholder="Nhập lô mới / Kiểm kê..." value={lyDo} onChange={e => setLyDo(e.target.value)} />
             </div>
           </div>
 
@@ -367,18 +369,18 @@ export function NhapDieuChinhKhoTab() {
               <Search className="w-4 h-4 text-accent" /> Tra cứu phiếu kho
             </h3>
             <div className="grid grid-cols-2 gap-2">
-              <input type="date" className="input-field" aria-label="Từ ngày" value={locPhieu.tuNgay}
-                onChange={e => setLocPhieu(l => ({ ...l, tuNgay: e.target.value }))} />
-              <input type="date" className="input-field" aria-label="Đến ngày" value={locPhieu.denNgay}
-                onChange={e => setLocPhieu(l => ({ ...l, denNgay: e.target.value }))} />
-              <select className="input-field" aria-label="Lọc loại phiếu" value={locPhieu.loaiPhieu}
+              <label><span className="label">Từ ngày</span><DateInput className="input-field w-full" aria-label="Từ ngày" value={locPhieu.tuNgay}
+                onChange={e => setLocPhieu(l => ({ ...l, tuNgay: e.target.value }))} /></label>
+              <label><span className="label">Đến ngày</span><DateInput className="input-field w-full" aria-label="Đến ngày" value={locPhieu.denNgay}
+                onChange={e => setLocPhieu(l => ({ ...l, denNgay: e.target.value }))} /></label>
+              <label><span className="label">Loại phiếu</span><select className="input-field" aria-label="Lọc loại phiếu" value={locPhieu.loaiPhieu}
                 onChange={e => setLocPhieu(l => ({ ...l, loaiPhieu: e.target.value }))}>
                 <option value="">Mọi loại phiếu</option>
                 <option value="Nhap">Nhập kho</option>
                 <option value="DieuChinh">Điều chỉnh</option>
-              </select>
-              <input type="number" min="1" className="input-field" aria-label="Mã phiếu" placeholder="Mã phiếu" value={locPhieu.maPhieu}
-                onChange={e => setLocPhieu(l => ({ ...l, maPhieu: e.target.value }))} />
+              </select></label>
+              <label><span className="label">Mã phiếu</span><input type="number" min="1" className="input-field" aria-label="Mã phiếu" placeholder="Mã phiếu" value={locPhieu.maPhieu}
+                onChange={e => setLocPhieu(l => ({ ...l, maPhieu: e.target.value }))} /></label>
             </div>
             <button type="submit" className="btn-secondary w-full text-sm" disabled={taiPhieu}>{taiPhieu ? 'Đang tra cứu...' : 'Tra cứu'}</button>
           </form>
@@ -476,75 +478,76 @@ export function BaoCaoTonKhoTab() {
   const tenCN = rows[0]?.TenCN || (isGD ? `Chi nhánh ${maCN}` : account?.TenCN)
 
   return (
-    <div className="card p-5 space-y-4">
+    <div className="card p-5 space-y-5 min-w-0" aria-label="Báo cáo tồn kho chi nhánh">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-            <Boxes className="w-4 h-4 text-accent" /> CN15: Báo cáo tồn kho TP bổ sung & Phụ kiện ({tenCN})
+          <h3 className="font-bold text-slate-800 text-lg flex items-center gap-2">
+            <Boxes className="w-5 h-5 text-accent shrink-0" /> Báo cáo tồn kho
           </h3>
+          <p className="text-sm text-slate-500 mt-1">{tenCN}</p>
           {sapHet > 0 && (
             <p className="text-xs text-amber-700 mt-1 flex items-center gap-1">
               <AlertTriangle className="w-3.5 h-3.5" /> Có {sapHet} mặt hàng sắp hết cần nhập bổ sung.
             </p>
           )}
         </div>
-        <div className="flex flex-wrap gap-2 items-center">
+      </div>
+        <div className="flex flex-wrap gap-4 items-start p-4 bg-slate-50 border border-slate-200 rounded-xl">
           {isGD && (
-            <select className="input-field w-36" aria-label="Chi nhánh" value={maCN} onChange={e => { setMaCN(Number(e.target.value)); setMaDM(''); }}>
+            <label className="block flex-1 min-w-40"><span className="label">Chi nhánh</span><select className="input-field" aria-label="Chi nhánh" value={maCN} onChange={e => { setMaCN(Number(e.target.value)); setMaDM(''); }}>
               {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>Chi nhánh {i + 1}</option>)}
-            </select>
+            </select></label>
           )}
-          <select className="input-field w-48" aria-label="Danh mục" value={maDM} onChange={e => setMaDM(e.target.value)}>
+          <label className="block flex-1 min-w-48"><span className="label">Danh mục sản phẩm</span><select className="input-field" aria-label="Danh mục" value={maDM} onChange={e => setMaDM(e.target.value)}>
             <option value="">Tất cả danh mục</option>
             {dsDanhMuc.map(d => <option key={d.MaDM} value={d.MaDM}>{d.TenDM}</option>)}
-          </select>
-          <input type="number" min="0" className="input-field w-32" aria-label="Ngưỡng sắp hết" placeholder="Ngưỡng sắp hết"
-            value={nguong} onChange={e => setNguong(e.target.value)} />
+          </select></label>
+          <label className="block flex-1 min-w-48"><span className="label">Ngưỡng sắp hết</span><input type="number" min="0" className="input-field" aria-label="Ngưỡng sắp hết" placeholder="Ngưỡng sắp hết"
+            value={nguong} onChange={e => setNguong(e.target.value)} /><span className="block text-xs text-slate-500 mt-1.5">Cảnh báo khi tồn kho không quá {nguong || 5} sản phẩm.</span></label>
         </div>
-      </div>
       {loi && <div role="alert" className="text-xs text-red-700 bg-red-50 border border-red-200 rounded p-2">{/^\d+$/.test(String(loi.code)) && <b>[{loi.code}] </b>}{loi.message}</div>}
       {dangTai && <p className="text-xs text-slate-400">Đang tải...</p>}
 
       {!!data?.DanhMuc?.length && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
           {data.DanhMuc.map(d => (
-            <div key={d.MaDM} className="border border-slate-100 rounded p-3 text-xs">
-              <div className="font-semibold text-slate-700">{d.TenDM}</div>
-              <div>{d.SoSanPham} sản phẩm · tồn {d.TongSoLuongTon}</div>
-              <div>Giá trị: {formatVND(d.TongGiaTriTheoGiaBan)}</div>
+            <div key={d.MaDM} className="border border-slate-200 rounded-xl p-4 bg-white space-y-3">
+              <div className="font-semibold text-sm text-slate-800">{d.TenDM}</div>
+              <div className="flex justify-between gap-3 text-xs text-slate-500"><span>{d.SoSanPham} mặt hàng</span><span>Tồn: <b className="text-slate-700 tabular-nums">{d.TongSoLuongTon}</b></span></div>
+              <div className="border-t border-slate-100 pt-3"><span className="block text-xs text-slate-500 mb-1">Giá trị theo giá bán</span><span className="text-lg font-bold text-slate-800 tabular-nums">{formatVND(d.TongGiaTriTheoGiaBan)}</span></div>
               {d.SoSanPhamHetHang > 0 && <div className="text-red-600">{d.SoSanPhamHetHang} hết hàng</div>}
             </div>
           ))}
         </div>
       )}
 
-      <table className="w-full text-sm">
+      <CompactList items={rows} label="Tìm sản phẩm tồn kho" placeholder="Tên sản phẩm hoặc danh mục...">{visibleRows => (<div className="overflow-x-auto rounded-xl border border-slate-200">
+      <table className="w-full min-w-[640px] text-sm">
         <thead><tr className="text-xs text-slate-500 border-b">
-          <th className="text-left pb-2">Tên sản phẩm</th>
-          <th className="text-left pb-2">Danh mục</th>
+          <th className="text-left pb-2 w-52">Sản phẩm</th>
           <th className="text-right pb-2">Đơn giá</th>
           <th className="text-right pb-2">Tồn kho</th>
           <th className="text-right pb-2">Giá trị tồn</th>
-          <th className="text-right pb-2">Cảnh báo</th>
+          <th className="text-center pb-2">Tình trạng</th>
         </tr></thead>
         <tbody>
-          {rows.map(sp => (
-            <tr key={sp.MaSP} className="border-b border-slate-50 hover:bg-slate-50">
-              <td className="py-2 font-semibold">{sp.TenSP}</td>
-              <td className="py-2 text-xs text-slate-500">{sp.TenDM}</td>
-              <td className="py-2 text-right">{formatVND(sp.GiaBan)}</td>
-              <td className="py-2 text-right font-bold">{sp.SoLuongTon}</td>
-              <td className="py-2 text-right">{formatVND(sp.GiaTriTonTheoGiaBan)}</td>
-              <td className="py-2 text-right">
-                <span className={`badge ${Number(sp.SoLuongTon) <= 0 ? 'bg-red-100 text-red-700' : sp.SapHet ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
+          {visibleRows.map(sp => (
+            <tr key={sp.MaSP} className="border-b border-slate-50 hover:bg-slate-50 align-middle">
+              <td className="py-2 font-semibold text-slate-800">{sp.TenSP}<span className="block mt-1 text-xs font-normal text-slate-500">{sp.TenDM}</span></td>
+              <td className="py-2 text-right whitespace-nowrap tabular-nums">{formatVND(sp.GiaBan)}</td>
+              <td className="py-2 text-right font-bold tabular-nums">{sp.SoLuongTon}</td>
+              <td className="py-2 text-right whitespace-nowrap tabular-nums">{formatVND(sp.GiaTriTonTheoGiaBan)}</td>
+              <td className="py-2 text-center">
+                <span className={`badge whitespace-nowrap ${Number(sp.SoLuongTon) <= 0 ? 'bg-red-100 text-red-700' : sp.SapHet ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
                   {Number(sp.SoLuongTon) <= 0 ? 'Hết hàng' : sp.SapHet ? 'Sắp hết' : 'Đủ hàng'}
                 </span>
               </td>
             </tr>
           ))}
-          {!dangTai && data && !rows.length && <tr><td colSpan={6} className="py-3 text-center text-xs text-slate-400">Không có sản phẩm.</td></tr>}
+          {!dangTai && data && !rows.length && <tr><td colSpan={5} className="py-3 text-center text-xs text-slate-400">Không có sản phẩm.</td></tr>}
         </tbody>
       </table>
+      </div>)}</CompactList>
     </div>
   )
 }

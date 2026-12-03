@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 let vite, Page, Parent, AppProvider, connectHuy, disconnectHuy;
 const oldFetch = globalThis.fetch, oldDocument = globalThis.document, oldMode = process.env.VITE_AUTH_MODE;
 const text = n => typeof n === 'string' ? n : n?.children?.map(text).join('') || '';
-const button = (tree, label) => tree.root.findAllByType('button').find(n => text(n).trim() === label);
+const button = (tree, label) => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).trim() === label);
 const packages = [{ MaGoi: 1, TenGoi: 'Trọn gói thật', LoaiGoi: 'TronGoi', GiaTien: 1200000, ThoiHanThang: 3 },
   { MaGoi: 2, TenGoi: 'PT thật', LoaiGoi: 'GoiPT', GiaTien: 900000, SoBuoiPT: 12 }, { MaGoi: 3, TenGoi: 'Spa', LoaiGoi: 'VeSpaLe', GiaTien: 100000 }];
 const registrations = [{ MaDK: 10, TenGoi: 'private-member-package', LoaiGoi: 'TronGoi', ConHieuLuc: 1, TrangThai: 'DangHoatDong' },
@@ -59,10 +59,10 @@ const close = async tree => { await act(async () => tree.unmount()); disconnectH
 test('CN03 exposes the tab in common login and preserves it when switching tabs', async () => {
   setup(); const tree = await mount(Parent);
   try {
-    await act(async () => button(tree, 'Gia hạn gói (CN03)').props.onClick());
+    await act(async () => button(tree, 'Gia hạn gói').props.onClick());
     await choose(tree, 'Đăng ký muốn gia hạn', '10');
-    await act(async () => button(tree, 'Lịch sử Check-in').props.onClick());
-    await act(async () => button(tree, 'Gia hạn gói (CN03)').props.onClick());
+    await act(async () => button(tree, 'Buổi tập, Đánh giá & InBody').props.onClick());
+    await act(async () => button(tree, 'Gia hạn gói').props.onClick());
     assert.equal(tree.root.findByProps({ 'aria-label': 'Đăng ký muốn gia hạn' }).props.value, '10');
   } finally { await close(tree); }
 });
@@ -86,7 +86,7 @@ test('CN03 submits once with IDs only, shows committed invoice and keeps result 
     assert.equal(s.writes.length, 1);
     assert.deepEqual(s.writes[0], { phuongThucTT: 'VNPay', maDKGiaHan: 10, danhSachGoi: [{ maGoi: 1, soLuong: 1 }], maDoi: 4 });
     await act(async () => { resolve(); await first; });
-    assert.ok(text(tree.toJSON()).includes('Đăng ký mới #30')); assert.ok(text(tree.toJSON()).includes('Hóa đơn #70'));
+    assert.ok(text(tree.toJSON()).includes('Gói vừa gia hạn: Trọn gói thật')); assert.ok(text(tree.toJSON()).includes('Chi tiết hóa đơn'));
     assert.equal(button(tree, 'Gia hạn gói khác').props.disabled, true);
   } finally { await close(tree); }
 });
@@ -95,8 +95,8 @@ test('CN03 known commit with missing detail reads invoice without another POST',
   const tree = await mount();
   try {
     await confirm(tree); await act(async () => { await button(tree, 'Xác nhận gia hạn demo').props.onClick(); });
-    await act(async () => { await button(tree, 'Đọc lại hóa đơn #70').props.onClick(); });
-    assert.ok(text(tree.toJSON()).includes('Đăng ký mới #30')); assert.equal(s.writes.length, 1);
+    await act(async () => { await button(tree, 'Tải lại hóa đơn').props.onClick(); });
+    assert.ok(text(tree.toJSON()).includes('Gói vừa gia hạn: Trọn gói thật')); assert.equal(s.writes.length, 1);
   } finally { await close(tree); }
 });
 test('CN03 lost response persists its lock across remount and reconciles via GET only', async () => {
@@ -108,7 +108,7 @@ test('CN03 lost response persists its lock across remount and reconciles via GET
     await close(tree); tree = await mount();
     await act(async () => button(tree, 'Tải lại gói và hóa đơn').props.onClick());
     assert.equal(button(tree, 'Tiếp tục gia hạn').props.disabled, true);
-    await act(async () => { await button(tree, 'Xem hóa đơn #70').props.onClick(); });
+    await act(async () => { await button(tree, 'Xem hóa đơn').props.onClick(); });
     await act(async () => button(tree, 'Đã đối chiếu, kết thúc lượt này').props.onClick());
     assert.equal(s.writes.length, 1); assert.ok(button(tree, 'Gia hạn gói khác'));
   } finally { await close(tree); }
@@ -119,7 +119,7 @@ test('CN03 locked-card rejection requires refresh and never presents a successfu
   try {
     await confirm(tree); await act(async () => { await button(tree, 'Xác nhận gia hạn demo').props.onClick(); });
     assert.equal(button(tree, 'Tiếp tục gia hạn').props.disabled, true); assert.ok(text(tree.toJSON()).includes('Thẻ chưa hoạt động'));
-    assert.ok(!button(tree, 'Đọc lại hóa đơn #70')); assert.equal(s.writes.length, 1);
+    assert.ok(!button(tree, 'Tải lại hóa đơn')); assert.equal(s.writes.length, 1);
     await act(async () => button(tree, 'Tải lại gói và hóa đơn').props.onClick());
     await choose(tree, 'Đăng ký muốn gia hạn', '10'); await choose(tree, 'Gói gia hạn', '1');
     assert.equal(button(tree, 'Tiếp tục gia hạn').props.disabled, false);
@@ -133,9 +133,9 @@ test('CN03 malformed success cannot unlock payment; only online registration inv
     await confirm(tree); await act(async () => { await button(tree, 'Xác nhận gia hạn demo').props.onClick(); });
     await act(async () => button(tree, 'Tải lại gói và hóa đơn').props.onClick());
     assert.equal(button(tree, 'Tiếp tục gia hạn').props.disabled, true);
-    await act(async () => { await button(tree, 'Xem hóa đơn #70').props.onClick(); });
+    await act(async () => { await button(tree, 'Xem hóa đơn').props.onClick(); });
     assert.equal(button(tree, 'Đã đối chiếu, kết thúc lượt này').props.disabled, true);
-    setup(); await act(async () => { await button(tree, 'Đọc lại hóa đơn #70').props.onClick(); });
+    setup(); await act(async () => { await button(tree, 'Tải lại hóa đơn').props.onClick(); });
     await act(async () => button(tree, 'Đã đối chiếu, kết thúc lượt này').props.onClick());
     assert.equal(s.writes.length, 1);
   } finally { await close(tree); }
@@ -149,6 +149,6 @@ test('CN03 changing session during payment cannot expose the previous invoice', 
     await act(async () => { await connectHuy('other-token'); });
     assert.ok(!text(tree.toJSON()).includes('private-member-package'));
     await act(async () => { resolve(); await first; });
-    assert.ok(!text(tree.toJSON()).includes('Hóa đơn #70')); assert.equal(button(tree, 'Tải lại gói và hóa đơn').props.disabled, false);
+    assert.ok(!text(tree.toJSON()).includes('Chi tiết hóa đơn')); assert.equal(button(tree, 'Tải lại gói và hóa đơn').props.disabled, false);
   } finally { await close(tree); }
 });

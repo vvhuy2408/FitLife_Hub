@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 let vite, Page, AppProvider, connectHuy, disconnectHuy;
 const previousFetch = globalThis.fetch, previousMode = process.env.VITE_AUTH_MODE;
 const text = node => typeof node === 'string' ? node : node?.children?.map(text).join('') || '';
-const button = (tree, label) => tree.root.findAllByType('button').find(n => text(n).includes(label));
+const button = (tree, label) => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).includes(label));
 const profile = id => ({ MaHV: id, HoTen: `private-member-${id}`, SDT: `090000000${id}`, TenCN: 'Chi nhánh khác',
   TenHang: 'Silver', MaTheTraCuu: 9, The: [{ MaThe: 9, MaQR: 'old-QR', TrangThai: 'Khoa' }, { MaThe: 10, MaQR: 'new-QR', TrangThai: 'DangHoatDong' }],
   DangKy: [{ MaDK: id, MaHV: id, TenGoi: 'Gói PT riêng', LoaiGoi: 'GoiPT', TenCN: 'Chi nhánh PT', NgayBatDau: '2026-01-01',

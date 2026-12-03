@@ -183,10 +183,10 @@ try {
     await page.locator('aside nav').getByText(navigation, { exact: true }).click();
     return page;
   }
-  const memberA = await login(identities[0], 'Hội Viên (KB2 & KB7)');
-  const memberB = await login(identities[1], 'Hội Viên (KB2 & KB7)');
-  const ptA = await login(identities[2], 'Lịch Dạy PT (KB6)');
-  const ptB = await login(identities[3], 'Lịch Dạy PT (KB6)');
+  const memberA = await login(identities[0], 'Hội Viên');
+  const memberB = await login(identities[1], 'Hội Viên');
+  const ptA = await login(identities[2], 'Lịch Dạy PT');
+  const ptB = await login(identities[3], 'Lịch Dạy PT');
   await note('Bốn tài khoản đăng nhập qua form, cookie HttpOnly; danh tính lấy từ SQL chung', { memberA: a.MaHV, memberB: b.MaHV, ptA: identities[2].id, ptB: identities[3].id });
   const ownA = await api(memberA, '/pt/dang-ky'), ownB = await api(memberB, '/pt/dang-ky');
   assert.equal(ownA.status, 200); assert.equal(ownB.status, 200);

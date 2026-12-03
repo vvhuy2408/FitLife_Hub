@@ -1,5 +1,8 @@
+import DateInput from '../../components/DateInput'
+import { formatDate } from '../../utils/formatDate'
 import React, { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Receipt, RefreshCw, Search } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Receipt, Search } from 'lucide-react'
+import RefreshButton from '../../components/RefreshButton'
 import Modal from '../../components/Modal'
 import { useApp } from '../../context/AppContext'
 import { useHuySession } from '../huy-session'
@@ -76,7 +79,7 @@ export default function HoaDonCuaToiTab({ reload: reloadNgoai = 0 }) {
   return <div className="space-y-4">
     <div className="flex flex-wrap justify-between items-center gap-3">
       <h3 className="font-bold text-slate-800 flex items-center gap-2"><Receipt className="w-4 h-4 text-accent" /> Hóa đơn của tôi</h3>
-      <button className="btn-secondary flex items-center gap-2" disabled={loading} onClick={() => setReload(n => n + 1)}><RefreshCw className="w-4 h-4" /> Tải lại</button>
+      <RefreshButton loading={loading} onClick={() => setReload(n => n + 1)} />
     </div>
     <div className="flex flex-wrap items-end gap-3">
       <div className="flex-1 min-w-[180px]"><label className="label">Tìm</label>
@@ -86,8 +89,8 @@ export default function HoaDonCuaToiTab({ reload: reloadNgoai = 0 }) {
         <select aria-label="Kênh bán" className="input-field" value={kenh} onChange={e => doiLoc(setKenh)(e.target.value)}>
           <option value="">Tất cả</option><option value="TaiQuay">Tại quầy</option><option value="Online">Trực tuyến</option>
         </select></div>
-      <div><label className="label">Từ ngày</label><input type="date" className="input-field" value={tuNgay} onChange={e => doiLoc(setTuNgay)(e.target.value)} /></div>
-      <div><label className="label">Đến ngày</label><input type="date" className="input-field" value={denNgay} onChange={e => doiLoc(setDenNgay)(e.target.value)} /></div>
+      <div><label className="label" htmlFor="invoice-from">Từ ngày</label><DateInput id="invoice-from" aria-label="Hóa đơn từ ngày"  className="input-field" value={tuNgay} onChange={e => doiLoc(setTuNgay)(e.target.value)} /></div>
+      <div><label className="label" htmlFor="invoice-to">Đến ngày</label><DateInput id="invoice-to" aria-label="Hóa đơn đến ngày"  className="input-field" value={denNgay} onChange={e => doiLoc(setDenNgay)(e.target.value)} /></div>
       {coLoc && <button className="btn-secondary" onClick={() => { setKenh(''); setTuNgay(''); setDenNgay(''); setTuKhoaNhap(''); setTuKhoa(''); setTrang(1) }}>Xóa lọc</button>}
     </div>
     {ngaySai && <p role="alert" className="text-sm text-red-600">Từ ngày không được lớn hơn đến ngày.</p>}
@@ -95,19 +98,20 @@ export default function HoaDonCuaToiTab({ reload: reloadNgoai = 0 }) {
     {loading && !visible && <p role="status" className="text-sm text-slate-500">Đang tải hóa đơn...</p>}
     {visible && <p className="text-xs text-slate-500">{snapshot.TongSo} hóa đơn{coLoc ? ' khớp bộ lọc' : ''} · Tổng thanh toán: <strong>{money(snapshot.TongThanhTien)}</strong></p>}
     {visible && !rows.length && <p className="text-sm text-slate-500">Không có hóa đơn phù hợp.</p>}
-    {visible && !!rows.length && <div className={`overflow-x-auto transition-opacity ${loading ? 'opacity-60' : ''}`}><table className="w-full text-sm">
+    {visible && !!rows.length && <p className="text-xs text-slate-500 xl:hidden">Cuộn ngang bảng để xem đủ số tiền và mở chi tiết hóa đơn.</p>}
+    {visible && !!rows.length && <div className={`overflow-x-auto transition-opacity ${loading ? 'opacity-60' : ''}`}><table data-testid="member-invoices-table" className="w-full min-w-[1080px] text-sm">
       <thead><tr className="text-xs text-slate-500 border-b border-slate-100">
         {['Số HĐ', 'Ngày lập', 'Chi nhánh', 'Kênh', 'Thanh toán', 'Tổng tiền', 'Giảm giá', 'Thành tiền', ''].map(h => <th key={h} className="text-left pb-2 font-semibold">{h}</th>)}
       </tr></thead>
       <tbody>{rows.map(h => <tr key={h.MaHD} className="border-b border-slate-50 hover:bg-slate-50">
         <td className="py-2 font-mono text-xs">#{h.MaHD}</td>
         <td className="text-xs whitespace-nowrap">{ngayGioVN(h.NgayLapVN)}</td>
-        <td className="text-xs">{h.TenCN}</td>
-        <td className="text-xs">{NHAN_KENH[h.KenhBan] ?? h.KenhBan}</td>
-        <td className="text-xs">{NHAN_PHUONG_THUC[h.PhuongThucTT] ?? h.PhuongThucTT}</td>
-        <td className="text-xs">{money(h.TongTien)}</td>
+        <td className="text-xs whitespace-nowrap">{h.TenCN}</td>
+        <td className="text-xs whitespace-nowrap">{NHAN_KENH[h.KenhBan] ?? h.KenhBan}</td>
+        <td className="text-xs whitespace-nowrap">{NHAN_PHUONG_THUC[h.PhuongThucTT] ?? h.PhuongThucTT}</td>
+        <td className="text-xs whitespace-nowrap">{money(h.TongTien)}</td>
         <td className="text-xs">{Number(h.GiamGia) ? `−${money(h.GiamGia)}` : '—'}{h.TenVoucher ? <div className="text-slate-400">{h.TenVoucher}</div> : null}</td>
-        <td className="text-xs font-semibold">{money(h.ThanhTien)}</td>
+        <td className="text-xs font-semibold whitespace-nowrap">{money(h.ThanhTien)}</td>
         <td><button className="btn-secondary text-xs px-2 py-1" disabled={detailLoading} onClick={() => moHoaDon(h.MaHD)}>Xem</button></td>
       </tr>)}</tbody>
     </table></div>}
@@ -150,7 +154,7 @@ export default function HoaDonCuaToiTab({ reload: reloadNgoai = 0 }) {
         </div>
         {!!chiTiet.DangKyMoi?.length && <div className="text-xs space-y-1">
           <div className="font-semibold text-slate-700">Gói đã đăng ký từ hóa đơn</div>
-          {chiTiet.DangKyMoi.map(d => <div key={d.MaDK}>• {d.TenGoi}: {d.NgayBatDau} → {d.NgayHetHan || `${d.SoBuoiTong} buổi PT`}</div>)}
+          {chiTiet.DangKyMoi.map(d => <div key={d.MaDK}>• {d.TenGoi}: {formatDate(d.NgayBatDau)} → {formatDate(d.NgayHetHan, `${d.SoBuoiTong} buổi PT`)}</div>)}
         </div>}
       </div>}
     </Modal>

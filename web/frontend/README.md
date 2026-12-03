@@ -78,7 +78,7 @@ Chọn **Hội Viên → Đặt & Hủy lịch PT** hoặc **Lịch Dạy PT**. 
 web/frontend/
 ├── src/
 │   ├── context/AppContext.jsx     ← State toàn cục, demo accounts, role switcher
-│   ├── components/                ← Layout, Sidebar, Header, Modal, StatCard, Toast
+│   ├── components/                ← Layout, TopNavigation, Header, Modal, StatCard, Toast
 │   ├── features/
 │   │   ├── ban-goi/               ← Quyên (KB3)
 │   │   ├── check-in/              ← Huy (KB1)

@@ -1,4 +1,6 @@
+import CompactList from '../../components/CompactList'
 import React, { useState, useEffect, useRef } from 'react'
+import RefreshButton from '../../components/RefreshButton'
 import { QrCode, CheckCircle, XCircle, Camera, Zap, Clock } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { checkIn, getCheckInLog, getThietBi, USE_MOCK } from './api'
@@ -9,10 +11,10 @@ import TraCuuNhanhGoiTab from '../hoi-vien/TraCuuNhanhGoiTab'
 import DangKyHoiVienTab from '../hoi-vien/DangKyHoiVienTab'
 
 const CHECKIN_SUB_TABS = [
-  'Quét QR vào cổng (KB1)',
-  'Đăng ký HV & Thẻ QR (CN01)',
-  'Tra cứu nhanh gói (CN07)',
-  'DS Check-in & Cảnh báo (CN04, CN05)',
+  'Quét QR vào cổng',
+  'Đăng ký HV & Thẻ QR',
+  'Tra cứu nhanh gói',
+  'DS Check-in & Cảnh báo',
 ]
 
 const MA_KET_QUA_MSG = {
@@ -189,7 +191,7 @@ export default function CheckInPage() {
                   ['MaHV', result.MaHV],
                   ['MaCN', result.MaCN],
                   ['MaThietBi', result.MaThietBi],
-                  ['Giờ vào (UTC+7)', result.GioVaoUTC ? new Date(result.GioVaoUTC).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—'],
+                  ['Giờ vào', result.GioVaoUTC ? new Date(result.GioVaoUTC).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—'],
                 ].map(([k, v]) => (
                   <div key={k} className="bg-white rounded-lg p-3 border border-emerald-200">
                     <div className="text-xs text-slate-400 mb-0.5">{k}</div>
@@ -209,19 +211,19 @@ export default function CheckInPage() {
 
         {/* Nhật ký */}
         <div className="card p-5">
-          <button className="btn-secondary mb-3" onClick={() => setReload(n => n + 1)} disabled={!canOperate || loading || !maThietBi}>Tải lại nhật ký</button>
+          <RefreshButton label="Tải lại nhật ký" className="mb-3" onClick={() => setReload(n => n + 1)} loading={loading} disabled={!canOperate || !maThietBi} />
           <h3 className="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
             <Clock className="w-4 h-4 text-accent" /> 20 lượt check-in gần nhất tại cổng
           </h3>
-          <div className="overflow-x-auto">
+          <CompactList items={canOperate && logOwner === `${dataKey}-${maThietBi}` ? logs : []} label="Tìm nhật ký check-in" placeholder="Mã hội viên hoặc giờ vào...">{visibleRows => (<div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead><tr className="text-slate-500 border-b border-slate-100">
-                {['MaCheckIn','MaHV','MaThietBi','Giờ vào (UTC+7)','Kết quả'].map(h => (
+                {['Mã lượt','Mã hội viên','Mã cổng','Giờ vào','Kết quả'].map(h => (
                   <th key={h} className="text-left pb-2 font-semibold">{h}</th>
                 ))}
               </tr></thead>
               <tbody>
-                {(canOperate && logOwner === `${dataKey}-${maThietBi}` ? logs : []).map((l, i) => (
+                {visibleRows.map((l, i) => (
                   <tr key={i} className="border-b border-slate-50 hover:bg-slate-50">
                     <td className="py-2 font-mono">{l.MaCheckIn}</td>
                     <td>{l.MaHV}</td>
@@ -236,7 +238,7 @@ export default function CheckInPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </div>)}</CompactList>
         </div>
       </div>
       </div>

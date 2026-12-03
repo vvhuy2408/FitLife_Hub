@@ -10,6 +10,7 @@ let calls = [], sqlFailure = null;
 const tokens = Object.fromEntries(['gd', 'ql', 'banHang', 'hetCongTac'].map(actor => [actor, randomBytes(32).toString('base64url')]));
 
 const fakeRepo = {
+  getBranches: async (maCN) => { calls.push({ method: 'getBranches', args: maCN }); return [{ MaCN: maCN || 1, TenCN: 'Cơ sở mẫu' }]; },
   getLapDayVaDoanhThu: async (args) => {
     calls.push({ method: 'getLapDayVaDoanhThu', args });
     if (sqlFailure) throw sqlFailure;
@@ -281,4 +282,33 @@ test('11. Xử lý lỗi SQL: bảo toàn mã lỗi nghiệp vụ và thông bá
   assert.equal(res.body.code, '54014');
   assert.equal(res.body.message, 'Quản lý chi nhánh chỉ được quyền xem thống kê của chi nhánh mình đang công tác.');
   assert.equal(res.body.error.code, '54014');
+});
+
+
+test('KB5 sums every revenue period and distinguishes the no-data result shape from real zero values', async () => {
+  let recordsets;
+  const request = { input() { return this; }, async execute() { return { recordsets }; } };
+  const sql = { Int: 1, Date: 2, NVarChar: () => 3, DateTime2: () => 4 };
+  const repo = createBaoCaoRepository({ request: () => request }, sql);
+  recordsets = [[{ TyLeLapDayUocTinhPhanTram: 0 }], [], [
+    { TongSoHoaDon: 2, TongDoanhThu: 100000 }, { TongSoHoaDon: 3, TongDoanhThu: 250000 },
+  ]];
+  let result = await repo.getLapDayVaDoanhThu({ MocThoiGian: '2026-12-03 14:00:00' });
+  assert.deepEqual(result.kpiDoanhThu, { TongSoHoaDon: 5, TongDoanhThu: 350000 });
+  assert.equal(result.kpiLapDay.TyLeLapDayUocTinhPhanTram, 0);
+  recordsets = [[{ ThongBao: '[E5-02] Không có dữ liệu' }], [{ ThongBao: '[E5-02] Không có dữ liệu' }]];
+  result = await repo.getLapDayVaDoanhThu({ MocThoiGian: '2026-12-03 14:00:00' });
+  assert.equal(result.noData, true); assert.equal(result.kpiLapDay, null); assert.equal(result.kpiDoanhThu, null);
+  assert.deepEqual(result.doanhThu, []); assert.deepEqual(result.khungGio, []);
+  recordsets = [[], [{ TongSoHoaDon: 0, TongDoanhThu: 0 }]];
+  result = await repo.getLapDayVaDoanhThu({});
+  assert.equal(result.noData, false); assert.deepEqual(result.kpiDoanhThu, { TongSoHoaDon: 0, TongDoanhThu: 0 });
+});
+
+test('Branch catalogue is scoped by the authenticated role, ignoring a forged manager branch', async () => {
+  assert.equal((await api('/chi-nhanh', { actor: 'gd' })).status, 200);
+  assert.equal(calls.at(-1).args, null);
+  assert.equal((await api('/chi-nhanh?MaCN=12', { actor: 'ql' })).status, 200);
+  assert.equal(calls.at(-1).args, 2);
+  assert.equal((await api('/chi-nhanh', { actor: 'banHang' })).status, 403);
 });

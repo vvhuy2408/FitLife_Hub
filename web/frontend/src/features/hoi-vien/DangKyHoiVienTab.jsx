@@ -1,5 +1,7 @@
+import DateInput from '../../components/DateInput'
 import React, { useEffect, useRef, useState } from 'react'
-import { UserPlus, Search, CreditCard, RefreshCw } from 'lucide-react'
+import { UserPlus, Search, CreditCard } from 'lucide-react'
+import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
 import HuyConnection from '../HuyConnection'
 import { useHuySession } from '../huy-session'
@@ -109,11 +111,10 @@ export default function DangKyHoiVienTab() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <form onSubmit={register} className="card p-5 space-y-4" aria-label="Đăng ký hội viên">
             <h3 className="font-bold text-sm text-slate-800 flex items-center gap-2"><UserPlus className="w-4 h-4 text-accent" /> Đăng ký hội viên mới</h3>
-            <p className="text-sm text-slate-500">Hội viên từ 16 tuổi. Hồ sơ mới được tạo với hạng Silver và 0 điểm Loyalty.</p>
             <fieldset disabled={busy || !!pendingRegistration} className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[['HoTen', 'Họ tên', 'text', 100], ['SDT', 'Số điện thoại', 'tel', 15], ['CCCD', 'CCCD', 'text', 20], ['NgaySinh', 'Ngày sinh', 'date']].map(([name, label, type, max]) => (
-                  <label key={name} className="block"><span className="label">{label} *</span><input className="input-field" name={name} type={type} maxLength={max} required value={form[name]} onChange={update} /></label>
+                  <label key={name} className="block"><span className="label">{label} *</span>{type === 'date' ? <DateInput className="input-field w-full" name={name} aria-label={label} required value={form[name]} onChange={update} /> : <input className="input-field" name={name} type={type} maxLength={max} required value={form[name]} onChange={update} />}</label>
                 ))}
                 <label className="block"><span className="label">Giới tính</span><select className="input-field" name="GioiTinh" value={form.GioiTinh} onChange={update}><option value="Nam">Nam</option><option value="Nu">Nữ</option><option value="Khac">Khác</option></select></label>
                 <label className="block"><span className="label">Email</span><input className="input-field" name="Email" type="email" maxLength={100} value={form.Email} onChange={update} /></label>
@@ -141,7 +142,7 @@ export default function DangKyHoiVienTab() {
               {!visibleProfile.DaMuaGoi && <div className="text-sm text-slate-500 space-y-2"><p>Thanh toán ít nhất một gói trước khi cấp hoặc mở thẻ. Tại màn bán gói, tìm hội viên bằng SĐT ở trên.</p><button className="btn-secondary" onClick={() => setActivePage('ban-goi')}>Đến màn bán gói</button></div>}
               <div className="flex flex-wrap gap-2">
                 <button className="btn-primary" disabled={busy || cardNeedsReload || !visibleProfile.DaMuaGoi || hasActiveCard} onClick={() => changeCard('CAP')}>{visibleProfile.The.length ? 'Cấp thẻ mới' : 'Cấp thẻ'}</button>
-                <button className="btn-secondary flex items-center gap-2" disabled={busy} onClick={() => search({ maHV: visibleProfile.MaHV })}><RefreshCw className="w-4 h-4" /> Tải lại hồ sơ</button>
+                <RefreshButton label="Tải lại hồ sơ" disabled={busy} onClick={() => search({ maHV: visibleProfile.MaHV })} />
               </div>
               {hasActiveCard && <p className="text-xs text-slate-500">Muốn cấp lại thẻ, hãy khóa thẻ đang hoạt động trước.</p>}
               {!visibleProfile.The.length && <p className="text-sm text-slate-400">Hội viên chưa có thẻ.</p>}

@@ -148,6 +148,14 @@ export function createSqlPtRepository(pool, sql) {
       return rows(await request().input('MaHLV', sql.Int, maHLV).input('NgayTap', sql.Date, asDate(ngayTap))
         .execute('dbo.sp_XemLichDayPT'));
     },
+    async getNextTeachingDay(maHLV, tuNgay) {
+      return rows(await request().input('MaHLV', sql.Int, maHLV).input('TuNgay', sql.Date, asDate(tuNgay))
+        .query(`SELECT TOP (1) l.NgayTap FROM dbo.LICH_HEN_PT l JOIN dbo.CA_DAY c ON c.MaCa=l.MaCa
+          WHERE l.MaHLV=@MaHLV AND l.NgayTap>=@TuNgay AND l.TrangThai=N'DaDat'
+            AND (l.NgayTap>CONVERT(date,DATEADD(hour,7,SYSUTCDATETIME()))
+              OR (l.NgayTap=CONVERT(date,DATEADD(hour,7,SYSUTCDATETIME())) AND c.GioBatDau>=CONVERT(time,DATEADD(hour,7,SYSUTCDATETIME()))))
+          ORDER BY l.NgayTap,c.GioBatDau,l.MaLichHen`))[0] ?? null;
+    },
     async complete(maHLV, { maLichHen, noiDungTap, ghiChuTienDo }) {
       return one(await request().input('MaHLV', sql.Int, maHLV).input('MaLichHen', sql.Int, maLichHen)
         .input('NoiDungTap', sql.NVarChar(500), noiDungTap).input('GhiChuTienDo', sql.NVarChar(500), ghiChuTienDo)
