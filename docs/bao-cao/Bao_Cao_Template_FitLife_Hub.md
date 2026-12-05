@@ -2402,6 +2402,8 @@ Các mục được nhóm theo vai trò nghiệp vụ; người thực hiện t�
 
 **Môi trường đã ghi nhận riêng cho KB2/KB6:** lượt xác nhận chốt ngày 29/11/2026 chạy trên SQL Server 2022 Express `16.0.1220.3`, compatibility 160; SQL Server thấy 8 CPU logic, RAM máy khoảng 15,64 GiB. Bộ PT giả lập riêng gồm 617.234 lịch, 562.100 buổi hoàn thành và 226.180 lần đo InBody. Đây không phải bộ dữ liệu ghép chung của Quyên. CPU, elapsed và logical reads toàn thủ tục được lấy bằng chênh bộ đếm `sys.dm_exec_procedure_stats` của đúng một lần thực thi; raw `STATISTICS IO/TIME` và Actual Plan được lưu để đối chiếu. Không ghi nhận sử dụng Profiler trong lượt này. [Manifest chốt: nguồn, máy, dữ liệu và kết quả](../../minh-chung/task9-pt/chot-20261129/task9-pt/task9-pt_20261129_232156_bd6b87ba/manifest.json); [lượt đầu 26/11](../../minh-chung/task9-pt/task9-pt_20261126_012112_2997dc24/manifest.json) được giữ riêng để truy vết.
 
+**Môi trường đã ghi nhận riêng cho KB4/KB5/KB8 (Mỹ):** lượt đo chốt ngày 05/12/2026 (`run-20261205-161340`) chạy trên máy `DESKTOP-G5KTLFE` (cấu hình phần cứng: CPU: 13th Gen Intel(R) Core(TM) i5-1335U | RAM: 16 GB | Disk: SAMSUNG MZVL4512HBLU-00BH1 (SSD)), CSDL `FitLifeHub`, `Microsoft SQL Server 2022 (RTM-GDR) (KB5132747) - 16.0.1220.3 (X64)` Developer Edition (64-bit) trên Windows 10 Enterprise 10.0 `<X64>` (Build 26300). Bảng `HOA_DON` tại thời điểm pre-check có 805.901 dòng (dữ liệu sinh từ [ket-qua-bo-lon.json](../../data-gen/task9-chi-nhanh/ket-qua-bo-lon.json)). Mỗi kịch bản chạy bằng [test-task9-my-ab.ps1](../../scripts/test-task9-my-ab.ps1) qua `sqlcmd` gồm 1 lượt warm-up + 5 lượt chính thức, bật `SET STATISTICS IO, TIME ON` và xuất đầy đủ Actual Execution Plan (`.sqlplan`) cho cả Pha A và Pha B ở mọi lượt; không sử dụng Profiler. Khi tổng hợp thủ tục (`KB4` pha A, `KB5` pha B, `KB8` pha A và B), CPU và Elapsed được lấy ở mức tổng lời gọi `EXEC` ngoài cùng để tránh cộng trùng câu lệnh con, kèm đối chiếu [bảng trung vị thô](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/bang-trung-vi-20261205-161340.md) và [nhật ký tổng hợp lượt đo](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/tong-hop-benchmark-20261205-161340.log); riêng `KB8` pha B tách `LOB logical reads` của Columnstore Index khỏi regular logical reads.
+
 ---
 
 ### 5.1. Phân hệ Hội viên & Khách hàng
@@ -2616,13 +2618,51 @@ Ghi hoa hồng thuộc giao dịch hoàn thành ở KB6; KB4 chỉ tổng hợp 
 | Số lượt điều chuyển PT giữa các chi nhánh | $384\text{ PT} \times (1\% - 2\%)$ | **4 - 8** lượt/tháng |
 | Số dòng hoa hồng cần tổng hợp cuối tháng | $1.540\text{ ca/ngày} \times 30\text{ ngày}$ | **~46.200** ca/tháng |
 
-- **Câu truy vấn SQL ban đầu:**
+- **Câu truy vấn SQL ban đầu (Pha A):**
+
 ```sql
--- [Điền mã SQL]
+-- Thực thi trên dữ liệu tháng 10/2026 (18.600 buổi hoàn thành, 381 HLV)
+EXEC dbo.sp_BaoCaoHoaHongThang
+    @Thang = 10,
+    @Nam   = 2026,
+    @MaCN  = NULL,
+    @MaHLV = NULL;
 ```
+
+Bên trong thủ tục `sp_BaoCaoHoaHongThang` (chi tiết tại [ab-kb4-hoa-hong.sql](../../sql/06-benchmark/ab-kb4-hoa-hong.sql)), Pha A join 7 bảng (`HOA_HONG_BUOI_TAP`, `CHI_TIET_BUOI_TAP`, `DANG_KY_GOI`, `LICH_HEN_PT`, `NHAN_SU`, `CHI_NHANH`, `GOI_DICH_VU`) theo khoảng `NgayTap` để nạp bảng tạm `#HoaHongThang`, sau đó truy vấn `#HoaHongThang` tạo 3 tập kết quả: tổng hợp hoa hồng theo HLV, chi tiết các buổi HLV đi dạy khác chi nhánh gốc (`HLVDieuChuyen`), và dòng KPI tổng hợp toàn kỳ.
+
 ##### b) Phân tích Execution Plan & Xác định điểm nghẽn
+
+Từ Actual Execution Plan lượt chính thức 1 ([KB4_run1_A_stmt1.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB4-hoa-hong/plans/KB4_run1_A_stmt1.sqlplan) đến [KB4_run1_A_stmt4.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB4-hoa-hong/plans/KB4_run1_A_stmt4.sqlplan)) và [KB4-chi-tiet.log](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB4-hoa-hong/KB4-chi-tiet.log):
+
+- **Nạp bảng tạm nhiều tầng (`stmt1`/`stmt2`):** Pha A phải ghép 7 bảng (`HOA_HONG_BUOI_TAP` 545 logical reads, `CHI_TIET_BUOI_TAP` 191, `DANG_KY_GOI` 1.262, `LICH_HEN_PT` 970, `NHAN_SU` 25, `CHI_NHANH` 4, `GOI_DICH_VU` 4) vào `#HoaHongThang` (18.600 dòng, chiếm 513 trang đọc).
+- **Điểm nghẽn vòng lặp và Worktable (`stmt3`):** bước xác định buổi HLV điều chuyển (`HLVDieuChuyen`) trên 18.600 dòng tạo `Worktable` với **Scan count = 18.600** và **~79.233 logical reads** (dao động 79.156–79.385 qua 5 lượt), chiếm phần lớn trong tổng **84.286** logical reads và đẩy trung vị thời gian lên **2.078 ms CPU** / **1.960 ms Elapsed**.
+
 ##### c) Đề xuất giải pháp tối ưu (SCD Type 2, Stored Procedure Transaction)
+
+Triển khai đồng bộ trong [task9-my-ab.sql](../../sql/02-index/task9-my-ab.sql) và [ab-kb4-hoa-hong.sql](../../sql/06-benchmark/ab-kb4-hoa-hong.sql):
+
+- **Thiết kế nghiệp vụ & snapshot hoa hồng:** áp dụng mô hình giữ nguyên khoản hoa hồng đã snapshot theo từng buổi tập hoàn thành trong `HOA_HONG_BUOI_TAP` (`MaCN`, `MaHLV`, `SoTienHoaHong`, `ThoiGianGhiNhan`), không dùng đơn giá hay chính sách hiện tại để tính lại cuối tháng; lịch sử điều chuyển nhân sự tách theo thời hiệu (SCD Type 2) để truy vết chi nhánh gốc tại ngày tập.
+- **Covering Index cho báo cáo chốt tháng:** tạo nonclustered index `IX_HOA_HONG_BUOI_TAP_ThoiGian_BaoCao` trên `HOA_HONG_BUOI_TAP(ThoiGianGhiNhan, MaHLV, MaCN) INCLUDE (MaBuoiTap, SoTienHoaHong)`.
+- **Truy vấn thẳng bảng snapshot với đủ 3 tập kết quả:** Pha B thay cho thủ tục join 7 bảng bằng 3 truy vấn đọc trực tiếp `HOA_HONG_BUOI_TAP` trong khoảng `ThoiGianGhiNhan >= @TuNgay_B AND ThoiGianGhiNhan < @DenNgay_B` (ghép `NHAN_SU` và `CHI_NHANH` cho Tập 1 chi tiết và Tập 2 tổng hợp theo HLV/CN; Tập 3 đọc duy nhất index của `HOA_HONG_BUOI_TAP` cho KPI toàn kỳ).
+- **Đánh đổi:** tăng nhẹ chi phí lưu trữ và cập nhật 1 nonclustered index phụ khi ghi nhận hoa hồng hoàn thành buổi tập.
+
 ##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+Tham số thử nghiệm: tháng `10/2026` (kết quả tổng khớp tuyệt đối giữa hai pha: **381** HLV, **18.600** buổi, tổng hoa hồng **154.999.800,00 đ**). Nguồn số liệu: [KB4-so-lieu-6-luot.csv](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB4-hoa-hong/KB4-so-lieu-6-luot.csv) và [KB4-chi-tiet.log](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB4-hoa-hong/KB4-chi-tiet.log).
+
+Trong Actual Execution Plan Pha B ([KB4_run1_B_stmt1.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB4-hoa-hong/plans/KB4_run1_B_stmt1.sqlplan) đến [KB4_run1_B_stmt3.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB4-hoa-hong/plans/KB4_run1_B_stmt3.sqlplan)), cả 3 truy vấn đều dùng **Index Seek** hoàn toàn trên `IX_HOA_HONG_BUOI_TAP_ThoiGian_BaoCao` (không phát sinh Key Lookup, Subtree Cost `1,53 / 1,32 / 0,19`), giúp trang đọc của `HOA_HONG_BUOI_TAP` giảm từ **545–546** xuống **91** trang/câu (tổng **297** trang cho cả 3 tập kết quả: `91 + 2 + 10` ở Tập 1, `91 + 2 + 10` ở Tập 2, `91` ở Tập 3).
+
+| Chỉ số (Trung vị 5 lượt chính thức) | Pha A (Chưa tối ưu) | Pha B (Index + 3 truy vấn snapshot) | Chênh lệch (B vs A) |
+| :--- | :---: | :---: | :---: |
+| **Logical Reads — Regular** (trang) | 84.286 *(84.209–84.438)* | 297 *(297 cố định)* | **-99,65%** |
+| **Logical Reads — LOB** (trang) | 0 | 0 | — |
+| **CPU Time — mức ngoài `EXEC` A / 3 câu B** (ms) | 2.078 *(1.986–2.109)* | 140 *(108–141)* | **-93,26%** |
+| **Elapsed Time — mức ngoài `EXEC` A / 3 câu B** (ms) | 1.960 *(1.938–2.028)* | 162 *(149–200)* | **-91,73%** |
+
+*Ghi chú đối chiếu & giới hạn trung thực:*
+1. **Tránh cộng trùng trong SP ở Pha A:** bảng trung vị thô [bang-trung-vi-20261205-161340.md](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/bang-trung-vi-20261205-161340.md) ghi Pha A là **3.765 ms CPU / 3.522 ms Elapsed** vì script cộng gộp cả các câu lệnh con bên trong `sp_BaoCaoHoaHongThang` và dòng tổng `EXEC` ngoài; còn Pha B chạy 3 câu `SELECT` độc lập nên số liệu khớp với CSV (`140 ms CPU / 162 ms Elapsed`).
+2. **Sai khác phạm vi Tập 1 giữa hai pha:** Pha B trả đủ 3 tập kết quả, nhưng Tập 1 liệt kê toàn bộ 18.600 buổi lọc theo `ThoiGianGhiNhan`, khác với `sp_BaoCaoHoaHongThang` ở Pha A lọc theo `NgayTap` và xuất tập chi tiết buổi điều chuyển; phần tổng hợp HLV (381 dòng) và KPI (18.600 buổi / 154.999.800,00 đ) khớp nhau.
 
 ---
 
@@ -2670,13 +2710,51 @@ Ghi hoa hồng thuộc giao dịch hoàn thành ở KB6; KB4 chỉ tổng hợp 
 | Số dòng log check-in cần quét mỗi tháng | $18.000\text{ lượt/ngày} \times 30\text{ ngày}$ | **~540.000** dòng/tháng |
 | Tỷ lệ lấp đầy cao điểm tại 1 chi nhánh | $325\text{ khách/giờ} \times 1,5\text{h} / 600\text{ chỗ}$ | **~80%** sức chứa |
 
-- **Câu truy vấn SQL ban đầu:**
+- **Câu truy vấn SQL ban đầu (Pha A):**
+
 ```sql
--- [Điền mã SQL]
+-- Chạy 3 truy vấn báo cáo độc lập tại @MaCN = 1, ngày 2026-10-15, @Moc = '2026-10-15 18:30:00'
+-- (1) Đếm hội viên đang tập trong phòng tại @Moc từ LICH_SU_CHECKIN
+-- (2) Thống kê phân bố lượt check-in theo khung giờ trong ngày từ LICH_SU_CHECKIN
+-- (3) Tổng hợp hóa đơn và doanh thu trong ngày theo phương thức thanh toán từ HOA_DON + HOI_VIEN
 ```
+
+Chi tiết đầy đủ 3 câu truy vấn Pha A nằm trong [ab-kb5-lap-day-doanh-thu.sql](../../sql/06-benchmark/ab-kb5-lap-day-doanh-thu.sql). Với tần suất 24 lượt báo cáo đóng ca/ngày và 40–60 lượt truy vấn tức thời toàn chuỗi, việc quét lại log check-in và hóa đơn mỗi lần mở dashboard tạo áp lực đọc cao vào giờ cao điểm.
+
 ##### b) Phân tích Execution Plan & Xác định điểm nghẽn
+
+Từ Actual Execution Plan lượt chính thức 1 Pha A ([KB5_run1_A_stmt1.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB5-lap-day-doanh-thu/plans/KB5_run1_A_stmt1.sqlplan) đến [KB5_run1_A_stmt3.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB5-lap-day-doanh-thu/plans/KB5_run1_A_stmt3.sqlplan)) và [KB5-chi-tiet.log](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB5-lap-day-doanh-thu/KB5-chi-tiet.log):
+
+- **`stmt1` (occupancy tại `@Moc`):** thực hiện `Index Scan` trên `IX_KB17_CheckIn` đọc **6.675** trang (Cost `5,52`) dù chỉ cần đếm khách của chi nhánh 1 tại một thời điểm.
+- **`stmt2` (phân bố theo giờ trong ngày):** tiếp tục `Index Scan` trên `IX_KB17_CheckIn` (**6.675** trang) kèm `Worktable` (**145** trang) và phép `Sort` (Cost `5,66`) để gom nhóm theo giờ.
+- **`stmt3` (doanh thu ngày theo kênh thanh toán):** phải quét `PK_HOA_DON` (**9.809** trang) và `PK_HOI_VIEN` (**1.757** trang, Cost `8,50`).
+- **Tổng chi phí Pha A:** cố định **25.061** logical reads trên cả 5 lượt chính thức; trung vị tổng CPU 3 truy vấn là **626 ms**, Elapsed là **137 ms**.
+
 ##### c) Đề xuất giải pháp tối ưu (Index theo chi nhánh và giờ vào, View tổng hợp)
+
+Triển khai đồng bộ trong [task9-my-ab.sql](../../sql/02-index/task9-my-ab.sql) và [ab-kb5-lap-day-doanh-thu.sql](../../sql/06-benchmark/ab-kb5-lap-day-doanh-thu.sql):
+
+- **Tạo 3 nonclustered index định hướng theo chi nhánh và thời gian:**
+  - `IX_LICH_SU_CHECKIN_MaCN_GioVao` trên `LICH_SU_CHECKIN` phục vụ tìm nhanh các lượt vào còn hiệu lực tại thời điểm `@Moc` của từng chi nhánh.
+  - `IX_TONG_HOP_CHECKIN_GIO_BaoCao` trên `TONG_HOP_CHECKIN_GIO` phục vụ đọc thống kê theo ngày và khung giờ.
+  - `IX_TONG_HOP_DOANH_THU_NGAY_BaoCao` trên `TONG_HOP_DOANH_THU_NGAY` phục vụ đọc doanh thu ngày theo chi nhánh.
+- **Kết hợp bảng tổng hợp tính trước (pre-computed summary):** thủ tục `sp_CapNhatBangTongHopKB5` cập nhật sẵn `TONG_HOP_CHECKIN_GIO` (192 dòng) và `TONG_HOP_DOANH_THU_NGAY` (12 dòng) ngoài luồng đọc báo cáo; khi quản lý xem dashboard, thủ tục `sp_BaoCaoLapDayVaDoanhThuChiNhanh` chỉ truy vấn trực tiếp `LICH_SU_CHECKIN` cho trạng thái real-time tại `@Moc` và đọc 2 bảng tổng hợp cho số liệu khung giờ và doanh thu ngày.
+- **Đánh đổi:** tăng nhẹ chi phí bảo trì 3 index khi phát sinh check-in/hóa đơn và cần lịch chạy `sp_CapNhatBangTongHopKB5` (hoặc đồng bộ tăng dần); độ tươi số liệu doanh thu ngày và biểu đồ theo giờ phụ thuộc chu kỳ cập nhật bảng tổng hợp.
+
 ##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+Thử nghiệm tại `@MaCN = 1`, ngày `2026-10-15`, `@Moc = '2026-10-15 18:30:00'` cho kết quả Pha A và Pha B **trùng khớp 100%**: **488** khách đang tập (`81,33%`, trạng thái `Đông đúc`), khung cao điểm 17h–19h đạt **325** lượt/giờ, doanh thu ngày **76** hóa đơn / **18.505.000 đ**.
+
+Trong Actual Execution Plan Pha B ([KB5_run1_B_stmt4.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB5-lap-day-doanh-thu/plans/KB5_run1_B_stmt4.sqlplan) đến [KB5_run1_B_stmt7.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB5-lap-day-doanh-thu/plans/KB5_run1_B_stmt7.sqlplan)), toàn bộ phép truy xuất chuyển từ Scan sang **Index Seek** (Subtree Cost `0,26 / 0,015 / 0,003 / 0,015`): `LICH_SU_CHECKIN` còn **6** trang, `TONG_HOP_CHECKIN_GIO` **2 + 48** trang, `TONG_HOP_DOANH_THU_NGAY` **2 + 2** trang, `CHI_NHANH` **2** trang và `Worktable` **145** trang.
+
+| Chỉ số (Trung vị 5 lượt chính thức) | Pha A (3 truy vấn gốc) | Pha B (Index + Bảng tổng hợp) | Chênh lệch (B vs A) |
+| :--- | :---: | :---: | :---: |
+| **Logical Reads — Regular** (trang) | 25.061 *(25.061 cố định)* | 209 *(209 cố định)* | **-99,17%** |
+| **Logical Reads — LOB** (trang) | 0 | 0 | — |
+| **CPU Time — tổng 3 câu A / `EXEC` B** (ms) | 626 *(577–721)* | 47 *(47–94)* | **-92,49%** |
+| **Elapsed Time — tổng 3 câu A / `EXEC` B** (ms) | 137 *(128–144)* | 38 *(36–97)* | **-72,26%** |
+
+*Ghi chú đối chiếu:* số liệu rút từ [KB5-so-lieu-6-luot.csv](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB5-lap-day-doanh-thu/KB5-so-lieu-6-luot.csv) và [KB5-chi-tiet.log](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB5-lap-day-doanh-thu/KB5-chi-tiet.log). Thời gian CPU ở mức ngoài `EXEC` Pha B khớp với bảng trung vị thô (`47 ms`), còn Elapsed thô ghi `39 ms` do script cộng thêm câu lệnh con `1 ms`; thời gian thực thi của job cập nhật bảng tổng hợp `sp_CapNhatBangTongHopKB5` được tách khỏi pha đọc dashboard.
 
 ---
 
@@ -2693,13 +2771,52 @@ Ghi hoa hồng thuộc giao dịch hoàn thành ở KB6; KB4 chỉ tổng hợp 
 | Báo cáo tài chính, KPI và hoa hồng đầu tháng | Chạy ngày đầu tiên của tháng | **5 - 10** báo cáo nặng |
 | Số dòng hóa đơn cần quét trong 6 tháng | $1.100\text{ HĐ/ngày} \times 180\text{ ngày}$ | **~198.000** hóa đơn |
 
-- **Câu truy vấn SQL ban đầu:**
+- **Câu truy vấn SQL ban đầu (Pha A):**
+
 ```sql
--- [Điền mã SQL]
+-- Tổng hợp doanh thu 12 chi nhánh và Top gói dịch vụ qua cửa sổ 6 tháng (2026-05-01 .. 2026-10-31)
+-- Chạy trên bảng HOA_DON chưa phân vùng (805.901 dòng)
+EXEC dbo.sp_BaoCaoDoanhThu12ChiNhanh6Thang
+    @NgayChot = '2026-10-31';
 ```
+
+Chi tiết định nghĩa thủ tục và truy vấn tại [ab-kb8-bao-cao-6-thang.sql](../../sql/06-benchmark/ab-kb8-bao-cao-6-thang.sql). Thủ tục xuất 3 tập kết quả cho Ban Giám đốc: hiệu quả kinh doanh theo 12 chi nhánh, xu hướng doanh thu theo từng tháng trong kỳ 6 tháng, và Top gói dịch vụ bán chạy nhất.
+
 ##### b) Phân tích Execution Plan & Xác định điểm nghẽn (Table Scan bảng hóa đơn lớn)
+
+Từ Actual Execution Plan lượt chính thức 1 Pha A ([KB8_run1_A_stmt1.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB8-doanh-thu-6-thang/plans/KB8_run1_A_stmt1.sqlplan) đến [KB8_run1_A_stmt3.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB8-doanh-thu-6-thang/plans/KB8_run1_A_stmt3.sqlplan)) và [KB8-chi-tiet.log](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB8-doanh-thu-6-thang/KB8-chi-tiet.log):
+
+- **Quét toàn bảng hóa đơn chưa phân vùng:** các câu lệnh con đều phải quét `PK_HOA_DON` (805.901 dòng) với tổng **28.127** trang đọc ở lượt 1 (`65 + 18.708 + 9.354`), dù báo cáo chỉ lọc cửa sổ 6 tháng (`2026-05-01` đến `2026-10-31`).
+- **Quét bảng chi tiết và bảng tham chiếu đi kèm:** ngoài `HOA_DON`, truy vấn còn quét `PK_CHI_TIET_HOA_DON` (**5.237** trang), `PK_HOI_VIEN` (**3.340** trang), `CHI_NHANH` (**8** trang) và `GOI_DICH_VU` (**6** trang).
+- **Thực thi song song nhiều luồng để bù I/O:** kế hoạch Pha A có chi phí ước lượng cao (`17,09` ở `stmt2`) nên SQL Server kích hoạt **6 luồng song song** (`DegreeOfParallelism = 6`), tiêu tốn trung vị **1.344 ms CPU** để hoàn tất trong **397 ms Elapsed** với **36.718** logical reads.
+
 ##### c) Đề xuất giải pháp tối ưu (Table Partitioning theo tháng, Columnstore Index)
+
+Triển khai theo [partition-chi-nhanh-theo-thang.sql](../../sql/03-partition/partition-chi-nhanh-theo-thang.sql) và [ab-kb8-bao-cao-6-thang.sql](../../sql/06-benchmark/ab-kb8-bao-cao-6-thang.sql):
+
+- **Table Partitioning theo tháng:** tạo partition function `pf_HoaDon_NgayLap` với 37 mốc ranh giới tháng (chia thành 38 phân vùng) và partition scheme `ps_HoaDon_NgayLap`, tách dữ liệu `HOA_DON` theo cột `NgayLap` để truy vấn 6 tháng chỉ chạm đúng các phân vùng tương ứng (Partition Elimination).
+- **Aligned Nonclustered Columnstore Index & Index hỗ trợ:** tạo `NCCI_HOA_DON_BaoCao` căn chỉnh theo `ps_HoaDon_NgayLap` để nén theo cột và gom nhóm ở chế độ Batch Mode cho các phép tổng hợp doanh thu, kết hợp `IX_HOA_DON_NgayLap_KenhBan` và `IX_CHI_TIET_HOA_DON_MaGoi_BaoCao` (giảm trang đọc cho `CHI_TIET_HOA_DON` khi tổng hợp Top gói).
+- **Đánh đổi:** tăng dung lượng index phụ, phát sinh chi phí quản trị delta store / nén segment khi ghi giao dịch OLTP vào `HOA_DON`, và cần quy trình `SPLIT` định kỳ để bổ sung phân vùng cho các tháng mới.
+
 ##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+Kết quả truy vấn giữa Pha A và Pha B tại `@NgayChot = '2026-10-31'` **trùng khớp hoàn toàn**: đủ 12 chi nhánh (CN1 dẫn đầu với **16.137** hóa đơn, **10.784.428.000 đ**, tỷ trọng **8,40%**) và Top 3 gói bán chạy giống nhau (**36.000 / 33.120 / 3.600** lượt).
+
+Trong Actual Execution Plan Pha B ([KB8_run1_B_stmt1.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB8-doanh-thu-6-thang/plans/KB8_run1_B_stmt1.sqlplan) đến [KB8_run1_B_stmt3.sqlplan](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB8-doanh-thu-6-thang/plans/KB8_run1_B_stmt3.sqlplan)):
+- Truy vấn chuyển sang `Columnstore Index Scan` trên `NCCI_HOA_DON_BaoCao` (Batch Mode) và đạt **Partition Elimination** với `<PartitionRange Start="29" End="35">`, chỉ truy cập **7/38 phân vùng** (loại bỏ 31 phân vùng ngoài cửa sổ 6 tháng).
+- Lượt đọc trang thông thường (`regular logical reads`) của `HOA_DON` giảm từ **28.127** xuống **0** (chuyển sang **1.876 LOB logical reads**: `82 + 1.529 + 265` qua 22 segment); `CHI_TIET_HOA_DON` dùng `IX_CHI_TIET_HOA_DON_MaGoi_BaoCao` giảm từ **5.237** xuống **1.282** trang (**-75,52%**).
+
+| Chỉ số (Trung vị 5 lượt chính thức) | Pha A (Bảng gốc chưa phân vùng) | Pha B (Partition + NCCI) | Chênh lệch (B vs A) |
+| :--- | :---: | :---: | :---: |
+| **Logical Reads — Regular** (trang) | 36.718 *(36.654–36.785)* | 4.628 *(4.628 cố định)* | **-87,40%** |
+| **Logical Reads — LOB** (trang) | 0 | 1.876 *(22 segment)* | +1.876 LOB *(tổng 6.504, -82,29%)* |
+| **CPU Time — mức ngoài `EXEC`** (ms) | 1.344 *(1.282–1.420)* | 437 *(421–485)* | **-67,49%** |
+| **Elapsed Time — mức ngoài `EXEC`** (ms) | 397 *(371–431)* | 486 *(455–491)* | **+89 ms (chậm hơn 22,42%)** |
+
+*Phân tích nguyên nhân Elapsed Pha B cao hơn Pha A (486 ms vs 397 ms) và lưu ý đối chiếu:*
+1. **Đọc lạnh sau mỗi lần dựng lại Partition/NCCI trong script benchmark:** do `ab-kb8-bao-cao-6-thang.sql` drop và dựng lại partition + `NCCI_HOA_DON_BaoCao` trong chu trình chạy thử, `stmt2` ở Pha B vẫn phát sinh đọc vật lý từ đĩa (`lob physical reads = 50`, `lob read-ahead reads = 1.449`) ngay trong lượt đo chính thức, kéo dài thời gian chờ đĩa.
+2. **6 luồng song song ở Pha A vs đơn luồng ở Pha B:** chi phí kế hoạch của Pha A cao (`17,09`) nên chạy 6 luồng (`DegreeOfParallelism = 6`, ép 1.344 ms CPU vào 397 ms đồng hồ), còn Pha B giảm chi phí ước lượng xuống (`3,44`) nên trình tối ưu chọn chạy đơn luồng (`DegreeOfParallelism = 1`). Vì vậy Pha B tiết kiệm **67,49% CPU** và **82,29% tổng trang đọc**, giải phóng đáng kể tài nguyên dùng chung khi nhiều báo cáo chạy đồng thời đầu tháng dù thời gian đồng hồ một lần chạy đơn lẻ chậm hơn ~89 ms do đọc lạnh.
+3. **Đối chiếu bảng trung vị thô:** [bang-trung-vi-20261205-161340.md](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/bang-trung-vi-20261205-161340.md) ghi CPU `2.563 ms -> 796 ms` và Elapsed `667 ms -> 857 ms` do script cộng cả các câu lệnh con với tổng `EXEC` ngoài của thủ tục; bảng trên báo cáo đúng mức tổng ngoài `EXEC` lấy từ [KB8-chi-tiet.log](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB8-doanh-thu-6-thang/KB8-chi-tiet.log) và [KB8-so-lieu-6-luot.csv](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/KB8-doanh-thu-6-thang/KB8-so-lieu-6-luot.csv).
 
 ---
 

@@ -71,6 +71,7 @@ BEGIN
         N'IX_LICH_HEN_PT_NgayTap_TrangThai',
         N'IX_LICH_SU_DIEU_CHUYEN_MaNV_ThoiGian',
         N'IX_CHINH_SACH_HOA_HONG_HieuLuc',
+        N'IX_HOA_HONG_BUOI_TAP_ThoiGian_BaoCao',
         N'IX_LICH_SU_CHECKIN_MaCN_GioVao',
         N'IX_TONG_HOP_CHECKIN_GIO_BaoCao',
         N'IX_TONG_HOP_DOANH_THU_NGAY_BaoCao',
@@ -229,6 +230,8 @@ BEGIN TRY
                 DROP INDEX IX_LICH_SU_DIEU_CHUYEN_MaNV_ThoiGian ON dbo.LICH_SU_DIEU_CHUYEN;
             IF EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.CHINH_SACH_HOA_HONG') AND name = N'IX_CHINH_SACH_HOA_HONG_HieuLuc')
                 DROP INDEX IX_CHINH_SACH_HOA_HONG_HieuLuc ON dbo.CHINH_SACH_HOA_HONG;
+            IF EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.HOA_HONG_BUOI_TAP') AND name = N'IX_HOA_HONG_BUOI_TAP_ThoiGian_BaoCao')
+                DROP INDEX IX_HOA_HONG_BUOI_TAP_ThoiGian_BaoCao ON dbo.HOA_HONG_BUOI_TAP;
         END;
 
         IF @CanKB5 = 1
@@ -353,6 +356,11 @@ BEGIN TRY
                 ON dbo.CHINH_SACH_HOA_HONG(MaCN, LoaiGoi, TrangThai, NgayHieuLuc, NgayHetHieuLuc)
                 INCLUDE (MaChinhSach, DonGia, TyLeHoaHong)
                 WHERE TrangThai = N'HieuLuc';
+
+            IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.HOA_HONG_BUOI_TAP') AND name = N'IX_HOA_HONG_BUOI_TAP_ThoiGian_BaoCao')
+                CREATE NONCLUSTERED INDEX IX_HOA_HONG_BUOI_TAP_ThoiGian_BaoCao
+                ON dbo.HOA_HONG_BUOI_TAP(ThoiGianGhiNhan, MaHLV, MaCN)
+                INCLUDE (MaBuoiTap, SoTienHoaHong);
         END;
 
         IF @CanKB5 = 1
