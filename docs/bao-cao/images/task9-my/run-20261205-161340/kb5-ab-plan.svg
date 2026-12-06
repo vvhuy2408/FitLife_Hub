@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="476" viewBox="0 0 1160 476" role="img" aria-labelledby="title desc">
+  <title id="title">KB5 — trích operator truy cập LICH_SU_CHECKIN trong Actual Plan A/B</title>
+  <desc id="desc">Hình dựng từ bộ đếm XML của lượt đo ngày 05/12/2026 (run-20261205-161340). Không phải ảnh SSMS hoặc toàn bộ cây plan.</desc>
+  <style>text{font-family:Arial,'Segoe UI',sans-serif;fill:#0f172a}.heading{font-size:25px;font-weight:700}.subtitle{font-size:17px;fill:#475569}.variant{font-size:19px;font-weight:700}.operation{font-size:23px;font-weight:700}.index{font-family:Consolas,monospace;font-size:16px}.metric{font-size:19px}.small{font-size:14px;fill:#64748b}.foot{font-size:15px;fill:#475569}</style>
+  <rect width="1160" height="476" fill="#f8fafc"/>
+  <text x="24" y="40" class="heading">KB5 · Actual Plan: truy cập LICH_SU_CHECKIN tại mốc 18:30</text>
+  <text x="24" y="76" class="subtitle">Đếm khách đang tập của CN1 trong cửa sổ 90 phút; stmt1 Pha A và stmt4 Pha B (lượt 1).</text>
+  <g transform="translate(24 112)">
+    <rect width="544" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="38" class="variant" fill="#9a3412">Pha A · stmt1 · Node 5</text>
+    <text x="24" y="76" class="operation">Index Scan</text>
+    <text x="24" y="106" class="index">[LICH_SU_CHECKIN].[IX_KB17_CheckIn]</text>
+    <line x1="24" y1="126" x2="520" y2="126" stroke="#e2e8f0"/>
+    <text x="24" y="160" class="metric">ActualRowsRead: 1.656.003</text>
+    <text x="24" y="194" class="metric">ActualRows: 488</text>
+    <text x="24" y="228" class="metric">ActualLogicalReads: 6.675 (DOP = 6)</text>
+    <text x="24" y="256" class="small">Ngoài ra stmt3 quét PK_HOA_DON: 805.901 dòng / 9.772 reads</text>
+  </g>
+  <g transform="translate(592 112)">
+    <rect width="544" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="38" class="variant" fill="#047857">Pha B · stmt4 · Node 3</text>
+    <text x="24" y="76" class="operation">Index Seek</text>
+    <text x="24" y="106" class="index">[LICH_SU_CHECKIN].[IX_LICH_SU_CHECKIN_MaCN_GioVao]</text>
+    <line x1="24" y1="126" x2="520" y2="126" stroke="#e2e8f0"/>
+    <text x="24" y="160" class="metric">ActualRowsRead: 488</text>
+    <text x="24" y="194" class="metric">ActualRows: 488</text>
+    <text x="24" y="228" class="metric">ActualLogicalReads: 6 (DOP = 1)</text>
+    <text x="24" y="256" class="small">stmt5..7 đọc 2 bảng tổng hợp bằng Index Seek (2–48 reads)</text>
+  </g>
+  <text x="24" y="420" class="foot">Nguồn: run-20261205-161340 · KB5_run1_A_stmt1 &amp; KB5_run1_B_stmt4 · 05/12/2026</text>
+  <text x="24" y="450" class="foot">Chỉ số thuộc operator được trích; trung vị tổng 3 truy vấn/thủ tục (25.061 -&gt; 209 trang) ở bảng thực nghiệm.</text>
+</svg>
