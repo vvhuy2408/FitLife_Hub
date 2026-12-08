@@ -51,9 +51,9 @@ Bộ nhỏ giữ lịch sử mẫu ngày 12/11/2026. Các thao tác mua gói, ch
 
 ## Kết nối source web
 
-Source web ở `web/frontend/` và `web/backend/` của repo. Chỉnh `MSSQL_SERVER` và `MSSQL_DATABASE` trong `.env` backend theo CSDL vừa cài, rồi tạo tài khoản theo [hướng dẫn đăng nhập](../web/backend/docs/dang-nhap-demo.md).
+Source web ở `web/frontend/` và `web/backend/` của repo, hoặc trong [thư mục Source web trên Drive](https://drive.google.com/drive/folders/1cMYowRLkNHojEhmTOnPuEoYz6dlXsI8o). Chỉnh `MSSQL_SERVER` và `MSSQL_DATABASE` trong `.env` backend theo CSDL vừa cài, rồi tạo tài khoản theo [hướng dẫn đăng nhập](https://github.com/vvhuy2408/FitLife_Hub/blob/main/web/backend/docs/dang-nhap-demo.md).
 
-Bản SQL này không mang theo mật khẩu hoặc bộ tài khoản của demo. Muốn chạy đúng dữ liệu demo lớn đã bàn giao, dùng hướng dẫn và backup trong gói `FitLife-Demo.zip` riêng của nhóm. Xem [hướng dẫn demo](../docs/huong-dan-chay-demo.md).
+Bản SQL này không mang theo mật khẩu hoặc bộ tài khoản của demo. Muốn chạy đúng dữ liệu demo lớn đã bàn giao, dùng hướng dẫn và backup trong gói `FitLife-Demo.zip` riêng của nhóm. Xem [hướng dẫn demo](https://github.com/vvhuy2408/FitLife_Hub/blob/main/docs/huong-dan-chay-demo.md).
 
 Các tên bảng, thủ tục, role và chỉ mục nghiệp vụ giữ tương thích với source hiện tại; tên file và thư mục bàn giao đã được chuẩn hóa theo chức năng.
 
