@@ -1,0 +1,5 @@
+﻿ket-qua/
+**/ket-qua/
+*.bak
+.env
+.local/

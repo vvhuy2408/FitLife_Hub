@@ -4,9 +4,21 @@ Hệ thống quản lý chuỗi phòng tập FitLife Hub (12 chi nhánh, đa d�
 
 Môn học: CSC12002 - Cơ sở dữ liệu nâng cao
 Nhóm: 4 thành viên
-Giai đoạn hiện tại: Giai đoạn 1 - Thiết kế mức quan niệm và mức logic (09/10/2026 - 05/11/2026)
-Hạn nộp nội bộ: 04/11/2026. Hạn Moodle: 23h59 ngày 05/11/2026.
-Hệ quản trị CSDL: Microsoft SQL Server (Giai đoạn 2)
+Hệ quản trị CSDL: Microsoft SQL Server 2022, compatibility 160.
+
+## Bộ SQL bàn giao
+
+Bộ script gộp và hướng dẫn cài đặt nằm trong [database/](database/HUONG_DAN.md). Đây là thư mục dùng khi dẫn link mã thiết kế vật lý trong báo cáo.
+
+- `01-tao-csdl-va-du-lieu-mau.sql`: tạo CSDL mới và bộ dữ liệu nhỏ chung.
+- `02-tao-thu-tuc-va-ham.sql`: thủ tục, hàm và kiểu bảng nghiệp vụ.
+- `03-tao-trigger.sql`: trigger ràng buộc nghiệp vụ.
+- `04-tao-chi-muc.sql`: chỉ mục của bản bàn giao.
+- `05-phan-quyen.sql`: quyền theo vai trò và dịch vụ backend.
+- `06-tao-cong-viec-tu-dong.sql`: hai job Loyalty và tổng hợp báo cáo.
+- `07-chay-thu-nghiep-vu.sql`: chạy mẫu KB1–KB8 sau cài, có ghi dữ liệu.
+
+[Bộ sinh dữ liệu lớn](database/du-lieu-lon/README.md) và [công cụ đo/kiểm tra đồng thời](database/do-hieu-nang/README.md) có hướng dẫn riêng. Các nguồn tách nhỏ trong `sql/`, `data-gen/`, `scripts/` được giữ để phát triển và truy vết.
 
 ## Chạy demo
 
