@@ -60,7 +60,7 @@ BEGIN
             THROW 54004, N'[E4-04] Người duyệt điều chuyển (@MaNV_Duyet) không tồn tại trong hệ thống.', 1;
         END;
 
-        IF @TenCVDuyet NOT IN (N'GiamDoc', N'QuanLy')
+        IF @TenCVDuyet NOT IN (N'GiamDoc')
         BEGIN
             THROW 54004, N'[E4-04] Người duyệt điều chuyển (@MaNV_Duyet) không đủ thẩm quyền (chỉ Giám đốc hoặc Quản lý chi nhánh mới có quyền phê duyệt).', 1;
         END;
