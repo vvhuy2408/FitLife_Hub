@@ -246,10 +246,9 @@ function Prepare-BenchmarkScript([string]$RelPath, [string]$KbCode, [bool]$ForPl
 
     if ($KbCode -eq 'KB4') {
         $sql = $sql -replace '(?im)(--\s*PHẦN 1:\s*TRUY VẤN A[^\r\n]*)', "`$1`r`nPRINT '>>> [START_PHA_A]';`r`n$onCmd"
-        $sql = $sql -replace '(?im)(EXEC\s+dbo\.sp_BaoCaoHoaHongThang\s+@Thang\s*=\s*@Thang_A[^\r\n]*;)(\s*GO)', "`$1`r`n$offCmd`r`nPRINT '>>> [END_PHA_A]';`$2"
+        $sql = $sql -replace '(?im)(EXEC\s+(?:dbo\.sp_BaoCaoHoaHongThang|#sp_BaoCaoHoaHongThang_A)\s+@Thang\s*=\s*@Thang_A[^\r\n]*;)(\s*GO)', "`$1`r`n$offCmd`r`nPRINT '>>> [END_PHA_A]';`$2"
 
         $sql = $sql -replace '(?im)(DECLARE\s+@Thang_B\s+INT\s*=\s*10[^\r\n]*;)', "PRINT '>>> [START_PHA_B]';`r`n$onCmd`r`n`$1"
-        $sql = $sql -replace '(?im)(EXEC\s+dbo\.sp_BaoCaoHoaHongThang\s+@Thang\s*=\s*@Thang_B[^\r\n]*;)(\s*GO)', "`$1`r`n$offCmd`r`nPRINT '>>> [END_PHA_B]';`$2"
         if ($sql -match '(?im)EXEC\s+dbo\.sp_BaoCaoHoaHongThang\s+@Thang\s*=\s*@Thang_B') {
             $sql = $sql -replace '(?im)(EXEC\s+dbo\.sp_BaoCaoHoaHongThang\s+@Thang\s*=\s*@Thang_B[^\r\n]*;)(\s*GO)', "`$1`r`n$offCmd`r`nPRINT '>>> [END_PHA_B]';`$2"
         } else {
