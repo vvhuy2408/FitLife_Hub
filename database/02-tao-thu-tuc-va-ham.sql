@@ -1461,6 +1461,9 @@ BEGIN
     DECLARE @NgayVN    DATE = CONVERT(DATE, DATEADD(HOUR, 7, @NgayChayUTC));
     DECLARE @ThangCuoi DATE = DATEFROMPARTS(YEAR(@NgayVN), MONTH(@NgayVN), 1);
     DECLARE @ThangDau  DATE = DATEADD(MONTH, -11, @ThangCuoi);
+    -- Tách năm/tháng hai đầu cửa sổ, cùng kiểu cột Nam/Thang, để lọc thẳng trên cột (không bọc hàm).
+    DECLARE @NamDau  SMALLINT = YEAR(@ThangDau),  @ThangDauSo  TINYINT = MONTH(@ThangDau);
+    DECLARE @NamCuoi SMALLINT = YEAR(@ThangCuoi), @ThangCuoiSo TINYINT = MONTH(@ThangCuoi);
 
     CREATE TABLE #Xet
     (
@@ -1503,7 +1506,10 @@ BEGIN
         FROM dbo.TAI_KHOAN_LOYALTY tk
         LEFT JOIN dbo.CHI_TIEU_THANG_HOI_VIEN ct
                ON ct.MaHV = tk.MaHV
-              AND DATEFROMPARTS(ct.Nam, ct.Thang, 1) BETWEEN @ThangDau AND @ThangCuoi
+              -- Cửa sổ đúng 12 tháng liên tiếp nên nằm trong tối đa 2 năm.
+              -- Khi @NamDau = @NamCuoi thì @ThangDauSo = 1, @ThangCuoiSo = 12 nên vẫn lấy đủ cả năm.
+              AND (   (ct.Nam = @NamDau  AND ct.Thang >= @ThangDauSo)
+                   OR (ct.Nam = @NamCuoi AND ct.Thang <= @ThangCuoiSo))
         GROUP BY tk.MaTK, tk.MaHang;
 
         -- ===== D. Đối chiếu ngưỡng: ChiTieuTu <= chi tiêu < ChiTieuDen =====

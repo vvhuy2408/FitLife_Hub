@@ -15,6 +15,9 @@ IF @NgayChayUTC IS NULL
 DECLARE @NgayVN    DATE = CONVERT(DATE, DATEADD(HOUR, 7, @NgayChayUTC));
 DECLARE @ThangCuoi DATE = DATEFROMPARTS(YEAR(@NgayVN), MONTH(@NgayVN), 1);
 DECLARE @ThangDau  DATE = DATEADD(MONTH, -11, @ThangCuoi);
+-- Tách năm/tháng hai đầu cửa sổ, cùng kiểu cột Nam/Thang, để lọc thẳng trên cột (không bọc hàm).
+DECLARE @NamDau  SMALLINT = YEAR(@ThangDau),  @ThangDauSo  TINYINT = MONTH(@ThangDau);
+DECLARE @NamCuoi SMALLINT = YEAR(@ThangCuoi), @ThangCuoiSo TINYINT = MONTH(@ThangCuoi);
 
 -- Ngưỡng đọc MỘT lần từ HANG_HOI_VIEN (giống mục D của sp_XetHangLoyalty), không nối khoảng cho từng tài khoản.
 DECLARE @Hang1 INT, @Hang2 INT, @Hang3 INT, @Nguong2 DECIMAL(18,0), @Nguong3 DECIMAL(18,0),
@@ -33,7 +36,8 @@ FROM (
     FROM dbo.TAI_KHOAN_LOYALTY tk
     LEFT JOIN dbo.CHI_TIEU_THANG_HOI_VIEN ct
            ON ct.MaHV = tk.MaHV
-          AND DATEFROMPARTS(ct.Nam, ct.Thang, 1) BETWEEN @ThangDau AND @ThangCuoi
+          AND (   (ct.Nam = @NamDau  AND ct.Thang >= @ThangDauSo)
+               OR (ct.Nam = @NamCuoi AND ct.Thang <= @ThangCuoiSo))
     WHERE @MaHV IS NULL OR tk.MaHV = @MaHV
     GROUP BY tk.MaTK, tk.MaHV
 ) x
