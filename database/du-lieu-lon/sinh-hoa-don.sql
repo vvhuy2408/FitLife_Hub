@@ -723,12 +723,19 @@ UNION ALL SELECT N'SAN_PHAM', COUNT_BIG(*) FROM dbo.SAN_PHAM
 UNION ALL SELECT N'UU_DAI_VOUCHER', COUNT_BIG(*) FROM dbo.UU_DAI_VOUCHER;
 
 -- Mã mẫu: mỗi loại một dòng; loại không có trong bộ dữ liệu thì không xuất.
+-- 05/12/2026: lọc tháng thẳng trên Nam/Thang thay cho DATEFROMPARTS(ct.Nam, ct.Thang, 1) BETWEEN ... (đồng bộ sp_XetHangLoyalty);
+-- không đổi kết quả. Bộ dữ liệu FitLife_Task9_Chung_Lon_d89725933d3c được sinh/đối soát bằng bản trước.
+DECLARE @CsThangCuoi DATE = DATEFROMPARTS(YEAR(@DenNgay), MONTH(@DenNgay), 1);
+DECLARE @CsThangDau  DATE = DATEADD(MONTH, -11, @CsThangCuoi);
+DECLARE @NamDau  SMALLINT = YEAR(@CsThangDau),  @ThangDauSo  TINYINT = MONTH(@CsThangDau);
+DECLARE @NamCuoi SMALLINT = YEAR(@CsThangCuoi), @ThangCuoiSo TINYINT = MONTH(@CsThangCuoi);
+
 SELECT tk.MaTK, tk.MaHV, ISNULL(SUM(ct.TongChiTieu), 0) AS ChiTieu12T
 INTO #ChiTieuT
 FROM dbo.TAI_KHOAN_LOYALTY tk
 LEFT JOIN dbo.CHI_TIEU_THANG_HOI_VIEN ct ON ct.MaHV = tk.MaHV
-     AND DATEFROMPARTS(ct.Nam, ct.Thang, 1) BETWEEN DATEADD(MONTH, -11, DATEFROMPARTS(YEAR(@DenNgay), MONTH(@DenNgay), 1))
-                                                AND DATEFROMPARTS(YEAR(@DenNgay), MONTH(@DenNgay), 1)
+     AND (   (ct.Nam = @NamDau  AND ct.Thang >= @ThangDauSo)
+          OR (ct.Nam = @NamCuoi AND ct.Thang <= @ThangCuoiSo))
 GROUP BY tk.MaTK, tk.MaHV;
 SELECT MaHV, COUNT_BIG(*) AS SoHoaDon INTO #SoHD FROM dbo.HOA_DON WHERE MaHV IS NOT NULL GROUP BY MaHV;
 
