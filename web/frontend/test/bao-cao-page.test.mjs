@@ -220,12 +220,12 @@ test('CN18 mở chuyên môn KTV Spa, hiển thị lịch đã đặt bảo vệ
   try {
     const { default: Page } = await vite.ssrLoadModule('/src/features/bao-cao/BaoCaoPage.jsx');
     const { AppProvider } = await vite.ssrLoadModule('/src/context/AppContext.jsx');
-    const session = await vite.ssrLoadModule('/src/features/huy-session.js'); disconnect = session.disconnectHuy;
+    const session = await vite.ssrLoadModule('/src/features/auth-session.js'); disconnect = session.disconnectToken;
     let assignedStone = false;
     globalThis.fetch = async (url, options = {}) => {
       const p = new URL(url, 'http://local');
       if (p.pathname.endsWith('/chi-nhanh')) return Response.json({ success: true, data: [{ MaCN: 1, TenCN: 'CN 1' }] });
-      if (p.pathname.endsWith('/huy/session')) return Response.json({ data: { role: 'QuanLy', MaNV: 3, MaCN: 1, HoTen: 'Quản lý thử', TenCN: 'CN 1' } });
+      if (p.pathname.endsWith('/identity/session')) return Response.json({ data: { role: 'QuanLy', MaNV: 3, MaCN: 1, HoTen: 'Quản lý thử', TenCN: 'CN 1' } });
       if (p.pathname.endsWith('/nhan-su-dieu-chuyen')) return Response.json({
         success: true,
         nhanSuHienTai: [{ MaNV: 15, HoTen: 'KTV Lan', ChucVu: 'KTV_Spa', Sdt: '0909777222', TenChiNhanhHienTai: 'CN 1', NgayBatDauTaiCNHienTai: '2025-03-01', SoNgayCongTacTaiCN: 200 }],
@@ -257,7 +257,7 @@ test('CN18 mở chuyên môn KTV Spa, hiển thị lịch đã đặt bảo vệ
       }
       throw new Error('Unexpected ' + p.pathname);
     };
-    await session.connectHuy('manager-token');
+    await session.connectToken('manager-token');
     await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Page))); });
     const click = async name => act(async () => tree.root.findAllByType('button').find(n => text(n).trim() === name).props.onClick());
     await click('Nhân sự & Lịch sử');
