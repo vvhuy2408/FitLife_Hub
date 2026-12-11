@@ -209,3 +209,246 @@ BEGIN
     END;
 END;
 GO
+
+/*
+====================================================================================================
+    CN18 (BỔ SUNG): TRA CỨU CHUYÊN MÔN KTV SPA & LỊCH SẮP TỚI CẦN BẢO VỆ
+    - Dùng cho Quản lý chi nhánh (trong phạm vi chi nhánh mình) và Ban Giám đốc.
+    - Trả về 3 tập kết quả:
+        1. Thông tin KTV Spa đang xét.
+        2. Danh mục dịch vụ Spa (CHUYEN_MON), trạng thái đã gán (KTV_CHUYEN_MON) và số lịch DaDat
+           sắp tới (theo giờ Việt Nam) đang bảo vệ từng chuyên môn (BR-SPA07 / trigger 56213).
+        3. Danh sách các lịch Spa DaDat sắp tới của KTV để người quản lý đối soát.
+====================================================================================================
+*/
+CREATE OR ALTER PROCEDURE dbo.sp_TraCuuChuyenMonKtvSpa
+    @MaNV   INT,
+    @MaKTV  INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET ANSI_NULLS ON;
+    SET ANSI_PADDING ON;
+    SET ANSI_WARNINGS ON;
+    SET ARITHABORT ON;
+    SET CONCAT_NULL_YIELDS_NULL ON;
+    SET NUMERIC_ROUNDABORT OFF;
+
+    IF @MaNV IS NULL OR @MaKTV IS NULL
+        THROW 57000, N'Vui lòng cung cấp đầy đủ @MaNV và @MaKTV.', 1;
+
+    DECLARE @TenCV NVARCHAR(50), @MaCN_QuanLy INT;
+    SELECT @TenCV = cv.TenCV, @MaCN_QuanLy = ns.MaCN_HienTai
+    FROM dbo.NHAN_SU ns WITH (NOLOCK)
+    JOIN dbo.CHUC_VU cv WITH (NOLOCK) ON ns.MaChucVu = cv.MaChucVu
+    WHERE ns.MaNV = @MaNV;
+
+    IF @TenCV IS NULL
+        THROW 57002, N'Mã nhân sự yêu cầu (@MaNV) không tồn tại trong hệ thống.', 1;
+    IF @TenCV NOT IN (N'GiamDoc', N'QuanLy')
+        THROW 57003, N'Nhân sự không có quyền tra cứu chuyên môn KTV Spa (chỉ Giám đốc hoặc Quản lý chi nhánh).', 1;
+
+    DECLARE @MaCN_KTV INT, @TenCV_KTV NVARCHAR(50);
+    SELECT
+        @MaCN_KTV = ns.MaCN_HienTai,
+        @TenCV_KTV = cv.TenCV
+    FROM dbo.KY_THUAT_VIEN k WITH (NOLOCK)
+    JOIN dbo.NHAN_SU ns WITH (NOLOCK) ON ns.MaNV = k.MaKTV
+    JOIN dbo.CHUC_VU cv WITH (NOLOCK) ON cv.MaChucVu = ns.MaChucVu
+    WHERE k.MaKTV = @MaKTV;
+
+    IF @MaCN_KTV IS NULL
+        THROW 57007, N'Không tìm thấy hồ sơ Kỹ thuật viên Spa (@MaKTV).', 1;
+
+    IF @TenCV = N'QuanLy' AND @MaCN_KTV <> @MaCN_QuanLy
+        THROW 57005, N'Quản lý chi nhánh chỉ được xem chuyên môn KTV Spa tại chi nhánh do mình phụ trách.', 1;
+
+    DECLARE @HienTaiVN DATETIME2(7) = DATEADD(HOUR, 7, SYSUTCDATETIME());
+
+    -- Tập 1: Thông tin KTV Spa
+    SELECT
+        k.MaKTV,
+        ns.HoTen,
+        ns.Sdt,
+        @TenCV_KTV AS ChucVu,
+        ns.MaCN_HienTai AS MaChiNhanhHienTai,
+        cn.TenCN AS TenChiNhanhHienTai,
+        k.TrangThai AS TrangThaiLamViec
+    FROM dbo.KY_THUAT_VIEN k WITH (NOLOCK)
+    JOIN dbo.NHAN_SU ns WITH (NOLOCK) ON ns.MaNV = k.MaKTV
+    JOIN dbo.CHI_NHANH cn WITH (NOLOCK) ON cn.MaCN = ns.MaCN_HienTai
+    WHERE k.MaKTV = @MaKTV;
+
+    -- Tập 2: Danh mục chuyên môn Spa + trạng thái phân công + số lịch DaDat sắp tới đang bảo vệ
+    SELECT
+        cm.MaChuyenMon,
+        cm.TenChuyenMon,
+        cm.LoaiChuyenMon,
+        CONVERT(BIT, CASE WHEN km.MaChuyenMon IS NOT NULL THEN 1 ELSE 0 END) AS DaGanChoKTV,
+        (
+            SELECT COUNT(*)
+            FROM dbo.LICH_HEN_SPA l WITH (NOLOCK)
+            JOIN dbo.CA_DAY c WITH (NOLOCK) ON c.MaCa = l.MaCa
+            WHERE l.MaKTV = @MaKTV
+              AND l.MaChuyenMon = cm.MaChuyenMon
+              AND l.TrangThai = N'DaDat'
+              AND l.NgayHen >= CONVERT(DATE, @HienTaiVN)
+              AND DATEADD(SECOND, DATEDIFF(SECOND, CONVERT(TIME(0), '00:00'), c.GioBatDau),
+                           CONVERT(DATETIME2(7), l.NgayHen)) >= @HienTaiVN
+        ) AS SoLichSapToi
+    FROM dbo.CHUYEN_MON cm WITH (NOLOCK)
+    LEFT JOIN dbo.KTV_CHUYEN_MON km WITH (NOLOCK)
+      ON km.MaKTV = @MaKTV AND km.MaChuyenMon = cm.MaChuyenMon
+    WHERE cm.LoaiChuyenMon = N'Spa'
+    ORDER BY cm.MaChuyenMon ASC;
+
+    -- Tập 3: Danh sách chi tiết các lịch Spa DaDat sắp tới đang bảo vệ
+    SELECT
+        l.MaLichSpa,
+        l.MaChuyenMon,
+        cm.TenChuyenMon,
+        CONVERT(CHAR(10), l.NgayHen, 23) AS NgayHen,
+        l.MaCa,
+        c.TenCa,
+        CONVERT(CHAR(5), c.GioBatDau, 108) AS GioBatDau,
+        CONVERT(CHAR(5), c.GioKetThuc, 108) AS GioKetThuc,
+        l.TrangThai
+    FROM dbo.LICH_HEN_SPA l WITH (NOLOCK)
+    JOIN dbo.CA_DAY c WITH (NOLOCK) ON c.MaCa = l.MaCa
+    JOIN dbo.CHUYEN_MON cm WITH (NOLOCK) ON cm.MaChuyenMon = l.MaChuyenMon
+    WHERE l.MaKTV = @MaKTV
+      AND l.TrangThai = N'DaDat'
+      AND l.NgayHen >= CONVERT(DATE, @HienTaiVN)
+      AND DATEADD(SECOND, DATEDIFF(SECOND, CONVERT(TIME(0), '00:00'), c.GioBatDau),
+                   CONVERT(DATETIME2(7), l.NgayHen)) >= @HienTaiVN
+    ORDER BY l.NgayHen ASC, c.GioBatDau ASC, l.MaLichSpa ASC;
+END;
+GO
+
+/*
+====================================================================================================
+    CN18 (BỔ SUNG): CẬP NHẬT CHUYÊN MÔN KTV SPA (THÊM / GỠ PHÂN CÔNG)
+    - Khi gỡ ('Go'), DELETE trên dbo.KTV_CHUYEN_MON sẽ kích hoạt trigger dbo.trg_GiuPhanCongLichSpa
+      để chặn (THROW 56213) nếu KTV đang có lịch hẹn Spa DaDat sắp tới cần chuyên môn này.
+====================================================================================================
+*/
+CREATE OR ALTER PROCEDURE dbo.sp_CapNhatChuyenMonKtvSpa
+    @MaNV           INT,
+    @MaKTV          INT,
+    @MaChuyenMon    INT,
+    @HanhDong       NVARCHAR(20) -- 'Them' hoặc 'Go'
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    SET ANSI_NULLS ON;
+    SET ANSI_PADDING ON;
+    SET ANSI_WARNINGS ON;
+    SET ARITHABORT ON;
+    SET CONCAT_NULL_YIELDS_NULL ON;
+    SET NUMERIC_ROUNDABORT OFF;
+
+    IF @MaNV IS NULL OR @MaKTV IS NULL OR @MaChuyenMon IS NULL OR @HanhDong IS NULL
+        THROW 57000, N'Vui lòng cung cấp đầy đủ @MaNV, @MaKTV, @MaChuyenMon và @HanhDong.', 1;
+
+    IF @HanhDong NOT IN (N'Them', N'Go')
+        THROW 57009, N'Hành động cập nhật chuyên môn không hợp lệ (chỉ hỗ trợ Them hoặc Go).', 1;
+
+    DECLARE @TenCV NVARCHAR(50), @MaCN_QuanLy INT;
+    SELECT @TenCV = cv.TenCV, @MaCN_QuanLy = ns.MaCN_HienTai
+    FROM dbo.NHAN_SU ns WITH (NOLOCK)
+    JOIN dbo.CHUC_VU cv WITH (NOLOCK) ON ns.MaChucVu = cv.MaChucVu
+    WHERE ns.MaNV = @MaNV;
+
+    IF @TenCV IS NULL
+        THROW 57002, N'Mã nhân sự yêu cầu (@MaNV) không tồn tại trong hệ thống.', 1;
+    IF @TenCV NOT IN (N'GiamDoc', N'QuanLy')
+        THROW 57003, N'Nhân sự không có quyền cập nhật chuyên môn KTV Spa (chỉ Giám đốc hoặc Quản lý chi nhánh).', 1;
+
+    DECLARE @TenChuyenMon NVARCHAR(100);
+    SELECT @TenChuyenMon = TenChuyenMon
+    FROM dbo.CHUYEN_MON WITH (NOLOCK)
+    WHERE MaChuyenMon = @MaChuyenMon AND LoaiChuyenMon = N'Spa';
+
+    IF @TenChuyenMon IS NULL
+        THROW 57008, N'Chuyên môn Spa không tồn tại trong danh mục CHUYEN_MON.', 1;
+
+    BEGIN TRY
+        BEGIN TRANSACTION;
+
+        DECLARE @MaCN_KTV INT;
+        SELECT @MaCN_KTV = ns.MaCN_HienTai
+        FROM dbo.KY_THUAT_VIEN k WITH (UPDLOCK, HOLDLOCK)
+        JOIN dbo.NHAN_SU ns WITH (UPDLOCK, HOLDLOCK) ON ns.MaNV = k.MaKTV
+        WHERE k.MaKTV = @MaKTV;
+
+        IF @MaCN_KTV IS NULL
+            THROW 57007, N'Không tìm thấy hồ sơ Kỹ thuật viên Spa (@MaKTV).', 1;
+
+        IF @TenCV = N'QuanLy' AND @MaCN_KTV <> @MaCN_QuanLy
+            THROW 57005, N'Quản lý chi nhánh chỉ được cập nhật chuyên môn KTV Spa tại chi nhánh do mình phụ trách.', 1;
+
+        IF @HanhDong = N'Them'
+        BEGIN
+            IF NOT EXISTS (
+                SELECT 1 FROM dbo.KTV_CHUYEN_MON WITH (UPDLOCK, HOLDLOCK)
+                WHERE MaKTV = @MaKTV AND MaChuyenMon = @MaChuyenMon
+            )
+            BEGIN
+                INSERT INTO dbo.KTV_CHUYEN_MON (MaKTV, MaChuyenMon)
+                VALUES (@MaKTV, @MaChuyenMon);
+            END;
+
+            COMMIT TRANSACTION;
+            SELECT
+                @MaKTV AS MaKTV,
+                @MaChuyenMon AS MaChuyenMon,
+                @TenChuyenMon AS TenChuyenMon,
+                @HanhDong AS HanhDong,
+                N'Đã gán chuyên môn Spa thành công cho kỹ thuật viên.' AS ThongBao;
+            RETURN;
+        END;
+
+        -- Hành động 'Go': thu hồi phân công
+        IF NOT EXISTS (
+            SELECT 1 FROM dbo.KTV_CHUYEN_MON WITH (UPDLOCK, HOLDLOCK)
+            WHERE MaKTV = @MaKTV AND MaChuyenMon = @MaChuyenMon
+        )
+            THROW 57010, N'Kỹ thuật viên hiện chưa được phân công chuyên môn này.', 1;
+
+        -- Phòng hờ khi CSDL chưa cài trigger trg_GiuPhanCongLichSpa; khi đã cài trigger thì DELETE cũng bị trigger chặn 56213 dưới khóa.
+        IF OBJECT_ID(N'dbo.trg_GiuPhanCongLichSpa', N'TR') IS NULL
+        BEGIN
+            DECLARE @HienTaiVN DATETIME2(7) = DATEADD(HOUR, 7, SYSUTCDATETIME());
+            IF EXISTS (
+                SELECT 1
+                FROM dbo.LICH_HEN_SPA l WITH (UPDLOCK, HOLDLOCK)
+                JOIN dbo.CA_DAY c WITH (HOLDLOCK) ON c.MaCa = l.MaCa
+                WHERE l.MaKTV = @MaKTV
+                  AND l.MaChuyenMon = @MaChuyenMon
+                  AND l.TrangThai = N'DaDat'
+                  AND l.NgayHen >= CONVERT(DATE, @HienTaiVN)
+                  AND DATEADD(SECOND, DATEDIFF(SECOND, CONVERT(TIME(0), '00:00'), c.GioBatDau),
+                               CONVERT(DATETIME2(7), l.NgayHen)) >= @HienTaiVN
+            )
+                THROW 56213, N'Phải xử lý lịch Spa sắp tới trước khi thu hồi phân công.', 1;
+        END;
+
+        DELETE FROM dbo.KTV_CHUYEN_MON
+        WHERE MaKTV = @MaKTV AND MaChuyenMon = @MaChuyenMon;
+
+        COMMIT TRANSACTION;
+        SELECT
+            @MaKTV AS MaKTV,
+            @MaChuyenMon AS MaChuyenMon,
+            @TenChuyenMon AS TenChuyenMon,
+            @HanhDong AS HanhDong,
+            N'Đã gỡ chuyên môn Spa khỏi phân công của kỹ thuật viên.' AS ThongBao;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH;
+END;
+GO

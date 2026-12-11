@@ -211,3 +211,69 @@ test('Empty KPI is explicit; policy search uses displayed names and approval req
     assert.match(text(tree.toJSON()), /Đã tải lại chính sách/);
   } finally { if (tree) await act(async () => tree.unmount()); disconnect?.(); await vite.close(); globalThis.fetch = oldFetch; globalThis.document = oldDocument; }
 });
+
+test('CN18 mở chuyên môn KTV Spa, hiển thị lịch đã đặt bảo vệ và hiện lỗi 56213 khi gỡ', async () => {
+  const oldFetch = globalThis.fetch, oldDocument = globalThis.document;
+  globalThis.document = { body: { style: {} } };
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
+  let tree, disconnect;
+  try {
+    const { default: Page } = await vite.ssrLoadModule('/src/features/bao-cao/BaoCaoPage.jsx');
+    const { AppProvider } = await vite.ssrLoadModule('/src/context/AppContext.jsx');
+    const session = await vite.ssrLoadModule('/src/features/huy-session.js'); disconnect = session.disconnectHuy;
+    let assignedStone = false;
+    globalThis.fetch = async (url, options = {}) => {
+      const p = new URL(url, 'http://local');
+      if (p.pathname.endsWith('/chi-nhanh')) return Response.json({ success: true, data: [{ MaCN: 1, TenCN: 'CN 1' }] });
+      if (p.pathname.endsWith('/huy/session')) return Response.json({ data: { role: 'QuanLy', MaNV: 3, MaCN: 1, HoTen: 'Quản lý thử', TenCN: 'CN 1' } });
+      if (p.pathname.endsWith('/nhan-su-dieu-chuyen')) return Response.json({
+        success: true,
+        nhanSuHienTai: [{ MaNV: 15, HoTen: 'KTV Lan', ChucVu: 'KTV_Spa', Sdt: '0909777222', TenChiNhanhHienTai: 'CN 1', NgayBatDauTaiCNHienTai: '2025-03-01', SoNgayCongTacTaiCN: 200 }],
+        lichSuDieuChuyen: [],
+      });
+      if (p.pathname.endsWith('/nhan-su/15/chuyen-mon-spa') && (!options.method || options.method === 'GET')) {
+        return Response.json({
+          success: true,
+          ktv: { MaKTV: 15, HoTen: 'KTV Lan', TenChiNhanhHienTai: 'CN 1', TrangThaiLamViec: 'DangLamViec' },
+          chuyenMon: [
+            { MaChuyenMon: 1, TenChuyenMon: 'Massage thư giãn toàn thân', LoaiChuyenMon: 'Spa', DaGanChoKTV: true, SoLichSapToi: 1 },
+            { MaChuyenMon: 2, TenChuyenMon: 'Massage đá nóng', LoaiChuyenMon: 'Spa', DaGanChoKTV: assignedStone, SoLichSapToi: 0 },
+          ],
+          lichBaoVe: [{ MaLichSpa: 501, MaChuyenMon: 1, TenChuyenMon: 'Massage thư giãn toàn thân', NgayHen: '2026-12-15', TenCa: 'Ca 17:00', GioBatDau: '17:00', GioKetThuc: '18:00', TrangThai: 'DaDat' }],
+        });
+      }
+      if (p.pathname.endsWith('/nhan-su/15/chuyen-mon-spa') && options.method === 'POST') {
+        const body = JSON.parse(options.body || '{}');
+        if (body.HanhDong === 'Go' && Number(body.MaChuyenMon) === 1) {
+          return Response.json({
+            success: false,
+            code: '56213',
+            message: 'Phải xử lý lịch Spa sắp tới trước khi thu hồi phân công.',
+            error: { code: '56213', message: 'Phải xử lý lịch Spa sắp tới trước khi thu hồi phân công.' }
+          }, { status: 400 });
+        }
+        assignedStone = body.HanhDong === 'Them';
+        return Response.json({ success: true, data: { MaKTV: 15, MaChuyenMon: body.MaChuyenMon, HanhDong: body.HanhDong, ThongBao: 'Đã gán chuyên môn Spa thành công.' } });
+      }
+      throw new Error('Unexpected ' + p.pathname);
+    };
+    await session.connectHuy('manager-token');
+    await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Page))); });
+    const click = async name => act(async () => tree.root.findAllByType('button').find(n => text(n).trim() === name).props.onClick());
+    await click('Nhân sự & Lịch sử');
+    await click('Tra cứu nhân sự');
+    await click('Cập nhật chuyên môn Spa');
+    let content = text(tree.toJSON());
+    assert.match(content, /Điều kiện bảo vệ lịch đã đặt/);
+    assert.match(content, /Đang bảo vệ 1 lịch đã đặt sắp tới/);
+    assert.match(content, /#501/);
+    await click('Gán chuyên môn');
+    content = text(tree.toJSON());
+    assert.match(content, /Đã gán chuyên môn Spa thành công/);
+    assert.match(content, /Massage đá nóngĐang phụ trách/);
+    await click('Gỡ chuyên môn');
+    content = text(tree.toJSON());
+    assert.match(content, /56213/);
+    assert.match(content, /Phải xử lý lịch Spa sắp tới trước khi thu hồi phân công/);
+  } finally { if (tree) await act(async () => tree.unmount()); disconnect?.(); await vite.close(); globalThis.fetch = oldFetch; globalThis.document = oldDocument; }
+});

@@ -21,7 +21,8 @@ import {
   baoCaoLapDayDoanhThu, baoCao12ChiNhanh6Thang,
   dieuChuyenNhanSu, baoCaoHoaHongThang,
   thongKeBanChayCN14, thongKePhanBoHangCN16,
-  danhSachNhanSuVaLichSuCN18, danhSachThietBiVaBaoTriCN19,
+  danhSachNhanSuVaLichSuCN18, traCuuChuyenMonKtvSpa, capNhatChuyenMonKtvSpa,
+  danhSachThietBiVaBaoTriCN19,
   capNhatTrangThaiThietBi, traCuuChinhSachHoaHong,
   lapChinhSachHoaHong, pheDuyetChinhSachHoaHong, chayJobTongHopKB5
 } from './api'
@@ -176,6 +177,12 @@ function BaoCaoContent() {
   })
   const [cn18Data, setCn18Data] = useState(null)
   const [cn18Loading, setCn18Loading] = useState(false)
+  const [ktvModal, setKtvModal] = useState(false)
+  const [selKtv, setSelKtv] = useState(null)
+  const [ktvSpecLoading, setKtvSpecLoading] = useState(false)
+  const [ktvSpecData, setKtvSpecData] = useState(null)
+  const [ktvSpecFeedback, setKtvSpecFeedback] = useState(null)
+  const [ktvSpecSaving, setKtvSpecSaving] = useState(false)
 
   // CN19
   const [cn19Filter, setCn19Filter] = useState({
@@ -225,6 +232,10 @@ function BaoCaoContent() {
       setCn14Data(null)
       setCn16Data(null)
       setCn18Data(null)
+      setKtvModal(false)
+      setSelKtv(null)
+      setKtvSpecData(null)
+      setKtvSpecFeedback(null)
       setCn19Data(null)
       setCsData([])
       // Nếu đang đứng ở tab So sánh 12 Chi nhánh (toàn chuỗi), chuyển về tab báo cáo chi nhánh
@@ -315,6 +326,42 @@ function BaoCaoContent() {
     setCn18Loading(false)
     if (r.success) setCn18Data(r)
     else addToast({ type: 'error', message: r.message || 'Lỗi tải nhân sự chi nhánh', code: r.code })
+  }
+
+  async function openKtvChuyenMon(ns) {
+    setSelKtv(ns)
+    setKtvModal(true)
+    setKtvSpecFeedback(null)
+    setKtvSpecData(null)
+    setKtvSpecLoading(true)
+    const r = await traCuuChuyenMonKtvSpa(ns.MaNV)
+    setKtvSpecLoading(false)
+    if (r.success) setKtvSpecData(r)
+    else setKtvSpecFeedback({ type: 'error', code: r.code, message: r.message || 'Không tải được chuyên môn KTV Spa.' })
+  }
+
+  async function handleCapNhatChuyenMon(cm, hanhDong) {
+    if (!selKtv || ktvSpecSaving) return
+    setKtvSpecSaving(true)
+    setKtvSpecFeedback(null)
+    const r = await capNhatChuyenMonKtvSpa({
+      MaKTV: selKtv.MaNV,
+      MaChuyenMon: cm.MaChuyenMon,
+      HanhDong: hanhDong,
+    })
+    if (!r.success) {
+      setKtvSpecSaving(false)
+      const msg = r.message || 'Không thể cập nhật chuyên môn KTV Spa.'
+      setKtvSpecFeedback({ type: 'error', code: r.code, message: msg })
+      addToast({ type: 'error', message: msg, code: r.code })
+      return
+    }
+    const refreshed = await traCuuChuyenMonKtvSpa(selKtv.MaNV)
+    setKtvSpecSaving(false)
+    if (refreshed.success) setKtvSpecData(refreshed)
+    const okMsg = r.data?.ThongBao || (hanhDong === 'Them' ? 'Đã gán chuyên môn Spa thành công.' : 'Đã gỡ chuyên môn Spa.')
+    setKtvSpecFeedback({ type: 'success', message: okMsg })
+    addToast({ type: 'success', message: okMsg })
   }
 
   async function loadCN19() {
@@ -841,7 +888,15 @@ function BaoCaoContent() {
                       {visibleRows.map(ns => (
                         <tr key={ns.MaNV} className="align-top hover:bg-slate-50">
                           <td className="font-semibold text-slate-800">{ns.HoTen}</td>
-                          <td><span className="inline-flex rounded-lg bg-blue-50 text-blue-700 px-2 py-1 text-[11px] font-medium leading-5">{displayLabel(ns.ChucVu)}</span></td>
+                          <td>
+                            <span className="inline-flex rounded-lg bg-blue-50 text-blue-700 px-2 py-1 text-[11px] font-medium leading-5">{displayLabel(ns.ChucVu)}</span>
+                            {ns.ChucVu === 'KTV_Spa' && (
+                              <button type="button" className="mt-1.5 inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100"
+                                onClick={() => openKtvChuyenMon(ns)}>
+                                Cập nhật chuyên môn Spa
+                              </button>
+                            )}
+                          </td>
                           <td className="whitespace-nowrap tabular-nums">{ns.Sdt}</td>
                           {!staffBranch && <td className="text-slate-600">{ns.TenChiNhanhHienTai}</td>}
                           <td className="whitespace-nowrap tabular-nums">{formatDate(ns.NgayBatDauTaiCNHienTai)}<span className="block text-xs text-slate-500 mt-1">{ns.SoNgayCongTacTaiCN} ngày</span></td>
@@ -1136,6 +1191,74 @@ function BaoCaoContent() {
 
       {/* ══ CN15: Báo cáo tồn kho chi nhánh ══ */}
       {subTab === 10 && <BaoCaoTonKhoTab />}
+
+      {/* Modal Cập nhật Chuyên môn KTV Spa & Bảo vệ lịch đã đặt (CN18) */}
+      <Modal open={ktvModal} onClose={() => setKtvModal(false)} title="Chuyên môn KTV Spa & Bảo vệ lịch đã đặt">
+        {selKtv && (
+          <div className="flex flex-col gap-3">
+            <div className="p-3 bg-slate-50 rounded-xl text-xs text-slate-700">
+              <div>KTV: <strong>{selKtv.HoTen}</strong> (Mã <strong>{selKtv.MaNV}</strong>)</div>
+              <div className="mt-1">Chi nhánh: <strong>{ktvSpecData?.ktv?.TenChiNhanhHienTai || selKtv.TenChiNhanhHienTai}</strong>{ktvSpecData?.ktv?.TrangThaiLamViec ? <> — Trạng thái: <strong>{displayLabel(ktvSpecData.ktv.TrangThaiLamViec)}</strong></> : null}</div>
+            </div>
+            <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
+              <strong>Điều kiện bảo vệ lịch đã đặt (BR-SPA07 · mã 56213):</strong> Chỉ được gỡ chuyên môn khi KTV không còn lịch hẹn Spa ở trạng thái <strong>Đã đặt</strong> sắp tới cần dịch vụ đó.
+            </div>
+            {ktvSpecFeedback && (
+              <div role={ktvSpecFeedback.type === 'error' ? 'alert' : 'status'}
+                className={`p-3 rounded-xl text-xs border ${ktvSpecFeedback.type === 'error' ? 'bg-red-50 border-red-200 text-red-800' : 'bg-emerald-50 border-emerald-200 text-emerald-800'}`}>
+                {ktvSpecFeedback.code && <code className="mr-1.5 bg-white/80 px-1.5 py-0.5 rounded font-semibold">{ktvSpecFeedback.code}</code>}
+                <span>{ktvSpecFeedback.message}</span>
+              </div>
+            )}
+            {ktvSpecLoading && <p role="status" className="text-xs text-slate-500">Đang tải danh mục chuyên môn và lịch bảo vệ…</p>}
+            {!ktvSpecLoading && ktvSpecData && (
+              <>
+                <div className="flex flex-col gap-2">
+                  {(ktvSpecData.chuyenMon || []).map(cm => {
+                    const assigned = cm.DaGanChoKTV === true || cm.DaGanChoKTV === 1 || cm.DaGanChoKTV === '1'
+                    const protectedCount = Number(cm.SoLichSapToi || 0)
+                    return (
+                      <div key={cm.MaChuyenMon} className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-white">
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-slate-800">{cm.TenChuyenMon}</div>
+                          <div className="flex flex-wrap gap-1.5 mt-1">
+                            <span className={`px-2 py-0.5 rounded text-[11px] font-medium ${assigned ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>
+                              {assigned ? 'Đang phụ trách' : 'Chưa phân công'}
+                            </span>
+                            <span className={`px-2 py-0.5 rounded text-[11px] font-medium ${protectedCount > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-50 text-slate-500'}`}>
+                              {protectedCount > 0 ? `Đang bảo vệ ${protectedCount} lịch đã đặt sắp tới` : 'Sạch lịch sắp tới'}
+                            </span>
+                          </div>
+                        </div>
+                        <button type="button" disabled={ktvSpecSaving}
+                          onClick={() => handleCapNhatChuyenMon(cm, assigned ? 'Go' : 'Them')}
+                          className={`shrink-0 h-8 px-3 rounded-lg text-xs font-medium whitespace-nowrap ${assigned ? 'bg-red-50 text-red-700 border border-red-200 hover:bg-red-100' : 'bg-emerald-600 text-white hover:bg-emerald-700'}`}>
+                          {assigned ? 'Gỡ chuyên môn' : 'Gán chuyên môn'}
+                        </button>
+                      </div>
+                    )
+                  })}
+                </div>
+                {(ktvSpecData.lichBaoVe || []).length > 0 && (
+                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    <div className="font-semibold text-slate-700 mb-1.5">Lịch Spa đã đặt sắp tới đang bảo vệ ({ktvSpecData.lichBaoVe.length}):</div>
+                    <ul className="flex flex-col gap-1 text-slate-600">
+                      {ktvSpecData.lichBaoVe.map(lich => (
+                        <li key={lich.MaLichSpa}>
+                          #{lich.MaLichSpa} · {formatDate(lich.NgayHen)} · {lich.TenCa} ({lich.GioBatDau}–{lich.GioKetThuc}) · <strong>{lich.TenChuyenMon}</strong>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </>
+            )}
+            <div className="flex gap-2 mt-2">
+              <button type="button" className="btn-secondary flex-1" onClick={() => setKtvModal(false)}>Đóng</button>
+            </div>
+          </div>
+        )}
+      </Modal>
 
       {/* Modal Cập nhật Thiết bị (CN19) */}
       <Modal open={tbModal} onClose={() => setTbModal(false)} title="Cập nhật Tình trạng Thiết bị">
