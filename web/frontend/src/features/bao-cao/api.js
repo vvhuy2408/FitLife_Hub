@@ -7,7 +7,7 @@ import { apiRequest } from '../auth-session'
 import {
   MOCK_12_CHI_NHANH, MOCK_TOP_GOI, MOCK_CHECKIN_KHUNG_GIO, MOCK_HOA_HONG, MOCK_NHAN_SU,
   MOCK_BAN_CHAY_CN14, MOCK_PHAN_BO_HANG_CN16, MOCK_NHAN_SU_LICH_SU_CN18,
-  MOCK_THIET_BI_CN19, MOCK_CHINH_SACH_HOA_HONG
+  MOCK_KTV_CHUYEN_MON_SPA, MOCK_THIET_BI_CN19, MOCK_CHINH_SACH_HOA_HONG
 } from '../../mock'
 
 const delay = (ms = 300) => new Promise(r => setTimeout(r, ms))
@@ -154,6 +154,32 @@ export async function danhSachNhanSuVaLichSuCN18({ MaCN, MaNV_CanXem, CheDoXem =
     ...(MaNV_CanXem ? { MaNV_CanXem } : {}), CheDoXem
   })
   return reportRequest(`/bao-cao/nhan-su-dieu-chuyen?${params}`)
+}
+
+/** CN18 (bổ sung) — sp_TraCuuChuyenMonKtvSpa */
+export async function traCuuChuyenMonKtvSpa(maKTV) {
+  if (USE_MOCK) {
+    await delay()
+    return { success: true, ...MOCK_KTV_CHUYEN_MON_SPA }
+  }
+  return reportRequest(`/bao-cao/nhan-su/${encodeURIComponent(maKTV)}/chuyen-mon-spa`)
+}
+
+/** CN18 (bổ sung) — sp_CapNhatChuyenMonKtvSpa */
+export async function capNhatChuyenMonKtvSpa({ MaKTV, MaChuyenMon, HanhDong }) {
+  if (USE_MOCK) {
+    await delay()
+    const target = MOCK_KTV_CHUYEN_MON_SPA.chuyenMon.find(item => item.MaChuyenMon === Number(MaChuyenMon))
+    if (HanhDong === 'Go' && target && target.SoLichSapToi > 0) {
+      return { success: false, code: '56213', message: 'Phải xử lý lịch Spa sắp tới trước khi thu hồi phân công.' }
+    }
+    if (target) target.DaGanChoKTV = HanhDong === 'Them'
+    return { success: true, data: { MaKTV, MaChuyenMon, HanhDong, ThongBao: HanhDong === 'Them' ? 'Đã gán chuyên môn Spa thành công.' : 'Đã gỡ chuyên môn Spa khỏi phân công.' } }
+  }
+  return reportRequest(`/bao-cao/nhan-su/${encodeURIComponent(MaKTV)}/chuyen-mon-spa`, {
+    method: 'POST',
+    body: { MaChuyenMon, HanhDong },
+  })
 }
 
 /** CN19 — sp_DanhSachThietBiVaBaoTri */

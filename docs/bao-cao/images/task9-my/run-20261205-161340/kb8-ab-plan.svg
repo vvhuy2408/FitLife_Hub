@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="476" viewBox="0 0 1160 476" role="img" aria-labelledby="title desc">
+  <title id="title">KB8 — trích operator truy cập HOA_DON trong Actual Plan A/B</title>
+  <desc id="desc">Hình dựng từ bộ đếm XML của lượt đo ngày 05/12/2026 (run-20261205-161340). Không phải ảnh SSMS hoặc toàn bộ cây plan.</desc>
+  <style>text{font-family:Arial,'Segoe UI',sans-serif;fill:#0f172a}.heading{font-size:25px;font-weight:700}.subtitle{font-size:17px;fill:#475569}.variant{font-size:19px;font-weight:700}.operation{font-size:23px;font-weight:700}.index{font-family:Consolas,monospace;font-size:16px}.metric{font-size:19px}.small{font-size:14px;fill:#64748b}.foot{font-size:15px;fill:#475569}</style>
+  <rect width="1160" height="476" fill="#f8fafc"/>
+  <text x="24" y="40" class="heading">KB8 · Actual Plan: quét HOA_DON trước/sau Partition + NCCI</text>
+  <text x="24" y="76" class="subtitle">Báo cáo 12 chi nhánh 6 tháng (2026-05-01 .. 2026-10-31); nhánh bán trực tiếp của stmt2 (lượt 1).</text>
+  <g transform="translate(24 112)">
+    <rect width="544" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="38" class="variant" fill="#9a3412">Pha A · stmt2 · Node 18 (Cost stmt2 = 17,09)</text>
+    <text x="24" y="76" class="operation">Clustered Index Scan</text>
+    <text x="24" y="106" class="index">[HOA_DON].[PK_HOA_DON] · DOP = 6</text>
+    <line x1="24" y1="126" x2="520" y2="126" stroke="#e2e8f0"/>
+    <text x="24" y="160" class="metric">ActualRowsRead: 805.901 (toàn bảng)</text>
+    <text x="24" y="194" class="metric">ActualRows: 192.320</text>
+    <text x="24" y="228" class="metric">ActualLogicalReads: 9.354 (×2 nhánh = 18.708)</text>
+    <text x="24" y="256" class="small">stmt3 đọc thêm CHI_TIET_HOA_DON PK: 5.237 reads</text>
+  </g>
+  <g transform="translate(592 112)">
+    <rect width="544" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="24" y="38" class="variant" fill="#047857">Pha B · stmt2 · Node 18 (Cost stmt2 = 3,44)</text>
+    <text x="24" y="76" class="operation">Columnstore Index Scan (Batch)</text>
+    <text x="24" y="106" class="index">[HOA_DON].[NCCI_HOA_DON_BaoCao] · DOP = 1</text>
+    <line x1="24" y1="126" x2="520" y2="126" stroke="#e2e8f0"/>
+    <text x="24" y="160" class="metric">PartitionsAccessed: 7 / 38 (Range 29..35)</text>
+    <text x="24" y="194" class="metric">ActualRows: 192.320 · SegmentReads: 7</text>
+    <text x="24" y="228" class="metric">Regular Reads: 0 (LOB trong IO stmt2: 1.529)</text>
+    <text x="24" y="256" class="small">XML không có ActualRowsRead; stmt3 CTHD index: 1.282 reads</text>
+  </g>
+  <text x="24" y="420" class="foot">Nguồn: run-20261205-161340 · KB8_run1_A_stmt2 &amp; KB8_run1_B_stmt2 · 05/12/2026</text>
+  <text x="24" y="450" class="foot">Chỉ số thuộc operator được trích; trung vị toàn thủ tục (36.718 regular -&gt; 4.628 regular + 1.876 LOB) ở bảng thực nghiệm.</text>
+</svg>

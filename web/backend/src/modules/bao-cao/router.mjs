@@ -163,6 +163,37 @@ export function createBaoCaoRouter({ repository, sessionRepository, authenticate
     }
   });
 
+  // 7b. CN18 (bổ sung): Tra cứu & cập nhật chuyên môn KTV Spa kèm lịch bảo vệ
+  router.get('/nhan-su/:maKTV/chuyen-mon-spa', async (req, res, next) => {
+    try {
+      const data = await repository.getChuyenMonKtvSpaCN18({
+        MaNV: req.principal.maNV,
+        MaKTV: id(req.params.maKTV, true)
+      });
+      res.json({ success: true, ...data });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  router.post('/nhan-su/:maKTV/chuyen-mon-spa', async (req, res, next) => {
+    try {
+      const { MaChuyenMon, HanhDong } = req.body || {};
+      if (!['Them', 'Go'].includes(HanhDong)) {
+        throw new ApiError(400, 'VALIDATION_ERROR', 'Hành động cập nhật chuyên môn phải là Them hoặc Go.');
+      }
+      const data = await repository.capNhatChuyenMonKtvSpa({
+        MaNV: req.principal.maNV,
+        MaKTV: id(req.params.maKTV, true),
+        MaChuyenMon: id(MaChuyenMon, true),
+        HanhDong
+      });
+      res.json({ success: true, data });
+    } catch (err) {
+      next(err);
+    }
+  });
+
   // 8. CN19: Danh sách thiết bị và tình trạng bảo trì
   router.get('/thiet-bi', async (req, res, next) => {
     try {

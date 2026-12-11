@@ -33,19 +33,19 @@ DECLARE @MaDK_Test INT = 99991;
 DECLARE @MaHD_Test INT = 99991;
 DECLARE @MaNV_Duyet INT = 1;
 
--- 1. Đảm bảo có chức vụ HLV, Quản lý và chi nhánh
+-- 1. Đảm bảo có chức vụ HLV, Giám đốc và chi nhánh
 IF NOT EXISTS (SELECT 1 FROM dbo.CHUC_VU WHERE TenCV = N'HLV')
 BEGIN
     INSERT INTO dbo.CHUC_VU (TenCV, HeSoLuong) VALUES (N'HLV', 1.2);
 END;
 
-IF NOT EXISTS (SELECT 1 FROM dbo.CHUC_VU WHERE TenCV = N'QuanLy')
+IF NOT EXISTS (SELECT 1 FROM dbo.CHUC_VU WHERE TenCV = N'GiamDoc')
 BEGIN
-    INSERT INTO dbo.CHUC_VU (TenCV, HeSoLuong) VALUES (N'QuanLy', 2.0);
+    INSERT INTO dbo.CHUC_VU (TenCV, HeSoLuong) VALUES (N'GiamDoc', 2.5);
 END;
 
 DECLARE @MaCV_HLV INT = (SELECT TOP 1 MaChucVu FROM dbo.CHUC_VU WHERE TenCV = N'HLV');
-DECLARE @MaCV_QuanLy INT = (SELECT TOP 1 MaChucVu FROM dbo.CHUC_VU WHERE TenCV = N'QuanLy');
+DECLARE @MaCV_GiamDoc INT = (SELECT TOP 1 MaChucVu FROM dbo.CHUC_VU WHERE TenCV = N'GiamDoc');
 
 IF NOT EXISTS (SELECT 1 FROM dbo.CHI_NHANH WHERE MaCN = @MaCN1)
 BEGIN
@@ -78,17 +78,17 @@ DELETE FROM dbo.HOI_VIEN WHERE MaHV = @MaHV_Test;
 
 DELETE FROM dbo.CHINH_SACH_HOA_HONG WHERE MaCN IN (@MaCN1, @MaCN2) AND LoaiGoi = N'GoiPT_Test';
 
--- 3. Tạo nhân sự duyệt có chức vụ Quản lý (nếu chưa có)
+-- 3. Tạo nhân sự duyệt có chức vụ Giám đốc (nếu chưa có)
 IF NOT EXISTS (SELECT 1 FROM dbo.NHAN_SU WHERE MaNV = @MaNV_Duyet)
 BEGIN
     SET IDENTITY_INSERT dbo.NHAN_SU ON;
     INSERT INTO dbo.NHAN_SU (MaNV, HoTen, NgaySinh, GioiTinh, Sdt, Email, CCCD, MaChucVu, MaCN_HienTai, LuongCoBan, NgayVaoLam)
-    VALUES (@MaNV_Duyet, N'Nguyễn Quản Lý', '1985-05-10', N'Nam', '0909000001', 'quanly@fitlife.vn', '079085000001', @MaCV_QuanLy, @MaCN1, 20000000, '2020-01-01');
+    VALUES (@MaNV_Duyet, N'Nguyễn Giám Đốc', '1985-05-10', N'Nam', '0909000001', 'giamdoc@fitlife.vn', '079085000001', @MaCV_GiamDoc, @MaCN1, 20000000, '2020-01-01');
     SET IDENTITY_INSERT dbo.NHAN_SU OFF;
 END
 ELSE
 BEGIN
-    UPDATE dbo.NHAN_SU SET MaChucVu = @MaCV_QuanLy WHERE MaNV = @MaNV_Duyet;
+    UPDATE dbo.NHAN_SU SET MaChucVu = @MaCV_GiamDoc WHERE MaNV = @MaNV_Duyet;
 END;
 
 -- 4. Tạo PT thử nghiệm

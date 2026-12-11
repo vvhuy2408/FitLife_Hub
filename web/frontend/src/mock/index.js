@@ -154,11 +154,24 @@ export const MOCK_NHAN_SU_LICH_SU_CN18 = {
   tongQuan: { PhamViTraCuu: 'FitLife Quận 1', TongNhanSuHienTai: 28, SoLuongPT: 12, SoLuongKTVSpa: 6, SoLuongLeTan: 8, SoLuongQuanLy: 2, SoLuongKhac: 0 },
   nhanSuHienTai: [
     { MaNV: 77704, HoTen: 'Võ Văn Thắng', GioiTinh: 'Nam', NgaySinh: '1996-08-14', Sdt: '0909123456', Email: 'thang.vo@fitlife.vn', ChucVu: 'PT', TenChiNhanhHienTai: 'FitLife Quận 1', NgayVaoLam: '2025-01-15', LuongCoBan: 12000000, NgayBatDauTaiCNHienTai: '2026-10-15', SoNgayCongTacTaiCN: 41, NguoiDuyetDieuChuyenGannhat: 'Ban Giám đốc' },
+    { MaNV: 15, HoTen: 'Trần Ngọc Lan', GioiTinh: 'Nữ', NgaySinh: '1998-05-12', Sdt: '0909777222', Email: 'lan.tran@fitlife.vn', ChucVu: 'KTV_Spa', TenChiNhanhHienTai: 'FitLife Quận 1', NgayVaoLam: '2025-03-01', LuongCoBan: 11000000, NgayBatDauTaiCNHienTai: '2025-03-01', SoNgayCongTacTaiCN: 649, NguoiDuyetDieuChuyenGannhat: 'Hệ thống ban đầu' },
     { MaNV: 2, HoTen: 'Lê Văn Quản Lý', GioiTinh: 'Nam', NgaySinh: '1990-03-20', Sdt: '0909888111', Email: 'quanly.q1@fitlife.vn', ChucVu: 'QuanLy', TenChiNhanhHienTai: 'FitLife Quận 1', NgayVaoLam: '2024-06-01', LuongCoBan: 25000000, NgayBatDauTaiCNHienTai: '2024-06-01', SoNgayCongTacTaiCN: 908, NguoiDuyetDieuChuyenGannhat: 'Ban Giám đốc' },
   ],
   lichSuDieuChuyen: [
     { MaDieuChuyen: 101, MaNV: 77704, HoTenNV: 'Võ Văn Thắng', ChucVu: 'PT', MaChiNhanh: 1, TenChiNhanh: 'FitLife Quận 1', NgayBatDau: '2026-10-15', NgayKetThuc: null, LaBanGhiDangMo: 1, SoNgayCongTacTrongKy: 41, HoTenNguoiDuyet: 'Trần Ban Giám Đốc', TrangThaiGiaiDoan: 'Đang công tác tại đây', PhanLoaiLichSu: 'HienTai' },
     { MaDieuChuyen: 92, MaNV: 77704, HoTenNV: 'Võ Văn Thắng', ChucVu: 'PT', MaChiNhanh: 2, TenChiNhanh: 'FitLife Quận 7', NgayBatDau: '2026-01-15', NgayKetThuc: '2026-10-14', LaBanGhiDangMo: 0, SoNgayCongTacTrongKy: 272, HoTenNguoiDuyet: 'Trần Ban Giám Đốc', TrangThaiGiaiDoan: 'Giai đoạn công tác trước', PhanLoaiLichSu: 'ChiNhanhKhac' },
+  ],
+};
+
+export const MOCK_KTV_CHUYEN_MON_SPA = {
+  ktv: { MaKTV: 15, HoTen: 'Trần Ngọc Lan', Sdt: '0909777222', ChucVu: 'KTV_Spa', MaChiNhanhHienTai: 1, TenChiNhanhHienTai: 'FitLife Quận 1', TrangThaiLamViec: 'DangLamViec' },
+  chuyenMon: [
+    { MaChuyenMon: 1, TenChuyenMon: 'Massage thư giãn toàn thân', LoaiChuyenMon: 'Spa', DaGanChoKTV: true, SoLichSapToi: 1 },
+    { MaChuyenMon: 2, TenChuyenMon: 'Massage đá nóng', LoaiChuyenMon: 'Spa', DaGanChoKTV: true, SoLichSapToi: 0 },
+    { MaChuyenMon: 3, TenChuyenMon: 'Chăm sóc da & phục hồi cơ', LoaiChuyenMon: 'Spa', DaGanChoKTV: false, SoLichSapToi: 0 },
+  ],
+  lichBaoVe: [
+    { MaLichSpa: 501, MaChuyenMon: 1, TenChuyenMon: 'Massage thư giãn toàn thân', NgayHen: '2026-12-15', MaCa: 5, TenCa: 'Ca 17:00', GioBatDau: '17:00', GioKetThuc: '18:00', TrangThai: 'DaDat' },
   ],
 };
 

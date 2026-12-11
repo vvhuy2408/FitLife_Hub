@@ -208,5 +208,31 @@ export function createBaoCaoRepository(pool, sql) {
       const res = await req.execute('dbo.sp_CapNhatBangTongHopKB5');
       return (res.recordset || [])[0] || null;
     },
+
+    // CN18 (bổ sung): Tra cứu chuyên môn KTV Spa & lịch bảo vệ sắp tới
+    async getChuyenMonKtvSpaCN18({ MaNV, MaKTV }) {
+      const req = request()
+        .input('MaNV', sql.Int, MaNV)
+        .input('MaKTV', sql.Int, MaKTV);
+
+      const res = await req.execute('dbo.sp_TraCuuChuyenMonKtvSpa');
+      return {
+        ktv: (res.recordsets[0] || [])[0] || null,
+        chuyenMon: res.recordsets[1] || [],
+        lichBaoVe: res.recordsets[2] || [],
+      };
+    },
+
+    // CN18 (bổ sung): Gán / gỡ chuyên môn KTV Spa (trigger 56213 bảo vệ lịch DaDat sắp tới)
+    async capNhatChuyenMonKtvSpa({ MaNV, MaKTV, MaChuyenMon, HanhDong }) {
+      const req = request()
+        .input('MaNV', sql.Int, MaNV)
+        .input('MaKTV', sql.Int, MaKTV)
+        .input('MaChuyenMon', sql.Int, MaChuyenMon)
+        .input('HanhDong', sql.NVarChar(20), HanhDong);
+
+      const res = await req.execute('dbo.sp_CapNhatChuyenMonKtvSpa');
+      return (res.recordset || [])[0] || null;
+    },
   };
 }

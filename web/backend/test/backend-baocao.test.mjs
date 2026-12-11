@@ -51,6 +51,23 @@ const fakeRepo = {
     if (sqlFailure) throw sqlFailure;
     return { tongQuan: { TongNhanSu: 15 }, nhanSuHienTai: [{ MaNV: 1, HoTen: 'NV A' }], lichSuDieuChuyen: [] };
   },
+  getChuyenMonKtvSpaCN18: async (args) => {
+    calls.push({ method: 'getChuyenMonKtvSpaCN18', args });
+    if (sqlFailure) throw sqlFailure;
+    return {
+      ktv: { MaKTV: args.MaKTV, HoTen: 'KTV Spa A', TenChiNhanhHienTai: 'CN02', TrangThaiLamViec: 'DangLamViec' },
+      chuyenMon: [
+        { MaChuyenMon: 1, TenChuyenMon: 'Massage thư giãn toàn thân', LoaiChuyenMon: 'Spa', DaGanChoKTV: true, SoLichSapToi: 1 },
+        { MaChuyenMon: 2, TenChuyenMon: 'Massage đá nóng', LoaiChuyenMon: 'Spa', DaGanChoKTV: false, SoLichSapToi: 0 },
+      ],
+      lichBaoVe: [{ MaLichSpa: 99, MaChuyenMon: 1, TenChuyenMon: 'Massage thư giãn toàn thân', NgayHen: '2026-12-15', TenCa: 'Ca 17:00', GioBatDau: '17:00', GioKetThuc: '18:00', TrangThai: 'DaDat' }],
+    };
+  },
+  capNhatChuyenMonKtvSpa: async (args) => {
+    calls.push({ method: 'capNhatChuyenMonKtvSpa', args });
+    if (sqlFailure) throw sqlFailure;
+    return { MaKTV: args.MaKTV, MaChuyenMon: args.MaChuyenMon, HanhDong: args.HanhDong, ThongBao: 'Cập nhật thành công' };
+  },
   getThietBiVaBaoTriCN19: async (args) => {
     calls.push({ method: 'getThietBiVaBaoTriCN19', args });
     if (sqlFailure) throw sqlFailure;
@@ -311,4 +328,32 @@ test('Branch catalogue is scoped by the authenticated role, ignoring a forged ma
   assert.equal((await api('/chi-nhanh?MaCN=12', { actor: 'ql' })).status, 200);
   assert.equal(calls.at(-1).args, 2);
   assert.equal((await api('/chi-nhanh', { actor: 'banHang' })).status, 403);
+});
+
+test('CN18 bổ sung: tra cứu và cập nhật chuyên môn KTV Spa, bảo toàn lỗi 56213 bảo vệ lịch đã đặt', async () => {
+  const view = await api('/nhan-su/7/chuyen-mon-spa', { actor: 'ql' });
+  assert.equal(view.status, 200);
+  assert.equal(view.body.success, true);
+  assert.equal(view.body.chuyenMon.length, 2);
+  assert.equal(view.body.lichBaoVe.length, 1);
+  assert.deepEqual(calls.at(-1).args, { MaNV: 5, MaKTV: 7 });
+
+  const invalid = await api('/nhan-su/7/chuyen-mon-spa', {
+    method: 'POST', actor: 'ql', body: { MaChuyenMon: 1, HanhDong: 'XoaHet' }
+  });
+  assert.equal(invalid.status, 400);
+
+  const add = await api('/nhan-su/7/chuyen-mon-spa', {
+    method: 'POST', actor: 'ql', body: { MaChuyenMon: 2, HanhDong: 'Them' }
+  });
+  assert.equal(add.status, 200);
+  assert.deepEqual(calls.at(-1).args, { MaNV: 5, MaKTV: 7, MaChuyenMon: 2, HanhDong: 'Them' });
+
+  sqlFailure = { number: 56213, message: 'Phải xử lý lịch Spa sắp tới trước khi thu hồi phân công.' };
+  const blocked = await api('/nhan-su/7/chuyen-mon-spa', {
+    method: 'POST', actor: 'ql', body: { MaChuyenMon: 1, HanhDong: 'Go' }
+  });
+  assert.equal(blocked.status, 400);
+  assert.equal(blocked.body.code, '56213');
+  assert.equal(blocked.body.message, 'Phải xử lý lịch Spa sắp tới trước khi thu hồi phân công.');
 });

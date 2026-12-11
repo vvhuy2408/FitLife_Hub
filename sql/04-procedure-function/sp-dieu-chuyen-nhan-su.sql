@@ -1,9 +1,9 @@
-﻿
+
 CREATE OR ALTER PROCEDURE dbo.sp_DieuChuyenNhanSu
     @MaNV               INT,            -- Mã nhân sự cần điều chuyển (PK trong NHAN_SU)
     @MaCN_Moi           INT,            -- Mã chi nhánh tiếp nhận công tác mới
     @NgayBatDau_Moi     DATE,           -- Ngày bắt đầu làm việc tại chi nhánh mới
-    @MaNV_Duyet         INT             -- Mã nhân sự phê duyệt quyết định (Ban Giám đốc hoặc Quản lý có thẩm quyền)
+    @MaNV_Duyet         INT             -- Mã nhân sự phê duyệt quyết định (Ban Giám đốc có thẩm quyền)
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -43,7 +43,7 @@ BEGIN
             THROW 54003, N'[E4-03] Mã nhân sự cần điều chuyển (@MaNV) không tồn tại trong hệ thống.', 1;
         END;
 
-        -- 2.2. Kiểm tra nhân sự phê duyệt quyết định: không tự duyệt và phải có thẩm quyền (Giám đốc / Quản lý)
+        -- 2.2. Kiểm tra nhân sự phê duyệt quyết định: không tự duyệt và phải có thẩm quyền (Ban Giám đốc)
         IF @MaNV_Duyet = @MaNV
         BEGIN
             THROW 54008, N'Người duyệt điều chuyển (@MaNV_Duyet) không được trùng với nhân sự cần điều chuyển.', 1;
@@ -60,9 +60,9 @@ BEGIN
             THROW 54004, N'[E4-04] Người duyệt điều chuyển (@MaNV_Duyet) không tồn tại trong hệ thống.', 1;
         END;
 
-        IF @TenCVDuyet NOT IN (N'GiamDoc', N'QuanLy')
+        IF @TenCVDuyet NOT IN (N'GiamDoc')
         BEGIN
-            THROW 54004, N'[E4-04] Người duyệt điều chuyển (@MaNV_Duyet) không đủ thẩm quyền (chỉ Giám đốc hoặc Quản lý chi nhánh mới có quyền phê duyệt).', 1;
+            THROW 54004, N'[E4-04] Người duyệt điều chuyển (@MaNV_Duyet) không đủ thẩm quyền (chỉ Giám đốc mới có quyền phê duyệt).', 1;
         END;
 
         -- 2.3. Kiểm tra chi nhánh tiếp nhận mới có tồn tại và đang hoạt động hay không
