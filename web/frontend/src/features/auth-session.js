@@ -3,7 +3,7 @@ import { createApiClient } from './api-client.mjs'
 import { USE_COMMON_AUTH } from './auth-mode'
 // Tương thích cấu hình token của các bản demo cũ.
 const mockMode = import.meta.env.VITE_API_USE_MOCK ?? import.meta.env.VITE_HUY_USE_MOCK
-const baseUrl = import.meta.env.VITE_API_URL ?? import.meta.env.VITE_HUY_API_URL ?? '/api'
+const baseUrl = (import.meta.env.VITE_API_URL ?? import.meta.env.VITE_HUY_API_URL) || '/api'
 export const USE_API_MOCK = !USE_COMMON_AUTH && mockMode === 'true'
 let session = null
 let generation = 0
