@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Banknote, CreditCard, QrCode } from 'lucide-react'
 import Modal from '../../components/Modal'
 
-// Bước xác nhận thu tiền trước khi lập hóa đơn (Quyên, dùng cho màn bán gói và bán lẻ).
+// Bước xác nhận thu tiền trước khi lập hóa đơn (dùng cho màn bán gói và bán lẻ).
 // Mô hình CSDL hiện có chỉ ghi HOA_DON khi thanh toán đã thành công, nên web phải để
 // nhân viên xác nhận đã thu tiền rồi mới gọi API. Thông tin ở bước này (tiền khách đưa,
 // xác nhận POS/VNPay) chỉ hiển thị, không lưu vào CSDL vì schema không có cột tương ứng.

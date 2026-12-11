@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Activity, Calendar, Pencil, Plus, Target } from 'lucide-react'
 import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
-import { useHuySession } from '../huy-session'
+import { useAuthSession } from '../auth-session'
 import { getPtSession, getMucTieuTapLuyen, taoMucTieuTapLuyen, capNhatMucTieuTapLuyen } from '../hoi-vien/api-pt'
 import { formatDate } from '../../utils/formatDate'
 
@@ -26,7 +26,7 @@ function weightGuidance(current, target) {
 
 export default function MucTieuTapLuyenTab({ accountKey }) {
   const { currentAccount, commonAuth } = useApp()
-  const login = useHuySession()
+  const login = useAuthSession()
   const owner = accountKey ?? `${currentAccount?.id}-${currentAccount?.MaHV}-${commonAuth ? login?.generation : ''}`
   return <GoalWorkspace key={owner} />
 }

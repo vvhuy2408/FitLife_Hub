@@ -1,6 +1,6 @@
 import CompactList from '../../components/CompactList'
 import React, { useEffect, useState } from 'react'
-import { huyRequest } from '../huy-session'
+import { apiRequest } from '../auth-session'
 
 const labels = { LeTan: 'Lễ tân', PT: 'PT', QuanLy: 'Quản lý chi nhánh', NhanVienBanHang: 'Nhân viên bán hàng' }
 
@@ -13,7 +13,7 @@ export default function StaffAccountsPage() {
 
   useEffect(() => {
     const controller = new AbortController()
-    huyRequest('/auth/staff-accounts', { signal: controller.signal })
+    apiRequest('/auth/staff-accounts', { signal: controller.signal })
       .then(({ data }) => { if (!controller.signal.aborted) setAccounts(data) })
       .catch(err => { if (!controller.signal.aborted) setError(err.message) })
     return () => controller.abort()
@@ -23,7 +23,7 @@ export default function StaffAccountsPage() {
     setPending(true)
     setError('')
     try {
-      const { data } = await huyRequest(`/auth/staff-accounts/${encodeURIComponent(selected.username)}/reset-password`,
+      const { data } = await apiRequest(`/auth/staff-accounts/${encodeURIComponent(selected.username)}/reset-password`,
         { method: 'POST' })
       setIssued({ username: selected.username, password: data.password })
       setSelected(null)

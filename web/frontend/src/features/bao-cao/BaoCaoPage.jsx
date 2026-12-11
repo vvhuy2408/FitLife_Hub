@@ -14,8 +14,8 @@ import {
 import { useApp } from '../../context/AppContext'
 import StatCard from '../../components/StatCard'
 import Modal from '../../components/Modal'
-import HuyConnection from '../HuyConnection'
-import { useHuySession } from '../huy-session'
+import TokenConnection from '../TokenConnection'
+import { useAuthSession } from '../auth-session'
 import {
   USE_MOCK, getChiNhanhBaoCao, getDanhSachNhanSu,
   baoCaoLapDayDoanhThu, baoCao12ChiNhanh6Thang,
@@ -78,12 +78,12 @@ function singleBranchName(rows, field) {
 
 export default function BaoCaoPage() {
   const { currentAccount } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   const connected = session?.account.id === currentAccount.id &&
     ['GiamDoc', 'QuanLy'].includes(session.account.role)
   return (
     <div className="flex flex-col gap-4">
-      <HuyConnection sessionPath="/bao-cao/session" useMock={USE_MOCK} />
+      <TokenConnection sessionPath="/bao-cao/session" useMock={USE_MOCK} />
       {(USE_MOCK || connected) && <BaoCaoContent key={session?.generation ?? currentAccount.id} />}
     </div>
   )

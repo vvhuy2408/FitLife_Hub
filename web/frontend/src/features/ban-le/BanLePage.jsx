@@ -2,12 +2,12 @@ import { formatDateTime } from '../../utils/formatDate'
 import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { Search, ShoppingBag, Package, Tag, CreditCard, CheckCircle, User, FileText, Trash2, AlertTriangle, X } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
-import HuyConnection from '../HuyConnection'
-import { useHuySession } from '../huy-session'
+import TokenConnection from '../TokenConnection'
+import { useAuthSession } from '../auth-session'
 import { traCuuTonKho, timHoiVien, voucherDungDuoc, lapHoaDonBanLe, xemHoaDon } from './api'
 import XacNhanThanhToan from '../thanh-toan/XacNhanThanhToan'
 
-// Màn bán lẻ sản phẩm tại quầy (Quyên, CN11). Nối API /api/ban-le → sp_TraCuuTonKho, sp_LapHoaDonBanLe.
+// Màn bán lẻ sản phẩm tại quầy (CN11). Nối API /api/ban-le → sp_TraCuuTonKho, sp_LapHoaDonBanLe.
 // Chi nhánh và người lập lấy từ token nhân viên bán hàng, không nhập trên form (BR-BILL02).
 // Giao diện chỉ hiện thông tin người bán cần; mã kỹ thuật (MaSP, MaHV, MaDoi...) chỉ dùng khi gọi API.
 const PT_METHODS = ['TienMat', 'The', 'VNPay']
@@ -44,7 +44,7 @@ export function moTaThieuTon(message, tenTheoMa) {
 
 export default function BanLePage() {
   const { addToast, setApiLatency, currentAccount } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   const connected = session?.account.id === currentAccount.id
   const account = session?.account
   const isNV = connected && account?.role === 'NhanVienBanHang'
@@ -229,7 +229,7 @@ export default function BanLePage() {
   if (!isNV) {
     return (
       <div className="flex flex-col gap-4 max-w-2xl">
-        <HuyConnection />
+        <TokenConnection />
         {connected && <div className="card p-4 text-sm text-amber-700">Chức năng này dành cho nhân viên bán hàng.</div>}
       </div>
     )
@@ -237,7 +237,7 @@ export default function BanLePage() {
 
   return (
     <div className="flex flex-col gap-4 h-full">
-      <HuyConnection />
+      <TokenConnection />
       <div className="flex gap-6 flex-1 min-h-0">
       {/* ── Cột trái ── */}
       <div className="flex-[65] flex flex-col gap-4 min-w-0 overflow-y-auto">

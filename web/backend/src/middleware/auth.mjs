@@ -11,7 +11,7 @@ export function validateIdentities(identities) {
   return identities.map(identity => {
     const idField = { HoiVien: 'maHV', PT: 'maHLV', LeTan: 'maNV', QuanLy: 'maNV', NhanVienBanHang: 'maNV', GiamDoc: 'maNV', ThietBi: 'maThietBi' }[identity.role];
     const id = idField && identity[idField];
-    // NhanVienBanHang: thêm cho màn bán lẻ CN11 (Quyên, 27/11/2026).
+    // NhanVienBanHang: thêm cho màn bán lẻ CN11.
     const branchScoped = ['LeTan', 'QuanLy', 'NhanVienBanHang'].includes(identity.role);
     if (!idField || !Number.isInteger(id) || id <= 0 || id > 2147483647 ||
         (branchScoped && (!Number.isInteger(identity.maCN) || identity.maCN <= 0 || identity.maCN > 2147483647)) ||

@@ -1,6 +1,6 @@
 import { Router, json } from 'express';
 import { ApiError } from '../../utils/api-errors.mjs';
-import { id } from '../../utils/huy-validation.mjs';
+import { id } from '../../utils/request-validation.mjs';
 
 function requireDirector(req, _res, next) {
   if (req.principal.role !== 'GiamDoc') {

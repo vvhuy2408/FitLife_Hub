@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import RefreshButton from '../../components/RefreshButton'
 import { Award, Users, CalendarCheck, Star, Wallet, ChevronDown, ChevronUp } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
-import { useHuySession } from '../huy-session'
+import { useAuthSession } from '../auth-session'
 import { USE_MOCK, getHieuSuatPT, getHocVienPT, getHieuSuatPTChiNhanh } from './api'
 import { formatDate } from '../../utils/formatDate'
 
@@ -15,7 +15,7 @@ const score = value => value === null || value === undefined ? 'Chưa có đánh
 
 function useOwnerKey() {
   const { currentAccount } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   return `${currentAccount?.id ?? ''}:${session?.generation ?? 0}`
 }
 

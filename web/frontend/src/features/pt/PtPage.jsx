@@ -5,7 +5,7 @@ import { Calendar, CheckCircle, Activity, Dumbbell, Plus, Edit } from 'lucide-re
 import { useApp } from '../../context/AppContext'
 import { USE_MOCK, getPtSession, getLichDayPT, getNgayDayGanNhat, hoanThanhBuoiTap, getInBodyBuoiTap, themInBody, capNhatInBody, capNhatTienDoBuoiTap } from './api'
 import { PtHieuSuatHoaHongTab, PtHocVienPhuTrachTab } from './PtExtensionTabs'
-import { useHuySession } from '../huy-session'
+import { useAuthSession } from '../auth-session'
 import { formatDate } from '../../utils/formatDate'
 
 const PT_SUB_TABS = [
@@ -28,7 +28,7 @@ function lessonTime(lesson) {
 
 export default function PtPage() {
   const { addToast, setApiLatency, currentAccount } = useApp()
-  const sharedSession = useHuySession()
+  const sharedSession = useAuthSession()
   const ownerKey = `${currentAccount.id}:${sharedSession?.generation ?? 0}`
   const ownerRef = useRef(ownerKey)
   ownerRef.current = ownerKey

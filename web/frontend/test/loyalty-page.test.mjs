@@ -5,7 +5,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
 
-let vite, Parent, AppProvider, connectHuy, disconnectHuy;
+let vite, Parent, AppProvider, connectToken, disconnectToken;
 const oldFetch = globalThis.fetch, oldDocument = globalThis.document, oldMode = process.env.VITE_AUTH_MODE;
 const text = n => typeof n === 'string' ? n : n?.children?.map(text).join('') || '';
 const cells = tree => tree.root.findAllByType('td').map(n => text(n)).join('|');
@@ -15,10 +15,10 @@ before(async () => {
   vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
   ({ default: Parent } = await vite.ssrLoadModule('/src/features/hoi-vien/HoiVienPage.jsx'));
   ({ AppProvider } = await vite.ssrLoadModule('/src/context/AppContext.jsx'));
-  ({ connectHuy, disconnectHuy } = await vite.ssrLoadModule('/src/features/huy-session.js'));
+  ({ connectToken, disconnectToken } = await vite.ssrLoadModule('/src/features/auth-session.js'));
 });
 after(async () => {
-  disconnectHuy(); globalThis.fetch = oldFetch; globalThis.document = oldDocument; await vite.close();
+  disconnectToken(); globalThis.fetch = oldFetch; globalThis.document = oldDocument; await vite.close();
   if (oldMode === undefined) delete process.env.VITE_AUTH_MODE; else process.env.VITE_AUTH_MODE = oldMode;
 });
 function setup() {
@@ -26,7 +26,7 @@ function setup() {
   globalThis.fetch = async (url, options) => {
     const u = new URL(url, 'http://local'), path = u.pathname;
     s.paths.push(path);
-    if (path.endsWith('/huy/session')) return Response.json({ data: { role: 'HoiVien', MaHV: 1, HoTen: 'Member' } });
+    if (path.endsWith('/identity/session')) return Response.json({ data: { role: 'HoiVien', MaHV: 1, HoTen: 'Member' } });
     if (path === '/api/loyalty/cua-toi') return Response.json({ data: {
       TongQuan: { MaHV: 1, DiemHienTai: s.diem, TenHang: 'Silver', NguongHangHienTai: 0, ChiTieu12Thang: 1500000,
         TuThang: '2025-12-01', DenThang: '2026-11-01', HangKeTiep: 'Gold', NguongHangKeTiep: 5000000, ChiTieuConThieu: 3500000 },
@@ -59,7 +59,7 @@ function setup() {
   return s;
 }
 async function mount(options) {
-  await connectHuy('member-token'); let tree;
+  await connectToken('member-token'); let tree;
   await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Parent)), options); });
   return tree;
 }

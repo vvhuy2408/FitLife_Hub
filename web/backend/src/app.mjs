@@ -37,15 +37,15 @@ export function createApp({
   }
   if (checkInRepository) app.use('/api/check-in', express.json({ limit: '8kb', strict: true }),
     createCheckInRouter({ repository: checkInRepository, sessionRepository, authenticate: authentication }));
-  // Bán gói (Quyên) đặt trước router chung /api của Huy.
+  // Bán gói đặt trước router hội viên /api.
   if (banGoiRepository) app.use('/api/ban-goi',
     createBanGoiRouter({ repository: banGoiRepository, sessionRepository, authenticate: authentication }));
-  // Bán lẻ sản phẩm CN11 (Quyên), cũng đặt trước router chung /api.
+  // Bán lẻ sản phẩm CN11, cũng đặt trước router chung /api.
   if (banLeRepository) app.use('/api/ban-le',
     createBanLeRouter({ repository: banLeRepository, sessionRepository, authenticate: authentication }));
   if (banLeRepository?.baoCaoTonKho) app.use('/api/ton-kho',
     createTonKhoRouter({ repository: banLeRepository, sessionRepository, authenticate: authentication }));
-  // Loyalty hội viên CN12–CN13 (Quyên), đặt trước router chung /api.
+  // Loyalty hội viên CN12–CN13, đặt trước router chung /api.
   if (loyaltyRepository) app.use('/api/loyalty',
     createLoyaltyRouter({ repository: loyaltyRepository, sessionRepository, authenticate: authentication }));
   if (memberRepository) app.use('/api',

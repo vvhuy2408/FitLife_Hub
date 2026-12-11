@@ -5,8 +5,8 @@ import React, { useState, useEffect, useMemo } from 'react'
 import { ShoppingBag, Boxes, ClipboardPlus, AlertTriangle, Plus, Trash2, CheckCircle, Search } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { MOCK_HV_DANH_SACH } from '../../mock'
-import HuyConnection from '../HuyConnection'
-import { useHuySession } from '../huy-session'
+import TokenConnection from '../TokenConnection'
+import { useAuthSession } from '../auth-session'
 import { traCuuTonKho, lapPhieuKho, baoCaoTonKho, traCuuPhieuKho } from '../ban-le/api'
 
 function formatVND(n) {
@@ -137,7 +137,7 @@ export function BanLeVaTonKhoTab({ tonKho, setTonKho }) {
 }
 
 
-// ── CN17 — Lập phiếu nhập kho / điều chỉnh tồn kho (Quyên) ──
+// ── CN17 — Lập phiếu nhập kho / điều chỉnh tồn kho ──
 // Nối API POST /api/ban-le/phieu-kho → sp_LapPhieuKho. Chi nhánh và người lập lấy từ phiên đăng nhập.
 // Sau khi ghi phiếu thì tải lại tồn từ sp_TraCuuTonKho; lỗi SQL (59612 thiếu lý do, 59622 tồn âm...) hiện nguyên văn đã dịch.
 const LOAI_PHIEU_LABEL = { Nhap: 'Nhập kho', DieuChinh: 'Điều chỉnh' }
@@ -163,7 +163,7 @@ const PHIEU_MOI_TRANG = 5
 
 export function NhapDieuChinhKhoTab() {
   const { addToast, setApiLatency, currentAccount } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   const connected = session?.account.id === currentAccount.id
   const account = session?.account
   const isNV = connected && account?.role === 'NhanVienBanHang'
@@ -268,7 +268,7 @@ export function NhapDieuChinhKhoTab() {
   if (!isNV) {
     return (
       <div className="flex flex-col gap-4 max-w-2xl">
-        <HuyConnection />
+        <TokenConnection />
         {connected && <div className="card p-4 text-sm text-amber-700">Chức năng này dành cho nhân viên bán hàng.</div>}
       </div>
     )
@@ -276,7 +276,7 @@ export function NhapDieuChinhKhoTab() {
 
   return (
     <div className="flex flex-col gap-4">
-      <HuyConnection />
+      <TokenConnection />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form onSubmit={handleLuuPhieu} className="card p-5 space-y-4">
           <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
@@ -437,10 +437,10 @@ export function NhapDieuChinhKhoTab() {
 }
 
 /** CN15 — Báo cáo tồn kho chi nhánh. Nối API GET /api/ton-kho/bao-cao → sp_BaoCaoTonKho.
- *  Quản lý xem chi nhánh mình; giám đốc chọn chi nhánh. Hiển thị trong trang Báo cáo (của Mỹ). */
+ *  Quản lý xem chi nhánh mình; giám đốc chọn chi nhánh. Hiển thị trong trang Báo cáo. */
 export function BaoCaoTonKhoTab() {
   const { currentAccount, addToast } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   const account = session?.account.id === currentAccount.id ? session.account : null
   const isGD = account?.role === 'GiamDoc'
   const coQuyen = isGD || account?.role === 'QuanLy'

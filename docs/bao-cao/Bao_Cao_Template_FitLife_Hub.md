@@ -2401,8 +2401,8 @@ Các mục được nhóm theo vai trò nghiệp vụ; người thực hiện t�
 - **Công cụ đo lường:** `SET STATISTICS IO, TIME ON`, Graphical Execution Plan, Profiler.
 
 **Môi trường đã ghi nhận riêng cho KB2/KB6:** lượt xác nhận chốt ngày 29/11/2026 chạy trên SQL Server 2022 Express `16.0.1220.3`, compatibility 160; SQL Server thấy 8 CPU logic, RAM máy khoảng 15,64 GiB. Bộ PT giả lập riêng gồm 617.234 lịch, 562.100 buổi hoàn thành và 226.180 lần đo InBody. Đây không phải bộ dữ liệu ghép chung của Quyên. CPU, elapsed và logical reads toàn thủ tục được lấy bằng chênh bộ đếm `sys.dm_exec_procedure_stats` của đúng một lần thực thi; raw `STATISTICS IO/TIME` và Actual Plan được lưu để đối chiếu. Không ghi nhận sử dụng Profiler trong lượt này. [Manifest chốt: nguồn, máy, dữ liệu và kết quả](../../minh-chung/task9-pt/chot-20261129/task9-pt/task9-pt_20261129_232156_bd6b87ba/manifest.json); [lượt đầu 26/11](../../minh-chung/task9-pt/task9-pt_20261126_012112_2997dc24/manifest.json) được giữ riêng để truy vết.
-
-**Môi trường đã ghi nhận riêng cho KB4/KB5/KB8 (Mỹ):** lượt đo chốt ngày 05/12/2026 (`run-20261205-161340`) chạy trên máy `DESKTOP-G5KTLFE` (cấu hình phần cứng: CPU: 13th Gen Intel(R) Core(TM) i5-1335U | RAM: 16 GB | Disk: SAMSUNG MZVL4512HBLU-00BH1 (SSD)), CSDL `FitLifeHub`, `Microsoft SQL Server 2022 (RTM-GDR) (KB5132747) - 16.0.1220.3 (X64)` Developer Edition (64-bit) trên Windows 10 Enterprise 10.0 `<X64>` (Build 26300). Bảng `HOA_DON` tại thời điểm pre-check có 805.901 dòng (dữ liệu sinh từ [ket-qua-bo-lon.json](../../data-gen/task9-chi-nhanh/ket-qua-bo-lon.json)). Mỗi kịch bản chạy bằng [test-task9-my-ab.ps1](../../scripts/test-task9-my-ab.ps1) qua `sqlcmd` gồm 1 lượt warm-up + 5 lượt chính thức, bật `SET STATISTICS IO, TIME ON` và xuất đầy đủ Actual Execution Plan (`.sqlplan`) cho cả Pha A và Pha B ở mọi lượt; không sử dụng Profiler. Khi tổng hợp thủ tục (`KB4` pha A, `KB5` pha B, `KB8` pha A và B), CPU và Elapsed được lấy ở mức tổng lời gọi `EXEC` ngoài cùng để tránh cộng trùng câu lệnh con, kèm đối chiếu [bảng trung vị thô](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/bang-trung-vi-20261205-161340.md) và [nhật ký tổng hợp lượt đo](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/tong-hop-benchmark-20261205-161340.log); riêng `KB8` pha B tách `LOB logical reads` của Columnstore Index khỏi regular logical reads.
+**Môi trường đã ghi nhận riêng cho KB3:** lượt chốt ngày 05/12/2026 chạy trên SQL Server 2025 `17.0.1000.7`, máy cục bộ của Quyên (`ntqqqq`), CSDL `FitLife_Task9_Chung_Lon_d89725933d3c` (805.900 hóa đơn; 528.705 dòng `CHI_TIEU_THANG_HOI_VIEN`; 80.000 tài khoản Loyalty; 3 hạng hội viên). Đo bằng `SET STATISTICS IO, TIME ON` và Actual Execution Plan trong SSMS; 1 lượt warmup + 5 lượt đo mỗi bản mỗi ca, trung vị lấy giá trị thứ 3 sau khi sắp. Không chạy `DBCC DROPCLEANBUFFERS`/`FREEPROCCACHE`. [Script và minh chứng KB3](../../sql/06-benchmark/minh-chung/KB3/chot-20261204/).
+**Môi trường đã ghi nhận riêng cho KB4/KB5/KB8:** lượt đo chốt ngày 05/12/2026 (`run-20261205-161340`) chạy trên máy `DESKTOP-G5KTLFE` (cấu hình phần cứng: CPU: 13th Gen Intel(R) Core(TM) i5-1335U | RAM: 16 GB | Disk: SAMSUNG MZVL4512HBLU-00BH1 (SSD)), CSDL `FitLifeHub`, `Microsoft SQL Server 2022 (RTM-GDR) (KB5132747) - 16.0.1220.3 (X64)` Developer Edition (64-bit) trên Windows 10 Enterprise 10.0 `<X64>` (Build 26300). Bảng `HOA_DON` tại thời điểm pre-check có 805.901 dòng (dữ liệu sinh từ [ket-qua-bo-lon.json](../../data-gen/task9-chi-nhanh/ket-qua-bo-lon.json)). Mỗi kịch bản chạy bằng [test-task9-my-ab.ps1](../../scripts/test-task9-my-ab.ps1) qua `sqlcmd` gồm 1 lượt warm-up + 5 lượt chính thức, bật `SET STATISTICS IO, TIME ON` và xuất đầy đủ Actual Execution Plan (`.sqlplan`) cho cả Pha A và Pha B ở mọi lượt; không sử dụng Profiler. Khi tổng hợp thủ tục (`KB4` pha A, `KB5` pha B, `KB8` pha A và B), CPU và Elapsed được lấy ở mức tổng lời gọi `EXEC` ngoài cùng để tránh cộng trùng câu lệnh con, kèm đối chiếu [bảng trung vị thô](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/bang-trung-vi-20261205-161340.md) và [nhật ký tổng hợp lượt đo](../../sql/06-benchmark/minh-chung/task9-my/run-20261205-161340/tong-hop-benchmark-20261205-161340.log); riêng `KB8` pha B tách `LOB logical reads` của Columnstore Index khỏi regular logical reads.
 
 ---
 
@@ -2696,11 +2696,138 @@ Hình dựng từ bộ đếm XML của [KB4_run1_A_stmt1.sqlplan](../../sql/06-
 
 - **Câu truy vấn SQL ban đầu:**
 ```sql
--- [Điền mã SQL]
+SET NOCOUNT ON;
+
+DECLARE @NgayChayUTC DATETIME2(0) = NULL;  -- mốc xét hạng, giờ UTC
+DECLARE @MaHV        INT          = NULL;  -- NULL: toàn bộ tài khoản (job CN21); có mã: một hội viên (CN12)
+
+DECLARE @NgayVN    DATE = CONVERT(DATE, DATEADD(HOUR, 7, @NgayChayUTC));
+DECLARE @ThangCuoi DATE = DATEFROMPARTS(YEAR(@NgayVN), MONTH(@NgayVN), 1);
+DECLARE @ThangDau  DATE = DATEADD(MONTH, -11, @ThangCuoi);
+DECLARE @TuUTC  DATETIME2(0) = DATEADD(HOUR, -7, CAST(@ThangDau AS DATETIME2(0)));
+DECLARE @DenUTC DATETIME2(0) = DATEADD(HOUR, -7, CAST(DATEADD(MONTH, 1, @ThangCuoi) AS DATETIME2(0)));
+
+DECLARE @Hang1 INT, @Hang2 INT, @Hang3 INT, @Nguong2 DECIMAL(18,0), @Nguong3 DECIMAL(18,0),
+        @Ten1 NVARCHAR(50), @Ten2 NVARCHAR(50), @Ten3 NVARCHAR(50);
+WITH h AS (SELECT MaHang, TenHang, ChiTieuTu, ROW_NUMBER() OVER (ORDER BY ChiTieuTu) AS Bac FROM dbo.HANG_HOI_VIEN)
+SELECT @Hang1 = MAX(IIF(Bac = 1, MaHang, NULL)), @Ten1 = MAX(IIF(Bac = 1, TenHang, NULL)),
+       @Hang2 = MAX(IIF(Bac = 2, MaHang, NULL)), @Ten2 = MAX(IIF(Bac = 2, TenHang, NULL)), @Nguong2 = MAX(IIF(Bac = 2, ChiTieuTu, NULL)),
+       @Hang3 = MAX(IIF(Bac = 3, MaHang, NULL)), @Ten3 = MAX(IIF(Bac = 3, TenHang, NULL)), @Nguong3 = MAX(IIF(Bac = 3, ChiTieuTu, NULL))
+FROM h;
+
+SELECT x.MaTK, x.MaHV, x.ChiTieu12T,
+       CASE WHEN x.ChiTieu12T >= @Nguong3 THEN @Hang3 WHEN x.ChiTieu12T >= @Nguong2 THEN @Hang2 ELSE @Hang1 END AS MaHangTinh,
+       CASE WHEN x.ChiTieu12T >= @Nguong3 THEN @Ten3  WHEN x.ChiTieu12T >= @Nguong2 THEN @Ten2  ELSE @Ten1  END AS HangTinh
+FROM (
+    SELECT tk.MaTK, tk.MaHV, ISNULL(SUM(hd.ThanhTien), 0) AS ChiTieu12T
+    FROM dbo.TAI_KHOAN_LOYALTY tk
+    LEFT JOIN dbo.HOA_DON hd
+           ON hd.MaHV = tk.MaHV
+          AND hd.NgayLap >= @TuUTC
+          AND hd.NgayLap <  @DenUTC
+    WHERE @MaHV IS NULL OR tk.MaHV = @MaHV
+    GROUP BY tk.MaTK, tk.MaHV
+) x
+ORDER BY x.MaTK
+OPTION (RECOMPILE);
 ```
+Toàn văn: [kb3-ab-chi-tieu-A.sql](../../sql/06-benchmark/kb3-ab-chi-tieu-A.sql).
 ##### b) Phân tích Execution Plan & Xác định điểm nghẽn (Nghẽn do tính lại 12 tháng)
+
+Bản A cộng lại `HOA_DON.ThanhTien` cho cửa sổ 12 tháng mỗi lần xét hạng. `HOA_DON` chỉ có PK `MaHD` và UQ `MaDoi`, không có chỉ mục theo `MaHV`/`NgayLap`, nên Actual Plan cho thấy **cả hai ca đều Clustered Index Scan toàn bộ `HOA_DON`**: 317.650 dòng ở ca toàn bộ tài khoản, và vẫn quét hết (chỉ trả 69 dòng) ở ca một hội viên — 9.838 logical reads mỗi lượt gọi, không giảm dù chỉ cần một tài khoản. Đây là điểm nghẽn vì job xét hạng hằng đêm (CN21) lặp lại phép tính này cho khoảng 36.000 tài khoản, và một lần xét hạng tức thời sau thanh toán (CN12) cũng trả giá quét như vậy.
+
+![Actual Plan KB3 — Bản A, ca toàn bộ tài khoản: Clustered Index Scan HOA_DON](images/task9-quyen/chot-20261204/04a-A-TOAN_BO.png)
+
+![Actual Plan KB3 — Bản B, ca toàn bộ tài khoản: Clustered Index Scan CHI_TIEU_THANG_HOI_VIEN, ít trang hơn HOA_DON](images/task9-quyen/chot-20261204/04b-B-TOAN_BO.png)
+
+![Actual Plan KB3 — Bản A, ca một hội viên: vẫn Clustered Index Scan toàn bộ HOA_DON](images/task9-quyen/chot-20261204/04c-A-MOT_HV.png)
+
+![Actual Plan KB3 — Bản B, ca một hội viên: Clustered Index Seek theo (MaHV, Nam, Thang)](images/task9-quyen/chot-20261204/04d-B-MOT_HV.png)
+
+Plan lấy bằng Actual Execution Plan trong SSMS, cùng CSDL bộ lớn, xác nhận qua XML của plan (operator, `Object/@Table`, số dòng actual). [4 file `.sqlplan` gốc](../../sql/06-benchmark/minh-chung/KB3/chot-20261204/).
 ##### c) Đề xuất giải pháp tối ưu (Redesign model lưu điểm và chi tiêu theo tháng, job xét hạng hằng đêm)
+
+Thêm bảng `CHI_TIEU_THANG_HOI_VIEN` (PK `(MaHV, Nam, Thang)`) lưu sẵn tổng chi tiêu từng tháng của mỗi hội viên. Thủ tục thanh toán `sp_GhiLoyaltyHoaDon` cộng dồn `ThanhTien` vào đúng dòng tháng trong cùng transaction với hóa đơn, thay vì để job xét hạng tính lại từ `HOA_DON`. Job xét hạng hằng đêm (CN21, 00:00) và yêu cầu xét hạng tức thời một hội viên (CN12) chỉ cần đọc tối đa 12 dòng gần nhất theo `MaHV` trong `CHI_TIEU_THANG_HOI_VIEN`. Đã bỏ cột `TongChiTieu12Thang` khỏi `TAI_KHOAN_LOYALTY`: tổng 12 tháng được cộng từ các dòng tháng khi cần, không lưu trùng. Đánh đổi: mỗi hóa đơn thanh toán phải ghi thêm (UPSERT) một dòng vào bảng tháng.
+
+- **Câu truy vấn đọc (Bản B) sau khi áp dụng:**
+```sql
+SET NOCOUNT ON;
+
+DECLARE @NgayChayUTC DATETIME2(0) = NULL;  -- mốc xét hạng, giờ UTC
+DECLARE @MaHV        INT          = NULL;  -- NULL: toàn bộ tài khoản (job CN21); có mã: một hội viên (CN12)
+
+DECLARE @NgayVN    DATE = CONVERT(DATE, DATEADD(HOUR, 7, @NgayChayUTC));
+DECLARE @ThangCuoi DATE = DATEFROMPARTS(YEAR(@NgayVN), MONTH(@NgayVN), 1);
+DECLARE @ThangDau  DATE = DATEADD(MONTH, -11, @ThangCuoi);
+DECLARE @NamDau  SMALLINT = YEAR(@ThangDau),  @ThangDauSo  TINYINT = MONTH(@ThangDau);
+DECLARE @NamCuoi SMALLINT = YEAR(@ThangCuoi), @ThangCuoiSo TINYINT = MONTH(@ThangCuoi);
+
+DECLARE @Hang1 INT, @Hang2 INT, @Hang3 INT, @Nguong2 DECIMAL(18,0), @Nguong3 DECIMAL(18,0),
+        @Ten1 NVARCHAR(50), @Ten2 NVARCHAR(50), @Ten3 NVARCHAR(50);
+WITH h AS (SELECT MaHang, TenHang, ChiTieuTu, ROW_NUMBER() OVER (ORDER BY ChiTieuTu) AS Bac FROM dbo.HANG_HOI_VIEN)
+SELECT @Hang1 = MAX(IIF(Bac = 1, MaHang, NULL)), @Ten1 = MAX(IIF(Bac = 1, TenHang, NULL)),
+       @Hang2 = MAX(IIF(Bac = 2, MaHang, NULL)), @Ten2 = MAX(IIF(Bac = 2, TenHang, NULL)), @Nguong2 = MAX(IIF(Bac = 2, ChiTieuTu, NULL)),
+       @Hang3 = MAX(IIF(Bac = 3, MaHang, NULL)), @Ten3 = MAX(IIF(Bac = 3, TenHang, NULL)), @Nguong3 = MAX(IIF(Bac = 3, ChiTieuTu, NULL))
+FROM h;
+
+SELECT x.MaTK, x.MaHV, x.ChiTieu12T,
+       CASE WHEN x.ChiTieu12T >= @Nguong3 THEN @Hang3 WHEN x.ChiTieu12T >= @Nguong2 THEN @Hang2 ELSE @Hang1 END AS MaHangTinh,
+       CASE WHEN x.ChiTieu12T >= @Nguong3 THEN @Ten3  WHEN x.ChiTieu12T >= @Nguong2 THEN @Ten2  ELSE @Ten1  END AS HangTinh
+FROM (
+    SELECT tk.MaTK, tk.MaHV, ISNULL(SUM(ct.TongChiTieu), 0) AS ChiTieu12T
+    FROM dbo.TAI_KHOAN_LOYALTY tk
+    LEFT JOIN dbo.CHI_TIEU_THANG_HOI_VIEN ct
+           ON ct.MaHV = tk.MaHV
+          AND (   (ct.Nam = @NamDau  AND ct.Thang >= @ThangDauSo)
+               OR (ct.Nam = @NamCuoi AND ct.Thang <= @ThangCuoiSo))
+    WHERE @MaHV IS NULL OR tk.MaHV = @MaHV
+    GROUP BY tk.MaTK, tk.MaHV
+) x
+ORDER BY x.MaTK
+OPTION (RECOMPILE);
+```
+Toàn văn: [kb3-ab-chi-tieu-B.sql](../../sql/06-benchmark/kb3-ab-chi-tieu-B.sql).
 ##### d) Thực nghiệm đối chứng và Đánh giá kết quả
+
+Đo trên CSDL bộ lớn `FitLife_Task9_Chung_Lon_d89725933d3c` (`HOA_DON` 805.900 dòng; `CHI_TIEU_THANG_HOI_VIEN` 528.705 dòng; `TAI_KHOAN_LOYALTY` 80.000; `HANG_HOI_VIEN` 3), mốc xét hạng `2026-10-31T17:00:00` (UTC), cùng một kết nối SSMS. Mỗi bản mỗi ca chạy 1 lượt warmup (không tính) + 5 lượt đo bằng `SET STATISTICS IO, TIME ON`; trung vị lấy giá trị thứ 3 sau khi sắp 5 lượt. Đã đối soát trước: kết quả A và B trùng khớp 80.000/80.000 dòng, lệch 0.
+
+Mỗi ca được xác nhận bằng ảnh ghép 5 lượt đo (run01–run05) từ tab Messages (SSMS) theo `SET STATISTICS IO, TIME ON`, xếp theo thứ tự lượt chạy:
+
+Bản A, ca toàn bộ tài khoản: trung vị 10.264 logical reads, CPU 423 ms, elapsed 104 ms.
+
+![Tab Messages — Bản A, ca toàn bộ tài khoản, 5 lượt run01–run05](images/task9-quyen/chot-20261204/03a-A-TOAN_BO-5luot.png)
+
+Bản B, ca toàn bộ tài khoản: trung vị 2.155 logical reads, CPU 325 ms, elapsed 92 ms.
+
+![Tab Messages — Bản B, ca toàn bộ tài khoản, 5 lượt run01–run05](images/task9-quyen/chot-20261204/03b-B-TOAN_BO-5luot.png)
+
+Bản A, ca một hội viên: trung vị 9.848 logical reads, CPU 110 ms, elapsed 14 ms.
+
+![Tab Messages — Bản A, ca một hội viên, 5 lượt run01–run05](images/task9-quyen/chot-20261204/03c-A-MOT_HV-5luot.png)
+
+Bản B, ca một hội viên: trung vị 16 logical reads, CPU 0 ms, elapsed 0 ms (dưới ngưỡng phân giải đồng hồ).
+
+![Tab Messages — Bản B, ca một hội viên, 5 lượt run01–run05](images/task9-quyen/chot-20261204/03d-B-MOT_HV-5luot.png)
+
+**Ca toàn bộ tài khoản (`@MaHV = NULL`):**
+
+| Chỉ số | A | B | % giảm (A−B)/A |
+| --- | ---: | ---: | ---: |
+| Logical reads, trung vị | 10.264 | 2.155 | 79,00% |
+| CPU time, trung vị (ms) | 423 | 325 | 23,17% |
+| Elapsed time, trung vị (ms) | 104 | 92 | 11,54% |
+
+**Ca một hội viên (`MaHV = 2720`):**
+
+| Chỉ số | A | B | % giảm (A−B)/A |
+| --- | ---: | ---: | ---: |
+| Logical reads, trung vị | 9.848 | 16 | 99,84% |
+| CPU time, trung vị (ms) | 110 | 0 | 100,00% |
+| Elapsed time, trung vị (ms) | 14 | 0 | 100,00% |
+
+Nguồn: [4 file Messages gốc (warmup + 5 lượt mỗi file), file `.sqlplan`, ảnh môi trường và đối soát (01, 02)](../../sql/06-benchmark/minh-chung/KB3/chot-20261204/). Mỗi chỉ số lấy trung vị riêng theo cột, không gộp các dòng thời gian câu con trong batch.
+
+**Chốt gói B cho KB3 trong phạm vi đã đo.** B giảm rõ logical reads ở cả hai ca (79,00% và 99,84%); không có operator Filter riêng, điều kiện lọc tháng áp dụng ngay trong Scan; ca một hội viên seek thẳng theo `(MaHV, Nam, Thang)`. Giới hạn: ca toàn bộ tài khoản của B vẫn phải quét hết `CHI_TIEU_THANG_HOI_VIEN` vì PK sắp theo `MaHV` trước `Nam, Thang`, nên lợi thế của B chỉ thật rõ khi lọc theo một `MaHV`; đổi lại B phải duy trì bảng tháng ngay trong giao dịch thanh toán. Số đo chỉ phản ánh một câu SELECT, phần đọc của `sp_XetHangLoyalty`, chưa gồm chi phí UPDATE cập nhật hạng hay tải nhiều phiên đồng thời.
 
 ---
 

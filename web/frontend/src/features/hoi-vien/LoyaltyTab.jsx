@@ -4,7 +4,7 @@ import { Award, ChevronDown, ChevronUp, Gift, Ticket, TrendingUp } from 'lucide-
 import RefreshButton from '../../components/RefreshButton'
 import Modal from '../../components/Modal'
 import { useApp } from '../../context/AppContext'
-import { useHuySession } from '../huy-session'
+import { useAuthSession } from '../auth-session'
 import { doiVoucher, getLoyaltyCuaToi, getUuDaiDoiDuoc, getVoucherCuaToi, money, points } from './loyalty-api'
 
 const MAU_HANG = { Silver: 'bg-slate-100 text-slate-700 border-slate-200', Gold: 'bg-amber-50 text-amber-800 border-amber-200', Platinum: 'bg-indigo-50 text-indigo-800 border-indigo-200' }
@@ -18,7 +18,7 @@ const menhGia = v => { const n = Number(v) || 0; return n >= 1e6 ? `${+(n / 1e6)
 
 // Khóa phiên dùng chung: đổi tài khoản hoặc đăng nhập lại thì bỏ dữ liệu cũ.
 function useMemberOwner() {
-  const { currentAccount } = useApp(), session = useHuySession()
+  const { currentAccount } = useApp(), session = useAuthSession()
   const canRead = currentAccount?.role === 'HoiVien' && session?.account.id === currentAccount.id
   return { canRead, owner: `${currentAccount?.id}-${session?.generation ?? 0}` }
 }

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Clock, AlertTriangle } from 'lucide-react'
 import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
-import { useHuySession } from '../huy-session'
+import { useAuthSession } from '../auth-session'
 import { getAttendance, getFollowUp } from './reports-api'
 import { formatDate, formatDateTime } from '../../utils/formatDate'
 
@@ -76,7 +76,7 @@ function CareGroup({ group, groupKey }) {
 }
 
 export default function CheckInReportsTab() {
-  const { currentAccount } = useApp(), session = useHuySession()
+  const { currentAccount } = useApp(), session = useAuthSession()
   const canRead = currentAccount.role === 'QuanLy' && session?.account.id === currentAccount.id
   const owner = `${currentAccount.id}-${session?.generation ?? 0}`
   const [filters, setFilters] = useState(() => ({ ngay: today(), tuGio: '0', denGio: '24', trang: '1' }))

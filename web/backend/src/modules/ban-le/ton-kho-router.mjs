@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { ApiError, errorHandler } from '../../utils/api-errors.mjs';
-import { fields, id } from '../../utils/huy-validation.mjs';
+import { fields, id } from '../../utils/request-validation.mjs';
 import { toBanLeError } from './errors.mjs';
 
-// API báo cáo tồn kho CN15 (Quyên). Quản lý chi nhánh xem chi nhánh mình; giám đốc chọn chi nhánh bất kỳ.
+// API báo cáo tồn kho CN15. Quản lý chi nhánh xem chi nhánh mình; giám đốc chọn chi nhánh bất kỳ.
 // MaNV lấy từ phiên đăng nhập; sp_BaoCaoTonKho kiểm tra lại vai trò và công tác (59803, 59804).
 export function createTonKhoRouter({ repository, sessionRepository, authenticate }) {
   if (!repository?.baoCaoTonKho || !sessionRepository?.getSession || typeof authenticate !== 'function')

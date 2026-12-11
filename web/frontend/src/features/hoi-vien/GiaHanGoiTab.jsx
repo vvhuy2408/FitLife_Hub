@@ -4,7 +4,7 @@ import { CreditCard } from 'lucide-react'
 import RefreshButton from '../../components/RefreshButton'
 import Modal from '../../components/Modal'
 import { useApp } from '../../context/AppContext'
-import { useHuySession } from '../huy-session'
+import { useAuthSession } from '../auth-session'
 import { getRenewalData, getRenewalInvoice, renewPackage } from './renewal-api'
 import { formatDate } from '../../utils/formatDate'
 
@@ -20,7 +20,7 @@ function pending(maHV, value) {
 }
 
 export default function GiaHanGoiTab({ onRenewed }) {
-  const { currentAccount } = useApp(), session = useHuySession()
+  const { currentAccount } = useApp(), session = useAuthSession()
   const maHV = currentAccount.MaHV
   const canRead = currentAccount.role === 'HoiVien' && session?.account.id === currentAccount.id
   const owner = `${currentAccount.id}-${session?.generation ?? 0}`

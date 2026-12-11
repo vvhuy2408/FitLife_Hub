@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, Receipt, Search } from 'lucide-react'
 import RefreshButton from '../../components/RefreshButton'
 import Modal from '../../components/Modal'
 import { useApp } from '../../context/AppContext'
-import { useHuySession } from '../huy-session'
+import { useAuthSession } from '../auth-session'
 import { getHoaDonCuaToi, money, NHAN_KENH, NHAN_PHUONG_THUC, points, xemHoaDonCuaToi } from './loyalty-api'
 
 const SO_DONG = 10
@@ -21,7 +21,7 @@ function dayTrang(trang, soTrang) {
 
 /** Hội viên tra cứu hóa đơn của mình ở mọi chi nhánh, 10 hóa đơn mỗi trang (sp_TraCuuHoaDonCuaToi, sp_XemHoaDon). */
 export default function HoaDonCuaToiTab({ reload: reloadNgoai = 0 }) {
-  const { currentAccount } = useApp(), session = useHuySession()
+  const { currentAccount } = useApp(), session = useAuthSession()
   const canRead = currentAccount?.role === 'HoiVien' && session?.account.id === currentAccount.id
   const owner = `${currentAccount?.id}-${session?.generation ?? 0}`
   const context = useRef(owner), detailVersion = useRef(0)

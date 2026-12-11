@@ -11,12 +11,12 @@ test('Màn báo cáo kết nối token, hiện đúng chức năng và bỏ phi�
   const originalFetch = globalThis.fetch;
   const originalDocument = globalThis.document;
   const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
-  let tree, disconnectHuy;
+  let tree, disconnectToken;
   try {
     globalThis.document = { body: { style: {} } };
     const { default: BaoCaoPage } = await vite.ssrLoadModule('/src/features/bao-cao/BaoCaoPage.jsx');
     const { AppProvider, useApp, DEMO_ACCOUNTS } = await vite.ssrLoadModule('/src/context/AppContext.jsx');
-    ({ disconnectHuy } = await vite.ssrLoadModule('/src/features/huy-session.js'));
+    ({ disconnectToken } = await vite.ssrLoadModule('/src/features/auth-session.js'));
     const { baoCao12ChiNhanh6Thang } = await vite.ssrLoadModule('/src/features/bao-cao/api.js');
     let context;
     function Probe() { context = useApp(); return null; }
@@ -42,7 +42,7 @@ test('Màn báo cáo kết nối token, hiện đúng chức năng và bỏ phi�
       tree = TestRenderer.create(React.createElement(AppProvider, null, React.createElement(Probe), React.createElement(BaoCaoPage)));
     });
     async function connect(token) {
-      await act(async () => tree.root.findByProps({ id: 'huy-token' }).props.onChange({ target: { value: token } }));
+      await act(async () => tree.root.findByProps({ id: 'api-token' }).props.onChange({ target: { value: token } }));
       await act(async () => tree.root.findByType('form').props.onSubmit({ preventDefault() {} }));
     }
 
@@ -67,7 +67,7 @@ test('Màn báo cáo kết nối token, hiện đúng chức năng và bỏ phi�
     assert.equal(hasButton(tree.root, 'Thực hiện điều chuyển'), false);
   } finally {
     if (tree) await act(async () => tree.unmount());
-    disconnectHuy?.();
+    disconnectToken?.();
     await vite.close();
     globalThis.fetch = originalFetch;
     globalThis.document = originalDocument;
@@ -83,14 +83,14 @@ test('Báo cáo shows Vietnamese roles/statuses and formats raw SQL dates withou
   try {
     const { default: Page } = await vite.ssrLoadModule('/src/features/bao-cao/BaoCaoPage.jsx');
     const { AppProvider } = await vite.ssrLoadModule('/src/context/AppContext.jsx');
-    const session = await vite.ssrLoadModule('/src/features/huy-session.js'); disconnect = session.disconnectHuy;
+    const session = await vite.ssrLoadModule('/src/features/auth-session.js'); disconnect = session.disconnectToken;
     const requests = [];
     const staffMembers = [{ MaNV: 1, HoTen: 'Nhân sự thử', ChucVu: 'KTV_Spa', Sdt: '0901234567', TenChiNhanhHienTai: 'CN 1', NgayBatDauTaiCNHienTai: '2024-01-01T00:00:00.000Z', SoNgayCongTacTaiCN: 100 }];
     const commissions = [{ HoTenPT: 'PT thử', TenChiNhanh: 'CN 1', SoBuoiHoanThanh: 8, TongHoaHong: 1000000 }];
     globalThis.fetch = async (url, options = {}) => {
       const p = new URL(url, 'http://local'); requests.push(p);
       if (p.pathname.endsWith('/chi-nhanh')) return Response.json({ success: true, data: [{ MaCN: 1, TenCN: 'CN 1' }, { MaCN: 2, TenCN: 'CN 2' }] });
-      if (p.pathname.endsWith('/huy/session')) return Response.json({ data: { role: options.headers?.Authorization?.includes('director') ? 'GiamDoc' : 'QuanLy', MaNV: 3, MaCN: 1, HoTen: 'Quản lý thử', TenCN: 'CN 1' } });
+      if (p.pathname.endsWith('/identity/session')) return Response.json({ data: { role: options.headers?.Authorization?.includes('director') ? 'GiamDoc' : 'QuanLy', MaNV: 3, MaCN: 1, HoTen: 'Quản lý thử', TenCN: 'CN 1' } });
       if (p.pathname.endsWith('/nhan-su-dieu-chuyen')) return Response.json({ success: true, nhanSuHienTai: staffMembers, lichSuDieuChuyen: [{ HoTenNV: 'Nhân sự thử', ChucVu: 'GiamDoc', NgayBatDau: '2024-01-01T00:00:00.000Z', NgayKetThuc: '2026-11-01', TrangThaiGiaiDoan: 'HienTai' }] });
       if (p.pathname.endsWith('/thiet-bi')) return Response.json({ success: true, danhSachThietBi: [{ MaThietBi: 1, TenChiNhanh: 'CN 1', LoaiThietBi: 'MayTap', TrangThaiHoatDong: 'BaoTri', NgayBaoTriGanNhat: '2026-11-03T00:00:00.000Z', HanBaoTriTiepTheo: '2027-02-10' }], tongHop: {} });
       if (p.pathname.endsWith('/12-chi-nhanh-6-thang')) return Response.json({ success: true, chiNhanh: [{ TenCN: 'CN 1', SoHoaDon: 10001, TongDoanhThu: 1234567890, TyTrongDoanhThuPhanTram: 60.5 }, { TenCN: 'CN 2', SoHoaDon: 999, TongDoanhThu: 765432110, TyTrongDoanhThuPhanTram: 39.5 }] });
@@ -98,7 +98,7 @@ test('Báo cáo shows Vietnamese roles/statuses and formats raw SQL dates withou
       if (p.pathname.endsWith('/chinh-sach-hoa-hong')) return Response.json({ success: true, data: [{ MaChinhSach: 1, LoaiGoi: 'GoiPT', TrangThai: 'ChoDuyet', NgayHieuLuc: '2026-12-03T00:00:00.000Z', NgayHetHieuLuc: '2027-03-03' }] });
       throw new Error('Unexpected ' + p.pathname);
     };
-    await session.connectHuy('manager-token');
+    await session.connectToken('manager-token');
     await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Page))); });
     const click = async name => act(async () => tree.root.findAllByType('button').find(n => text(n).trim() === name).props.onClick());
     await click('Nhân sự & Lịch sử'); await click('Tra cứu nhân sự');
@@ -140,7 +140,7 @@ test('Báo cáo shows Vietnamese roles/statuses and formats raw SQL dates withou
     assert.ok(!content.includes('ChoDuyet') && !content.includes('T00:00'));
     assert.ok(tree.root.findAllByType('select').some(n => n.props.value === 'GoiPT'));
     assert.ok(!tree.root.findAllByType('button').some(n => text(n).trim() === 'Duyệt'));
-    await act(async () => { await session.connectHuy('director-token'); });
+    await act(async () => { await session.connectToken('director-token'); });
     await click('Chính sách Hoa hồng'); await click('Tải danh sách chính sách');
     assert.ok(tree.root.findAllByType('button').some(n => text(n).trim() === 'Duyệt'));
     assert.ok(!requests.some(p => p.pathname.endsWith('/duyet')), 'rendering approval controls must not approve a policy');
@@ -168,18 +168,18 @@ test('Empty KPI is explicit; policy search uses displayed names and approval req
   try {
     const { default: Page } = await vite.ssrLoadModule('/src/features/bao-cao/BaoCaoPage.jsx');
     const { AppProvider } = await vite.ssrLoadModule('/src/context/AppContext.jsx');
-    const session = await vite.ssrLoadModule('/src/features/huy-session.js'); disconnect = session.disconnectHuy;
+    const session = await vite.ssrLoadModule('/src/features/auth-session.js'); disconnect = session.disconnectToken;
     let status = 'ChoDuyet', loseResponse = false;
     globalThis.fetch = async (url, options = {}) => {
       const path = new URL(url, 'http://local').pathname;
-      if (path.endsWith('/huy/session')) return Response.json({ data: { role: 'GiamDoc', MaNV: 1, MaCN: 1, HoTen: 'Giám đốc', TenCN: 'Cơ sở 1' } });
+      if (path.endsWith('/identity/session')) return Response.json({ data: { role: 'GiamDoc', MaNV: 1, MaCN: 1, HoTen: 'Giám đốc', TenCN: 'Cơ sở 1' } });
       if (path.endsWith('/chi-nhanh')) return Response.json({ success: true, data: [{ MaCN: 1, TenCN: 'Cơ sở 1' }] });
       if (path.endsWith('/lap-day-doanh-thu')) return Response.json({ success: true, noData: true, kpiLapDay: null, kpiDoanhThu: null });
       if (path.endsWith('/chinh-sach-hoa-hong')) return Response.json({ success: true, data: Array.from({ length: 6 }, (_, i) => ({ MaChinhSach: i + 1, LoaiGoi: 'GoiPT', TenChiNhanh: 'Cơ sở 1', TrangThai: status, HinhThucHoaHong: '10%', NgayHieuLuc: '2026-12-03' })) });
       if (path.endsWith('/duyet')) { writes++; if (loseResponse) throw new TypeError('Lost response'); return new Promise(resolve => { finishWrite = () => { status = 'HieuLuc'; resolve(Response.json({ success: true })); }; }); }
       throw new Error('Unexpected ' + path);
     };
-    await session.connectHuy('director-token');
+    await session.connectToken('director-token');
     await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Page))); });
     const button = name => tree.root.findAllByType('button').find(n => text(n).trim() === name);
     const click = async name => act(async () => button(name).props.onClick());

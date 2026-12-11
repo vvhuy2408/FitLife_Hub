@@ -4,7 +4,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
 
-let vite, Page, AppProvider, connectHuy, disconnectHuy;
+let vite, Page, AppProvider, connectToken, disconnectToken;
 const previousFetch = globalThis.fetch, previousMode = process.env.VITE_AUTH_MODE;
 const text = node => typeof node === 'string' ? node : node?.children?.map(text).join('') || '';
 const button = (tree, label) => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).includes(label));
@@ -17,21 +17,21 @@ before(async () => {
   vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
   ({ default: Page } = await vite.ssrLoadModule('/src/features/hoi-vien/TraCuuNhanhGoiTab.jsx'));
   ({ AppProvider } = await vite.ssrLoadModule('/src/context/AppContext.jsx'));
-  ({ connectHuy, disconnectHuy } = await vite.ssrLoadModule('/src/features/huy-session.js'));
+  ({ connectToken, disconnectToken } = await vite.ssrLoadModule('/src/features/auth-session.js'));
 });
 after(async () => {
-  disconnectHuy(); globalThis.fetch = previousFetch; await vite.close();
+  disconnectToken(); globalThis.fetch = previousFetch; await vite.close();
   if (previousMode === undefined) delete process.env.VITE_AUTH_MODE; else process.env.VITE_AUTH_MODE = previousMode;
 });
 function mock(handle) {
   globalThis.fetch = async (url, options) => {
-    if (String(url).endsWith('/huy/session')) return Response.json({ data: { role: options.headers.Authorization.includes('manager') ? 'QuanLy' : 'LeTan',
+    if (String(url).endsWith('/identity/session')) return Response.json({ data: { role: options.headers.Authorization.includes('manager') ? 'QuanLy' : 'LeTan',
       MaNV: options.headers.Authorization.includes('other') ? 2 : 1, MaCN: 1, HoTen: 'Lễ tân', TenCN: 'CN1' } });
     return handle(new URL(url, 'http://local'), options);
   };
 }
 async function mount(actor = 'staff-token') {
-  await connectHuy(actor); let tree;
+  await connectToken(actor); let tree;
   await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Page))); });
   return tree;
 }
@@ -50,7 +50,7 @@ test('CN07 exact QR lookup shows matching locked card, real packages and remaini
     const result = text(tree.toJSON());
     for (const s of ['Thẻ #9 · Thẻ đang tra cứu', 'Đã khóa', 'Đang hoạt động', 'Gói PT riêng', 'Còn: 10', 'Đã đặt: 2', 'Khả dụng: 8', 'Chi nhánh khác']) assert.ok(result.includes(s), s);
     assert.equal(button(tree, 'Cấp thẻ'), undefined);
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });
 test('CN07 name results remain preliminary until explicit selection; limit notice is shown', async () => {
   const calls = [];
@@ -67,7 +67,7 @@ test('CN07 name results remain preliminary until explicit selection; limit notic
     assert.ok(text(tree.toJSON()).includes('50 kết quả đầu'));
     await act(async () => { await button(tree, '0900***002').props.onClick(); });
     assert.equal(calls.length, 2); assert.ok(text(tree.toJSON()).includes('private-member-2'));
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });
 test('CN07 stale lookup cannot overwrite a newer search even when transport ignores abort', async () => {
   const responses = [];
@@ -81,7 +81,7 @@ test('CN07 stale lookup cannot overwrite a newer search even when transport igno
     await act(async () => { responses[1](Response.json({ data: profile(2) })); await second; });
     await act(async () => { responses[0](Response.json({ data: profile(1) })); await first; });
     assert.ok(text(tree.toJSON()).includes('private-member-2')); assert.ok(!text(tree.toJSON()).includes('private-member-1'));
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });
 test('CN07 failed search hides old details and distinguishes network errors from empty results', async () => {
   let failure = false;
@@ -92,16 +92,16 @@ test('CN07 failed search hides old details and distinguishes network errors from
     failure = true; await input(tree, 'maHV', '2'); await act(async () => { await submit(tree); });
     assert.ok(!text(tree.toJSON()).includes('private-member-1'));
     assert.ok(tree.root.findByProps({ role: 'alert' }));
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });
 test('CN07 clears details when session changes and refuses manager access', async () => {
   mock(async () => Response.json({ data: profile(1) }));
   const tree = await mount();
   try {
     await input(tree, 'maHV', '1'); await act(async () => { await submit(tree); });
-    await act(async () => { await connectHuy('other-token'); });
+    await act(async () => { await connectToken('other-token'); });
     assert.ok(!text(tree.toJSON()).includes('private-member-1'));
-    await act(async () => { await connectHuy('manager-token'); });
+    await act(async () => { await connectToken('manager-token'); });
     assert.equal(tree.root.findAllByType('form').length, 0);
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });

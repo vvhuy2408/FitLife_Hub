@@ -3,8 +3,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { UserPlus, Search, CreditCard } from 'lucide-react'
 import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
-import HuyConnection from '../HuyConnection'
-import { useHuySession } from '../huy-session'
+import TokenConnection from '../TokenConnection'
+import { useAuthSession } from '../auth-session'
 import { dangKyHoiVien, timHoSoThe, quanLyThe } from './registration-api'
 import CardQr from './CardQr'
 
@@ -13,7 +13,7 @@ const uncertain = e => e.uncertain || ['SQL_UNAVAILABLE', 'INTERNAL_ERROR', 'INV
 
 export default function DangKyHoiVienTab() {
   const { currentAccount, addToast, setActivePage } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   const canOperate = session?.account.id === currentAccount.id && currentAccount.role === 'LeTan'
   const [form, setForm] = useState(EMPTY_FORM)
   const [lookupKind, setLookupKind] = useState('SDT')
@@ -103,7 +103,7 @@ export default function DangKyHoiVienTab() {
 
   return (
     <div className="space-y-4">
-      <HuyConnection />
+      <TokenConnection />
       {!canOperate && <p className="text-sm text-slate-500">Kết nối bằng tài khoản lễ tân để đăng ký hội viên và quản lý thẻ.</p>}
       {error && <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl p-3">{error}</p>}
       {canOperate && <>
