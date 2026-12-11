@@ -1,7 +1,0 @@
-{
-  "Scope": "CN01/CN03..07 and SQL user permissions; no web, Agent schedule or benchmark",
-  "Status": "PASS",
-  "ProductVersion": "17.0.1155.3",
-  "Passed": 97,
-  "Database": "FitLife_Task7_Huy_f22f4512fcae4469aa0a286e8d4f79d7"
-}

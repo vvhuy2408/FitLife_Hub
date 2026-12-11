@@ -1,9 +1,0 @@
-﻿[
-    {
-        "name":  "PK_LICH_SU_CHECKIN",
-        "type_desc":  "CLUSTERED",
-        "is_unique":  true,
-        "is_disabled":  false,
-        "filter_definition":  null
-    }
-]

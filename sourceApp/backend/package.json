@@ -1,0 +1,34 @@
+{
+  "name": "fitlife-hub-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "server": "node --env-file-if-exists=.env src/server.mjs",
+    "test": "node --test test/backend-pt.test.mjs test/auth.test.mjs test/browser-session.test.mjs test/member-services/backend.test.mjs test/member-services/frontend-client.test.mjs test/member-services/registration.test.mjs test/sales-services/ban-goi.test.mjs test/sales-services/ban-le.test.mjs test/sales-services/ton-kho.test.mjs test/sales-services/loyalty.test.mjs test/backend-baocao.test.mjs test/member-services/lookup.test.mjs test/member-services/spa.test.mjs test/member-services/reports.test.mjs",
+    "account": "node src/scripts/create-demo-account.mjs",
+    "login-account": "node --env-file-if-exists=.env src/scripts/create-login-account.mjs",
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "test:member-services": "node --test test/member-services/backend.test.mjs test/member-services/frontend-client.test.mjs test/member-services/registration.test.mjs test/member-services/lookup.test.mjs test/member-services/spa.test.mjs test/member-services/reports.test.mjs",
+    "test:cn01": "node --test test/member-services/registration.test.mjs",
+    "test:sales-services": "node --test test/sales-services/ban-goi.test.mjs test/sales-services/ban-le.test.mjs test/sales-services/ton-kho.test.mjs test/sales-services/loyalty.test.mjs",
+    "test:reports": "node --test test/backend-baocao.test.mjs",
+    "test:cn07": "node --test test/member-services/lookup.test.mjs",
+    "test:cn06": "node --test test/member-services/spa.test.mjs",
+    "db:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File ../../Scripts/cai-dat.ps1",
+    "test:sql": "node --test test/database-install.test.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mssql": "^12.0.0"
+  },
+  "optionalDependencies": {
+    "msnodesqlv8": "^5.1.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

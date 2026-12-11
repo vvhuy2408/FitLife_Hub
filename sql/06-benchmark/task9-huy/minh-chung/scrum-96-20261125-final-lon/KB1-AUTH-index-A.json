@@ -1,9 +1,0 @@
-﻿[
-    {
-        "name":  "PK_DANG_KY_GOI",
-        "type_desc":  "CLUSTERED",
-        "is_unique":  true,
-        "is_disabled":  false,
-        "filter_definition":  null
-    }
-]
