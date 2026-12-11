@@ -29,7 +29,7 @@ async function workspace(t, handler) {
   };
   const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
   const context = await vite.ssrLoadModule('/src/context/AppContext.jsx');
-  const session = await vite.ssrLoadModule('/src/features/huy-session.js');
+  const session = await vite.ssrLoadModule('/src/features/auth-session.js');
   let tree;
   t.after(async () => {
     if (tree) await act(async () => tree.unmount());

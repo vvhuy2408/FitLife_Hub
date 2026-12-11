@@ -4,7 +4,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
 
-let vite, Goals, Booking, Parent, AppProvider, login, disconnectHuy;
+let vite, Goals, Booking, Parent, AppProvider, login, disconnectToken;
 const oldFetch = globalThis.fetch, oldMode = process.env.VITE_AUTH_MODE, oldDocument = globalThis.document;
 const text = n => typeof n === 'string' ? n : n?.children?.map(text).join('') || '';
 const find = (tree, id) => tree.root.find(node => typeof node.type === 'string' && node.props['data-testid'] === id);
@@ -22,10 +22,10 @@ before(async () => {
   ({ default: Booking } = await vite.ssrLoadModule('/src/features/hoi-vien/DatLichPTTab.jsx'));
   ({ default: Parent } = await vite.ssrLoadModule('/src/features/hoi-vien/HoiVienPage.jsx'));
   ({ AppProvider } = await vite.ssrLoadModule('/src/context/AppContext.jsx'));
-  ({ login, disconnectHuy } = await vite.ssrLoadModule('/src/features/huy-session.js'));
+  ({ login, disconnectToken } = await vite.ssrLoadModule('/src/features/auth-session.js'));
 });
 after(async () => {
-  disconnectHuy(); globalThis.fetch = oldFetch; globalThis.document = oldDocument; await vite.close();
+  disconnectToken(); globalThis.fetch = oldFetch; globalThis.document = oldDocument; await vite.close();
   if (oldMode === undefined) delete process.env.VITE_AUTH_MODE; else process.env.VITE_AUTH_MODE = oldMode;
 });
 
@@ -67,7 +67,7 @@ async function mount(Component = Goals, actor = 'member-one') {
   await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Component))); });
   return tree;
 }
-async function close(tree) { await act(async () => tree.unmount()); disconnectHuy(); }
+async function close(tree) { await act(async () => tree.unmount()); disconnectToken(); }
 
 test('CN20 is reachable in common-login member page and loads goals only after the tab is selected', async () => {
   const state = setup(); const tree = await mount(Parent);

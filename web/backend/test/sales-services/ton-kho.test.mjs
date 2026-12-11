@@ -1,4 +1,4 @@
-// Kiểm thử API báo cáo tồn kho CN15 (Quyên) với repository giả: vai trò, phạm vi chi nhánh, tham số xuống thủ tục, mã lỗi.
+// Kiểm thử API báo cáo tồn kho CN15 với repository giả: vai trò, phạm vi chi nhánh, tham số xuống thủ tục, mã lỗi.
 import assert from 'node:assert/strict';
 import { test, before, after, beforeEach } from 'node:test';
 import { createApp } from '../../src/app.mjs';

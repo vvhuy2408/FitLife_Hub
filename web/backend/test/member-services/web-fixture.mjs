@@ -10,7 +10,7 @@ import { hashToken } from '../../src/middleware/auth.mjs';
 
 // Fixture riêng cho check-in web; chuẩn bị quyền gói bằng SP thật, không thử UI bán gói.
 export async function createWebFixture() {
-  const database = 'FitLife_Task8_Huy_Web_' + randomUUID().replaceAll('-', '');
+  const database = 'FitLife_Member_Web_' + randomUUID().replaceAll('-', '');
   const env = { ...process.env, MSSQL_DRIVER:process.env.MSSQL_DRIVER || 'msnodesqlv8',MSSQL_SERVER:process.env.MSSQL_SERVER || 'localhost',
     MSSQL_TRUSTED_CONNECTION:process.env.MSSQL_TRUSTED_CONNECTION || 'true',MSSQL_ENCRYPT:'true',MSSQL_TRUST_SERVER_CERTIFICATE:'true' };
   const sourceHashes = {};
@@ -18,7 +18,7 @@ export async function createWebFixture() {
   const close = async () => {
     if(server) { server.closeAllConnections();await new Promise(resolve=>server.close(resolve));server=null; }
     await connection?.pool.close();connection=null;
-    if(created) { assert.match(database,/^FitLife_Task8_Huy_Web_[a-f0-9]{32}$/);await master.pool.request().batch(`ALTER DATABASE [${database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${database}];`);created=false; }
+    if(created) { assert.match(database,/^FitLife_Member_Web_[a-f0-9]{32}$/);await master.pool.request().batch(`ALTER DATABASE [${database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${database}];`);created=false; }
     await master?.pool.close();master=null;
   };
   try {
@@ -29,7 +29,7 @@ export async function createWebFixture() {
     const source=async path=>{const bytes=await readFile(new URL(path,import.meta.url));sourceHashes[path]=createHash('sha256').update(bytes).digest('hex');return bytes.toString('utf8');};
     const batches=async text=>{for(const part of text.split(/^\s*GO\s*\r?$/im))if(part.trim())await connection.pool.request().batch(part);};
     const raw=await source('../../../../sql/01-schema/Final.sql');
-    const prefix=/^\s*USE\s+master\s*;?\s*GO\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*GO\s*USE\s+FitLifeHubDB\s*;?\s*GO\s*/i;
+    const prefix=/^\s*USE\s+master\s*;?\s*GO\s*(?:if\s+DB_ID\('FitLifeHubDB'\)\s+is\s+not\s+null\s+drop\s+database\s+FitLifeHubDB\s*;\s*)?CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*GO\s*USE\s+FitLifeHubDB\s*;?\s*GO\s*/i;
     assert.ok(prefix.test(raw));const ddl=raw.replace(prefix,'');assert.ok(!/\b(?:USE\s|CREATE\s+DATABASE)/i.test(ddl));await batches(ddl);
     for(const name of ['sp-kiem-tra-check-in-hoi-vien.sql','sp-tao-dang-ky-goi-hoi-vien.sql','sp-thanh-toan-chung-hoa-don.sql','sp-thanh-toan-goi-hoa-don.sql','sp-gui-danh-gia-pt.sql'])
       await batches(await source('../../../../sql/04-procedure-function/'+name));

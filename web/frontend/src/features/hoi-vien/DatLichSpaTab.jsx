@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Sparkles, Calendar, Search } from 'lucide-react'
 import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
-import { useHuySession } from '../huy-session'
+import { useAuthSession } from '../auth-session'
 import { getSpaServices, getSpaTickets, getSpaAppointments, getSpaSlots, saveSpaAppointment, cancelSpaAppointment } from './spa-api'
 
 const day = offset => new Date(Date.now() + offset * 86400000 + 7 * 3600000).toISOString().slice(0, 10)
@@ -14,7 +14,7 @@ const STATUS = { DaDat: 'Đã đặt', DaHuy: 'Đã hủy', DaHoanThanh: 'Đã h
 
 export default function DatLichSpaTab() {
   const { currentAccount, addToast } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   const canRead = currentAccount.role === 'HoiVien' && session?.account.id === currentAccount.id
   const owner = `${currentAccount.id}-${session?.generation ?? 0}`
   const context = useRef(owner), reading = useRef(0), slotsVersion = useRef(0), writing = useRef(false)

@@ -1,14 +1,14 @@
-// SCRUM-90 (Quyên): màn lễ tân bán gói → HTTP → SQL Server thật, tập trung voucher và hóa đơn.
-// Chạy từ web/backend: npm run test:web:quyen (cần SQL Server local; đọc MSSQL_SERVER/MSSQL_DRIVER từ .env nếu có).
-// Bộ thử tự tạo CSDL GUID riêng rồi xóa; kết quả ghi vào ket-qua-web-sql.json cùng thư mục.
+// Bán hàng: màn lễ tân bán gói → HTTP → SQL Server thật, tập trung voucher và hóa đơn.
+// Chạy từ web/backend: npm run test:web:sales-services (cần SQL Server local; đọc MSSQL_SERVER/MSSQL_DRIVER từ .env nếu có).
+// Bộ thử tự tạo CSDL GUID riêng rồi xóa; kết quả ghi vào .local/test-results/sales-services/.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createServer } from '../../../frontend/node_modules/vite/dist/node/index.js';
 import React from '../../../frontend/node_modules/react/index.js';
 import TestRenderer, { act } from '../../../frontend/node_modules/react-test-renderer/index.js';
-import { createQuyenWebFixture } from './web-fixture.mjs';
+import { createSalesWebFixture } from './web-fixture.mjs';
 
 // Mã cố định vì fixture.sql tạo trong CSDL mới (IDENTITY bắt đầu từ 1).
 const DOI = { hopLe: 1, lon: 2, hetHan: 3, cuaB: 4, manHinhCu: 5, dongThoi: 6 };
@@ -18,10 +18,11 @@ const num = rows => rows.map(r => Object.fromEntries(Object.entries(r).map(([k, 
 const veSpa = maDoi => ({ maHV: 1, phuongThucTT: 'TienMat', danhSachGoi: [{ maGoi: GOI.veSpa, soLuong: 1 }], maDoi });
 const vnd = n => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(n);
 
-test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL thật', { timeout: 180000 }, async () => {
-  const fixture = await createQuyenWebFixture();
+test('Voucher và hóa đơn màn lễ tân: React → HTTP → SQL thật', { timeout: 180000 }, async () => {
+  const fixture = await createSalesWebFixture();
   let vite, tree, context;
   const prior = { fetch: globalThis.fetch, document: globalThis.document, cwd: process.cwd() };
+  const previousEnv = Object.fromEntries(['VITE_AUTH_MODE', 'VITE_API_USE_MOCK'].map(k => [k, process.env[k]]));
   const evidence = { ...fixture.metadata, kind: 'React TestRenderer + HTTP thật + SQL thật; không phải trình duyệt', cases: [] };
   const snap = async () => { const s = await fixture.snapshot(); return { ...s, hoaDon: num(s.hoaDon), diem: num(s.diem), chiTieu: num(s.chiTieu) }; };
   const record = (name, before, after, extra = {}) => evidence.cases.push({ name, before, after, ...extra, passed: true });
@@ -32,7 +33,7 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
     assert.ok(check(), 'Hết thời gian chờ: ' + label);
   };
   const button = label => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).includes(label));
-  const card = label => tree.root.findAll(n => n.type === 'div' && typeof n.props.onClick === 'function' && text(n).includes(label))[0];
+  const card = label => tree.root.findByProps({ 'aria-label': `Chọn ${label}` });
   const optionValues = () => tree.root.findAllByType('option').map(o => o.props.value).filter(Boolean).map(Number).sort((a, b) => a - b);
   // Bấm Thanh toán rồi xác nhận đã thu tiền mặt (chọn "Đúng số tiền") trong cửa sổ XacNhanThanhToan.
   const thanhToan = async () => {
@@ -42,6 +43,8 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
     await act(async () => { await button('Xác nhận đã thu tiền').props.onClick(); });
   };
   try {
+    process.env.VITE_AUTH_MODE = 'token';
+    process.env.VITE_API_USE_MOCK = 'false';
     // 0. Dữ liệu đầu đúng như fixture: 6 lượt đổi, điểm A = 1.200 − 5×100, B = 1.200 − 100.
     const vouchers = num(await fixture.query(`SELECT dv.MaDoi, tk.MaHV, dv.GiaTriGiam,
       IIF(dv.HanSuDung < CONVERT(DATE, DATEADD(HOUR, 7, SYSUTCDATETIME())), 1, 0) AS HetHan
@@ -60,13 +63,13 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
     vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
     const { default: Page, } = await vite.ssrLoadModule('/src/features/ban-goi/BanGoiPage.jsx');
     const { USE_MOCK } = await vite.ssrLoadModule('/src/features/ban-goi/api.js');
-    assert.equal(USE_MOCK, false, 'Tắt VITE_HUY_USE_MOCK trong web/frontend/.env trước khi chạy');
+    assert.equal(USE_MOCK, false, 'Tắt VITE_API_USE_MOCK trong web/frontend/.env trước khi chạy');
     const { AppProvider, useApp } = await vite.ssrLoadModule('/src/context/AppContext.jsx');
     globalThis.document = { body: { style: {} } };
     globalThis.fetch = async (url, options) => { const u = new URL(url, 'http://local'); return prior.fetch(fixture.baseUrl + u.pathname + u.search, options); };
     function Probe() { context = useApp(); return null; }
     await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, null, React.createElement(Probe), React.createElement(Page))); });
-    await act(async () => tree.root.findByProps({ id: 'huy-token' }).props.onChange({ target: { value: fixture.tokens.leTanCN1 } }));
+    await act(async () => tree.root.findByProps({ id: 'api-token' }).props.onChange({ target: { value: fixture.tokens.leTanCN1 } }));
     await act(async () => { await tree.root.findAllByType('form')[0].props.onSubmit({ preventDefault() {} }); });
     await waitFor(() => screen().includes('Trọn gói thử 1 tháng') && screen().includes('Lễ tân: Lễ tân CN1'), 'kết nối lễ tân và tải danh mục gói');
     await act(async () => tree.root.findByProps({ placeholder: 'Số điện thoại, CCCD hoặc họ tên' }).props.onChange({ target: { value: '0919800001' } }));
@@ -177,14 +180,19 @@ test('SCRUM-90 voucher và hóa đơn màn lễ tân: React → HTTP → SQL th�
     await waitFor(() => screen().includes(`Hóa đơn #${d6.MaHD}`) && screen().includes('Giảm giá (T8 giảm 2.000.000đ)'), 'mở hóa đơn ca 6');
     record('9. Màn React mở hóa đơn từ danh sách gần đây, hiện voucher đã dùng', null, null, { screen: screen() });
     assert.ok(!context.toasts.some(t => t.type === 'error' && t.code !== '59016'), 'không có lỗi ngoài dự kiến trên màn');
-    console.log(`PASS ${evidence.cases.length} ca voucher/hóa đơn React/HTTP/SQL; SQL ${fixture.metadata.version}; evidence ket-qua-web-sql.json`);
+    console.log(`PASS ${evidence.cases.length} ca voucher/hóa đơn React/HTTP/SQL; SQL ${fixture.metadata.version}; evidence .local/test-results/sales-services/ket-qua-web-sql.json`);
   } finally {
     if (tree) await act(async () => tree.unmount());
     await vite?.close();
+    for (const [key, value] of Object.entries(previousEnv)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
     globalThis.fetch = prior.fetch; globalThis.document = prior.document; process.chdir(prior.cwd);
     await fixture.close(); console.log('Dropped isolated web test database: ' + fixture.database);
     evidence.cleanup = { databaseRemoved: true, completedAtUTC: new Date().toISOString() };
     evidence.passed = evidence.cases.length === 10;
-    await writeFile(new URL('./ket-qua-web-sql.json', import.meta.url), JSON.stringify(evidence, null, 2) + '\n');
+    const output = new URL('../../.local/test-results/sales-services/', import.meta.url);
+    await mkdir(output, { recursive: true });
+    await writeFile(new URL('ket-qua-web-sql.json', output), JSON.stringify(evidence, null, 2) + '\n');
   }
 });

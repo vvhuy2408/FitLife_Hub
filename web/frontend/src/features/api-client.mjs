@@ -1,4 +1,4 @@
-export function createHuyClient({ baseUrl = '/api', getToken = () => '', fetchImpl = (...args) => fetch(...args), timeoutMs = 15000 } = {}) {
+export function createApiClient({ baseUrl = '/api', getToken = () => '', fetchImpl = (...args) => fetch(...args), timeoutMs = 15000 } = {}) {
   return async (path, { method = 'GET', body, token = getToken(), signal, raw = false } = {}) => {
     const controller = new AbortController();
     const abort = () => controller.abort();

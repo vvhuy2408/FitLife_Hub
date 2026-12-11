@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { Calendar, Search } from 'lucide-react'
 import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
-import { useHuySession } from '../huy-session'
+import { useAuthSession } from '../auth-session'
 import { USE_MOCK, getPtSession, getDangKyPT, getLichHenPT, getCaTrong, getHoSoPT, datLichHen, huyLichHen } from './api-pt'
 import { formatDate } from '../../utils/formatDate'
 
@@ -21,7 +21,7 @@ const searchName = value => String(value ?? '').normalize('NFD').replace(/[\u030
 
 export default function DatLichPTTab(props) {
   const { currentAccount, commonAuth } = useApp()
-  const login = useHuySession()
+  const login = useAuthSession()
   const owner = `${props.maHV}-${currentAccount?.id}-${commonAuth ? login?.generation : ''}`
   return <BookingWorkspace key={owner} {...props} />
 }

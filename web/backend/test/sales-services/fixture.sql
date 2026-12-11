@@ -1,10 +1,10 @@
--- SCRUM-90 (Quyên): dữ liệu nhỏ cho bộ thử voucher/hóa đơn màn lễ tân.
+-- Bán hàng: dữ liệu nhỏ cho bộ thử voucher/hóa đơn màn lễ tân.
 -- Chỉ chạy trong CSDL GUID do web-fixture.mjs vừa tạo từ Final.sql và cài thủ tục thật.
 -- Điểm và voucher đều tạo bằng thủ tục nghiệp vụ (sp_LapHoaDonGoi, sp_DoiDiemLayVoucher)
 -- để lịch sử điểm, số dư và chi tiêu tháng khớp nhau như dữ liệu thật.
 SET NOCOUNT ON;
-IF DB_NAME() NOT LIKE N'FitLife_Task8_Quyen_Web_%'
-    THROW 51090, N'Fixture SCRUM-90 chỉ chạy trong CSDL thử FitLife_Task8_Quyen_Web_<GUID>.', 1;
+IF DB_NAME() NOT LIKE N'FitLife_Sales_Web_%'
+    THROW 51090, N'Fixture bán hàng chỉ chạy trong CSDL thử FitLife_Sales_Web_<GUID>.', 1;
 
 INSERT dbo.CHI_NHANH (TenCN, DiaChi, Sdt) VALUES (N'CN thử 1', N'Test', '0900000101'), (N'CN thử 2', N'Test', '0900000102');
 INSERT dbo.CHUC_VU (TenCV, HeSoLuong) VALUES (N'LeTan', 1);
@@ -17,7 +17,7 @@ INSERT dbo.LICH_SU_DIEU_CHUYEN (MaNV, MaCN, NgayBatDau, MaNV_Duyet) VALUES (1, 1
 INSERT dbo.HOI_VIEN (HoTen, SDT, CCCD, GioiTinh, NgaySinh, MaCN, MaNV)
 VALUES (N'Hội viên voucher A', '0919800001', '910000000001', N'Nu',  '20000101', 1, 1),
        (N'Hội viên voucher B', '0919800002', '910000000002', N'Nam', '20000101', 1, 1);
-INSERT dbo.THE_HOI_VIEN (MaHV, MaQR, TrangThai) VALUES (1, 'T8-QUYEN-A', N'DangHoatDong'), (2, 'T8-QUYEN-B', N'DangHoatDong');
+INSERT dbo.THE_HOI_VIEN (MaHV, MaQR, TrangThai) VALUES (1, 'SALES-MEMBER-A', N'DangHoatDong'), (2, 'SALES-MEMBER-B', N'DangHoatDong');
 
 -- MaGoi 1 Trọn gói, 2 PT, 3 vé Spa (giá vé Spa nhỏ hơn voucher lớn).
 INSERT dbo.GOI_DICH_VU (TenGoi, LoaiGoi, ThoiHanThang, SoBuoiPT, GiaTien)

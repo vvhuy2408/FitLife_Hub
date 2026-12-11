@@ -1,7 +1,7 @@
 import { Router, json } from 'express';
 import { ApiError, errorHandler } from '../../utils/api-errors.mjs';
-import { fields, id } from '../../utils/huy-validation.mjs';
-import { requireHuySession } from '../../middleware/huy-session.mjs';
+import { fields, id } from '../../utils/request-validation.mjs';
+import { requireIdentitySession } from '../../middleware/identity-session.mjs';
 import { toLoyaltyError } from './errors.mjs';
 
 // API Loyalty của hội viên (Quyên, CN12–CN13). Chỉ vai trò HoiVien; MaHV luôn lấy từ phiên
@@ -10,7 +10,7 @@ export function createLoyaltyRouter({ repository, sessionRepository, authenticat
   if (!repository || typeof authenticate !== 'function') throw new TypeError('Cần repository và authenticate.');
   const router = Router();
   router.use(json({ limit: '2kb', strict: true }));
-  router.use(authenticate, requireHuySession(sessionRepository));
+  router.use(authenticate, requireIdentitySession(sessionRepository));
   router.use((req, _res, next) => {
     if (req.principal.role !== 'HoiVien')
       throw new ApiError(403, 'FORBIDDEN', 'Chỉ hội viên được xem và đổi điểm Loyalty của mình.');

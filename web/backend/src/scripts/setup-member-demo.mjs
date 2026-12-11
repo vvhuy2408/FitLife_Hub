@@ -5,7 +5,7 @@ import { connectDatabase } from '../db/database.mjs';
 import { hashToken } from '../middleware/auth.mjs';
 
 // Dựng một CSDL demo mới, không nạp/sửa FitLife_Task5_Chung hay CSDL người dùng.
-const name = 'FitLife_Task8_Huy_Demo_' + randomUUID().replaceAll('-', '');
+const name = 'FitLife_Member_Demo_' + randomUUID().replaceAll('-', '');
 const env = { ...process.env, MSSQL_DRIVER: process.env.MSSQL_DRIVER || 'msnodesqlv8', MSSQL_SERVER: process.env.MSSQL_SERVER || 'localhost',
   MSSQL_TRUSTED_CONNECTION: process.env.MSSQL_TRUSTED_CONNECTION || 'true', MSSQL_ENCRYPT: 'true', MSSQL_TRUST_SERVER_CERTIFICATE: 'true' };
 let master, connection, created = false, completed = false;
@@ -25,7 +25,7 @@ try {
   await batches(ddl.replace(prefix, ''));
   for (const path of ['sp-kiem-tra-check-in-hoi-vien.sql','sp-tao-dang-ky-goi-hoi-vien.sql','sp-thanh-toan-chung-hoa-don.sql','sp-thanh-toan-goi-hoa-don.sql','sp-gui-danh-gia-pt.sql','task7-hoi-vien-the.sql','task7-tra-cuu-ban-goi.sql','task7-tra-cuu-hoi-vien.sql','sp-dat-lich-hen-spa.sql','sp-huy-lich-hen-spa.sql'])
     await batches(await readFile(new URL('../../../../sql/04-procedure-function/'+path, import.meta.url), 'utf8'));
-  await batches(await readFile(new URL('../../test/huy/fixture.sql', import.meta.url), 'utf8'));
+  await batches(await readFile(new URL('../../test/member-services/fixture.sql', import.meta.url), 'utf8'));
   await batches("UPDATE dbo.HANG_HOI_VIEN SET TenHang=N'Silver' WHERE TenHang=N'Test' AND ChiTieuTu=0;");
   await batches(await readFile(new URL('../../../../data-gen/danh-muc-dich-vu-spa.sql', import.meta.url), 'utf8'));
   await batches(await readFile(new URL('../../../../sql/05-trigger/trg-giu-phan-cong-lich-spa.sql', import.meta.url), 'utf8'));
@@ -45,7 +45,7 @@ try {
 finally {
   await connection?.pool.close();
   if(created && !completed) {
-    if(!/^FitLife_Task8_Huy_Demo_[a-f0-9]{32}$/.test(name)) throw new Error('Tên CSDL demo sai.');
+    if(!/^FitLife_Member_Demo_[a-f0-9]{32}$/.test(name)) throw new Error('Tên CSDL demo sai.');
     await master.pool.request().batch(`ALTER DATABASE [${name}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${name}];`);
   }
   await master?.pool.close();

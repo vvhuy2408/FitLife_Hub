@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Dumbbell } from 'lucide-react'
-import { login } from './huy-session'
+import { login } from './auth-session'
 import ForgotPasswordForm from './auth/ForgotPasswordForm'
 
 export default function LoginPage() {

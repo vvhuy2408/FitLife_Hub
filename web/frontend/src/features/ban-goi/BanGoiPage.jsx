@@ -4,12 +4,12 @@ import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { Search, ShoppingCart, Tag, CreditCard, CheckCircle, User, FileText, X, Trash2 } from 'lucide-react'
 import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
-import HuyConnection from '../HuyConnection'
-import { useHuySession } from '../huy-session'
+import TokenConnection from '../TokenConnection'
+import { useAuthSession } from '../auth-session'
 import { timHoiVien, danhSachGoiBan, voucherDungDuoc, lapHoaDon, danhSachGiaHan, xemHoaDon, hoaDonCuaHoiVien, USE_MOCK } from './api'
 import XacNhanThanhToan from '../thanh-toan/XacNhanThanhToan'
 
-// Màn bán gói tại quầy (Quyên, KB3). Nối API /api/ban-goi → sp_LapHoaDonGoi.
+// Màn bán gói tại quầy (KB3). Nối API /api/ban-goi → sp_LapHoaDonGoi.
 // Chi nhánh và lễ tân lập hóa đơn lấy từ token đã kết nối, không nhập trên form.
 // Giao diện chỉ hiện thông tin lễ tân cần; mã kỹ thuật (MaHV, MaGoi, MaDK, MaDoi) chỉ dùng khi gọi API.
 const LOAI_GOI_FILTER = ['TatCa', 'TronGoi', 'GoiPT']
@@ -69,7 +69,7 @@ function formatVND(n) {
 
 export default function BanGoiPage() {
   const { addToast, setApiLatency, currentAccount } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   const connected = USE_MOCK || session?.account.id === currentAccount.id
   const account = USE_MOCK ? currentAccount : session?.account
   const isLeTan = connected && account?.role === 'LeTan'
@@ -305,7 +305,7 @@ export default function BanGoiPage() {
   if (!isLeTan) {
     return (
       <div className="flex flex-col gap-4 max-w-2xl">
-        <HuyConnection />
+        <TokenConnection />
         {connected && (
           <div className="card p-4 text-sm text-amber-700">
             Chức năng này dành cho lễ tân.
@@ -317,7 +317,7 @@ export default function BanGoiPage() {
 
   return (
     <div className="flex flex-col gap-4 h-full">
-      <HuyConnection />
+      <TokenConnection />
       <div className="flex gap-6 flex-1 min-h-0">
       {/* ── Cột trái ── */}
       <div className="flex-[65] flex flex-col gap-4 min-w-0 overflow-y-auto">

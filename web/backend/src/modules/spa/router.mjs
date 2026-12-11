@@ -1,5 +1,5 @@
 import { ApiError } from '../../utils/api-errors.mjs';
-import { fields, id, dateRange } from '../../utils/huy-validation.mjs';
+import { fields, id, dateRange } from '../../utils/request-validation.mjs';
 
 const business = {
   56200: [400, 'Thiếu thông tin đặt lịch Spa.'],

@@ -31,7 +31,7 @@ Các lệnh dưới chạy tại gốc worktree. Loader từ chối tên CSDL đ
     ./scripts/nap-task5-chung.ps1 -ServerInstance $testServer -TenCsdl $testDb -NgayTap $testDay
     ./scripts/cai-task8-quyen.ps1 -ServerInstance $testServer -TenCsdl $testDb
     sqlcmd -S $testServer -E -C -b -I -f 65001 -d $testDb -i sql/04-procedure-function/cai-task7-pt.sql
-    sqlcmd -S $testServer -E -C -b -I -f 65001 -d $testDb -i web/backend/src/modules/hoi-vien/quyen-service-huy.sql
+    sqlcmd -S $testServer -E -C -b -I -f 65001 -d $testDb -i web/backend/src/modules/hoi-vien/quyen-service-hoi-vien.sql
     sqlcmd -S $testServer -E -C -b -I -f 65001 -d $testDb -i scripts/task7-kb7-chuan-bi.sql
     Stop-Transcript
 

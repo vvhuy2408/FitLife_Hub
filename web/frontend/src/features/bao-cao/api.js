@@ -1,9 +1,9 @@
 // ================================================================
 // FILE: src/features/bao-cao/api.js
-// Phụ trách: Mỹ (KB4, KB5, KB8, CN14, CN16, CN18, CN19 & Chính sách hoa hồng)
+// Chức năng: (KB4, KB5, KB8, CN14, CN16, CN18, CN19 & Chính sách hoa hồng)
 // ================================================================
 export const USE_MOCK = false
-import { huyRequest } from '../huy-session'
+import { apiRequest } from '../auth-session'
 import {
   MOCK_12_CHI_NHANH, MOCK_TOP_GOI, MOCK_CHECKIN_KHUNG_GIO, MOCK_HOA_HONG, MOCK_NHAN_SU,
   MOCK_BAN_CHAY_CN14, MOCK_PHAN_BO_HANG_CN16, MOCK_NHAN_SU_LICH_SU_CN18,
@@ -14,7 +14,7 @@ const delay = (ms = 300) => new Promise(r => setTimeout(r, ms))
 
 async function reportRequest(path, options) {
   try {
-    return await huyRequest(path, { ...options, raw: true })
+    return await apiRequest(path, { ...options, raw: true })
   } catch (error) {
     return { success: false, code: error.code, message: error.message, uncertain: error.uncertain || (options?.method && options.method !== 'GET' && (!error.status || error.status >= 500)) }
   }

@@ -1,4 +1,4 @@
-// Repository bán lẻ sản phẩm CN11 (Quyên). Chỉ gọi thủ tục SQL có sẵn; API không tự INSERT/UPDATE bảng.
+// Repository bán lẻ sản phẩm CN11. Chỉ gọi thủ tục SQL có sẵn; API không tự INSERT/UPDATE bảng.
 // Thủ tục: sp_TraCuuTonKho, sp_LapPhieuKho, sp_BaoCaoTonKho (task7-kho-loyalty.sql), sp_LapHoaDonBanLe (sp-thanh-toan-ban-le-hoa-don.sql);
 // tìm hội viên, voucher và xem hóa đơn dùng chung với màn bán gói (task7-tra-cuu-ban-goi.sql).
 import { createBanGoiRepository, normalizeBanGoiRow } from '../ban-goi/repository.mjs';

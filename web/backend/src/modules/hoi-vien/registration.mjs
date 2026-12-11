@@ -1,5 +1,5 @@
 import { ApiError } from '../../utils/api-errors.mjs';
-import { fields, id } from '../../utils/huy-validation.mjs';
+import { fields, id } from '../../utils/request-validation.mjs';
 
 const invalid = message => { throw new ApiError(400, 'VALIDATION', message); };
 function text(value, max, name, optional = false) {

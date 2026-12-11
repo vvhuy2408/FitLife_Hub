@@ -1,4 +1,4 @@
-// Kiểm thử API bán lẻ CN11 (Quyên) với repository giả: vai trò, đầu vào, tham số xuống thủ tục,
+// Kiểm thử API bán lẻ CN11 với repository giả: vai trò, đầu vào, tham số xuống thủ tục,
 // mã lỗi SQL và phạm vi xem hóa đơn.
 import assert from 'node:assert/strict';
 import { test, before, after, beforeEach } from 'node:test';

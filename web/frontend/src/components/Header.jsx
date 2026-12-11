@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { ChevronDown, Database, User } from 'lucide-react'
 import { useApp, DEMO_ACCOUNTS, ACTIVE_PAGE_LABELS } from '../context/AppContext'
-import { logout } from '../features/huy-session'
+import { logout } from '../features/auth-session'
 
 const ROLE_COLORS = {
   LeTan:    'bg-blue-100 text-blue-700',

@@ -7,9 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:huy": "node --test --test-concurrency=1 test/huy-pages.test.mjs test/pt-parent.test.mjs test/registration-page.test.mjs test/lookup-page.test.mjs test/spa-page.test.mjs test/renewal-page.test.mjs test/reports-page.test.mjs",
-    "test:quyen": "node --test --test-concurrency=1 test/ban-goi-page.test.mjs test/ban-le-page.test.mjs test/kho-page.test.mjs test/loyalty-page.test.mjs",
-    "test:my": "node --test test/bao-cao-page.test.mjs"
+    "test:member-services": "node --test --test-concurrency=1 test/member-pages.test.mjs test/pt-parent.test.mjs test/registration-page.test.mjs test/lookup-page.test.mjs test/spa-page.test.mjs test/renewal-page.test.mjs test/reports-page.test.mjs",
+    "test:sales-services": "node --test --test-concurrency=1 test/ban-goi-page.test.mjs test/ban-le-page.test.mjs test/kho-page.test.mjs test/loyalty-page.test.mjs",
+    "test:reports": "node --test test/bao-cao-page.test.mjs",
+    "test": "node --test --test-concurrency=1 test/ban-goi-page.test.mjs test/ban-le-page.test.mjs test/bao-cao-page.test.mjs test/compact-list.test.mjs test/date-input.test.mjs test/kho-page.test.mjs test/lookup-page.test.mjs test/loyalty-page.test.mjs test/member-pages.test.mjs test/pt-member-pages.test.mjs test/pt-parent.test.mjs test/pt-workspace.test.mjs test/registration-page.test.mjs test/renewal-page.test.mjs test/reports-page.test.mjs test/spa-page.test.mjs test/top-navigation.test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

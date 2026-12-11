@@ -60,7 +60,7 @@ test('CN01 HTTP/SQL: đăng ký → thanh toán → cấp/khóa/mở/cấp lại
       assert.equal((await api(`/hoi-vien?maHV=${maHV}`)).data.The.filter(c => c.TrangThai === 'DangHoatDong').length, 1);
     });
     await t.test('Role dịch vụ có quyền SP/đọc cần thiết, không có quyền ghi bảng trực tiếp', async () => {
-      const p = await query(`CREATE USER cn01_service_test WITHOUT LOGIN; ALTER ROLE fitlife_huy_api ADD MEMBER cn01_service_test;
+      const p = await query(`CREATE USER cn01_service_test WITHOUT LOGIN; ALTER ROLE fitlife_member_api ADD MEMBER cn01_service_test;
         EXECUTE AS USER=N'cn01_service_test'; SELECT HAS_PERMS_BY_NAME('dbo.sp_DangKyHoiVien','OBJECT','EXECUTE') AS CanRegister,
         HAS_PERMS_BY_NAME('dbo.sp_QuanLyTheHoiVien','OBJECT','EXECUTE') AS CanManage,
         HAS_PERMS_BY_NAME('dbo.THE_HOI_VIEN','OBJECT','SELECT') AS CanRead,

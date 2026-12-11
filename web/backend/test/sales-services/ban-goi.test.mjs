@@ -1,4 +1,4 @@
-// Kiểm thử API bán gói (Quyên, Task 8) với repository giả: quyền, kiểm tra đầu vào,
+// Kiểm thử API bán gói với repository giả: quyền, kiểm tra đầu vào,
 // tham số truyền xuống thủ tục và ánh xạ mã lỗi SQL. Phần SQL thật xem docs/quyen.md.
 import assert from 'node:assert/strict';
 import { test, before, after, beforeEach } from 'node:test';
@@ -189,7 +189,7 @@ test('Chuẩn hóa ngày: DATE thành YYYY-MM-DD, giờ VN thành YYYY-MM-DD HH:
   assert.deepEqual(row, { NgayBatDau: '2026-11-26', NgayLapVN: '2026-11-26 10:05', TongTien: 5 });
 });
 
-test('Route bán gói không chặn router hội viên của Huy', async () => {
+test('Route bán gói không chặn router hội viên', async () => {
   const r = await fetch(base.replace('/ban-goi', '') + '/khong-co', { headers: { Authorization: `Bearer ${tokens.letan}` } });
   assert.equal(r.status, 404);
 });

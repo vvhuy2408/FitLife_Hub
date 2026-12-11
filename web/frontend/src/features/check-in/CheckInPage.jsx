@@ -4,8 +4,8 @@ import RefreshButton from '../../components/RefreshButton'
 import { QrCode, CheckCircle, XCircle, Camera, Zap, Clock } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { checkIn, getCheckInLog, getThietBi, USE_MOCK } from './api'
-import HuyConnection from '../HuyConnection'
-import { useHuySession } from '../huy-session'
+import TokenConnection from '../TokenConnection'
+import { useAuthSession } from '../auth-session'
 import CheckInReportsTab from './CheckInReportsTab'
 import TraCuuNhanhGoiTab from '../hoi-vien/TraCuuNhanhGoiTab'
 import DangKyHoiVienTab from '../hoi-vien/DangKyHoiVienTab'
@@ -32,7 +32,7 @@ const TEST_QR = [
 
 export default function CheckInPage() {
   const { addToast, setApiLatency, currentAccount, commonAuth } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   const connected = USE_MOCK || session?.account.id === currentAccount.id
   const canOperate = connected && (USE_MOCK || ['LeTan', 'QuanLy', 'ThietBi'].includes(currentAccount.role))
   const dataKey = `${currentAccount.id}-${session?.generation ?? 0}`
@@ -110,7 +110,7 @@ export default function CheckInPage() {
 
       {subTab === 0 && (
         <>
-      <HuyConnection />
+      <TokenConnection />
       {!canOperate && <p className="text-sm text-slate-500">Kết nối bằng tài khoản lễ tân, quản lý chi nhánh hoặc cổng để thực hiện check-in.</p>}
       <div className="flex gap-6">
       {/* ── Cột trái ── */}
@@ -138,7 +138,7 @@ export default function CheckInPage() {
           <label className="label">Nhập mã QR thủ công</label>
           <div className="flex gap-2 mb-3">
             <input className="input-field flex-1 font-mono text-sm"
-              placeholder="T5-HUY-TRON_HET_HAN"
+              placeholder="Nhập hoặc quét mã QR"
               value={maQR} onChange={e => setMaQR(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleCheckIn()}
             />

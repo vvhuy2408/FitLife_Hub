@@ -13,7 +13,7 @@ async function setup(t, commonAuth) {
   globalThis.sessionStorage = { getItem: () => null };
   const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
   const context = await vite.ssrLoadModule('/src/context/AppContext.jsx');
-  const session = await vite.ssrLoadModule('/src/features/huy-session.js');
+  const session = await vite.ssrLoadModule('/src/features/auth-session.js');
   const { default: TopNavigation } = await vite.ssrLoadModule('/src/components/TopNavigation.jsx');
   const { default: Header } = await vite.ssrLoadModule('/src/components/Header.jsx');
   function Shell() {

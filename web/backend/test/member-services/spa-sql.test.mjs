@@ -88,7 +88,7 @@ test('CN06 HTTP/SQL: vé thật, đặt/đổi/hủy, phân quyền và tranh ca
       assert.equal((await query(`SELECT COUNT(*) N FROM dbo.LICH_HEN_SPA WHERE MaHD=${receipt} AND TrangThai<>N'DaHuy'`))[0].N, 1);
     });
     await t.test('Role dịch vụ có SELECT/EXECUTE Spa, không có quyền ghi trực tiếp lịch', async () => {
-      const p = await query(`CREATE USER cn06_service_test WITHOUT LOGIN; ALTER ROLE fitlife_huy_api ADD MEMBER cn06_service_test;
+      const p = await query(`CREATE USER cn06_service_test WITHOUT LOGIN; ALTER ROLE fitlife_member_api ADD MEMBER cn06_service_test;
         EXECUTE AS USER=N'cn06_service_test'; SELECT HAS_PERMS_BY_NAME('dbo.sp_DatLichHenSpa','OBJECT','EXECUTE') AS CanBook,
           HAS_PERMS_BY_NAME('dbo.sp_HuyLichHenSpa','OBJECT','EXECUTE') AS CanCancel,
           HAS_PERMS_BY_NAME('dbo.KTV_CHUYEN_MON','OBJECT','SELECT') AS CanRead,

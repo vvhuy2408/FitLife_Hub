@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createServer } from '../../../frontend/node_modules/vite/dist/node/index.js';
 import React from '../../../frontend/node_modules/react/index.js';
@@ -27,8 +27,11 @@ test('Gói hết hạn theo ngày Việt Nam đúng cả trước 07:00 và tạ
 test('React check-in → HTTP → SQL: gói mới, Trọn gói hết hạn, PT và nhật ký trả chậm', {timeout:120000}, async()=>{
   const fixture=await createWebFixture();let vite,tree;
   const prior={fetch:globalThis.fetch,document:globalThis.document,cwd:process.cwd()};
+  const previousEnv = Object.fromEntries(['VITE_AUTH_MODE', 'VITE_API_USE_MOCK'].map(k => [k, process.env[k]]));
   const evidence={...fixture.metadata,kind:'React TestRenderer + HTTP thật + SQL thật; không phải trình duyệt',cases:[]};
   try {
+    process.env.VITE_AUTH_MODE = 'token';
+    process.env.VITE_API_USE_MOCK = 'false';
     process.chdir(fileURLToPath(new URL('../../../frontend/',import.meta.url)));
     vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});
     const {default:Page}=await vite.ssrLoadModule('/src/features/check-in/CheckInPage.jsx');
@@ -45,14 +48,14 @@ test('React check-in → HTTP → SQL: gói mới, Trọn gói hết hạn, PT v
     const button=label=>tree.root.findAllByType('button').find(n=>n.props['aria-label']===label||text(n)===label);
     const rows=()=>tree.root.findByType('tbody').findAllByType('tr').map(text);
     await act(async()=>{tree=TestRenderer.create(React.createElement(AppProvider,null,React.createElement(Page)));});
-    await act(async()=>tree.root.findByProps({id:'huy-token'}).props.onChange({target:{value:fixture.token}}));
+    await act(async()=>tree.root.findByProps({id:'api-token'}).props.onChange({target:{value:fixture.token}}));
     await act(async()=>tree.root.findByType('form').props.onSubmit({preventDefault(){}}));
     // Flush the real HTTP requests until gate selection is ready, bounded by 5 seconds.
     const deadline=Date.now()+5000;
     while(!resolveOldLog&&Date.now()<deadline)await act(async()=>new Promise(r=>setTimeout(r,20)));
     assert.ok(resolveOldLog);
     const scan=async qr=>{
-      await act(async()=>tree.root.findByProps({placeholder:'T5-HUY-TRON_HET_HAN'}).props.onChange({target:{value:qr}}));
+      await act(async()=>tree.root.findByProps({placeholder:'Nhập hoặc quét mã QR'}).props.onChange({target:{value:qr}}));
       await act(async()=>button('Quét').props.onClick());
     };
     const before=await fixture.snapshot();assert.equal(before.logs.length,0);
@@ -78,13 +81,18 @@ test('React check-in → HTTP → SQL: gói mới, Trọn gói hết hạn, PT v
     const reloadDeadline=Date.now()+5000;
     while(rows().length!==2&&Date.now()<reloadDeadline)await act(async()=>new Promise(r=>setTimeout(r,20)));
     assert.equal(rows().length,2);
-    console.log(`PASS 3 ca React/HTTP/SQL; SQL ${fixture.metadata.version}; evidence ket-qua-web-sql.json`);
+    console.log(`PASS 3 ca React/HTTP/SQL; SQL ${fixture.metadata.version}; evidence .local/test-results/member-services/ket-qua-web-sql.json`);
   }finally{
     if(tree)await act(async()=>tree.unmount());await vite?.close();
+    for (const [key, value] of Object.entries(previousEnv)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
     globalThis.fetch=prior.fetch;globalThis.document=prior.document;process.chdir(prior.cwd);
     await fixture.close();console.log('Dropped isolated web test database: '+fixture.database);
     evidence.cleanup={databaseRemoved:true,completedAtUTC:new Date().toISOString()};
     evidence.passed=evidence.cases.length===3;
-    await writeFile(new URL('./ket-qua-web-sql.json',import.meta.url),JSON.stringify(evidence,null,2)+'\n');
+    const output = new URL('../../.local/test-results/member-services/', import.meta.url);
+    await mkdir(output, { recursive: true });
+    await writeFile(new URL('ket-qua-web-sql.json',output),JSON.stringify(evidence,null,2)+'\n');
   }
 });

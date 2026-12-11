@@ -49,7 +49,7 @@ test('CN04/05 HTTP/SQL: biên giờ VN, phạm vi chi nhánh và các tiêu chí
     });
     await t.test('Chỉ đọc: hồ sơ, gói, check-in, hóa đơn và Loyalty không đổi', async () => { assert.deepEqual(await snapshot(), before); });
     await t.test('Role dịch vụ có EXECUTE/SELECT cần thiết, không được ghi log hoặc gói trực tiếp', async () => {
-      const r = await query(`CREATE USER reports_service_test WITHOUT LOGIN; ALTER ROLE fitlife_huy_api ADD MEMBER reports_service_test;
+      const r = await query(`CREATE USER reports_service_test WITHOUT LOGIN; ALTER ROLE fitlife_member_api ADD MEMBER reports_service_test;
         EXECUTE AS USER=N'reports_service_test';
         SELECT HAS_PERMS_BY_NAME('dbo.sp_DanhSachCheckInTheoGio','OBJECT','EXECUTE') A,HAS_PERMS_BY_NAME('dbo.sp_HoiVienCanChamSoc','OBJECT','EXECUTE') B,
         HAS_PERMS_BY_NAME('dbo.DANG_KY_GOI','OBJECT','SELECT') C,HAS_PERMS_BY_NAME('dbo.LICH_SU_CHECKIN','OBJECT','INSERT') D,HAS_PERMS_BY_NAME('dbo.DANG_KY_GOI','OBJECT','UPDATE') E; REVERT;`);

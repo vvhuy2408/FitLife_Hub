@@ -1,4 +1,4 @@
-// SCRUM-90 (Quyên): CSDL GUID riêng cho bộ thử voucher/hóa đơn màn lễ tân.
+// Bán hàng: CSDL GUID riêng cho bộ thử voucher/hóa đơn màn lễ tân.
 // Dựng từ Final.sql, cài thủ tục thật theo thứ tự trong huong-dan-task7-hoa-don.md, nạp fixture.sql,
 // mở backend chung trên cổng ngẫu nhiên rồi xóa đúng CSDL đó khi đóng. Không đụng CSDL dùng chung.
 import assert from 'node:assert/strict';
@@ -23,8 +23,8 @@ const SQL_FILES = [
   '04-procedure-function/task7-kho-loyalty.sql',
 ];
 
-export async function createQuyenWebFixture() {
-  const database = 'FitLife_Task8_Quyen_Web_' + randomUUID().replaceAll('-', '');
+export async function createSalesWebFixture() {
+  const database = 'FitLife_Sales_Web_' + randomUUID().replaceAll('-', '');
   const env = { ...process.env, MSSQL_DRIVER: process.env.MSSQL_DRIVER || 'msnodesqlv8', MSSQL_SERVER: process.env.MSSQL_SERVER || 'localhost',
     MSSQL_TRUSTED_CONNECTION: process.env.MSSQL_TRUSTED_CONNECTION || 'true', MSSQL_ENCRYPT: 'true', MSSQL_TRUST_SERVER_CERTIFICATE: 'true' };
   const sourceHashes = {};
@@ -33,7 +33,7 @@ export async function createQuyenWebFixture() {
     if (server) { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); server = null; }
     await connection?.pool.close(); connection = null;
     if (created) {
-      assert.match(database, /^FitLife_Task8_Quyen_Web_[a-f0-9]{32}$/);
+      assert.match(database, /^FitLife_Sales_Web_[a-f0-9]{32}$/);
       await master.pool.request().batch(`ALTER DATABASE [${database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${database}];`);
       created = false;
     }
@@ -57,7 +57,7 @@ export async function createQuyenWebFixture() {
     const batches = async text => { for (const part of text.split(/^\s*GO\s*\r?$/im)) if (part.trim()) await connection.pool.request().batch(part); };
 
     const raw = await source('../../../../sql/01-schema/Final.sql');
-    const prefix = /^\s*USE\s+master\s*;?\s*GO\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*GO\s*USE\s+FitLifeHubDB\s*;?\s*GO\s*/i;
+    const prefix = /^\s*USE\s+master\s*;?\s*GO\s*(?:if\s+DB_ID\('FitLifeHubDB'\)\s+is\s+not\s+null\s+drop\s+database\s+FitLifeHubDB\s*;\s*)?CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*GO\s*USE\s+FitLifeHubDB\s*;?\s*GO\s*/i;
     assert.ok(prefix.test(raw), 'Final.sql phải bắt đầu bằng khối USE/CREATE DATABASE như bản hiện hành');
     const ddl = raw.replace(prefix, '');
     assert.ok(!/\b(?:USE\s|CREATE\s+DATABASE)/i.test(ddl));

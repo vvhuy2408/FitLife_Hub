@@ -1,4 +1,4 @@
-// Repository bán gói (Quyên). Chỉ gọi thủ tục SQL có sẵn; API không tự INSERT/UPDATE bảng.
+// Repository bán gói. Chỉ gọi thủ tục SQL có sẵn; API không tự INSERT/UPDATE bảng.
 // Thủ tục: task7-tra-cuu-ban-goi.sql và sp-thanh-toan-goi-hoa-don.sql (sql/04-procedure-function).
 // sp_XemHoaDon trả thêm TenVoucher, GiaTriVoucher khi hóa đơn dùng voucher (SCRUM-90).
 const dateOnly = new Set(['NgayBatDau', 'NgayHetHan', 'HanSuDung']);

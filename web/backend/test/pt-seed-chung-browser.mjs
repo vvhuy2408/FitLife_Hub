@@ -41,7 +41,7 @@ let pool, sql, apiServer, vite, browser, workTemp;
 const originalCwd = process.cwd();
 const previousAuthMode = process.env.VITE_AUTH_MODE;
 const previousPtMock = process.env.VITE_PT_USE_MOCK;
-const previousHuyMock = process.env.VITE_HUY_USE_MOCK;
+const previousApiMock = process.env.VITE_API_USE_MOCK;
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 await mkdir(output, { recursive: true });
 const save = () => writeFile(join(output, 'doi-soat-sql.json'), JSON.stringify(evidence, null, 2) + '\n');
@@ -153,7 +153,7 @@ try {
   apiServer = createServer();
   await new Promise((accept, reject) => { apiServer.once('error', reject); apiServer.listen(0, '127.0.0.1', accept); });
   workTemp = await mkdtemp(join(tmpdir(), 'fitlife-task8-pt-chung-'));
-  process.env.VITE_AUTH_MODE = 'cookie'; process.env.VITE_PT_USE_MOCK = 'false'; process.env.VITE_HUY_USE_MOCK = 'false';
+  process.env.VITE_AUTH_MODE = 'cookie'; process.env.VITE_PT_USE_MOCK = 'false'; process.env.VITE_API_USE_MOCK = 'false';
   process.chdir(frontend);
   const { createServer: createViteServer } = await import(pathToFileURL(join(frontend, 'node_modules/vite/dist/node/index.js')));
   vite = await createViteServer({ root: frontend, configFile: join(frontend, 'vite.config.js'), cacheDir: join(workTemp, 'vite-cache'),
@@ -297,7 +297,7 @@ try {
   await browser?.close(); await vite?.close();
   if (apiServer?.listening) { apiServer.closeAllConnections(); await new Promise(resolve => apiServer.close(resolve)); }
   await pool?.close(); process.chdir(originalCwd);
-  for (const [name, value] of [['VITE_AUTH_MODE',previousAuthMode],['VITE_PT_USE_MOCK',previousPtMock],['VITE_HUY_USE_MOCK',previousHuyMock]]) {
+  for (const [name, value] of [['VITE_AUTH_MODE',previousAuthMode],['VITE_PT_USE_MOCK',previousPtMock],['VITE_API_USE_MOCK',previousApiMock]]) {
     if (value === undefined) delete process.env[name]; else process.env[name] = value;
   }
   if (workTemp) { assert.ok(resolve(workTemp).startsWith(resolve(tmpdir()) + sep)); assert.ok(relative(tmpdir(), workTemp).startsWith('fitlife-task8-pt-chung-')); await rm(workTemp, { recursive: true, force: true }); }

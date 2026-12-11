@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Search, CreditCard } from 'lucide-react'
 import RefreshButton from '../../components/RefreshButton'
 import { useApp } from '../../context/AppContext'
-import HuyConnection from '../HuyConnection'
-import { useHuySession } from '../huy-session'
+import TokenConnection from '../TokenConnection'
+import { useAuthSession } from '../auth-session'
 import { timTheoTen, traCuuHoiVien } from './lookup-api'
 
 const KINDS = { SDT: 'Số điện thoại', CCCD: 'CCCD', maHV: 'Mã hội viên', maThe: 'Mã thẻ', MaQR: 'Mã QR', hoTen: 'Họ tên' }
@@ -15,7 +15,7 @@ const day = formatDate
 
 export default function TraCuuNhanhGoiTab() {
   const { currentAccount } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   const canRead = session?.account.id === currentAccount.id && currentAccount.role === 'LeTan'
   const owner = `${currentAccount.id}-${session?.generation ?? 0}`
   const [kind, setKind] = useState('SDT'), [value, setValue] = useState('')
@@ -60,7 +60,7 @@ export default function TraCuuNhanhGoiTab() {
 
   return (
     <div className="space-y-4">
-      <HuyConnection />
+      <TokenConnection />
       {!canRead ? <p className="text-sm text-slate-500">Kết nối bằng tài khoản lễ tân để tra cứu hội viên và tình trạng gói tại quầy.</p> : <>
         <form className="card p-4 flex flex-wrap items-end gap-3" aria-label="Tra cứu hội viên" onSubmit={e => {
           e.preventDefault(); search({ [kind]: kind === 'MaQR' ? value : value.trim() }, kind === 'hoTen')

@@ -74,4 +74,4 @@ Task 9 phần Vỹ có [bộ sinh lịch PT, buổi tập và InBody](data-gen/t
 
 Web dùng chung hai thư mục: [frontend React](web/frontend/README.md) và [backend Node.js](web/backend/README.md). Module PT của Vỹ nằm trong `web/backend/src/modules/pt/`; đặt/hủy lịch, xem lịch dạy, hoàn thành buổi và InBody gọi SQL Server thật. [Kết quả ngày 29/11/2026](docs/bao-cao/images/task8-vy/2026-11-29/xac-nhan-final/ket-qua-thu.md) đạt 14 ca qua form đăng nhập/cookie chung trên seed Task 5 và SQL Server 2022, lưu 31 truy vấn đối soát/năm ảnh; các lượt 23–24/11 vẫn được giữ riêng là kiểm thử fixture/token.
 
-Task 08 phần Huy có API check-in, lịch sử và đánh giá tại `web/backend/src/modules/check-in/` và `hoi-vien/`, dùng chung server, pool SQL và xác thực với PT: [cách chạy và kiểm thử](web/backend/docs/huy.md).
+Web có API check-in, lịch sử và đánh giá tại `web/backend/src/modules/check-in/` và `hoi-vien/`, dùng chung server, pool SQL và xác thực với PT: [cách chạy và kiểm thử](web/backend/docs/api-hoi-vien-va-check-in.md).

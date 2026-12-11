@@ -1,7 +1,7 @@
 import { Router, json } from 'express';
 import { ApiError, errorHandler } from '../../utils/api-errors.mjs';
-import { fields, id, dateRange } from '../../utils/huy-validation.mjs';
-import { requireHuySession } from '../../middleware/huy-session.mjs';
+import { fields, id, dateRange } from '../../utils/request-validation.mjs';
+import { requireIdentitySession } from '../../middleware/identity-session.mjs';
 import { mountRegistrationRoutes } from './registration.mjs';
 import { mountLookupRoutes } from './lookup.mjs';
 import { mountSpaRoutes } from '../spa/router.mjs';
@@ -9,11 +9,11 @@ import { mountSpaRoutes } from '../spa/router.mjs';
 export function createMemberRouter({ repository, sessionRepository, authenticate }) {
   if (!repository || typeof authenticate !== 'function') throw new TypeError('Cần repository và authenticate.');
   const router = Router();
-  // Chỉ nhận route của Huy; các module còn lại đi tiếp tới router của chủ sở hữu.
-  const owns = /^\/(?:huy\/session|hoi-vien(?:\/(?:tim-ten|tra-cuu)|\/[^/]+\/(?:dang-ky|check-in|buoi-tap|inbody|the))?|buoi-tap\/[^/]+\/danh-gia|spa(?:\/[^/]+){1,3})\/?$/;
+  // Chỉ nhận route hội viên và danh tính; các module khác đi tiếp tới router tương ứng.
+  const owns = /^\/(?:(?:identity|huy)\/session|hoi-vien(?:\/(?:tim-ten|tra-cuu)|\/[^/]+\/(?:dang-ky|check-in|buoi-tap|inbody|the))?|buoi-tap\/[^/]+\/danh-gia|spa(?:\/[^/]+){1,3})\/?$/;
   router.use((req, _res, next) => next(owns.test(req.path) ? undefined : 'router'));
   router.use(json({ limit: '8kb', strict: true }));
-  router.use(authenticate, requireHuySession(sessionRepository));
+  router.use(authenticate, requireIdentitySession(sessionRepository));
   mountRegistrationRoutes(router, repository);
   mountLookupRoutes(router, repository);
   if (repository.spa) mountSpaRoutes(router, repository.spa);
@@ -23,7 +23,8 @@ export function createMemberRouter({ repository, sessionRepository, authenticate
       throw new ApiError(403, 'FORBIDDEN', 'Bạn chỉ được xem dữ liệu của mình.');
     return req.principal.maHV;
   };
-  router.get('/huy/session', (req, res) => { fields(req.query, []); res.json({ data: req.sessionInfo }); });
+  // Alias cũ phục vụ các bản frontend đã phát hành.
+  router.get(['/identity/session', '/huy/session'], (req, res) => { fields(req.query, []); res.json({ data: req.sessionInfo }); });
   router.get('/hoi-vien/:maHV/dang-ky', async (req, res) => {
     const maHV = member(req); fields(req.query, []);
     res.json({ data: await repository.getRegistrations(maHV) });

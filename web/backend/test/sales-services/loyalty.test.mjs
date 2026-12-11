@@ -1,4 +1,4 @@
-// Kiểm thử API Loyalty hội viên CN12–CN13 (Quyên) với repository giả: quyền, MaHV lấy từ phiên,
+// Kiểm thử API Loyalty hội viên CN12–CN13 với repository giả: quyền, MaHV lấy từ phiên,
 // kiểm tra đầu vào và ánh xạ mã lỗi SQL. Chưa chứng minh thủ tục SQL chạy thật.
 import assert from 'node:assert/strict';
 import { test, before, after, beforeEach } from 'node:test';

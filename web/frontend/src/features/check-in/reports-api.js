@@ -1,4 +1,4 @@
-import { huyRequest } from '../huy-session'
+import { apiRequest } from '../auth-session'
 
-export const getAttendance = (filters, options) => huyRequest(`/check-in/theo-gio?${new URLSearchParams(filters)}`, options)
-export const getFollowUp = (pages, options) => huyRequest(`/check-in/can-cham-soc?${new URLSearchParams(pages)}`, options)
+export const getAttendance = (filters, options) => apiRequest(`/check-in/theo-gio?${new URLSearchParams(filters)}`, options)
+export const getFollowUp = (pages, options) => apiRequest(`/check-in/can-cham-soc?${new URLSearchParams(pages)}`, options)

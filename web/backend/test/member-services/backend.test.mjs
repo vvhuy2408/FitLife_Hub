@@ -39,10 +39,19 @@ async function api(path, { actor = 'member', method = 'GET', body, raw } = {}) {
   return { status: response.status, body: await response.json() };
 }
 test('Unauthenticated and client-declared identities cannot access data', async () => {
-  assert.equal((await api('/huy/session', { actor: null })).status, 401);
+  assert.equal((await api('/identity/session', { actor: null })).status, 401);
   assert.equal((await api('/hoi-vien/11/dang-ky?maHV=12')).status, 400);
   assert.equal((await api('/hoi-vien/12/dang-ky')).status, 403);
   assert.deepEqual(reads, []);
+});
+
+test('Canonical identity endpoint and legacy alias preserve authentication and identity', async () => {
+  for (const actor of ['member', 'staff', 'device']) {
+    const canonical = await api('/identity/session', { actor });
+    assert.equal(canonical.status, 200);
+    assert.deepEqual(await api('/huy/session', { actor }), canonical);
+  }
+  assert.equal((await api('/huy/session', { actor: null })).status, 401);
 });
 test('History belongs to authenticated member; staff has no member-history access', async () => {
   for (const path of ['dang-ky', 'check-in?tuNgay=2026-11-01&denNgay=2026-11-23', 'buoi-tap?tuNgay=2026-11-01&denNgay=2026-11-23', 'inbody?tuNgay=2026-11-01&denNgay=2026-11-23']) {
@@ -101,7 +110,7 @@ test('Normalization keeps dates and BIGINT log IDs; repository binds inputs, nev
   await repo.checkIn({ MaQR: "'; DROP TABLE X;--", MaThietBi: 1 });
   assert.deepEqual(params, [['MaQR', 'VARCHAR(8000)', "'; DROP TABLE X;--"], ['MaThietBi', 'INT', 1]]);
 });
-test('Huy router leaves PT, sales and reports for their owners when mounted together', async () => {
+test('Member router leaves PT, sales and reports for their owners when mounted together', async () => {
   const app = express();
   app.use('/api', createMemberRouter({ repository, sessionRepository: repository, authenticate() { throw new Error('Must not authenticate other modules'); } }));
   for (const path of ['/pt/demo', '/hoa-don/goi', '/bao-cao/demo']) app.get('/api' + path, (_req,res) => res.json({ owner: 'other' }));
@@ -118,7 +127,7 @@ test('Shared identity store validates all supported roles and rejects missing br
   for(const input of [[{...staff,maCN:0}],[{...staff,maCN:undefined}],[{...pt,maHLV:'31'}],[staff,{...staff,tokenHash:staff.tokenHash.toUpperCase()}]])
     assert.throws(()=>validateIdentities(input));
 });
-test('One app accepts the same member credential in PT and Huy while preserving role boundaries', async () => {
+test('One app accepts the same member credential in PT and member services while preserving role boundaries', async () => {
   const ptToken='p'.repeat(40);
   const app=createSharedApp({ ptRepository:{getRegistrations:async maHV=>[{MaHV:maHV}]},checkInRepository:repository,
     memberRepository:repository,sessionRepository:repository,

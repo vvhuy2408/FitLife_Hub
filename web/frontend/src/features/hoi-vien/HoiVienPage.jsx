@@ -14,8 +14,8 @@ import {
 
 import { USE_MOCK as USE_PT_MOCK } from './api-pt'
 import { MOCK_DANG_KY } from '../../mock'
-import HuyConnection from '../HuyConnection'
-import { useHuySession } from '../huy-session'
+import TokenConnection from '../TokenConnection'
+import { useAuthSession } from '../auth-session'
 import { DiemLoyaltyTab, LoyaltyTomTat, VoucherTab } from './LoyaltyTab'
 import HoaDonCuaToiTab from './HoaDonCuaToiTab'
 import DatLichSpaTab from './DatLichSpaTab'
@@ -49,7 +49,7 @@ const NHAN_HOP_DONG = {
 
 export default function HoiVienPage() {
   const { addToast, setApiLatency, currentAccount } = useApp()
-  const session = useHuySession()
+  const session = useAuthSession()
   const canRead = USE_MOCK || (session?.account.id === currentAccount.id && currentAccount.role === 'HoiVien')
   const maHV = canRead ? currentAccount.MaHV : null
   const dataKey = `${maHV}-${currentAccount.id}-${session?.generation ?? 0}`
@@ -128,7 +128,7 @@ export default function HoiVienPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <HuyConnection />
+      <TokenConnection />
       <nav aria-label="Dịch vụ hội viên" className="card">        <div className="section-tabs border-b border-slate-100">
           {TABS.map((t, i) => (
             <button type="button" aria-pressed={activeTab === i} key={i} onClick={() => openService(i)}

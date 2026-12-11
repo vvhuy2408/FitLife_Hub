@@ -1,5 +1,5 @@
 import { ApiError } from '../../utils/api-errors.mjs';
-import { fields, id, qr } from '../../utils/huy-validation.mjs';
+import { fields, id, qr } from '../../utils/request-validation.mjs';
 
 const receptionist = req => {
   if (req.principal.role !== 'LeTan') throw new ApiError(403, 'FORBIDDEN', 'Chỉ lễ tân được tra cứu hội viên tại quầy.');

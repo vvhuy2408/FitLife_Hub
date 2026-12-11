@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { huyRequest } from '../huy-session'
+import { apiRequest } from '../auth-session'
 
 export default function ForgotPasswordForm({ initialUsername, onBack }) {
   const [username, setUsername] = useState(initialUsername)
@@ -20,10 +20,10 @@ export default function ForgotPasswordForm({ initialUsername, onBack }) {
     setPending(true)
     try {
       if (token) {
-        await huyRequest('/auth/reset-password', { method: 'POST', body: { username, token, password } })
+        await apiRequest('/auth/reset-password', { method: 'POST', body: { username, token, password } })
         onBack(username)
       } else {
-        const { data } = await huyRequest('/auth/forgot-password', { method: 'POST', body: { username, email } })
+        const { data } = await apiRequest('/auth/forgot-password', { method: 'POST', body: { username, email } })
         setToken(data.token)
       }
     } catch (err) {

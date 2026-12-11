@@ -1,7 +1,7 @@
 import { Router, json } from 'express';
 import { ApiError, errorHandler } from '../../utils/api-errors.mjs';
-import { fields, id } from '../../utils/huy-validation.mjs';
-import { requireHuySession } from '../../middleware/huy-session.mjs';
+import { fields, id } from '../../utils/request-validation.mjs';
+import { requireIdentitySession } from '../../middleware/identity-session.mjs';
 import { sqlErrorNumber } from '../ban-goi/errors.mjs';
 import { toBanLeError } from './errors.mjs';
 
@@ -14,7 +14,7 @@ export function createBanLeRouter({ repository, sessionRepository, authenticate 
   if (!repository || typeof authenticate !== 'function') throw new TypeError('Cần repository và authenticate.');
   const router = Router();
   router.use(json({ limit: '16kb', strict: true }));
-  router.use(authenticate, requireHuySession(sessionRepository));
+  router.use(authenticate, requireIdentitySession(sessionRepository));
   router.use((req, _res, next) => {
     if (req.principal.role !== 'NhanVienBanHang')
       throw new ApiError(403, 'FORBIDDEN', 'Chỉ nhân viên bán hàng được dùng chức năng bán lẻ.');

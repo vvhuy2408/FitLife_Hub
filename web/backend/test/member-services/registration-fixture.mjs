@@ -64,7 +64,7 @@ export async function registrationFixture({ origin, sharedSeed = false, withSpa 
     const query = async text => (await connection.pool.request().query(text)).recordset;
     const gateId = (await query("SELECT TOP(1) MaThietBi FROM dbo.THIET_BI WHERE MaCN=1 AND Loai=N'ThietBiCong' AND TrangThai=N'DangHoatDong' ORDER BY MaThietBi"))[0].MaThietBi;
     const packageId = (await query("SELECT TOP(1) MaGoi FROM dbo.GOI_DICH_VU WHERE LoaiGoi=N'TronGoi' AND GiaTien>0 ORDER BY MaGoi"))[0].MaGoi;
-    await batches(await file('../../src/modules/hoi-vien/quyen-service-huy.sql'));
+    await batches(await file('../../src/modules/hoi-vien/quyen-service-hoi-vien.sql'));
     await batches(await file('../../src/modules/hoi-vien/quyen-service-cn01.sql'));
     const spaData = withSpa ? await prepareSpaFixture({ ...connection, file, batches, staffId }) : null;
     const renewalData = withRenewal ? await prepareRenewalFixture({ ...connection, staffId }) : null;

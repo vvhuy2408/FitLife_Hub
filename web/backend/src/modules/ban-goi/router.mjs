@@ -1,19 +1,19 @@
 import { Router, json } from 'express';
 import { ApiError, errorHandler } from '../../utils/api-errors.mjs';
-import { fields, id } from '../../utils/huy-validation.mjs';
-import { requireHuySession } from '../../middleware/huy-session.mjs';
+import { fields, id } from '../../utils/request-validation.mjs';
+import { requireIdentitySession } from '../../middleware/identity-session.mjs';
 import { sqlErrorNumber, toBanGoiError } from './errors.mjs';
 
 const LOAI_GOI = ['TronGoi', 'GoiPT', 'VeSpaLe'];
 const PHUONG_THUC = ['TienMat', 'The', 'VNPay'];
 
-// API bán gói (Quyên, Task 8). Lễ tân bán tại quầy; hội viên tự gia hạn Online.
+// API bán gói. Lễ tân bán tại quầy; hội viên tự gia hạn Online.
 // MaNV/MaCN/MaHV của người gọi lấy từ token đã xác thực, không nhận từ form (BR-BILL02, BR-BILL03).
 export function createBanGoiRouter({ repository, sessionRepository, authenticate }) {
   if (!repository || typeof authenticate !== 'function') throw new TypeError('Cần repository và authenticate.');
   const router = Router();
   router.use(json({ limit: '8kb', strict: true }));
-  router.use(authenticate, requireHuySession(sessionRepository));
+  router.use(authenticate, requireIdentitySession(sessionRepository));
   router.use((req, _res, next) => {
     if (!['LeTan', 'HoiVien'].includes(req.principal.role))
       throw new ApiError(403, 'FORBIDDEN', 'Chỉ lễ tân hoặc hội viên được dùng chức năng bán gói.');

@@ -1,20 +1,20 @@
 // Kiểm thử màn Phiếu kho CN17 và tab Báo cáo tồn kho CN15 (Quyên) với fetch giả:
 // payload gửi API, tải lại tồn sau khi ghi phiếu, hiện lỗi SQL 59612/59622, phạm vi chi nhánh của báo cáo.
-// Chạy: npm run test:quyen
+// Chạy: npm run test:sales-services
 import assert from 'node:assert/strict';
 import { test, before, after } from 'node:test';
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
-let vite, NhapDieuChinhKhoTab, BaoCaoTonKhoTab, HuyConnection, AppProvider, useApp, disconnectHuy;
+let vite, NhapDieuChinhKhoTab, BaoCaoTonKhoTab, TokenConnection, AppProvider, useApp, disconnectToken;
 const previousFetch = globalThis.fetch, previousDocument = globalThis.document;
 before(async () => {
   globalThis.document = { body: { style: {} } };
   vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
   ({ NhapDieuChinhKhoTab, BaoCaoTonKhoTab } = await vite.ssrLoadModule('/src/features/ban-goi/RetailInventoryTabs.jsx'));
-  ({ default: HuyConnection } = await vite.ssrLoadModule('/src/features/HuyConnection.jsx'));
+  ({ default: TokenConnection } = await vite.ssrLoadModule('/src/features/TokenConnection.jsx'));
   ({ AppProvider, useApp } = await vite.ssrLoadModule('/src/context/AppContext.jsx'));
-  ({ disconnectHuy } = await vite.ssrLoadModule('/src/features/huy-session.js'));
+  ({ disconnectToken } = await vite.ssrLoadModule('/src/features/auth-session.js'));
 });
 after(async () => { await vite.close(); globalThis.fetch = previousFetch; globalThis.document = previousDocument; });
 const text = node => typeof node === 'string' ? node : Array.isArray(node) ? node.map(text).join('') : node?.children?.map(text).join('') || '';
@@ -27,7 +27,7 @@ async function mount(...children) {
   return { tree, get context() { return context; } };
 }
 async function connect(tree, token) {
-  await act(async () => tree.root.findByProps({ id: 'huy-token' }).props.onChange({ target: { value: token } }));
+  await act(async () => tree.root.findByProps({ id: 'api-token' }).props.onChange({ target: { value: token } }));
   await act(async () => { await tree.root.findAllByType('form')[0].props.onSubmit({ preventDefault() {} }); });
   await wait();
 }
@@ -44,10 +44,10 @@ const PHIEU31 = { MaPhieu: 31, LoaiPhieu: 'Nhap', NgayLapVN: '2026-11-30 17:42',
   SoDong: 1, TongTang: 12, TongGiam: 0, ChiTiet: [{ MaPhieu: 31, MaSP: 5, TenSP: 'Whey Protein 2kg', SoLuong: 12 }] };
 
 test('CN17: nhập kho gửi đúng payload (không gửi chi nhánh), hiện tồn trước/sau, tải lại tồn, chưa tự tra cứu phiếu', async () => {
-  disconnectHuy(); const posts = []; let spLoads = 0, listLoads = 0;
+  disconnectToken(); const posts = []; let spLoads = 0, listLoads = 0;
   globalThis.fetch = async (url, options = {}) => {
     const path = new URL(url, 'http://local').pathname;
-    if (path === '/api/huy/session') return Response.json({ data: nv });
+    if (path === '/api/identity/session') return Response.json({ data: nv });
     if (path === '/api/ban-le/san-pham') { spLoads++; return Response.json({ data: SP(posts.length ? 36 : 24) }); }
     if (path === '/api/ban-le/phieu-kho' && options.method !== 'POST') { listLoads++; return Response.json({ data: posts.length ? [PHIEU31] : [] }); }
     if (path === '/api/ban-le/phieu-kho' && options.method === 'POST') {
@@ -74,14 +74,14 @@ test('CN17: nhập kho gửi đúng payload (không gửi chi nhánh), hiện t�
     assert.equal(spLoads, 2);
     assert.equal(listLoads, 0, 'chưa bấm Tra cứu thì không tải danh sách phiếu');
     assert.ok(json.includes('Chọn khoảng ngày rồi bấm Tra cứu'));
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });
 
 test('CN17: lỗi SQL 59612 và 59622 hiện trên màn hình, 59622 đổi mã sang tên sản phẩm', async () => {
-  disconnectHuy(); const posts = []; let spLoads = 0;
+  disconnectToken(); const posts = []; let spLoads = 0;
   globalThis.fetch = async (url, options = {}) => {
     const path = new URL(url, 'http://local').pathname;
-    if (path === '/api/huy/session') return Response.json({ data: nv });
+    if (path === '/api/identity/session') return Response.json({ data: nv });
     if (path === '/api/ban-le/san-pham') { spLoads++; return Response.json({ data: SP() }); }
     if (path === '/api/ban-le/phieu-kho' && options.method !== 'POST') return Response.json({ data: [] });
     if (path === '/api/ban-le/phieu-kho' && options.method === 'POST') {
@@ -108,16 +108,16 @@ test('CN17: lỗi SQL 59612 và 59622 hiện trên màn hình, 59622 đổi mã 
     assert.deepEqual(posts.at(-1), { loaiPhieu: 'DieuChinh', lyDo: 'Hỏng bao bì', danhSach: [{ maSP: 6, soLuong: -5 }] });
     await wait();
     assert.equal(spLoads, 2, 'tải lại tồn sau lỗi tồn âm');
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });
 
 const DS12 = Array.from({ length: 12 }, (_, i) => ({ ...PHIEU31, MaPhieu: 40 - i, ChiTiet: [{ ...PHIEU31.ChiTiet[0], MaPhieu: 40 - i }] }));
 
 test('CN17: tra cứu chỉ chạy khi bấm nút, 5 phiếu mỗi trang, mở chi tiết, lỗi khoảng ngày hiện thông báo', async () => {
-  disconnectHuy(); const queries = [];
+  disconnectToken(); const queries = [];
   globalThis.fetch = async (url, options = {}) => {
     const u = new URL(url, 'http://local');
-    if (u.pathname === '/api/huy/session') return Response.json({ data: nv });
+    if (u.pathname === '/api/identity/session') return Response.json({ data: nv });
     if (u.pathname === '/api/ban-le/san-pham') return Response.json({ data: SP() });
     if (u.pathname === '/api/ban-le/phieu-kho' && options.method !== 'POST') {
       const q = Object.fromEntries(u.searchParams); queries.push(q);
@@ -152,14 +152,14 @@ test('CN17: tra cứu chỉ chạy khi bấm nút, 5 phiếu mỗi trang, mở c
     await set('Từ ngày', '2026-12-01');
     await act(async () => { await tree.root.findAllByType('form').at(-1).props.onSubmit({ preventDefault() {} }); });
     assert.ok(app.context.toasts.some(t => t.code === '59631'));
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });
 
 test('CN15: giám đốc chọn chi nhánh, lọc danh mục và ngưỡng; quản lý không gửi chi nhánh', async () => {
-  disconnectHuy(); const calls = []; let role = 'GiamDoc';
+  disconnectToken(); const calls = []; let role = 'GiamDoc';
   globalThis.fetch = async url => {
     const u = new URL(url, 'http://local');
-    if (u.pathname === '/api/huy/session') return Response.json({ data: { role, MaNV: role === 'GiamDoc' ? 1 : 3, MaCN: 1, HoTen: 'Demo', TenCN: 'CN 1' } });
+    if (u.pathname === '/api/identity/session') return Response.json({ data: { role, MaNV: role === 'GiamDoc' ? 1 : 3, MaCN: 1, HoTen: 'Demo', TenCN: 'CN 1' } });
     if (u.pathname === '/api/ton-kho/bao-cao') {
       calls.push(Object.fromEntries(u.searchParams));
       if (u.searchParams.get('maCN') === '13') return Response.json({ error: { code: '59802', message: 'Chi nhánh không tồn tại.' } }, { status: 404 });
@@ -170,7 +170,7 @@ test('CN15: giám đốc chọn chi nhánh, lọc danh mục và ngưỡng; qu�
     }
     throw new Error('Unexpected path: ' + u.pathname);
   };
-  let { tree } = await mount(React.createElement(HuyConnection), React.createElement(BaoCaoTonKhoTab));
+  let { tree } = await mount(React.createElement(TokenConnection), React.createElement(BaoCaoTonKhoTab));
   try {
     await connect(tree, 'g'.repeat(40));
     let json = text(tree.toJSON());
@@ -183,13 +183,13 @@ test('CN15: giám đốc chọn chi nhánh, lọc danh mục và ngưỡng; qu�
     await act(async () => tree.root.findByProps({ 'aria-label': 'Ngưỡng sắp hết' }).props.onChange({ target: { value: '10' } }));
     await wait();
     assert.deepEqual(calls.at(-1), { maCN: '7', maDM: '1', nguongSapHet: '10' });
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 
   role = 'QuanLy'; calls.length = 0;
-  ({ tree } = await mount(React.createElement(HuyConnection), React.createElement(BaoCaoTonKhoTab)));
+  ({ tree } = await mount(React.createElement(TokenConnection), React.createElement(BaoCaoTonKhoTab)));
   try {
     await connect(tree, 'q'.repeat(40));
     assert.deepEqual(calls.at(-1), { nguongSapHet: '5' }, 'quản lý: không gửi chi nhánh, backend lấy từ phiên');
     assert.equal(tree.root.findAllByProps({ 'aria-label': 'Chi nhánh' }).length, 0);
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });

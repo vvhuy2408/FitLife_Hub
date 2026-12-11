@@ -1048,47 +1048,55 @@ GO
 -- INSERT dbo.PT_DANH_TINH_SQL(PrincipalSid,Loai,MaNV)
 -- SELECT sid,N'PT',123 FROM sys.database_principals WHERE name=N'vy_pt';
 GO
--- Không tạo login/user thật, không tự thêm thành viên role.
-IF DATABASE_PRINCIPAL_ID(N'fitlife_huy_api') IS NULL CREATE ROLE fitlife_huy_api AUTHORIZATION dbo;
-GRANT SELECT ON dbo.HOI_VIEN TO fitlife_huy_api;
-GRANT SELECT ON dbo.CHI_NHANH TO fitlife_huy_api;
-GRANT SELECT ON dbo.NHAN_SU TO fitlife_huy_api;
-GRANT SELECT ON dbo.CHUC_VU TO fitlife_huy_api;
-GRANT SELECT ON dbo.LICH_SU_DIEU_CHUYEN TO fitlife_huy_api;
-GRANT SELECT ON dbo.THIET_BI TO fitlife_huy_api;
-GRANT SELECT ON dbo.DANG_KY_GOI TO fitlife_huy_api;
-GRANT SELECT ON dbo.GOI_DICH_VU TO fitlife_huy_api;
-GRANT SELECT ON dbo.LICH_SU_CHECKIN TO fitlife_huy_api;
-GRANT SELECT ON dbo.LICH_HEN_PT TO fitlife_huy_api;
-GRANT SELECT ON dbo.CHI_TIET_BUOI_TAP TO fitlife_huy_api;
-GRANT SELECT ON dbo.DANH_GIA_PT TO fitlife_huy_api;
-GRANT SELECT ON dbo.CHI_SO_THE_HINH TO fitlife_huy_api;
-GRANT EXECUTE ON dbo.sp_KiemTraCheckIn TO fitlife_huy_api;
-GRANT EXECUTE ON dbo.sp_GuiDanhGiaPT TO fitlife_huy_api;
+-- Không tạo login/user thật; chỉ nối role cũ để giữ quyền tương thích.
+IF DATABASE_PRINCIPAL_ID(N'fitlife_member_api') IS NULL CREATE ROLE fitlife_member_api AUTHORIZATION dbo;
+
+-- Giữ quyền cho user đã thuộc role dịch vụ của bản demo cũ.
+IF EXISTS (SELECT 1 FROM sys.database_principals WHERE name=N'fitlife_huy_api' AND type='R')
+ AND NOT EXISTS (SELECT 1 FROM sys.database_role_members
+   WHERE role_principal_id=DATABASE_PRINCIPAL_ID(N'fitlife_member_api')
+     AND member_principal_id=DATABASE_PRINCIPAL_ID(N'fitlife_huy_api'))
+ ALTER ROLE fitlife_member_api ADD MEMBER fitlife_huy_api;
+
+GRANT SELECT ON dbo.HOI_VIEN TO fitlife_member_api;
+GRANT SELECT ON dbo.CHI_NHANH TO fitlife_member_api;
+GRANT SELECT ON dbo.NHAN_SU TO fitlife_member_api;
+GRANT SELECT ON dbo.CHUC_VU TO fitlife_member_api;
+GRANT SELECT ON dbo.LICH_SU_DIEU_CHUYEN TO fitlife_member_api;
+GRANT SELECT ON dbo.THIET_BI TO fitlife_member_api;
+GRANT SELECT ON dbo.DANG_KY_GOI TO fitlife_member_api;
+GRANT SELECT ON dbo.GOI_DICH_VU TO fitlife_member_api;
+GRANT SELECT ON dbo.LICH_SU_CHECKIN TO fitlife_member_api;
+GRANT SELECT ON dbo.LICH_HEN_PT TO fitlife_member_api;
+GRANT SELECT ON dbo.CHI_TIET_BUOI_TAP TO fitlife_member_api;
+GRANT SELECT ON dbo.DANH_GIA_PT TO fitlife_member_api;
+GRANT SELECT ON dbo.CHI_SO_THE_HINH TO fitlife_member_api;
+GRANT EXECUTE ON dbo.sp_KiemTraCheckIn TO fitlife_member_api;
+GRANT EXECUTE ON dbo.sp_GuiDanhGiaPT TO fitlife_member_api;
 GO
 -- Login dịch vụ tin cậy; API kiểm tra vai trò lễ tân, không cấp DML trực tiếp.
-GRANT EXECUTE ON dbo.sp_DangKyHoiVien TO fitlife_huy_api;
-GRANT EXECUTE ON dbo.sp_QuanLyTheHoiVien TO fitlife_huy_api;
-GRANT SELECT ON dbo.THE_HOI_VIEN TO fitlife_huy_api;
-GRANT SELECT ON dbo.TAI_KHOAN_LOYALTY TO fitlife_huy_api;
-GRANT SELECT ON dbo.HANG_HOI_VIEN TO fitlife_huy_api;
-GRANT SELECT ON dbo.HOA_DON TO fitlife_huy_api;
-GRANT SELECT ON dbo.CHI_TIET_HOA_DON TO fitlife_huy_api;
+GRANT EXECUTE ON dbo.sp_DangKyHoiVien TO fitlife_member_api;
+GRANT EXECUTE ON dbo.sp_QuanLyTheHoiVien TO fitlife_member_api;
+GRANT SELECT ON dbo.THE_HOI_VIEN TO fitlife_member_api;
+GRANT SELECT ON dbo.TAI_KHOAN_LOYALTY TO fitlife_member_api;
+GRANT SELECT ON dbo.HANG_HOI_VIEN TO fitlife_member_api;
+GRANT SELECT ON dbo.HOA_DON TO fitlife_member_api;
+GRANT SELECT ON dbo.CHI_TIET_HOA_DON TO fitlife_member_api;
 GO
 -- Một login dịch vụ dùng chung; API phải lấy vai trò/chi nhánh từ phiên xác thực.
-IF DATABASE_PRINCIPAL_ID(N'fitlife_huy_api') IS NULL CREATE ROLE fitlife_huy_api AUTHORIZATION dbo;
-GRANT EXECUTE ON dbo.sp_DanhSachCheckInTheoGio TO fitlife_huy_api;
-GRANT EXECUTE ON dbo.sp_HoiVienCanChamSoc TO fitlife_huy_api;
+IF DATABASE_PRINCIPAL_ID(N'fitlife_member_api') IS NULL CREATE ROLE fitlife_member_api AUTHORIZATION dbo;
+GRANT EXECUTE ON dbo.sp_DanhSachCheckInTheoGio TO fitlife_member_api;
+GRANT EXECUTE ON dbo.sp_HoiVienCanChamSoc TO fitlife_member_api;
 GO
-GRANT SELECT ON dbo.HOA_DON TO fitlife_huy_api;
-GRANT SELECT ON dbo.CHI_TIET_HOA_DON TO fitlife_huy_api;
-GRANT SELECT ON dbo.CHUYEN_MON TO fitlife_huy_api;
-GRANT SELECT ON dbo.KY_THUAT_VIEN TO fitlife_huy_api;
-GRANT SELECT ON dbo.KTV_CHUYEN_MON TO fitlife_huy_api;
-GRANT SELECT ON dbo.CA_DAY TO fitlife_huy_api;
-GRANT SELECT ON dbo.LICH_HEN_SPA TO fitlife_huy_api;
-GRANT EXECUTE ON dbo.sp_DatLichHenSpa TO fitlife_huy_api;
-GRANT EXECUTE ON dbo.sp_HuyLichHenSpa TO fitlife_huy_api;
+GRANT SELECT ON dbo.HOA_DON TO fitlife_member_api;
+GRANT SELECT ON dbo.CHI_TIET_HOA_DON TO fitlife_member_api;
+GRANT SELECT ON dbo.CHUYEN_MON TO fitlife_member_api;
+GRANT SELECT ON dbo.KY_THUAT_VIEN TO fitlife_member_api;
+GRANT SELECT ON dbo.KTV_CHUYEN_MON TO fitlife_member_api;
+GRANT SELECT ON dbo.CA_DAY TO fitlife_member_api;
+GRANT SELECT ON dbo.LICH_HEN_SPA TO fitlife_member_api;
+GRANT EXECUTE ON dbo.sp_DatLichHenSpa TO fitlife_member_api;
+GRANT EXECUTE ON dbo.sp_HuyLichHenSpa TO fitlife_member_api;
 GO
 -- Chỉ tạo role/cấp quyền; không tạo login/user, không thêm ai vào role.
 SET NOCOUNT ON;

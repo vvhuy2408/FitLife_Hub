@@ -1,8 +1,8 @@
 import { ApiError } from '../utils/api-errors.mjs';
-import { id } from '../utils/huy-validation.mjs';
+import { id } from '../utils/request-validation.mjs';
 
 // Được dùng sau middleware xác thực chung; không tin mã người gọi từ client.
-export function requireHuySession(repository) {
+export function requireIdentitySession(repository) {
   if (!repository?.getSession) throw new TypeError('Cần session repository.');
   return async (req, _res, next) => {
     const p = req.principal;

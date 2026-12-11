@@ -4,7 +4,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
 
-let vite, Page, Parent, AppProvider, connectHuy, disconnectHuy;
+let vite, Page, Parent, AppProvider, connectToken, disconnectToken;
 const oldFetch = globalThis.fetch, oldMode = process.env.VITE_AUTH_MODE;
 const text = n => typeof n === 'string' ? n : n?.children?.map(text).join('') || '';
 const button = (tree, label) => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).trim() === label);
@@ -19,17 +19,17 @@ before(async () => {
   ({ default: Page } = await vite.ssrLoadModule('/src/features/check-in/CheckInReportsTab.jsx'));
   ({ default: Parent } = await vite.ssrLoadModule('/src/features/check-in/CheckInPage.jsx'));
   ({ AppProvider } = await vite.ssrLoadModule('/src/context/AppContext.jsx'));
-  ({ connectHuy, disconnectHuy } = await vite.ssrLoadModule('/src/features/huy-session.js'));
+  ({ connectToken, disconnectToken } = await vite.ssrLoadModule('/src/features/auth-session.js'));
 });
 after(async () => {
-  disconnectHuy(); globalThis.fetch = oldFetch; await vite.close();
+  disconnectToken(); globalThis.fetch = oldFetch; await vite.close();
   if (oldMode === undefined) delete process.env.VITE_AUTH_MODE; else process.env.VITE_AUTH_MODE = oldMode;
 });
 function setup(read) {
   const calls = [];
   globalThis.fetch = async (url, options) => {
     const p = new URL(url, 'http://local'), actor = options.headers.Authorization || '';
-    if (p.pathname.endsWith('/huy/session')) return Response.json({ data: actor.includes('staff') ? { role: 'LeTan', MaNV: 3, MaCN: 1 } : { role: 'QuanLy', MaNV: actor.includes('other') ? 2 : 1, MaCN: actor.includes('other') ? 2 : 1, TenCN: 'Chi nhánh thật' } });
+    if (p.pathname.endsWith('/identity/session')) return Response.json({ data: actor.includes('staff') ? { role: 'LeTan', MaNV: 3, MaCN: 1 } : { role: 'QuanLy', MaNV: actor.includes('other') ? 2 : 1, MaCN: actor.includes('other') ? 2 : 1, TenCN: 'Chi nhánh thật' } });
     if (p.pathname.endsWith('/theo-gio') || p.pathname.endsWith('/can-cham-soc')) {
       calls.push({ path: p.pathname, query: Object.fromEntries(p.searchParams), method: options.method });
       if (actor.includes('other')) return Response.json({ data: p.pathname.endsWith('/theo-gio') ? { ...attendance, DanhSach: [], TongLuot: 0, TongHoiVien: 0 } : { NgayVN: '2026-11-28', SapHet: group([]), Vang: group([]) } });
@@ -41,10 +41,10 @@ function setup(read) {
   return calls;
 }
 async function mount(Component = Page, token = 'manager-token') {
-  await connectHuy(token); let tree;
+  await connectToken(token); let tree;
   await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Component))); }); return tree;
 }
-const close = async tree => { await act(async () => tree.unmount()); disconnectHuy(); };
+const close = async tree => { await act(async () => tree.unmount()); disconnectToken(); };
 const change = async (tree, label, value) => act(async () => tree.root.findByProps({ 'aria-label': label }).props.onChange({ target: { value } }));
 test('CN04/05 is reachable for common-login manager; registration and global lookup tabs remain receptionist-only', async () => {
   setup(); const tree = await mount(Parent);
@@ -114,7 +114,7 @@ test('CN05 shows five rows, expands every page without duplicates, collapses and
     assert.equal(button(tree, 'Lâu ngày chưa quay lại: Thu gọn').props['aria-expanded'], true);
     await act(async () => button(tree, 'Lâu ngày chưa quay lại: Thu gọn').props.onClick());
     assert.equal(section().findAllByType('article').length, 5);
-    await act(async () => { await connectHuy('other-token'); });
+    await act(async () => { await connectToken('other-token'); });
     assert.ok(!text(tree.toJSON()).includes('followup-member-')); assert.ok(!text(tree.toJSON()).includes('private-checkin-member'));
     assert.deepEqual(calls.filter(c => c.path.endsWith('/can-cham-soc')).at(-1).query, { trangSapHet: '1', trangVang: '1' });
   } finally { await close(tree); }
@@ -134,10 +134,10 @@ test('CN05 ignores expanded-page results from the old manager and reports expans
   const tree = await mount();
   try {
     await act(async () => button(tree, 'Sắp hết gói: Xem thêm').props.onClick());
-    await act(async () => { await connectHuy('other-token'); });
+    await act(async () => { await connectToken('other-token'); });
     await act(async () => resolvePage(Response.json({ data: { SapHet: group([{ ...registration, HoTen: 'stale-expanded-member' }]) } })));
     assert.ok(!text(tree.toJSON()).includes('stale-expanded-member'));
-    await act(async () => { await connectHuy('manager-token'); });
+    await act(async () => { await connectToken('manager-token'); });
     fail = true;
     await act(async () => button(tree, 'Sắp hết gói: Xem thêm').props.onClick());
     assert.ok(text(tree.toJSON()).includes('Hãy thu gọn rồi mở lại'));

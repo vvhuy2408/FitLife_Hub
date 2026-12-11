@@ -9,10 +9,10 @@ import { createSessionRepository } from '../../src/db/session-repository.mjs';
 import { createSqlPtRepository } from '../../src/modules/pt/repository.mjs';
 import { createApp } from '../../src/app.mjs';
 import { hashToken } from '../../src/middleware/auth.mjs';
-import { createHuyClient } from '../../../frontend/src/features/huy-client.mjs';
+import { createApiClient } from '../../../frontend/src/features/api-client.mjs';
 
 test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch sử và đánh giá đúng chủ', { timeout: 120000 }, async t => {
-  const name = 'FitLife_Task8_Huy_Test_' + randomUUID().replaceAll('-', '');
+  const name = 'FitLife_Member_Test_' + randomUUID().replaceAll('-', '');
   const env = { ...process.env, MSSQL_DRIVER: process.env.MSSQL_DRIVER || 'msnodesqlv8', MSSQL_SERVER: process.env.MSSQL_SERVER || 'localhost',
     MSSQL_TRUSTED_CONNECTION: process.env.MSSQL_TRUSTED_CONNECTION || 'true', MSSQL_ENCRYPT: 'true', MSSQL_TRUST_SERVER_CERTIFICATE: 'true' };
   let master, connection, server, created = false;
@@ -20,19 +20,19 @@ test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch
   const batches = async text => { for (const batch of text.split(/^\s*GO\s*\r?$/im)) if (batch.trim()) await connection.pool.request().batch(batch); };
   try {
     master = await connectDatabase({ ...env, MSSQL_DATABASE: 'master' });
-    assert.match(name, /^FitLife_Task8_Huy_Test_[a-f0-9]{32}$/);
+    assert.match(name, /^FitLife_Member_Test_[a-f0-9]{32}$/);
     await master.pool.request().batch(`CREATE DATABASE [${name}]; ALTER DATABASE [${name}] SET COMPATIBILITY_LEVEL=160;`); created = true;
     connection = await connectDatabase({ ...env, MSSQL_DATABASE: name });
     const version = (await connection.pool.request().query("SELECT @@VERSION AS Version, compatibility_level AS Compat FROM sys.databases WHERE name=DB_NAME();")).recordset[0];
     console.log(`Database: ${name}; SQL: ${version.Version.split('\n')[0]}; compatibility: ${version.Compat}`);
     const ddl = await file('../../../../sql/01-schema/Final.sql');
-    const prefix = /^\s*USE\s+master\s*;?\s*GO\s*CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*GO\s*USE\s+FitLifeHubDB\s*;?\s*GO\s*/i;
+    const prefix = /^\s*USE\s+master\s*;?\s*GO\s*(?:if\s+DB_ID\('FitLifeHubDB'\)\s+is\s+not\s+null\s+drop\s+database\s+FitLifeHubDB\s*;\s*)?CREATE\s+DATABASE\s+FitLifeHubDB\s*;?\s*GO\s*USE\s+FitLifeHubDB\s*;?\s*GO\s*/i;
     assert.ok(prefix.test(ddl), 'Final.sql preamble must match before creating test schema');
     const body = ddl.replace(prefix, ''); assert.ok(!/\b(?:USE\s|CREATE\s+DATABASE)/i.test(body));
     await batches(body);
     for (const path of ['sp-kiem-tra-check-in-hoi-vien.sql', 'sp-tao-dang-ky-goi-hoi-vien.sql', 'sp-thanh-toan-chung-hoa-don.sql', 'sp-thanh-toan-goi-hoa-don.sql', 'sp-gui-danh-gia-pt.sql'])
       await batches(await file('../../../../sql/04-procedure-function/' + path));
-    await batches(await file('../../src/modules/hoi-vien/quyen-service-huy.sql'));
+    await batches(await file('../../src/modules/hoi-vien/quyen-service-hoi-vien.sql'));
     await batches(await file('./fixture.sql'));
     const tokens = Object.fromEntries(['staff','member','other','empty','device'].map(k => [k, randomBytes(32).toString('base64url')]));
     const identities = [
@@ -48,7 +48,7 @@ test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch
     });
     server = await new Promise(resolve => { const listener = app.listen(0,'127.0.0.1',() => resolve(listener)); });
     const baseUrl = `http://127.0.0.1:${server.address().port}/api`;
-    const client = actor => createHuyClient({ baseUrl, getToken:() => tokens[actor] });
+    const client = actor => createApiClient({ baseUrl, getToken:() => tokens[actor] });
     const staff=client('staff'), member=client('member'), other=client('other'), empty=client('empty');
     const scalar = async query => Object.values((await connection.pool.request().query(query)).recordset[0])[0];
     const scan = (qr, gate=1, c=staff) => c('/check-in',{method:'POST',body:{MaQR:qr,MaThietBi:gate}});
@@ -56,9 +56,9 @@ test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch
     const from = new Date(Date.now()-7*86400000+7*3600000).toISOString().slice(0,10);
     const range = `?tuNgay=${from}&denNgay=${today}`;
     await t.test('Role service chỉ có SELECT/EXECUTE cần thiết, không được INSERT log trực tiếp', async () => {
-      const result = await connection.pool.request().batch(`CREATE USER task8_huy_service_test WITHOUT LOGIN;
-        ALTER ROLE fitlife_huy_api ADD MEMBER task8_huy_service_test;
-        EXECUTE AS USER=N'task8_huy_service_test';
+      const result = await connection.pool.request().batch(`CREATE USER member_service_test WITHOUT LOGIN;
+        ALTER ROLE fitlife_member_api ADD MEMBER member_service_test;
+        EXECUTE AS USER=N'member_service_test';
         SELECT HAS_PERMS_BY_NAME('dbo.LICH_SU_CHECKIN','OBJECT','SELECT') AS CanRead,
           HAS_PERMS_BY_NAME('dbo.sp_KiemTraCheckIn','OBJECT','EXECUTE') AS CanScan,
           HAS_PERMS_BY_NAME('dbo.LICH_SU_CHECKIN','OBJECT','INSERT') AS CanInsert;
@@ -66,7 +66,7 @@ test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch
       assert.deepEqual(result.recordset[0], { CanRead:1, CanScan:1, CanInsert:0 });
     });
     await t.test('Phiên, cổng đúng chi nhánh; token cổng không chọn cổng khác', async () => {
-      assert.equal((await staff('/huy/session')).data.MaNV,1);
+      assert.equal((await staff('/identity/session')).data.MaNV,1);
       assert.deepEqual((await staff('/check-in/thiet-bi')).data.map(g=>g.MaThietBi),[1,3]);
       await assert.rejects(scan('TASK8-A',2),e=>e.status===403);
       await assert.rejects(scan('TASK8-A',1,client('device')),e=>e.status===403);
@@ -162,7 +162,7 @@ test('HTTP + frontend client + SQL: mua gói → đăng ký → check-in, lịch
   } finally {
     if (server) { server.closeAllConnections(); await new Promise(resolve=>server.close(resolve)); }
     await connection?.pool.close();
-    if (created) { assert.match(name,/^FitLife_Task8_Huy_Test_[a-f0-9]{32}$/); await master.pool.request().batch(`ALTER DATABASE [${name}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${name}];`); console.log('Dropped test database: '+name); }
+    if (created) { assert.match(name,/^FitLife_Member_Test_[a-f0-9]{32}$/); await master.pool.request().batch(`ALTER DATABASE [${name}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${name}];`); console.log('Dropped test database: '+name); }
     await master?.pool.close();
   }
 });

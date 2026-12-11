@@ -3,7 +3,7 @@ import { test, before, after } from 'node:test';
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
-let vite, CheckInPage, HoiVienPage, AppProvider, useApp, disconnectHuy;
+let vite, CheckInPage, HoiVienPage, AppProvider, useApp, disconnectToken;
 const previousFetch = globalThis.fetch, previousDocument = globalThis.document;
 const previousAuthMode = process.env.VITE_AUTH_MODE;
 before(async () => {
@@ -13,7 +13,7 @@ before(async () => {
   ({ default: CheckInPage } = await vite.ssrLoadModule('/src/features/check-in/CheckInPage.jsx'));
   ({ default: HoiVienPage } = await vite.ssrLoadModule('/src/features/hoi-vien/HoiVienPage.jsx'));
   ({ AppProvider, useApp } = await vite.ssrLoadModule('/src/context/AppContext.jsx'));
-  ({ disconnectHuy } = await vite.ssrLoadModule('/src/features/huy-session.js'));
+  ({ disconnectToken } = await vite.ssrLoadModule('/src/features/auth-session.js'));
 });
 after(async () => {
   await vite.close(); globalThis.fetch = previousFetch; globalThis.document = previousDocument;
@@ -30,14 +30,14 @@ async function mount(Page) {
   return { tree, get context() { return context; } };
 }
 async function connect(tree, token) {
-  await act(async () => tree.root.findByProps({ id: 'huy-token' }).props.onChange({ target: { value: token } }));
+  await act(async () => tree.root.findByProps({ id: 'api-token' }).props.onChange({ target: { value: token } }));
   await act(async () => { await tree.root.findByType('form').props.onSubmit({ preventDefault() {} }); });
 }
 test('Check-in page uses real gates, blocks duplicate clicks, recovers from lost response and clears old identity data', async () => {
-  disconnectHuy(); let posts = 0, rejectWrite;
+  disconnectToken(); let posts = 0, rejectWrite;
   globalThis.fetch = async (url, options) => {
     const path = new URL(url, 'http://local').pathname;
-    if (path === '/api/huy/session') return Response.json({ data: { role: 'LeTan', MaNV: 1, MaCN: 1, HoTen: 'Staff A', TenCN: 'CN A' } });
+    if (path === '/api/identity/session') return Response.json({ data: { role: 'LeTan', MaNV: 1, MaCN: 1, HoTen: 'Staff A', TenCN: 'CN A' } });
     if (path === '/api/check-in/thiet-bi') return Response.json({ data: [{ MaThietBi: 9, TenThietBi: 'Cổng thật' }] });
     if (path === '/api/check-in/log') return Response.json({ data: [{ MaCheckIn: 'private-log', MaHV: 1, MaThietBi: 9, MaKetQua: 'OK' }] });
     if (path === '/api/check-in') { posts++; return new Promise((_resolve, reject) => { rejectWrite = reject; }); }
@@ -47,7 +47,7 @@ test('Check-in page uses real gates, blocks duplicate clicks, recovers from lost
   try {
     await connect(tree, 'staff-token');
     assert.ok(text(tree.toJSON()).includes('Cổng thật'));
-    const input = tree.root.findByProps({ placeholder: 'T5-HUY-TRON_HET_HAN' });
+    const input = tree.root.findByProps({ placeholder: 'Nhập hoặc quét mã QR' });
     await act(async () => input.props.onChange({ target: { value: 'QR' } }));
     await act(async () => { input.props.onKeyDown({ key: 'Enter' }); scanButton(tree.root).props.onClick(); });
     assert.equal(posts, 1);
@@ -56,13 +56,13 @@ test('Check-in page uses real gates, blocks duplicate clicks, recovers from lost
     assert.ok(app.context.toasts.some(t => t.message.includes('Chưa nhận được kết quả')));
     await act(async () => app.context.setCurrentAccount({ id: 'other', role: 'HoiVien', MaHV: 2 }));
     assert.ok(!JSON.stringify(tree.toJSON()).includes('private-log'));
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });
 test('Member page runs independently of PT backend, maps InBody, saves rating, reloads and hides another identity', async () => {
-  disconnectHuy(); let rated = false, ratingPosts = 0, review = null;
+  disconnectToken(); let rated = false, ratingPosts = 0, review = null;
   globalThis.fetch = async (url, options) => {
     const path = new URL(url, 'http://local').pathname;
-    if (path === '/api/huy/session') return Response.json({ data: { role: 'HoiVien', MaHV: 1, MaCN: 1, HoTen: 'Member A', TenCN: 'CN A' } });
+    if (path === '/api/identity/session') return Response.json({ data: { role: 'HoiVien', MaHV: 1, MaCN: 1, HoTen: 'Member A', TenCN: 'CN A' } });
     if (path.endsWith('/dang-ky')) return Response.json({ data: [
       { MaDK: 1, TenGoi: 'Gói riêng A', LoaiGoi: 'TronGoi', TrangThai: 'DangHoatDong', TinhTrangSuDung: 'HetHan' },
       { MaDK: 2, TenGoi: 'Gói PT đã giữ chỗ', LoaiGoi: 'GoiPT', TrangThai: 'DangHoatDong', TinhTrangSuDung: 'ConHieuLuc',
@@ -112,14 +112,14 @@ test('Member page runs independently of PT backend, maps InBody, saves rating, r
     assert.ok(!text(tree.toJSON()).includes('Đã đánh giá'));
     await act(async () => app.context.setCurrentAccount({ id: 'other', role: 'HoiVien', MaHV: 2 }));
     assert.ok(!text(tree.toJSON()).includes('Session A'));
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });
 
 for (const trigger of ['initial', 'manual-reload']) test(`Successful scan survives a stale ${trigger} log response; explicit reload still works`, async () => {
-  disconnectHuy(); let logCalls = 0, resolveOldLog;
+  disconnectToken(); let logCalls = 0, resolveOldLog;
   globalThis.fetch = async url => {
     const path = new URL(url, 'http://local').pathname;
-    if (path === '/api/huy/session') return Response.json({ data: { role:'LeTan',MaNV:1,MaCN:1,HoTen:'Staff',TenCN:'A' } });
+    if (path === '/api/identity/session') return Response.json({ data: { role:'LeTan',MaNV:1,MaCN:1,HoTen:'Staff',TenCN:'A' } });
     if (path === '/api/check-in/thiet-bi') return Response.json({ data:[{MaThietBi:9,TenThietBi:'Gate'}] });
     if (path === '/api/check-in/log') {
       logCalls++;
@@ -135,7 +135,7 @@ for (const trigger of ['initial', 'manual-reload']) test(`Successful scan surviv
     await connect(tree, 'staff-token');
     if (trigger === 'manual-reload') await act(async () => button(tree.root,'Tải lại nhật ký').props.onClick());
     assert.ok(resolveOldLog, 'Old GET is still pending before scan');
-    await act(async () => tree.root.findByProps({placeholder:'T5-HUY-TRON_HET_HAN'}).props.onChange({target:{value:'QR'}}));
+    await act(async () => tree.root.findByProps({placeholder:'Nhập hoặc quét mã QR'}).props.onChange({target:{value:'QR'}}));
     await act(async () => scanButton(tree.root).props.onClick());
     assert.ok(rows().some(row => row.includes('SCAN-123')));
     await act(async () => resolveOldLog(Response.json({data:[]})));
@@ -143,14 +143,14 @@ for (const trigger of ['initial', 'manual-reload']) test(`Successful scan surviv
     await act(async () => button(tree.root,'Tải lại nhật ký').props.onClick());
     assert.equal(logCalls, trigger === 'initial' ? 2 : 3);
     assert.equal(rows().filter(row => row.includes('SCAN-123')).length,1,'Fresh reload is accepted without duplicate rows');
-  } finally { await act(async () => tree.unmount()); disconnectHuy(); }
+  } finally { await act(async () => tree.unmount()); disconnectToken(); }
 });
 
 test('Denied scan shows the package message and does not append a log row', async () => {
-  disconnectHuy();
+  disconnectToken();
   globalThis.fetch = async url => {
     const path = new URL(url,'http://local').pathname;
-    if(path === '/api/huy/session') return Response.json({data:{role:'LeTan',MaNV:1,MaCN:1,HoTen:'Staff',TenCN:'A'}});
+    if(path === '/api/identity/session') return Response.json({data:{role:'LeTan',MaNV:1,MaCN:1,HoTen:'Staff',TenCN:'A'}});
     if(path === '/api/check-in/thiet-bi') return Response.json({data:[{MaThietBi:9,TenThietBi:'Gate'}]});
     if(path === '/api/check-in/log') return Response.json({data:[]});
     if(path === '/api/check-in') return Response.json({data:{DuocVao:false,MaKetQua:'GOI_KHONG_DU_DIEU_KIEN',MaCheckIn:null}});
@@ -159,10 +159,10 @@ test('Denied scan shows the package message and does not append a log row', asyn
   const {tree}=await mount(CheckInPage);
   try {
     await connect(tree,'staff-token');
-    await act(async()=>tree.root.findByProps({placeholder:'T5-HUY-TRON_HET_HAN'}).props.onChange({target:{value:'EXPIRED'}}));
+    await act(async()=>tree.root.findByProps({placeholder:'Nhập hoặc quét mã QR'}).props.onChange({target:{value:'EXPIRED'}}));
     await act(async()=>scanButton(tree.root).props.onClick());
     assert.ok(text(tree.toJSON()).includes('TỪ CHỐI VÀO CỔNG'));
     assert.ok(text(tree.toJSON()).includes('Hội viên chưa có gói đủ điều kiện'));
     assert.equal(tree.root.findByType('tbody').findAllByType('tr').length,0);
-  } finally {await act(async()=>tree.unmount());disconnectHuy();}
+  } finally {await act(async()=>tree.unmount());disconnectToken();}
 });

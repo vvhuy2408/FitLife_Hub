@@ -60,7 +60,7 @@ test('CN01 trình duyệt thật: đăng nhập chung, tạo hồ sơ, cấp/kh�
     assert.equal(cards.length, 2); assert.equal(cards.filter(c => c.TrangThai === 'DangHoatDong').length, 1);
     const active = cards.find(c => c.TrangThai === 'DangHoatDong');
     await page.getByRole('button', { name: 'Quét QR vào cổng', exact: true }).click();
-    await page.getByPlaceholder('T5-HUY-TRON_HET_HAN').fill(active.MaQR);
+    await page.getByPlaceholder('Nhập hoặc quét mã QR').fill(active.MaQR);
     await page.getByRole('button', { name: 'Quét mã QR', exact: true }).click();
     await page.getByText('ĐƯỢC PHÉP VÀO (OK)', { exact: true }).waitFor();
     assert.equal((await f.query(`SELECT COUNT(*) N FROM dbo.LICH_SU_CHECKIN WHERE MaHV=${maHV}`))[0].N, 1);

@@ -4,7 +4,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
 
-let vite, Page, Parent, AppProvider, connectHuy, disconnectHuy;
+let vite, Page, Parent, AppProvider, connectToken, disconnectToken;
 const oldFetch = globalThis.fetch, oldDocument = globalThis.document, oldMode = process.env.VITE_AUTH_MODE;
 const text = n => typeof n === 'string' ? n : n?.children?.map(text).join('') || '';
 const button = (tree, label) => tree.root.findAllByType('button').find(n => n.props['aria-label'] === label || text(n).trim() === label);
@@ -21,10 +21,10 @@ before(async () => {
   ({ default: Page } = await vite.ssrLoadModule('/src/features/hoi-vien/GiaHanGoiTab.jsx'));
   ({ default: Parent } = await vite.ssrLoadModule('/src/features/hoi-vien/HoiVienPage.jsx'));
   ({ AppProvider } = await vite.ssrLoadModule('/src/context/AppContext.jsx'));
-  ({ connectHuy, disconnectHuy } = await vite.ssrLoadModule('/src/features/huy-session.js'));
+  ({ connectToken, disconnectToken } = await vite.ssrLoadModule('/src/features/auth-session.js'));
 });
 after(async () => {
-  disconnectHuy(); globalThis.fetch = oldFetch; globalThis.document = oldDocument; await vite.close();
+  disconnectToken(); globalThis.fetch = oldFetch; globalThis.document = oldDocument; await vite.close();
   if (oldMode === undefined) delete process.env.VITE_AUTH_MODE; else process.env.VITE_AUTH_MODE = oldMode;
 });
 function setup(write = async () => Response.json({ data: invoice }), readInvoice) {
@@ -32,7 +32,7 @@ function setup(write = async () => Response.json({ data: invoice }), readInvoice
   globalThis.fetch = async (url, options) => {
     const path = new URL(url, 'http://local').pathname;
     const other = options.headers.Authorization?.includes('other');
-    if (path.endsWith('/huy/session')) return Response.json({ data: { role: 'HoiVien', MaHV: other ? 2 : 1, HoTen: 'Member' } });
+    if (path.endsWith('/identity/session')) return Response.json({ data: { role: 'HoiVien', MaHV: other ? 2 : 1, HoTen: 'Member' } });
     if (options.method === 'POST') { s.writes.push(JSON.parse(options.body)); return write(s, options); }
     if (path.match(/\/ban-goi\/hoa-don\/\d+$/)) return readInvoice ? readInvoice(s, path) : Response.json({ data: invoice });
     if (s.failRead) throw new TypeError('read failed');
@@ -45,7 +45,7 @@ function setup(write = async () => Response.json({ data: invoice }), readInvoice
   return s;
 }
 async function mount(Component = Page) {
-  await connectHuy('member-token'); let tree;
+  await connectToken('member-token'); let tree;
   await act(async () => { tree = TestRenderer.create(React.createElement(AppProvider, { commonAuth: true }, React.createElement(Component))); });
   return tree;
 }
@@ -55,7 +55,7 @@ async function confirm(tree) {
   await act(async () => tree.root.findByProps({ 'aria-label': 'Gia hạn gói' }).props.onSubmit({ preventDefault() {} }));
   await act(async () => tree.root.findByProps({ type: 'checkbox' }).props.onChange({ target: { checked: true } }));
 }
-const close = async tree => { await act(async () => tree.unmount()); disconnectHuy(); };
+const close = async tree => { await act(async () => tree.unmount()); disconnectToken(); };
 test('CN03 exposes the tab in common login and preserves it when switching tabs', async () => {
   setup(); const tree = await mount(Parent);
   try {
@@ -146,7 +146,7 @@ test('CN03 changing session during payment cannot expose the previous invoice', 
   try {
     await confirm(tree); let first;
     await act(async () => { first = button(tree, 'Xác nhận gia hạn demo').props.onClick(); });
-    await act(async () => { await connectHuy('other-token'); });
+    await act(async () => { await connectToken('other-token'); });
     assert.ok(!text(tree.toJSON()).includes('private-member-package'));
     await act(async () => { resolve(); await first; });
     assert.ok(!text(tree.toJSON()).includes('Chi tiết hóa đơn')); assert.equal(button(tree, 'Tải lại gói và hóa đơn').props.disabled, false);

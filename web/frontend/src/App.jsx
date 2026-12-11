@@ -3,7 +3,7 @@ import { AppProvider, useApp } from './context/AppContext'
 import Layout from './components/Layout'
 import ToastContainer from './components/ToastContainer'
 import { USE_COMMON_AUTH } from './features/auth-mode'
-import { restoreLogin } from './features/huy-session'
+import { restoreLogin } from './features/auth-session'
 import LoginPage from './features/LoginPage'
 
 function AuthGate() {

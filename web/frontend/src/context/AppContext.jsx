@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react'
-import { useHuySession } from '../features/huy-session'
+import { useAuthSession } from '../features/auth-session'
 
 // Demo accounts từ seed chung FitLife_Task5_Chung
 export const DEMO_ACCOUNTS = [
@@ -41,7 +41,7 @@ export const DEMO_ACCOUNTS = [
     TenCN: 'FitLife Quận 1',
   },
   {
-    // Bán lẻ CN11 (Quyên). Mã minh họa; MaNV thật lấy từ token đã kết nối.
+    // Bán lẻ CN11. Mã minh họa; MaNV thật lấy từ token đã kết nối.
     id: 'nv-ban-hang',
     label: 'NV bán hàng CN01',
     name: 'Nhân viên bán hàng',
@@ -99,7 +99,7 @@ const AppContext = createContext(null)
 
 export function AppProvider({ children, commonAuth = false }) {
   const [demoAccount, setCurrentAccountState] = useState(DEMO_ACCOUNTS[0])
-  const session = useHuySession()
+  const session = useAuthSession()
   const currentAccount = commonAuth ? session?.account : demoAccount
   const allowedPages = getAllowedPages(currentAccount?.role, commonAuth)
   const [selectedPage, setActivePage] = useState()
